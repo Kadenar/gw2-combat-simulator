@@ -174,7 +174,11 @@ export function runRuntime<T extends object>(
   // Phase 2: construct deferred producers, queue authority, facts, and output observers.
   let runtime: Gw2Runtime<T>;
   const engagementController = createCombatEngagement(
-    { authoredMarkers: markers.length, inheritedStartTime: combatStartTime },
+    {
+      authoredMarkers: markers.length,
+      inheritedStartTime: combatStartTime,
+      onBoundaryDiscovered: (at) => conditions.initializeClock(runtime, at)
+    },
     () => runtime.time
   );
   const coordinator = createExecutionCoordinator(() => runtime);
@@ -486,7 +490,9 @@ export function runRuntime<T extends object>(
     });
   }
 
-  conditions.initializeEnvironment(runtime);
+  // Authored markers supply their time when the cursor reaches them. Other boundaries are known at setup.
+  if (!markers.length) conditions.initializeClock(runtime, runtime.engagement.startTime ?? 0);
+
   // A configured permanent field is an initial executed fact, available to the first eligible finisher.
   const assumedField = permanentComboFieldAssumption(config, profession.id, runtime.time);
 

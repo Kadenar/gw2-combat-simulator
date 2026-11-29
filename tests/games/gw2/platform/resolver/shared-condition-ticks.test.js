@@ -115,6 +115,7 @@ function resolve(
   {
     end = 2,
     combatStartTime,
+    rotation,
     output = 'detailed',
     target = {},
     query = {},
@@ -125,6 +126,7 @@ function resolve(
   return resolveTestGw2Events({
     output,
     profession: conditionProfession,
+    rotation,
     ...{ events, ...(combatStartTime == null ? {} : { combatStartTime }), endTime: end },
     config: { target, sigilSets: [{ names: [] }], conditionTickOffsetMs },
     traits: new Set(),
@@ -1356,6 +1358,34 @@ test('condition offsets pay expired exposure once at the shared observation boun
     assert.equal(paid.dpsStartTime, firstHit, 'offset does not move DPS start');
     assert.ok(paid.environmentDamage > before.environmentDamage, 'ambient conditions share the payout boundary');
     assert.ok(Math.abs(paidStackSeconds(applications(paid)[0]) - 0.2) < 1e-9);
+  }
+});
+
+// Moving the pull preserves player and ambient payouts at the same elapsed fight time.
+test('preparation time cannot shift the condition clock past a combat marker', () => {
+  for (const offset of [0, 320]) {
+    const replay = (start) =>
+      resolve([condition(start, { duration: 1.4 })], {
+        combatStartTime: start,
+        conditionTickOffsetMs: offset,
+        end: start + 2,
+        target: { conditions: { Bleeding: 1 } }
+      });
+    const baseline = replay(0);
+    const delayed = replay(2.84);
+    assert.equal(Math.round((delayed.firstHitTime - 2.84) * 1000), 1000 - offset);
+    assert.equal(delayed.conditionDamage, baseline.conditionDamage);
+    assert.ok(baseline.environmentDamage > 0);
+    assert.equal(delayed.environmentDamage, baseline.environmentDamage);
+    const authored = resolve([condition(2.84, { duration: 1.4 })], {
+      rotation: [{ type: 'wait', durationMs: 2840 }, { type: 'combat-start' }, { type: 'wait', durationMs: 2000 }],
+      end: 4.84,
+      conditionTickOffsetMs: offset,
+      target: { conditions: { Bleeding: 1 } }
+    });
+    assert.equal(authored.firstHitTime, delayed.firstHitTime);
+    assert.equal(authored.conditionDamage, delayed.conditionDamage);
+    assert.equal(authored.environmentDamage, delayed.environmentDamage);
   }
 });
 

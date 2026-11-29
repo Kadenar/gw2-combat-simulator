@@ -45,6 +45,7 @@ export const THIEF_WEAPONS_AXE_SKILL_MECHANICS: Readonly<Record<number, SkillDef
   },
   [ID.SPINNING_AXE]: {
     name: 'Spinning Axe',
+    rotationInputId: ID.SPINNING_AXE_ID_71967,
     icon: 'https://render.guildwars2.com/file/A00600C596C0A71A3776DF1D9E2AC2BE5F2E1229/3256391.png',
     type: 'Weapon',
     weapon: 'Axe',

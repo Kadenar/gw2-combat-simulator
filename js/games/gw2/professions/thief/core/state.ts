@@ -66,8 +66,10 @@ export interface ThiefCoreState extends StealthState {
   infiltratorsSignetPassive: PeriodicTaskState;
   /** The instant a landed strike last broke stealth, claimable by one same-instant stealth attack. */
   strikeBrokeStealthAt: number | null;
-  /** The pending scepter continuation expiry; a newer chain step replaces it. */
-  scepterChainExpiresAt: number | null;
+  /** A committed axe or scepter step replaces the deadline for its own chain. */
+  autoattackChainDeadlines: Partial<Record<SkillId, number>>;
+  /** When the follow-up was cancelled. Volley can preserve it only as the next player cast at that same instant. */
+  cancelledAxeFollowupAt: number | null;
 }
 
 // Initialize bounded initiative and endurance plus complete stealth, venom,
@@ -114,7 +116,8 @@ export function createThiefCoreState(
 
     infiltratorsSignetPassive: createPeriodicTaskState(),
     strikeBrokeStealthAt: null,
-    scepterChainExpiresAt: null
+    autoattackChainDeadlines: {},
+    cancelledAxeFollowupAt: null
   };
 }
 

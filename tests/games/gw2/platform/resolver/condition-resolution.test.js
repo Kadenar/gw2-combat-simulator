@@ -621,7 +621,7 @@ test('environment scheduling preserves permanent status counts without duplicati
     conditionState: resolution.state
   };
 
-  resolution.initializeEnvironment(context);
+  resolution.initializeClock(context, 0);
 
   assert.equal(resolution.activeConditionStackCount(context, 'Bleeding', 1), 2);
   assert.equal(context.conditionState.size, 0);

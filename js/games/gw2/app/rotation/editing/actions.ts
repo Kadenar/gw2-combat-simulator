@@ -101,7 +101,7 @@ export function createRotationItem(
     defaultInterruptMs != null && options.interruptAfterMs == null ? defaultInterruptMs : options.interruptAfterMs;
   return {
     type: 'cast',
-    skillId: skill?.id ?? options.skillId ?? name,
+    skillId: skill?.rotationInputId ?? skill?.id ?? options.skillId ?? name,
     ...(options.offTarget === true ? { offTarget: true } : {}),
     ...(Number(options.impactDelayMs) > 0 ? { impactDelayMs: Number(options.impactDelayMs) } : {}),
     ...(options.concurrentOffsetMs == null ? {} : { concurrentOffsetMs: options.concurrentOffsetMs }),

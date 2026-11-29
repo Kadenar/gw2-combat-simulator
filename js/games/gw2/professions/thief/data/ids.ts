@@ -1,3 +1,6 @@
+/** EVTC buff gains and losses identify recorded Shadow Shroud transitions. */
+export const SHADOW_SHROUD_BUFF_ID = 63239;
+
 export const THIEF_SKILL_IDS = Object.freeze({
   // Canonical skill identities used by owner declarations.
   DOUBLE_STRIKE: 13004,

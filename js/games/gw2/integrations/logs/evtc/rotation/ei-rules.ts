@@ -4,6 +4,7 @@ import {
   MUSHROOM_KINGS_BLESSING_BUFF_ID,
   MUSHROOM_KINGS_BLESSING_SKILL_ID
 } from '#gw2/integrations/logs/shared/rotation/model.js';
+import { SHADOW_SHROUD_BUFF_ID } from '#gw2/professions/thief/data/ids.js';
 
 /** Explicit EI d7f186c instant finders; unsupported checker families are listed in the adapter README. */
 export interface EiInstantRule {
@@ -3275,7 +3276,7 @@ export const EI_INSTANT_RULES: readonly EiInstantRule[] = [
     profession: 'thief',
     specialization: 'specter',
     skillId: 63155,
-    signal: 63239,
+    signal: SHADOW_SHROUD_BUFF_ID,
     kind: 'buff-gain',
     rule: 'SpecterHelper.BuffGainCastFinder(EnterShadowShroud)',
     swapOffset: -1
@@ -3284,7 +3285,7 @@ export const EI_INSTANT_RULES: readonly EiInstantRule[] = [
     profession: 'thief',
     specialization: 'specter',
     skillId: 63251,
-    signal: 63239,
+    signal: SHADOW_SHROUD_BUFF_ID,
     kind: 'buff-loss',
     rule: 'SpecterHelper.BuffLossCastFinder(ExitShadowShroud)',
     swapOffset: -1

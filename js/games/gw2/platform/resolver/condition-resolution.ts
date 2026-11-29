@@ -58,7 +58,7 @@ export function createGw2ConditionResolution({
   let bufferWake: Gw2ResolverEvent | undefined;
   const offsetUs = normalizeConditionTickOffsetMs(config.conditionTickOffsetMs) * 1000;
   // One payout instant in microseconds. Payouts repeat every second from it. The provisional clock counts from
-  // rotation start, moved earlier by the configured offset, until an opening strike anchors it to first damage.
+  // the combat boundary, moved earlier by the configured offset, until an opening strike anchors it to first damage.
   let clockOriginUs = -offsetUs;
 
   // Scheduling and sampling share one phase, including provisional payouts before the first strike.
@@ -103,10 +103,11 @@ export function createGw2ConditionResolution({
   }
 
   /**
-   * Schedules permanent golem conditions as environment-owned full-second
-   * ticks without inserting duplicate stacks into player condition state.
+   * Start all owners on the same pull-relative schedule. Time spent preparing cannot shift the first payout.
    */
-  function initializeEnvironment(ctx: Gw2ResolverRuntime): void {
+  function initializeClock(ctx: Gw2ResolverRuntime, at: number): void {
+    clockOriginUs = timeKey(at) - offsetUs;
+
     // Authored squad DPS already includes all non-player damage, including their conditions.
     if (ctx.encounter) return;
 
@@ -121,9 +122,9 @@ export function createGw2ConditionResolution({
       });
     }
 
-    scheduleEnvironment(ctx, 0);
+    scheduleEnvironment(ctx, at);
 
-    if (environmentConditions.size) scheduleBuffer(ctx, 0);
+    if (environmentConditions.size) scheduleBuffer(ctx, at);
   }
 
   function scheduleEnvironment(ctx: Gw2ResolverRuntime, after: number): void {
@@ -724,7 +725,7 @@ export function createGw2ConditionResolution({
     handleConditionTick,
     handleConditionBuffer,
     startDamageClock,
-    initializeEnvironment,
+    initializeClock,
     handleEnvironmentConditionTick
   });
 }
@@ -812,7 +813,7 @@ export interface Gw2ConditionResolution {
   applyCondition(context: Gw2ResolverRuntime, event: SimulationEventBase): readonly Gw2ResolvedConditionApplication[];
   handleConditionTick(context: Gw2ResolverRuntime, event: Gw2ConditionWorkEvent): Gw2ConditionTickResult | null;
   handleConditionBuffer(context: Gw2ResolverRuntime, event: Gw2ResolverEvent): void;
-  initializeEnvironment(context: Gw2ResolverRuntime): void;
+  initializeClock(context: Gw2ResolverRuntime, at: number): void;
   startDamageClock(context: Gw2ResolverRuntime, source: 'strike' | 'condition'): void;
   handleEnvironmentConditionTick(context: Gw2ResolverRuntime, event: Gw2ResolverEvent): void;
 }

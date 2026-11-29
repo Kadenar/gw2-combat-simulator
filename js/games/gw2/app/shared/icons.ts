@@ -36,6 +36,8 @@ export const MODIFIER_EFFECT_ICONS: Readonly<Record<string, string>> = {
   Target: 'https://render.guildwars2.com/file/9352ED3244417304995F26CB01AE76BB7E547052/156661.png',
   // Barrier facts share the game's shield glyph, including minimum and maximum amounts.
   Barrier: 'https://render.guildwars2.com/file/357922487919E8E84B914EAC13D5796DDDC42D14/1770209.png',
+  // Stealth grants share the status icon across skill and trait tooltips.
+  Stealth: 'https://render.guildwars2.com/file/3BD4670638470439F3325B444FAF7D5FA620CCE5/62777.png',
   'Strike damage': 'https://render.guildwars2.com/file/61AA4919C4A7990903241B680A69530121E994C7/156657.png',
   Recharge: 'https://render.guildwars2.com/file/D767B963D120F077C3B163A05DC05A7317D7DB70/156651.png',
   // Skill recharge reductions and generic attribute bonuses use their dedicated in-game fact glyphs.

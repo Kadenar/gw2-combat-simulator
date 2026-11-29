@@ -13,7 +13,15 @@ export interface CombatEngagementQueries {
 
 /** One run owns boundary discovery, authored setup completion, and the exactly-once combat-start trigger. */
 export function createCombatEngagement(
-  { authoredMarkers = 0, inheritedStartTime }: { authoredMarkers?: number; inheritedStartTime?: number } = {},
+  {
+    authoredMarkers = 0,
+    inheritedStartTime,
+    onBoundaryDiscovered
+  }: {
+    authoredMarkers?: number;
+    inheritedStartTime?: number;
+    onBoundaryDiscovered?: (at: number) => void;
+  } = {},
   now: () => number = () => 0
 ) {
   if (authoredMarkers > 1 || (authoredMarkers > 0 && inheritedStartTime != null))
@@ -63,6 +71,8 @@ export function createCombatEngagement(
 
       startTime = gw2Time(at);
       boundaryPending = false;
+      // Initialize fight-relative schedules before eligible packets at the marker can resolve.
+      onBoundaryDiscovered?.(startTime);
     },
     consumeMarker(at: number) {
       startTime = gw2Time(at);

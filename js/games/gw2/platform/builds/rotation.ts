@@ -135,15 +135,18 @@ export function validateRotationCommand(
   return errors;
 }
 
-/** Lazily index names once per import; ID-only rotations skip it and duplicate labels still require explicit IDs. */
+/** A shared name is unambiguous when all matching casts come from the same rotation input. */
 function rotationNameResolver(catalog: CatalogLookup | null): (name: string) => SkillId | undefined {
   let names: Map<string, SkillId | null> | undefined;
 
   return (name) => {
     if (!names) {
       names = new Map();
-      for (const skill of catalog?.skillsById?.values() ?? [])
-        names.set(skill.name, names.has(skill.name) ? null : skill.id);
+      for (const skill of catalog?.skillsById?.values() ?? []) {
+        const inputId = skill.rotationInputId ?? skill.id;
+        const existing = names.get(skill.name);
+        names.set(skill.name, existing === undefined || existing === inputId ? inputId : null);
+      }
     }
 
     const id = names.get(name);
@@ -212,6 +215,7 @@ function normalizeRotationCommand(
 
   if (candidate.type === 'wait') return { type: 'wait', durationMs: Number(candidate.durationMs) };
 
+  // An explicit cast ID can request a particular chain step; only named inputs need catalog resolution.
   return {
     type: 'cast',
     skillId: candidate.skillId as SkillId,

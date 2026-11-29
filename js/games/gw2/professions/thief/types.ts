@@ -129,6 +129,8 @@ export interface ThiefSkill
   /** Spear stealth attack replacing the autoattack. */
   readonly spearStealthAttack?: boolean;
   readonly stealthAttack?: boolean;
+  /** Marks a Venomous Volley cast that interrupted the pending axe follow-up. */
+  readonly thiefPreservesAxeFollowup?: true;
   /** Steal variant selected by a trait. */
   readonly stealTraitSkill?: boolean;
   /** How Specter Steal variants share their recharge. */

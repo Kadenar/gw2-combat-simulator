@@ -140,16 +140,16 @@
         "label": "Power (Spear / Greatsword)",
         "build": "data/gw2/builds/mesmer/b-power-virtuoso-spear-greatsword.json",
         "rotation": "data/gw2/rotations/mesmer/r-power-virtuoso-spear-greatsword-bench.json",
-        "benchmarkDps": 42249,
+        "benchmarkDps": 42245,
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/mesmer/power-virtuoso-spear-greatsword",
         "upToDate": true,
         "benchmarkApm": 79,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 46323, "phase": 46323 },
-          "80-60": { "cumulative": 41605, "phase": 37761 },
-          "60-40": { "cumulative": 42289, "phase": 43736 },
-          "40-20": { "cumulative": 40619, "phase": 36261 },
-          "20-0": { "cumulative": 42249, "phase": 50404 }
+          "100-80": { "cumulative": 46298, "phase": 46298 },
+          "80-60": { "cumulative": 41594, "phase": 37761 },
+          "60-40": { "cumulative": 42282, "phase": 43736 },
+          "40-20": { "cumulative": 40614, "phase": 36261 },
+          "20-0": { "cumulative": 42245, "phase": 50404 }
         }
       },
       {

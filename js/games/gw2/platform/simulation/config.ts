@@ -13,7 +13,7 @@ import type { SimulationRandomnessConfig } from '#kernel/core/simulation-random.
 export interface Gw2Config {
   /**
    * Moves shared condition payouts earlier within each second, from 0 to 960 ms in 40 ms steps. A strike opener
-   * counts from first damage. A condition opener counts from rotation start.
+   * counts from first damage. A condition opener counts from Combat Start, or zero for unmarked rotations.
    */
   readonly conditionTickOffsetMs?: number;
   /** Active elite specialization, or "Core"; profession runtimes resolve their module set from it. */

@@ -380,7 +380,7 @@
     },
     {
       "type": "cast",
-      "skillId": 71854
+      "skillId": 71967
     },
     {
       "type": "cast",
@@ -388,7 +388,7 @@
     },
     {
       "type": "cast",
-      "skillId": 71854
+      "skillId": 71967
     },
     {
       "type": "cast",
@@ -396,7 +396,7 @@
     },
     {
       "type": "cast",
-      "skillId": 71854,
+      "skillId": 71967,
       "interruptAfterMs": 640
     },
     {
@@ -748,7 +748,7 @@
     },
     {
       "type": "cast",
-      "skillId": 71854
+      "skillId": 71967
     },
     {
       "type": "cast",
@@ -761,7 +761,7 @@
     },
     {
       "type": "cast",
-      "skillId": 71854
+      "skillId": 71967
     },
     {
       "type": "cast",
@@ -769,7 +769,7 @@
     },
     {
       "type": "cast",
-      "skillId": 71854,
+      "skillId": 71967,
       "interruptAfterMs": 680
     },
     {

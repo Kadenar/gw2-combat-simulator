@@ -65,6 +65,7 @@ export function resolvedTestHitDetails() {
 export function resolveTestGw2Events({
   events = [],
   endTime = 0,
+  rotation = [{ type: 'wait', durationMs: endTime * 1000 }],
   combatStartTime,
   warnings = [],
   profession,
@@ -97,7 +98,7 @@ export function resolveTestGw2Events({
       )
     }
   };
-  const execution = createCombatExecution(selected, [{ type: 'wait', durationMs: endTime * 1000 }]);
+  const execution = createCombatExecution(selected, rotation);
   return runRuntime({
     ...options,
     combatStartTime,

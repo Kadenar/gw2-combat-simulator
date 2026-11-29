@@ -56,7 +56,7 @@ test('ground axes accumulate per emitted projectile, cap at six, and expire inde
   const expired = simulate('Core', [
     { type: 'cast', skillId: 71967 },
     { type: 'wait', durationMs: 11000 },
-    { type: 'cast', skillId: ID.SPINNING_AXE },
+    { type: 'cast', skillId: ID.SPINNING_AXE_ID_71967 },
     { type: 'wait', durationMs: 1000 }
   ]);
   assert.equal(activeState(expired)['thief-spinning-axes'], '1/6');

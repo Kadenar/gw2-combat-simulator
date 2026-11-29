@@ -110,6 +110,8 @@ export interface Skill extends CatalogEntity, SharedNumericSkillFields {
   readonly slotSelectable?: boolean;
   /** Keeps a catalog record out of rotation planning and log reconstruction; only an owning mechanic invokes it. */
   readonly rotationInputExcluded?: boolean;
+  /** Rotation editors and log imports record this input when the live cast selects the concrete skill. */
+  readonly rotationInputId?: SkillId;
   /** False keeps this skill out of palette flip families, so it never shares a tile with a flip parent or child. */
   readonly paletteFlip?: boolean;
   /** Stable selectable skill resolved from a build-template palette ID. */
@@ -337,5 +339,5 @@ export interface CatalogEntity {
 
 export interface CatalogLookup {
   /** Command validation reads skill capabilities by canonical identity. */
-  readonly skillsById?: ReadonlyMap<SkillId, CatalogEntity>;
+  readonly skillsById?: ReadonlyMap<SkillId, CatalogEntity & Pick<Skill, 'rotationInputId'>>;
 }

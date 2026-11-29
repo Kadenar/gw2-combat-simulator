@@ -152,6 +152,15 @@ function autoattackChainAvailability(
   if (!chain || chain.matchesExpectedStep) return CAST_READY;
 
   const expected = catalog.skillsById.get(chain.expectedSkillId);
+
+  // Some weapons give consecutive attacks the same name. Identify the requested and available steps in that case.
+  if (expected?.name === skill.name) {
+    return denyCast(
+      'gw2.autoattack-chain',
+      `${skill.name} step ${skill.chainStep} is unavailable. Step ${expected.chainStep} is next.`
+    );
+  }
+
   return denyCast(
     'gw2.autoattack-chain',
     `${skill.name} is unavailable - cast ${expected?.name || 'the earlier chain skill'} first.`

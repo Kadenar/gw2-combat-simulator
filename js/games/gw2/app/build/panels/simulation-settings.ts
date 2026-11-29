@@ -53,7 +53,7 @@ export function mountSimulationSettings(app: ProfessionAppState, root: Document 
   <div class="condition-clock-description">
     <p>Moves the shared condition damage tick earlier within each one-second cycle. Player, summon, and permanent target conditions use the same clock.</p>
     <p>For a strike opener, 0 ms pays at 1000, 2000, 3000 ms after first damage. An offset of 320 ms pays at 680, 1680, 2680 ms.</p>
-    <p>When a condition tick is the first damage, the clock counts from rotation start. The offset then moves that first tick, and DPS start moves with it.</p>
+    <p>When a condition tick deals the first damage, the clock counts from Combat Start. Rotations without a marker count from zero. DPS starts on the first damaging tick.</p>
     <p>Application times and condition durations stay unchanged. Each tick pays the accumulated damage, including partial durations. Moving a tick across the end of a fight can change the reported DPS.</p>
     <p>Choose 0 to ${CONDITION_TICK_OFFSET_MAX_MS} ms in ${CONDITION_TICK_OFFSET_STEP_MS} ms steps.</p>
   </div>`;

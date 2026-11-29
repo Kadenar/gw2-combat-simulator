@@ -1,7 +1,7 @@
 /**
  * The shared condition clock pays once per second. An offset moves those payouts earlier within the second without
  * changing application lifetimes. A strike opener measures the offset from first damage. A condition opener keeps the
- * clock that paid it, so its offset counts from rotation start and DPS start moves with that first payout.
+ * clock that paid it, anchored to Combat Start or zero for an unmarked rotation.
  */
 export const CONDITION_TICK_OFFSET_STEP_MS = 40;
 

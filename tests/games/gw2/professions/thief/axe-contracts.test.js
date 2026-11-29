@@ -3,6 +3,7 @@ import test from 'node:test';
 
 import { resourceDisplayViews } from '#gw2/app/rotation/palette/resource-view.js';
 import { baseAttributeInputs } from '#gw2/platform/attributes/inputs.js';
+import { normalizeRotation } from '#gw2/platform/builds/rotation.js';
 import { normalizeTransitionDelays } from '#gw2/platform/execution/transition-lockouts.js';
 import { PROFESSION_STATE_IDS as STATE } from '#gw2/professions/state-ids.js';
 import { thiefAppAdapter } from '#gw2/professions/thief/app/app-definition.js';
@@ -16,14 +17,37 @@ const axeConfig = { primaryWeapon: 'Axe', secondaryWeapon: 'Pistol' };
 const returned = (result, type) =>
   result.events.filter((event) => event.type === type && event.metadata?.recallSkillId);
 
-// Axe follows the shared chain contract: alternate on success and reset when another strike skill interrupts it.
-test('Spinning Axe alternates and uses normal autoattack chain resets', () => {
+// Volley resets an ordinary opener but can cut off a follow-up without spending it.
+test('Spinning Axe distinguishes a Volley cancel from a completed opener and a long idle', () => {
   const opener = ID.SPINNING_AXE_ID_71967;
   const followup = ID.SPINNING_AXE;
   for (const [rotation, next] of [
     [[opener], followup],
     [[opener, followup], opener],
-    [[opener, ID.VENOMOUS_VOLLEY], opener],
+    [[opener, ID.VENOMOUS_VOLLEY, opener], followup],
+    [[opener, { type: 'cast', skillId: followup, interruptAfterMs: 40 }, ID.VENOMOUS_VOLLEY, followup], opener],
+    [[opener, { type: 'cast', skillId: followup, interruptAfterMs: 40 }, ID.STEAL, ID.VENOMOUS_VOLLEY], opener],
+    [
+      [
+        opener,
+        { type: 'cast', skillId: followup, interruptAfterMs: 40 },
+        ID.VENOMOUS_VOLLEY,
+        { type: 'cast', skillId: ID.STEAL, concurrentOffsetMs: 80 }
+      ],
+      followup
+    ],
+    [
+      [
+        opener,
+        { type: 'cast', skillId: followup, interruptAfterMs: 40 },
+        { type: 'wait', durationMs: 200 },
+        ID.VENOMOUS_VOLLEY,
+        opener
+      ],
+      followup
+    ],
+    [[opener, { type: 'wait', durationMs: 4000 }, opener], followup],
+    [[opener, { type: 'wait', durationMs: 640 }, opener], opener],
     [[opener, ID.STEAL], followup],
     [[opener, { type: 'cast', skillId: followup, interruptAfterMs: 1 }], followup]
   ]) {
@@ -31,6 +55,51 @@ test('Spinning Axe alternates and uses normal autoattack chain resets', () => {
     assert.deepEqual(result.warnings, []);
     assert.equal(result.planningState.profession[STATE.AUTOATTACK_CHAINS][opener] ?? opener, next);
   }
+});
+
+// The next press can use the follow-up until two seconds after the opener's impact, including travel delay.
+test('Spinning Axe expires at the impact-based deadline', () => {
+  const opener = ID.SPINNING_AXE_ID_71967;
+  for (const impactDelayMs of [0, 400]) {
+    const cast = { type: 'cast', skillId: opener, impactDelayMs };
+    const baseline = runThief([cast, { type: 'wait', durationMs: 1000 }], axeConfig);
+    const impact = baseline.resolvedEvents.find((event) => event.type === 'damage' && event.skillId === opener);
+    const waitToExpiry = Math.round(impact.at * 1000) + 2000 - baseline.steps[0].end;
+
+    for (const [durationMs, expected] of [
+      [waitToExpiry - 40, ID.SPINNING_AXE],
+      [waitToExpiry, opener]
+    ]) {
+      const result = runThief([cast, { type: 'wait', durationMs }, opener], axeConfig);
+      assert.deepEqual(result.warnings, []);
+      assert.equal(result.steps.at(-1).skillId, expected);
+    }
+  }
+});
+
+// Removing an earlier throw changes which step executes for each remaining input.
+test('editing a Spinning Axe rotation selects each throw from the live chain', () => {
+  const opener = ID.SPINNING_AXE_ID_71967;
+  const followup = ID.SPINNING_AXE;
+  const rotation = normalizeRotation(
+    [opener, { type: 'cast', skillId: opener, offTarget: true }, 'Spinning Axe', opener],
+    thiefAppAdapter.profession.catalog,
+    { strict: true }
+  );
+  assert.deepEqual(
+    rotation.map((cast) => cast.skillId),
+    Array(4).fill(opener)
+  );
+  assert.equal(rotation[1].offTarget, true);
+  const edited = runThief(rotation.slice(1), axeConfig);
+  assert.deepEqual(edited.warnings, []);
+  assert.deepEqual(
+    edited.steps.map((step) => step.skillId),
+    [opener, followup, opener]
+  );
+  const explicit = normalizeRotation([{ type: 'cast', skillId: followup }], thiefAppAdapter.profession.catalog);
+  assert.equal(explicit[0].skillId, followup);
+  assert.equal(runThief(explicit, axeConfig).warnings.length, 1);
 });
 
 // Revealed Training excludes the initial stealth attack, but includes its later return only while Revealed lasts.

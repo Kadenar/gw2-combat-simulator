@@ -11,6 +11,11 @@ import { SHARED_SKILL_IDS } from '#gw2/platform/skills/shared-actions.js';
 import { thiefBuffPolicies, thiefEffectStates } from '#gw2/professions/thief/core/effect-state.js';
 import type { ThiefRuntime } from '#gw2/professions/thief/core/events.js';
 import { deferThiefCompletion } from '#gw2/professions/thief/core/events.js';
+import {
+  expireThiefAutoattackChain,
+  THIEF_CHAIN_EXPIRY,
+  transitionThiefAutoattackChain
+} from '#gw2/professions/thief/core/mechanics/autoattack-chains.js';
 import { thiefAxeLifecycle } from '#gw2/professions/thief/core/mechanics/axes.js';
 import { landedChannelRefundLifecycle } from '#gw2/professions/thief/core/mechanics/channel-refund.js';
 import { modifyThiefLifeSiphon } from '#gw2/professions/thief/core/mechanics/life-siphon.js';
@@ -22,11 +27,6 @@ import {
   thiefInitiative,
   thiefInitiativeCost
 } from '#gw2/professions/thief/core/mechanics/resources.js';
-import {
-  expireThiefScepterChain,
-  THIEF_SCEPTER_CHAIN_EXPIRY,
-  transitionThiefScepterChain
-} from '#gw2/professions/thief/core/mechanics/scepter.js';
 import { activateAssassinsSignet } from '#gw2/professions/thief/core/mechanics/signets.js';
 import {
   applyFallingSpiderBonus,
@@ -183,7 +183,7 @@ const coreLifecycle: RuntimeHooks<ThiefRuntimeState, ThiefSkill> = {
       movementSkill: Boolean(cast.skill.movementSkill)
     });
   },
-  onAutoattackChainTransition: transitionThiefScepterChain,
+  onAutoattackChainTransition: transitionThiefAutoattackChain,
   reactions: {
     'damage.resolving'(runtime, event) {
       return modifyThiefLifeSiphon(runtime, event);
@@ -203,7 +203,7 @@ const coreLifecycle: RuntimeHooks<ThiefRuntimeState, ThiefSkill> = {
     [THIEF_CORE_COMPLETE](runtime, data) {
       completeThiefCast(runtime, data as ThiefCastCompletion);
     },
-    [THIEF_SCEPTER_CHAIN_EXPIRY]: expireThiefScepterChain
+    [THIEF_CHAIN_EXPIRY]: expireThiefAutoattackChain
   }
 };
 

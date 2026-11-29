@@ -2,8 +2,10 @@
 import { gw2Time } from '#gw2/platform/combat/clock.js';
 import { ACTOR, CONDITION, WEAPON } from '#gw2/platform/constants.js';
 import type { ActionContext } from '#gw2/platform/effects/actions.js';
+import type { AutoattackChainOverride } from '#gw2/platform/execution/autoattack-chains.js';
 import type { RuntimeCast } from '#gw2/platform/execution/cast-contracts.js';
 import type { RuntimeHooks } from '#gw2/platform/profession-definition/runtime-hooks.js';
+import { requireSkill } from '#gw2/platform/skills/balance-profiles.js';
 import type { SkillId } from '#gw2/platform/skills/types.js';
 import { buildThiefCondition } from '#gw2/professions/thief/core/events.js';
 import type { ThiefRuntime } from '#gw2/professions/thief/core/events.js';
@@ -16,6 +18,16 @@ const THIEF_AXE_LAND = 'thief.axe-land';
 const ASSAULT_SELECTION_MS = 440;
 const ASSAULT_HIT_FROM_START = { salvo: 0.48, volley: 0.96, spinning: 0.96 };
 const RECALL_HIT_FROM_RELEASE = { salvo: 0.04, volley: 0.48, spinning: 0.52 };
+
+// Only the Volley selected at the cancelled follow-up's end keeps that throw available.
+export const thiefVolleyChainOverride = {
+  id: 'thief.volley-preserves-spinning-axe',
+  chainRootIds: [ID.SPINNING_AXE_ID_71967],
+  interruptingSkillIds: [ID.VENOMOUS_VOLLEY],
+  when: ({ interruptingSkill }: { interruptingSkill: ThiefSkill }) =>
+    interruptingSkill.thiefPreservesAxeFollowup === true,
+  decision: 'preserve'
+} satisfies AutoattackChainOverride;
 
 /** Committed throws create axes even off target or before combat; damage eligibility does not own the projectile pool. */
 function grantThiefGroundAxe(runtime: ThiefRuntime, context: ActionContext<ThiefSkill>): void {
@@ -179,6 +191,21 @@ function recallThiefAxes(runtime: ThiefRuntime, cast: RuntimeCast<ThiefSkill>): 
 
 /** Register the whole axe lifecycle so callers cannot omit landing, recall, or combat-entry expiry. */
 export const thiefAxeLifecycle = {
+  // Each press of axe 1 throws the live chain step, including after an earlier input is deleted or cancelled.
+  resolveCastSkill(runtime, skill): ThiefSkill {
+    if (skill.id === ID.VENOMOUS_VOLLEY && runtime.profession.core.cancelledAxeFollowupAt === runtime.time)
+      return { ...skill, thiefPreservesAxeFollowup: true };
+
+    if (skill.id !== ID.SPINNING_AXE_ID_71967) return skill;
+
+    return requireSkill(runtime.helpers, runtime.autoattackController.read(skill.id));
+  },
+  onCastCancel(runtime, cast) {
+    if (cast.skill.id === ID.SPINNING_AXE) runtime.profession.core.cancelledAxeFollowupAt = cast.effectiveEnd;
+  },
+  onCastStart(runtime, cast) {
+    if (!cast.skill.independentCast) runtime.profession.core.cancelledAxeFollowupAt = null;
+  },
   sideEffectHandlers: {
     'thief.ground-axe': grantThiefGroundAxe,
     'thief.recall-axes': scheduleThiefAxeRecall
