@@ -1,11 +1,13 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
+import { calculateAttributePreview } from '#gw2/app/build/attribute-preview-calculation.js';
 import {
   createOptimizerResultGroups,
   optimizerEquipmentIdentity,
   retainOptimizerGroup
 } from '#gw2/app/optimizer/gear/candidate-results.js';
+import { loadOptimizerContext } from '#gw2/app/optimizer/gear/context.js';
 import { createFastOptimizer } from '#gw2/app/optimizer/gear/fast-search.js';
 import { GearOptimizerRunner } from '#gw2/app/optimizer/gear/runner.js';
 import {
@@ -1125,7 +1127,6 @@ test('requirements use inclusive finalized stats and reject before simulation co
     .attributes(app.attributeWeaponSet === 2 ? 2 : 1);
   const toughness = app.attributeData.attributes.Toughness.final;
   const vitality = app.attributeData.attributes.Vitality.final;
-  const critChance = app.attributeData.attributes['Critical Chance'].final;
   const boon = app.attributeData.attributes['Boon Duration'].final;
   const quickness = boon + 30;
   const inclusive = request(
@@ -1133,7 +1134,6 @@ test('requirements use inclusive finalized stats and reject before simulation co
       minToughness: toughness,
       maxToughness: toughness,
       minVitality: vitality,
-      minCritChancePercent: critChance,
       minBoonDurationPercent: boon,
       minQuicknessDurationPercent: quickness
     },
@@ -1157,7 +1157,6 @@ test('requirements use inclusive finalized stats and reject before simulation co
     { minToughness: toughness + 1 },
     { maxToughness: toughness - 1 },
     { minVitality: vitality + 1 },
-    { minCritChancePercent: critChance + 0.01 },
     { minBoonDurationPercent: boon + 0.01 },
     { minQuicknessDurationPercent: quickness + 0.01 }
   ]) {
@@ -1171,57 +1170,80 @@ test('requirements use inclusive finalized stats and reject before simulation co
   }
 });
 
-// Crit requirements use each set's finalized stats and reject before preparing combat.
-test('minimum crit chance checks alternate sigils even when the starting set qualifies', () => {
-  const initial = request(
-    {},
-    {
-      weapons: ['Axe', 'Axe'],
-      alternateWeapons: ['Axe', 'Axe'],
-      startingWeaponSet: 1,
+// Opening Strike is spent on one hit. A build's minimum should match its sustained player attribute on both sets.
+test('crit minimum includes equality and excludes opening hits, missing boons and weaker alternate sigils', async () => {
+  const ranger = await loadOptimizerContext('ranger');
+  const build = ranger.toApplicationBuild(ranger.profession.createBuildDefaults());
+  build.specializations = [
+    { name: 'Marksmanship', traits: '3-1-1' },
+    { name: 'Wilderness Survival', traits: '1-1-1' },
+    { name: 'Soulbeast', traits: '2-2-3' }
+  ];
+  build.weapons = ['Longbow', ''];
+  build.alternateWeapons = ['Axe', 'Axe'];
+  build.gear = Object.fromEntries(Object.keys(build.gear).map((slot) => [slot, 'Valkyrie']));
+  build.alternateWeaponPrefixes = [build.gear.Weapon1, build.gear.Weapon2];
+  build.weaponSigils = [
+    ['Force', 'Accuracy'],
+    ['Force', 'Accuracy']
+  ];
+  build.relic = 'Mistburn';
+  const patch = ranger.profession.resolvePatch({ id: 'current' });
+  const context = ranger.createBuildContext({
+    build,
+    patch,
+    transitionDelays: normalizeTransitionDelays(),
+    conditionTickOffsetMs: 0
+  });
+  const app = { build, patch, adapter: ranger, profession: ranger.profession, activeCatalog: patch.catalog };
+  const chance = Math.min(
+    ...[1, 2].map(
+      (set) =>
+        calculateAttributePreview(
+          { ...app, attributeWeaponSet: set, attributeData: context.attributes(set) },
+          { ...build.assumptions, beastmode: 1 }
+        ).attributes['Critical Chance'].final
+    )
+  );
+  assert.ok(chance > 0 && chance < 100);
+  const captured = captureGearOptimizerRequest(
+    { ...app, contentId: ranger.id, analysis: { state: { buildRevision: 0 } } },
+    { minCritChancePercent: chance }
+  );
+  // Gear checks use only the saved build, even when the panel defines extra controls or preparation.
+  const optimizer = {
+    ...ranger,
+    profession: {
+      ...ranger.profession,
+      ui: {
+        ...ranger.profession.ui,
+        previewControls: () => assert.fail('Gear checks must not read panel defaults'),
+        prepareAttributePreview: () => assert.fail('Gear checks must not apply panel overrides')
+      }
+    }
+  };
+  function qualifies(candidate = captured.build, minimum = chance) {
+    const space = createOptimizerSpace(
+      { ...captured, build: candidate, selections: { minCritChancePercent: minimum } },
+      optimizer
+    );
+    return createOptimizerEvaluator(space, optimizer).prepare(candidate, true) !== null;
+  }
+
+  assert.ok(qualifies());
+  assert.equal(qualifies(captured.build, chance + 0.001), false);
+  assert.equal(qualifies({ ...captured.build, assumptions: { ...build.assumptions, fury: false } }), false);
+  assert.equal(qualifies({ ...captured.build, relic: '' }), false);
+  assert.equal(
+    qualifies({
+      ...captured.build,
       weaponSigils: [
         ['Force', 'Accuracy'],
         ['Force', 'Impact']
       ]
-    }
+    }),
+    false
   );
-  const context = adapter.createBuildContext({
-    build: initial.build,
-    patch: adapter.profession.resolvePatch(initial.patch),
-    transitionDelays: normalizeTransitionDelays()
-  });
-  const minCritChancePercent = context.attributes(1).attributes['Critical Chance'].final;
-  assert.ok(context.attributes(2).attributes['Critical Chance'].final < minCritChancePercent);
-  const captured = { ...initial, selections: { minCritChancePercent } };
-  const rejectingAdapter = {
-    ...adapter,
-    createBuildContext(input) {
-      return {
-        ...adapter.createBuildContext(input),
-        simulationConfig() {
-          assert.fail('Rejected crit chance must not prepare combat');
-        }
-      };
-    }
-  };
-  assert.equal(
-    createOptimizerEvaluator(createOptimizerSpace(captured, rejectingAdapter), rejectingAdapter).prepare(
-      captured.build,
-      true
-    ),
-    null
-  );
-  const allowed = {
-    ...captured,
-    build: {
-      ...captured.build,
-      weaponSigils: [
-        ['Force', 'Accuracy'],
-        ['Force', 'Accuracy']
-      ]
-    }
-  };
-  assert.ok(createOptimizerEvaluator(createOptimizerSpace(allowed, adapter), adapter).prepare(allowed.build, true));
 });
 
 // Every search must discard low-crit gear before retaining winners or display groups.
@@ -1231,6 +1253,8 @@ test('minimum crit chance filters ordinary, exact, and fast search results', () 
     {
       weapons: ['Axe', 'Axe'],
       alternateWeapons: ['', ''],
+      assumptions: { ...request().build.assumptions, fury: false },
+      relic: '',
       weaponSigils: [
         ['Force', 'Accuracy'],
         ['Force', 'Accuracy']

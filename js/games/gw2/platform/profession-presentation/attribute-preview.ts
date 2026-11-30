@@ -49,15 +49,18 @@ export interface ProfessionAttributePreviewInput extends ProfessionAttributePrev
   readonly values: Readonly<AttributePreviewValues>;
 }
 
-/** Only detached query inputs may be mutated here; no saved build or live simulation state is supplied. */
-export interface ProfessionAttributePreviewPreparation extends ProfessionAttributePreviewInput {
-  /** Sample instant for held equipment and other time-dependent attribute inputs. */
-  readonly time: number;
+/** Adjust detached starting state for a sustained attribute shared by the panel and gear requirements. */
+export interface ProfessionAttributeSamplePreparation {
   readonly config: Gw2Config;
   readonly professionState: unknown;
-  readonly events: SimulationEvent[];
-  /** Author one detached buff event; application stores are derived after all preview preparation completes. */
   readonly addBuff: (kind: string, stacks: number, name: string) => void;
+}
+
+/** Only the attribute panel applies control values to its detached sample. */
+export interface ProfessionAttributePreviewPreparation
+  extends ProfessionAttributePreviewInput, ProfessionAttributeSamplePreparation {
+  readonly time: number;
+  readonly events: SimulationEvent[];
   /** Suppress a selected skill's ready-state passive without removing it from the detached loadout. */
   readonly setSkillOnCooldown: (skillId: SkillId) => void;
   readonly targetConditions: Record<string, number>;

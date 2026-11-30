@@ -1,3 +1,4 @@
+import { samplePlayerAttributes } from '#gw2/app/build/attribute-sample.js';
 import { optimizerEffectiveDps } from '#gw2/app/optimizer/gear/checkpoints.js';
 import type { OptimizerContext } from '#gw2/app/optimizer/gear/context.js';
 import { normalizeSimulationSettings } from '#gw2/app/simulation/settings.js';
@@ -46,13 +47,17 @@ export const OPTIMIZER_OVERCAP_REQUIREMENTS = {
   minAlacrityOvercapPercent: 'Minimum alacrity overcap (%)'
 } as const;
 
-// Keep related bounds together in the requirements form.
-export const OPTIMIZER_REQUIREMENTS = {
+// These limits can reject a candidate before its combat configuration is needed.
+const OPTIMIZER_ATTRIBUTE_REQUIREMENTS = {
   minToughness: 'Minimum toughness',
   maxToughness: 'Maximum toughness',
   minBoonDurationPercent: 'Minimum boon duration (%)',
   minQuicknessDurationPercent: 'Minimum quickness duration (%)',
-  minVitality: 'Minimum vitality',
+  minVitality: 'Minimum vitality'
+} as const;
+
+export const OPTIMIZER_REQUIREMENTS = {
+  ...OPTIMIZER_ATTRIBUTE_REQUIREMENTS,
   minCritChancePercent: 'Minimum crit chance (%)',
   ...OPTIMIZER_OVERCAP_REQUIREMENTS
 } as const;
@@ -467,10 +472,9 @@ export function createOptimizerEvaluator(space: OptimizerSpace, adapter: Optimiz
   const patch = adapter.profession.resolvePatch(request.patch);
   const settings = normalizeSimulationSettings(request.simulationSettings);
   const limits = request.selections;
-  const hasRequirements = Object.keys(OPTIMIZER_REQUIREMENTS).some(
-    (key) =>
-      !(key in OPTIMIZER_OVERCAP_REQUIREMENTS) && limits[key as keyof typeof OPTIMIZER_REQUIREMENTS] !== undefined
-  );
+  const hasAttributeLimits = (
+    Object.keys(OPTIMIZER_ATTRIBUTE_REQUIREMENTS) as (keyof typeof OPTIMIZER_ATTRIBUTE_REQUIREMENTS)[]
+  ).some((key) => limits[key] !== undefined);
   function prepare(equipment: OptimizerEquipment): Gw2Config;
   function prepare(equipment: OptimizerEquipment, enforceRequirements: true): Gw2Config | null;
   function prepare(equipment: OptimizerEquipment, enforceRequirements = false): Gw2Config | null {
@@ -486,14 +490,11 @@ export function createOptimizerEvaluator(space: OptimizerSpace, adapter: Optimiz
     }
 
     // Each candidate borrows the captured build and computes only the sets required before rejection.
-    const context = adapter.createBuildContext({
-      build: { ...request.build, ...equipment },
-      patch,
-      ...settings
-    });
+    const build = { ...request.build, ...equipment };
+    const context = adapter.createBuildContext({ build, patch, ...settings });
 
     // Reject candidates using finalized build attributes on every usable set before creating a combat simulation.
-    if (enforceRequirements && hasRequirements) {
+    if (enforceRequirements && hasAttributeLimits) {
       for (const set of weaponSets) {
         const attributes = context.attributes(set === 0 ? 1 : 2).attributes;
         const toughness = attributes.Toughness.final;
@@ -504,9 +505,6 @@ export function createOptimizerEvaluator(space: OptimizerSpace, adapter: Optimiz
           (limits.minToughness !== undefined && toughness < limits.minToughness) ||
           (limits.maxToughness !== undefined && toughness > limits.maxToughness) ||
           (limits.minVitality !== undefined && attributes.Vitality.final < limits.minVitality) ||
-          // Use finalized crit chance so precision, traits, and sigils all contribute to the minimum.
-          (limits.minCritChancePercent !== undefined &&
-            Math.min(100, attributes['Critical Chance'].final) < limits.minCritChancePercent) ||
           (limits.minBoonDurationPercent !== undefined &&
             Math.min(100, boonDuration) < limits.minBoonDurationPercent) ||
           (limits.minQuicknessDurationPercent !== undefined &&
@@ -517,6 +515,19 @@ export function createOptimizerEvaluator(space: OptimizerSpace, adapter: Optimiz
     }
 
     const config = context.simulationConfig();
+
+    if (enforceRequirements && limits.minCritChancePercent !== undefined) {
+      // Sample sustained crit at the start of combat. Starting resources and configured boons count.
+      // The rotation has not run, so a later Fury grant cannot qualify the gear.
+      for (const set of weaponSets) {
+        const weaponSet = set === 0 ? 1 : 2;
+        const { critical } = samplePlayerAttributes(adapter.profession, { ...config, startingWeaponSet: weaponSet });
+
+        // Equal percentages can differ by a few floating-point bits after combat adds its fractional bonuses.
+        if (critical.chance + Number.EPSILON < limits.minCritChancePercent / 100) return null;
+      }
+    }
+
     return {
       ...config,
       randomness: { ...config.randomness, mode: SIMULATION_RANDOMNESS_MODES.DETERMINISTIC }

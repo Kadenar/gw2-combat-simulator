@@ -5,7 +5,7 @@ import type { SimulationEvent } from '#gw2/platform/events/events.js';
 import { readProfessionCoreState } from '#gw2/platform/profession-definition/state.js';
 import type {
   ProfessionAttributePreviewContext,
-  ProfessionAttributePreviewPreparation
+  ProfessionAttributeSamplePreparation
 } from '#gw2/platform/profession-presentation/attribute-preview.js';
 import { uiSpecialization } from '#gw2/platform/profession-presentation/compose.js';
 import type {
@@ -195,14 +195,14 @@ export function bindRangerCoreUi(catalog: Readonly<CanonicalCatalog<RangerSkill>
       preview.passives(ID.SIGNET_OF_THE_WILD);
       return preview.controls;
     },
-    /** Seed only the detached attribute query; combat state and saved builds remain untouched. */
-    prepareAttributePreview(context: ProfessionAttributePreviewPreparation) {
+    /** Sample sustained flanking bonuses after the opener has been spent. */
+    prepareAttributeSample(context: ProfessionAttributeSamplePreparation) {
       // Opening Strike is a single-hit bonus, so it does not belong in persistent attribute previews.
       const { player } = readProfessionCoreState<RangerCoreState>(context.professionState);
 
       if (player) player.openingStrikeReady = false;
 
-      // The isolated flanking preview represents an already active Hunter's Tactics window.
+      // A defiant target sustains the Hunter's Tactics window.
       if (context.config.target?.defiant) context.addBuff('hunters-tactics', 1, "Hunter's Tactics");
     },
 

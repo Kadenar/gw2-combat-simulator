@@ -293,6 +293,11 @@ export function createProfessionFamilyUi(
     ),
     slotLoadout: loadoutOwners[0]?.slotLoadout ?? null,
 
+    // Apply sustained-state rules to both samples before the attribute panel adds its control values.
+    prepareAttributeSample(context) {
+      const selected = active(context);
+      for (const slice of [...selected.slices, family]) slice.prepareAttributeSample?.(selected.context);
+    },
     // Prepare only Core, the active elite, and family preview state, in the same order as their controls.
     prepareAttributePreview(context) {
       const selected = active(context);

@@ -9,7 +9,8 @@ import type { ProfessionConfig } from '#gw2/platform/profession-definition/types
 import type {
   PreviewControl,
   ProfessionAttributePreviewContext,
-  ProfessionAttributePreviewPreparation
+  ProfessionAttributePreviewPreparation,
+  ProfessionAttributeSamplePreparation
 } from '#gw2/platform/profession-presentation/attribute-preview.js';
 import type { ProfessionCastEditor } from '#gw2/platform/profession-presentation/cast-editor.js';
 import type {
@@ -414,6 +415,7 @@ export type ProfessionUiCallbackContext<TProfessionState = unknown> = Profession
 export interface ProfessionUiContract<TProfessionState = unknown, TSkill extends Skill = Skill> {
   /** Conditional inputs for both isolated previews; each control's scope selects its panels. */
   readonly previewControls: (context: ProfessionAttributePreviewContext) => PreviewControl[];
+  readonly prepareAttributeSample: (context: ProfessionAttributeSamplePreparation) => void;
   readonly prepareAttributePreview: (context: ProfessionAttributePreviewPreparation) => void;
   /** Mechanic groups for the skill damage preview; weapons and slot skills are grouped by the platform. */
   readonly skillDamageGroups: (context: SkillDamagePreviewContext) => SkillDamageGroup[];
