@@ -112,7 +112,7 @@ const FOOD_CATALOG = {
     'Meaty Rice Bowl': {
       isConverted: true,
       stats: { 'Condition Damage': 70 },
-      durations: { 'Bleeding Duration': 15 }
+      durations: { 'Confusion Duration': 15 }
     },
     'Plate of Kimchi Pancakes': {
       isConverted: true,
