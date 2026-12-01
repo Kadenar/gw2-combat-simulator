@@ -69,20 +69,22 @@ const bandTogetherTooltip: DescribeSimulationTooltip = (balanceContext, entity) 
   };
 };
 
-// Show the Might granted by one active Fervor stack using the build's selected trait.
+// Both cards read Might per Fervor stack from Heroic Command's selected boon effect.
+function heroicCommandMightFacts(effects: readonly SkillEffect[], legacy: boolean) {
+  return simulationEffectFacts(
+    effects
+      .filter((effect) => effect.name === (legacy ? 'lasting-legacy-might' : BOON.MIGHT))
+      .map((effect) => ({ ...effect, name: undefined }))
+  ).facts.map((fact) => ({
+    ...fact,
+    name: 'Might per Fervor stack',
+    detail: `${fact.stacks} ${fact.stacks === 1 ? 'stack' : 'stacks'} for ${fact.detail}`,
+    stacks: undefined
+  }));
+}
+
 const heroicCommandTooltip: DescribeSimulationTooltip = (context, entity, _spec, build) => {
   const effects = context.catalog.skillsById.get(entity.id)!.effects ?? [];
-  const mightFacts = (legacy: boolean) =>
-    simulationEffectFacts(
-      effects
-        .filter((effect) => effect.name === (legacy ? 'lasting-legacy-might' : BOON.MIGHT))
-        .map((effect) => ({ ...effect, name: undefined }))
-    ).facts.map((fact) => ({
-      ...fact,
-      name: 'Might per Fervor stack',
-      detail: `${fact.stacks} ${fact.stacks === 1 ? 'stack' : 'stacks'} for ${fact.detail}`,
-      stacks: undefined
-    }));
   const description = "Refresh your active stacks of Kalla's Fervor. Each stack grants Might to your party.";
 
   if (!build)
@@ -90,15 +92,36 @@ const heroicCommandTooltip: DescribeSimulationTooltip = (context, entity, _spec,
       description,
       facts: [],
       factTabs: [
-        { label: 'Base', facts: mightFacts(false) },
-        { label: 'Lasting Legacy', facts: mightFacts(true) }
+        { label: 'Base', facts: heroicCommandMightFacts(effects, false) },
+        { label: 'Lasting Legacy', facts: heroicCommandMightFacts(effects, true) }
       ]
     };
 
   const legacy = selectedTraits(context.catalog, build.specializations).some(
     (trait) => trait.id === TRAIT.LASTING_LEGACY
   );
-  return { description, facts: mightFacts(legacy) };
+  return { description, facts: heroicCommandMightFacts(effects, legacy) };
+};
+
+// Pair each Fervor bonus with its value at the stack cap so players can compare damage types.
+const lastingLegacyTooltip: DescribeSimulationTooltip = (context, trait) => {
+  const profile = tooltipProfile(context, trait.id);
+  const cap = tooltipNumber(profile, 'maximumStacks');
+  const damageFact = (name: string, field: string) => {
+    const rate = tooltipNumber(profile, field);
+    return { name, detail: `${tooltipPercent(rate)} per stack (${tooltipPercent(rate * cap)} at ${cap} stacks)` };
+  };
+  return {
+    description:
+      "Each stack of Kalla's Fervor lasts longer and grants more damage. Heroic Command grants your party more Might per stack.",
+    facts: [
+      ...simulationEffectFacts(profile.effects).facts,
+      damageFact('Strike damage', 'damageIncreasePerStack'),
+      damageFact('Condition damage', 'conditionDamageIncreasePerStack'),
+      damageFact('Life-siphon damage', 'lifeSiphonDamagePerStack'),
+      ...heroicCommandMightFacts(context.catalog.skillsById.get(ID.HEROIC_COMMAND)!.effects ?? [], true)
+    ]
+  };
 };
 
 // Express each boon as a pulse count and duration, keeping the selected patch's recipient limit.
@@ -231,22 +254,7 @@ export const renegadeTooltips = {
       ['rechargeMultiplier', 'Empowered summon recharge duration', tooltipFactorChange]
     ]),
     [TRAIT.VINDICATION]: traitTooltip("Citadel Bombardment's first impact dazes the target."),
-    [TRAIT.LASTING_LEGACY]: traitTooltip(
-      "Kalla's Fervor lasts longer and grants stronger damage bonuses. Heroic Command grants additional might per Fervor stack.",
-      [
-        maximumBonusFact('damageIncreasePerStack', 'maximumStacks', 'Maximum strike damage bonus'),
-        maximumBonusFact('conditionDamageIncreasePerStack', 'maximumStacks', 'Maximum condition damage bonus'),
-        maximumBonusFact('lifeSiphonDamagePerStack', 'maximumStacks', 'Maximum life-siphon damage bonus'),
-        fromProfile(TRAIT.LASTING_LEGACY, 'damageIncreasePerStack', 'Strike damage per stack', tooltipPercent),
-        fromProfile(
-          TRAIT.LASTING_LEGACY,
-          'conditionDamageIncreasePerStack',
-          'Condition damage per stack',
-          tooltipPercent
-        ),
-        ['lifeSiphonDamagePerStack', 'Life-siphon damage per stack', tooltipPercent]
-      ]
-    ),
+    [TRAIT.LASTING_LEGACY]: lastingLegacyTooltip,
     [TRAIT.RIGHTEOUS_REBEL]: traitTooltip(
       'Orders from Above pulses Alacrity more times. With Bold Reversal, it also pulses Protection.',
       (context) =>
