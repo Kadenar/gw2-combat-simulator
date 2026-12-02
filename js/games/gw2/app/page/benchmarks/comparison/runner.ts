@@ -1,5 +1,8 @@
-import { comparisonKey, type ComparisonResult } from '#gw2/app/page/benchmarks/comparison/model.js';
-import type { Benchmark } from '#gw2/app/page/benchmarks/model.js';
+import {
+  comparisonKey,
+  type ComparisonBuild,
+  type ComparisonResult
+} from '#gw2/app/page/benchmarks/comparison/model.js';
 
 export interface ComparisonEntry {
   status: 'queued' | 'running' | 'complete' | 'error';
@@ -8,7 +11,7 @@ export interface ComparisonEntry {
 }
 
 export type RunComparisonBuild = (
-  row: Benchmark,
+  row: ComparisonBuild,
   signal: AbortSignal,
   alliedPlayerCount: number | null
 ) => Promise<ComparisonResult>;
@@ -27,12 +30,12 @@ export class ComparisonRunner {
     return this.controller !== null;
   }
 
-  alliedPlayerCount(row: Benchmark): number | null {
+  alliedPlayerCount(row: ComparisonBuild): number | null {
     return this.alliedPlayerCounts.get(comparisonKey(row)) ?? null;
   }
 
   /** Invalidate only the edited simulation; other builds keep their settings and completed results. */
-  setAlliedPlayerCount(row: Benchmark, count: number | null): void {
+  setAlliedPlayerCount(row: ComparisonBuild, count: number | null): void {
     if (count !== null && (!Number.isInteger(count) || count < 0 || count > 4)) {
       throw new RangeError('Choose between 0 and 4 additional allied players.');
     }
@@ -50,7 +53,7 @@ export class ComparisonRunner {
     this.changed();
   }
 
-  async run(rows: readonly Benchmark[], force = false): Promise<void> {
+  async run(rows: readonly ComparisonBuild[], force = false): Promise<void> {
     this.cancel();
     const queue = [...new Map(rows.map((row) => [comparisonKey(row), row])).values()].filter(
       (row) => force || this.entries.get(comparisonKey(row))?.status !== 'complete'

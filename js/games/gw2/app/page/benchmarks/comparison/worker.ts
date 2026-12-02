@@ -1,5 +1,4 @@
-import type { ComparisonRequest } from '#gw2/app/page/benchmarks/comparison/model.js';
-import type { Benchmark } from '#gw2/app/page/benchmarks/model.js';
+import type { ComparisonRequest, ComparisonSource } from '#gw2/app/page/benchmarks/comparison/model.js';
 
 const prepared = new Map<string, ComparisonRequest>();
 
@@ -8,7 +7,12 @@ self.addEventListener(
   'message',
   async ({
     data
-  }: MessageEvent<{ requestId: number; row: Benchmark; buildData: unknown; alliedPlayerCount: number | null }>) => {
+  }: MessageEvent<{
+    requestId: number;
+    row: ComparisonSource;
+    buildData: unknown;
+    alliedPlayerCount: number | null;
+  }>) => {
     try {
       // Load shared modules after entry initialization, matching the optimizer's worker-loading contract.
       const [

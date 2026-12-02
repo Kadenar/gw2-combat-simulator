@@ -126,6 +126,13 @@
   color: var(--bc-gold);
   font: 11px var(--mono);
 }
+/* Keep each rejected filename readable when several files arrive together. */
+.bc-import-errors:not(:empty) {
+  margin: 8px 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
 .bc-picker > :is(input, select) {
   width: 100%;
   margin: 8px 0;

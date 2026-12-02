@@ -5,7 +5,9 @@ import {
   profileCooldown,
   tooltipDecimal,
   tooltipFactorChange,
+  tooltipNumber,
   tooltipPercent,
+  tooltipProfile,
   tooltipSeconds,
   traitTooltip,
   type ProfessionTooltips
@@ -17,15 +19,29 @@ import { REVENANT_TRAIT_IDS as TRAIT } from '#gw2/professions/revenant/data/ids.
 /** Describe devastation tooltips from the selected balance data. */
 export const revenantDevastationTooltips = {
   [TRAIT.EXPOSE_DEFENSES]: traitTooltip('Your first qualifying strike after combat begins inflicts vulnerability.'),
-  // Fixed runtime bonuses show both off-hand alternatives and the per-stack rate without requiring a selected build.
   [TRAIT.DESTRUCTIVE_IMPULSES]: traitTooltip(
-    'Player-owned strikes and conditions deal increased damage. Wielding an off-hand weapon strengthens the bonus.',
-    [
-      ['damageIncrease', 'Strike damage without an off-hand weapon', tooltipPercent],
-      ['conditionDamageIncrease', 'Condition damage without an off-hand weapon', tooltipPercent],
-      ['offhandDamageIncrease', 'Strike damage with an off-hand weapon', tooltipPercent],
-      ['offhandConditionDamageIncrease', 'Condition damage with an off-hand weapon', tooltipPercent]
-    ]
+    'Your strikes and conditions deal more damage. An off-hand weapon increases this bonus.',
+    (context, id) => {
+      const profile = tooltipProfile(context, id);
+      // The off-hand fields hold totals. Subtract each base rate to show how much the weapon adds.
+      const strike = tooltipNumber(profile, 'damageIncrease');
+      const condition = tooltipNumber(profile, 'conditionDamageIncrease');
+      const bonus = (strikeRate: number, conditionRate: number) => {
+        const strikeBonus = tooltipPercent(strikeRate);
+        const conditionBonus = tooltipPercent(conditionRate);
+        return strikeBonus === conditionBonus ? strikeBonus : `${strikeBonus} strike, ${conditionBonus} condition`;
+      };
+      return [
+        { name: 'Damage increase', detail: bonus(strike, condition) },
+        {
+          name: 'Bonus damage from off-hand',
+          detail: bonus(
+            tooltipNumber(profile, 'offhandDamageIncrease') - strike,
+            tooltipNumber(profile, 'offhandConditionDamageIncrease') - condition
+          )
+        }
+      ];
+    }
   ),
   [TRAIT.TARGETED_DESTRUCTION]: traitTooltip(
     'Player-owned strikes deal increased damage for each vulnerability stack on the target.',

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 
+import { getBuildWithRotationExportPayload } from '#gw2/app/import-export/files.js';
 import {
   comparisonConfig,
   comparisonCurve,
@@ -9,6 +10,7 @@ import {
   comparisonDpsAt,
   comparisonKey,
   comparisonResult,
+  readComparisonImport,
   savedComparisonAlliedPlayerCount
 } from '#gw2/app/page/benchmarks/comparison/model.js';
 import { loadComparisonRequest, prepareComparisonRequest } from '#gw2/app/page/benchmarks/comparison/request.js';
@@ -196,6 +198,32 @@ test('comparison requests carry a saved condition offset and reject unsupported 
   assert.equal((await loadComparisonRequest(row, build)).config.conditionTickOffsetMs, 0);
   saved = { rotation, conditionTickOffsetMs: 330 };
   await assert.rejects(loadComparisonRequest(row, build), /40 ms steps/);
+});
+
+// Each combined export owns its inputs even when another file has the same name.
+test('imported comparisons use the exported build, commands and timing without fetching preset assets', async (t) => {
+  const adapter = await loadProfessionAppAdapter('guardian');
+  const build = adapter.profession.createBuildDefaults();
+  build.rotation = [{ type: 'wait', durationMs: 1000 }];
+  build.assumptions.alliedPlayerCount = 2;
+  const saved = getBuildWithRotationExportPayload(build, { weaponSwapMs: 300 }, 320);
+  const row = readComparisonImport(saved, 'example', 0);
+  t.mock.method(globalThis, 'fetch', () => assert.fail('Attempted to fetch an imported asset'));
+  const request = await loadComparisonRequest(row, row.buildData);
+  assert.equal(request.contentId, build.profession);
+  assert.deepEqual(request.rotation, build.rotation);
+  assert.equal(request.config.allies.count, 2);
+  assert.equal(request.config.transitionDelays.weaponSwapMs, 300);
+  assert.equal(request.config.conditionTickOffsetMs, 320);
+  assert.notEqual(comparisonKey(row), comparisonKey(readComparisonImport(saved, 'example', 1)));
+  await assert.rejects(loadComparisonRequest(row, { ...saved, rotation: [null] }), /unreadable rotation commands/);
+});
+
+test('comparison imports require a known profession and a non-empty rotation', () => {
+  const rotation = [{ type: 'wait', durationMs: 500 }];
+  assert.throws(() => readComparisonImport({ rotation }, 'rotation', 0), /includes the profession/);
+  assert.throws(() => readComparisonImport({ profession: 'unknown', rotation }, 'unknown', 1), /Unknown profession/);
+  assert.throws(() => readComparisonImport({ profession: 'guardian', rotation: [] }, 'build', 2), /non-empty rotation/);
 });
 
 // These smoke tests exercise canonical preset preparation and compare only total DPS to manifest values.

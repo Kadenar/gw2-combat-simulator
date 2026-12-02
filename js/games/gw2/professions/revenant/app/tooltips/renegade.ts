@@ -1,6 +1,5 @@
 import {
   fromProfile,
-  maximumBonusFact,
   outsideScopeTooltip,
   profileCooldown,
   simulationEffectFacts,
@@ -103,8 +102,9 @@ const heroicCommandTooltip: DescribeSimulationTooltip = (context, entity, _spec,
   return { description, facts: heroicCommandMightFacts(effects, legacy) };
 };
 
-// Pair each Fervor bonus with its value at the stack cap so players can compare damage types.
-const lastingLegacyTooltip: DescribeSimulationTooltip = (context, trait) => {
+// Both Fervor cards show each trait's per-stack bonus alongside its full-stack total.
+const fervorTooltip: DescribeSimulationTooltip = (context, trait) => {
+  const legacy = trait.id === TRAIT.LASTING_LEGACY;
   const profile = tooltipProfile(context, trait.id);
   const cap = tooltipNumber(profile, 'maximumStacks');
   const damageFact = (name: string, field: string) => {
@@ -112,14 +112,15 @@ const lastingLegacyTooltip: DescribeSimulationTooltip = (context, trait) => {
     return { name, detail: `${tooltipPercent(rate)} per stack (${tooltipPercent(rate * cap)} at ${cap} stacks)` };
   };
   return {
-    description:
-      "Each stack of Kalla's Fervor lasts longer and grants more damage. Heroic Command grants your party more Might per stack.",
+    description: legacy
+      ? "Each stack of Kalla's Fervor lasts longer and grants more damage. Heroic Command grants your party more Might per stack."
+      : "Gain Kalla's Fervor on a critical or flanking strike. Strikes against defiant foes count as flanking.",
     facts: [
       ...simulationEffectFacts(profile.effects).facts,
       damageFact('Strike damage', 'damageIncreasePerStack'),
       damageFact('Condition damage', 'conditionDamageIncreasePerStack'),
       damageFact('Life-siphon damage', 'lifeSiphonDamagePerStack'),
-      ...heroicCommandMightFacts(context.catalog.skillsById.get(ID.HEROIC_COMMAND)!.effects ?? [], true)
+      ...(legacy ? heroicCommandMightFacts(context.catalog.skillsById.get(ID.HEROIC_COMMAND)!.effects ?? [], true) : [])
     ]
   };
 };
@@ -200,22 +201,7 @@ export const renegadeTooltips = {
     )
   },
   traits: {
-    [TRAIT.AMBUSH_COMMANDER]: traitTooltip(
-      "Qualifying critical or positional hits grant Kalla's Fervor. Defiant targets satisfy the simulator's positional condition.",
-      [
-        maximumBonusFact('damageIncreasePerStack', 'maximumStacks', 'Maximum strike damage bonus'),
-        maximumBonusFact('conditionDamageIncreasePerStack', 'maximumStacks', 'Maximum condition damage bonus'),
-        maximumBonusFact('lifeSiphonDamagePerStack', 'maximumStacks', 'Maximum life-siphon damage bonus'),
-        fromProfile(TRAIT.AMBUSH_COMMANDER, 'damageIncreasePerStack', 'Strike damage per stack', tooltipPercent),
-        fromProfile(
-          TRAIT.AMBUSH_COMMANDER,
-          'conditionDamageIncreasePerStack',
-          'Condition damage per stack',
-          tooltipPercent
-        ),
-        ['lifeSiphonDamagePerStack', 'Life-siphon damage per stack', tooltipPercent]
-      ]
-    ),
+    [TRAIT.AMBUSH_COMMANDER]: fervorTooltip,
     [TRAIT.ENDLESS_ENMITY]: traitTooltip('Eligible critical hits grant fury to the party.', [
       ['internalCooldown', 'Internal cooldown', tooltipSeconds]
     ]),
@@ -254,7 +240,7 @@ export const renegadeTooltips = {
       ['rechargeMultiplier', 'Empowered summon recharge duration', tooltipFactorChange]
     ]),
     [TRAIT.VINDICATION]: traitTooltip("Citadel Bombardment's first impact dazes the target."),
-    [TRAIT.LASTING_LEGACY]: lastingLegacyTooltip,
+    [TRAIT.LASTING_LEGACY]: fervorTooltip,
     [TRAIT.RIGHTEOUS_REBEL]: traitTooltip(
       'Orders from Above pulses Alacrity more times. With Bold Reversal, it also pulses Protection.',
       (context) =>

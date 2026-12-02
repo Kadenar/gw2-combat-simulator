@@ -1,16 +1,16 @@
 import {
   comparisonKey,
   savedComparisonAlliedPlayerCount,
+  type ComparisonBuild,
   type ComparisonResult
 } from '#gw2/app/page/benchmarks/comparison/model.js';
 import type { RunComparisonBuild } from '#gw2/app/page/benchmarks/comparison/runner.js';
-import type { Benchmark } from '#gw2/app/page/benchmarks/model.js';
 import { fetchJsonAsset } from '#gw2/integrations/assets.js';
 
 /** Reuse workers across the runner's bounded jobs so engines and prepared builds stay warm between comparisons. */
 export function createComparisonExecutor(baseUrl: string): {
   execute: RunComparisonBuild;
-  loadAlliedPlayerCount: (row: Benchmark) => Promise<number>;
+  loadAlliedPlayerCount: (row: ComparisonBuild) => Promise<number>;
   dispose: () => void;
 } {
   const idle: Worker[] = [];
@@ -19,7 +19,9 @@ export function createComparisonExecutor(baseUrl: string): {
   let nextId = 0;
   const builds = new Map<string, Promise<unknown>>();
   // Selected builds supply checkbox defaults and are then reused by workers without a second asset request.
-  const loadBuild = (row: Benchmark): Promise<unknown> => {
+  const loadBuild = (row: ComparisonBuild): Promise<unknown> => {
+    if ('importId' in row) return Promise.resolve(row.buildData);
+
     const url = new URL(row.build, baseUrl).href;
     let pending = builds.get(url);
 
@@ -96,11 +98,14 @@ export function createComparisonExecutor(baseUrl: string): {
             requestId,
             alliedPlayerCount,
             buildData,
-            row: {
-              ...row,
-              build: new URL(row.build, baseUrl).href,
-              rotation: row.rotation ? new URL(row.rotation, baseUrl).href : undefined
-            }
+            row:
+              'importId' in row
+                ? { importId: row.importId, profession: row.profession }
+                : {
+                    profession: row.profession,
+                    build: new URL(row.build, baseUrl).href,
+                    rotation: row.rotation ? new URL(row.rotation, baseUrl).href : undefined
+                  }
           });
         })
         .catch((error: unknown) => {

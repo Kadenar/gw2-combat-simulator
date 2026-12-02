@@ -1,15 +1,45 @@
 import type { GameContentAddress } from '#browser/game/contracts.js';
 import type { Benchmark } from '#gw2/app/page/benchmarks/model.js';
 import type { ChartPoint } from '#gw2/app/results/charts/time-series-model.js';
+import { getRotationItems } from '#gw2/integrations/assets.js';
 import type { RotationCommand } from '#gw2/platform/builds/rotation.js';
 import type { Gw2Build } from '#gw2/platform/builds/types.js';
 import { eventDamagePackets } from '#gw2/platform/results/damage-packets.js';
 import type { Gw2SimulationDiagnostic } from '#gw2/platform/results/diagnostics.js';
 import type { Gw2ResolverResult } from '#gw2/platform/results/types.js';
 import type { Gw2Config } from '#gw2/platform/simulation/config.js';
+import { getProfessionEntry } from '#gw2/profession-registry.js';
 import { boundedInteger } from '#kernel/core/numeric.js';
 
 export type ComparisonMode = 'average' | '1' | '5';
+
+export interface ImportedComparisonBuild {
+  readonly importId: number;
+  readonly label: string;
+  readonly profession: string;
+  readonly professionName: string;
+  readonly buildData: object;
+}
+
+export type ComparisonBuild = Benchmark | ImportedComparisonBuild;
+
+export type ComparisonSource =
+  Pick<Benchmark, 'profession' | 'build' | 'rotation'> | Pick<ImportedComparisonBuild, 'profession' | 'importId'>;
+
+/** Identify a combined export before queuing it. The worker decodes its build and commands together. */
+export function readComparisonImport(saved: unknown, label: string, importId: number): ImportedComparisonBuild {
+  if (!saved || typeof saved !== 'object' || !('profession' in saved) || typeof saved.profession !== 'string') {
+    throw new Error('Choose a Build + rotation export that includes the profession.');
+  }
+
+  const profession = getProfessionEntry(saved.profession);
+
+  if (!profession) throw new Error(`Unknown profession: ${saved.profession}`);
+
+  if (!getRotationItems(saved)?.length) throw new Error('Choose a Build + rotation export with a non-empty rotation.');
+
+  return { importId, label, profession: profession.id, professionName: profession.name, buildData: saved };
+}
 
 /** Read the canonical saved assumption without importing profession engines into the comparison UI. */
 export function savedComparisonAlliedPlayerCount(buildData: unknown): number {
@@ -40,7 +70,9 @@ export interface ComparisonResult {
 }
 
 /** Asset identity keeps same-name variants distinct and reuses completed runs across picker filters. */
-export function comparisonKey(row: Pick<Benchmark, 'profession' | 'build' | 'rotation'>): string {
+export function comparisonKey(row: ComparisonSource): string {
+  if ('importId' in row) return `import:${row.importId}`;
+
   return JSON.stringify([row.profession, row.build, row.rotation]);
 }
 

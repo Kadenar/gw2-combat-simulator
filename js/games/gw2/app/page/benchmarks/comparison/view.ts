@@ -1,4 +1,5 @@
 import { templateCategory, templateTileContent } from '#gw2/app/build/library/model.js';
+import { readJsonFile } from '#gw2/app/import-export/files.js';
 import { mountComparisonChart, type ComparisonLine } from '#gw2/app/page/benchmarks/comparison/chart.js';
 import { createComparisonExecutor } from '#gw2/app/page/benchmarks/comparison/execute.js';
 import {
@@ -6,14 +7,19 @@ import {
   comparisonDamageAt,
   comparisonDpsAt,
   comparisonKey,
+  readComparisonImport,
+  savedComparisonAlliedPlayerCount,
+  type ComparisonBuild,
   type ComparisonMode,
-  type ComparisonResult
+  type ComparisonResult,
+  type ImportedComparisonBuild
 } from '#gw2/app/page/benchmarks/comparison/model.js';
 import { ComparisonRunner } from '#gw2/app/page/benchmarks/comparison/runner.js';
 import { assignComparisonSlots, comparisonStyle } from '#gw2/app/page/benchmarks/comparison/styles.js';
 import type { Benchmark } from '#gw2/app/page/benchmarks/model.js';
 import { formatSimulationDiagnostic } from '#gw2/platform/results/diagnostics.js';
 import { professionRegistry } from '#gw2/profession-registry.js';
+import { errorMessage } from '#ui/shared/errors.js';
 import { escapeHtml as html } from '#ui/shared/html.js';
 
 export interface BenchmarkComparisonView {
@@ -28,7 +34,11 @@ export function mountBenchmarkComparison(root: HTMLElement): BenchmarkComparison
     <div class="bc-toolbar"><p class="bc-help" id="bc-chart-help">Drag across the chart to zoom · Click to pin a time · Toggle legend entries to hide curves · Completed results stay cached until this page reloads</p><div class="bc-actions"><button type="button" data-bc-cancel hidden>Cancel run</button><button type="button" data-bc-run class="bc-primary" disabled>Run comparison</button></div></div>
     <div class="bc-workspace">
       <aside class="bc-picker" aria-label="Choose builds"><div class="bc-picker-heading"><h3>Choose builds</h3><span data-bc-count>0 selected</span></div>
-        <input data-bc-search type="search" aria-label="Search comparison builds" placeholder="Search builds…" autocomplete="off">
+        <button type="button" data-bc-import>Import build + rotation files</button>
+        <input type="file" data-bc-files accept=".json,application/json" multiple hidden>
+        <div class="bc-error bc-import-errors" data-bc-import-errors role="status"></div>
+        <div class="bc-catalog" data-bc-imports></div>
+        <input data-bc-search type="search" aria-label="Search benchmark presets" placeholder="Search presets…" autocomplete="off">
         <select data-bc-profession aria-label="Comparison profession"><option value="all">All professions</option>${professionRegistry.map((entry) => `<option value="${html(entry.id)}">${html(entry.name)}</option>`).join('')}</select>
         <div class="bc-filters" role="group" aria-label="Comparison damage type"><button type="button" data-bc-filter="all" aria-pressed="true">All damage</button><button type="button" data-bc-filter="power" aria-pressed="false">Power</button><button type="button" data-bc-filter="condi" aria-pressed="false">Condition</button></div>
         <div class="bc-picker-actions"><label class="bc-outdated"><input type="checkbox" data-bc-outdated> Include outdated</label><button type="button" data-bc-clear class="bc-quiet">Clear selection</button></div>
@@ -56,13 +66,16 @@ export function mountBenchmarkComparison(root: HTMLElement): BenchmarkComparison
   const profession = get<HTMLSelectElement>('profession');
   const outdated = get<HTMLInputElement>('outdated');
   const runButton = get<HTMLButtonElement>('run');
-  const selected = new Map<string, Benchmark>();
+  const selected = new Map<string, ComparisonBuild>();
   const savedParties = new Map<string, { count?: number; error?: string }>();
   const styleSlots = new Map<string, number>();
   const hidden = new Set<string>();
   const presented = new WeakSet<ComparisonResult>();
   const curves = new WeakMap<ComparisonResult, Map<ComparisonMode, ReturnType<typeof comparisonCurve>>>();
-  let rows: readonly Benchmark[] = [];
+  let presets: readonly Benchmark[] = [];
+  const imports: ImportedComparisonBuild[] = [];
+  let rows: readonly ComparisonBuild[] = [];
+  let importing = false;
   let colors: ReadonlyMap<Benchmark, string> = new Map();
   let filter = 'all';
   let mode: ComparisonMode = 'average';
@@ -72,15 +85,21 @@ export function mountBenchmarkComparison(root: HTMLElement): BenchmarkComparison
   let lines: ComparisonLine[] = [];
   const executor = createComparisonExecutor(root.ownerDocument.baseURI);
   const runner = new ComparisonRunner(executor.execute, render);
-  const name = (row: Benchmark): string => `${templateTileContent(row).name} ${row.specialization}`;
-  const fullName = (row: Benchmark): string => `${row.specialization} · ${row.label}`;
-  const index = (row: Benchmark): number => rows.indexOf(row);
-  const color = (row: Benchmark): string => {
+  const name = (row: ComparisonBuild): string =>
+    'importId' in row ? row.label : `${templateTileContent(row).name} ${row.specialization}`;
+  const fullName = (row: ComparisonBuild): string =>
+    `${'importId' in row ? row.professionName : row.specialization} · ${row.label}`;
+  const index = (row: ComparisonBuild): number => rows.indexOf(row);
+  const color = (row: ComparisonBuild): string => {
     const slot = styleSlots.get(comparisonKey(row));
-    return slot === undefined ? (colors.get(row) ?? '#d3b690') : comparisonStyle(slot).color;
+
+    if (slot !== undefined) return comparisonStyle(slot).color;
+
+    return ('importId' in row ? undefined : colors.get(row)) ?? '#d3b690';
   };
 
-  const resultFor = (row: Benchmark): ComparisonResult | undefined => runner.entries.get(comparisonKey(row))?.result;
+  const resultFor = (row: ComparisonBuild): ComparisonResult | undefined =>
+    runner.entries.get(comparisonKey(row))?.result;
   const duration = (): number =>
     Math.max(1000, ...[...selected.values()].map((row) => resultFor(row)?.durationMs ?? 0));
   const chart = mountComparisonChart(
@@ -103,13 +122,21 @@ export function mountBenchmarkComparison(root: HTMLElement): BenchmarkComparison
 
   function renderCatalog(): void {
     const query = search.value.trim().toLowerCase();
-    const matching = rows.filter(
+    const matching = presets.filter(
       (row) =>
         (outdated.checked || row.upToDate !== false) &&
         (profession.value === 'all' || row.profession === profession.value) &&
         (filter === 'all' || templateCategory(row) === filter) &&
         `${row.professionName} ${row.specialization} ${row.label}`.toLowerCase().includes(query)
     );
+    get('imports').innerHTML = imports.length
+      ? `<h4 class="bc-group-heading">Imported builds</h4>${imports
+          .map(
+            (row) =>
+              `<button type="button" class="bc-build ${selected.has(comparisonKey(row)) ? 'is-selected' : ''}" data-bc-pick="${index(row)}" aria-pressed="${selected.has(comparisonKey(row))}" style="--bc-color:${html(color(row))}" ${runner.running ? 'disabled' : ''}><span><strong>${html(row.label)}</strong><small>${html(row.professionName)}</small></span></button>`
+          )
+          .join('')}`
+      : '';
     get('catalog-count').textContent = `${matching.length} presets · Select to compare`;
     // Group filtered builds by specialization so shared identity appears once without changing selection keys.
     const groups = new Map<string, Benchmark[]>();
@@ -160,14 +187,16 @@ export function mountBenchmarkComparison(root: HTMLElement): BenchmarkComparison
                     ? 'Waiting to run'
                     : hidden.has(key)
                       ? 'Hidden from chart'
-                      : templateTileContent(row).weapons;
-          return `<tr class="${hidden.has(key) ? 'bc-hidden-line' : ''}" style="--bc-color:${html(color(row))}"><th scope="row"><span class="bc-row-name"><i class="bc-dot"></i>${html(name(row))}</span><small>${html(row.label)}</small><small ${entry?.status === 'error' ? 'class="bc-error"' : ''}>${html(state)}</small></th><td class="bc-value">${result ? (value === null ? `Ended at ${(result.durationMs / 1000).toFixed(1)}s` : number(value)) : '-'}</td><td data-bc-final>${result ? number(result.dps) : '-'}</td><td>${result ? `${(comparisonDamageAt(result.damage, cursor) / 1000000).toFixed(3)}M` : '-'}</td><td>${result ? `${(result.durationMs / 1000).toFixed(2)}s<small>${result.targetDied ? 'Target defeated' : 'Rotation ended'}</small>` : '-'}</td></tr>`;
+                      : 'importId' in row
+                        ? ''
+                        : templateTileContent(row).weapons;
+          return `<tr class="${hidden.has(key) ? 'bc-hidden-line' : ''}" style="--bc-color:${html(color(row))}"><th scope="row"><span class="bc-row-name"><i class="bc-dot"></i>${html(name(row))}</span><small>${html('importId' in row ? row.professionName : row.label)}</small><small ${entry?.status === 'error' ? 'class="bc-error"' : ''}>${html(state)}</small></th><td class="bc-value">${result ? (value === null ? `Ended at ${(result.durationMs / 1000).toFixed(1)}s` : number(value)) : '-'}</td><td data-bc-final>${result ? number(result.dps) : '-'}</td><td>${result ? `${(comparisonDamageAt(result.damage, cursor) / 1000000).toFixed(3)}M` : '-'}</td><td>${result ? `${(result.durationMs / 1000).toFixed(2)}s<small>${result.targetDied ? 'Target defeated' : 'Rotation ended'}</small>` : '-'}</td></tr>`;
         })
         .join('') || '<tr><td colspan="5" class="bc-no-matches">Choose a build to start comparing.</td></tr>';
   }
 
   /** Load only selected presets; unknown or failed settings stay disabled rather than showing a guessed default. */
-  async function loadParty(row: Benchmark): Promise<void> {
+  async function loadParty(row: ComparisonBuild): Promise<void> {
     const state: { count?: number; error?: string } = {};
     savedParties.set(comparisonKey(row), state);
     renderParties();
@@ -245,7 +274,8 @@ export function mountBenchmarkComparison(root: HTMLElement): BenchmarkComparison
             ? `${failed.length} build${failed.length === 1 ? '' : 's'} failed · Run comparison to retry`
             : '';
     get('status').hidden = !get('status').textContent;
-    runButton.disabled = runner.running || !picked.length;
+    get<HTMLButtonElement>('import').disabled = importing || runner.running;
+    runButton.disabled = importing || runner.running || !picked.length;
     runButton.textContent = runner.running ? 'Running…' : pending ? `Run comparison (${pending})` : 'Run again';
     get<HTMLButtonElement>('clear').disabled = runner.running || !picked.length;
     get('cancel').hidden = !runner.running;
@@ -253,7 +283,7 @@ export function mountBenchmarkComparison(root: HTMLElement): BenchmarkComparison
       const row = rows[Number(button.dataset.bcPick)]!;
       const active = selected.has(comparisonKey(row));
       button.setAttribute('aria-pressed', String(active));
-      button.disabled = runner.running || !row.rotation;
+      button.disabled = runner.running || (!('importId' in row) && !row.rotation);
       button.classList.toggle('is-selected', active);
       button.style.setProperty('--bc-color', color(row));
     });
@@ -307,6 +337,47 @@ export function mountBenchmarkComparison(root: HTMLElement): BenchmarkComparison
     chart.draw();
   }
 
+  // Keep valid files in picker order when a batch contains a bad export or duplicate filenames.
+  const filesInput = get<HTMLInputElement>('files');
+  get('import').addEventListener('click', () => filesInput.click());
+  filesInput.addEventListener('change', async () => {
+    const files = Array.from(filesInput.files ?? []);
+    filesInput.value = '';
+
+    if (!files.length || runner.running || importing) return;
+
+    importing = true;
+    render();
+    const errors: string[] = [];
+    const labels = new Set(imports.map((row) => row.label));
+    const additions: ImportedComparisonBuild[] = [];
+    for (const file of files) {
+      try {
+        const stem = file.name.replace(/\.json$/i, '') || file.name;
+        let label = stem;
+        for (let suffix = 2; labels.has(label); suffix++) label = `${stem} (${suffix})`;
+        const row = readComparisonImport(await readJsonFile(file), label, imports.length + additions.length);
+        savedParties.set(comparisonKey(row), { count: savedComparisonAlliedPlayerCount(row.buildData) });
+        additions.push(row);
+        labels.add(label);
+      } catch (error) {
+        errors.push(`${file.name}: ${errorMessage(error)}`);
+      }
+    }
+
+    for (const row of additions) {
+      imports.push(row);
+      selected.set(comparisonKey(row), row);
+    }
+
+    importing = false;
+    cancelled = false;
+    rows = [...presets, ...imports];
+    get('import-errors').textContent = errors.join('\n');
+    renderCatalog();
+    render();
+    chart.reset();
+  });
   for (const input of [search, profession, outdated])
     input.addEventListener(input === search ? 'input' : 'change', renderCatalog);
   // Editing one selected build queues only that build again and leaves all saved presets untouched.
@@ -418,7 +489,8 @@ export function mountBenchmarkComparison(root: HTMLElement): BenchmarkComparison
   render();
   return {
     update(nextRows, nextColors) {
-      rows = nextRows;
+      presets = nextRows;
+      rows = [...presets, ...imports];
       colors = nextColors;
       for (const key of selected.keys()) {
         const row = rows.find((candidate) => comparisonKey(candidate) === key);
