@@ -111,6 +111,7 @@ const fervorTooltip: DescribeSimulationTooltip = (context, trait) => {
     const rate = tooltipNumber(profile, field);
     return { name, detail: `${tooltipPercent(rate)} per stack (${tooltipPercent(rate * cap)} at ${cap} stacks)` };
   };
+
   return {
     description: legacy
       ? "Each stack of Kalla's Fervor lasts longer and grants more damage. Heroic Command grants your party more Might per stack."

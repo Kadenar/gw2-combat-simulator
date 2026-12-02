@@ -31,6 +31,7 @@ export const revenantDevastationTooltips = {
         const conditionBonus = tooltipPercent(conditionRate);
         return strikeBonus === conditionBonus ? strikeBonus : `${strikeBonus} strike, ${conditionBonus} condition`;
       };
+
       return [
         { name: 'Damage increase', detail: bonus(strike, condition) },
         {
