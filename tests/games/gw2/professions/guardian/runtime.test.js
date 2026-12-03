@@ -4,7 +4,6 @@ import test from 'node:test';
 import { withPatchPreview } from '#gw2/integrations/patches/authoring/profession.js';
 import { timedBuffApplicationsAt } from '#gw2/platform/combat/boons.js';
 import { createChargeGrant } from '#gw2/platform/combat/resources/charges.js';
-import { SIGIL_IDS } from '#gw2/platform/equipment/sigils/data.js';
 import { GUARDIAN_SPEAR_EXPIRY } from '#gw2/professions/guardian/core/mechanics/spear.js';
 import { GUARDIAN_SKILL_IDS as ID, GUARDIAN_TRAIT_IDS as TRAIT } from '#gw2/professions/guardian/data/ids.js';
 import { guardianProfession } from '#gw2/professions/guardian/profession.js';
@@ -322,19 +321,21 @@ test('Luminary live state arms Empowered Armaments without replaying forge or Ef
   );
 });
 
-test('Willbender counts accepted player and Air impacts through the inclusive virtue boundary', () => {
+test('Willbender counts player and player-owned effect strikes through the inclusive virtue boundary', () => {
   const result = run([wait(1100)], willbender, {
     initialize: (runtime) => {
       const state = runtime.profession.specialization.state;
       for (const virtue of ['justice', 'resolve', 'courage']) {
         state[`${virtue}Until`] = 1;
-        state.virtueHitCounts[virtue] = 4;
+        state.virtueHitCounts[virtue] = 3;
       }
 
       strike(runtime, 0.2, { offTarget: true });
-      strike(runtime, 0.3, { actorType: 'summon' });
-      strike(runtime, 0.4, { actorType: 'effect', sourceId: 'sigil.fire' });
-      strike(runtime, 1, { actorType: 'effect', sourceId: `sigil.${SIGIL_IDS.AIR}` });
+      strike(runtime, 0.3, { actorType: 'summon', ownerActorType: 'player' });
+      strike(runtime, 0.4, { actorType: 'effect' });
+      strike(runtime, 0.45, { actorType: 'effect', ownerActorType: 'player', coefficient: 0, flatDamage: 100 });
+      strike(runtime, 0.5, { actorType: 'effect', ownerActorType: 'player' });
+      strike(runtime, 1);
       strike(runtime, 1.000001);
     }
   });
@@ -1408,10 +1409,16 @@ test('committed ignition placement owns the field and cancellation cannot open i
     });
     assert.deepEqual(result.warnings, []);
     assert.equal(core(result).symbolIgnitionUntil > 0, !canceled);
-    assert.equal(
-      result.events.some((event) => event.type === 'combo_field'),
-      !canceled
-    );
+    const field = result.events.find((event) => event.type === 'combo_field');
+    assert.equal(Boolean(field), !canceled);
+
+    if (field) {
+      const pulse = result.resolvedEvents.find(
+        (event) => event.type === 'damage' && event.skillId === ID.SYMBOL_OF_IGNITION
+      );
+      assert.equal(core(result).symbolIgnitionStartsAt, pulse.at);
+      assert.equal(field.at, pulse.at);
+    }
   }
 });
 
@@ -1450,7 +1457,7 @@ test('Writ and Consecration extensions keep cast ownership and do not survive an
 test('Writ of Persistence extends Symbol of Ignition Burning through the selected field endpoint', () => {
   const probe = (selectedTraitIds) => {
     const result = run(
-      [ID.SYMBOL_OF_IGNITION, wait(4280), ID.THROUGH_THE_HEART, wait(760), ID.THROUGH_THE_HEART, ID.THROUGH_THE_HEART],
+      [ID.SYMBOL_OF_IGNITION, wait(4200), ID.THROUGH_THE_HEART, wait(760), ID.THROUGH_THE_HEART, ID.THROUGH_THE_HEART],
       { primaryWeapon: 'Pistol', selectedTraitIds }
     );
     assert.deepEqual(result.warnings, []);

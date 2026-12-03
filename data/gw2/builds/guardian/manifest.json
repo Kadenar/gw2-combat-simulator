@@ -23,15 +23,15 @@
         "build": "data/gw2/builds/guardian/b-condi-willbender-pistol-torch.json",
         "rotation": "data/gw2/rotations/guardian/r-condi-willbender-pistol-torch-bench.json",
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/guardian/condition-willbender-pistol-torch-pistol",
-        "benchmarkDps": 43524,
+        "benchmarkDps": 43746,
         "upToDate": true,
         "benchmarkApm": 80.7,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 42246, "phase": 42246 },
-          "80-60": { "cumulative": 41915, "phase": 41583 },
-          "60-40": { "cumulative": 42634, "phase": 44147 },
-          "40-20": { "cumulative": 43235, "phase": 45106 },
-          "20-0": { "cumulative": 43524, "phase": 44865 }
+          "100-80": { "cumulative": 42618, "phase": 42618 },
+          "80-60": { "cumulative": 43121, "phase": 43651 },
+          "60-40": { "cumulative": 42894, "phase": 42453 },
+          "40-20": { "cumulative": 43487, "phase": 45332 },
+          "20-0": { "cumulative": 43746, "phase": 44947 }
         }
       },
       {
@@ -43,11 +43,11 @@
         "upToDate": true,
         "benchmarkApm": 84.6,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 40825, "phase": 40825 },
+          "100-80": { "cumulative": 40824, "phase": 40824 },
           "80-60": { "cumulative": 41692, "phase": 42648 },
-          "60-40": { "cumulative": 42321, "phase": 43595 },
-          "40-20": { "cumulative": 42037, "phase": 41184 },
-          "20-0": { "cumulative": 41914, "phase": 41407 }
+          "60-40": { "cumulative": 42336, "phase": 43639 },
+          "40-20": { "cumulative": 42062, "phase": 41240 },
+          "20-0": { "cumulative": 41914, "phase": 41303 }
         }
       },
       {
@@ -86,15 +86,15 @@
         "label": "Condition Alacrity (Pistol / Torch + Pistol / Pistol)",
         "build": "data/gw2/builds/guardian/b-condi-alac-willbender-pistol-torch.json",
         "rotation": "data/gw2/rotations/guardian/r-condi-alac-willbender-pistol-torch-bench.json",
-        "benchmarkDps": 38850,
+        "benchmarkDps": 39082,
         "upToDate": true,
         "benchmarkApm": 79.7,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 38413, "phase": 38413 },
-          "80-60": { "cumulative": 39439, "phase": 40517 },
-          "60-40": { "cumulative": 39387, "phase": 39282 },
-          "40-20": { "cumulative": 38974, "phase": 37772 },
-          "20-0": { "cumulative": 38850, "phase": 38354 }
+          "100-80": { "cumulative": 38837, "phase": 38837 },
+          "80-60": { "cumulative": 39627, "phase": 40456 },
+          "60-40": { "cumulative": 39581, "phase": 39489 },
+          "40-20": { "cumulative": 39129, "phase": 37815 },
+          "20-0": { "cumulative": 39082, "phase": 38886 }
         }
       }
     ]
@@ -107,15 +107,15 @@
         "build": "data/gw2/builds/guardian/b-condi-firebrand.json",
         "rotation": "data/gw2/rotations/guardian/r-condi-firebrand-bench.json",
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/guardian/condition-firebrand-axe-torch-pistol-pistol",
-        "benchmarkDps": 48859,
+        "benchmarkDps": 48578,
         "upToDate": true,
         "benchmarkApm": 138.5,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 46872, "phase": 46872 },
-          "80-60": { "cumulative": 47294, "phase": 47716 },
-          "60-40": { "cumulative": 48350, "phase": 50595 },
-          "40-20": { "cumulative": 48513, "phase": 49021 },
-          "20-0": { "cumulative": 48859, "phase": 50286 }
+          "100-80": { "cumulative": 45629, "phase": 45629 },
+          "80-60": { "cumulative": 47158, "phase": 48879 },
+          "60-40": { "cumulative": 48056, "phase": 49964 },
+          "40-20": { "cumulative": 48262, "phase": 48906 },
+          "20-0": { "cumulative": 48578, "phase": 49882 }
         }
       },
       {
@@ -123,15 +123,15 @@
         "build": "data/gw2/builds/guardian/b-condi-qfb-ritualists.json",
         "rotation": "data/gw2/rotations/guardian/r-condi-qfb-ritualists-bench.json",
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/guardian/condition-quickness-firebrand-axe-torch-pistol-pistol",
-        "benchmarkDps": 37783,
+        "benchmarkDps": 37455,
         "upToDate": true,
         "benchmarkApm": 126,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 35356, "phase": 35356 },
-          "80-60": { "cumulative": 37009, "phase": 38910 },
-          "60-40": { "cumulative": 37511, "phase": 38540 },
-          "40-20": { "cumulative": 37849, "phase": 38928 },
-          "20-0": { "cumulative": 37783, "phase": 37532 }
+          "100-80": { "cumulative": 35038, "phase": 35038 },
+          "80-60": { "cumulative": 36718, "phase": 38559 },
+          "60-40": { "cumulative": 37119, "phase": 37958 },
+          "40-20": { "cumulative": 37528, "phase": 38856 },
+          "20-0": { "cumulative": 37455, "phase": 37161 }
         }
       }
     ]

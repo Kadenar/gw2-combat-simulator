@@ -4,7 +4,6 @@ import { ACTOR, BOON, RECIPIENT } from '#gw2/platform/constants.js';
 import { requireSkillAction } from '#gw2/platform/effects/actions.js';
 import type { ActionContext } from '#gw2/platform/effects/actions.js';
 import { buildResolverCondition, buildResolverStrike } from '#gw2/platform/effects/packet-builders.js';
-import { SIGIL_IDS } from '#gw2/platform/equipment/sigils/data.js';
 import type { Gw2ResolverEvent } from '#gw2/platform/events/resolver-event.js';
 import type { RuntimeCast } from '#gw2/platform/execution/cast-contracts.js';
 import type { NativeResolvedDamageDetails } from '#gw2/platform/profession-definition/module-types.js';
@@ -134,7 +133,7 @@ export function emitWillbenderJusticeBurn(runtime: GuardianRuntime, event: Gw2Re
   });
 }
 
-/** Accepted player strikes and Air sigil procs advance each currently open virtue; no scheduler prediction is consulted. */
+/** Count damaging strikes from the player and their effects. Flat life siphons have no strike coefficient. */
 function reactToWillbenderHit(
   runtime: GuardianRuntime,
   event: Gw2ResolverEvent,
@@ -143,7 +142,7 @@ function reactToWillbenderHit(
   if (
     !(details.hitContext.damage > 0) ||
     !(Number(event.coefficient) > 0) ||
-    (event.actorType !== ACTOR.PLAYER && event.sourceId !== `sigil.${SIGIL_IDS.AIR}`)
+    !(event.actorType === ACTOR.PLAYER || (event.actorType === ACTOR.EFFECT && event.ownerActorType === ACTOR.PLAYER))
   )
     return;
 

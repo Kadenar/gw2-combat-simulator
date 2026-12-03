@@ -4,6 +4,7 @@ import { ACTOR, BOON, COMBO_FIELD, COMBO_FINISHER, CONDITION, CONTROL, RECIPIENT
 import { requireSkillAction } from '#gw2/platform/effects/actions.js';
 import { impactEffects } from '#gw2/platform/effects/authoring.js';
 import { buildResolverCondition } from '#gw2/platform/effects/packet-builders.js';
+import { SIGIL_IDS } from '#gw2/platform/equipment/sigils/data.js';
 import type { MechanicQueriesOf } from '#gw2/platform/profession-definition/mechanic-context.js';
 import type { RuntimeHooks } from '#gw2/platform/profession-definition/runtime-hooks.js';
 import { professionCoreState } from '#gw2/platform/profession-definition/state.js';
@@ -19,6 +20,8 @@ import type {
 } from '#gw2/professions/guardian/types.js';
 
 /** Canonical Core guardian skill definitions grouped by their GW2 owner. */
+
+const IGNITION_PLACEMENT_MS = 280;
 
 export const GUARDIAN_WEAPONS_PISTOL_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition>> = {
   [ID.THROUGH_THE_HEART]: {
@@ -99,7 +102,8 @@ export const GUARDIAN_WEAPONS_PISTOL_SKILL_MECHANICS: Readonly<Record<number, Sk
         ownerId: 'guardian',
         fieldType: COMBO_FIELD.LIGHT,
         duration: 4,
-        startAnchor: 'castEnd'
+        startAnchor: 'castStart',
+        startMs: IGNITION_PLACEMENT_MS
       }
     ],
     // Share timing defaults while preserving each packet, effect order, and local schedule.
@@ -109,7 +113,7 @@ export const GUARDIAN_WEAPONS_PISTOL_SKILL_MECHANICS: Readonly<Record<number, Sk
         metadata: { guardianSymbol: true },
         coefficient: 0.4,
         // Ignition pulses on its own 680 ms cadence, independently of its four-second field.
-        atMs: 280,
+        atMs: IGNITION_PLACEMENT_MS,
         applications: 5,
         intervalMs: 680
       },
@@ -119,15 +123,16 @@ export const GUARDIAN_WEAPONS_PISTOL_SKILL_MECHANICS: Readonly<Record<number, Sk
         stacks: 1,
         duration: 5,
         audience: { recipients: RECIPIENT.PARTY },
-        atMs: 280,
+        atMs: IGNITION_PLACEMENT_MS,
         applications: 5,
         intervalMs: 680
       }
     ]),
-    // Placement opens the shared ignition observer only after commitment.
+    // A successful cast places the field on its first pulse, before cast recovery ends.
     sideEffects: [
       {
-        on: 'castCommit',
+        on: 'castStart',
+        when: (_runtime, cast) => !cast.cancelledBeforeCommit,
         do: {
           type: 'guardian.place-ignition',
           id: 'ignition',
@@ -250,7 +255,8 @@ export function guardianIgnitionFields(runtime: MechanicQueriesOf<GuardianRuntim
           ownerId: 'guardian',
           fieldType: COMBO_FIELD.LIGHT,
           duration: effectNumber(skill, field, 'duration'),
-          startAnchor: 'castEnd'
+          startAnchor: 'castStart',
+          startMs: IGNITION_PLACEMENT_MS
         }
       ]
     : [];
@@ -260,23 +266,29 @@ const guardianIgnitionActions: RuntimeHooks<GuardianRuntimeState, GuardianSkill>
   'guardian.place-ignition'(runtime, context) {
     if (context.kind !== 'cast') return;
 
-    // Start Burning eligibility at commitment using the Light field duration selected for this cast, including Writ.
-    const action = runtime.facts.actionFor(context.cast.id);
-    const field = action?.comboFields?.find((field) => field.fieldType === COMBO_FIELD.LIGHT);
-
-    if (!field) return;
-
-    runtime.profession.core.symbolIgnitionStartsAt = runtime.time;
-    runtime.profession.core.symbolIgnitionUntil = gw2Time(runtime.time + Number(field.duration));
+    // Register the selected field at placement so same-tick hits can ignite and the prior field can expire normally.
+    const at = gw2Time(context.cast.start + IGNITION_PLACEMENT_MS / 1000);
+    runtime.schedule('guardian.open-ignition', at, context.cast.id, undefined, -10);
   }
 };
 
 /** Registers pistol ignition actions with the Core hook assembly. */
 export const guardianIgnitionLifecycle = {
-  sideEffectHandlers: guardianIgnitionActions
+  sideEffectHandlers: guardianIgnitionActions,
+  tasks: {
+    'guardian.open-ignition'(runtime, castId) {
+      const action = runtime.facts.actionFor(String(castId));
+      const field = action?.comboFields?.find((field) => field.fieldType === COMBO_FIELD.LIGHT);
+
+      if (!field) return;
+
+      runtime.profession.core.symbolIgnitionStartsAt = runtime.time;
+      runtime.profession.core.symbolIgnitionUntil = gw2Time(runtime.time + Number(field.duration));
+    }
+  }
 } satisfies RuntimeHooks<GuardianRuntimeState, GuardianSkill>;
 
-// Eligible strikes, torch pulses, and fire-whirl bolts share the Symbol's ignition cooldown.
+// A symbol strike can trigger Justice or Sigil of Torment. Their condition applications can spend Ignition's shared cooldown.
 export function reactToSymbolOfIgnition(context: GuardianResolverContext, event: GuardianResolverEvent): void {
   const ignitionSkill = requireSkill(context.helpers, ID.SYMBOL_OF_IGNITION);
 
@@ -297,16 +309,19 @@ export function reactToSymbolOfIgnition(context: GuardianResolverContext, event:
     !!event.comboId &&
     event.fieldType === COMBO_FIELD.FIRE &&
     event.finisherType === COMBO_FINISHER.WHIRL;
-  const torchPulse =
-    event.type === 'condition' && event.condition === CONDITION.BURNING && event.skillId === ID.ZEALOTS_FLAME;
+  const playerBurn =
+    event.type === 'condition' &&
+    event.condition === CONDITION.BURNING &&
+    (event.skillId === ID.ZEALOTS_FLAME || event.skillId === ID.WILLBENDER_JUSTICE || burningBolt);
+  const playerHit =
+    isGw2PlayerActorEvent(event) && ((event.type === 'damage' && (event.coefficient || 0) > 0) || playerBurn);
+  const sigilTorment =
+    event.type === 'condition' &&
+    event.condition === CONDITION.TORMENT &&
+    event.actorType === ACTOR.EFFECT &&
+    event.sourceId === `sigil.${SIGIL_IDS.TORMENT}`;
 
-  if (
-    !isGw2PlayerActorEvent(event) ||
-    !((event.type === 'damage' && (event.coefficient || 0) > 0) || burningBolt || torchPulse) ||
-    event.skillId === ID.SYMBOL_OF_IGNITION
-  ) {
-    return;
-  }
+  if (event.skillId === ID.SYMBOL_OF_IGNITION || !(playerHit || sigilTorment)) return;
 
   // Ignition reads the live Core window through the shared state accessor.
   const state = professionCoreState(context.profession);

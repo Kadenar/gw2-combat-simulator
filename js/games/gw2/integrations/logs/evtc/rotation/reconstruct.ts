@@ -22,6 +22,7 @@ import {
   elementalistBlindingFlashActions,
   elementalistFrostAuraActions
 } from '#gw2/integrations/logs/evtc/rotation/professions/elementalist.js';
+import { restoreGuardianPistolOpener } from '#gw2/integrations/logs/evtc/rotation/professions/guardian.js';
 import {
   reconstructProfessionActions,
   selectProfessionSourceActions
@@ -352,14 +353,12 @@ function reconstructWithProfile(
     ...professionContext,
     recordedActions: sourceActions.filter((a) => a.castOrigin == null || a.castOrigin === 'skill')
   });
-  // A clipped Haze opener lost its launch part; restore that offset so combat entry stays on its first hit.
-  const completeOpener = restoreConduitHazeOpener(
-    { ...professionContext, recordedActions: sourceActions },
-    normalized,
-    combatStart
-  );
-  // Packet matching, conditional skill resolution, and replay use normalized swaps plus the restored Haze opener; raw
-  // bar-change signals may have been removed.
+  // Align clipped opening casts to their recorded combat-entry hit before matching later packets.
+  const openerContext = { ...professionContext, recordedActions: sourceActions };
+  const completeOpener =
+    profile.professionId === 'guardian'
+      ? restoreGuardianPistolOpener(openerContext, normalized, combatStart)
+      : restoreConduitHazeOpener(openerContext, normalized, combatStart);
   const timingContext = { ...professionContext, recordedActions: completeOpener };
   const resolveSkill = createRotationSkillResolver(timingContext);
   const resolved = applyObservedInterruptTiming(

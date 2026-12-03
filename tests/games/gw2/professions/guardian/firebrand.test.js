@@ -7,6 +7,7 @@ import { baseAttributeInputs } from '#gw2/platform/attributes/inputs.js';
 import { gw2Time } from '#gw2/platform/combat/clock.js';
 import { createProcRegistry } from '#gw2/platform/combat/procs/registry.js';
 import { applySkillSideEffects } from '#gw2/platform/effects/action-dispatch.js';
+import { SIGIL_IDS } from '#gw2/platform/equipment/sigils/data.js';
 import { reactToSymbolOfIgnition } from '#gw2/professions/guardian/core/skills/weapons/pistol.js';
 import { createGuardianCoreState } from '#gw2/professions/guardian/core/state.js';
 import { GUARDIAN_SKILL_IDS, GUARDIAN_TRAIT_IDS } from '#gw2/professions/guardian/data/ids.js';
@@ -502,6 +503,26 @@ test('all Ignition triggers share the 240 ms cooldown and cannot ignite themselv
   reactToSymbolOfIgnition(context, { ...queued[0], at: 2 });
   reactToSymbolOfIgnition(context, { ...strike, type: 'condition', condition: 'Burning', at: 2 });
   assert.equal(queued.length, 2);
+  // Justice and the sigil can ignite on a Symbol pulse, but compete for the same proc.
+  const justice = {
+    type: 'condition',
+    actorType: 'player',
+    condition: 'Burning',
+    skillId: GUARDIAN_SKILL_IDS.WILLBENDER_JUSTICE
+  };
+  const torment = {
+    type: 'condition',
+    actorType: 'effect',
+    condition: 'Torment',
+    sourceId: `sigil.${SIGIL_IDS.TORMENT}`
+  };
+  reactToSymbolOfIgnition(context, { ...justice, at: 2 });
+  reactToSymbolOfIgnition(context, { ...torment, at: 2 });
+  reactToSymbolOfIgnition(context, { ...torment, at: 3 });
+  assert.deepEqual(
+    queued.slice(2).map((event) => event.at),
+    [2, 3]
+  );
 });
 
 test('torch pulses and fire-whirl bolts ignite through the condition application hook', () => {
