@@ -1,11 +1,6 @@
 import { gw2Time } from '#gw2/platform/combat/clock.js';
 import { gw2EffectExpiresAt } from '#gw2/platform/combat/effect-timing.js';
-import {
-  consumeCharge,
-  createChargeGrant,
-  refreshChargeGrant,
-  type ChargeGrant
-} from '#gw2/platform/combat/resources/charges.js';
+import { isInternalCooldownReady } from '#gw2/platform/combat/procs/registry.js';
 import type { AlliedStrikeOpportunity } from '#gw2/platform/combat/state/allied-strikes.js';
 import { isGw2PlayerActorEvent } from '#gw2/platform/combat/state/event-ownership.js';
 import { ACTOR, BOON, CONDITION, RECIPIENT } from '#gw2/platform/constants.js';
@@ -23,7 +18,11 @@ import {
   type AshesSelection,
   type ResolvedAshes
 } from '#gw2/professions/guardian/specializations/firebrand/ashes-tuning.js';
-import { firebrandState } from '#gw2/professions/guardian/specializations/firebrand/state.js';
+import {
+  firebrandState,
+  type AlliedAshesGrant,
+  type AshesPool
+} from '#gw2/professions/guardian/specializations/firebrand/state.js';
 import type {
   GuardianResolverContext,
   GuardianResolverEvent,
@@ -31,7 +30,8 @@ import type {
   GuardianRuntimeState,
   GuardianSkill
 } from '#gw2/professions/guardian/types.js';
-import { activeBatchCount, expireBatch } from '#kernel/resources/batch.js';
+import { appendBatch, consumeBatchFromList } from '#kernel/resources/batch-list.js';
+import { activeBatchCount, createBatch, type Batch } from '#kernel/resources/batch.js';
 
 const ASHES = 'guardian.firebrand.ashes';
 
@@ -60,22 +60,15 @@ export function resolveAshesGrantData(
   return buff && ashes ? { buff } : undefined;
 }
 
-/**
- * Every recipient receives the same grant: the aligned effect deadline, replacement by Epilogue, and refresh by trait
- * sources that keeps live charges and readiness. Each recipient owns its grant; allies are not stacked batches.
- */
+/** Add charges in grant order. A new grant leaves earlier deadlines and the recipient's spend cooldown intact. */
 export function grantAshes(runtime: GuardianRuntime, request: AshesGrantRequest): void {
   const expiresAt = gw2EffectExpiresAt(runtime.time, request.lifetimeSeconds);
   const state = firebrandState.from(runtime.profession);
-  // Tied gameplay can spend or refresh charges before the cleanup phase clears the grant.
-  const install = (previous: ChargeGrant | undefined) =>
-    request.source === 'epilogue'
-      ? createChargeGrant(request.charges, expiresAt)
-      : refreshChargeGrant(previous, request.charges, expiresAt, runtime.time);
+  const batch = createBatch(request.charges, expiresAt);
+  runtime.scheduleExpiry(FIREBRAND_ASHES_EXPIRE, expiresAt, undefined, { priority: 10 });
 
   if (request.recipients.includesSelf) {
-    state.ashes = install(state.ashes);
-    runtime.scheduleExpiry(FIREBRAND_ASHES_EXPIRE, expiresAt, undefined, { priority: 10 });
+    state.ashes.grants = appendBatch(state.ashes.grants, batch, runtime.time, { order: 'insertion' });
   }
 
   // Self-only grants never touch the allied controller.
@@ -92,34 +85,38 @@ export function grantAshes(runtime: GuardianRuntime, request: AshesGrantRequest)
           // All allied burns from this grant count as one trait activation in the damage report.
           proc: runtime.effects.createProcActivation()
         };
-  const event = request.cause;
-  // The controller only offers strikes; the native grant answers liveness. Each new grant replaces the ally's
-  // registration, so later procs carry the latest source's attribution.
+  // One strike opportunity per ally spends the oldest live grant and credits its original source.
   runtime.alliedStrikes.registerRecipients(
-    (allyIndex) => {
-      state.alliedAshes[allyIndex] = install(state.alliedAshes[allyIndex]);
+    (allyIndex, cause) => {
+      const pool = (state.alliedAshes[allyIndex] ??= { grants: [], readyAt: 0 });
+      pool.grants = appendBatch(
+        pool.grants,
+        { ...batch, cause, source, activationId: request.cause.activationId, triggeredBy: request.cause.skillName },
+        runtime.time,
+        { order: 'insertion' }
+      );
       const current = () => firebrandState.from(runtime.profession).alliedAshes[allyIndex];
+      const next = (at: number) => current().grants.find((grant) => activeBatchCount(grant, at) > 0);
       return {
         id: `ashes:${allyIndex}`,
-        isActive: (at) => activeBatchCount(current(), at) > 0,
+        isActive: (at) => next(at) != null,
+        causeAt: (at) => next(at)?.cause ?? null,
         trigger(opportunity) {
-          const resolved = spendAshesCharge(
+          const spent = spendAshesCharge(
             { catalog: runtime.helpers, traits: runtime.traits },
             current(),
             opportunity.at
           );
 
-          if (!resolved) return false;
+          if (!spent) return false;
 
           runtime.effects.emit({
             kind: 'packet',
-            proc: source.proc,
-            event: buildAshesBurningPacket(resolved, {
+            proc: spent.grant.source.proc,
+            event: buildAshesBurningPacket(spent.resolved, {
               kind: 'ally',
-              grantCause: event,
               opportunity,
-              source,
-              priority: source.priority
+              grant: spent.grant
             })
           });
         }
@@ -129,32 +126,33 @@ export function grantAshes(runtime: GuardianRuntime, request: AshesGrantRequest)
   );
 }
 
-/**
- * One Ashes policy for every recipient: inclusive reads and consumes. Most strikes find no live
- * charge, so the selected payload resolves only when one could be spent, and a removed payload spends nothing.
- */
-function spendAshesCharge(
+/** Check readiness on the recipient before spending a charge, including the first charge after an empty pool. */
+function spendAshesCharge<T extends Batch>(
   context: Parameters<typeof resolveAshes>[0],
-  grant: ChargeGrant | undefined,
+  pool: AshesPool<T>,
   at: number
-): ResolvedAshes | undefined {
-  if (activeBatchCount(grant, at) === 0) return;
+): { resolved: ResolvedAshes; grant: T } | undefined {
+  if (!pool.grants.length || !isInternalCooldownReady(at, pool.readyAt)) return;
 
   const resolved = resolveAshes(context);
 
-  if (!resolved || !consumeCharge(grant, at, resolved.triggerIntervalSeconds)) return;
+  if (!resolved) return;
 
-  return resolved;
+  const grant = consumeBatchFromList(pool.grants, at);
+
+  if (!grant) return;
+
+  if (resolved.triggerIntervalSeconds > 0) pool.readyAt = gw2Time(at + resolved.triggerIntervalSeconds);
+
+  return { resolved, grant };
 }
 
 type AshesTrigger =
   | { readonly kind: 'self'; readonly strike: GuardianResolverEvent; readonly icon?: string }
   | {
       readonly kind: 'ally';
-      readonly grantCause: Gw2ResolverEvent;
+      readonly grant: AlliedAshesGrant;
       readonly opportunity: AlliedStrikeOpportunity;
-      readonly priority: number;
-      readonly source: { readonly skillName: string; readonly name: string; readonly traitId?: string };
     }
   | { readonly kind: 'inspection'; readonly cause: Gw2ResolverEvent; readonly icon?: string };
 
@@ -175,14 +173,15 @@ function buildAshesBurningPacket(resolved: ResolvedAshes, trigger: AshesTrigger)
 /** Preserve causal and display identity for each trigger without inheriting the triggering skill's payload. */
 function ashesTriggerAttribution(trigger: AshesTrigger) {
   if (trigger.kind === 'ally') {
-    const { grantCause: event, opportunity: proc, source } = trigger;
+    const { grant, opportunity: proc } = trigger;
+    const { source } = grant;
     return {
       at: proc.at,
-      priority: trigger.priority,
-      triggeredBy: event.skillName,
+      priority: source.priority,
+      triggeredBy: grant.triggeredBy,
       skillName: source.skillName,
       traitId: source.traitId,
-      activationId: `${event.activationId}:ally:${proc.allyIndex}:${proc.activationId}`,
+      activationId: `${grant.activationId}:ally:${proc.allyIndex}:${proc.activationId}`,
       name: `${source.name} - Ally ${proc.allyIndex} Burning`,
       metadata: { triggeredByAlly: proc.allyIndex }
     };
@@ -204,13 +203,13 @@ function ashesTriggerAttribution(trigger: AshesTrigger) {
 export function reactToAshesHit(context: GuardianResolverContext, event: GuardianResolverEvent): void {
   if (!isGw2PlayerActorEvent(event) || !(Number(event.coefficient) > 0)) return;
 
-  const resolved = spendAshesCharge(
+  const spent = spendAshesCharge(
     { catalog: context.helpers, traits: context.traits },
     firebrandState.from(context.profession).ashes,
     event.at
   );
 
-  if (resolved) emitPersonalAshes(context, event, resolved, 'self');
+  if (spent) emitPersonalAshes(context, event, spent.resolved, 'self');
 }
 
 /** Inspect a single selected charge without installing or consuming live charges. */
@@ -312,7 +311,10 @@ const firebrandAshesTasks = {
     grantFirebrandAshes(runtime, (data as { cast: RuntimeCast<GuardianSkill> }).cast);
   },
   [FIREBRAND_ASHES_EXPIRE](runtime: GuardianRuntime) {
-    expireBatch(firebrandState.from(runtime.profession).ashes, runtime.time);
+    const state = firebrandState.from(runtime.profession);
+    // Tied strikes run before cleanup. Keep the cooldown even when the final grant expires.
+    for (const pool of [state.ashes, ...Object.values(state.alliedAshes)])
+      pool.grants = pool.grants.filter((grant) => grant.expiresAt > runtime.time);
   }
 };
 

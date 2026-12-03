@@ -11,12 +11,21 @@ import { runGuardian } from '#tests/helpers/guardian-simulation.js';
 import { observeGw2Runtime } from '#tests/helpers/observed-runtime.js';
 
 // A Fervid Conviction-sized grant isolates allied charge retention from the player's tome and strike activity.
-function run({ duration = 5, charges = 1, combatStartTime = 3, output, secondGrantAt, end = 6 } = {}) {
+function run({
+  duration = 5,
+  charges = 1,
+  combatStartTime = 3,
+  output,
+  secondGrantAt,
+  secondSource = 'fervid-conviction',
+  secondDuration = duration,
+  end = 6
+} = {}) {
   const config = { specialization: 'Firebrand', allies: { count: 2, strikesPerSecond: 2 } };
   const native = guardianProfession.runtimeFor(config);
   const grant = (runtime) =>
     grantAshes(runtime, {
-      source: 'fervid-conviction',
+      source: runtime.time === secondGrantAt ? secondSource : 'fervid-conviction',
       cause: {
         type: 'buff',
         at: runtime.time,
@@ -27,7 +36,7 @@ function run({ duration = 5, charges = 1, combatStartTime = 3, output, secondGra
         skillName: 'Fervid Conviction'
       },
       charges,
-      lifetimeSeconds: duration,
+      lifetimeSeconds: runtime.time === secondGrantAt ? secondDuration : duration,
       recipients: { includesSelf: false, maximumAllies: 1 }
     });
   return observeGw2Runtime({
@@ -93,19 +102,25 @@ test('precast Ashes retains its charge for the first eligible allied strike and 
   assert.deepEqual(burns(run({ duration: 2 })), []);
 });
 
-// Allies refresh like the player: a live grant keeps its strict cooldown, while an exhausted grant starts ready.
-test('later Ashes grants refresh the ally grant under the player cooldown policy', () => {
+// A fresh grant cannot restart the cooldown, and unspent charges retain their original attribution.
+test('allied Ashes preserve readiness and credit the grant spent on each strike', () => {
   const interval = guardianProfession.catalog.skillsById.get(ashesBurningSkill.id).internalCooldown;
   const options = { combatStartTime: 0, secondGrantAt: 0.8, end: 0.5 + interval + 0.6 };
-  const live = burns(run({ ...options, charges: 2 }));
+  const live = burns(run({ ...options, charges: 2, secondSource: 'epilogue', secondDuration: 2 }));
   // The allied strike exactly at the cooldown deadline is blocked; the following strike fires.
   assert.deepEqual(
     live.map(({ at }) => at),
     [0.52, 0.5 + interval + 0.5]
   );
   assert.notEqual(live[1].activationId, live[0].activationId);
-  assert.deepEqual(
-    burns(run({ ...options, charges: 1 })).map(({ at }) => at),
-    [0.52, 1]
-  );
+  assert.match(live[1].activationId, /^grant:0:ally:/);
+  assert.equal(live[1].traitId, TRAIT.FERVID_CONVICTION);
+  for (const secondSource of ['epilogue', 'fervid-conviction']) {
+    const refilled = burns(run({ ...options, secondSource }));
+    assert.deepEqual(
+      refilled.map(({ at }) => at),
+      live.map(({ at }) => at)
+    );
+    assert.match(refilled[1].activationId, /^grant:0\.8:ally:/);
+  }
 });

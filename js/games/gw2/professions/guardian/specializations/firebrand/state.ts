@@ -1,5 +1,6 @@
-import { createChargeGrant, type ChargeGrant } from '#gw2/platform/combat/resources/charges.js';
 import { createDiscreteResourceClock, type DiscreteResourceClock } from '#gw2/platform/combat/resources/clock.js';
+import type { ProcActivation } from '#gw2/platform/effects/emission.js';
+import type { Gw2ResolverEvent } from '#gw2/platform/events/resolver-event.js';
 import {
   defineProfessionSpecializationState,
   type SpecializationRuntimeState
@@ -10,15 +11,28 @@ import { firebrandPageTuning } from '#gw2/professions/guardian/specializations/f
 import type { GuardianConfig, GuardianVirtue } from '#gw2/professions/guardian/types.js';
 import { PROFESSION_STATE_IDS as STATE } from '#gw2/professions/state-ids.js';
 import { clamp } from '#kernel/core/numeric.js';
+import type { Batch } from '#kernel/resources/batch.js';
+
+/** Each grant retains its expiry. Spending arms the recipient's cooldown across all grants. */
+export interface AshesPool<T extends Batch = Batch> {
+  grants: T[];
+  readyAt: number;
+}
+
+export interface AlliedAshesGrant extends Batch {
+  cause: Gw2ResolverEvent | null;
+  activationId?: string;
+  triggeredBy?: string;
+  source: { priority: number; skillName: string; name: string; traitId?: string; proc?: ProcActivation };
+}
 
 export interface GuardianFirebrandState {
   activeTome: string;
   /** Tome activation suppresses passives independently of the skill cooldown controller. */
   tomeDormantReadyAt: Record<GuardianVirtue, number>;
   tomePages: DiscreteResourceClock;
-  ashes: ChargeGrant;
-  /** Each assumed ally's own Ashes grant, keyed by ally index; the allied controller supplies only strikes. */
-  alliedAshes: Record<number, ChargeGrant>;
+  ashes: AshesPool;
+  alliedAshes: Record<number, AshesPool<AlliedAshesGrant>>;
   swiftScholarTome: string;
   swiftScholarCount: number;
 }
@@ -39,7 +53,7 @@ function createFirebrandState(profileContext: {
       interval,
       nextAt: pages < maximum && interval > 0 ? interval : Infinity
     },
-    ashes: createChargeGrant(0, 0),
+    ashes: { grants: [], readyAt: 0 },
     alliedAshes: {},
     swiftScholarTome: '',
     swiftScholarCount: 0

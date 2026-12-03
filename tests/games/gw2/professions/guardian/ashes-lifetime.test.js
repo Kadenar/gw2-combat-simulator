@@ -57,24 +57,37 @@ test('Ashes spending cannot mutate its delivered buff or public snapshot', () =>
     { initialize: (runtime) => strike(runtime, 1) }
   );
   const buff = result.events.find((event) => event.kind === 'ashes-of-the-just');
-  assert.equal(state(result).ashes.count, buff.stacks - 1);
-  const remaining = result.planningState.profession[STATE.ASHES].count;
-  state(result).ashes.count = 0;
-  assert.equal(result.planningState.profession[STATE.ASHES].count, remaining);
+  assert.equal(state(result).ashes.grants[0].count, buff.stacks - 1);
+  const remaining = result.planningState.profession[STATE.ASHES].grants[0].count;
+  state(result).ashes.grants[0].count = 0;
+  assert.equal(result.planningState.profession[STATE.ASHES].grants[0].count, remaining);
   assert.equal(buff.stacks, remaining + 1);
 });
 
 test('Ashes buff history, expiry cleanup, and planning state share the effect-clock deadline', () => {
-  const result = runGuardian([wait(1), ID.TOME_OF_JUSTICE, ID.ASHES_OF_THE_JUST, wait(11000)], {
-    specialization: 'Firebrand'
-  });
+  let deadline;
+  const result = runGuardian(
+    [wait(1), ID.TOME_OF_JUSTICE, ID.ASHES_OF_THE_JUST, wait(11000)],
+    {
+      specialization: 'Firebrand'
+    },
+    {
+      probes: [
+        [
+          1,
+          (runtime) => {
+            deadline = runtime.profession.specialization.state.ashes.grants[0].expiresAt;
+          }
+        ]
+      ]
+    }
+  );
   assert.deepEqual(result.warnings, []);
   const application = result.events.find((event) => event.kind === 'ashes-of-the-just');
   const [buff] = timedBuffApplicationsAt(result.events, 'ashes-of-the-just', application.at);
   assert.ok(buff.expiresAt >= application.at + application.duration);
-  assert.equal(state(result).ashes.expiresAt, buff.expiresAt);
-  assert.equal(result.planningState.profession[STATE.ASHES].expiresAt, buff.expiresAt);
-  assert.equal(state(result).ashes.count, 0);
+  assert.equal(deadline, buff.expiresAt);
+  assert.deepEqual(result.planningState.profession[STATE.ASHES].grants, []);
 });
 
 // The application boundary owns the grant; cancellation before commitment never installs party charges.
@@ -94,47 +107,53 @@ test('Ashes charges require an accepted grant and canceled casts grant nothing',
 
     if (action.cancelled) {
       assert.deepEqual(grants, []);
-      assert.equal(state(result).ashes.count, 0);
+      assert.deepEqual(state(result).ashes.grants, []);
     } else {
       assert.equal(grants.length, 1);
       assert.ok(grants[0].at >= action.at);
-      assert.equal(state(result).ashes.count, grants[0].stacks);
+      assert.equal(state(result).ashes.grants[0].count, grants[0].stacks);
     }
   }
 });
 
-// Requests preserve source overlap policy while the existing ChargeGrant remains the only personal store.
-test('Ashes replacement resets readiness while trait refresh can shorten the live deadline', () => {
-  for (const source of ['epilogue', 'fervid-conviction']) {
-    let installed;
-    const result = runGuardian(
-      [wait(3000)],
-      { specialization: 'Firebrand' },
-      {
-        initialize: (runtime) => runtime.schedule('test.ashes', 0.2),
-        extend: (native) => ({
-          tasks: {
-            ...native.tasks,
-            'test.ashes'(runtime) {
-              runtime.profession.specialization.state.ashes = { count: 4, expiresAt: 20, readyAt: 8 };
-              grantAshes(runtime, {
-                source,
-                cause: { type: 'buff', at: runtime.time },
-                charges: 2,
-                lifetimeSeconds: 2,
-                recipients: { includesSelf: true, maximumAllies: 0 }
-              });
-              installed = { ...runtime.profession.specialization.state.ashes };
-            }
-          }
-        })
+// The newer grant expires sooner. FIFO spends the older charge first and lets the newer charges expire.
+test('personal Ashes spend FIFO across grants with independent expiry and a shared cooldown', () => {
+  const grant = (at, source, charges, lifetimeSeconds) => ({
+    at,
+    run(runtime) {
+      grantAshes(runtime, {
+        source,
+        charges,
+        lifetimeSeconds,
+        cause: { type: 'buff', at },
+        recipients: { includesSelf: true, maximumAllies: 0 }
+      });
+    }
+  });
+  const result = runGuardian(
+    [wait(4000)],
+    { specialization: 'Firebrand' },
+    {
+      timeline: [grant(0.1, 'fervid-conviction', 2, 5), grant(0.4, 'epilogue', 2, 1.2)],
+      probes: [
+        [
+          0.5,
+          (runtime) =>
+            assert.deepEqual(runtime.profession.specialization.state.ashes.grants, [
+              { count: 1, expiresAt: gw2EffectExpiresAt(0.1, 5) },
+              { count: 2, expiresAt: gw2EffectExpiresAt(0.4, 1.2) }
+            ])
+        ]
+      ],
+      initialize(runtime) {
+        for (const at of [0.2, 0.6, 1.4, 2.6, 3.8]) strike(runtime, at);
       }
-    );
-    assert.equal(installed.count, source === 'epilogue' ? 2 : 6);
-    assert.equal(installed.readyAt, source === 'epilogue' ? 0 : 8);
-    assert.equal(installed.expiresAt, gw2EffectExpiresAt(0.2, 2));
-    assert.equal(state(result).ashes.count, 0);
-  }
+    }
+  );
+  assert.deepEqual(
+    burns(result).map((event) => event.at),
+    [0.2, 1.4]
+  );
 });
 
 // Allies share the player's aligned deadline, so a strike between the raw and aligned deadlines still consumes.
@@ -234,7 +253,7 @@ test('Fervid removes components before claiming but rejects nonpositive grant nu
       !['buff', 'burning'].includes(mode),
       mode
     );
-    assert.equal(state(result).ashes.count > 0, mode === 'valid', mode);
+    assert.equal(state(result).ashes.grants.length > 0, mode === 'valid', mode);
     assert.equal(
       result.procSteps.some((step) => step.skill === 'Fervid Conviction'),
       mode === 'valid',

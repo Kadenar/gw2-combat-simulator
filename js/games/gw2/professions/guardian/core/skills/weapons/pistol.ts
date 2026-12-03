@@ -276,8 +276,7 @@ export const guardianIgnitionLifecycle = {
   sideEffectHandlers: guardianIgnitionActions
 } satisfies RuntimeHooks<GuardianRuntimeState, GuardianSkill>;
 
-// Symbol hits and projectile hits have independent ignition cooldowns. Torch pulses
-// and fire-whirl bolts also ignite, but ordinary conditions and ignition itself do not.
+// Eligible strikes, torch pulses, and fire-whirl bolts share the Symbol's ignition cooldown.
 export function reactToSymbolOfIgnition(context: GuardianResolverContext, event: GuardianResolverEvent): void {
   const ignitionSkill = requireSkill(context.helpers, ID.SYMBOL_OF_IGNITION);
 
@@ -320,11 +319,14 @@ export function reactToSymbolOfIgnition(context: GuardianResolverContext, event:
     return;
   }
 
-  const projectile = event.projectile === true || burningBolt;
-  const cooldownKey = projectile ? 'guardian.core.symbolProjectileIgnition' : 'guardian.core.symbolIgnition';
-
-  // Match gw2combat's end-of-tick cooldown removal: the deadline itself is still blocked.
-  if (!context.procs.claimCooldown(cooldownKey, event.at, skillNumber(ignitionSkill, 'internalCooldown'))) return;
+  if (
+    !context.procs.claimCooldown(
+      'guardian.core.symbolIgnition',
+      event.at,
+      skillNumber(ignitionSkill, 'internalCooldown')
+    )
+  )
+    return;
 
   context.effects.emit({
     kind: 'packet',
@@ -344,7 +346,7 @@ export function reactToSymbolOfIgnition(context: GuardianResolverContext, event:
       stacks: effectNumber(ignitionSkill, burning, 'stacks'),
       duration: effectNumber(ignitionSkill, burning, 'duration'),
       triggeredBy: event.skillName,
-      projectile
+      projectile: event.projectile === true || burningBolt
     })
   });
 }

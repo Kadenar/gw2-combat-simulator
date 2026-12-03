@@ -244,7 +244,7 @@ for (const [type, name] of [
         : { [ashesBurningSkill.id]: remove(type, name) }
     );
     assert.equal(has(result, 'buff', 'kind', 'ashes-of-the-just'), false);
-    assert.equal(result.planningState.profession[STATE.ASHES].count, 0);
+    assert.deepEqual(result.planningState.profession[STATE.ASHES].grants, []);
     assert.equal(result.planningState.profession[STATE.TOME_PAGES].value, 7);
     assert.ok(has(result, 'buff', 'kind', 'might'));
   });

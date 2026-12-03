@@ -85,7 +85,7 @@ test('Firebrand tomes consume shared pages and execute tome damage', () => {
   ]);
 
   assert.deepEqual(result.warnings, []);
-  assert.equal(result.planningState.profession[STATE.ASHES].count, 0);
+  assert.deepEqual(result.planningState.profession[STATE.ASHES].grants, []);
   assert.ok(result.conditionBreakdown.some((row) => row.name === 'Burning'));
   assert.ok(result.conditionBreakdown.some((row) => row.name === 'Bleeding'));
   const ashesProc = result.procSteps.find((step) => step.skill === 'Ashes of the Just');
@@ -300,7 +300,7 @@ test('later tome pages do not restore consumed Ashes charges', () => {
   );
 
   assert.equal(personalBurns.length, 2);
-  assert.equal(result.planningState.profession[STATE.ASHES].count, 0);
+  assert.deepEqual(result.planningState.profession[STATE.ASHES].grants, []);
 });
 
 test('Firebrand page regeneration keeps ticking at capacity after natural recovery or a mantra refund', () => {
@@ -467,8 +467,7 @@ test('Symbol of Ignition burns on other player hits within its active field', ()
   assert.deepEqual(ignitions(simulate(['Symbol of Ignition', { type: 'wait', durationMs: 6000 }])), []);
 });
 
-test('symbol and projectile ignition independently block through 240 ms without triggering themselves', () => {
-  // A simultaneous melee/projectile pair may ignite twice; each lane then enforces its own cooldown.
+test('all Ignition triggers share the 240 ms cooldown and cannot ignite themselves', () => {
   const core = { ...createGuardianCoreState(), symbolIgnitionStartsAt: 1, symbolIgnitionUntil: 5 };
   const queued = [];
   const context = {
@@ -478,16 +477,23 @@ test('symbol and projectile ignition independently block through 240 ms without 
     effects: { emit: ({ event }) => queued.push(event) }
   };
   const strike = { type: 'damage', actorType: 'player', skillId: GUARDIAN_SKILL_IDS.PEACEKEEPER, coefficient: 1 };
-  for (const at of [0.9, 1, 1.239, 1.24, 1.241, 5.001]) {
-    for (const projectile of [false, true]) reactToSymbolOfIgnition(context, { ...strike, at, projectile });
+  for (const [at, projectile] of [
+    [0.9, false],
+    [1, false],
+    [1, true],
+    [1.239, true],
+    [1.24, true],
+    [1.241, true],
+    [1.242, false],
+    [5.001, false]
+  ]) {
+    reactToSymbolOfIgnition(context, { ...strike, at, projectile });
   }
 
   assert.deepEqual(
     queued.map(({ at, projectile }) => [at, projectile]),
     [
       [1, false],
-      [1, true],
-      [1.241, false],
       [1.241, true]
     ]
   );
@@ -495,11 +501,11 @@ test('symbol and projectile ignition independently block through 240 ms without 
   reactToSymbolOfIgnition(context, { ...strike, at: 2, skillId: GUARDIAN_SKILL_IDS.SYMBOL_OF_IGNITION });
   reactToSymbolOfIgnition(context, { ...queued[0], at: 2 });
   reactToSymbolOfIgnition(context, { ...strike, type: 'condition', condition: 'Burning', at: 2 });
-  assert.equal(queued.length, 4);
+  assert.equal(queued.length, 2);
 });
 
 test('torch pulses and fire-whirl bolts ignite through the condition application hook', () => {
-  // Condition-only pulses must enter the correct lane without converting every Burning application into a trigger.
+  // Torch pulses and fire-whirl bolts can spend the same cooldown as direct hits.
   for (const whirling of [false, true]) {
     const result = createObservedProfessionSimulator(guardianProfession, {
       ...config,
@@ -522,28 +528,13 @@ test('torch pulses and fire-whirl bolts ignite through the condition application
           : event.skillId === GUARDIAN_SKILL_IDS.ZEALOTS_FLAME)
     );
     const ignitions = result.resolvedEvents.filter(
-      (event) =>
-        event.type === 'condition' &&
-        event.skillId === GUARDIAN_SKILL_IDS.SYMBOL_OF_IGNITION &&
-        event.projectile === whirling
+      (event) => event.type === 'condition' && event.skillId === GUARDIAN_SKILL_IDS.SYMBOL_OF_IGNITION
     );
-    assert.ok(ignitions.length > 0);
-    assert.ok(ignitions.every((ignition) => pulses.some((pulse) => pulse.at === ignition.at)));
-
-    if (whirling) {
-      // Whirl strikes use the other lane, so a bolt may ignite at the same instant as a strike.
-      assert.ok(
-        ignitions.some((ignition) =>
-          result.resolvedEvents.some(
-            (event) =>
-              event.type === 'condition' &&
-              event.skillId === GUARDIAN_SKILL_IDS.SYMBOL_OF_IGNITION &&
-              event.projectile === false &&
-              event.at === ignition.at
-          )
-        )
-      );
-    }
+    const pulseIgnitions = ignitions.filter((event) => event.projectile === whirling);
+    assert.ok(pulseIgnitions.length > 0);
+    assert.ok(pulseIgnitions.every((ignition) => pulses.some((pulse) => pulse.at === ignition.at)));
+    const timesMs = ignitions.map((event) => Math.round(event.at * 1000));
+    assert.ok(timesMs.slice(1).every((at, i) => at - timesMs[i] > 240));
   }
 });
 

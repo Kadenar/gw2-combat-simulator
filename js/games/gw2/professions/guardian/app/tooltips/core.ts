@@ -99,14 +99,14 @@ export const guardianCoreTooltips = {
         ).facts
     ),
     [ID.SYMBOL_OF_IGNITION]: skillTooltip(
-      'Create a damaging symbol and an ignition field. Other qualifying player strikes, torch pulses, and fire-whirl bolts trigger additional Burning while the field is active. Projectile and nonprojectile triggers have independent cooldowns.',
+      'Create a damaging symbol and an ignition field. Other qualifying player strikes, torch pulses, and fire-whirl bolts can trigger additional Burning while the field is active. All triggers share one cooldown.',
       (balanceContext) => [
         ...simulationEffectFacts(
           requireSkillAction(requireSkill(balanceContext.catalog, ID.SYMBOL_OF_IGNITION), 'ignition').effects,
           'ignition field; Burning is per trigger'
         ).facts,
         {
-          name: 'Ignition interval per trigger group',
+          name: 'Ignition interval',
           detail: tooltipSeconds(
             skillNumber(requireSkill(balanceContext.catalog, ID.SYMBOL_OF_IGNITION), 'internalCooldown')
           )

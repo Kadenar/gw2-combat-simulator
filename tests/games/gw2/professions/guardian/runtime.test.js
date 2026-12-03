@@ -697,7 +697,7 @@ test('Firebrand mantra recharge wakes ignore transient Alacrity and preserve lat
 });
 
 test('Firebrand Ashes grants at application, ignores misses, and preserves hit lineage at inclusive expiry', () => {
-  const expiry = fb(run([ID.TOME_OF_JUSTICE, ID.ASHES_OF_THE_JUST], firebrand)).ashes.expiresAt;
+  const expiry = fb(run([ID.TOME_OF_JUSTICE, ID.ASHES_OF_THE_JUST], firebrand)).ashes.grants[0].expiresAt;
   const result = run([ID.TOME_OF_JUSTICE, ID.ASHES_OF_THE_JUST, wait(11000)], firebrand, {
     initialize: (runtime) => {
       strike(runtime, 0.2);
@@ -716,12 +716,12 @@ test('Firebrand Ashes grants at application, ignores misses, and preserves hit l
     [1, 'impact-1'],
     [expiry, `impact-${expiry}`]
   ]);
-  assert.equal(fb(result).ashes.count, 0);
+  assert.deepEqual(fb(result).ashes.grants, []);
   const canceled = run(
     [ID.TOME_OF_JUSTICE, { type: 'cast', skillId: ID.ASHES_OF_THE_JUST, interruptAfterMs: 1 }, wait(1000)],
     firebrand
   );
-  assert.equal(fb(canceled).ashes.count, 0);
+  assert.deepEqual(fb(canceled).ashes.grants, []);
   assert.equal(fb(canceled).tomePages.value, 8);
   assert.equal(
     canceled.resolvedEvents.some((event) => event.kind === 'ashes-of-the-just'),
@@ -751,7 +751,7 @@ test('removed Firebrand components preserve independent page grants and Might wi
   );
   assert.deepEqual(result.warnings, []);
   assert.equal(fb(result).tomePages.value, 2);
-  assert.equal(fb(result).ashes.count, 0);
+  assert.deepEqual(fb(result).ashes.grants, []);
   assert.equal(observedRuntime(result).procs.deadline('guardian.firebrand.quickfire'), 0);
   assert.equal(observedRuntime(result).procs.deadline('guardian.firebrand.stalwartSpeed'), 0);
   assert.ok(result.resolvedEvents.some((event) => event.kind === 'might' && event.skillId === ID.ASHES_OF_THE_JUST));
@@ -1374,7 +1374,7 @@ test('Furious Focus claims symbol recharge once for a ready Justice activation',
   assert.notEqual(pulses[0].activationId, result.steps[0].activationId);
 });
 
-test('Symbol of Ignition claims independent projectile and nonprojectile cooldowns from accepted impacts', () => {
+test('Symbol of Ignition claims one cooldown across accepted impacts', () => {
   const result = run(
     [wait(1000)],
     {},
@@ -1397,7 +1397,7 @@ test('Symbol of Ignition claims independent projectile and nonprojectile cooldow
     result.resolvedEvents
       .filter((event) => event.type === 'condition' && event.skillId === ID.SYMBOL_OF_IGNITION)
       .map((event) => event.at),
-    [0.52, 0.52, 0.8, 1]
+    [0.52, 0.8]
   );
 });
 

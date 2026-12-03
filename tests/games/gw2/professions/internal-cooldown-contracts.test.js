@@ -509,8 +509,7 @@ test('Guardian charge procs stay blocked at the exact ICD boundary', () => {
     config: {},
     catalog: guardianCatalog
   });
-  state.ashes.count = 2;
-  state.ashes.expiresAt = 10;
+  state.ashes.grants.push({ count: 2, expiresAt: 10 });
   state.ashes.readyAt = READY_AT;
   const { context, procs, conditions } = professionContext({
     id: 'guardian',
@@ -522,11 +521,11 @@ test('Guardian charge procs stay blocked at the exact ICD boundary', () => {
   const event = { type: 'damage', actorType: 'player', coefficient: 1, at: READY_AT };
 
   reactToAshesHit(context, event);
-  assert.equal(state.ashes.count, 2);
+  assert.equal(state.ashes.grants[0].count, 2);
   assert.equal(conditions.length, 0);
 
   reactToAshesHit(context, { ...event, at: AFTER_READY_AT });
-  assert.equal(state.ashes.count, 1);
+  assert.equal(state.ashes.grants[0].count, 1);
   assert.equal(conditions.length, 1);
   assert.equal(procs.length, 1);
 });
