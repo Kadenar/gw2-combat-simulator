@@ -169,8 +169,11 @@ export const vindicatorUi: RevenantUiSlice = Object.freeze({
         plural: 'endurance',
         // Capacity is the shared Revenant bound used by live recovery.
         maximum: state[STATE.ENDURANCE]?.maximum ?? ENDURANCE.maximum,
-        value: state[STATE.ENDURANCE]?.value ?? ENDURANCE.maximum,
-        canStart: false,
+        value: state[STATE.ENDURANCE]?.value ?? context.build?.initialEndurance ?? ENDURANCE.maximum,
+        // The shared starting-resource editor persists this value with the build.
+        canStart: true,
+        startMaximum: ENDURANCE.maximum,
+        buildKey: 'initialEndurance' as const,
         step: 1,
         displayMode: 'bar',
         pipStyle: 'endurance',

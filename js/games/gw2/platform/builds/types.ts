@@ -86,6 +86,7 @@ export interface Gw2BuildResources {
   initialSpinningAxes?: number;
   initialPreSteal?: number;
   initialEnergy?: number;
+  initialEndurance?: number;
   initialCatalystEnergy?: number;
   initialEvokerCharges?: number;
   initialEvokerEmpowered?: number;

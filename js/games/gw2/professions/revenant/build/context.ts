@@ -14,6 +14,7 @@ export const profession: BoundProfession = withActivePatchPreview(revenantProfes
 export const createBuildContext = bindBuildContext<RevenantCanonicalBuild, RevenantConfig>(profession)(
   (build) => ({
     initialEnergy: build.initialEnergy,
+    initialEndurance: build.initialEndurance,
     selectedLegends: build.selectedLegends,
     startingLegend: build.startingLegend
   }),

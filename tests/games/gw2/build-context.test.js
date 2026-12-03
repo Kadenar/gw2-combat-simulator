@@ -234,7 +234,7 @@ test('profession starting resources and selections survive headless composition'
       'selectedHammerSkillIds',
       'initialUntamedState'
     ],
-    revenant: ['initialEnergy', 'selectedLegends', 'startingLegend'],
+    revenant: ['initialEnergy', 'initialEndurance', 'selectedLegends', 'startingLegend'],
     thief: ['initialInitiative', 'initialSpinningAxes', 'initialPreSteal', 'initialShadowForce', 'selectedDodge'],
     warrior: ['initialResource']
   };

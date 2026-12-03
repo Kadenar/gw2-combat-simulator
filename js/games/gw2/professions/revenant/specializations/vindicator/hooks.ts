@@ -1,4 +1,5 @@
 import { hasTrait } from '#gw2/platform/builds/selected-traits.js';
+import { ENDURANCE } from '#gw2/platform/combat/resources/endurance-rules.js';
 import { ACTOR } from '#gw2/platform/constants.js';
 import { strikeEffectCoefficient } from '#gw2/platform/effects/authoring.js';
 import { CAST_READY, denySkillCast } from '#gw2/platform/execution/availability.js';
@@ -28,7 +29,8 @@ import {
 } from '#gw2/professions/revenant/specializations/vindicator/skills/dodge-skills.js';
 import { vindicatorState } from '#gw2/professions/revenant/specializations/vindicator/state.js';
 import { forerunnerOfDeathActive } from '#gw2/professions/revenant/specializations/vindicator/traits/behavior.js';
-import type { RevenantRuntimeState, RevenantSkill } from '#gw2/professions/revenant/types.js';
+import type { RevenantConfig, RevenantRuntimeState, RevenantSkill } from '#gw2/professions/revenant/types.js';
+import { boundedNumber } from '#kernel/core/numeric.js';
 
 const ENERGY_MELD_IDS = new Set<SkillId>([ID.ENERGY_MELD, ID.ENERGY_MELD_ID_72058]);
 
@@ -103,6 +105,11 @@ function energyMeld(runtime: RevenantRuntime): void {
 
 /** Vindicator owns its dodge landings, Energy Meld, and Alliance invocation on the shared live state. */
 export const vindicatorHooks: RuntimeHooks<RevenantRuntimeState, RevenantSkill> = {
+  // Apply the saved starting pool before opening actions evaluate dodge availability.
+  initialize(runtime) {
+    const initial = (runtime.config as RevenantConfig).initialEndurance;
+    runtime.endurance.spend(ENDURANCE.maximum - boundedNumber(initial, ENDURANCE.maximum, 0, ENDURANCE.maximum));
+  },
   buffPolicies: vindicatorBuffPolicies,
   // The F4 attack needs its grandmaster, but never requires Alliance to be equipped or active.
   availability(runtime, skill) {

@@ -54,7 +54,8 @@ export function createRevenantBuildDefaults(): RevenantCanonicalBuild {
         hitboxSize: 'small'
       }
     }),
-    initialEnergy: 50
+    initialEnergy: 50,
+    initialEndurance: 100
   };
 }
 
@@ -67,6 +68,11 @@ const revenantBuildCodec = createProfessionBuildCodec<RevenantCanonicalBuild>({
   assumptionControls: REVENANT_ASSUMPTION_CONTROLS,
   // Shared resources use the same schema in both persistence paths.
   extraFields: {
+    initialEndurance: {
+      type: 'number',
+      minimum: 0,
+      maximum: 100
+    },
     initialEnergy: {
       type: 'number',
       minimum: 0,

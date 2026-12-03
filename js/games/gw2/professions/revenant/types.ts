@@ -52,12 +52,14 @@ export interface RevenantCanonicalBuild extends Gw2CanonicalBuild {
   selectedLegends: string[];
   startingLegend: string;
   initialEnergy: number;
+  initialEndurance: number;
 }
 
 export interface RevenantConfig extends Gw2Config {
   readonly selectedLegends?: readonly string[];
   readonly startingLegend?: string;
   readonly initialEnergy?: number;
+  readonly initialEndurance?: number;
 }
 
 export interface RevenantTimedStack {

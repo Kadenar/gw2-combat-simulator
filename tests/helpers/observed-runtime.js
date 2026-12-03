@@ -46,7 +46,12 @@ export function observeGw2Runtime(options) {
 
         if (options.config?.initialEndurance != null && options.profession.endurance) {
           const maximum = options.profession.endurance.maximum(context.mechanics);
-          context.endurance.spend(maximum - Math.min(maximum, Math.max(0, options.config.initialEndurance)));
+          // Native starting controls may already have initialized the pool; fixtures apply only the remaining delta.
+          const current = options.profession.endurance.state(context.mechanics).value;
+          const desired = Math.min(maximum, Math.max(0, options.config.initialEndurance));
+
+          if (current > desired) context.endurance.spend(current - desired);
+          else if (current < desired) context.endurance.grant(desired - current);
         }
       }
     }
