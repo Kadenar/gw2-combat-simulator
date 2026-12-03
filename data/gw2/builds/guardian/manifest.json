@@ -23,15 +23,15 @@
         "build": "data/gw2/builds/guardian/b-condi-willbender-pistol-torch.json",
         "rotation": "data/gw2/rotations/guardian/r-condi-willbender-pistol-torch-bench.json",
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/guardian/condition-willbender-pistol-torch-pistol",
-        "benchmarkDps": 44066,
+        "benchmarkDps": 43524,
         "upToDate": true,
         "benchmarkApm": 80.7,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 42748, "phase": 42748 },
-          "80-60": { "cumulative": 43483, "phase": 44259 },
-          "60-40": { "cumulative": 43134, "phase": 42453 },
-          "40-20": { "cumulative": 43774, "phase": 45882 },
-          "20-0": { "cumulative": 44066, "phase": 45325 }
+          "100-80": { "cumulative": 42246, "phase": 42246 },
+          "80-60": { "cumulative": 41915, "phase": 41583 },
+          "60-40": { "cumulative": 42634, "phase": 44147 },
+          "40-20": { "cumulative": 43235, "phase": 45106 },
+          "20-0": { "cumulative": 43524, "phase": 44865 }
         }
       },
       {
@@ -39,15 +39,15 @@
         "build": "data/gw2/builds/guardian/b-condi-willbender-scepter-pistol.json",
         "rotation": "data/gw2/rotations/guardian/r-condi-willbender-scepter-pistol-bench.json",
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/guardian/condition-willbender-scepter-pistol-pistol-torch",
-        "benchmarkDps": 42454,
+        "benchmarkDps": 41914,
         "upToDate": true,
         "benchmarkApm": 84.6,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 39859, "phase": 39859 },
-          "80-60": { "cumulative": 42154, "phase": 44693 },
-          "60-40": { "cumulative": 42678, "phase": 43785 },
-          "40-20": { "cumulative": 42549, "phase": 42166 },
-          "20-0": { "cumulative": 42454, "phase": 42082 }
+          "100-80": { "cumulative": 40825, "phase": 40825 },
+          "80-60": { "cumulative": 41692, "phase": 42648 },
+          "60-40": { "cumulative": 42321, "phase": 43595 },
+          "40-20": { "cumulative": 42037, "phase": 41184 },
+          "20-0": { "cumulative": 41914, "phase": 41407 }
         }
       },
       {
@@ -86,15 +86,15 @@
         "label": "Condition Alacrity (Pistol / Torch + Pistol / Pistol)",
         "build": "data/gw2/builds/guardian/b-condi-alac-willbender-pistol-torch.json",
         "rotation": "data/gw2/rotations/guardian/r-condi-alac-willbender-pistol-torch-bench.json",
-        "benchmarkDps": 39430,
+        "benchmarkDps": 38850,
         "upToDate": true,
         "benchmarkApm": 79.7,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 38856, "phase": 38856 },
-          "80-60": { "cumulative": 39930, "phase": 41117 },
-          "60-40": { "cumulative": 39426, "phase": 38445 },
-          "40-20": { "cumulative": 39487, "phase": 39667 },
-          "20-0": { "cumulative": 39430, "phase": 39199 }
+          "100-80": { "cumulative": 38413, "phase": 38413 },
+          "80-60": { "cumulative": 39439, "phase": 40517 },
+          "60-40": { "cumulative": 39387, "phase": 39282 },
+          "40-20": { "cumulative": 38974, "phase": 37772 },
+          "20-0": { "cumulative": 38850, "phase": 38354 }
         }
       }
     ]
