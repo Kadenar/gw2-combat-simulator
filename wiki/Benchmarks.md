@@ -28,8 +28,12 @@ These views read saved simulator metrics. Unreached health endpoints have no val
 3. Select **Run comparison** and review warnings for each run.
 4. Switch between **Average**, **Last 1s**, and **Last 5s** to compare sustained damage or burst windows.
 
-Drag across the chart to zoom, click to pin a time, or toggle legend entries to hide curves. Completed results remain
-cached until the page reloads. **Partial comparison** means some visible runs have ended, so later values cover fewer
+Drag across the chart to zoom in on time, then select **Fit DPS** to fit the vertical axis to the visible curves in
+that window, with a little padding. Fit DPS also works on the full timeline. The fitted range stays fixed until you
+fit again or reset. **Reset zoom** (also double-click or Escape) restores the full timeline and zero-based DPS axis.
+Zooming changes only the view, not the DPS calculation. Click to pin a time, or toggle legend entries to hide curves.
+Completed results remain cached until the page reloads. **Partial comparison** means some visible runs have ended,
+so later values cover fewer
 builds. **Cancel run** stops an in-progress comparison.
 
 When an active balance preview is available, **Patch preview** provides the corresponding comparison view. Keep the

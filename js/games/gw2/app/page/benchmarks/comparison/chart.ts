@@ -26,8 +26,14 @@ export function mountComparisonChart(
   partialLabel: HTMLElement,
   state: () => ChartState,
   inspect: (timeMs: number, pin?: boolean) => void,
-  rangeChanged: (start: number, end: number, zoomed: boolean) => void
-): { draw: () => void; reveal: (result: ComparisonResult) => void; reset: () => void; dispose: () => void } {
+  rangeChanged: (start: number, end: number, zoomed: boolean, canFit: boolean) => void
+): {
+  draw: () => void;
+  reveal: (result: ComparisonResult) => void;
+  fitDps: () => void;
+  reset: () => void;
+  dispose: () => void;
+} {
   const context = canvas.getContext('2d')!;
   const events = new AbortController();
   const window = canvas.ownerDocument.defaultView!;
@@ -36,8 +42,9 @@ export function mountComparisonChart(
   const revealDurationMs = 1000;
   let frame: number | null = null;
   let range: [number, number] | null = null;
+  let dpsRange: [number, number] | null = null;
   let drag: { id: number; start: number; end: number; x: number; moved: boolean } | null = null;
-  const padding = { left: 49, right: 20, top: 24, bottom: 32 };
+  const padding = { left: 58, right: 20, top: 24, bottom: 32 };
   const visibleRange = (): [number, number] => range ?? [0, Math.max(1000, state().durationMs)];
   const timeAt = (event: PointerEvent): number => {
     const rect = canvas.getBoundingClientRect();
@@ -45,6 +52,45 @@ export function mountComparisonChart(
     const fraction = (event.clientX - rect.left - padding.left) / (rect.width - padding.left - padding.right);
     return Math.round(start + Math.min(1, Math.max(0, fraction)) * (end - start));
   };
+
+  function visibleValues(current: ChartState, start: number, end: number): number[] {
+    return current.lines.flatMap((line) => {
+      const through = Math.min(end, line.result.durationMs);
+
+      // A run that ended before this window contributes neither its final value nor a synthetic zero.
+      if (start > through) return [];
+
+      const values = line.points.filter((point) => point.t >= start && point.t <= through).map((point) => point.v);
+      for (const boundary of [start, through]) {
+        const value = comparisonDpsAt(line.result, boundary, current.mode);
+
+        if (value !== null) values.push(value);
+
+        // Include the drawn segment at clipped edges, even for windows narrower than the 250ms samples.
+        const next = line.points.findIndex((point) => point.t >= boundary);
+        const before = line.points[next - 1];
+        const after = line.points[next];
+
+        if (before && after)
+          values.push(before.v + ((boundary - before.t) / (after.t - before.t)) * (after.v - before.v));
+      }
+
+      return values.filter(Number.isFinite);
+    });
+  }
+
+  function fitDps(): void {
+    const values = visibleValues(state(), ...visibleRange());
+
+    if (!values.length) return;
+
+    const minimum = values.reduce((min, value) => Math.min(min, value), Infinity);
+    const maximum = values.reduce((max, value) => Math.max(max, value), -Infinity);
+    // Use the spread rather than total DPS so nearby curves separate; flat and zero curves still have a range.
+    const headroom = Math.max(1, (maximum - minimum) * 0.05);
+    dpsRange = [Math.max(0, minimum - headroom), maximum + headroom];
+    draw();
+  }
 
   function draw(): void {
     if (frame !== null) window.cancelAnimationFrame(frame);
@@ -75,17 +121,13 @@ export function mountComparisonChart(
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
     context.clearRect(0, 0, width, height);
     const [start, end] = visibleRange();
-    // Include zoom boundaries even when a narrow selection falls between the display's 250ms samples.
-    const values = current.lines.flatMap((line) => [
-      ...line.points.filter((point) => point.t >= start && point.t <= end).map((point) => point.v),
-      comparisonDpsAt(line.result, start, current.mode) ?? 0,
-      comparisonDpsAt(line.result, Math.min(end, line.result.durationMs), current.mode) ?? 0
-    ]);
-    const maximum = chartAxisMaximum(values, true);
+    const values = visibleValues(current, start, end);
+    const [minimum, maximum] = dpsRange ?? [0, chartAxisMaximum(values, true)];
     const plotWidth = width - padding.left - padding.right;
     const plotHeight = height - padding.top - padding.bottom;
     const xAt = (time: number): number => padding.left + ((time - start) / (end - start)) * plotWidth;
-    const yAt = (value: number): number => height - padding.bottom - (value / maximum) * plotHeight;
+    const yAt = (value: number): number =>
+      height - padding.bottom - ((value - minimum) / (maximum - minimum)) * plotHeight;
     const revealEnd = (result: ComparisonResult): number => {
       const started = reveals.get(result);
 
@@ -120,11 +162,14 @@ export function mountComparisonChart(
     }
 
     for (let i = 0; i <= 4; i++) {
-      const value = (maximum * i) / 4;
+      const step = (maximum - minimum) / 4;
+      const value = minimum + step * i;
       const y = yAt(value);
       context.fillStyle = '#96928a';
       context.textAlign = 'right';
-      context.fillText(value ? `${Number((value / 1000).toFixed(1))}k` : '0', padding.left - 9, y);
+      // Increase precision when fitted curves differ by less than 100 DPS so tick labels stay distinct.
+      const precision = Math.max(dpsRange ? 3 : 1, Math.ceil(Math.log10(1000 / step)));
+      context.fillText(value ? `${Number((value / 1000).toFixed(precision))}k` : '0', padding.left - 9, y);
       context.strokeStyle = '#302c31';
       context.setLineDash([2, 4]);
       context.beginPath();
@@ -227,7 +272,7 @@ export function mountComparisonChart(
       context.fillText(`${(current.cursor / 1000).toFixed(3)}s`, x + 38, 9);
     }
 
-    rangeChanged(start, end, range !== null);
+    rangeChanged(start, end, range !== null || dpsRange !== null, values.length > 0);
 
     if (reveals.size) {
       frame = window.requestAnimationFrame(() => {
@@ -239,6 +284,7 @@ export function mountComparisonChart(
 
   function reset(): void {
     range = null;
+    dpsRange = null;
     draw();
   }
 
@@ -339,6 +385,7 @@ export function mountComparisonChart(
       if (!reducedMotion.matches) reveals.set(result, window.performance.now());
     },
     reset,
+    fitDps,
     dispose: () => {
       if (frame !== null) window.cancelAnimationFrame(frame);
 
