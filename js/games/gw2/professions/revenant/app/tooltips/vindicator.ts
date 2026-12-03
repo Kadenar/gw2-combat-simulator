@@ -50,9 +50,12 @@ export const vindicatorTooltips = {
       'Strike nearby foes, knock them down for 3 seconds, and finish a combo with a blast. Requires Friend of the Luxons and works with any equipped legends.'
     ),
     [ID.ALLIANCE_TACTICS]: skillTooltip(
-      'Switch between Luxon and Kurzick skills without swapping legends. Balance in Discord grants endurance in combat. Each faction keeps its own cooldowns.',
+      "Switch between Luxon and Kurzick skills while Legendary Alliance Stance is active. Keep your current Energy and each faction's skill cooldowns. With Balance in Discord, gain endurance when used in combat.",
       (_context, skill) => [
-        { name: 'Endurance with Balance in Discord', detail: tooltipDecimal(tooltipNumber(skill, 'resourceGain')) }
+        {
+          name: 'Endurance in combat with Balance in Discord',
+          detail: tooltipDecimal(tooltipNumber(skill, 'resourceGain'))
+        }
       ]
     ),
     [ID.SELFLESS_SPIRIT]: skillTooltip('Spend Energy to heal nearby allies. Healing is outside simulation scope.'),
@@ -98,8 +101,15 @@ export const vindicatorTooltips = {
   traits: {
     [TRAIT.TENACIOUS_RUIN]: traitTooltip('Replace the ordinary dodge with the selected Vindicator dodge attack.'),
     [TRAIT.BALANCE_IN_DISCORD]: traitTooltip(
-      'Gain endurance on successful legend swaps in combat. Alliance Tactics grants its separate endurance reward in combat.',
-      [['resourceGain', 'Endurance per combat legend swap']]
+      'Gain endurance when you swap legends or switch Alliance factions with Alliance Tactics. Both rewards require combat.',
+      // Both rewards read their owning balance data so the trait explains the F3 exception alongside legend swaps.
+      (context) => [
+        profileFact(context, TRAIT.BALANCE_IN_DISCORD, 'resourceGain', 'Endurance on legend swap'),
+        {
+          name: 'Endurance on Alliance Tactics',
+          detail: tooltipDecimal(tooltipNumber(context.catalog.skillsById.get(ID.ALLIANCE_TACTICS), 'resourceGain'))
+        }
+      ]
     ),
     [TRAIT.RISE_TO_THE_OCCASION]: traitTooltip(
       'Player-owned strikes deal increased damage while endurance is below full. Outgoing healing is outside simulation scope.',

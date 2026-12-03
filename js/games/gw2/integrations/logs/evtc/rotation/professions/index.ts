@@ -5,7 +5,10 @@ import { chronomancerShiftActions } from '#gw2/integrations/logs/evtc/rotation/p
 import { mirageCloakActions } from '#gw2/integrations/logs/evtc/rotation/professions/mesmer/mirage-cloak.js';
 import { selectRangerPetCommands } from '#gw2/integrations/logs/evtc/rotation/professions/ranger/pet-commands.js';
 import { rangerRepresentedActions } from '#gw2/integrations/logs/evtc/rotation/professions/ranger/represented-actions.js';
-import { markVindicatorDodgeAutos } from '#gw2/integrations/logs/evtc/rotation/professions/revenant/vindicator.js';
+import {
+  markVindicatorDodgeAutos,
+  restoreVindicatorAllianceTactics
+} from '#gw2/integrations/logs/evtc/rotation/professions/revenant/vindicator.js';
 import type {
   EvtcProfessionReconstructionContext,
   EvtcRecordedRotationAction
@@ -42,6 +45,8 @@ function representedProfessionActions(
       return context.profile.specializationId === 'mirage' ? mirageCloakActions(context) : context.recordedActions;
     case 'ranger':
       return rangerRepresentedActions(context);
+    case 'revenant':
+      return restoreVindicatorAllianceTactics(context);
     case 'warrior':
       return warriorSignetActions(context);
     default:

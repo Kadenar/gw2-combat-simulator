@@ -64,6 +64,7 @@ import { buildReplayTimeline } from '#gw2/integrations/logs/shared/rotation/time
 import { replayCastLaneDurationMs } from '#gw2/integrations/logs/shared/rotation/timing.js';
 import type { RotationCommand } from '#gw2/platform/builds/rotation.js';
 import { quantizeGw2ActionTimingMs } from '#gw2/platform/combat/action-tick.js';
+import { REVENANT_SKILL_IDS } from '#gw2/professions/revenant/data/ids.js';
 
 const TIMING_TOLERANCE_MS = 50;
 
@@ -273,6 +274,16 @@ function warningList(actions: readonly EvtcRotationAction[]): string[] {
   );
   const unfinished = actions.filter((action) => action.status === 'unknown');
   const warnings: string[] = [LOG_OPENER_WARNING];
+
+  // Faction skills establish the required bar, but not the precise time of an unrecorded F3 input.
+  if (
+    actions.some(
+      (action) => action.skillId === REVENANT_SKILL_IDS.ALLIANCE_TACTICS && action.evidence === 'synthesized'
+    )
+  )
+    warnings.push(
+      'Missing Alliance Tactics casts were inserted before skills requiring the other faction. Swap timing is inferred; review the opener and endurance timing.'
+    );
 
   if (unsupported.length) {
     warnings.push(
