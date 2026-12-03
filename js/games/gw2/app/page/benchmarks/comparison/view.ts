@@ -51,7 +51,7 @@ export function mountBenchmarkComparison(root: HTMLElement): BenchmarkComparison
         </section>
         <p class="bc-status" data-bc-status role="status" aria-live="polite"></p>
         <div class="bc-chart-section"><div class="bc-chart-heading"><div><h3 data-bc-title>Average DPS over time</h3><p data-bc-description>Total damage divided by time since first damage.</p></div><div class="bc-segmented" role="group" aria-label="DPS measurement"><button type="button" data-bc-mode="average" aria-pressed="true">Average</button><button type="button" data-bc-mode="1" aria-pressed="false">Last 1s</button><button type="button" data-bc-mode="5" aria-pressed="false">Last 5s</button></div></div>
-          <div class="bc-chart-controls"><button type="button" data-bc-reset class="bc-quiet" disabled>Reset zoom</button></div>
+          <div class="bc-chart-controls"><button type="button" data-bc-fit class="bc-quiet" title="Fit the DPS axis to visible curves in the current time window" disabled>Fit DPS</button><button type="button" data-bc-reset class="bc-quiet" title="Restore the full timeline and zero-based DPS axis" disabled>Reset zoom</button></div>
           <div class="bc-plot"><canvas data-bc-canvas tabindex="0" aria-label="Build DPS comparison. Left and right arrows inspect time; Enter pins time; drag to zoom; Escape resets zoom." aria-describedby="bc-chart-help"></canvas><span class="bc-partial" data-bc-partial hidden title="Some visible runs have ended. Values in this region cover fewer builds.">Partial comparison</span><div class="bc-empty" data-bc-empty><div class="bc-loading" data-bc-loading hidden aria-hidden="true"><svg viewBox="0 0 160 64" fill="none"><path class="bc-loading-grid" d="M8 16H152M8 32H152M8 48H152"/><path class="bc-loading-curve bc-loading-gold" pathLength="1" d="M8 54C20 54 21 8 35 12S50 43 67 34S90 19 107 25S130 30 152 18"/><path class="bc-loading-curve bc-loading-blue" pathLength="1" d="M8 54C22 54 24 38 38 35S55 17 73 24S91 42 110 33S137 22 152 27"/><path class="bc-loading-curve bc-loading-purple" pathLength="1" d="M8 54C27 54 34 48 48 44S68 30 87 35S122 15 152 21"/></svg></div><strong data-bc-empty-title>Choose your builds</strong><p data-bc-empty-copy>Add one or more builds, then run a comparison.</p></div></div>
           <div class="bc-legend" data-bc-legend role="group" aria-label="Visible build curves"></div>
         </div>
@@ -114,9 +114,10 @@ export function mountBenchmarkComparison(root: HTMLElement): BenchmarkComparison
       renderValues();
       chart.draw();
     },
-    (_start, _end, zoomed) => {
+    (_start, _end, zoomed, canFit) => {
       // Expose zoom recovery without repeating the chart's time axis in a separate label.
       get<HTMLButtonElement>('reset').disabled = !zoomed;
+      get<HTMLButtonElement>('fit').disabled = !canFit;
     }
   );
 
@@ -481,6 +482,7 @@ export function mountBenchmarkComparison(root: HTMLElement): BenchmarkComparison
     search.focus();
   });
   get('reset').addEventListener('click', chart.reset);
+  get('fit').addEventListener('click', chart.fitDps);
   root.ownerDocument.defaultView?.addEventListener('pagehide', () => {
     runner.cancel();
     chart.dispose();
