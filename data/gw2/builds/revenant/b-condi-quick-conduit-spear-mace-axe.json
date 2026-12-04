@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 4,
+  "profession": "revenant",
+  "gear": {
+    "Helm": "Viper's",
+    "Shoulders": "Ritualist's",
+    "Chest": "Ritualist's",
+    "Gloves": "Ritualist's",
+    "Leggins": "Ritualist's",
+    "Boots": "Ritualist's",
+    "Amulet": "Ritualist's",
+    "Ring1": "Ritualist's",
+    "Ring2": "Ritualist's",
+    "Accessory1": "Ritualist's",
+    "Accessory2": "Ritualist's",
+    "Back": "Ritualist's",
+    "Weapon1": "Ritualist's",
+    "Weapon2": "Ritualist's"
+  },
+  "weapons": ["Spear", ""],
+  "alternateWeapons": ["Mace", "Axe"],
+  "rune": "Trapper",
+  "weaponSigils": [
+    ["Torment", "Bursting"],
+    ["Geomancy", "Doom"]
+  ],
+  "relic": "Fractal",
+  "food": "Salsa-Topped Veggie Flatbread",
+  "utility": "Magnanimous Tuning Crystal",
+  "jadeBotCore": true,
+  "infusions": [
+    {
+      "stat": "Condition Damage",
+      "count": 15
+    },
+    {
+      "stat": "Expertise",
+      "count": 3
+    },
+    {
+      "stat": "Condition Damage",
+      "count": 0
+    }
+  ],
+  "specializations": [
+    {
+      "name": "Corruption",
+      "traits": "1-1-1"
+    },
+    {
+      "name": "Invocation",
+      "traits": "2-1-2"
+    },
+    {
+      "name": "Conduit",
+      "traits": "2-2-3"
+    }
+  ],
+  "selectedSkillIds": {},
+  "selectedLegends": ["LegendaryDemon", "LegendaryEntity"],
+  "startingLegend": "LegendaryEntity",
+  "assumptions": {
+    "might": 25,
+    "fury": true,
+    "quickness": true,
+    "alacrity": true,
+    "protection": true,
+    "resolution": true,
+    "regeneration": true,
+    "swiftness": true,
+    "vigor": true,
+    "aegis": true,
+    "targetMoving": false,
+    "targetConditions": {
+      "Bleeding": 1,
+      "Burning": true,
+      "Torment": 1,
+      "Vulnerability": 25,
+      "Weakness": true,
+      "Confusion": 1,
+      "Poisoned": true
+    },
+    "targetSkillActivationsPerSecond": 0
+  },
+  "initialEnergy": 50,
+  "startingWeaponSet": 2,
+  "targetHealth": 4000000,
+  "targetArmor": 2597,
+  "initialResource": 0,
+  "alternateWeaponPrefixes": ["Ritualist's", "Ritualist's"]
+}

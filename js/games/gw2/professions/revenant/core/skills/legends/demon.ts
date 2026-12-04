@@ -266,9 +266,9 @@ export const REVENANT_DEMON_SKILL_MECHANICS: Readonly<Record<number, SkillDefini
     cooldown: 0,
     energyCost: 5,
     legendId: 'LegendaryDemon',
-    // Interrupting after the skill commits keeps the remaining cast lockout.
+    // The follow-up commits at 640 ms; later interruption keeps the remaining cast lockout.
     castTimeMs: 920,
-    interruptCommitMs: 680,
+    interruptCommitMs: 640,
     retainsCastLockoutAfterInterrupt: true,
     // Share one impact timing while preserving independent payloads and declaration order.
     effects: impactEffects({ atMs: 560, timingAnchor: 'castStart', timingScale: 'fixed' }, [

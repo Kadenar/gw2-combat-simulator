@@ -286,6 +286,22 @@
           "40-20": { "cumulative": 42033, "phase": 44623 },
           "20-0": { "cumulative": 41843, "phase": 41082 }
         }
+      },
+      {
+        "label": "Condition Quickness (Spear - Mace/Axe)",
+        "build": "data/gw2/builds/revenant/b-condi-quick-conduit-spear-mace-axe.json",
+        "rotation": "data/gw2/rotations/revenant/r-condi-quick-conduit-spear-mace-axe-bench.json",
+        "snowCrowsUrl": "https://snowcrows.com/builds/raids/revenant/condition-quickness-conduit-spear-mace-axe",
+        "benchmarkDps": 34224,
+        "upToDate": true,
+        "benchmarkApm": 92.1,
+        "benchmarkDpsByHealth": {
+          "100-80": { "cumulative": 32333, "phase": 32333 },
+          "80-60": { "cumulative": 33405, "phase": 34571 },
+          "60-40": { "cumulative": 33858, "phase": 34801 },
+          "40-20": { "cumulative": 34070, "phase": 34723 },
+          "20-0": { "cumulative": 34224, "phase": 34885 }
+        }
       }
     ]
   }
