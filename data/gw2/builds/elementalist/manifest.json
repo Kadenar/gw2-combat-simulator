@@ -106,16 +106,16 @@
         "label": "Power (Sword/Dagger) - Fresh Air",
         "build": "data/gw2/builds/elementalist/b-power-tempest-sword.json",
         "rotation": "data/gw2/rotations/elementalist/r-power-tempest-sword.json",
-        "benchmarkDps": 42218,
+        "benchmarkDps": 42696,
         "upToDate": true,
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/elementalist/power-tempest-sword-dagger",
-        "benchmarkApm": 67.7,
+        "benchmarkApm": 69.4,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 45967, "phase": 45967 },
-          "80-60": { "cumulative": 43913, "phase": 42028 },
-          "60-40": { "cumulative": 42130, "phase": 38988 },
-          "40-20": { "cumulative": 42593, "phase": 44076 },
-          "20-0": { "cumulative": 42218, "phase": 40750 }
+          "100-80": { "cumulative": 46611, "phase": 46611 },
+          "80-60": { "cumulative": 44470, "phase": 42482 },
+          "60-40": { "cumulative": 42413, "phase": 38844 },
+          "40-20": { "cumulative": 42685, "phase": 43537 },
+          "20-0": { "cumulative": 42696, "phase": 42742 }
         }
       },
       {
