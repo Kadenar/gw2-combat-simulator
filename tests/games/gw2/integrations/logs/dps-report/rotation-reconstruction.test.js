@@ -437,6 +437,40 @@ test('an opening kit attack identifies its later stow without cancelling a utili
   assert.ok(detonate && !detonate.invalid);
 });
 
+// A stow can report both the immediate bar change and the outgoing kit cast's completion.
+test('Engineer kit stows suppress only the corroborating cast-end swap and retain source evidence', () => {
+  for (const offset of [-2, 0, 2, 26]) {
+    const fixture = reportFixture();
+    fixture.players[0].rotation = [
+      { id: -2, skills: [400, 1000 + offset, 2500].map((castTime) => ({ castTime, duration: 0 })) },
+      { id: 5823, skills: [{ castTime: 0, duration: 1000 }] }
+    ];
+    const result = reconstructDpsReportRotation(parseDpsReport(fixture), catalogFixture());
+    assert.deepEqual(
+      result.actions.filter((action) => action.kind === 'weapon-swap').map((action) => action.timestampMs),
+      offset === 26 ? [1026, 2500] : [2500]
+    );
+    assert.equal(result.actions.filter((action) => action.skillId === 6111).length, 1);
+    assert.ok(result.sourceActions.some((action) => action.rawSkillId === -2 && action.startMs === 1000 + offset));
+    assert.equal(result.rotation.find((command) => command.skillId === 5823).interruptAfterMs, undefined);
+  }
+});
+
+// A new kit entry or weapon attack ends the evidence linking a later swap to the previous stow.
+test('Engineer kit-stow corroboration does not consume a later bar transition', () => {
+  for (const skillId of [5812, 6154]) {
+    const fixture = reportFixture();
+    fixture.players[0].rotation = [
+      { id: 5823, skills: [{ castTime: 0, duration: 1000 }] },
+      { id: -2, skills: [400, 1000].map((castTime) => ({ castTime, duration: 0 })) },
+      { id: skillId, skills: [{ castTime: 600, duration: skillId === 5812 ? 0 : 100 }] }
+    ];
+    const result = reconstructDpsReportRotation(parseDpsReport(fixture), catalogFixture());
+    const transition = result.actions.find((action) => action.timestampMs === 1000);
+    assert.equal(transition.skillId, skillId === 5812 ? 6111 : -3);
+  }
+});
+
 test('paired Engineer bundle swaps recover an unused kit only for an unambiguous loadout', () => {
   // Entry and exit signals survive even when EI omits the equip pseudo-cast because no kit skill was used.
   const fixture = reportFixture();

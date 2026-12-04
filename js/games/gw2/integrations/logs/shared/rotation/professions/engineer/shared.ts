@@ -102,6 +102,8 @@ export function reconstructEngineerDependencies(context: LogActionNormalizationC
   const result: RecordedLogAction[] = [];
   const forgeTransitions = sorted.filter((action) => PHOTON_FORGE_TRANSITION_IDS.has(action.rawSkillId));
   let activeKit: SkillId | null = null;
+  let activeKitCast: RecordedLogAction | null = null;
+  let stowedKitCast: RecordedLogAction | null = null;
 
   for (const [index, action] of sorted.entries()) {
     // EI reports do not always label known trait procs, so reject their fixed IDs before reconstructing player inputs.
@@ -111,11 +113,18 @@ export function reconstructEngineerDependencies(context: LogActionNormalizationC
 
     // A recorded kit attack proves which bundle is active even when its opening equip was omitted.
     // Track that evidence for later stows without inventing the missing preparation input.
-    if (normalized(skill?.type) === 'weapon' && skill?.kitId != null) activeKit = skill.kitId;
+    if (normalized(skill?.type) === 'weapon') {
+      activeKitCast = skill?.kitId != null ? action : null;
+      stowedKitCast = null;
+
+      if (skill?.kitId != null) activeKit = skill.kitId;
+    }
 
     // Forge replaces the kit itself, even when the log omits its paired bundle-change signal.
     if (PHOTON_FORGE_TRANSITION_IDS.has(action.rawSkillId)) {
       activeKit = null;
+      activeKitCast = null;
+      stowedKitCast = null;
     }
 
     const equippedKit = equippedKitId(skill);
@@ -123,6 +132,8 @@ export function reconstructEngineerDependencies(context: LogActionNormalizationC
     if (equippedKit) {
       result.push(action);
       activeKit = equippedKit;
+      activeKitCast = null;
+      stowedKitCast = null;
       continue;
     }
 
@@ -132,6 +143,8 @@ export function reconstructEngineerDependencies(context: LogActionNormalizationC
       // Suppress Forge bundle changes before they can become redundant kit stows, including earlier tied signals.
       if (forgeTransitions.some((forge) => Math.abs(action.start - forge.start) <= KIT_SWAP_SIGNAL_WINDOW_MS)) {
         activeKit = null;
+        activeKitCast = null;
+        stowedKitCast = null;
         continue;
       }
 
@@ -140,9 +153,19 @@ export function reconstructEngineerDependencies(context: LogActionNormalizationC
 
         if (stow) result.push(stow);
 
+        // Stowing during a kit cast can emit another bar-change signal when that same cast finishes.
+        stowedKitCast = stow && activeKitCast && action.start < activeKitCast.end ? activeKitCast : null;
+        activeKitCast = null;
         activeKit = null;
         continue;
       }
+
+      if (stowedKitCast && Math.abs(action.start - stowedKitCast.end) <= KIT_SWAP_SIGNAL_WINDOW_MS) {
+        stowedKitCast = null;
+        continue;
+      }
+
+      stowedKitCast = null;
 
       // EI can omit a kit equip when no kit attack follows. Paired bundle swaps plus one equipped kit
       // identify the transition without guessing a kit for ambiguous loadouts or moving either timestamp.
