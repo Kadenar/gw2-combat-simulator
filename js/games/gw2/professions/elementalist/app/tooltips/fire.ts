@@ -75,10 +75,10 @@ export const elementalistFireTooltips = {
   [TRAIT.PYROMANCERS_PUISSANCE]: (context, trait) => {
     const profile = tooltipProfile(context, trait.id);
     const maximumMight = Math.min(MAX_MIGHT_STACKS, tooltipNumber(profile, 'maximumStacks'));
-    // Keep each reward's trigger distinct and combine base values with their selected Might scaling.
+    // Separate base and capped values from per-stack bonuses so each row has one purpose.
     const factsFor = (effects: NonNullable<typeof profile.effects>) =>
       effects.flatMap((effect) =>
-        simulationEffectFacts([{ ...effect, name: undefined }]).facts.map((fact) => {
+        simulationEffectFacts([{ ...effect, name: undefined }]).facts.flatMap((fact) => {
           if (effect.type === 'boon' && effect.name === 'Attunement Might')
             return { ...fact, name: 'Might on Fire skill' };
 
@@ -92,18 +92,32 @@ export const elementalistFireTooltips = {
 
           if (effect.name === 'Flame Expulsion' && effect.type === 'strike') {
             const perMight = tooltipNumber(profile, 'damageIncreasePerStack');
-            return {
-              ...fact,
-              detail: `${fact.detail} + ${tooltipDecimal(perMight)} per Might (maximum bonus +${tooltipDecimal(perMight * maximumMight)})`
-            };
+            return [
+              {
+                ...fact,
+                detail: `${fact.detail} · maximum ${tooltipDecimal(tooltipNumber(effect, 'coefficient') + perMight * maximumMight)}`
+              },
+              {
+                name: 'Bonus per Might stack',
+                detail: `+${tooltipDecimal(perMight)} coefficient`,
+                icon: fact.icon
+              }
+            ];
           }
 
           if (effect.name === 'Flame Expulsion' && effect.type === 'condition') {
             const perMight = tooltipNumber(profile, 'durationPerTier');
-            return {
-              ...fact,
-              detail: `${fact.detail} + ${tooltipSeconds(perMight)} per Might (maximum ${tooltipSeconds(tooltipNumber(effect, 'duration') + perMight * maximumMight)})`
-            };
+            return [
+              {
+                ...fact,
+                detail: `${fact.detail} · maximum ${tooltipSeconds(tooltipNumber(effect, 'duration') + perMight * maximumMight)}`
+              },
+              {
+                name: 'Duration per Might stack',
+                detail: `+${tooltipSeconds(perMight)}`,
+                icon: fact.icon
+              }
+            ];
           }
 
           return fact;
@@ -112,23 +126,39 @@ export const elementalistFireTooltips = {
 
     return {
       description:
-        'Using skills in Fire grants Might. Leaving Fire or completing Overload Fire triggers Flame Expulsion, which counts your Might when triggered, scales its damage, and shares the counted stacks with other allies.',
-      facts: [
-        ...factsFor((profile.effects ?? []).filter((effect) => effect.name === 'Attunement Might')),
-        { name: 'Flame Expulsion delay', detail: tooltipSeconds(FLAME_EXPULSION_DELAY_SECONDS) },
-        ...factsFor((profile.effects ?? []).filter((effect) => effect.name !== 'Attunement Might'))
+        'Gain Might when using skills in Fire. Leaving Fire or completing Overload Fire triggers Flame Expulsion. Your Might stacks at activation increase its strike damage, burning duration, and Might granted to other allies.',
+      facts: factsFor((profile.effects ?? []).filter((effect) => effect.name === 'Attunement Might')),
+      factSections: [
+        {
+          label: 'Flame Expulsion',
+          description: `Counts up to ${tooltipDecimal(maximumMight)} Might stacks at activation.`,
+          facts: [
+            { name: 'Flame Expulsion delay', detail: tooltipSeconds(FLAME_EXPULSION_DELAY_SECONDS) },
+            ...factsFor((profile.effects ?? []).filter((effect) => effect.name !== 'Attunement Might'))
+          ]
+        }
       ]
     };
   },
-  [TRAIT.INFERNO]: traitTooltip(
-    'Burning scales with power instead of condition damage, retaining the shared burning base damage.',
-    [
-      // Display the Power conversion using combat's canonical Burning scaling.
-      [
-        'coefficientMultiplier',
-        'Burning damage per second per power',
-        (value) => tooltipDecimal(value * CONDITION_FORMULAS.Burning.scaling)
+  [TRAIT.INFERNO]: (context, trait) => {
+    const profile = tooltipProfile(context, trait.id);
+    const scaling = tooltipNumber(profile, 'coefficientMultiplier') * CONDITION_FORMULAS.Burning.scaling;
+    // Show the complete unmodified formula and its units using the shared Burning base damage.
+    return {
+      description: 'Your burning damage scales with Power instead of Condition Damage. Its base damage stays the same.',
+      facts: [],
+      factSections: [
+        {
+          label: 'Burning damage',
+          description: 'Per stack, per second, before damage modifiers.',
+          facts: [
+            {
+              name: 'Burning',
+              detail: `${tooltipDecimal(CONDITION_FORMULAS.Burning.base)} + ${tooltipDecimal(scaling)} × Power`
+            }
+          ]
+        }
       ]
-    ]
-  )
+    };
+  }
 } satisfies NonNullable<ProfessionTooltips['traits']>;
