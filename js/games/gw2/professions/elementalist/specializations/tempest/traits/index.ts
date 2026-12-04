@@ -1,5 +1,5 @@
-import { gw2Time } from '#gw2/platform/combat/clock.js';
 // Profile materialization owns ordinary payload fields; local handlers retain admission and delivery context.
+import { gw2Time } from '#gw2/platform/combat/clock.js';
 import { MODIFIER_TARGET } from '#gw2/platform/combat/modifiers.js';
 import { activeBuffStacks } from '#gw2/platform/combat/query/runtime-query.js';
 import { ACTOR, AURA, BOON, RECIPIENT } from '#gw2/platform/constants.js';
@@ -29,7 +29,10 @@ import {
   auraAccepted,
   type ElementalistReaction
 } from '#gw2/professions/elementalist/core/mechanics/trigger-points.js';
-import { ELEMENTALIST_TRAIT_IDS as TRAIT } from '#gw2/professions/elementalist/data/ids.js';
+import {
+  ELEMENTALIST_OVERLOAD_SKILL_IDS,
+  ELEMENTALIST_TRAIT_IDS as TRAIT
+} from '#gw2/professions/elementalist/data/ids.js';
 import {
   tempestCastCompleted,
   tempestCastCompleting,
@@ -300,20 +303,15 @@ const transcendentTempest = defineTrait<ElementalistSkill>({
     }
   ],
   triggers: [
+    onTriggerPoint(tempestCastStarted, {
+      when: (_runtime, { cast }: ElementalistCastCompleted) => transcendentTempestUsesChannelHit(cast.skill),
+      run: (runtime: ElementalistRuntime, { cast }: ElementalistCastCompleted) =>
+        applyTranscendentTempest(runtime, cast)
+    }),
     {
-      emit: TRAIT.TRANSCENDENT_TEMPEST,
       on: 'castCommit',
-      when: (_runtime, cast) => Boolean(cast.skill.overload),
-      // Apply before final overload packets and same-time completion strikes.
-      attribution: (_runtime, cast) => ({
-        source: 'Transcendent Tempest',
-        sourceId: cast.skill.id,
-        actorType: ACTOR.PLAYER,
-        skillId: cast.skill.id,
-        skillName: 'Transcendent Tempest',
-        priority: -10,
-        offTarget: cast.command.offTarget
-      })
+      when: (_runtime, cast) => Boolean(cast.skill.overload) && !transcendentTempestUsesChannelHit(cast.skill),
+      run: (runtime, cast) => applyTranscendentTempest(runtime, cast)
     }
   ]
 });
@@ -524,6 +522,65 @@ function applyLatentStamina(context: ElementalistRuntime, { transition, cause }:
   }
 }
 
+/** Native overload impacts supply one scaled timeline for traits that follow channel hits. */
+function overloadStrikePackets(cast: RuntimeCast<ElementalistSkill>) {
+  return (cast.skill.effects ?? [])
+    .filter((effect) => effect.type === 'strike')
+    .flatMap((effect) =>
+      materializeSkillEffectApplications({
+        skill: cast.skill,
+        effect: scaleCastBoundTiming(cast, cast.skill, effect),
+        start: cast.start,
+        fullEnd: cast.fullEnd,
+        baseEvent: {
+          source: 'elementalist',
+          sourceId: cast.skill.id,
+          actorType: ACTOR.PLAYER,
+          skillId: cast.skill.id,
+          skillName: cast.skill.name,
+          activationId: cast.id
+        }
+      })
+    )
+    .map((application) => application.event)
+    .filter((event) => event.type === 'damage');
+}
+
+/** Fire and Air grant the buff at their final channel hit; other overloads retain their completion trigger. */
+function transcendentTempestUsesChannelHit(skill: ElementalistSkill): boolean {
+  return skill.id === ELEMENTALIST_OVERLOAD_SKILL_IDS.Fire || skill.id === ELEMENTALIST_OVERLOAD_SKILL_IDS.Air;
+}
+
+/** Emit once per successful overload, preserving trait attribution and ordering before tied damage. */
+function applyTranscendentTempest(context: ElementalistRuntime, cast: RuntimeCast<ElementalistSkill>): void {
+  if (cast.cancelledBeforeCommit) return;
+
+  const at = transcendentTempestUsesChannelHit(cast.skill)
+    ? Math.max(
+        ...overloadStrikePackets(cast)
+          .filter((event) => event.at <= cast.effectiveEnd)
+          .map((event) => event.at)
+      )
+    : cast.effectiveEnd;
+
+  if (!Number.isFinite(at)) return;
+
+  emitTraitProfile(context, TRAIT.TRANSCENDENT_TEMPEST, TRAIT.TRANSCENDENT_TEMPEST, undefined, {
+    at,
+    fullEnd: at,
+    cast: { activationId: cast.id, skillId: cast.skill.id, offTarget: cast.command.offTarget },
+    attribution: {
+      source: 'Transcendent Tempest',
+      sourceId: cast.skill.id,
+      actorType: ACTOR.PLAYER,
+      skillId: cast.skill.id,
+      skillName: 'Transcendent Tempest',
+      priority: -10,
+      offTarget: cast.command.offTarget
+    }
+  });
+}
+
 /** Schedule alacrity from accepted overload hits before packet emission, retaining shortened-channel behavior. */
 function applyLucidSingularity(
   context: ElementalistRuntime,
@@ -532,27 +589,9 @@ function applyLucidSingularity(
 ): void {
   if (!skill.overload) return;
 
-  const hits = (skill.effects ?? [])
-    .flatMap((effect) =>
-      materializeSkillEffectApplications({
-        skill,
-        effect: scaleCastBoundTiming(cast, skill, effect),
-        start: cast.start,
-        fullEnd: cast.fullEnd,
-        baseEvent: {
-          source: 'elementalist',
-          sourceId: skill.id,
-          actorType: ACTOR.PLAYER,
-          skillId: skill.id,
-          skillName: skill.name,
-          activationId: cast.id
-        }
-      })
-    )
-    .map((application) => application.event)
+  const hits = overloadStrikePackets(cast)
     .filter(
       (event) =>
-        event.type === 'damage' &&
         Number(event.coefficient) > 0 &&
         // Reuse the engine's commitment decision so the surviving storm retains its alacrity pulses.
         (!cast.cancelledBeforeCommit || event.at <= cast.effectiveEnd)

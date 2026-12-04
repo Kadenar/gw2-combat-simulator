@@ -425,6 +425,25 @@ test('tied instant grants preserve the preceding cast completion', () => {
 });
 
 // Empty instant transitions and damaging commands must observe the preceding hit and its state changes.
+test('boon-granting bar transitions cannot overtake a tied strike', () => {
+  const baseline = run([cast(990001), wait(40)]);
+  for (const inputCategory of ['bar-swap', 'weapon-swap']) {
+    const profession = fixture({
+      catalog: createCanonicalCatalog({
+        skills: [...catalog.skillsById.values()].map((skill) =>
+          skill.id === 990004 ? { ...skill, inputCategory } : skill
+        )
+      })
+    });
+    const result = run([cast(990001), cast(990004, { concurrentOffsetMs: 1000 }), wait(40)], { profession });
+    assert.deepEqual(result.warnings, []);
+    assert.equal(result.strikeDamage, baseline.strikeDamage);
+    const hitIndex = result.resolvedEvents.findIndex((event) => event.type === 'damage');
+    const grantIndex = result.resolvedEvents.findIndex((event) => event.type === 'buff' && event.kind === 'might');
+    assert.ok(hitIndex >= 0 && grantIndex > hitIndex);
+  }
+});
+
 test('concurrent transitions and attacks retain ordinary hit ordering', () => {
   for (const skillId of [990002, 990008]) {
     const order = [];

@@ -14,6 +14,7 @@ import { ELEMENTALIST_TRAIT_IDS as TRAIT } from '#gw2/professions/elementalist/d
 import { elementalistProfession } from '#gw2/professions/elementalist/profession.js';
 import { withProfile } from '#tests/helpers/catalog-overrides.js';
 import { captureEffectEmissions } from '#tests/helpers/effect-emission.js';
+import { runElementalist } from '#tests/helpers/elementalist-simulation.js';
 import { enteredCombat } from '#tests/helpers/engagement.js';
 import { bindTriggerPoints } from '#tests/helpers/trigger-points.js';
 
@@ -196,4 +197,25 @@ test('Electric Discharge admission remains selected and combat-only', () => {
       assert.equal(announcements.length > 0, selected && inCombat);
     }
   }
+});
+
+// An overload may trigger an entry trait without replacing that trait's independent damage profile.
+test('Electric Discharge retains the same weapon strength on attunement entry and overload invocation', () => {
+  const result = runElementalist(
+    [{ type: 'combat-start' }, 'Air Attunement', { type: 'wait', durationMs: 6000 }, 'Overload Air'],
+    {
+      specialization: 'Tempest',
+      startAttunement: 'Fire',
+      selectedTraitIds: [TRAIT.ELECTRIC_DISCHARGE]
+    }
+  );
+  assert.deepEqual(result.warnings, []);
+  const discharges = result.resolvedEvents.filter(
+    (event) => event.type === 'damage' && event.traitId === TRAIT.ELECTRIC_DISCHARGE
+  );
+  assert.equal(discharges.length, 2);
+  assert.equal(discharges[1].resolvedWeaponStrength, discharges[0].resolvedWeaponStrength);
+  const overload = result.resolvedEvents.find((event) => event.type === 'damage' && event.skillName === 'Overload Air');
+  assert.ok(overload);
+  assert.notEqual(overload.resolvedWeaponStrength, discharges[1].resolvedWeaponStrength);
 });

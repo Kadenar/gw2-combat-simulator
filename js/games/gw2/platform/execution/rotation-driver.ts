@@ -68,6 +68,8 @@ export function createRotationDriver<T extends object>(
           !skill ||
           Number(skill.castTimeMs) !== 0 ||
           skill.independentCast ||
+          // Bar and weapon swaps change damage state even when their declared payload contains only boons.
+          skill.inputCategory != null ||
           skill.canCastConcurrently === false ||
           !skill.effects?.length ||
           !skill.effects.every((effect) => effect.type === 'buff' || effect.type === 'boon') ||

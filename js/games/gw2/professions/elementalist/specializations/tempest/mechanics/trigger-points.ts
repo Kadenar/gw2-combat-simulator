@@ -8,8 +8,9 @@ import { ELEMENTALIST_TRAIT_IDS as TRAIT } from '#gw2/professions/elementalist/d
 
 export type TempestTransition = ElementalistTransitionDelivery<ElementalistAttunementSwap>;
 
-/** Core entry rewards settle before Lucid Singularity schedules the accepted overload's boons. */
+/** Core entry rewards settle before overload traits schedule their accepted cast's timed buffs. */
 export const tempestCastStarted = defineTriggerPoint<ElementalistCastCompleted>('elementalist.tempest-cast-started', [
+  TRAIT.TRANSCENDENT_TEMPEST,
   TRAIT.LUCID_SINGULARITY
 ]);
 

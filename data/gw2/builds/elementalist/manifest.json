@@ -6,32 +6,32 @@
         "label": "Power (Sword)",
         "build": "data/gw2/builds/elementalist/b-power-weaver-sword.json",
         "rotation": "data/gw2/rotations/elementalist/r-power-weaver-sword.json",
-        "benchmarkDps": 42645,
+        "benchmarkDps": 42650,
         "upToDate": true,
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/elementalist/power-weaver-sword-dagger",
         "benchmarkApm": 90.8,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 48884, "phase": 48884 },
-          "80-60": { "cumulative": 41326, "phase": 35819 },
-          "60-40": { "cumulative": 40124, "phase": 37873 },
-          "40-20": { "cumulative": 41431, "phase": 45906 },
-          "20-0": { "cumulative": 42645, "phase": 49396 }
+          "100-80": { "cumulative": 48891, "phase": 48891 },
+          "80-60": { "cumulative": 41321, "phase": 35805 },
+          "60-40": { "cumulative": 40127, "phase": 37891 },
+          "40-20": { "cumulative": 41437, "phase": 45923 },
+          "20-0": { "cumulative": 42650, "phase": 49396 }
         }
       },
       {
         "label": "Power (Spear)",
         "build": "data/gw2/builds/elementalist/b-power-weaver-spear.json",
         "rotation": "data/gw2/rotations/elementalist/r-power-weaver-spear.json",
-        "benchmarkDps": 42716,
+        "benchmarkDps": 42735,
         "upToDate": true,
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/elementalist/power-weaver-spear",
         "benchmarkApm": 122.4,
         "benchmarkDpsByHealth": {
           "100-80": { "cumulative": 48976, "phase": 48976 },
-          "80-60": { "cumulative": 42783, "phase": 37845 },
-          "60-40": { "cumulative": 40968, "phase": 37780 },
-          "40-20": { "cumulative": 41574, "phase": 43527 },
-          "20-0": { "cumulative": 42716, "phase": 48023 }
+          "80-60": { "cumulative": 42828, "phase": 37926 },
+          "60-40": { "cumulative": 40997, "phase": 37780 },
+          "40-20": { "cumulative": 41597, "phase": 43534 },
+          "20-0": { "cumulative": 42735, "phase": 48023 }
         }
       },
       {
@@ -43,11 +43,11 @@
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/elementalist/condition-weaver-pistol-warhorn",
         "benchmarkApm": 90.1,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 43746, "phase": 43746 },
-          "80-60": { "cumulative": 43242, "phase": 42703 },
-          "60-40": { "cumulative": 41229, "phase": 37745 },
-          "40-20": { "cumulative": 41286, "phase": 41460 },
-          "20-0": { "cumulative": 42506, "phase": 51646 }
+          "100-80": { "cumulative": 43757, "phase": 43757 },
+          "80-60": { "cumulative": 43248, "phase": 42703 },
+          "60-40": { "cumulative": 41231, "phase": 37740 },
+          "40-20": { "cumulative": 41287, "phase": 41460 },
+          "20-0": { "cumulative": 42506, "phase": 51636 }
         }
       },
       {
@@ -70,31 +70,31 @@
         "label": "Condition (Scepter/Warhorn)",
         "build": "data/gw2/builds/elementalist/b-condi-weaver-scepter.json",
         "rotation": "data/gw2/rotations/elementalist/r-condi-weaver-scepter.json",
-        "benchmarkDps": 40794,
+        "benchmarkDps": 40791,
         "upToDate": true,
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/elementalist/condition-weaver-scepter-warhorn",
         "benchmarkApm": 83.2,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 42674, "phase": 42674 },
-          "80-60": { "cumulative": 43069, "phase": 43487 },
-          "60-40": { "cumulative": 40912, "phase": 37283 },
-          "40-20": { "cumulative": 39920, "phase": 37133 },
-          "20-0": { "cumulative": 40794, "phase": 44677 }
+          "100-80": { "cumulative": 42671, "phase": 42671 },
+          "80-60": { "cumulative": 43066, "phase": 43483 },
+          "60-40": { "cumulative": 40908, "phase": 37279 },
+          "40-20": { "cumulative": 39917, "phase": 37133 },
+          "20-0": { "cumulative": 40791, "phase": 44677 }
         }
       },
       {
         "label": "Condition (Scepter/Dagger)",
         "build": "data/gw2/builds/elementalist/b-condi-weaver-scepter-dagger.json",
         "rotation": "data/gw2/rotations/elementalist/r-condi-weaver-scepter-dagger.json",
-        "benchmarkDps": 41692,
+        "benchmarkDps": 42147,
         "upToDate": true,
         "benchmarkApm": 93.9,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 40908, "phase": 40908 },
-          "80-60": { "cumulative": 42591, "phase": 44361 },
-          "60-40": { "cumulative": 41152, "phase": 38417 },
-          "40-20": { "cumulative": 40842, "phase": 39942 },
-          "20-0": { "cumulative": 41692, "phase": 45530 }
+          "100-80": { "cumulative": 43274, "phase": 43274 },
+          "80-60": { "cumulative": 43675, "phase": 44099 },
+          "60-40": { "cumulative": 41848, "phase": 38467 },
+          "40-20": { "cumulative": 41330, "phase": 39853 },
+          "20-0": { "cumulative": 42147, "phase": 45789 }
         }
       }
     ]
@@ -106,222 +106,222 @@
         "label": "Power (Sword/Dagger) - Fresh Air",
         "build": "data/gw2/builds/elementalist/b-power-tempest-sword.json",
         "rotation": "data/gw2/rotations/elementalist/r-power-tempest-sword.json",
-        "benchmarkDps": 42696,
+        "benchmarkDps": 42464,
         "upToDate": true,
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/elementalist/power-tempest-sword-dagger",
         "benchmarkApm": 69.4,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 46611, "phase": 46611 },
-          "80-60": { "cumulative": 44470, "phase": 42482 },
-          "60-40": { "cumulative": 42413, "phase": 38844 },
-          "40-20": { "cumulative": 42685, "phase": 43537 },
-          "20-0": { "cumulative": 42696, "phase": 42742 }
+          "100-80": { "cumulative": 46441, "phase": 46441 },
+          "80-60": { "cumulative": 44261, "phase": 42248 },
+          "60-40": { "cumulative": 42232, "phase": 38680 },
+          "40-20": { "cumulative": 42447, "phase": 43108 },
+          "20-0": { "cumulative": 42464, "phase": 42534 }
         }
       },
       {
         "label": "Power (Scepter/Dagger) - Fresh Air",
         "build": "data/gw2/builds/elementalist/b-power-tempest-scepter.json",
         "rotation": "data/gw2/rotations/elementalist/r-power-tempest-scepter.json",
-        "benchmarkDps": 41835,
+        "benchmarkDps": 41633,
         "upToDate": true,
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/elementalist/power-tempest-scepter-dagger",
         "benchmarkApm": 82.1,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 47751, "phase": 47751 },
-          "80-60": { "cumulative": 43079, "phase": 39108 },
-          "60-40": { "cumulative": 42326, "phase": 40884 },
-          "40-20": { "cumulative": 41439, "phase": 38995 },
-          "20-0": { "cumulative": 41835, "phase": 43504 }
+          "100-80": { "cumulative": 47659, "phase": 47659 },
+          "80-60": { "cumulative": 42626, "phase": 38432 },
+          "60-40": { "cumulative": 42162, "phase": 41259 },
+          "40-20": { "cumulative": 41376, "phase": 39193 },
+          "20-0": { "cumulative": 41633, "phase": 42714 }
         }
       },
       {
         "label": "Power (Spear) - Fresh Air",
         "build": "data/gw2/builds/elementalist/b-power-tempest-spear.json",
         "rotation": "data/gw2/rotations/elementalist/r-power-tempest-spear.json",
-        "benchmarkDps": 42212,
+        "benchmarkDps": 42045,
         "upToDate": true,
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/elementalist/power-tempest-spear",
         "benchmarkApm": 83.1,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 42959, "phase": 42959 },
-          "80-60": { "cumulative": 41919, "phase": 40920 },
-          "60-40": { "cumulative": 42500, "phase": 43715 },
-          "40-20": { "cumulative": 42069, "phase": 40827 },
-          "20-0": { "cumulative": 42212, "phase": 42782 }
+          "100-80": { "cumulative": 42817, "phase": 42817 },
+          "80-60": { "cumulative": 41818, "phase": 40860 },
+          "60-40": { "cumulative": 42008, "phase": 42394 },
+          "40-20": { "cumulative": 41821, "phase": 41272 },
+          "20-0": { "cumulative": 42045, "phase": 42978 }
         }
       },
       {
         "label": "Power (Hammer) - Fresh Air",
         "build": "data/gw2/builds/elementalist/b-power-tempest-hammer.json",
         "rotation": "data/gw2/rotations/elementalist/r-power-tempest-hammer.json",
-        "benchmarkDps": 42708,
+        "benchmarkDps": 42353,
         "upToDate": true,
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/elementalist/power-tempest-hammer",
         "benchmarkApm": 73.8,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 45229, "phase": 45229 },
-          "80-60": { "cumulative": 42711, "phase": 40459 },
-          "60-40": { "cumulative": 43267, "phase": 44429 },
-          "40-20": { "cumulative": 43205, "phase": 43020 },
-          "20-0": { "cumulative": 42708, "phase": 40822 }
+          "100-80": { "cumulative": 45193, "phase": 45193 },
+          "80-60": { "cumulative": 42558, "phase": 40185 },
+          "60-40": { "cumulative": 42799, "phase": 43292 },
+          "40-20": { "cumulative": 43007, "phase": 43637 },
+          "20-0": { "cumulative": 42353, "phase": 39976 }
         }
       },
       {
         "label": "Power (Dagger/Dagger) - Fresh Air",
         "build": "data/gw2/builds/elementalist/b-power-tempest-dagger.json",
         "rotation": "data/gw2/rotations/elementalist/r-power-tempest-dagger.json",
-        "benchmarkDps": 43524,
+        "benchmarkDps": 43488,
         "upToDate": true,
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/elementalist/power-tempest-dagger-dagger",
         "benchmarkApm": 81,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 47760, "phase": 47760 },
-          "80-60": { "cumulative": 45523, "phase": 43415 },
-          "60-40": { "cumulative": 44266, "phase": 41927 },
-          "40-20": { "cumulative": 43500, "phase": 41430 },
-          "20-0": { "cumulative": 43524, "phase": 43624 }
+          "100-80": { "cumulative": 47629, "phase": 47629 },
+          "80-60": { "cumulative": 45368, "phase": 43237 },
+          "60-40": { "cumulative": 44175, "phase": 41975 },
+          "40-20": { "cumulative": 43338, "phase": 41051 },
+          "20-0": { "cumulative": 43488, "phase": 44103 }
         }
       },
       {
         "label": "Power Alacrity (Sword/Dagger) - Fresh Air",
         "build": "data/gw2/builds/elementalist/b-power-alac-tempest-sword.json",
         "rotation": "data/gw2/rotations/elementalist/r-power-alac-tempest-sword.json",
-        "benchmarkDps": 32818,
+        "benchmarkDps": 32628,
         "upToDate": true,
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/elementalist/power-alacrity-tempest-sword-dagger",
         "benchmarkApm": 68,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 32433, "phase": 32433 },
-          "80-60": { "cumulative": 33302, "phase": 34239 },
-          "60-40": { "cumulative": 33397, "phase": 33587 },
-          "40-20": { "cumulative": 32480, "phase": 29985 },
-          "20-0": { "cumulative": 32818, "phase": 34230 }
+          "100-80": { "cumulative": 32275, "phase": 32275 },
+          "80-60": { "cumulative": 33053, "phase": 33880 },
+          "60-40": { "cumulative": 33161, "phase": 33377 },
+          "40-20": { "cumulative": 32188, "phase": 29574 },
+          "20-0": { "cumulative": 32628, "phase": 34509 }
         }
       },
       {
         "label": "Power Alacrity (Hammer) - Fresh Air",
         "build": "data/gw2/builds/elementalist/b-power-alac-tempest-hammer.json",
         "rotation": "data/gw2/rotations/elementalist/r-power-alac-tempest-hammer.json",
-        "benchmarkDps": 29841,
+        "benchmarkDps": 29642,
         "upToDate": false,
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/elementalist/power-alacrity-tempest-hammer",
         "benchmarkApm": 67.8,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 30901, "phase": 30901 },
-          "80-60": { "cumulative": 28800, "phase": 26917 },
-          "60-40": { "cumulative": 29439, "phase": 30802 },
-          "40-20": { "cumulative": 29348, "phase": 29080 },
-          "20-0": { "cumulative": 29841, "phase": 32721 }
+          "100-80": { "cumulative": 30669, "phase": 30669 },
+          "80-60": { "cumulative": 28453, "phase": 26517 },
+          "60-40": { "cumulative": 29405, "phase": 31500 },
+          "40-20": { "cumulative": 29022, "phase": 27919 },
+          "20-0": { "cumulative": 29642, "phase": 33555 }
         }
       },
       {
         "label": "Condition (Pistol/Warhorn)",
         "build": "data/gw2/builds/elementalist/b-condi-tempest-pistol-warhorn.json",
         "rotation": "data/gw2/rotations/elementalist/r-condi-tempest-pistol-warhorn.json",
-        "benchmarkDps": 40783,
+        "benchmarkDps": 40677,
         "upToDate": true,
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/elementalist/condition-tempest-pistol-warhorn",
         "benchmarkApm": 78.6,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 35329, "phase": 35329 },
-          "80-60": { "cumulative": 40161, "phase": 46699 },
-          "60-40": { "cumulative": 39983, "phase": 39625 },
-          "40-20": { "cumulative": 39783, "phase": 39183 },
-          "20-0": { "cumulative": 40783, "phase": 45959 }
+          "100-80": { "cumulative": 35245, "phase": 35245 },
+          "80-60": { "cumulative": 40054, "phase": 46560 },
+          "60-40": { "cumulative": 39864, "phase": 39485 },
+          "40-20": { "cumulative": 40125, "phase": 40907 },
+          "20-0": { "cumulative": 40677, "phase": 43551 }
         }
       },
       {
         "label": "Condition (Scepter/Warhorn)",
         "build": "data/gw2/builds/elementalist/b-condi-tempest-scepter.json",
         "rotation": "data/gw2/rotations/elementalist/r-condi-tempest-scepter.json",
-        "benchmarkDps": 39250,
+        "benchmarkDps": 39233,
         "upToDate": true,
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/elementalist/condition-tempest-scepter-warhorn",
         "benchmarkApm": 63.2,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 38528, "phase": 38528 },
-          "80-60": { "cumulative": 40998, "phase": 43879 },
-          "60-40": { "cumulative": 39841, "phase": 37659 },
-          "40-20": { "cumulative": 39897, "phase": 40061 },
-          "20-0": { "cumulative": 39250, "phase": 36488 }
+          "100-80": { "cumulative": 38520, "phase": 38520 },
+          "80-60": { "cumulative": 40990, "phase": 43872 },
+          "60-40": { "cumulative": 39833, "phase": 37649 },
+          "40-20": { "cumulative": 39886, "phase": 40043 },
+          "20-0": { "cumulative": 39233, "phase": 36441 }
         }
       },
       {
         "label": "Condition Alacrity (Pistol/Warhorn)",
         "build": "data/gw2/builds/elementalist/b-condi-alac-tempest-pistol.json",
         "rotation": "data/gw2/rotations/elementalist/r-condi-alac-tempest-pistol.json",
-        "benchmarkDps": 31638,
+        "benchmarkDps": 31614,
         "upToDate": true,
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/elementalist/condition-alacrity-tempest-pistol-warhorn",
         "benchmarkApm": 73.2,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 30437, "phase": 30437 },
-          "80-60": { "cumulative": 31522, "phase": 32699 },
-          "60-40": { "cumulative": 31944, "phase": 32805 },
-          "40-20": { "cumulative": 31989, "phase": 32132 },
-          "20-0": { "cumulative": 31638, "phase": 30068 }
+          "100-80": { "cumulative": 30415, "phase": 30415 },
+          "80-60": { "cumulative": 31500, "phase": 32676 },
+          "60-40": { "cumulative": 31920, "phase": 32778 },
+          "40-20": { "cumulative": 31937, "phase": 31988 },
+          "20-0": { "cumulative": 31614, "phase": 30100 }
         }
       },
       {
         "label": "Condition Alacrity (Scepter/Warhorn)",
         "build": "data/gw2/builds/elementalist/b-condi-alac-tempest-scepter.json",
         "rotation": "data/gw2/rotations/elementalist/r-condi-alac-tempest-scepter.json",
-        "benchmarkDps": 32576,
+        "benchmarkDps": 32547,
         "upToDate": false,
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/elementalist/condition-alacrity-tempest-scepter-warhorn",
         "benchmarkApm": 61,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 28074, "phase": 28074 },
-          "80-60": { "cumulative": 31050, "phase": 34707 },
-          "60-40": { "cumulative": 31610, "phase": 32802 },
+          "100-80": { "cumulative": 27990, "phase": 27990 },
+          "80-60": { "cumulative": 31020, "phase": 34767 },
+          "60-40": { "cumulative": 31390, "phase": 32159 },
           "40-20": { "cumulative": null, "phase": null },
-          "20-0": { "cumulative": 32576, "phase": null }
+          "20-0": { "cumulative": 32547, "phase": null }
         }
       },
       {
         "label": "Inferno (Scepter/Dagger) - Bolt to the Heart",
         "build": "data/gw2/builds/elementalist/b-inferno-tempest.json",
         "rotation": "data/gw2/rotations/elementalist/r-inferno-tempest.json",
-        "benchmarkDps": 42015,
+        "benchmarkDps": 42058,
         "upToDate": true,
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/elementalist/inferno-tempest-scepter-dagger",
         "benchmarkApm": 67.1,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 39757, "phase": 39757 },
-          "80-60": { "cumulative": 40335, "phase": 40933 },
-          "60-40": { "cumulative": 40774, "phase": 41686 },
-          "40-20": { "cumulative": 40753, "phase": 40688 },
-          "20-0": { "cumulative": 42015, "phase": 47818 }
+          "100-80": { "cumulative": 39856, "phase": 39856 },
+          "80-60": { "cumulative": 40542, "phase": 41263 },
+          "60-40": { "cumulative": 40842, "phase": 41450 },
+          "40-20": { "cumulative": 40813, "phase": 40728 },
+          "20-0": { "cumulative": 42058, "phase": 47783 }
         }
       },
       {
         "label": "Inferno (Dagger/Dagger) - Bolt to the Heart",
         "build": "data/gw2/builds/elementalist/b-inferno-tempest-dagger.json",
         "rotation": "data/gw2/rotations/elementalist/r-inferno-tempest-dagger.json",
-        "benchmarkDps": 42445,
+        "benchmarkDps": 42411,
         "upToDate": true,
         "benchmarkApm": 78.6,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 43762, "phase": 43762 },
-          "80-60": { "cumulative": 41879, "phase": 40154 },
-          "60-40": { "cumulative": 41317, "phase": 40250 },
-          "40-20": { "cumulative": 41785, "phase": 43279 },
-          "20-0": { "cumulative": 42445, "phase": 45298 }
+          "100-80": { "cumulative": 43798, "phase": 43798 },
+          "80-60": { "cumulative": 41896, "phase": 40155 },
+          "60-40": { "cumulative": 41331, "phase": 40257 },
+          "40-20": { "cumulative": 41784, "phase": 43229 },
+          "20-0": { "cumulative": 42411, "phase": 45118 }
         }
       },
       {
         "label": "Inferno Alacrity (Scepter/Focus)",
         "build": "data/gw2/builds/elementalist/b-inferno-alac-tempest.json",
         "rotation": "data/gw2/rotations/elementalist/r-inferno-alac-tempest.json",
-        "benchmarkDps": 35717,
+        "benchmarkDps": 35687,
         "upToDate": true,
         "benchmarkApm": 56.1,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 33130, "phase": 33130 },
-          "80-60": { "cumulative": 34694, "phase": 36382 },
-          "60-40": { "cumulative": 35432, "phase": 37048 },
-          "40-20": { "cumulative": 35328, "phase": 35027 },
-          "20-0": { "cumulative": 35717, "phase": 37453 }
+          "100-80": { "cumulative": 33711, "phase": 33711 },
+          "80-60": { "cumulative": 34666, "phase": 35707 },
+          "60-40": { "cumulative": 35361, "phase": 36858 },
+          "40-20": { "cumulative": 35292, "phase": 35085 },
+          "20-0": { "cumulative": 35687, "phase": 37453 }
         }
       }
     ]
@@ -334,30 +334,30 @@
         "build": "data/gw2/builds/elementalist/b-power-catalyst-sword-btth.json",
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/elementalist/power-catalyst-sword-dagger",
         "rotation": "data/gw2/rotations/elementalist/r-power-catalyst-sword-btth.json",
-        "benchmarkDps": 41634,
+        "benchmarkDps": 41632,
         "upToDate": true,
         "benchmarkApm": 84.1,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 42285, "phase": 42285 },
-          "80-60": { "cumulative": 39380, "phase": 36819 },
-          "60-40": { "cumulative": 38795, "phase": 37660 },
-          "40-20": { "cumulative": 39874, "phase": 43407 },
-          "20-0": { "cumulative": 41634, "phase": 50436 }
+          "100-80": { "cumulative": 42284, "phase": 42284 },
+          "80-60": { "cumulative": 39375, "phase": 36811 },
+          "60-40": { "cumulative": 38792, "phase": 37660 },
+          "40-20": { "cumulative": 39871, "phase": 43407 },
+          "20-0": { "cumulative": 41632, "phase": 50436 }
         }
       },
       {
         "label": "Power (Sword/Dagger) - Fresh Air",
         "build": "data/gw2/builds/elementalist/b-power-catalyst-sword-fa.json",
         "rotation": "data/gw2/rotations/elementalist/r-power-catalyst-sword-fa.json",
-        "benchmarkDps": 39350,
+        "benchmarkDps": 39348,
         "upToDate": true,
         "benchmarkApm": 95.8,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 45477, "phase": 45477 },
-          "80-60": { "cumulative": 39295, "phase": 34563 },
-          "60-40": { "cumulative": 40219, "phase": 42183 },
-          "40-20": { "cumulative": 39171, "phase": 36263 },
-          "20-0": { "cumulative": 39350, "phase": 40087 }
+          "100-80": { "cumulative": 45469, "phase": 45469 },
+          "80-60": { "cumulative": 39291, "phase": 34563 },
+          "60-40": { "cumulative": 40215, "phase": 42178 },
+          "40-20": { "cumulative": 39168, "phase": 36263 },
+          "20-0": { "cumulative": 39348, "phase": 40087 }
         }
       },
       {
@@ -365,15 +365,15 @@
         "build": "data/gw2/builds/elementalist/b-power-catalyst-scepter-btth.json",
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/elementalist/power-catalyst-scepter-dagger",
         "rotation": "data/gw2/rotations/elementalist/r-power-catalyst-scepter-btth.json",
-        "benchmarkDps": 41391,
+        "benchmarkDps": 41393,
         "upToDate": true,
         "benchmarkApm": 117,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 40672, "phase": 40672 },
-          "80-60": { "cumulative": 38149, "phase": 35918 },
-          "60-40": { "cumulative": 39416, "phase": 42111 },
-          "40-20": { "cumulative": 40852, "phase": 46141 },
-          "20-0": { "cumulative": 41391, "phase": 43778 }
+          "100-80": { "cumulative": 40729, "phase": 40729 },
+          "80-60": { "cumulative": 38157, "phase": 35882 },
+          "60-40": { "cumulative": 39421, "phase": 42111 },
+          "40-20": { "cumulative": 40857, "phase": 46141 },
+          "20-0": { "cumulative": 41393, "phase": 43769 }
         }
       },
       {
@@ -381,15 +381,15 @@
         "build": "data/gw2/builds/elementalist/b-power-catalyst-spear.json",
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/elementalist/power-catalyst-spear",
         "rotation": "data/gw2/rotations/elementalist/r-power-catalyst-spear.json",
-        "benchmarkDps": 41868,
+        "benchmarkDps": 41867,
         "upToDate": true,
         "benchmarkApm": 102.8,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 42740, "phase": 42740 },
-          "80-60": { "cumulative": 38745, "phase": 35431 },
-          "60-40": { "cumulative": 39431, "phase": 40894 },
-          "40-20": { "cumulative": 40707, "phase": 44944 },
-          "20-0": { "cumulative": 41868, "phase": 47482 }
+          "100-80": { "cumulative": 42736, "phase": 42736 },
+          "80-60": { "cumulative": 38743, "phase": 35431 },
+          "60-40": { "cumulative": 39429, "phase": 40894 },
+          "40-20": { "cumulative": 40706, "phase": 44944 },
+          "20-0": { "cumulative": 41867, "phase": 47482 }
         }
       },
       {
@@ -403,9 +403,9 @@
         "benchmarkDpsByHealth": {
           "100-80": { "cumulative": 36265, "phase": 36265 },
           "80-60": { "cumulative": 35203, "phase": 34194 },
-          "60-40": { "cumulative": 34634, "phase": 33560 },
-          "40-20": { "cumulative": 34642, "phase": 34665 },
-          "20-0": { "cumulative": 34566, "phase": 34265 }
+          "60-40": { "cumulative": 34635, "phase": 33563 },
+          "40-20": { "cumulative": 34645, "phase": 34675 },
+          "20-0": { "cumulative": 34566, "phase": 34255 }
         }
       },
       {
@@ -413,15 +413,15 @@
         "build": "data/gw2/builds/elementalist/b-power-quick-catalyst-scepter-btth.json",
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/elementalist/power-quickness-catalyst-scepter-dagger",
         "rotation": "data/gw2/rotations/elementalist/r-power-quick-catalyst-scepter-btth.json",
-        "benchmarkDps": 35606,
+        "benchmarkDps": 35572,
         "upToDate": true,
         "benchmarkApm": 114.8,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 35417, "phase": 35417 },
-          "80-60": { "cumulative": 33789, "phase": 32277 },
-          "60-40": { "cumulative": 34269, "phase": 35244 },
-          "40-20": { "cumulative": 35196, "phase": 38432 },
-          "20-0": { "cumulative": 35606, "phase": 37333 }
+          "100-80": { "cumulative": 35408, "phase": 35408 },
+          "80-60": { "cumulative": 33779, "phase": 32266 },
+          "60-40": { "cumulative": 34218, "phase": 35108 },
+          "40-20": { "cumulative": 35033, "phase": 37818 },
+          "20-0": { "cumulative": 35572, "phase": 37907 }
         }
       },
       {
@@ -445,15 +445,15 @@
         "build": "data/gw2/builds/elementalist/b-condi-quick-catalyst-pistol-warhorn.json",
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/elementalist/condition-quickness-catalyst-pistol-warhorn",
         "rotation": "data/gw2/rotations/elementalist/r-condi-quick-catalyst-pistol-warhorn.json",
-        "benchmarkDps": 33250,
+        "benchmarkDps": 33249,
         "upToDate": false,
         "benchmarkApm": 102.5,
         "benchmarkDpsByHealth": {
           "100-80": { "cumulative": 30261, "phase": 30261 },
-          "80-60": { "cumulative": 32631, "phase": 35540 },
-          "60-40": { "cumulative": 33204, "phase": 34423 },
-          "40-20": { "cumulative": 33593, "phase": 34811 },
-          "20-0": { "cumulative": 33250, "phase": 31284 }
+          "80-60": { "cumulative": 32629, "phase": 35536 },
+          "60-40": { "cumulative": 33202, "phase": 34423 },
+          "40-20": { "cumulative": 33592, "phase": 34811 },
+          "20-0": { "cumulative": 33249, "phase": 31284 }
         }
       },
       {
@@ -461,30 +461,30 @@
         "build": "data/gw2/builds/elementalist/b-condi-quick-catalyst-pistol-dagger.json",
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/elementalist/condition-quickness-catalyst-pistol-dagger",
         "rotation": "data/gw2/rotations/elementalist/r-condi-quick-catalyst-pistol-dagger.json",
-        "benchmarkDps": 32816,
+        "benchmarkDps": 32815,
         "upToDate": true,
         "benchmarkApm": 117.9,
         "benchmarkDpsByHealth": {
           "100-80": { "cumulative": 30705, "phase": 30705 },
           "80-60": { "cumulative": 32125, "phase": 33663 },
           "60-40": { "cumulative": 32523, "phase": 33352 },
-          "40-20": { "cumulative": 32855, "phase": 33925 },
-          "20-0": { "cumulative": 32816, "phase": 32654 }
+          "40-20": { "cumulative": 32854, "phase": 33920 },
+          "20-0": { "cumulative": 32815, "phase": 32654 }
         }
       },
       {
         "label": "Inferno (Scepter/Dagger)",
         "build": "data/gw2/builds/elementalist/b-inferno-catalyst.json",
         "rotation": "data/gw2/rotations/elementalist/r-inferno-catalyst.json",
-        "benchmarkDps": 40745,
+        "benchmarkDps": 40739,
         "upToDate": false,
         "benchmarkApm": 112,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 40536, "phase": 40536 },
-          "80-60": { "cumulative": 38536, "phase": 36745 },
-          "60-40": { "cumulative": 39144, "phase": 40417 },
-          "40-20": { "cumulative": 40745, "phase": 46583 },
-          "20-0": { "cumulative": 40745, "phase": 40751 }
+          "100-80": { "cumulative": 40554, "phase": 40554 },
+          "80-60": { "cumulative": 38545, "phase": 36745 },
+          "60-40": { "cumulative": 39135, "phase": 40372 },
+          "40-20": { "cumulative": 40738, "phase": 46583 },
+          "20-0": { "cumulative": 40739, "phase": 40751 }
         }
       }
     ]
@@ -496,15 +496,15 @@
         "label": "Power Hare (Spear)",
         "build": "data/gw2/builds/elementalist/b-power-evoker-spear.json",
         "rotation": "data/gw2/rotations/elementalist/r-power-evoker-spear-evtc.json",
-        "benchmarkDps": 39754,
+        "benchmarkDps": 39755,
         "upToDate": true,
         "benchmarkApm": 122.2,
         "benchmarkDpsByHealth": {
           "100-80": { "cumulative": 43587, "phase": 43587 },
           "80-60": { "cumulative": 37954, "phase": 33615 },
           "60-40": { "cumulative": 39154, "phase": 41808 },
-          "40-20": { "cumulative": 39506, "phase": 40597 },
-          "20-0": { "cumulative": 39754, "phase": 40778 }
+          "40-20": { "cumulative": 39507, "phase": 40604 },
+          "20-0": { "cumulative": 39755, "phase": 40778 }
         }
       },
       {
@@ -512,31 +512,31 @@
         "build": "data/gw2/builds/elementalist/b-power-evoker-hare.json",
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/elementalist/power-evoker-scepter-dagger",
         "rotation": "data/gw2/rotations/elementalist/r-power-evoker-hare.json",
-        "benchmarkDps": 42260,
+        "benchmarkDps": 42256,
         "upToDate": true,
         "benchmarkApm": 146.6,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 46658, "phase": 46658 },
-          "80-60": { "cumulative": 40071, "phase": 34894 },
-          "60-40": { "cumulative": 40429, "phase": 41156 },
-          "40-20": { "cumulative": 41591, "phase": 45558 },
-          "20-0": { "cumulative": 42260, "phase": 45193 }
+          "100-80": { "cumulative": 46624, "phase": 46624 },
+          "80-60": { "cumulative": 40059, "phase": 34899 },
+          "60-40": { "cumulative": 40421, "phase": 41156 },
+          "40-20": { "cumulative": 41586, "phase": 45565 },
+          "20-0": { "cumulative": 42256, "phase": 45193 }
         }
       },
       {
         "label": "Power Quickness Hare (Scepter/Dagger)",
         "build": "data/gw2/builds/elementalist/b-power-quick-evoker-hare.json",
         "rotation": "data/gw2/rotations/elementalist/r-power-quick-evoker-hare.json",
-        "benchmarkDps": 32987,
+        "benchmarkDps": 32991,
         "upToDate": false,
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/elementalist/power-quickness-evoker-scepter-dagger",
         "benchmarkApm": 138.5,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 34430, "phase": 34430 },
-          "80-60": { "cumulative": 32421, "phase": 30636 },
-          "60-40": { "cumulative": 32606, "phase": 32982 },
-          "40-20": { "cumulative": 32685, "phase": 32926 },
-          "20-0": { "cumulative": 32987, "phase": 35793 }
+          "100-80": { "cumulative": 34448, "phase": 34448 },
+          "80-60": { "cumulative": 32430, "phase": 30636 },
+          "60-40": { "cumulative": 32612, "phase": 32982 },
+          "40-20": { "cumulative": 32690, "phase": 32926 },
+          "20-0": { "cumulative": 32991, "phase": 35793 }
         }
       },
       {
@@ -544,15 +544,15 @@
         "build": "data/gw2/builds/elementalist/b-power-alac-evoker-toad.json",
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/elementalist/power-alacrity-evoker-scepter-dagger",
         "rotation": "data/gw2/rotations/elementalist/r-power-alac-evoker-toad.json",
-        "benchmarkDps": 34740,
+        "benchmarkDps": 34754,
         "upToDate": true,
         "benchmarkApm": 124.3,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 38797, "phase": 38797 },
-          "80-60": { "cumulative": 35002, "phase": 31866 },
-          "60-40": { "cumulative": 34702, "phase": 34114 },
-          "40-20": { "cumulative": 34382, "phase": 33469 },
-          "20-0": { "cumulative": 34740, "phase": 36275 }
+          "100-80": { "cumulative": 38827, "phase": 38827 },
+          "80-60": { "cumulative": 35027, "phase": 31887 },
+          "60-40": { "cumulative": 34718, "phase": 34114 },
+          "40-20": { "cumulative": 34368, "phase": 33352 },
+          "20-0": { "cumulative": 34754, "phase": 36379 }
         }
       },
       {
@@ -560,45 +560,45 @@
         "build": "data/gw2/builds/elementalist/b-condi-evoker-pistol-dagger.json",
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/elementalist/condition-evoker-pistol-dagger",
         "rotation": "data/gw2/rotations/elementalist/r-condi-evoker-pistol-dagger.json",
-        "benchmarkDps": 42994,
+        "benchmarkDps": 42996,
         "upToDate": true,
         "benchmarkApm": 150.1,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 39588, "phase": 39588 },
-          "80-60": { "cumulative": 41801, "phase": 44158 },
-          "60-40": { "cumulative": 42572, "phase": 44343 },
-          "40-20": { "cumulative": 42808, "phase": 43504 },
-          "20-0": { "cumulative": 42994, "phase": 43767 }
+          "100-80": { "cumulative": 39586, "phase": 39586 },
+          "80-60": { "cumulative": 41799, "phase": 44158 },
+          "60-40": { "cumulative": 42576, "phase": 44358 },
+          "40-20": { "cumulative": 42811, "phase": 43504 },
+          "20-0": { "cumulative": 42996, "phase": 43767 }
         }
       },
       {
         "label": "Condition Fox - (Pistol/Warhorn)",
         "build": "data/gw2/builds/elementalist/b-condi-evoker-pistol-warhorn.json",
         "rotation": "data/gw2/rotations/elementalist/r-condi-evoker-pistol-warhorn.json",
-        "benchmarkDps": 41142,
+        "benchmarkDps": 41144,
         "upToDate": true,
         "benchmarkApm": 131.2,
         "benchmarkDpsByHealth": {
           "100-80": { "cumulative": 38019, "phase": 38019 },
           "80-60": { "cumulative": 40334, "phase": 42892 },
           "60-40": { "cumulative": 40697, "phase": 41461 },
-          "40-20": { "cumulative": 40819, "phase": 41199 },
-          "20-0": { "cumulative": 41142, "phase": 42786 }
+          "40-20": { "cumulative": 40822, "phase": 41211 },
+          "20-0": { "cumulative": 41144, "phase": 42786 }
         }
       },
       {
         "label": "Condition Fox - (Pistol/Focus)",
         "build": "data/gw2/builds/elementalist/b-condi-evoker-pistol-focus.json",
         "rotation": "data/gw2/rotations/elementalist/r-condi-evoker-pistol-focus.json",
-        "benchmarkDps": 43381,
+        "benchmarkDps": 43383,
         "upToDate": true,
         "benchmarkApm": 137.5,
         "benchmarkDpsByHealth": {
           "100-80": { "cumulative": 38140, "phase": 38140 },
           "80-60": { "cumulative": 41775, "phase": 46015 },
-          "60-40": { "cumulative": 42957, "phase": 45670 },
-          "40-20": { "cumulative": 43099, "phase": 43540 },
-          "20-0": { "cumulative": 43381, "phase": 44542 }
+          "60-40": { "cumulative": 42960, "phase": 45678 },
+          "40-20": { "cumulative": 43101, "phase": 43541 },
+          "20-0": { "cumulative": 43383, "phase": 44541 }
         }
       },
       {
@@ -638,15 +638,15 @@
         "build": "data/gw2/builds/elementalist/b-condi-alac-evoker-pistol-warhorn.json",
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/elementalist/condition-alacrity-evoker-pistol-warhorn",
         "rotation": "data/gw2/rotations/elementalist/r-condi-alac-evoker-pistol-warhorn.json",
-        "benchmarkDps": 36683,
+        "benchmarkDps": 36681,
         "upToDate": true,
         "benchmarkApm": 131.1,
         "benchmarkDpsByHealth": {
           "100-80": { "cumulative": 32005, "phase": 32005 },
-          "80-60": { "cumulative": 35322, "phase": 39469 },
-          "60-40": { "cumulative": 35670, "phase": 36390 },
-          "40-20": { "cumulative": 36402, "phase": 38703 },
-          "20-0": { "cumulative": 36683, "phase": 38131 }
+          "80-60": { "cumulative": 35321, "phase": 39466 },
+          "60-40": { "cumulative": 35667, "phase": 36384 },
+          "40-20": { "cumulative": 36400, "phase": 38703 },
+          "20-0": { "cumulative": 36681, "phase": 38131 }
         }
       },
       {
@@ -658,10 +658,10 @@
         "upToDate": true,
         "benchmarkApm": 129,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 31797, "phase": 31797 },
-          "80-60": { "cumulative": 35301, "phase": 39473 },
-          "60-40": { "cumulative": 36657, "phase": 39774 },
-          "40-20": { "cumulative": 36678, "phase": 36745 },
+          "100-80": { "cumulative": 31798, "phase": 31798 },
+          "80-60": { "cumulative": 35301, "phase": 39472 },
+          "60-40": { "cumulative": 36656, "phase": 39772 },
+          "40-20": { "cumulative": 36678, "phase": 36749 },
           "20-0": { "cumulative": 37413, "phase": 42342 }
         }
       },
@@ -669,7 +669,7 @@
         "label": "Condition Alacrity Toad (Pistol/Dagger) - EB",
         "build": "data/gw2/builds/elementalist/b-condi-alac-evoker-pistol-dagger.json",
         "rotation": "data/gw2/rotations/elementalist/r-condi-alac-evoker-pistol-dagger.json",
-        "benchmarkDps": 41163,
+        "benchmarkDps": 41233,
         "upToDate": true,
         "benchmarkApm": 152.9,
         "benchmarkDpsByHealth": {
@@ -677,7 +677,7 @@
           "80-60": { "cumulative": 38319, "phase": 42921 },
           "60-40": { "cumulative": 39768, "phase": 43148 },
           "40-20": { "cumulative": 40876, "phase": 44569 },
-          "20-0": { "cumulative": 41163, "phase": 42375 }
+          "20-0": { "cumulative": 41233, "phase": 42752 }
         }
       },
       {

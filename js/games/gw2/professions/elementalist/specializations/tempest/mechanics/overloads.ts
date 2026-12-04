@@ -5,6 +5,7 @@ import type { RuntimeCast } from '#gw2/platform/execution/cast-contracts.js';
 import type { MechanicQueriesOf } from '#gw2/platform/profession-definition/mechanic-context.js';
 import type { RuntimeHooks } from '#gw2/platform/profession-definition/runtime-hooks.js';
 import { professionCoreState } from '#gw2/platform/profession-definition/state.js';
+import { isTraitEffect } from '#gw2/platform/profession-definition/trait-emission.js';
 import type { ElementalistTransitionDelivery } from '#gw2/professions/elementalist/core/mechanics/attunement-transition.js';
 import { advanceElementalistEtchings } from '#gw2/professions/elementalist/core/mechanics/spear.js';
 import { attunementInvoked, attunementReleased } from '#gw2/professions/elementalist/core/mechanics/trigger-points.js';
@@ -97,9 +98,9 @@ export function completeTempestOverload(
   }
 }
 
-// Attribute every overload-sourced event to the profession mechanic rather than a held weapon.
+// Overload packets use the profession profile; triggered traits retain their own weapon strength.
 function prepareTempestOverloadEvent(_context: ElementalistRuntime, event: SimulationEventBase): SimulationEventBase {
-  return OVERLOAD_SKILL_IDS.has(Number(event.skillId ?? event.sourceId))
+  return !isTraitEffect(event) && OVERLOAD_SKILL_IDS.has(Number(event.skillId ?? event.sourceId))
     ? { ...event, skillWeapon: 'Profession mechanic' }
     : event;
 }

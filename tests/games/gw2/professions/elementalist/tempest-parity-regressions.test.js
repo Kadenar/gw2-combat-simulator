@@ -163,36 +163,98 @@ test('Tempest always starts with its initial overload available', () => {
   assert.equal(overload.at, 0);
 });
 
-test('Transcendent Tempest precedes same-time Overload completion damage', () => {
-  const withTrait = runNative({
-    lines: [['Fire'], ['Air'], ['Tempest', '3-2-1']],
-    rotation: ['Overload Air'],
-    startAttunement: 'Air'
-  });
-  const withoutTrait = runNative({
-    lines: [['Fire'], ['Air'], ['Tempest', '3-2-2']],
-    rotation: ['Overload Air'],
-    startAttunement: 'Air'
-  });
-  const action = withTrait.events.find((event) => event.type === 'action' && event.skillName === 'Overload Air');
-  const buff = withTrait.events.find((event) => event.type === 'buff' && event.kind === 'transcendent-tempest');
-  const damageAtCompletion = (result, name) =>
-    result.resolvedEvents
-      .filter((event) => event.type === 'damage' && event.skillName === name)
-      .sort((left, right) => left.at - right.at)
-      .at(-1);
-  const finalWithTrait = damageAtCompletion(withTrait, 'Overload Air');
-  const finalWithoutTrait = damageAtCompletion(withoutTrait, 'Overload Air');
-  const joltWithTrait = damageAtCompletion(withTrait, 'Lightning Jolt');
-  const joltWithoutTrait = damageAtCompletion(withoutTrait, 'Lightning Jolt');
-  const completionOrder = withTrait.events
-    .filter((event) => ['damage', 'buff'].includes(event.type) && Math.abs(event.at - action.endsAt) < 0.0001)
-    .map((event) => event.kind || event.skillName);
+for (const element of ['Fire', 'Air']) {
+  test(`Transcendent Tempest precedes Overload ${element}'s final channel damage`, () => {
+    const skillName = `Overload ${element}`;
+    const withTrait = runNative({
+      lines: [['Fire'], ['Air'], ['Tempest', '3-2-1']],
+      rotation: [skillName],
+      startAttunement: element
+    });
+    const withoutTrait = runNative({
+      lines: [['Fire'], ['Air'], ['Tempest', '3-2-2']],
+      rotation: [skillName],
+      startAttunement: element
+    });
+    const action = withTrait.events.find((event) => event.type === 'action' && event.skillName === skillName);
+    const buff = withTrait.events.find((event) => event.type === 'buff' && event.kind === 'transcendent-tempest');
+    const damageAtCompletion = (result, name) =>
+      result.resolvedEvents
+        .filter((event) => event.type === 'damage' && event.skillName === name)
+        .sort((left, right) => left.at - right.at)
+        .at(-1);
+    const channelCompletionHit = (result) =>
+      result.resolvedEvents.find(
+        (event) => event.type === 'damage' && event.skillName === skillName && event.at === buff.at
+      );
+    const completionOrder = withTrait.events
+      .filter((event) => ['damage', 'buff'].includes(event.type) && event.at === buff.at)
+      .map((event) => event.kind || event.skillName);
 
-  assert.equal(buff.at, action.endsAt);
-  assert.ok(completionOrder.indexOf('transcendent-tempest') < completionOrder.indexOf('Lightning Jolt'));
-  assert.equal(finalWithTrait.damage, finalWithoutTrait.damage);
-  assert.ok(joltWithTrait.damage > joltWithoutTrait.damage);
+    assert.deepEqual(withTrait.warnings, []);
+    assert.deepEqual(withoutTrait.warnings, []);
+    assert.ok(buff.at < action.endsAt);
+    assert.equal(
+      withTrait.events.filter((event) => event.type === 'buff' && event.kind === 'transcendent-tempest').length,
+      1
+    );
+    assert.ok(channelCompletionHit(withTrait));
+    assert.ok(channelCompletionHit(withTrait).damage > channelCompletionHit(withoutTrait).damage);
+    assert.ok(completionOrder.indexOf('transcendent-tempest') < completionOrder.indexOf(skillName));
+
+    if (element === 'Air') {
+      const joltWithTrait = damageAtCompletion(withTrait, 'Lightning Jolt');
+      const joltWithoutTrait = damageAtCompletion(withoutTrait, 'Lightning Jolt');
+      assert.ok(buff.at <= joltWithTrait.at);
+      assert.ok(joltWithTrait.damage > joltWithoutTrait.damage);
+    }
+  });
+}
+
+// Overloads without an early grant still emit exactly once from their successful completion.
+test('Earth and Water retain completion-owned Transcendent Tempest grants', () => {
+  for (const element of ['Earth', 'Water']) {
+    const skillId = ELEMENTALIST_OVERLOAD_SKILL_IDS[element];
+    const result = runElementalist([skillId], {
+      specialization: 'Tempest',
+      startAttunement: element,
+      selectedTraitIds: [TRAIT.TRANSCENDENT_TEMPEST]
+    });
+    const action = result.events.find((event) => event.type === 'action' && event.skillId === skillId);
+    const grants = result.events.filter((event) => event.type === 'buff' && event.kind === 'transcendent-tempest');
+    assert.deepEqual(result.warnings, []);
+    assert.equal(grants.length, 1);
+    assert.equal(grants[0].at, action.endsAt);
+    assert.equal(grants[0].activationId, action.activationId);
+  }
+});
+
+// An attunement's entry boon must not let its stat transition overtake the finishing channel hit.
+test('a tied attunement swap observes Overload Air completion damage before changing stats', () => {
+  const options = {
+    lines: [['Fire'], ['Air'], ['Tempest', '3-2-1']],
+    startAttunement: 'Air'
+  };
+  const baseline = runNative({ ...options, rotation: ['Overload Air'] });
+  const completion = baseline.events.find((event) => event.type === 'buff' && event.kind === 'transcendent-tempest');
+  const swapped = runNative({
+    ...options,
+    rotation: [
+      'Overload Air',
+      { type: 'cast', skillId: ELEMENTALIST_ATTUNEMENT_SKILL_IDS.Fire, concurrentOffsetMs: completion.at * 1000 }
+    ]
+  });
+  const finalHit = (result) =>
+    result.resolvedEvents.find(
+      (event) => event.type === 'damage' && event.skillName === 'Overload Air' && event.at === completion.at
+    );
+  const transition = swapped.events.find((event) => event.type === 'elementalist.attunement' && event.to === 'Fire');
+
+  assert.deepEqual(swapped.warnings, []);
+  assert.ok(transition);
+  assert.equal(finalHit(swapped).damage, finalHit(baseline).damage);
+  const hitIndex = swapped.events.findIndex((event) => event.eventOrder === finalHit(swapped).eventOrder);
+  assert.ok(hitIndex >= 0 && hitIndex < swapped.events.indexOf(transition));
 });
 
 test('Overload Air grants separate non-critical Lightning Jolts to the player and active elemental', () => {
