@@ -1,3 +1,4 @@
+import { GW2_TICK_MS, gw2Time } from '#gw2/platform/combat/clock.js';
 import { derivedActorMetadata } from '#gw2/platform/combat/state/event-ownership.js';
 import type { ComboEvent } from '#gw2/platform/combos/types.js';
 import { COMBO_FIELD_TYPES, COMBO_FINISHER_TYPES } from '#gw2/platform/combos/types.js';
@@ -449,9 +450,10 @@ export function comboOutcomeRequests(combo: ComboEvent): readonly (PacketEmissio
     case 'condition':
       return packets({
         ...base,
-        // Burning Bolts owns its condition damage; retain the finisher for trigger attribution.
+        // The combo launches the bolt. Its burn lands one tick later, even if the fire field has expired.
         ...(combo.fieldType === COMBO_FIELD.FIRE && combo.finisherType === COMBO_FINISHER.WHIRL
           ? {
+              at: gw2Time(combo.at + GW2_TICK_MS / 1000),
               skillName: outcome.name,
               damageBreakdownName: outcome.name,
               parentSkillName: combo.skillName || combo.parentSkillName,

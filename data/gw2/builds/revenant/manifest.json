@@ -266,10 +266,10 @@
         "benchmarkApm": 93.8,
         "benchmarkDpsByHealth": {
           "100-80": { "cumulative": 39922, "phase": 39922 },
-          "80-60": { "cumulative": 41329, "phase": 42809 },
-          "60-40": { "cumulative": 41485, "phase": 41806 },
-          "40-20": { "cumulative": 41626, "phase": 42056 },
-          "20-0": { "cumulative": 41419, "phase": 40565 }
+          "80-60": { "cumulative": 41327, "phase": 42805 },
+          "60-40": { "cumulative": 41485, "phase": 41809 },
+          "40-20": { "cumulative": 41625, "phase": 42053 },
+          "20-0": { "cumulative": 41419, "phase": 40568 }
         }
       },
       {

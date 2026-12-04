@@ -225,25 +225,25 @@
         "benchmarkDpsByHealth": {
           "100-80": { "cumulative": 35329, "phase": 35329 },
           "80-60": { "cumulative": 40161, "phase": 46699 },
-          "60-40": { "cumulative": 39982, "phase": 39625 },
-          "40-20": { "cumulative": 39785, "phase": 39190 },
-          "20-0": { "cumulative": 40783, "phase": 45950 }
+          "60-40": { "cumulative": 39983, "phase": 39625 },
+          "40-20": { "cumulative": 39783, "phase": 39183 },
+          "20-0": { "cumulative": 40783, "phase": 45959 }
         }
       },
       {
         "label": "Condition (Scepter/Warhorn)",
         "build": "data/gw2/builds/elementalist/b-condi-tempest-scepter.json",
         "rotation": "data/gw2/rotations/elementalist/r-condi-tempest-scepter.json",
-        "benchmarkDps": 39251,
+        "benchmarkDps": 39250,
         "upToDate": true,
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/elementalist/condition-tempest-scepter-warhorn",
         "benchmarkApm": 63.2,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 38530, "phase": 38530 },
-          "80-60": { "cumulative": 40999, "phase": 43880 },
-          "60-40": { "cumulative": 39842, "phase": 37659 },
-          "40-20": { "cumulative": 39898, "phase": 40062 },
-          "20-0": { "cumulative": 39251, "phase": 36488 }
+          "100-80": { "cumulative": 38528, "phase": 38528 },
+          "80-60": { "cumulative": 40998, "phase": 43879 },
+          "60-40": { "cumulative": 39841, "phase": 37659 },
+          "40-20": { "cumulative": 39897, "phase": 40061 },
+          "20-0": { "cumulative": 39250, "phase": 36488 }
         }
       },
       {
@@ -287,26 +287,26 @@
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/elementalist/inferno-tempest-scepter-dagger",
         "benchmarkApm": 67.1,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 39758, "phase": 39758 },
-          "80-60": { "cumulative": 40336, "phase": 40934 },
-          "60-40": { "cumulative": 40776, "phase": 41689 },
-          "40-20": { "cumulative": 40754, "phase": 40689 },
-          "20-0": { "cumulative": 42015, "phase": 47817 }
+          "100-80": { "cumulative": 39757, "phase": 39757 },
+          "80-60": { "cumulative": 40335, "phase": 40933 },
+          "60-40": { "cumulative": 40774, "phase": 41686 },
+          "40-20": { "cumulative": 40753, "phase": 40688 },
+          "20-0": { "cumulative": 42015, "phase": 47818 }
         }
       },
       {
         "label": "Inferno (Dagger/Dagger) - Bolt to the Heart",
         "build": "data/gw2/builds/elementalist/b-inferno-tempest-dagger.json",
         "rotation": "data/gw2/rotations/elementalist/r-inferno-tempest-dagger.json",
-        "benchmarkDps": 42449,
+        "benchmarkDps": 42445,
         "upToDate": true,
         "benchmarkApm": 78.6,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 43764, "phase": 43764 },
-          "80-60": { "cumulative": 41886, "phase": 40167 },
-          "60-40": { "cumulative": 41322, "phase": 40250 },
-          "40-20": { "cumulative": 41791, "phase": 43287 },
-          "20-0": { "cumulative": 42449, "phase": 45291 }
+          "100-80": { "cumulative": 43762, "phase": 43762 },
+          "80-60": { "cumulative": 41879, "phase": 40154 },
+          "60-40": { "cumulative": 41317, "phase": 40250 },
+          "40-20": { "cumulative": 41785, "phase": 43279 },
+          "20-0": { "cumulative": 42445, "phase": 45298 }
         }
       },
       {
@@ -320,8 +320,8 @@
           "100-80": { "cumulative": 33130, "phase": 33130 },
           "80-60": { "cumulative": 34694, "phase": 36382 },
           "60-40": { "cumulative": 35432, "phase": 37048 },
-          "40-20": { "cumulative": 35329, "phase": 35031 },
-          "20-0": { "cumulative": 35717, "phase": 37448 }
+          "40-20": { "cumulative": 35328, "phase": 35027 },
+          "20-0": { "cumulative": 35717, "phase": 37453 }
         }
       }
     ]

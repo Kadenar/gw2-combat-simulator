@@ -190,7 +190,7 @@ export const WILLBENDER_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition
     effects: impactEffects({ timingAnchor: 'castStart', timingScale: 'fixed', persistsAfterInterrupt: true }, [
       {
         type: 'strike',
-        // Resolve one bolt per strike so field expiry and ignition cooldowns apply to each pulse.
+        // Early whirls check the field on each swing. The final whirl can finish a field active at cast start.
         ticks: [280, 480, 680, 880].map((atMs) => ({
           atMs,
           coefficient: 1,
@@ -198,6 +198,7 @@ export const WILLBENDER_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition
             {
               ownerId: 'guardian',
               finisherType: COMBO_FINISHER.WHIRL,
+              fieldSelectionAnchor: atMs === 880 ? 'castStart' : 'event',
               attemptGroup: `whirl:${atMs}`
             }
           ]

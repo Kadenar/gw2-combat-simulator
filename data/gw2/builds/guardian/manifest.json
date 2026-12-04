@@ -23,15 +23,15 @@
         "build": "data/gw2/builds/guardian/b-condi-willbender-pistol-torch.json",
         "rotation": "data/gw2/rotations/guardian/r-condi-willbender-pistol-torch-bench.json",
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/guardian/condition-willbender-pistol-torch-pistol",
-        "benchmarkDps": 43746,
+        "benchmarkDps": 43788,
         "upToDate": true,
         "benchmarkApm": 80.7,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 42618, "phase": 42618 },
-          "80-60": { "cumulative": 43121, "phase": 43651 },
+          "100-80": { "cumulative": 42610, "phase": 42610 },
+          "80-60": { "cumulative": 43121, "phase": 43660 },
           "60-40": { "cumulative": 42894, "phase": 42453 },
-          "40-20": { "cumulative": 43487, "phase": 45332 },
-          "20-0": { "cumulative": 43746, "phase": 44947 }
+          "40-20": { "cumulative": 43513, "phase": 45438 },
+          "20-0": { "cumulative": 43788, "phase": 45067 }
         }
       },
       {
@@ -43,8 +43,8 @@
         "upToDate": true,
         "benchmarkApm": 84.6,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 40824, "phase": 40824 },
-          "80-60": { "cumulative": 41692, "phase": 42648 },
+          "100-80": { "cumulative": 40817, "phase": 40817 },
+          "80-60": { "cumulative": 41692, "phase": 42657 },
           "60-40": { "cumulative": 42336, "phase": 43639 },
           "40-20": { "cumulative": 42062, "phase": 41240 },
           "20-0": { "cumulative": 41914, "phase": 41303 }
@@ -86,15 +86,15 @@
         "label": "Condition Alacrity (Pistol / Torch + Pistol / Pistol)",
         "build": "data/gw2/builds/guardian/b-condi-alac-willbender-pistol-torch.json",
         "rotation": "data/gw2/rotations/guardian/r-condi-alac-willbender-pistol-torch-bench.json",
-        "benchmarkDps": 39082,
+        "benchmarkDps": 39105,
         "upToDate": true,
         "benchmarkApm": 79.7,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 38837, "phase": 38837 },
-          "80-60": { "cumulative": 39627, "phase": 40456 },
-          "60-40": { "cumulative": 39581, "phase": 39489 },
-          "40-20": { "cumulative": 39129, "phase": 37815 },
-          "20-0": { "cumulative": 39082, "phase": 38886 }
+          "100-80": { "cumulative": 38833, "phase": 38833 },
+          "80-60": { "cumulative": 39627, "phase": 40460 },
+          "60-40": { "cumulative": 39612, "phase": 39580 },
+          "40-20": { "cumulative": 39157, "phase": 37836 },
+          "20-0": { "cumulative": 39105, "phase": 38893 }
         }
       }
     ]

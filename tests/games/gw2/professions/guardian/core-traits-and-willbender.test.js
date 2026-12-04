@@ -115,6 +115,26 @@ test('Whirling Light creates Burning Bolts only inside Purging Flames', () => {
   assert.equal(burningCombos(withoutFireField).length, 0);
 });
 
+test('only the final Whirling Light finisher retains Purging Flames when the cast starts on its last pulse', () => {
+  for (const delay of [5000, 5040]) {
+    const result = runGuardian(['Purging Flames', { type: 'wait', durationMs: delay }, 'Whirling Light'], {
+      specialization: 'Willbender',
+      selectedTraitIds: []
+    });
+    assert.deepEqual(result.warnings, []);
+    const whirls = result.events.filter(
+      (e) => e.type === 'combo_finisher' && e.skillId === GUARDIAN_SKILL_IDS.WHIRLING_LIGHT
+    );
+    const field = result.events.find((e) => e.type === 'combo_field' && e.fieldType === 'Fire');
+    assert.ok(whirls[0].at > field.expiresAt);
+    const combos = result.resolvedEvents.filter((e) => e.type === 'combo' && e.fieldId === field.fieldId);
+    assert.deepEqual(
+      combos.map((e) => e.attemptId),
+      delay === 5000 ? [whirls.at(-1).attemptId] : []
+    );
+  }
+});
+
 test('Master of Consecrations extends the usable combo field without creating a duplicate', () => {
   // Finishers between the base and traited expirations must bind only when the duration trait is selected.
   for (const traited of [false, true]) {

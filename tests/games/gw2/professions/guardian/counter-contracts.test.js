@@ -194,9 +194,9 @@ test('Willbender resets independent open virtues before rewards while expired vi
   };
   bindTriggerPoints(context, guardianProfession, { specialization: 'Willbender' });
   const react = willbenderHooks.reactions['damage.resolved'];
-  react(context, { ...hit, actorType: 'effect', ownerActorType: 'player' }, details);
+  react(context, { ...hit, actorType: 'effect' }, details);
   assert.deepEqual(state.virtueHitCounts, { justice: 2, resolve: 2, courage: 2 });
-  react(context, hit, details);
+  react(context, { ...hit, actorType: 'effect', ownerActorType: 'player' }, details);
   assert.deepEqual(observations, [
     { justice: 0, resolve: 2, courage: 2 },
     { justice: 0, resolve: 2, courage: 0 }

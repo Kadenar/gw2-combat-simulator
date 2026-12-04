@@ -188,15 +188,15 @@
         "build": "data/gw2/builds/thief/b-condi-antiquary-dagger-dagger.json",
         "rotation": "data/gw2/rotations/thief/r-condi-antiquary-dagger-dagger-bench.json",
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/thief/condition-antiquary-dagger-only",
-        "benchmarkDps": 39207,
+        "benchmarkDps": 39205,
         "upToDate": true,
         "benchmarkApm": 61.8,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 38765, "phase": 38765 },
-          "80-60": { "cumulative": 39961, "phase": 41282 },
-          "60-40": { "cumulative": 39138, "phase": 37570 },
-          "40-20": { "cumulative": 39175, "phase": 39288 },
-          "20-0": { "cumulative": 39207, "phase": 39329 }
+          "100-80": { "cumulative": 38766, "phase": 38766 },
+          "80-60": { "cumulative": 39956, "phase": 41271 },
+          "60-40": { "cumulative": 39135, "phase": 37572 },
+          "40-20": { "cumulative": 39175, "phase": 39297 },
+          "20-0": { "cumulative": 39205, "phase": 39320 }
         }
       },
       {

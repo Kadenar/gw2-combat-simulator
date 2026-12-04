@@ -222,7 +222,7 @@ test('Burning Bolts separates combo damage and preserves trigger attribution', (
       duration: 1
     };
     const result = resolve([
-      field('fire:whirls', 'Fire'),
+      field('fire:whirls', 'Fire', 0, 1.04),
       nativeBurning,
       ...skills.map((skillName, index) =>
         finisher(`whirl:${index}`, 'fire:whirls', {
@@ -237,6 +237,14 @@ test('Burning Bolts separates combo damage and preserves trigger attribution', (
     ]);
     const bolts = result.resolvedEvents.filter((event) => event.type === 'condition' && event.comboId);
     assert.equal(bolts.length, 3);
+    const launches = result.resolvedEvents.filter((event) => event.type === 'combo');
+    assert.equal(launches.length, skills.length);
+    for (const bolt of bolts) {
+      const launch = launches.find((combo) => combo.comboId === bolt.comboId);
+      assert.equal(launch.at, 1);
+      assert.equal(bolt.at, 1.04);
+    }
+
     assert.deepEqual(new Set(bolts.map((event) => event.triggeredBy)), new Set(skills));
     assert.ok(
       bolts.every(

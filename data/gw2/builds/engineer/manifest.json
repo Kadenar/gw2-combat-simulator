@@ -63,8 +63,8 @@
         "benchmarkApm": 107.8,
         "benchmarkDpsByHealth": {
           "100-80": { "cumulative": 45222, "phase": 45222 },
-          "80-60": { "cumulative": 42661, "phase": 40341 },
-          "60-40": { "cumulative": 42857, "phase": 43255 },
+          "80-60": { "cumulative": 42661, "phase": 40340 },
+          "60-40": { "cumulative": 42857, "phase": 43256 },
           "40-20": { "cumulative": 41701, "phase": 38585 },
           "20-0": { "cumulative": 41679, "phase": 41573 }
         }
@@ -411,7 +411,7 @@
           "100-80": { "cumulative": 32789, "phase": 32789 },
           "80-60": { "cumulative": 31383, "phase": 30094 },
           "60-40": { "cumulative": 31740, "phase": 32483 },
-          "40-20": { "cumulative": 32546, "phase": 35204 },
+          "40-20": { "cumulative": 32546, "phase": 35205 },
           "20-0": { "cumulative": 32521, "phase": 32416 }
         }
       }

@@ -244,6 +244,8 @@ export const GUARDIAN_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, Skill
         ownerId: 'guardian',
         fieldType: COMBO_FIELD.FIRE,
         duration: 5,
+        // Finishers can use Purging Flames on its final pulse.
+        inclusiveExpiry: true,
         startAnchor: 'castEnd'
       }
     ],
