@@ -86,33 +86,36 @@ export const REVENANT_WEAPONS_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Ski
     interruptCommitMs: 480,
     energyPaidAt: 'castCommit',
     // Share one impact timing while preserving independent payloads and declaration order.
-    effects: impactEffects({ atMs: 1160, timingAnchor: 'castStart', timingScale: 'fixed', persistsAfterInterrupt: true }, [
-      {
-        type: 'strike',
-        // The accepted authored strike owns the recharge reward.
-        reactions: [
-          { on: 'damage.resolved', actor: ACTOR.PLAYER, packets: 'first', do: [{ type: 'revenant.spear-recharge' }] }
-        ],
-        coefficient: 0.8,
-        hits: 1,
-        name: 'Abyssal Force',
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.BURNING,
-        stacks: 1,
-        duration: 8,
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.CHILLED,
-        stacks: 1,
-        duration: 2,
-        actorType: ACTOR.PLAYER
-      }
-    ])
+    effects: impactEffects(
+      { atMs: 1160, timingAnchor: 'castStart', timingScale: 'fixed', persistsAfterInterrupt: true },
+      [
+        {
+          type: 'strike',
+          // The accepted authored strike owns the recharge reward.
+          reactions: [
+            { on: 'damage.resolved', actor: ACTOR.PLAYER, packets: 'first', do: [{ type: 'revenant.spear-recharge' }] }
+          ],
+          coefficient: 0.8,
+          hits: 1,
+          name: 'Abyssal Force',
+          actorType: ACTOR.PLAYER
+        },
+        {
+          type: 'condition',
+          condition: CONDITION.BURNING,
+          stacks: 1,
+          duration: 8,
+          actorType: ACTOR.PLAYER
+        },
+        {
+          type: 'condition',
+          condition: CONDITION.CHILLED,
+          stacks: 1,
+          duration: 2,
+          actorType: ACTOR.PLAYER
+        }
+      ]
+    )
   },
   [ID.ABYSSAL_BLITZ]: {
     name: 'Abyssal Blitz',
