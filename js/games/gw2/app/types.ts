@@ -8,7 +8,7 @@ import type { RotationComparisonSession } from '#gw2/app/rotation/comparison-sta
 import type { CursorPreviewRun } from '#gw2/app/rotation/cursor-preview.js';
 import type { RotationEditingState } from '#gw2/app/rotation/editing/state.js';
 import type { RotationTimelineState } from '#gw2/app/rotation/timeline/state.js';
-import type { ProfessionTooltips, SimulationTooltip } from '#gw2/app/shared/simulation-tooltip.js';
+import type { ProfessionTooltips, SimulationTooltip, TooltipBuild } from '#gw2/app/shared/simulation-tooltip.js';
 import type { AnalysisRequestInput, AnalysisRequestSnapshot } from '#gw2/app/simulation/analysis-request-snapshot.js';
 import type { AnalysisResult, AnalysisResultLifecycle } from '#gw2/app/simulation/analysis-result-lifecycle.js';
 import type { BaselineSimulationOutput, BaselineSimulationRequest } from '#gw2/app/simulation/baseline/types.js';
@@ -149,11 +149,7 @@ export interface Gw2AppAdapter extends ProfessionRuntimeApi {
     rule: Gw2ModifierRule,
     patch: ResolvedPatch
   ) => ModifierPresentation | null | undefined;
-  readonly skillTooltip: (
-    skill: Skill,
-    patch: ResolvedPatch,
-    build?: Pick<Gw2CanonicalBuild, 'specializations'>
-  ) => SimulationTooltip;
+  readonly skillTooltip: (skill: Skill, patch: ResolvedPatch, build?: TooltipBuild) => SimulationTooltip;
   readonly traitTooltip: (
     trait: CatalogEntity,
     patch: ResolvedPatch,

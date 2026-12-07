@@ -8,9 +8,118 @@ import {
   traitSkillTooltip,
   traitTooltip
 } from '#gw2/app/shared/simulation-tooltip.js';
+import { BOON } from '#gw2/platform/constants.js';
+import { createCanonicalCatalog } from '#gw2/platform/skills/catalog.js';
+import { createCatalogNormalizer } from '#gw2/platform/skills/validation.js';
+import { evokerTooltips } from '#gw2/professions/elementalist/app/tooltips/evoker.js';
+import { pistolSkillTooltip } from '#gw2/professions/elementalist/app/tooltips/pistol.js';
+import { ELEMENTALIST_SKILL_IDS } from '#gw2/professions/elementalist/data/ids.js';
 import { guardianZealTooltips } from '#gw2/professions/guardian/app/tooltips/zeal.js';
 import { GUARDIAN_SKILL_IDS, GUARDIAN_TRAIT_IDS } from '#gw2/professions/guardian/data/ids.js';
 import { revenantTooltips } from '#gw2/professions/revenant/app/tooltips.js';
+
+// Bullet bonuses remain additional sections, even when they share a condition with the normal hit.
+test('pistol cards separate ordinary effects and each consumed bullet without mutating the skill', () => {
+  const base = { type: 'condition', condition: 'Bleeding', stacks: 2, duration: 7 };
+  const bonus = { ...base, name: 'Internal payload', stacks: 4, duration: 3 };
+  const boon = { type: 'boon', boon: 'Might', stacks: 2, duration: 9 };
+  const skill = { id: 'fixture', effects: [base] };
+  const saved = structuredClone(skill);
+  const fact = { name: 'Fixture limit', detail: '2' };
+  const describe = pistolSkillTooltip('Fixture', () => [
+    { element: 'Earth', effects: [bonus], facts: [fact] },
+    { element: 'Fire', effects: [boon] },
+    { element: 'Water', description: 'Fixture explanation' }
+  ]);
+  const model = describe({}, skill);
+  assert.deepEqual(model.facts, simulationEffectFacts([base]).facts);
+  assert.deepEqual(model.factSections[0].facts, [
+    fact,
+    ...simulationEffectFacts([{ ...bonus, name: undefined }]).facts
+  ]);
+  assert.deepEqual(model.factSections[1].facts, simulationEffectFacts([boon]).facts);
+  assert.deepEqual(model.factSections[2].facts, []);
+  assert.equal(model.factSections[2].description, 'Fixture explanation');
+  assert.equal(new Set(model.factSections.map(({ label }) => label)).size, model.factSections.length);
+  assert.deepEqual(skill, saved);
+  assert.equal(model.incomplete, false);
+  const unsupported = pistolSkillTooltip('', () => [{ element: 'Earth', effects: [{ type: 'custom' }] }]);
+  assert.equal(unsupported({}, skill).incomplete, true);
+});
+
+// Synthetic payloads exercise familiar selection and tier projection independently of authored balance values.
+test('familiar cards select alternative strikes, share conditions and combine compatible boon grants', () => {
+  const { normalizeSkillEffects } = createCatalogNormalizer(createCanonicalCatalog());
+  const ordinary = { type: 'strike', coefficient: 0.7 };
+  const alternate = { type: 'strike', coefficient: 0.2 };
+  const condition = { type: 'condition', condition: 'Bleeding', stacks: 2, duration: 4 };
+  const might = { type: 'boon', name: 'Fox Might', boon: BOON.MIGHT, stacks: 2, duration: 6 };
+  const extra = { ...might, name: 'Fox Fire Bonus', stacks: 4 };
+  const fury = { type: 'boon', name: 'Fox Fury', boon: BOON.FURY, stacks: 1, duration: 3 };
+  const skill = {
+    id: 'fixture',
+    mightTierThreshold: 7,
+    effects: [1, 2, 3].flatMap((tier) => [
+      { ...ordinary, name: `Tier ${tier}`, coefficient: ordinary.coefficient * tier },
+      { ...alternate, name: `Fire Tier ${tier}`, coefficient: alternate.coefficient * tier },
+      { ...condition, name: `Tier ${tier}` }
+    ]),
+    sideEffects: [
+      {
+        on: 'castCommit',
+        do: { type: 'fixture.boons', id: 'boons', effects: normalizeSkillEffects([might, extra, fury]) }
+      }
+    ]
+  };
+  const saved = structuredClone(skill);
+  const context = { catalog: { skillsById: new Map([[skill.id, skill]]) } };
+  const describe = (evokerElement) =>
+    evokerTooltips.skills[ELEMENTALIST_SKILL_IDS.FOXS_FURY](context, skill, undefined, {
+      specializations: [],
+      evokerElement
+    });
+  for (const element of ['Air', 'Fire', 'Earth']) {
+    const result = describe(element);
+    const strike = element === 'Fire' ? alternate : ordinary;
+    assert.deepEqual(
+      result.factTabs.map(({ facts }) => facts),
+      [1, 2, 3].map(
+        (tier) => simulationEffectFacts([{ ...strike, coefficient: strike.coefficient * tier }, condition]).facts
+      )
+    );
+    assert.deepEqual(
+      result.facts,
+      simulationEffectFacts(
+        [{ ...might, stacks: might.stacks + (element === 'Fire' ? extra.stacks : 0) }, fury].map((effect) => ({
+          ...effect,
+          name: undefined,
+          audience: { recipients: 'party', maximumRecipients: 5 }
+        }))
+      ).facts
+    );
+  }
+
+  const labels = describe('Fire').factTabs.map(({ label }) => label);
+  skill.mightTierThreshold = 4;
+  assert.notDeepEqual(
+    describe('Fire').factTabs.map(({ label }) => label),
+    labels
+  );
+  skill.mightTierThreshold = saved.mightTierThreshold;
+  assert.deepEqual(skill, saved);
+  extra.duration = 2;
+  skill.sideEffects[0].do.effects = normalizeSkillEffects([might, extra, fury]);
+  assert.deepEqual(
+    describe('Fire').facts,
+    simulationEffectFacts(
+      [might, extra, fury].map((effect) => ({
+        ...effect,
+        name: undefined,
+        audience: { recipients: 'party', maximumRecipients: 5 }
+      }))
+    ).facts
+  );
+});
 
 // A trait's rate and another effect's stack limit can change independently between patches.
 test('capped trait bonuses use the selected rate and the owning effect limit', () => {

@@ -28,7 +28,7 @@ test('skill cards cache by selection and balance context while row details stay 
       skills: {
         [skill.id]: (_context, selected, _specialization, build) => ({
           description: selected.name,
-          facts: build.specializations.map(({ name }) => ({ name, detail: selected.name }))
+          facts: build.specializations.map(({ name }) => ({ name, detail: `${selected.name} ${build.evokerElement}` }))
         })
       }
     }
@@ -40,6 +40,10 @@ test('skill cards cache by selection and balance context while row details stay 
   assert.equal(adapter.skillTooltip({ ...skill }, first, structuredClone(build)), card);
   const other = adapter.skillTooltip(skill, first, { specializations: [{ name: 'two' }] });
   assert.notDeepEqual(other.facts, card.facts);
+  // Familiar changes invalidate the same card even when trait selection stays fixed.
+  const familiar = adapter.skillTooltip(skill, first, { ...build, evokerElement: 'Fire' });
+  assert.notDeepEqual(familiar.facts, card.facts);
+  assert.deepEqual(adapter.skillTooltip(skill, first, build), card);
   assert.equal(adapter.skillTooltip(skill, patch('second'), build).description, 'second');
   const row = (details) => skillTooltipAttributes(skill, card, { details, detailsTitle: skill.name });
   const saved = row('row-one');

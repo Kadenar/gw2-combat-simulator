@@ -23,6 +23,7 @@ import { elementalistAirTooltips } from '#gw2/professions/elementalist/app/toolt
 import { elementalistArcaneTooltips } from '#gw2/professions/elementalist/app/tooltips/arcane.js';
 import { elementalistEarthTooltips } from '#gw2/professions/elementalist/app/tooltips/earth.js';
 import { elementalistFireTooltips } from '#gw2/professions/elementalist/app/tooltips/fire.js';
+import { pistolSkillTooltip } from '#gw2/professions/elementalist/app/tooltips/pistol.js';
 import { elementalistWaterTooltips } from '#gw2/professions/elementalist/app/tooltips/water.js';
 import { ARCANE_ECHO_REPLACEMENT_RECHARGE_SECONDS } from '#gw2/professions/elementalist/core/mechanics/arcane-echo.js';
 import { conjureSkill } from '#gw2/professions/elementalist/core/mechanics/conjures.js';
@@ -285,51 +286,61 @@ export const elementalistCoreTooltips = {
       (_balanceContext, skill) =>
         simulationEffectFacts(skillActionEffects(skill), 'primary attunement alternative').facts
     ),
-    [ID.RAGING_RICOCHET]: skillTooltip(
-      'Strike and apply conditions. Stock a Fire bullet if none is loaded; otherwise consume it to gain might.',
-      // Show the selected action's reward without presenting it as an unconditional cast effect.
-      (_balanceContext, skill) =>
-        simulationEffectFacts(skillActionEffects(skill).map((effect) => ({ ...effect, name: 'Fire bullet' }))).facts
+    [ID.RAGING_RICOCHET]: pistolSkillTooltip(
+      'Fire a bouncing shot that burns enemies and grants Might. Consume a Fire bullet for extra Might, or create one if none is loaded.',
+      (_context, skill) => [{ element: 'Fire', effects: skillActionEffects(skill) }]
     ),
-    [ID.SEARING_SALVO]: skillTooltip(
-      'Strike and apply conditions. Stock a Fire bullet if none is loaded; otherwise consume it to gain Fire Aura.',
-      (_balanceContext, skill) =>
-        simulationEffectFacts(skillActionEffects(skill).map((effect) => ({ ...effect, name: 'Fire bullet' }))).facts
+    [ID.SEARING_SALVO]: pistolSkillTooltip(
+      'Fire an explosive shot followed by a burning salvo. Consume a Fire bullet to gain Fire Aura, or create one if none is loaded.',
+      (_context, skill) => [{ element: 'Fire', effects: skillActionEffects(skill) }]
     ),
-    [ID.FROZEN_FUSILLADE]: skillTooltip(
-      'Create the damaging field. Stock a Water bullet if none is loaded; otherwise consume it to add a delayed detonation and bleeding.',
-      (balanceContext, skill) => [
-        skillFact(balanceContext, ID.FROZEN_FUSILLADE, 'detonationDelay', 'Enhanced detonation delay', tooltipSeconds),
-        ...simulationEffectFacts(skillActionEffects(skill), 'delayed detonation').facts
+    [ID.FROZEN_FUSILLADE]: pistolSkillTooltip(
+      'Fire a chilling shot. Consume a Water bullet to add a delayed explosion, or create one if none is loaded.',
+      (context, skill) => [
+        {
+          element: 'Water',
+          effects: skillActionEffects(skill),
+          facts: [skillFact(context, skill.id, 'detonationDelay', 'Explosion delay', tooltipSeconds)]
+        }
       ]
     ),
-    [ID.FRIGID_FLURRY]: skillTooltip(
-      "Fire repeated projectiles. Stock a Water bullet if none is loaded; otherwise consume it. The bullet's healing enhancement is outside combat simulation scope. Each shot can act as a projectile finisher."
+    [ID.FRIGID_FLURRY]: pistolSkillTooltip(
+      'Fire a volley that inflicts Bleeding. Consume a Water bullet to heal yourself, or create one if none is loaded.',
+      () => [{ element: 'Water', description: 'Healing is not simulated.' }]
     ),
-    [ID.DAZING_DISCHARGE]: skillTooltip(
-      "Strike and daze your target. Stock an Air bullet if none is loaded; otherwise consume it to shorten the next eligible pistol skill's recharge.",
-      [
-        fromSkill(ID.DAZING_DISCHARGE, 'duration', 'Recharge bonus window', tooltipSeconds),
-        fromSkill(
-          ID.DAZING_DISCHARGE,
-          'nextSkillRechargeMultiplier',
-          'Next eligible pistol recharge',
-          tooltipFactorChange
-        )
+    [ID.DAZING_DISCHARGE]: pistolSkillTooltip(
+      "Daze your target and inflict Vulnerability. Consume an Air bullet to shorten your next pistol skill's recharge, or create one if none is loaded.",
+      (context, skill) => [
+        {
+          element: 'Air',
+          facts: [
+            skillFact(context, skill.id, 'duration', 'Bonus duration', tooltipSeconds),
+            skillFact(context, skill.id, 'nextSkillRechargeMultiplier', 'Next pistol recharge', tooltipFactorChange)
+          ]
+        }
       ]
     ),
-    [ID.SHATTERING_STONE]: skillTooltip(
-      'Strike and apply conditions. Stock an Earth bullet if none is loaded; otherwise consume it to arm bleeding on your next qualifying hits.',
-      (balanceContext, skill) => [
-        skillFact(balanceContext, ID.SHATTERING_STONE, 'maximumStacks', 'Enhanced bleeding charges'),
-        skillFact(balanceContext, ID.SHATTERING_STONE, 'duration', 'Charge window', tooltipSeconds),
-        ...simulationEffectFacts(
-          skillActionEffects(skill).map((effect) => ({ ...effect, name: 'Earth bullet charge' }))
-        ).facts
+    [ID.SHATTERING_STONE]: pistolSkillTooltip(
+      'Fire a shattering shot that inflicts Bleeding. Consume an Earth bullet to make your next attacks inflict extra Bleeding, or create one if none is loaded.',
+      (context, skill) => [
+        {
+          element: 'Earth',
+          description: 'Each qualifying hit consumes one charge and applies the Bleeding below.',
+          effects: skillActionEffects(skill),
+          facts: [
+            // Present the charge window as the named buff, with its duration and remaining attacks together.
+            {
+              ...skillFact(context, skill.id, 'duration', skill.name, tooltipSeconds),
+              stacks: tooltipNumber(skill, 'maximumStacks'),
+              icon: skill.icon
+            }
+          ]
+        }
       ]
     ),
-    [ID.BOULDER_BLAST]: skillTooltip(
-      'Strike and apply conditions. Stock an Earth bullet if none is loaded; otherwise consume it for an additional projectile-finisher attempt.'
+    [ID.BOULDER_BLAST]: pistolSkillTooltip(
+      'Fire a boulder that inflicts Bleeding and immobilizes your target. Consume an Earth bullet to gain barrier, or create one if none is loaded.',
+      () => [{ element: 'Earth', description: 'Gain barrier. Barrier is not simulated.' }]
     ),
     [ID.AERIAL_AGILITY]: skillTooltip(
       'Stock an Air bullet without consuming an existing one and unlock the follow-up chain.'

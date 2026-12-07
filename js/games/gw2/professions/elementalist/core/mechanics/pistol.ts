@@ -3,7 +3,7 @@ import { buffDeadlineActive } from '#gw2/platform/combat/buff-expiry.js';
 import { gw2Time } from '#gw2/platform/combat/clock.js';
 import { gw2TimerDeadline } from '#gw2/platform/combat/effect-timing.js';
 import { consumeCharge, createChargeGrant } from '#gw2/platform/combat/resources/charges.js';
-import { ACTOR, COMBO_FINISHER, WEAPON } from '#gw2/platform/constants.js';
+import { ACTOR, WEAPON } from '#gw2/platform/constants.js';
 import { requireSkillAction } from '#gw2/platform/effects/actions.js';
 import { resolverSourceSkill } from '#gw2/platform/effects/packet-builders.js';
 import type { Gw2ResolverEvent } from '#gw2/platform/events/resolver-event.js';
@@ -156,38 +156,6 @@ const pistolSideEffectHandlers: RuntimeHooks<ElementalistRuntimeState, Elemental
           kind: 'shattering stone',
           stacks: skillNumber(skill, 'maximumStacks'),
           duration: skillNumber(skill, 'duration')
-        },
-        { activationId: cast.id, skillId: cast.skill.id, offTarget: cast.command.offTarget }
-      )
-    );
-  },
-  'elementalist.pistol.boulder-blast'(context, trigger) {
-    if (trigger.kind !== 'cast') throw new TypeError('Pistol enhancements require a cast trigger.');
-
-    const { cast, skill } = trigger;
-    const at = cast.effectiveEnd;
-
-    // The projectile finisher is a separate non-weapon activation from the
-    // pistol strike, so downstream combo damage must not reuse its roll.
-    context.effects.emit(
-      elementalistStrikeRequest(
-        context,
-        {
-          at,
-          source: skill.name,
-          sourceId: skill.id,
-          actorType: ACTOR.EFFECT,
-          skillName: skill.name,
-          skillId: skill.id,
-          coefficient: 0,
-          canCrit: false,
-          activationId: `${cast.id}:boulder-finisher`,
-          comboFinishers: [
-            {
-              ownerId: 'elementalist',
-              finisherType: COMBO_FINISHER.PROJECTILE
-            }
-          ]
         },
         { activationId: cast.id, skillId: cast.skill.id, offTarget: cast.command.offTarget }
       )

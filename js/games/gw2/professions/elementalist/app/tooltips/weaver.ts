@@ -12,12 +12,15 @@ import {
   traitTooltip,
   type ProfessionTooltips
 } from '#gw2/app/shared/simulation-tooltip.js';
+import { CONTROL } from '#gw2/platform/constants.js';
 import { requireSkillAction, skillActionEffects } from '#gw2/platform/effects/actions.js';
+import { pistolSkillTooltip } from '#gw2/professions/elementalist/app/tooltips/pistol.js';
 import {
   ELEMENTALIST_SKILL_IDS as ID,
   ELEMENTALIST_TRAIT_IDS as TRAIT
 } from '#gw2/professions/elementalist/data/ids.js';
 import { WEAVE_SELF_ATTUNEMENT_RECHARGE_SECONDS } from '#gw2/professions/elementalist/specializations/weaver/mechanics/attunements.js';
+import { weaverDualAttunements } from '#gw2/professions/elementalist/specializations/weaver/mechanics/dual-weapon-state.js';
 import { primordialStancePayload } from '#gw2/professions/elementalist/specializations/weaver/skills/slot-skills.js';
 import { WEAVER_SPEAR_BUFFS } from '#gw2/professions/elementalist/specializations/weaver/skills/weapons/spear.js';
 
@@ -78,34 +81,37 @@ export const weaverTooltips = {
       ])
     ),
     ...Object.fromEntries(
-      [ID.FROSTFIRE_FLURRY, ID.PURBLINDING_PLASMA, ID.MOLTEN_METEOR, ID.FLOWING_FINESSE, ID.ENERVATING_EARTH].map(
-        (id) => [
-          id,
-          skillTooltip(
-            "Apply this dual attack's effects. For each element, consume a stored bullet for its bonus. If none is stored, gain a bullet instead. Air bullets also shorten Purblinding Plasma's recharge or add a control effect to Enervating Earth.",
-            (balanceContext, skill) => [
-              ...simulationEffectFacts(
-                // Name the required bullet directly; the description already explains consumption.
-                skillActionEffects(skill).map((effect) => ({ ...effect, name: `${effect.name} bullet` }))
-              ).facts,
-              ...(id === ID.PURBLINDING_PLASMA
-                ? [
-                    skillFact(
-                      balanceContext,
-                      id,
-                      'airBulletRechargeMultiplier',
-                      'Recharge with Air bullet',
-                      tooltipFactorChange
-                    )
-                  ]
-                : [])
-            ]
-          )
-        ]
-      )
-    ),
-    [ID.ECHOING_EROSION]: skillTooltip(
-      "Apply the dual attack's effects. Consume each stored Water and Earth bullet, or gain a bullet for any missing element. These bullet bonuses add no extra damage in the simulation."
+      [
+        ID.FROSTFIRE_FLURRY,
+        ID.PURBLINDING_PLASMA,
+        ID.MOLTEN_METEOR,
+        ID.FLOWING_FINESSE,
+        ID.ENERVATING_EARTH,
+        ID.ECHOING_EROSION
+      ].map((id) => [
+        id,
+        pistolSkillTooltip(
+          'Consume stored bullets matching either attunement for their additional effects. If neither is loaded, create a bullet for your primary attunement.',
+          (context, skill) =>
+            weaverDualAttunements(skill)!.map((element) => {
+              const effects = skillActionEffects(skill).filter((effect) => effect.name === element);
+              const facts =
+                element === 'Air' && id === ID.PURBLINDING_PLASMA
+                  ? [skillFact(context, skill.id, 'airBulletRechargeMultiplier', 'Recharge', tooltipFactorChange)]
+                  : [];
+
+              if (element === 'Air' && id === ID.ENERVATING_EARTH)
+                effects.push({ type: 'control', controlKind: CONTROL.DAZE });
+
+              return {
+                element,
+                effects,
+                facts,
+                description: !effects.length && !facts.length ? 'This bullet bonus is not simulated.' : undefined
+              };
+            })
+        )
+      ])
     ),
     [ID.WEAVE_SELF]: skillTooltip(
       `Begin Weave Self and rapidly cycle attunements; attunements recharge in ${WEAVE_SELF_ATTUNEMENT_RECHARGE_SECONDS} seconds while it is active. Fire increases condition damage; Air increases strike damage; Water increases boon duration. Visiting every element replaces these buffs with Perfect Weave and unlocks Tailored Victory. Recharge begins when Weave Self activates.`,

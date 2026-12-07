@@ -12,7 +12,8 @@ import {
   describeSimulationSkill,
   describeSimulationTrait,
   resolveTooltips,
-  type SimulationTooltip
+  type SimulationTooltip,
+  type TooltipBuild
 } from '#gw2/app/shared/simulation-tooltip.js';
 import type { DefineProfessionAppOptions, Gw2AppAdapter } from '#gw2/app/types.js';
 import type { ResolvedPatch } from '#gw2/integrations/patches/selection.js';
@@ -89,12 +90,12 @@ export function defineProfessionApp({
     // Reference-only descriptions follow the same patch and rework selection as trait and skill cards.
     modifierPresentation: (rule: Gw2ModifierRule, patch: ResolvedPatch) =>
       resolveTooltips(patch.balanceContext, tooltips).modifiers?.[rule.id]?.(patch.balanceContext, rule),
-    skillTooltip: (skill: Skill, patch: ResolvedPatch, build?: Pick<Gw2CanonicalBuild, 'specializations'>) =>
+    skillTooltip: (skill: Skill, patch: ResolvedPatch, build?: TooltipBuild) =>
       tooltip(() => {
         const context = patch.balanceContext;
         const selectedTooltips = resolveTooltips(context, tooltips);
         // Reference cards can compare traits even when an empty build would show only the base skill.
-        const selection = JSON.stringify(build?.specializations ?? null);
+        const selection = JSON.stringify([build?.specializations ?? null, build?.evokerElement ?? null]);
         let cached = skillTooltips.get(context);
 
         if (cached?.selection !== selection) {

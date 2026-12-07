@@ -149,3 +149,25 @@ test('Shattering Stone selected charges expire and consume even when their bleed
     }
   }
 });
+
+// Spending the Earth bullet changes its stock, but must not add a second combo activation.
+test('Boulder Blast finishes the same field once while loading or consuming an Earth bullet', () => {
+  for (const loaded of [false, true]) {
+    const result = runElementalist(
+      ['Ring of Fire', 'Earth Attunement', 'Boulder Blast', { type: 'wait', durationMs: 1000 }],
+      {
+        specialization: 'Core',
+        primaryWeapon: 'Pistol',
+        secondaryWeapon: 'Dagger',
+        startAttunement: 'Fire',
+        selectedTraitIds: [],
+        pistolBullets: { Earth: loaded }
+      }
+    );
+    assert.deepEqual(result.warnings, []);
+    assert.equal(observedRuntime(result).profession.core.pistolBullets.Earth, !loaded);
+    const combos = result.events.filter((event) => event.type === 'combo' && event.finisherType === 'Projectile');
+    assert.equal(combos.length, 1);
+    assert.equal(combos[0].fieldType, 'Fire');
+  }
+});

@@ -21,7 +21,8 @@ import { displayedSkill } from '#gw2/platform/skills/selectors.js';
 import type { BalanceProfile, CatalogEntity, Skill, SkillId, TooltipFact } from '#gw2/platform/skills/types.js';
 import { selectedTraits } from '#gw2/professions/shared/trait-data.js';
 
-type TooltipBuild = Pick<Gw2CanonicalBuild, 'specializations'>;
+/** Skill variants depend on trait choices and the equipped familiar. */
+export type TooltipBuild = Pick<Gw2CanonicalBuild, 'specializations' | 'evokerElement'>;
 
 /** Read trait positions from the same patch layout as the build editor. */
 export function tooltipSelection(context: ProfessionBalanceContext, build?: TooltipBuild): SelectedContentContext {
@@ -62,7 +63,7 @@ export type DescribeSimulationTooltip<TSkill extends Skill = Skill, TEntity exte
   context: ProfessionBalanceContext<TSkill>,
   entity: TEntity,
   specialization?: string,
-  build?: Pick<Gw2CanonicalBuild, 'specializations'>
+  build?: TooltipBuild
 ) => SimulationTooltip;
 
 /** Separate entity namespaces retain identity even when a skill and trait share the same numeric API ID. */
@@ -86,11 +87,7 @@ export interface ProfessionTooltips<TSkill extends Skill = Skill> {
     selection: SelectedContentContext
   ) => { ammo?: number; cooldown?: number; energyCost?: number } | undefined;
   /** Group the completed skill facts when an equipped specialization changes how the skill works. */
-  readonly groupSkillFacts?: (
-    model: SimulationTooltip,
-    skill: TSkill,
-    build?: Pick<Gw2CanonicalBuild, 'specializations'>
-  ) => SimulationTooltip;
+  readonly groupSkillFacts?: (model: SimulationTooltip, skill: TSkill, build?: TooltipBuild) => SimulationTooltip;
 }
 
 const tooltipSelections = new WeakMap<ProfessionTooltips, WeakMap<object, ProfessionTooltips>>();
@@ -748,7 +745,7 @@ export function describeSimulationSkill(
   context: ProfessionBalanceContext,
   skill: Skill,
   presentation: ProfessionTooltips,
-  build?: Pick<Gw2CanonicalBuild, 'specializations'>
+  build?: TooltipBuild
 ): SimulationTooltip {
   presentation = resolveTooltips(context, presentation);
 

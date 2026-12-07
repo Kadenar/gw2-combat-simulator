@@ -18,7 +18,8 @@ import {
 import { MAX_MIGHT_STACKS } from '#gw2/platform/combat/boons.js';
 import { RECIPIENT } from '#gw2/platform/constants.js';
 import { requireSkillAction } from '#gw2/platform/effects/actions.js';
-import { requireSkill } from '#gw2/platform/skills/balance-profiles.js';
+import type { SkillEffect } from '#gw2/platform/effects/types.js';
+import { requireEffect, requireSkill, skillNumber } from '#gw2/platform/skills/balance-profiles.js';
 import {
   ELEMENTALIST_SKILL_IDS as ID,
   ELEMENTALIST_TRAIT_IDS as TRAIT
@@ -57,23 +58,47 @@ export const evokerTooltips = {
     [ID.REJUVENATE]: skillTooltip('Refill the familiar charge bar. Healing is outside combat simulation scope.', [
       fromProfile(TRAIT.EVOCATION, 'maximumStacks', 'Base charges after use')
     ]),
-    [ID.FOXS_FURY]: (balanceContext, entity) => {
+    [ID.FOXS_FURY]: (balanceContext, entity, _specialization, build) => {
       const skill = requireSkill(balanceContext.catalog, entity.id);
-      // Present tiers as alternatives, without duplicating them as unconditional ordinary effects.
+      const fire = build?.evokerElement === 'Fire';
+      const threshold = skillNumber(skill, 'mightTierThreshold');
+      // Show only the equipped familiar's strikes, with shared Burning in each Might tier.
+      const tiers = [1, 2, 3].map((tier) => ({
+        label: tier === 3 ? `${threshold * 2}+ Might` : `${threshold * (tier - 1)} to ${threshold * tier - 1} Might`,
+        model: simulationEffectFacts(
+          skill.effects
+            ?.filter((effect) => effect.name === `${effect.type === 'strike' && fire ? 'Fire ' : ''}Tier ${tier}`)
+            .map((effect) => ({ ...effect, name: undefined }))
+        )
+      }));
+      const action = requireSkillAction(skill, 'boons');
+      const might = requireEffect(skill, 'boon', 'Fox Might', action);
+      const bonus = fire ? requireEffect(skill, 'boon', 'Fox Fire Bonus', action) : undefined;
+      const fury = requireEffect(skill, 'boon', 'Fox Fury', action);
+      // Combine matching Might grants as combat does; preserve separately patched durations.
+      const combined =
+        might && bonus && might.boon === bonus.boon && might.duration === bonus.duration
+          ? { ...might, stacks: Number(might.stacks) + Number(bonus.stacks) }
+          : undefined;
+      const boons = simulationEffectFacts(
+        [...(combined ? [combined] : [might, bonus]), fury].flatMap((effect): SkillEffect[] =>
+          effect
+            ? [
+                {
+                  ...effect,
+                  name: undefined,
+                  audience: { recipients: RECIPIENT.PARTY, maximumRecipients: 5 }
+                }
+              ]
+            : []
+        )
+      );
       return {
         description:
-          'Grant party might and Fury, with additional might when the Fire familiar is selected. Might at cast start selects the damage tier. Fire uses its own strike coefficients; Burning is shared across familiars. Altruistic Aspect can add its meditation boon.',
-        facts: [
-          skillFact(balanceContext, ID.FOXS_FURY, 'mightTierThreshold', 'Might stacks per additional tier'),
-          ...simulationEffectFacts(skill.effects, 'mutually exclusive might tiers').facts,
-          ...simulationEffectFacts(
-            requireSkillAction(skill, 'boons').effects.map((effect) => ({
-              ...effect,
-              audience: { recipients: RECIPIENT.PARTY }
-            })),
-            'Fire Bonus is additional only in Fire'
-          ).facts
-        ]
+          'Strike and burn enemies based on your Might when casting. Grant Might and Fury to nearby allies. The Fire familiar changes the strike and grants extra Might. Altruistic Aspect can grant additional Might.',
+        facts: boons.facts,
+        factTabs: tiers.map(({ label, model }) => ({ label, facts: model.facts })),
+        incomplete: boons.incomplete || tiers.some(({ model }) => model.incomplete)
       };
     },
     [ID.HARES_AGILITY]: skillTooltip(

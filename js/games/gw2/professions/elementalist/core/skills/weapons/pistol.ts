@@ -483,11 +483,8 @@ export const ELEMENTALIST_CORE_PISTOL_SKILL_MECHANICS: Readonly<Record<number, S
         { type: 'condition', condition: CONDITION.IMMOBILIZED, stacks: 1, duration: 1.5 }
       ]
     ),
-    // Resolve the live bullet bonus before the shared load/spend mutation; cancellation does neither.
-    sideEffects: [
-      { on: 'castCommit', when: hasPistolBullet, do: { type: 'elementalist.pistol.boulder-blast' } },
-      { on: 'castCommit', do: { type: 'elementalist.pistol.load-or-spend' } }
-    ]
+    // The bullet grants barrier outside simulation scope; the ordinary strike always owns the finisher.
+    sideEffects: [{ on: 'castCommit', do: { type: 'elementalist.pistol.load-or-spend' } }]
   },
   [ID.ELEMENTAL_EXPLOSION]: {
     name: 'Elemental Explosion',
