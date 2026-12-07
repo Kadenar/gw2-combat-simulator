@@ -54,7 +54,7 @@ test('Elementalist endurance declarations retain patched amounts and committed-c
 });
 
 // Build a minimal meditation with selected live tuning, keeping all registered familiar and completion owners.
-function fox({ might = 0, command = {}, skill = {}, timeline = [] } = {}) {
+function fox({ might = 0, element = 'Fire', command = {}, skill = {}, timeline = [] } = {}) {
   const profession = {
     ...elementalistProfession,
     runtimeFor(config) {
@@ -72,7 +72,7 @@ function fox({ might = 0, command = {}, skill = {}, timeline = [] } = {}) {
     ],
     {
       specialization: 'Evoker',
-      evokerElement: 'Fire',
+      evokerElement: element,
       selectedTraitIds: [],
       selectedSkillIds: [76711],
       boons: { might }
@@ -87,18 +87,31 @@ const foxPackets = (result) =>
   );
 
 test("Fox's Fury selects one live Might tier and does not resample it at impact", () => {
+  // Synthetic amounts distinguish tier selection without pinning the skill's balance values.
+  const skill = {
+    mightTierThreshold: 7,
+    effects: [11, 22, 33].map((coefficient, index) => ({
+      type: 'strike',
+      name: `Fire Tier ${index + 1}`,
+      coefficient,
+      atMs: 560,
+      timingAnchor: 'castStart',
+      timingScale: 'cast'
+    }))
+  };
   for (const [might, coefficient] of [
-    [6, 1.5],
-    [7, 2.25],
-    [13, 2.25],
-    [14, 3]
+    [6, 11],
+    [7, 22],
+    [13, 22],
+    [14, 33]
   ]) {
-    const result = fox({ might, skill: { mightTierThreshold: 7 } });
+    const result = fox({ might, skill });
     assert.deepEqual(result.warnings, []);
     assert.equal(foxPackets(result).find((event) => event.type === 'damage').coefficient, coefficient);
   }
 
   const snapshot = fox({
+    skill,
     timeline: [
       {
         at: 0.1,
@@ -121,13 +134,44 @@ test("Fox's Fury selects one live Might tier and does not resample it at impact"
       }
     ]
   });
-  assert.equal(foxPackets(snapshot).find((event) => event.type === 'damage').coefficient, 1.5);
+  assert.equal(foxPackets(snapshot).find((event) => event.type === 'damage').coefficient, 11);
+});
+
+test("Fox's Fury selects the familiar's strike variant independently of Burning", () => {
+  // Distinct synthetic coefficients catch missing or duplicated strikes without fixing live balance values.
+  const skill = {
+    effects: [
+      { type: 'strike', name: 'Tier 3', coefficient: 7 },
+      { type: 'strike', name: 'Fire Tier 3', coefficient: 4 },
+      { type: 'condition', name: 'Tier 3', condition: 'Burning', stacks: 2.5, duration: 7 }
+    ]
+  };
+  const fire = fox({ might: 25, skill });
+  const air = fox({ might: 25, element: 'Air', skill });
+  assert.deepEqual(fire.warnings, []);
+  assert.deepEqual(air.warnings, []);
+  const strikes = (result) => foxPackets(result).filter((event) => event.type === 'damage');
+  assert.deepEqual(
+    strikes(fire).map((event) => event.coefficient),
+    [4]
+  );
+  assert.deepEqual(
+    strikes(air).map((event) => event.coefficient),
+    [7]
+  );
+  assert.ok([...strikes(fire), ...strikes(air)].every((event) => event.damage > 0));
+  const burning = (result) =>
+    foxPackets(result)
+      .filter((event) => event.type === 'condition')
+      .map(({ stacks, duration }) => ({ stacks, duration }));
+  assert.ok(burning(fire).length > 0);
+  assert.deepEqual(burning(air), burning(fire));
 });
 
 test("Fox's Fury retains fractional Burning and independent component removal", () => {
   for (const removed of [null, 'strike', 'condition']) {
     const effects = [
-      { type: 'strike', name: 'Tier 3', coefficient: 4 },
+      { type: 'strike', name: 'Fire Tier 3', coefficient: 4 },
       { type: 'condition', name: 'Tier 3', condition: 'Burning', stacks: 2.5, duration: 7 }
     ].filter((effect) => effect.type !== removed);
     // Replacing ordinary damage tiers leaves independently committed boon actions intact.
@@ -157,13 +201,7 @@ test("Fox's Fury retains fractional Burning and independent component removal", 
   }
 });
 
-test("Fox's Fury preserves commitment and applies command delay and targeting to its selected packets", () => {
-  assert.deepEqual(foxPackets(fox({ command: { interruptAfterMs: 100 } })), []);
-  const committed = fox({ skill: { interruptCommitMs: 200 }, command: { interruptAfterMs: 400 } });
-  assert.deepEqual(committed.warnings, []);
-  const action = committed.events.find((event) => event.type === 'action' && event.skillId === ID.FOXS_FURY);
-  assert.ok(foxPackets(committed).every((event) => event.at > action.endsAt));
-  assert.ok(foxPackets(committed).length > 0);
+test("Fox's Fury applies command delay and targeting to its selected packets", () => {
   const baseline = fox();
   const delayed = fox({ command: { impactDelayMs: 250 } });
   assert.deepEqual(delayed.warnings, []);

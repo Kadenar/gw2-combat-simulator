@@ -28,11 +28,15 @@ export const EVOKER_MEDITATION_SKILL_MECHANICS: Readonly<Record<number, SkillDef
     // Custom: Applies Altruistic Aspect after the meditation effects; see `evoker/module.ts`.
     // Tier timing belongs to each selected packet; this cast's own boons cannot raise its accepted tier.
     effects: impactEffects({ atMs: 560, timingAnchor: 'castStart', timingScale: 'cast' }, [
+      // The single-target skill and Fire's area variant have separate strike tiers.
       { type: 'strike', name: 'Tier 1', coefficient: 1.5, hits: 1 },
+      { type: 'strike', name: 'Fire Tier 1', coefficient: 1, hits: 1 },
       { type: 'condition', name: 'Tier 1', condition: CONDITION.BURNING, stacks: 1, duration: 3 },
       { type: 'strike', name: 'Tier 2', coefficient: 2.25, hits: 1 },
+      { type: 'strike', name: 'Fire Tier 2', coefficient: 1.5, hits: 1 },
       { type: 'condition', name: 'Tier 2', condition: CONDITION.BURNING, stacks: 2, duration: 5 },
       { type: 'strike', name: 'Tier 3', coefficient: 3, hits: 1 },
+      { type: 'strike', name: 'Fire Tier 3', coefficient: 2, hits: 1 },
       { type: 'condition', name: 'Tier 3', condition: CONDITION.BURNING, stacks: 3, duration: 5 }
     ]),
     // Snapshot the Might tier at acceptance; committed packets persist, while the common scheduler owns targeting/delay.
@@ -49,8 +53,10 @@ export const EVOKER_MEDITATION_SKILL_MECHANICS: Readonly<Record<number, SkillDef
             : runtime.combat.activeBoonStacks(BOON.MIGHT, cast.start, 25);
           const threshold = skillNumber(cast.skill, 'mightTierThreshold');
           const tier = might >= threshold * 2 ? 3 : might >= threshold ? 2 : 1;
+          const strikeTier =
+            evokerState.from(runtime.profession).element === 'Fire' ? `Fire Tier ${tier}` : `Tier ${tier}`;
           return effects
-            .filter((effect) => effect.name === `Tier ${tier}`)
+            .filter((effect) => effect.name === (effect.type === 'strike' ? strikeTier : `Tier ${tier}`))
             .flatMap((effect): SkillEffect[] => {
               const timing = {
                 persistsAfterInterrupt: true,

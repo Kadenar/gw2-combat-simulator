@@ -62,7 +62,7 @@ export const evokerTooltips = {
       // Present tiers as alternatives, without duplicating them as unconditional ordinary effects.
       return {
         description:
-          'Grant party might and Fury, with additional might while attuned to Fire. Strike and burn using the tier selected by your might at cast start. Altruistic Aspect can add its meditation boon.',
+          'Grant party might and Fury, with additional might when the Fire familiar is selected. Might at cast start selects the damage tier. Fire uses its own strike coefficients; Burning is shared across familiars. Altruistic Aspect can add its meditation boon.',
         facts: [
           skillFact(balanceContext, ID.FOXS_FURY, 'mightTierThreshold', 'Might stacks per additional tier'),
           ...simulationEffectFacts(skill.effects, 'mutually exclusive might tiers').facts,

@@ -560,45 +560,45 @@
         "build": "data/gw2/builds/elementalist/b-condi-evoker-pistol-dagger.json",
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/elementalist/condition-evoker-pistol-dagger",
         "rotation": "data/gw2/rotations/elementalist/r-condi-evoker-pistol-dagger.json",
-        "benchmarkDps": 42996,
+        "benchmarkDps": 42887,
         "upToDate": true,
         "benchmarkApm": 150.1,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 39586, "phase": 39586 },
-          "80-60": { "cumulative": 41799, "phase": 44158 },
-          "60-40": { "cumulative": 42576, "phase": 44358 },
-          "40-20": { "cumulative": 42811, "phase": 43504 },
-          "20-0": { "cumulative": 42996, "phase": 43767 }
+          "100-80": { "cumulative": 39370, "phase": 39370 },
+          "80-60": { "cumulative": 41660, "phase": 44162 },
+          "60-40": { "cumulative": 42150, "phase": 43233 },
+          "40-20": { "cumulative": 42700, "phase": 44393 },
+          "20-0": { "cumulative": 42887, "phase": 43666 }
         }
       },
       {
         "label": "Condition Fox - (Pistol/Warhorn)",
         "build": "data/gw2/builds/elementalist/b-condi-evoker-pistol-warhorn.json",
         "rotation": "data/gw2/rotations/elementalist/r-condi-evoker-pistol-warhorn.json",
-        "benchmarkDps": 41144,
+        "benchmarkDps": 41036,
         "upToDate": true,
         "benchmarkApm": 131.2,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 38019, "phase": 38019 },
-          "80-60": { "cumulative": 40334, "phase": 42892 },
-          "60-40": { "cumulative": 40697, "phase": 41461 },
-          "40-20": { "cumulative": 40822, "phase": 41211 },
-          "20-0": { "cumulative": 41144, "phase": 42786 }
+          "100-80": { "cumulative": 37847, "phase": 37847 },
+          "80-60": { "cumulative": 40200, "phase": 42802 },
+          "60-40": { "cumulative": 40577, "phase": 41370 },
+          "40-20": { "cumulative": 40562, "phase": 40517 },
+          "20-0": { "cumulative": 41036, "phase": 43512 }
         }
       },
       {
         "label": "Condition Fox - (Pistol/Focus)",
         "build": "data/gw2/builds/elementalist/b-condi-evoker-pistol-focus.json",
         "rotation": "data/gw2/rotations/elementalist/r-condi-evoker-pistol-focus.json",
-        "benchmarkDps": 43383,
+        "benchmarkDps": 43274,
         "upToDate": true,
         "benchmarkApm": 137.5,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 38140, "phase": 38140 },
-          "80-60": { "cumulative": 41775, "phase": 46015 },
-          "60-40": { "cumulative": 42960, "phase": 45678 },
-          "40-20": { "cumulative": 43101, "phase": 43541 },
-          "20-0": { "cumulative": 43383, "phase": 44541 }
+          "100-80": { "cumulative": 37977, "phase": 37977 },
+          "80-60": { "cumulative": 41641, "phase": 45915 },
+          "60-40": { "cumulative": 42846, "phase": 45611 },
+          "40-20": { "cumulative": 42991, "phase": 43441 },
+          "20-0": { "cumulative": 43274, "phase": 44441 }
         }
       },
       {
@@ -606,15 +606,15 @@
         "build": "data/gw2/builds/elementalist/b-condi-air-se-evoker.json",
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/elementalist/condition-evoker-specialized-elements",
         "rotation": "data/gw2/rotations/elementalist/r-condi-air-se-evoker.json",
-        "benchmarkDps": 44256,
+        "benchmarkDps": 44118,
         "upToDate": true,
         "benchmarkApm": 93.8,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 39177, "phase": 39177 },
-          "80-60": { "cumulative": 41879, "phase": 45216 },
-          "60-40": { "cumulative": 42786, "phase": 44702 },
-          "40-20": { "cumulative": 43696, "phase": 46693 },
-          "20-0": { "cumulative": 44256, "phase": 46659 }
+          "100-80": { "cumulative": 38967, "phase": 38967 },
+          "80-60": { "cumulative": 41705, "phase": 45087 },
+          "60-40": { "cumulative": 42640, "phase": 44615 },
+          "40-20": { "cumulative": 43548, "phase": 46538 },
+          "20-0": { "cumulative": 44118, "phase": 46567 }
         }
       },
       {
@@ -622,15 +622,15 @@
         "build": "data/gw2/builds/elementalist/b-condi-quick-air-se-evoker.json",
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/elementalist/condition-quickness-evoker-specialized-elements",
         "rotation": "data/gw2/rotations/elementalist/r-condi-quick-air-se-evoker.json",
-        "benchmarkDps": 40138,
+        "benchmarkDps": 40189,
         "upToDate": true,
         "benchmarkApm": 94.8,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 36106, "phase": 36106 },
-          "80-60": { "cumulative": 38395, "phase": 40913 },
-          "60-40": { "cumulative": 39180, "phase": 40944 },
-          "40-20": { "cumulative": 39816, "phase": 41816 },
-          "20-0": { "cumulative": 40138, "phase": 41515 }
+          "100-80": { "cumulative": 35452, "phase": 35452 },
+          "80-60": { "cumulative": 38234, "phase": 41389 },
+          "60-40": { "cumulative": 39409, "phase": 42008 },
+          "40-20": { "cumulative": 39674, "phase": 40524 },
+          "20-0": { "cumulative": 40189, "phase": 42360 }
         }
       },
       {
@@ -684,15 +684,15 @@
         "label": "Inferno Fox SE (Scepter/Focus)",
         "build": "data/gw2/builds/elementalist/b-inferno-evoker-se.json",
         "rotation": "data/gw2/rotations/elementalist/r-inferno-evoker-se.json",
-        "benchmarkDps": 41736,
+        "benchmarkDps": 41544,
         "upToDate": true,
         "benchmarkApm": 96.5,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 37706, "phase": 37706 },
-          "80-60": { "cumulative": 39140, "phase": 40675 },
-          "60-40": { "cumulative": 40127, "phase": 42332 },
-          "40-20": { "cumulative": 41483, "phase": 46046 },
-          "20-0": { "cumulative": 41736, "phase": 42820 }
+          "100-80": { "cumulative": 37342, "phase": 37342 },
+          "80-60": { "cumulative": 38857, "phase": 40480 },
+          "60-40": { "cumulative": 39720, "phase": 41597 },
+          "40-20": { "cumulative": 41250, "phase": 46585 },
+          "20-0": { "cumulative": 41544, "phase": 42793 }
         }
       }
     ]
