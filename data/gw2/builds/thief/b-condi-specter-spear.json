@@ -94,6 +94,5 @@
   "targetStartingHealthPercent": 100,
   "targetArmor": 2597,
   "initialInitiative": 15,
-  "initialShadowForce": 100,
-  "precastRelics": []
+  "initialShadowForce": 100
 }

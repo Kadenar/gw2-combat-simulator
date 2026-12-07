@@ -99,6 +99,5 @@
   "targetArmor": 2597,
   "initialInitiative": 12,
   "initialSpinningAxes": 6,
-  "initialShadowForce": 0,
-  "precastRelics": []
+  "initialShadowForce": 0
 }

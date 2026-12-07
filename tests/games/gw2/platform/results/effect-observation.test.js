@@ -25,6 +25,7 @@ const runtime = () => ({
   config: {},
   conditionState: new Map(),
   time: 0,
+  relic: { observeEffects: () => [] },
   equipmentBuffPolicies: []
 });
 const grant = (state, kind, at, stacks, duration) =>

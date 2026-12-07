@@ -8,6 +8,7 @@ import {
   hasConfigurableDoubleEdgeOutcome,
   openDoubleEdgeEditor
 } from '#gw2/app/rotation/editing/double-edge-editor.js';
+import { openEffectEditor } from '#gw2/app/rotation/editing/effect-editor.js';
 import type { ProfessionRotationDragState, RotationActionOptions } from '#gw2/app/rotation/editing/state.js';
 import { capturePaletteInput } from '#gw2/app/rotation/palette/input.js';
 import { paletteSkillIsInstant, queryPaletteContext, type PaletteContext } from '#gw2/app/rotation/palette/model.js';
@@ -161,6 +162,7 @@ function defaultPaletteInterruptMs(skill: Skill | null | undefined): number {
 }
 
 type PaletteActionEditors = {
+  readonly openEffect: typeof openEffectEditor;
   readonly openDuration: typeof openDurationEditor;
   readonly openCast: typeof openProfessionCastEditor;
   readonly openDoubleEdge: typeof openDoubleEdgeEditor;
@@ -168,6 +170,7 @@ type PaletteActionEditors = {
 };
 
 const PALETTE_ACTION_EDITORS: PaletteActionEditors = {
+  openEffect: openEffectEditor,
   openDuration: openDurationEditor,
   openCast: openProfessionCastEditor,
   openDoubleEdge: openDoubleEdgeEditor,
@@ -225,6 +228,17 @@ export function dispatchPaletteAction(
   // Enforce one combat-start marker from the commands, regardless of tile styling.
   if (name === '__combat_start' && app.build.rotation.some((entry) => rotationEntryName(entry) === '__combat_start'))
     return;
+
+  if (name === '__precast' || name === '__buff') {
+    if (!anchor || (name === '__precast' && input.planning?.combatActive)) return;
+
+    editors.openEffect({
+      anchor,
+      type: name === '__precast' ? 'precast' : 'buff',
+      onChange: (command) => complete([command])
+    });
+    return;
+  }
 
   if (name === '__wait') {
     if (!anchor) return;

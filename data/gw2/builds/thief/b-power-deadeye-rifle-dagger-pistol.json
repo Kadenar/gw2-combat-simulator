@@ -100,6 +100,5 @@
   "initialInitiative": 12,
   "initialSpinningAxes": 6,
   "initialPreSteal": 0,
-  "initialShadowForce": 0,
-  "precastRelics": []
+  "initialShadowForce": 0
 }

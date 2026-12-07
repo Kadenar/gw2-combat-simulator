@@ -1,5 +1,6 @@
 import { createNativeModuleData } from '#gw2/platform/profession-definition/assemble-module-catalog.js';
 import { defineNativeModule } from '#gw2/platform/profession-definition/profession.js';
+import { createFieryGreatswordSkills } from '#gw2/platform/skills/fiery-greatsword.js';
 import { defineProfessionWeapons } from '#gw2/professions/shared/catalog-data.js';
 import { THIEF_CORE_PROFILE_FIELDS, THIEF_CORE_SKILL_FIELDS } from '#gw2/professions/thief/core/catalog-fields.js';
 import { thiefCoreHooks } from '#gw2/professions/thief/core/hooks.js';
@@ -39,7 +40,8 @@ export const thiefCoreModule = defineNativeModule({
     profileFields: THIEF_CORE_PROFILE_FIELDS,
     skillFields: THIEF_CORE_SKILL_FIELDS,
     metadataFields: THIEF_METADATA_FIELDS,
-    skills: THIEF_CORE_SKILLS
+    // Shared bundles retain Core ownership for catalog and runtime consumers.
+    skills: [...THIEF_CORE_SKILLS, ...createFieryGreatswordSkills('thief')]
   }),
   state: { create: createThiefCoreState, project: projectThiefCorePlanningState },
   traitDefinitions: coreTraits,

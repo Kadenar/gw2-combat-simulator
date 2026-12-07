@@ -980,8 +980,8 @@ test('slot relic buffs activate at completion or delayed arrival and survive an 
   assert.equal(early.procSteps.length, 0);
   const arrived = run([cast(991012), wait(1000)], { config: { ...config, relic: 'Mount Balrior' } });
   assert.equal(arrived.procSteps.find((proc) => proc.skill === 'Relic of Mount Balrior').start, 2000);
-  const prepared = run([cast(991011), { type: 'combat-start' }, cast(991001)], {
-    config: { ...config, relic: 'Thief', precastRelics: ['Director'] }
+  const prepared = run([{ type: 'precast', relic: 'Director' }, { type: 'combat-start' }, cast(991001)], {
+    config: { ...config, relic: 'Thief' }
   });
   assert.equal(prepared.procSteps.filter((proc) => proc.skill === 'Relic of the Director').length, 1);
 });
@@ -1132,7 +1132,8 @@ test('Aristocracy records one actual stack claim and Brawler respects a pending 
   const rotation = [wait(1000), { type: 'combat-start' }, cast(991001)];
   assert.equal(run(rotation, { config: { ...config, relic: 'Brawler' } }, brawler).procSteps.length, 0);
   assert.equal(
-    run(rotation, { config: { ...config, relic: 'Brawler', precastRelics: ['Brawler'] } }, brawler).procSteps.length,
+    run([{ type: 'precast', relic: 'Brawler' }, ...rotation], { config: { ...config, relic: 'Brawler' } }, brawler)
+      .procSteps.length,
     1
   );
 });

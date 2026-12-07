@@ -2,6 +2,11 @@ import { normalizeRotation } from '#gw2/platform/builds/rotation.js';
 import { gw2CooldownReadyAt } from '#gw2/platform/combat/action-tick.js';
 import { GW2_TICK_MS, gw2Time } from '#gw2/platform/combat/clock.js';
 import { ACTOR } from '#gw2/platform/constants.js';
+import {
+  grantRotationEffect,
+  rotationEffectName,
+  sharedFieryGreatsword
+} from '#gw2/platform/equipment/rotation-grants.js';
 import type {
   RuntimeDriver,
   RuntimeDriverContext,
@@ -13,6 +18,7 @@ import {
   type TraitSelectionContext
 } from '#gw2/platform/profession-definition/runtime-context.js';
 import type { RuntimeProfession } from '#gw2/platform/profession-definition/runtime-contract.js';
+import { SHARED_SKILL_IDS } from '#gw2/platform/skills/shared-actions.js';
 
 /** Rotation commands enter through equipment, resource, and timing gates at each live boundary. */
 export function createRotationDriver<T extends object>(
@@ -55,7 +61,13 @@ export function createRotationDriver<T extends object>(
             )
           : undefined;
 
-      if (skill) skill = profession.resolveCastSkill?.(runtime.mechanicQueries, skill) ?? skill;
+      if (
+        skill &&
+        !(
+          skill.id === SHARED_SKILL_IDS.SWAP_WEAPONS && sharedFieryGreatsword(runtime.liveEffects.queries, runtime.time)
+        )
+      )
+        skill = profession.resolveCastSkill?.(runtime.mechanicQueries, skill) ?? skill;
 
       // Selector inputs must resolve before lane reservation; their empty declarations are never executable.
       if (skill?.selector) throw new Error('Unresolved skill selector: ' + skill.name);
@@ -180,6 +192,29 @@ export function createRotationDriver<T extends object>(
               name: 'Cooldown Reset'
             }
           });
+          cursor.consume();
+          return 'handled';
+        }
+
+        if (command.type === 'precast' || command.type === 'buff') {
+          if (
+            command.type === 'precast' &&
+            (runtime.engagement.active ||
+              (runtime.engagement.explicit && runtime.engagement.preparationComplete(runtime.time)))
+          ) {
+            reject('Relic preparation is only available before Combat Start.');
+            return 'handled';
+          }
+
+          if (runtime.output !== 'score')
+            runtime.steps.push({
+              rotationCommandIndex: cursor.index,
+              skillName: rotationEffectName(command),
+              start: Math.round(runtime.time * 1000),
+              end: Math.round(runtime.time * 1000)
+            });
+
+          grantRotationEffect(runtime, command);
           cursor.consume();
           return 'handled';
         }

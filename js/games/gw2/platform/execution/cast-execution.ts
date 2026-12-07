@@ -5,6 +5,11 @@ import { gw2BaseRecharge } from '#gw2/platform/combat/recharge.js';
 import { ACTOR, BOON } from '#gw2/platform/constants.js';
 import { applySkillSideEffects } from '#gw2/platform/effects/action-dispatch.js';
 import { relicWeaponSwapRechargeReduction } from '#gw2/platform/equipment/relics/catalog.js';
+import {
+  dropSharedFieryGreatsword,
+  sharedBundleAvailability,
+  sharedFieryGreatsword
+} from '#gw2/platform/equipment/rotation-grants.js';
 import { isGw2WeaponSkillEquipped } from '#gw2/platform/equipment/weapons/skill-matcher.js';
 import type { SimulationEvent } from '#gw2/platform/events/events.js';
 import { assertSimulationEvent, type SimulationEventBase } from '#gw2/platform/events/events.js';
@@ -31,6 +36,7 @@ import type { RuntimeExecution } from '#gw2/platform/simulation/run-contract.js'
 import type { Gw2Runtime } from '#gw2/platform/simulation/runtime-state.js';
 import type { RuntimeWork, WorkInput } from '#gw2/platform/simulation/work-contract.js';
 import { activationInputKind } from '#gw2/platform/skills/autoattack-chain-index.js';
+import { SHARED_SKILL_IDS } from '#gw2/platform/skills/shared-actions.js';
 import type { Skill, SkillId } from '#gw2/platform/skills/types.js';
 
 interface CastExecutionHost {
@@ -95,8 +101,14 @@ export function createCastExecution<T extends object>(
 
     const cancelled = cast.cancelledBeforeCommit;
 
+    const dropsSharedBundle =
+      cast.skill.id === SHARED_SKILL_IDS.SWAP_WEAPONS &&
+      sharedFieryGreatsword(runtime.liveEffects.queries, runtime.time);
+
+    if (dropsSharedBundle && !castWasInterrupted(cast)) dropSharedFieryGreatsword(runtime);
+
     // Ordinary swaps commit one actual set transition before completion hooks and queued equipment reactions.
-    if (cast.skill.inputCategory === 'weapon-swap' && !castWasInterrupted(cast)) {
+    if (!dropsSharedBundle && cast.skill.inputCategory === 'weapon-swap' && !castWasInterrupted(cast)) {
       const weaponSwapFromSet = runtime.activeWeaponSet;
       runtime.activeWeaponSet = runtime.activeWeaponSet === 1 ? 2 : 1;
       runtime.autoattackController.reset();
@@ -201,6 +213,9 @@ export function createCastExecution<T extends object>(
 
   /** Swap recharge uses the actual combat state and the selected relic before work is reserved. */
   function rechargeWorkFor(skill: Skill, baseWork = gw2BaseRecharge(skill)): number {
+    if (skill.id === SHARED_SKILL_IDS.SWAP_WEAPONS && sharedFieryGreatsword(runtime.liveEffects.queries, runtime.time))
+      return 0;
+
     const work = profession.rechargeWork?.(runtime.mechanicQueries, skill, baseWork) ?? baseWork;
     return skill.inputCategory === 'weapon-swap'
       ? runtime.engagement.active
@@ -429,6 +444,12 @@ export function createCastExecution<T extends object>(
   }
 
   function evaluateReadiness(skill: Skill, command: CastCommand): AvailabilityResult {
+    const shared = sharedBundleAvailability(runtime, skill);
+
+    if (shared && !shared.ready) return shared;
+
+    if (shared?.ready && skill.id === SHARED_SKILL_IDS.SWAP_WEAPONS) return shared;
+
     if (
       !isGw2WeaponSkillEquipped(
         { config, weaponSet: runtime.activeWeaponSet, state: runtime, catalog: profession.catalog },
@@ -467,7 +488,7 @@ export function createCastExecution<T extends object>(
     if (nextCommandAt > runtime.time)
       return { ready: false, retryAt: nextCommandAt, code: 'recharge', reason: 'Waiting for cast readiness.' };
 
-    return profession.availability?.(runtime.mechanicQueries, skill, command) ?? { ready: true };
+    return shared ?? profession.availability?.(runtime.mechanicQueries, skill, command) ?? { ready: true };
   }
 
   return {

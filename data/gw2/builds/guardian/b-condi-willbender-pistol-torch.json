@@ -30,13 +30,28 @@
   "utility": "Toxic Tuning Crystal",
   "jadeBotCore": true,
   "infusions": [
-    { "stat": "Condition Damage", "count": 18 },
-    { "stat": "Power", "count": 0 }
+    {
+      "stat": "Condition Damage",
+      "count": 18
+    },
+    {
+      "stat": "Power",
+      "count": 0
+    }
   ],
   "specializations": [
-    { "name": "Radiance", "traits": "2-2-1" },
-    { "name": "Virtues", "traits": "3-1-1" },
-    { "name": "Willbender", "traits": "1-1-2" }
+    {
+      "name": "Radiance",
+      "traits": "2-2-1"
+    },
+    {
+      "name": "Virtues",
+      "traits": "3-1-1"
+    },
+    {
+      "name": "Willbender",
+      "traits": "1-1-2"
+    }
   ],
   "selectedSkillIds": {
     "Heal": 21664,
@@ -85,6 +100,5 @@
   "targetStartingHealthPercent": 100,
   "targetArmor": 2597,
   "initialTomePages": 5,
-  "precastRelics": [],
   "initialThornsStacks": 0
 }

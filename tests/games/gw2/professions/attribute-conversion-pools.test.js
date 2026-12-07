@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import { attributeContext } from '#gw2/platform/attributes/evaluation.js';
+import { rotationBuffContributions } from '#gw2/platform/equipment/rotation-grants.js';
 import { REVENANT_LEGEND_IDS as LEGEND } from '#gw2/professions/revenant/data/ids.js';
 
 const selfConversions = [
@@ -17,6 +18,14 @@ const selfConversions = [
 ]
   .map((attribute) => `${attribute} to ${attribute}`)
   .join(', ');
+
+// Temporary rotation grants retain the exclusion used by native conjure bonuses.
+test('rotation attribute grants do not feed ordinary conversion pools', () => {
+  const contributions = rotationBuffContributions({ stacks: () => 1 }, 0);
+  assert.ok(contributions.length > 0);
+  for (const contribution of contributions)
+    for (const effect of contribution.attributeEffects) assert.equal(effect.feedsConversions, 'none');
+});
 
 // Flat grants name the conversions they feed. Conversion entries name their source pool.
 const EXPECTED = {

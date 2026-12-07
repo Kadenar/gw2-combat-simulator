@@ -25,6 +25,7 @@ export const RELIC_IDS = Object.freeze({
   FRACTAL: 100153,
   LAST_TYRANT: 109942,
   TYRIAN_HERO: 109998,
+  VASS: 100775,
   VISIONARY: 110152,
   THORNS: 104424,
   THIEF: 100916,
@@ -227,6 +228,15 @@ export const RELIC_DATA = {
       'Using a shout or command grants you Superspeed for 3s. You and nearby allies also gain 2 stacks of Might and Swiftness for 10s.',
     cooldown: 0,
     icon: 'https://render.guildwars2.com/file/7C1CE5C27D0AB8216D48E3D5DF30EE9780B7B398/3806033.png'
+  },
+  // Precast charges remain available after swapping to the combat relic.
+  Vass: {
+    id: RELIC_IDS.VASS,
+    category: 'Condition',
+    trigger:
+      'Using a healing or elixir skill grants 3 charges for 10s, up to 25. Each strike spends a charge to inflict Poison for 5s. Elixirs bypass the healing trigger cooldown.',
+    cooldown: 10,
+    icon: 'https://render.guildwars2.com/file/21D7FDF1DD4EAD33DBC01F11D80E48AD3370FDE6/3122374.png'
   },
   Visionary: {
     id: RELIC_IDS.VISIONARY,

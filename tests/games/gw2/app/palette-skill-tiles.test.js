@@ -46,6 +46,7 @@ test('palette projection reuses one context for every tile and returns it for in
       selectedTraitIds,
       build: { weapons: ['Sword', ''], selectedSkillIds: { utility1: 990302 } },
       planning: {
+        effects: [],
         atSeconds: 1,
         activeWeaponSet: 1,
         profession: {},
@@ -102,6 +103,7 @@ function projectionInput(
     projectActions: profession.ui?.paletteActionSkills,
     catalog: profession.catalog,
     planning: {
+      effects: [],
       availability: {},
       atSeconds: time,
       activeWeaponSet: 1,
@@ -334,7 +336,11 @@ test('projection places weapon swap once and derives timeline controls from the 
   const swaps = (group) => group.skills.filter((tile) => tile.name === 'Swap Weapons');
   assert.equal(projection.weaponGroups.flatMap(swaps).length, 1);
   assert.equal(swaps(projection.actionGroup).length, 0);
-  assert.equal(projection.timelineControls[0].skills[0].contextDisabled, false);
+  assert.equal(
+    projection.timelineControls.flatMap((group) => group.skills).find((tile) => tile.name === '__combat_start')
+      .contextDisabled,
+    false
+  );
   assert.equal(projection.timelineControls[2].skills[0].draggable, true);
 
   input.ui = { ...input.ui, paletteWeaponSkills: (context, skills) => (context.weaponSet === 1 ? [] : skills) };
@@ -342,7 +348,11 @@ test('projection places weapon swap once and derives timeline controls from the 
   const withoutActiveRow = projectPalette(input);
   assert.equal(withoutActiveRow.weaponGroups.flatMap(swaps).length, 0);
   assert.equal(swaps(withoutActiveRow.actionGroup).length, 1);
-  assert.equal(withoutActiveRow.timelineControls[0].skills[0].contextDisabled, true);
+  assert.equal(
+    withoutActiveRow.timelineControls.flatMap((group) => group.skills).find((tile) => tile.name === '__combat_start')
+      .contextDisabled,
+    true
+  );
 });
 
 // An active flip keeps its identity even when a resource gate denies its default command.

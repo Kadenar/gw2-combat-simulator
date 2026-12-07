@@ -2,7 +2,6 @@
 import { isInternalCooldownReady } from '#gw2/platform/combat/procs/registry.js';
 import { isGw2PlayerActorEvent } from '#gw2/platform/combat/state/event-ownership.js';
 import { BOON } from '#gw2/platform/constants.js';
-import { relicIdForName } from '#gw2/platform/equipment/relics/catalog.js';
 import { RELIC_IDS } from '#gw2/platform/equipment/relics/data.js';
 import {
   compareTimelineEvents,
@@ -23,12 +22,7 @@ export const brawler = defineRelic({
         event.at <= ctx.engagement.startTime &&
         (!marker || compareTimelineEvents(event, marker) < 0));
 
-    if (
-      precombat
-        ? !ctx.config.precastRelics?.some((name) => relicIdForName(name) === RELIC_IDS.BRAWLER)
-        : ctx.relic?.id !== RELIC_IDS.BRAWLER
-    )
-      return;
+    if (precombat || ctx.relic?.id !== RELIC_IDS.BRAWLER) return;
 
     const kind = (event.kind || '').toLowerCase();
 

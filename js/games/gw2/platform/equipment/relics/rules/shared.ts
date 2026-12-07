@@ -6,7 +6,6 @@ import { isGw2PlayerActorEvent, isGw2PlayerModifierOwnedEvent } from '#gw2/platf
 import { targetHasCondition } from '#gw2/platform/combat/state/targets.js';
 import { ACTOR, CONDITION, RECIPIENT } from '#gw2/platform/constants.js';
 import type { AnnouncementEmission } from '#gw2/platform/effects/emission.js';
-import { relicIdForName } from '#gw2/platform/equipment/relics/catalog.js';
 import { RELIC_IDS } from '#gw2/platform/equipment/relics/data.js';
 import type {
   Gw2RelicContext,
@@ -173,12 +172,7 @@ export function skillUseStrikeRelic(skillType: 'Heal' | 'Elite'): Readonly<Gw2Re
       // The runtime supplies completion time and whether the marker has executed; pending casts cannot activate buffs.
       const precombat = event.precombat === true;
 
-      if (
-        precombat
-          ? !ctx.config.precastRelics?.some((name) => relicIdForName(name) === relicId)
-          : ctx.relic?.id !== relicId
-      )
-        return;
+      if (precombat || ctx.relic?.id !== relicId) return;
 
       if (!isInternalCooldownReady(event.at, state.readyAt)) return;
 

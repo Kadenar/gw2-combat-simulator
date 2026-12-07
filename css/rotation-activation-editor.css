@@ -375,3 +375,39 @@
     pointer-events: auto;
   }
 }
+
+/* Effect choices follow palette icons and commit directly at the current cursor. */
+.rotation-effect-choices {
+  display: grid;
+  gap: 5px;
+}
+.rotation-effect-choice {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 5px;
+  border: 1px solid #474153;
+  border-radius: 3px;
+  background: #23232e;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.rotation-effect-choice:hover,
+.rotation-effect-choice:focus-visible,
+.rotation-effect-choice[aria-pressed='true'] {
+  border-color: var(--activation-editor-accent);
+  background: #343044;
+}
+.rotation-effect-choice img {
+  width: 30px;
+  height: 30px;
+  object-fit: cover;
+}
+.rotation-effect-editor .activation-editor-label {
+  display: grid;
+  gap: 5px;
+  margin-top: 12px;
+}

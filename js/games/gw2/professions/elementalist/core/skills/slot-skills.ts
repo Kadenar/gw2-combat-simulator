@@ -6,6 +6,7 @@
 import { MODIFIER_TARGET } from '#gw2/platform/combat/modifiers.js';
 import { BOON, COMBO_FINISHER, CONDITION, CONTROL } from '#gw2/platform/constants.js';
 import { conditionTimeline, impactEffects, strikeTimeline } from '#gw2/platform/effects/authoring.js';
+import { FIERY_GREATSWORD_ATTRIBUTES } from '#gw2/platform/skills/fiery-greatsword.js';
 import type { SkillDefinition } from '#gw2/platform/skills/types.js';
 import { wieldedConjure } from '#gw2/professions/elementalist/core/mechanics/conjures.js';
 import { withSmallHitboxCap } from '#gw2/professions/elementalist/core/skills/hitbox.js';
@@ -588,7 +589,7 @@ export const ELEMENTALIST_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, S
     // The equipped bundle and its ground copy share this skill-owned lifetime.
     duration: 30,
     // Wielding the conjure grants these attributes, including when acquiring its ground copy.
-    attributeBonuses: { conditionDamage: 180, power: 260 },
+    attributeBonuses: FIERY_GREATSWORD_ATTRIBUTES,
     inputCategory: 'bar-swap',
     // Explicit weapon or profession bar replacement.
     type: 'Elite',

@@ -1,5 +1,6 @@
 import { createNativeModuleData } from '#gw2/platform/profession-definition/assemble-module-catalog.js';
 import { defineNativeModule } from '#gw2/platform/profession-definition/profession.js';
+import { createFieryGreatswordSkills } from '#gw2/platform/skills/fiery-greatsword.js';
 import {
   REVENANT_CORE_PROFILE_FIELDS,
   REVENANT_CORE_SKILL_FIELDS
@@ -42,7 +43,8 @@ export const revenantCoreModule = defineNativeModule({
     profileFields: REVENANT_CORE_PROFILE_FIELDS,
     skillFields: REVENANT_CORE_SKILL_FIELDS,
     metadataFields: REVENANT_METADATA_FIELDS,
-    skills: REVENANT_CORE_SKILLS
+    // Shared bundles retain Core ownership for catalog and runtime consumers.
+    skills: [...REVENANT_CORE_SKILLS, ...createFieryGreatswordSkills('revenant')]
   }),
   state: {
     create: createRevenantCoreState,

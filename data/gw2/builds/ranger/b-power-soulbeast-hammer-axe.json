@@ -105,7 +105,6 @@
   "targetArmor": 2597,
   "initialAstralForce": 100,
   "initialArrows": 8,
-  "precastRelics": [],
   "initialThornsStacks": 0,
   "transitionDelays": {
     "weaponSwapMs": 0,

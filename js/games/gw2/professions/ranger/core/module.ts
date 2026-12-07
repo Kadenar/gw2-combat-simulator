@@ -1,5 +1,6 @@
 import { createNativeModuleData } from '#gw2/platform/profession-definition/assemble-module-catalog.js';
 import { defineNativeModule } from '#gw2/platform/profession-definition/profession.js';
+import { createFieryGreatswordSkills } from '#gw2/platform/skills/fiery-greatsword.js';
 import { RANGER_CORE_PROFILE_FIELDS, RANGER_CORE_SKILL_FIELDS } from '#gw2/professions/ranger/core/catalog-fields.js';
 import { rangerCoreHooks } from '#gw2/professions/ranger/core/hooks.js';
 import { bindRangerCoreUi } from '#gw2/professions/ranger/core/presentation.js';
@@ -41,7 +42,8 @@ export const rangerCoreModule = defineNativeModule({
     autoattackChains: RANGER_CORE_AUTOATTACK_CHAINS,
     profileFields: RANGER_CORE_PROFILE_FIELDS,
     skillFields: RANGER_CORE_SKILL_FIELDS,
-    skills: RANGER_CORE_SKILLS
+    // Shared bundles retain Core ownership for catalog and runtime consumers.
+    skills: [...RANGER_CORE_SKILLS, ...createFieryGreatswordSkills('ranger')]
   }),
   state: { create: createRangerCoreState, project: projectRangerCoreState },
   traitDefinitions: rangerCoreTraits,

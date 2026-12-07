@@ -27,6 +27,8 @@ import { validateResourceGrantSupport } from '#gw2/platform/effects/action-valid
 import { createEffectEmissionService } from '#gw2/platform/effects/emission.js';
 import { createEffectExpansionBudget } from '#gw2/platform/effects/expansion-budget.js';
 import { type EffectReactionStage } from '#gw2/platform/effects/reactions.js';
+import { createRelicRuntime, precastRelicsForBuffs } from '#gw2/platform/equipment/relics/runtime.js';
+import { ROTATION_BUFF_POLICIES } from '#gw2/platform/equipment/rotation-grants.js';
 import { sigilBuffPolicies } from '#gw2/platform/equipment/sigils/runtime.js';
 import { assertSimulationEvent } from '#gw2/platform/events/events.js';
 import type { Gw2ResolverEvent } from '#gw2/platform/events/resolver-event.js';
@@ -170,6 +172,14 @@ export function runRuntime<T extends object>(
         : requestedPolicy;
   const cursor = execution.driver.cursor;
   const markers = cursor.commands.filter((command) => command.type === 'combat-start');
+  // Select optional equipment work once; ordinary rotations need neither precast hit hooks nor shared buff stat reads.
+  const relic = createRelicRuntime(config.relic, [
+    ...cursor.commands.filter((command) => command.type === 'precast').map((command) => command.relic),
+    ...precastRelicsForBuffs(config.initialBuffs ?? [])
+  ]);
+  const hasRotationBuffs =
+    cursor.commands.some((command) => command.type === 'buff') ||
+    (config.initialBuffs ?? []).some((buff) => ROTATION_BUFF_POLICIES.some((policy) => policy.kind === buff.kind));
 
   // Phase 2: construct deferred producers, queue authority, facts, and output observers.
   let runtime: Gw2Runtime<T>;
@@ -188,6 +198,7 @@ export function runRuntime<T extends object>(
   const query = createGw2CombatQuery({
     profession,
     config,
+    hasRotationBuffs,
     // Direct modifier-history reads and indexed queries share executed facts, even without report collections.
     events: history,
     resolvedTimelineEvents: history,
@@ -265,6 +276,7 @@ export function runRuntime<T extends object>(
   const liveEffects = createLiveEffects(config);
   const combo = createGw2ComboController();
   const base = createGw2ResolverRuntimeState({
+    relic,
     liveEffects,
     combo,
     engagement: engagementController.query,
@@ -347,7 +359,7 @@ export function runRuntime<T extends object>(
         enqueueWork(makeWork({ type: 'runtime.allied-strike', at, priority: -200, payload: { sequence } }), true);
       }
     }),
-    equipmentBuffPolicies: [...sigilBuffPolicies(config), ...base.relic.buffPolicies],
+    equipmentBuffPolicies: [...sigilBuffPolicies(config), ...base.relic.buffPolicies, ...ROTATION_BUFF_POLICIES],
     effectReactions,
     profession: base.profession as T,
     time: 0,

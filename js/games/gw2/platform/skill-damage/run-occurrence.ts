@@ -127,7 +127,7 @@ export function executeDamageOccurrence(
       );
 
       if (!emitted)
-        throw new DamageCalculationError('missing-input', 'Select the relic in the build or precast relics.');
+        throw new DamageCalculationError('missing-input', 'Select the relic in the build or supported precast relics.');
     } else if (sigil && effect.kind === 'sigil') {
       // Isolated measurement evaluates the earned payload directly, including Doom's eventual next-hit condition.
       for (const event of createSigilDamagePayload(effect.id, sigil, occurrence.name))

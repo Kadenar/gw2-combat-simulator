@@ -25,6 +25,7 @@ function createHammerApp(hammerOrbs) {
       state: {
         results: {
           planningState: {
+            effects: [],
             availability: {},
             activeWeaponSet: 1,
             atSeconds: 0,

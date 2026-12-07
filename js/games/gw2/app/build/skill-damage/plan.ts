@@ -15,7 +15,7 @@ import {
 import { selectedSkillIdSet } from '#gw2/platform/builds/selected-skills.js';
 import { GW2_STANDARD_BOONS } from '#gw2/platform/combat/boons.js';
 import { BOON, BOON_NAMES, CONDITION } from '#gw2/platform/constants.js';
-import { normalizePrecastRelics, relicIdForName } from '#gw2/platform/equipment/relics/catalog.js';
+import { relicIdForName } from '#gw2/platform/equipment/relics/catalog.js';
 import { RELIC_RULES } from '#gw2/platform/equipment/relics/rules/index.js';
 import { THORNS_MAX_STACKS } from '#gw2/platform/equipment/relics/rules/thorns.js';
 import { isGw2WeaponSkillEquipped } from '#gw2/platform/equipment/weapons/skill-matcher.js';
@@ -127,7 +127,10 @@ function sharedDamageControls(): PreviewControl[] {
 /** Equipped and selected precast relics can supply independent buffs to the same skill. */
 function relicDamageControls(build: SkillDamageInput['build']): PreviewControl[] {
   const controls: PreviewControl[] = [];
-  for (const name of new Set([build.relic, ...normalizePrecastRelics(build.precastRelics)])) {
+  for (const name of new Set([
+    build.relic,
+    ...build.rotation.filter((entry) => entry.type === 'precast').map((entry) => entry.relic)
+  ])) {
     const id = relicIdForName(name);
 
     if (id == null) continue;
@@ -586,7 +589,7 @@ export function createSkillDamagePlan(
 
   if (actionIds.length) groups.push({ ...actionGroup, rowIds: actionIds });
 
-  occurrences.push(...damageOccurrences(input.profession.runtimeFor(config), config));
+  occurrences.push(...damageOccurrences(input.profession.runtimeFor(config), config, input.build.rotation));
   const request = { gameId: input.gameId, contentId: input.contentId, config, inputs, occurrences };
   return { groups, rows, request, usesTargetHealth, signature: JSON.stringify(request) };
 }

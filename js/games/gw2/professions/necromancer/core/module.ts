@@ -1,5 +1,6 @@
 import { createNativeModuleData } from '#gw2/platform/profession-definition/assemble-module-catalog.js';
 import { defineNativeModule } from '#gw2/platform/profession-definition/profession.js';
+import { createFieryGreatswordSkills } from '#gw2/platform/skills/fiery-greatsword.js';
 import {
   NECROMANCER_CORE_PROFILE_FIELDS,
   NECROMANCER_CORE_SKILL_FIELDS
@@ -43,7 +44,8 @@ export const necromancerCoreModule = defineNativeModule({
     profileFields: NECROMANCER_CORE_PROFILE_FIELDS,
     skillFields: NECROMANCER_CORE_SKILL_FIELDS,
     metadataFields: NECROMANCER_METADATA_FIELDS,
-    skills: NECROMANCER_CORE_SKILLS,
+    // Shared bundles retain Core ownership for catalog and runtime consumers.
+    skills: [...NECROMANCER_CORE_SKILLS, ...createFieryGreatswordSkills('necromancer')],
 
     autoattackChains: NECROMANCER_CORE_AUTOATTACK_CHAINS
   }),

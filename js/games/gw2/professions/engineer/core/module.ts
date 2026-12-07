@@ -1,5 +1,6 @@
 import { createNativeModuleData } from '#gw2/platform/profession-definition/assemble-module-catalog.js';
 import { defineNativeModule } from '#gw2/platform/profession-definition/profession.js';
+import { createFieryGreatswordSkills } from '#gw2/platform/skills/fiery-greatsword.js';
 import {
   ENGINEER_CORE_PROFILE_FIELDS,
   ENGINEER_CORE_SKILL_FIELDS
@@ -39,7 +40,8 @@ export const engineerCoreModule = defineNativeModule({
     profileFields: ENGINEER_CORE_PROFILE_FIELDS,
     skillFields: ENGINEER_CORE_SKILL_FIELDS,
     metadataFields: ENGINEER_METADATA_FIELDS,
-    skills: ENGINEER_CORE_SKILLS,
+    // Shared bundles retain Core ownership for catalog and runtime consumers.
+    skills: [...ENGINEER_CORE_SKILLS, ...createFieryGreatswordSkills('engineer')],
 
     autoattackChains: ENGINEER_CORE_AUTOATTACK_CHAINS
   }),

@@ -6,13 +6,11 @@
  */
 import { BOON, COMBO_FIELD, COMBO_FINISHER, CONDITION, CONTROL, STATUS } from '#gw2/platform/constants.js';
 import { conditionTimeline, impactEffects, strikeTimeline } from '#gw2/platform/effects/authoring.js';
+import { FIERY_GREATSWORD_DEFINITIONS } from '#gw2/platform/skills/fiery-greatsword.js';
 import type { SkillDefinition } from '#gw2/platform/skills/types.js';
 import { withSmallHitboxCap } from '#gw2/professions/elementalist/core/skills/hitbox.js';
 import { ELEMENTALIST_SKILL_IDS as ID } from '#gw2/professions/elementalist/data/ids.js';
 import type { ElementalistSkill } from '#gw2/professions/elementalist/types.js';
-
-// Whirl's strikes and Cripple share the measured offsets; small targets receive only the first four packets.
-const FIERY_WHIRL_HIT_OFFSETS_MS = [280, 400, 520, 640, 760, 880, 1000, 1120] as const;
 
 /** Complete conjured-bundle weapon skill definitions keyed by GW2 skill ID. */
 // Shared impact timing keeps companion payloads independent and in their authored order.
@@ -388,213 +386,14 @@ export const ELEMENTALIST_CONJURE_SKILL_MECHANICS: Readonly<Record<number, Skill
       { type: 'control', applications: 1, controlKind: CONTROL.STUN }
     ])
   },
-  // --- Fiery Greatsword (conjure elite) ---------------------------------------
-  // Weapon_1 is a single skill that fires four evenly spaced waves rather than a chain.
-  [ID.FLAME_WAVE]: {
-    name: 'Flame Wave',
-    icon: 'https://render.guildwars2.com/file/A1CF7CECF528E094A85D993569CD73B54FAF2C2D/103334.png',
-    autoattack: true,
-    // Ordinary repeatable attack; excluded from player-input metrics.
-    type: 'Weapon',
-    slot: 'Weapon_1',
-    skillWeapon: 'Fiery Greatsword',
-
-    cooldown: 0,
-    skillFamily: 'Weapon skill',
-    castTimeMs: 2160,
-    conjureSourceId: ID.CONJURE_FIERY_GREATSWORD,
-    effects: [
+  ...Object.fromEntries(
+    Object.entries(FIERY_GREATSWORD_DEFINITIONS).map(([id, skill]) => [
+      id,
       {
-        type: 'strike',
-        ticks: [
-          {
-            atMs: 360,
-            coefficient: 0.65
-          }
-        ],
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      },
-      {
-        type: 'strike',
-        ticks: [
-          {
-            atMs: 800,
-            coefficient: 0.65
-          }
-        ],
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      },
-      {
-        type: 'strike',
-        ticks: [
-          {
-            atMs: 1240,
-            coefficient: 0.65
-          }
-        ],
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      },
-      {
-        type: 'strike',
-        ticks: [
-          {
-            atMs: 1680,
-            coefficient: 0.65
-          }
-        ],
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
+        // Native hitbox admission retains excluded packets as diagnostic markers instead of deleting their ticks.
+        ...(Number(id) === ID.FIERY_WHIRL ? withSmallHitboxCap({ ...skill, effectVariants: [] }, 4) : skill),
+        conjureSourceId: ID.CONJURE_FIERY_GREATSWORD
       }
-    ]
-  },
-  // Condition-only: no strike packet. Six Burning pulses one second apart continue for ~5s past
-  // the end of the cast, so the definition's effect timeline outlives its cast lane.
-  [ID.FIERY_ERUPTION]: {
-    name: 'Fiery Eruption',
-    icon: 'https://render.guildwars2.com/file/CC31AFD564F8090A34500C052A66634016F129F0/103335.png',
-    type: 'Weapon',
-    slot: 'Weapon_2',
-    skillWeapon: 'Fiery Greatsword',
-
-    cooldown: 5,
-    skillFamily: 'Weapon skill',
-    castTimeMs: 720,
-    conjureSourceId: ID.CONJURE_FIERY_GREATSWORD,
-    effects: [
-      {
-        type: 'condition',
-        ticks: [
-          {
-            atMs: 720,
-            condition: CONDITION.BURNING,
-            stacks: 1,
-            duration: 3
-          },
-          {
-            atMs: 1720,
-            condition: CONDITION.BURNING,
-            stacks: 1,
-            duration: 3
-          },
-          {
-            atMs: 2720,
-            condition: CONDITION.BURNING,
-            stacks: 1,
-            duration: 3
-          },
-          {
-            atMs: 3720,
-            condition: CONDITION.BURNING,
-            stacks: 1,
-            duration: 3
-          },
-          {
-            atMs: 4720,
-            condition: CONDITION.BURNING,
-            stacks: 1,
-            duration: 3
-          },
-          {
-            atMs: 5720,
-            condition: CONDITION.BURNING,
-            stacks: 1,
-            duration: 3
-          }
-        ],
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      }
-    ]
-  },
-  [ID.FIERY_WHIRL]: withSmallHitboxCap(
-    {
-      name: 'Fiery Whirl',
-      icon: 'https://render.guildwars2.com/file/A0DF63425A55C89E3B96DA571F04B93CE16D7A35/103385.png',
-
-      type: 'Weapon',
-      slot: 'Weapon_3',
-      skillWeapon: 'Fiery Greatsword',
-
-      cooldown: 5,
-      skillFamily: 'Weapon skill',
-      // Both hitbox recordings finish the movement at about 1.44 seconds.
-      castTimeMs: 1440,
-      conjureSourceId: ID.CONJURE_FIERY_GREATSWORD,
-      // Share timing defaults while preserving each packet, effect order, and local schedule.
-      effects: impactEffects({ timingAnchor: 'castStart', timingScale: 'cast' }, [
-        strikeTimeline(
-          FIERY_WHIRL_HIT_OFFSETS_MS.map((atMs) => ({ atMs, coefficient: 0.688 })),
-          {
-            comboFinishers: [
-              {
-                ownerId: 'elementalist',
-                finisherType: COMBO_FINISHER.WHIRL
-              }
-            ]
-          }
-        ),
-        conditionTimeline(
-          FIERY_WHIRL_HIT_OFFSETS_MS.map((atMs) => ({
-            atMs,
-            condition: CONDITION.CRIPPLED,
-            stacks: 1,
-            duration: 3
-          }))
-        )
-      ])
-    },
-    4
-  ),
-  [ID.FIERY_RUSH]: {
-    name: 'Fiery Rush',
-    icon: 'https://render.guildwars2.com/file/D7051607F7726AE1C3E4B80FE7F316244C075C0F/103329.png',
-    type: 'Weapon',
-    slot: 'Weapon_4',
-    skillWeapon: 'Fiery Greatsword',
-
-    cooldown: 10,
-    skillFamily: 'Weapon skill',
-    castTimeMs: 1280,
-    conjureSourceId: ID.CONJURE_FIERY_GREATSWORD,
-    effects: [
-      {
-        type: 'strike',
-        ticks: [
-          {
-            atMs: 1080,
-            coefficient: 2
-          }
-        ],
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      }
-    ]
-  },
-  // Ground field: nine one-second pulses that keep ticking long after the short cast ends.
-  [ID.FIRESTORM]: {
-    name: 'Firestorm',
-    icon: 'https://render.guildwars2.com/file/50A93174F3F9A1042654A7B00F146F31B2FABC09/103333.png',
-    type: 'Weapon',
-    slot: 'Weapon_5',
-    skillWeapon: 'Fiery Greatsword',
-
-    cooldown: 15,
-    skillFamily: 'Weapon skill',
-    castTimeMs: 760,
-    conjureSourceId: ID.CONJURE_FIERY_GREATSWORD,
-    effects: [
-      {
-        type: 'strike',
-        ticks: [520, 1520, 2520, 3520, 4520, 5520, 6520, 7520, 8520].map((atMs) => ({
-          atMs,
-          coefficient: 0.65
-        })),
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      }
-    ]
-  }
+    ])
+  )
 };

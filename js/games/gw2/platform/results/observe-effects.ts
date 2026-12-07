@@ -94,7 +94,10 @@ function visitRuntimeEffects<T extends object>(
   }
 
   // Retain native kind order and ownership without projecting sources for recipients outside the requested scope.
-  const owned = (profession.observeEffects?.(runtime.mechanicQueries) ?? []).map((state) => {
+  const owned = [
+    ...(profession.observeEffects?.(runtime.mechanicQueries) ?? []),
+    ...runtime.relic.observeEffects(runtime.time)
+  ].map((state) => {
     if (playerOnly && (state.recipient !== RECIPIENT.SELF || state.category !== 'buff')) return state;
 
     if (state.source != null) return { ...state };

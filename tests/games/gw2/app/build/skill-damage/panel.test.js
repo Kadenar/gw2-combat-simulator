@@ -232,7 +232,6 @@ test('skill damage hides fixed equipment and shows target movement only for Torm
   app.build.specializations = [];
   app.build.weapons = ['Spear', ''];
   app.build.alternateWeapons = ['', ''];
-  app.build.precastRelics = [];
   app.build.weaponSigils = [
     ['Force', 'Impact'],
     ['', '']

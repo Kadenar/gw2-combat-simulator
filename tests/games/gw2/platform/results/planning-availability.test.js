@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
+import { sharedBundleAvailability } from '#gw2/platform/equipment/rotation-grants.js';
 import { planningState } from '#gw2/platform/results/planning-state.js';
 import { runGw2Runtime } from '#gw2/platform/simulation/runtime.js';
 import { loadProfession, professionOptions } from '#gw2/profession-registry.js';
@@ -89,7 +90,9 @@ for (const { id } of professionOptions) {
             }
           }
         });
-        assert.ok(calls >= candidates.length);
+        assert.ok(
+          calls >= candidates.filter((candidate) => sharedBundleAvailability(owner, candidate) === undefined).length
+        );
       }
     }
   });

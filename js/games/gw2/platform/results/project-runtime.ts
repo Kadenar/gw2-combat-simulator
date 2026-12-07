@@ -1,6 +1,7 @@
 /** Selects output projection after combat settles; detailed runs must provide their damage report owner. */
 import { gw2Time } from '#gw2/platform/combat/clock.js';
 import { ACTOR } from '#gw2/platform/constants.js';
+import { sharedBundleAvailability } from '#gw2/platform/equipment/rotation-grants.js';
 import type { Gw2ResolverEvent } from '#gw2/platform/events/resolver-event.js';
 import type { RuntimeProfession } from '#gw2/platform/profession-definition/runtime-contract.js';
 import { projectBatchObservations } from '#gw2/platform/results/batch-observations.js';
@@ -135,6 +136,10 @@ export function projectRuntimeResult<T extends object>(
       { ...runtime, combatActive: runtime.engagement.active, catalog: profession.catalog },
       profession.projectPlanningState,
       (skill) => {
+        const shared = sharedBundleAvailability(runtime, skill);
+
+        if (shared) return shared;
+
         const resolved = profession.resolveCastSkill?.(runtime.mechanicQueries, skill) ?? skill;
         return (
           profession.availability?.(runtime.mechanicQueries, resolved, { type: 'cast', skillId: resolved.id }) ?? {

@@ -683,6 +683,7 @@ test('Weaver palette composes the active bar and preserves every slot-three cool
       state: {
         results: {
           planningState: {
+            effects: [],
             availability: {},
             activeWeaponSet: 1,
             atSeconds: 0,
@@ -1020,7 +1021,7 @@ test('Evoker layers familiar charges beside F5', () => {
       ui: elementalistProfession.ui,
       build: build,
       specialization: elementalistAppAdapter.eliteSpecialization(build),
-      planning: { availability: {}, profession: professionState },
+      planning: { effects: [], availability: {}, profession: professionState },
       catalog: elementalistProfession.catalog
     })
   );
@@ -1036,6 +1037,7 @@ test('Evoker layers familiar charges beside F5', () => {
       build: build,
       specialization: elementalistAppAdapter.eliteSpecialization(build),
       planning: {
+        effects: [],
         availability: {},
         profession: {
           ...professionState,
@@ -1052,6 +1054,7 @@ test('Evoker layers familiar charges beside F5', () => {
       build: build,
       specialization: elementalistAppAdapter.eliteSpecialization(build),
       planning: {
+        effects: [],
         availability: {},
         profession: {
           ...professionState,

@@ -49,6 +49,7 @@ export function createGw2ResolverRuntimeState({
   damageRecorder = null,
   damageDiagnostics = false,
   config,
+  relic = createRelicRuntime(config.relic),
   traits = new Set(),
   horizon,
   query,
@@ -112,7 +113,7 @@ export function createGw2ResolverRuntimeState({
     activeWeaponSet: Number(config.startingWeaponSet) === 2 ? 2 : 1,
     combo: Object.freeze({ activeFields: combo.activeFields, fieldFor: combo.fieldFor }),
     // Equipment state belongs to this resolution pass, including repeated runs with the same configuration.
-    relic: createRelicRuntime(config.relic, config.precastRelics),
+    relic,
     profession: professionState,
     sigil: createSigilRuntime(),
     procRollRecorder,
@@ -206,6 +207,7 @@ interface CreateGw2ResolverRuntimeStateOptions {
   /** Damage measurements name the resolved packets they return; other outputs ignore ownership. */
   readonly ownsEffect?: (event: Gw2ResolverEvent) => boolean;
   readonly config: Gw2Config;
+  readonly relic?: Readonly<Gw2RelicRuntime>;
   readonly traits?: ReadonlySet<string | number>;
   readonly horizon: number | null;
   readonly query: Readonly<Gw2CombatQuery>;

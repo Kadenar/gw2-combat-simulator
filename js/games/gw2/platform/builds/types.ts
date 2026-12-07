@@ -143,7 +143,6 @@ export interface Gw2BuildInfusion {
 
 /** Normalized build shape shared by persistence and the editor; validation remains a separate operation. */
 export interface Gw2CanonicalBuild extends Gw2Build {
-  precastRelics?: string[];
   schemaVersion: number;
   profession: string;
   gear: Record<string, string>;

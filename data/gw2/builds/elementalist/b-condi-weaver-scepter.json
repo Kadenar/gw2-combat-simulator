@@ -103,6 +103,5 @@
     "Water": false,
     "Air": false,
     "Earth": false
-  },
-  "precastRelics": []
+  }
 }

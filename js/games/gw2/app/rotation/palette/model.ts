@@ -9,7 +9,14 @@ import {
 } from '#gw2/app/rotation/palette/resource-view.js';
 import type { PaletteSkill } from '#gw2/app/rotation/skill-types.js';
 import { rotationEntryName } from '#gw2/app/rotation/timeline/model.js';
-import { ACTION_ICONS, COMBAT_START_ICON, COOLDOWN_RESET_ICON, WAIT_ICON } from '#gw2/app/shared/icons.js';
+import {
+  ACTION_ICONS,
+  BUFFS_ICON,
+  COMBAT_START_ICON,
+  COOLDOWN_RESET_ICON,
+  PRECAST_ICON,
+  WAIT_ICON
+} from '#gw2/app/shared/icons.js';
 import { PLACEHOLDER_ICON } from '#gw2/app/shared/placeholder-icon.js';
 import type { SimulationTooltip } from '#gw2/app/shared/simulation-tooltip.js';
 import type { ProfessionAppContract } from '#gw2/app/types.js';
@@ -17,6 +24,8 @@ import { isBuildSkillAvailable } from '#gw2/platform/builds/selected-skills.js';
 import { resolveSelectedSkillLoadout } from '#gw2/platform/builds/skill-loadout.js';
 import type { FixedSlotLoadout, SlotLoadoutContext } from '#gw2/platform/builds/slot-loadout.js';
 import type { Gw2CanonicalBuild } from '#gw2/platform/builds/types.js';
+import { effectStateValue } from '#gw2/platform/combat/effect-state.js';
+import { SHARED_FGS_KIND } from '#gw2/platform/equipment/rotation-effects.js';
 import { defaultWeaponSkillMatchesSet } from '#gw2/platform/equipment/weapons/skill-matcher.js';
 import type { Gw2WeaponDataEntry, Gw2WeaponSkillMatcher } from '#gw2/platform/equipment/weapons/types.js';
 import { autoattackChainSkillAvailable } from '#gw2/platform/execution/autoattack-chains.js';
@@ -33,6 +42,7 @@ import type {
 } from '#gw2/platform/profession-presentation/types.js';
 import type { Gw2PlanningAmmo, Gw2SimulationPlanningState } from '#gw2/platform/results/types.js';
 import { inputControlForSkillSlot } from '#gw2/platform/skills/input-controls.js';
+import { SHARED_SKILL_IDS } from '#gw2/platform/skills/shared-actions.js';
 import type { CanonicalCatalog, Skill, SkillId } from '#gw2/platform/skills/types.js';
 import { PROFESSION_STATE_IDS as STATE } from '#gw2/professions/state-ids.js';
 import { ammoDisplayView, type AmmoDisplayView } from '#ui/rotation/ammo-display.js';
@@ -763,6 +773,9 @@ function currentCooldown(
   input: PaletteInput,
   skill: PaletteSkill
 ): { readonly remainingMs: number; readonly readyAtMs: number } {
+  if (skill.id === SHARED_SKILL_IDS.SWAP_WEAPONS && paletteHasSharedBundle(input))
+    return { remainingMs: 0, readyAtMs: 0 };
+
   // Match ammo and availability identity so same-name variants retain independent deadlines.
   return input.planning?.cooldownsBySkillId?.[String(skill.id)] || { remainingMs: 0, readyAtMs: 0 };
 }
@@ -1072,15 +1085,18 @@ export function projectPalette(input: PaletteInput) {
   const professionGroups = renderedProfessionGroups.map(projectGroup);
   const paletteWeaponSkills = (skills: readonly PaletteSkill[], weaponSet: number): PaletteSkill[] =>
     input.ui.paletteWeaponSkills({ ...paletteContext, weaponSet }, skills);
-  const customLayout = input.ui.projectWeaponPalette({
-    ...paletteContext,
-    skills: paletteWeaponSkills(
-      displayedWeaponSkills(input, queryWeaponSkills(input, activeWeaponSet), activeWeaponSet, paletteContext),
-      activeWeaponSet
-    ),
-    autoattackChains,
-    isSkillAvailable: (skill) => weaponSkillAvailable(skill, activeWeaponSet)
-  });
+  const sharedBundle = paletteHasSharedBundle(input);
+  const customLayout = sharedBundle
+    ? null
+    : input.ui.projectWeaponPalette({
+        ...paletteContext,
+        skills: paletteWeaponSkills(
+          displayedWeaponSkills(input, queryWeaponSkills(input, activeWeaponSet), activeWeaponSet, paletteContext),
+          activeWeaponSet
+        ),
+        autoattackChains,
+        isSkillAvailable: (skill) => weaponSkillAvailable(skill, activeWeaponSet)
+      });
   // Reference occurrences share cooldowns with their live tiles but never expose activation or dragging.
   const customWeaponPalette = customLayout
     ? {
@@ -1101,7 +1117,21 @@ export function projectPalette(input: PaletteInput) {
   const weaponGroups: PaletteGroupView[] = [];
   let weaponSwapEmbedded = false;
 
-  if (customWeaponPalette) {
+  if (sharedBundle) {
+    const swap = input.catalog.skillsById.get(SHARED_SKILL_IDS.SWAP_WEAPONS);
+    weaponGroups.push({
+      label: 'FGS',
+      color: '#f3a657',
+      skills: [
+        ...input.catalog.skills
+          .filter((skill) => skill.skillWeapon === 'Fiery Greatsword')
+          .sort((a, b) => String(a.slot).localeCompare(String(b.slot)))
+          .map(professionTile),
+        ...(swap ? [professionTile(swap)] : [])
+      ]
+    });
+    weaponSwapEmbedded = true;
+  } else if (customWeaponPalette) {
     weaponGroups.push(...weaponSetOneGroups);
   } else {
     // Filter transformed rows first so an empty row cannot consume the embedded swap action.
@@ -1155,6 +1185,19 @@ export function projectPalette(input: PaletteInput) {
     },
     timelineControls: [
       {
+        label: 'Pre',
+        color: '#cbb8ea',
+        skills: [
+          virtualTile({
+            name: '__precast',
+            title: 'Precast relics',
+            icon: PRECAST_ICON,
+            contextDisabled: Boolean(input.planning?.combatActive)
+          })
+        ]
+      },
+      { label: 'Buff', color: '#70b6d0', skills: [virtualTile({ name: '__buff', title: 'Buffs', icon: BUFFS_ICON })] },
+      {
         label: 'Cmb',
         color: '#d66d2f',
         skills: [
@@ -1177,3 +1220,12 @@ export function projectPalette(input: PaletteInput) {
 }
 
 export type PaletteProjection = ReturnType<typeof projectPalette>;
+
+/** Shared bundles appear only while their accepted held window remains active. */
+function paletteHasSharedBundle(input: PaletteInput): boolean {
+  return (
+    input.planning?.effects.some(
+      (effect) => effect.kind === SHARED_FGS_KIND && effectStateValue(effect, input.planning!.atSeconds).count > 0
+    ) ?? false
+  );
+}

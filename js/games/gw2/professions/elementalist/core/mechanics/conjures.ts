@@ -1,6 +1,7 @@
 // Private deadlines use the same 40 ms clock as scheduled events.
 import { gw2Time } from '#gw2/platform/combat/clock.js';
 import { ACTOR } from '#gw2/platform/constants.js';
+import { sharedFieryGreatsword } from '#gw2/platform/equipment/rotation-grants.js';
 import type { RuntimeCast } from '#gw2/platform/execution/cast-contracts.js';
 import type { RuntimeHooks } from '#gw2/platform/profession-definition/runtime-hooks.js';
 import { professionCoreState, readProfessionCoreState } from '#gw2/platform/profession-definition/state.js';
@@ -25,6 +26,9 @@ export function heldConjure(
 
 /** Held bonuses follow the weapon at the hit or attribute sample, applies to hits and attribute samples before expiry; delayed hits after expiry lose it. */
 export function wieldedConjure(context: ElementalistModifierContext): string | null {
+  // A shared bundle replaces native held bonuses for the duration of its equip.
+  if (sharedFieryGreatsword(context.runtime?.liveEffects?.queries, context.time)) return null;
+
   const state = readProfessionCoreState<ElementalistCoreState>(context.runtime?.profession);
   return (state.conjureExpiresAt ?? 0) > context.time ? (state.conjureEquipped ?? null) : null;
 }

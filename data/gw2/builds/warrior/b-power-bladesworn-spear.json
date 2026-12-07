@@ -95,6 +95,5 @@
   "targetStartingHealthPercent": 100,
   "targetArmor": 2597,
   "rotation": [],
-  "initialResource": 50,
-  "precastRelics": []
+  "initialResource": 50
 }

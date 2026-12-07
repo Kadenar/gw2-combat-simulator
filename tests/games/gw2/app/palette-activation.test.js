@@ -300,3 +300,32 @@ test('pet recharge handling does not expose Double Edge outcomes through either 
     assert.deepEqual(app.build.rotation, [{ type: 'cast', skillId: maul.id }]);
   }
 });
+
+// Effect selection uses the existing cursor and commits immediately through the same history owner.
+test('precast and buff selections insert directly and undo without a separate apply action', () => {
+  const { app } = actionApp([ordinary]);
+  app.build.rotation = [{ type: 'cooldown-reset' }];
+  app.rotationInsertionIndex = 0;
+  let options;
+  const editors = {
+    openEffect(value) {
+      options = value;
+    }
+  };
+  dispatchPaletteAction(app, { type: 'activate', name: '__precast', skillId: null, anchor }, editors);
+  assert.equal(options.type, 'precast');
+  options.onChange({ type: 'precast', relic: 'Vass', charges: 6 });
+  assert.equal(app.build.rotation[0].type, 'precast');
+  assert.equal(app.rotationInsertionIndex, 1);
+  commitRotationEdit(app, { type: 'undo' });
+  assert.deepEqual(app.build.rotation, [{ type: 'cooldown-reset' }]);
+  app.analysis.state.results = { planningState: { combatActive: true } };
+  app.rotationInsertionIndex = null;
+  options = null;
+  dispatchPaletteAction(app, { type: 'activate', name: '__precast', skillId: null, anchor }, editors);
+  assert.equal(options, null);
+  dispatchPaletteAction(app, { type: 'activate', name: '__buff', skillId: null, anchor }, editors);
+  assert.equal(options.type, 'buff');
+  options.onChange({ type: 'buff', buff: 'fiery-greatsword' });
+  assert.equal(app.build.rotation.at(-1).type, 'buff');
+});

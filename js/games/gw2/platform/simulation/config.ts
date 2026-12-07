@@ -43,7 +43,6 @@ export interface Gw2Config {
   /** Logical bar positions for accepted-input observation; contains no personal key bindings. */
   readonly skillInputBars?: readonly import('#gw2/platform/skills/input-controls.js').InputSkillBar[];
   readonly relic?: string;
-  readonly precastRelics?: readonly string[];
   readonly initialThornsStacks?: number;
   readonly food?: string;
   readonly utility?: string;

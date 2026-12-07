@@ -11,12 +11,7 @@ import {
   sigilOptionLabel,
   utilityOptionLabel
 } from '#gw2/app/shared/equipment/labels.js';
-import {
-  bindCandidatePickers,
-  candidatePicker,
-  enhanceDetailedSelect,
-  updatePicker
-} from '#gw2/app/shared/equipment/picker.js';
+import { enhanceDetailedSelect } from '#gw2/app/shared/equipment/picker.js';
 import { wikiTooltipAttributes } from '#gw2/app/shared/tooltip-overlay.js';
 import type { ProfessionAppState } from '#gw2/app/types.js';
 import { FOOD_GROUPS } from '#gw2/platform/equipment/consumables/food.js';
@@ -25,7 +20,7 @@ import { INFUSION_BONUS, INFUSION_STATS } from '#gw2/platform/equipment/gear/inf
 import { PREFIX_GROUPS } from '#gw2/platform/equipment/gear/prefixes/catalog.js';
 import { RUNE_GROUPS } from '#gw2/platform/equipment/gear/runes.js';
 import { GEAR_SLOTS } from '#gw2/platform/equipment/gear/slots.js';
-import { PRECAST_RELIC_NAMES, RELIC_GROUPS } from '#gw2/platform/equipment/relics/catalog.js';
+import { RELIC_GROUPS } from '#gw2/platform/equipment/relics/catalog.js';
 import { RELIC_DATA } from '#gw2/platform/equipment/relics/data.js';
 import { THORNS_MAX_STACKS } from '#gw2/platform/equipment/relics/rules/thorns.js';
 import { SIGIL_GROUPS } from '#gw2/platform/equipment/sigils/catalog.js';
@@ -215,9 +210,6 @@ export function renderGear(app: ProfessionAppState): void {
             ${selectRow('Rune', 'sel-rune', b.rune, groupedOptionsHtml(RUNE_GROUPS, b.rune, runeOptionLabel), EQUIPMENT_ICONS[b.rune] || '')}
             ${selectRow('Relic', 'sel-relic', b.relic, groupedOptionsHtml(RELIC_GROUPS, b.relic, relicOptionLabel), (RELIC_DATA as Record<string, { icon?: string }>)[b.relic]?.icon || '')}
             ${b.relic === 'Thorns' ? `<label class="relic-stacks-control" title="Thorns stacks at the start of the simulation. Leave blank to start at 0.">Starting Thorns stacks <input id="initial-thorns-stacks" type="number" min="0" max="${THORNS_MAX_STACKS}" step="1" placeholder="0" value="${boundedInteger(b.initialThornsStacks, 0, 0, THORNS_MAX_STACKS)}"></label>` : ''}
-            <div id="precast-relics">
-              ${candidatePicker('precastRelics', 'Precast relics', PRECAST_RELIC_NAMES, b.precastRelics || [], { describe: relicOptionLabel, emptyLabel: 'No precast relics', heading: 'Precast relics' })}
-            </div>
             </section>`;
   requiredElement('infusion-info').innerHTML = `${sectionHeading('Infusions')}
             ${b.infusions
@@ -260,22 +252,6 @@ export function renderGear(app: ProfessionAppState): void {
     b.initialThornsStacks = boundedInteger(thornsStacks.value, 0, 0, THORNS_MAX_STACKS);
     thornsStacks.value = String(b.initialThornsStacks);
     app.changed(true, false);
-  });
-  // Reuse the icon popover for adding preparation relics while keeping the shared removable chips.
-  const precastPicker = requiredElement('precast-relics');
-  const precastSelect = precastPicker.querySelector<HTMLSelectElement>('select')!;
-  precastSelect.parentElement!.classList.add('gear-icon-select');
-  const precastTrigger = precastPicker.querySelector<HTMLButtonElement>('.gear-select-trigger')!;
-  precastTrigger.classList.add('gear-icon-trigger');
-  precastTrigger.innerHTML = equipmentIcon('');
-  precastPicker.querySelectorAll<HTMLElement>('[data-picker]').forEach(updatePicker);
-  bindCandidatePickers(precastPicker);
-  precastPicker.addEventListener('change', () => {
-    b.precastRelics = [...precastPicker.querySelectorAll<HTMLInputElement>('input[name="precastRelics"]')].map(
-      (input) => input.value
-    );
-    app.changed(true, false);
-    precastPicker.querySelector<HTMLButtonElement>('.gear-select-trigger')?.focus();
   });
   bindValue('sel-food', (value) => (b.food = value));
   bindValue('sel-utility', (value) => (b.utility = value));

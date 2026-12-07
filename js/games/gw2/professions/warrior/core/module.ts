@@ -1,5 +1,6 @@
 import { createNativeModuleData } from '#gw2/platform/profession-definition/assemble-module-catalog.js';
 import { defineNativeModule } from '#gw2/platform/profession-definition/profession.js';
+import { createFieryGreatswordSkills } from '#gw2/platform/skills/fiery-greatsword.js';
 import { defineProfessionWeapons } from '#gw2/professions/shared/catalog-data.js';
 import {
   WARRIOR_CORE_PROFILE_FIELDS,
@@ -47,7 +48,8 @@ export const warriorCoreModule = defineNativeModule({
     profileFields: WARRIOR_CORE_PROFILE_FIELDS,
     skillFields: WARRIOR_CORE_SKILL_FIELDS,
     metadataFields: WARRIOR_METADATA_FIELDS,
-    skills: WARRIOR_CORE_SKILLS
+    // Shared bundles retain Core ownership for catalog and runtime consumers.
+    skills: [...WARRIOR_CORE_SKILLS, ...createFieryGreatswordSkills('warrior')]
   }),
   state: {
     create: createWarriorCoreState,

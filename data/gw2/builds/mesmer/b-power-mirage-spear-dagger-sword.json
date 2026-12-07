@@ -96,6 +96,5 @@
   "targetStartingHealthPercent": 100,
   "targetArmor": 2597,
   "initialResource": 3,
-  "precastRelics": [],
   "initialThornsStacks": 0
 }

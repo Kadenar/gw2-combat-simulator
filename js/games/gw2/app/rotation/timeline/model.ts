@@ -511,6 +511,10 @@ export function rotationEntryName(entry: RotationCommand): string {
   // Preserve the established UI action keys while deriving them from canonical command discriminants.
   if (entry.type === 'cast') return String(entry.skillId);
 
+  if (entry.type === 'precast') return '__precast';
+
+  if (entry.type === 'buff') return '__buff';
+
   if (entry.type === 'wait') return '__wait';
 
   if (entry.type === 'combat-start') return '__combat_start';
@@ -937,7 +941,7 @@ export function timelineItem(command: RotationCommand): TimelineItem {
   return {
     ...command,
     command,
-    name: command.type === 'combat-start' ? '__combat_start' : '__cooldown_reset'
+    name: rotationEntryName(command)
   };
 }
 

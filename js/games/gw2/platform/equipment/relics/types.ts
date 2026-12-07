@@ -1,5 +1,5 @@
 /** Relic rules receive typed observations while the runtime privately owns their state. */
-import type { BuffStatePolicy } from '#gw2/platform/combat/effect-state.js';
+import type { BuffStatePolicy, EffectState } from '#gw2/platform/combat/effect-state.js';
 import type { CombatEngagementQueries } from '#gw2/platform/combat/engagement.js';
 import type { LiveEffectQueries, PlayerBuffQueries } from '#gw2/platform/combat/live-effects.js';
 import type { Gw2RuntimeStateLike, Gw2TargetConfig } from '#gw2/platform/combat/state/targets.js';
@@ -13,7 +13,6 @@ import type { Batch } from '#kernel/resources/batch.js';
 /** Configuration fields consumed by relic rules. */
 interface Gw2RelicConfig {
   readonly relic?: string;
-  readonly precastRelics?: readonly string[];
   readonly initialThornsStacks?: number;
   readonly target?: Gw2TargetConfig;
 }
@@ -82,6 +81,7 @@ export type Gw2RelicDurationQueryContext = Pick<Gw2RelicStrikeQueryContext, 'liv
 export type Gw2RelicAttributeQueryContext = Pick<Gw2RelicContext, 'config' | 'relic'>;
 
 export interface Gw2RelicRule {
+  observeEffects?(state: Gw2RelicState, at: number): readonly EffectState[];
   readonly buffPolicies?: readonly BuffStatePolicy[];
   /** Seed a relic-owned stack pool or reward window for an isolated damage measurement. */
   readonly damagePreview?: {
@@ -173,6 +173,12 @@ interface Gw2RelicQueries {
  * Unused equipped-relic hooks are absent so optional calls skip calculating per-hit or per-application arguments.
  */
 export interface Gw2RelicRuntime extends Gw2RelicQueryOwner {
+  observeEffects(at: number): readonly EffectState[];
+  prepare(
+    context: Gw2RelicContext,
+    command: Extract<import('#gw2/platform/builds/rotation.js').RotationCommand, { type: 'precast' }>,
+    event: SimulationEvent
+  ): void;
   prepareDamagePreview(inputs: import('#gw2/platform/skill-damage/types.js').DamageInputs): void;
   readonly buffPolicies: readonly BuffStatePolicy[];
   setCombatMarker(event: SimulationEvent): void;

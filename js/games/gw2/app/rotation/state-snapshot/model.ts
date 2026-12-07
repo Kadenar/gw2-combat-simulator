@@ -2,6 +2,13 @@
 import { activeSpecialization, palettePlanningResult } from '#gw2/app/rotation/context.js';
 import { procStackLabel } from '#gw2/app/rotation/timeline/model.js';
 import type { ProfessionAppState } from '#gw2/app/types.js';
+import { effectStateValue } from '#gw2/platform/combat/effect-state.js';
+import {
+  isRotationBuff,
+  PRECAST_EFFECTS,
+  ROTATION_BUFFS,
+  SHARED_FGS_KIND
+} from '#gw2/platform/equipment/rotation-effects.js';
 import type { Gw2ResolverEvent } from '#gw2/platform/events/resolver-event.js';
 import type { RotationStateSnapshotItem } from '#gw2/platform/profession-presentation/types.js';
 import { criticalChanceEventAt } from '#gw2/platform/results/result-queries.js';
@@ -69,7 +76,7 @@ export function rotationStateSnapshot(app: ProfessionAppState): {
   const relicExpirations = new Map<string, number>();
   const relicStacks = new Map<string, string>();
   for (const proc of (preview?.procSteps || [])
-    .filter((step) => step.type === 'relic_proc' && step.start <= timeMs)
+    .filter((step) => step.type === 'relic_proc' && step.skill !== PRECAST_EFFECTS.Vass.name && step.start <= timeMs)
     .sort((left, right) => left.start - right.start)) {
     // Consumption ends the old pool immediately, even without a future expiration deadline.
     if (proc.effectState?.stacks === 0) {
@@ -94,6 +101,31 @@ export function rotationStateSnapshot(app: ProfessionAppState): {
       label: name,
       value: stacks ? `${stacks} stacks` : remaining,
       title: stacks ? `${name}: ${stacks} stacks, ${remaining} remaining` : `${name} buff time remaining`
+    });
+  }
+
+  // Shared grants and consumable charges come from accepted state, including removals at this cursor.
+  for (const effect of state.effects) {
+    if (effect.kind !== 'relic-vass' && effect.kind !== SHARED_FGS_KIND && !effect.kind.startsWith('food-proc-'))
+      continue;
+
+    const active = effectStateValue(effect, state.atSeconds);
+
+    if (!active.count) continue;
+
+    const buff = effect.kind === SHARED_FGS_KIND ? 'fiery-greatsword' : effect.kind.slice('food-proc-'.length);
+    const definition =
+      effect.kind === 'relic-vass' ? PRECAST_EFFECTS.Vass : isRotationBuff(buff) ? ROTATION_BUFFS[buff] : undefined;
+
+    if (!definition) continue;
+
+    const remaining = active.expiresAt == null ? '' : (active.expiresAt - state.atSeconds).toFixed(1) + 's';
+    items.push({
+      id: effect.kind,
+      label: definition.name,
+      icon: definition.icon,
+      value: effect.kind === 'relic-vass' ? active.count + ' charges' : remaining,
+      title: definition.name + ', ' + remaining + ' remaining'
     });
   }
 

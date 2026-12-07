@@ -123,7 +123,6 @@ export function createGw2SimulationConfig({
     // Share the build's opening Thorns state with main runs, workers, and optimizer candidates.
     initialThornsStacks: boundedInteger(build.initialThornsStacks, 0, 0, THORNS_MAX_STACKS),
     // Temporary relic selections travel with every simulation of this build, including optimizer candidates.
-    precastRelics: [...(build.precastRelics || [])],
     food: disabled?.type === 'Food' ? '' : build.food,
     // Preserve damage-only utilities and allow contribution comparisons to remove their effect.
     utility: disabled?.type === 'Utility' ? '' : build.utility,

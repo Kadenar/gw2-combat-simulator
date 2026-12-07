@@ -44,6 +44,7 @@ import {
 } from '#gw2/platform/equipment/relics/query.js';
 import { createRelicTimelineQueries } from '#gw2/platform/equipment/relics/runtime.js';
 import type { Gw2RelicQueryOwner } from '#gw2/platform/equipment/relics/types.js';
+import { rotationBuffContributions } from '#gw2/platform/equipment/rotation-grants.js';
 import { gw2SigilSet } from '#gw2/platform/equipment/sigils/loadout.js';
 import { severanceCriticalContribution } from '#gw2/platform/equipment/sigils/severance.js';
 import type { SimulationEvent } from '#gw2/platform/events/events.js';
@@ -58,6 +59,8 @@ interface CreateGw2CombatQueryOptions {
   readonly config?: Gw2Config;
   readonly events?: readonly SimulationEvent[];
   readonly resolvedTimelineEvents?: readonly SimulationEvent[];
+  /** Live execution can omit shared grant queries when neither commands nor preview assumptions can supply them. */
+  readonly hasRotationBuffs?: boolean;
   /** Isolated stat previews may vary health; simulation configs cannot supply this query-only input. */
   readonly attributePreviewPlayerHealthFraction?: number;
 }
@@ -145,6 +148,7 @@ export function createGw2CombatQuery({
   skillOnCooldown,
   events = [],
   resolvedTimelineEvents,
+  hasRotationBuffs = true,
   attributePreviewPlayerHealthFraction
 }: CreateGw2CombatQueryOptions = {}): Readonly<Gw2CombatQuery> {
   if (!profession?.id) {
@@ -164,7 +168,7 @@ export function createGw2CombatQuery({
   });
   const historicalRelicContext = Object.freeze({
     config,
-    relic: createRelicTimelineQueries(config.relic, resolvedTimelineEvents ?? events, config.precastRelics)
+    relic: createRelicTimelineQueries(config.relic, resolvedTimelineEvents ?? events)
   });
   const recordedRelicBuffs = { queries: timeline.playerBuffs };
   // `query` is assigned after `completedQuery` is constructed. Hook handlers
@@ -364,11 +368,17 @@ export function createGw2CombatQuery({
 
     const activeWeaponSet = attributeWeaponSetAt(time, event, runtime);
     const input = modifierContext(time, { event, runtime });
-    // The profession owns attribute-fact construction; professions without declarations incur no attribute-context work.
-    const contributions = activeProfession.calculations.attributeContributions?.(input) ?? [];
+    // Shared grants join profession declarations so fixed actor projections can replace their bonuses.
+    const professionContributions = activeProfession.calculations.attributeContributions?.(input) ?? [];
+    const contributions = hasRotationBuffs
+      ? [
+          ...professionContributions,
+          ...rotationBuffContributions(runtime ? runtime.liveEffects?.queries : recordedRelicBuffs.queries, time)
+        ]
+      : professionContributions;
     const context = {
       ...input,
-      attributeContributions: activeProfession.calculations.attributeContributions ? contributions : undefined
+      attributeContributions: contributions
     };
     const mightStats = applyMightAttributes(
       staticAttributesAt(activeWeaponSet),

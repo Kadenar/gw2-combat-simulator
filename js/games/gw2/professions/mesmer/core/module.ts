@@ -1,5 +1,6 @@
 import { createNativeModuleData } from '#gw2/platform/profession-definition/assemble-module-catalog.js';
 import { defineNativeModule } from '#gw2/platform/profession-definition/profession.js';
+import { createFieryGreatswordSkills } from '#gw2/platform/skills/fiery-greatsword.js';
 import { MESMER_CORE_PROFILE_FIELDS, MESMER_CORE_SKILL_FIELDS } from '#gw2/professions/mesmer/core/catalog-fields.js';
 import { mesmerCoreHooks } from '#gw2/professions/mesmer/core/hooks.js';
 import { mesmerCoreModifiers } from '#gw2/professions/mesmer/core/modifiers.js';
@@ -42,7 +43,8 @@ export const mesmerCoreModule = defineNativeModule({
     profileFields: MESMER_CORE_PROFILE_FIELDS,
     skillFields: MESMER_CORE_SKILL_FIELDS,
     metadataFields: MESMER_METADATA_FIELDS,
-    skills: MESMER_CORE_SKILLS
+    // Shared bundles retain Core ownership for catalog and runtime consumers.
+    skills: [...MESMER_CORE_SKILLS, ...createFieryGreatswordSkills('mesmer')]
   }),
   state: {
     create: createMesmerCoreState,

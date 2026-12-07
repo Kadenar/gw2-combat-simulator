@@ -96,6 +96,5 @@
   "targetArmor": 2597,
   "initialResource": 100,
   "initialBlight": 0,
-  "initialCascadingCorruptionStacks": 0,
-  "precastRelics": []
+  "initialCascadingCorruptionStacks": 0
 }

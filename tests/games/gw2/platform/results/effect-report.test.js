@@ -208,6 +208,7 @@ test('effect observation rejects unregistered buffs and duplicate native policie
     config: {},
     conditionState: new Map(),
     time: 0,
+    relic: { observeEffects: () => [] },
     equipmentBuffPolicies: []
   };
   assert.throws(() => observeRuntimeEffects(runtime, {}), /Missing buff policy: unknown/);

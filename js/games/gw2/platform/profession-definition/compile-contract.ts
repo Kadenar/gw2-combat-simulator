@@ -37,7 +37,7 @@ export function assertDefinition(definition: { readonly id: string; readonly nam
 type AttributePhases = Pick<Gw2ProfessionCalculations, 'modifyAttributes' | 'modifyConditionAttributes'>;
 
 /**
- * Selects both attribute phases once. Without declarations, only compiled rules apply and final conditions are kept.
+ * Shared grants participate even without profession declarations; empty samples retain the direct rules path.
  * Combat queries supply one sample across phases; direct evaluator callers sample current facts themselves.
  */
 function compileAttributePhases(
@@ -45,7 +45,20 @@ function compileAttributePhases(
   applyRules: AttributePhases['modifyAttributes']
 ): AttributePhases {
   if (!calculate)
-    return { modifyAttributes: applyRules, modifyConditionAttributes: (_context, attributes) => attributes };
+    return {
+      modifyAttributes: (context, attributes) =>
+        applyRules(
+          context,
+          context.attributeContributions?.length
+            ? applyAttributeContributions(
+                attributeSeed(context.config ?? {}, context.runtime?.activeWeaponSet),
+                attributes,
+                context.attributeContributions
+              )
+            : attributes
+        ),
+      modifyConditionAttributes: (_context, attributes) => attributes
+    };
 
   const sampled = (context: Gw2ModifierContext) => context.attributeContributions ?? calculate(context);
   return {

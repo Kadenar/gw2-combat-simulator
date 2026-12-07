@@ -18,6 +18,14 @@ import { createCanonicalCatalog } from '#gw2/platform/skills/catalog.js';
 import { createTestLiveEffects } from '#tests/helpers/live-effects.js';
 import { defineTestProfession } from '#tests/helpers/profession.js';
 
+// Optional dispatch must stay absent when no equipped or prepared relic consumes hit observations.
+test('unused precasts do not register hit hooks or buff policies', () => {
+  const unused = createRelicRuntime('');
+  assert.equal(unused.afterHit, undefined);
+  assert.deepEqual(unused.buffPolicies, []);
+  assert.equal(typeof createRelicRuntime('', ['Vass']).afterHit, 'function');
+});
+
 // A detached strike can use its own skill and a recorded buff, while a partial live query sees only applied grants.
 test('detached strike queries combine an item trigger with an eligible recorded precast', () => {
   const trap = { id: 991001, name: 'Trap', skillFamily: 'Trap', effects: [] };
@@ -28,7 +36,7 @@ test('detached strike queries combine an item trigger with an eligible recorded 
   });
   const query = createGw2CombatQuery({
     profession,
-    config: { relic: 'Dragonhunter', precastRelics: ['Brawler'] },
+    config: { relic: 'Dragonhunter' },
     resolvedTimelineEvents: [
       { type: 'buff', kind: 'relic-brawler', at: 1, duration: 1, stacks: 1, resolvedAudience: { includesSelf: true } }
     ]

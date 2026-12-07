@@ -95,6 +95,5 @@
   "targetHealth": 4000000,
   "targetStartingHealthPercent": 100,
   "targetArmor": 2597,
-  "initialTomePages": 5,
-  "precastRelics": []
+  "initialTomePages": 5
 }

@@ -109,6 +109,7 @@ for (const primaryAttunement of ['Fire', 'Air']) {
         state: {
           results: {
             planningState: {
+              effects: [],
               availability: Object.fromEntries(elementalistCatalog.skills.map((skill) => [skill.id, { ready: true }])),
               activeWeaponSet: 1,
               atSeconds: 1,

@@ -1,6 +1,7 @@
 import type { ProfessionAppState } from '#gw2/app/types.js';
 import { AURA } from '#gw2/platform/constants.js';
 import { RELIC_BY_ID, RELIC_DATA } from '#gw2/platform/equipment/relics/data.js';
+import { ROTATION_BUFFS } from '#gw2/platform/equipment/rotation-effects.js';
 import type { Gw2ProcStep } from '#gw2/platform/results/types.js';
 import { DODGE_ICON, WEAPON_SWAP_ICON } from '#gw2/platform/skills/shared-actions.js';
 import type { CanonicalCatalog } from '#gw2/platform/skills/types.js';
@@ -32,6 +33,7 @@ export const RESULT_PROC_NAMES: Readonly<Record<string, string>> = {
 
 /** Use the game's direct render assets for tooltip facts, build controls, and effect result rows. */
 export const MODIFIER_EFFECT_ICONS: Readonly<Record<string, string>> = {
+  ...Object.fromEntries(Object.values(ROTATION_BUFFS).map((effect) => [effect.name, effect.icon])),
   // Health-threshold facts use the game's target glyph, matching Heavy Metal's API facts.
   Target: 'https://render.guildwars2.com/file/9352ED3244417304995F26CB01AE76BB7E547052/156661.png',
   // Barrier facts share the game's shield glyph, including minimum and maximum amounts.
@@ -336,3 +338,8 @@ export function resolveProcIcon(app: ProfessionAppState, proc: Gw2ProcStep): str
     catalogSkillIcon(app.activeCatalog, proc.sourceSkill)
   );
 }
+
+// Custom painted relic and potion artwork distinguishes preparation from temporary stat grants.
+export const PRECAST_ICON = new URL('@images/custom/precast-relic.png', import.meta.url).href;
+
+export const BUFFS_ICON = new URL('@images/custom/buffs-potion.png', import.meta.url).href;

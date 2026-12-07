@@ -118,7 +118,7 @@ test('Carapace state tracking follows the inspected observation across Necromanc
               { type: 'wait', durationMs: 1 }
             ]),
             needsPatchComparison: () => false,
-            state: { results: { planningState: { ...planningState, atSeconds: 10 }, rotationEndTime: 10 } }
+            state: { results: { planningState: { effects: [], ...planningState, atSeconds: 10 }, rotationEndTime: 10 } }
           },
           profession: family,
           patch,
@@ -394,6 +394,7 @@ test('Necromancer renders life force above its F-skills', async () => {
   };
   app.analysis.state.results = {
     planningState: {
+      effects: [],
       availability: {},
       // Resource-only fixtures retain the shared planning fields consumed by the palette.
       atSeconds: 0,

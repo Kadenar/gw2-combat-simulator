@@ -18,7 +18,7 @@ import { INFUSION_STATS } from '#gw2/platform/equipment/gear/infusions.js';
 import { GEAR_STATS } from '#gw2/platform/equipment/gear/prefixes/data.js';
 import { RUNE_NAMES } from '#gw2/platform/equipment/gear/runes.js';
 import { GEAR_SLOTS } from '#gw2/platform/equipment/gear/slots.js';
-import { normalizePrecastRelics, PRECAST_RELIC_NAMES, RELIC_NAMES } from '#gw2/platform/equipment/relics/catalog.js';
+import { RELIC_NAMES } from '#gw2/platform/equipment/relics/catalog.js';
 import { THORNS_MAX_STACKS } from '#gw2/platform/equipment/relics/rules/thorns.js';
 import { SIGIL_NAMES } from '#gw2/platform/equipment/sigils/catalog.js';
 import { canEquipWeaponSigil, normalizeWeaponSigils } from '#gw2/platform/equipment/sigils/loadout.js';
@@ -128,8 +128,6 @@ export function createGw2BuildCodec<TBuild extends Gw2CanonicalBuild>({
         defaults.weaponSigils
       ),
       rune: optionalEquipmentName(RUNE_NAMES, saved.rune) ? saved.rune : defaults.rune,
-      // Older builds opt out of relic preparation until the user explicitly selects it.
-      precastRelics: normalizePrecastRelics(saved.precastRelics),
       // Normalize opening relic stacks alongside equipment so every profession uses the same saved field.
       initialThornsStacks: boundedInteger(saved.initialThornsStacks, 0, 0, THORNS_MAX_STACKS),
       food: optionalEquipmentName(FOOD_NAMES, saved.food) ? saved.food : defaults.food,
@@ -884,15 +882,6 @@ function validateCommonBuild(
       candidate.initialThornsStacks > THORNS_MAX_STACKS)
   ) {
     errors.push(`initialThornsStacks must be an integer between 0 and ${THORNS_MAX_STACKS}.`);
-  }
-
-  if (
-    candidate.precastRelics !== undefined &&
-    (!Array.isArray(candidate.precastRelics) ||
-      candidate.precastRelics.some((name) => !PRECAST_RELIC_NAMES.includes(name)) ||
-      new Set(candidate.precastRelics).size !== candidate.precastRelics.length)
-  ) {
-    errors.push('precastRelics must contain unique supported precast relics.');
   }
 
   if (!optionalEquipmentName(RUNE_NAMES, candidate.rune)) {

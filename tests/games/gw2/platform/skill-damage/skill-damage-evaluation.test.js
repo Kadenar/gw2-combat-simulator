@@ -533,10 +533,10 @@ test('relic occurrences require their own runtime owner and retain the equipped 
     source: 'Relic',
     unit: 'occurrence'
   });
-  const [missing] = evaluate(profession, [definition], { relic: 'Fractal', precastRelics: ['Bloodstone'] });
+  const [missing] = evaluate(profession, [definition], { relic: 'Fractal' });
   assert.equal(missing.status, 'missing-input');
   assert.equal(
-    damageOccurrences(profession.runtimeFor(), { relic: 'Fractal', precastRelics: ['Bloodstone'] }).some(
+    damageOccurrences(profession.runtimeFor(), { relic: 'Fractal' }).some(
       (entry) => entry.effect.kind === 'relic' && entry.effect.id === RELIC_IDS.BLOODSTONE
     ),
     false

@@ -2,6 +2,12 @@
  * Canonical rotation commands shared by saved builds, the application, and the runtime driver, plus the boundary
  * validation and normalization that turn downloaded legacy and shorthand rotation inputs into those commands.
  */
+import {
+  PRECAST_EFFECTS,
+  ROTATION_BUFFS,
+  type PrecastRelic,
+  type RotationBuff
+} from '#gw2/platform/equipment/rotation-effects.js';
 import { canonicalGw2SkillId } from '#gw2/platform/skills/external-skill-ids.js';
 import type { CatalogEntity, CatalogLookup, SkillId } from '#gw2/platform/skills/types.js';
 
@@ -40,7 +46,13 @@ export interface CooldownResetCommand {
   readonly type: 'cooldown-reset';
 }
 
-export type RotationCommand = CastCommand | WaitCommand | CombatStartCommand | CooldownResetCommand;
+/** Explicit grants are authored at the cursor; duration is remaining time, not a replacement equipment loadout. */
+export type RotationEffectCommand =
+  | { readonly type: 'precast'; readonly relic: PrecastRelic; readonly durationMs?: number; readonly charges?: number }
+  | { readonly type: 'buff'; readonly buff: RotationBuff; readonly durationMs?: number };
+
+export type RotationCommand =
+  CastCommand | WaitCommand | CombatStartCommand | CooldownResetCommand | RotationEffectCommand;
 
 const MILLISECOND_FIELDS = Object.entries({
   concurrentOffsetMs: 'Concurrent offset',
@@ -66,11 +78,43 @@ export function validateRotationCommand(
 
   if (
     typeof candidate.type !== 'string' ||
-    !['cast', 'wait', 'combat-start', 'cooldown-reset'].includes(candidate.type)
+    !['cast', 'wait', 'combat-start', 'cooldown-reset', 'precast', 'buff'].includes(candidate.type)
   )
     return ['rotation contains an invalid canonical command.'];
 
   const errors: string[] = [];
+
+  if (candidate.type === 'precast' || candidate.type === 'buff') {
+    const table = candidate.type === 'precast' ? PRECAST_EFFECTS : ROTATION_BUFFS;
+    const key = candidate.type === 'precast' ? candidate.relic : candidate.buff;
+    const definition =
+      typeof key === 'string' && Object.hasOwn(table, key)
+        ? (table as Readonly<Record<string, { duration: number }>>)[key]
+        : undefined;
+
+    if (!definition) errors.push('Rotation effect is not supported.');
+
+    if (
+      candidate.durationMs != null &&
+      (!Number.isFinite(candidate.durationMs) ||
+        Number(candidate.durationMs) <= 0 ||
+        Number(candidate.durationMs) > (definition?.duration ?? 0) * 1000)
+    )
+      errors.push('Effect duration must be positive and cannot exceed its full duration.');
+
+    if (candidate.concurrentOffsetMs != null) errors.push('Rotation effects cannot contain concurrentOffsetMs.');
+
+    if (
+      candidate.charges != null &&
+      (candidate.type !== 'precast' ||
+        candidate.relic !== 'Vass' ||
+        !Number.isInteger(candidate.charges) ||
+        Number(candidate.charges) < 1 ||
+        Number(candidate.charges) > 25)
+    )
+      errors.push('Only Vass supports charges, from 1 to 25.');
+  }
+
   for (const [field, label] of MILLISECOND_FIELDS) {
     if (candidate[field] == null) continue;
 
@@ -204,6 +248,21 @@ function normalizeRotationCommand(
   if (errors.length) throw new TypeError(errors[0]);
 
   const candidate = decoded as Record<string, unknown>;
+
+  if (candidate.type === 'precast')
+    return {
+      type: 'precast',
+      relic: candidate.relic as PrecastRelic,
+      ...(candidate.durationMs == null ? {} : { durationMs: Number(candidate.durationMs) }),
+      ...(candidate.charges == null ? {} : { charges: Number(candidate.charges) })
+    };
+
+  if (candidate.type === 'buff')
+    return {
+      type: 'buff',
+      buff: candidate.buff as RotationBuff,
+      ...(candidate.durationMs == null ? {} : { durationMs: Number(candidate.durationMs) })
+    };
 
   if (candidate.type === 'cooldown-reset') return { type: 'cooldown-reset' };
 

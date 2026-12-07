@@ -422,7 +422,7 @@ test('profession boon controls seed from the build and update only the detached 
 test('equipped and precast relic buffs can be toggled independently for one strike', async () => {
   const app = await headlessApp('revenant', 'data/gw2/builds/revenant/b-power-conduit.json');
   app.build.relic = 'Peitha';
-  app.build.precastRelics = ['Brawler'];
+  app.build.rotation = [{ type: 'precast', relic: 'Brawler' }];
   const saved = structuredClone(app.build);
   const controls = skillDamageControls(app);
   const values = simulationConfigValues(app, controls);
@@ -441,7 +441,7 @@ test('equipped and precast relic buffs can be toggled independently for one stri
   assert.deepEqual(app.build, saved);
 
   app.build.relic = 'Herald';
-  app.build.precastRelics = [];
+  app.build.rotation = [];
   assert.ok(!skillDamageControls(app).some((control) => control.group === 'Relics'));
 });
 

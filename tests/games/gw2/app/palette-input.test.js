@@ -17,6 +17,7 @@ test('captured cursor facts drive the whole palette independently of later appli
   });
   const skill = catalog.skillsById.get(990201);
   const cursor = {
+    effects: [],
     atSeconds: 5,
     activeWeaponSet: 1,
     cooldownsBySkillId: { [skill.id]: { remainingMs: 3000, readyAtMs: 8000 } },
@@ -76,7 +77,7 @@ test('captured cursor facts drive the whole palette independently of later appli
         results: {
           rotationEndTime: 20,
           events: [{ type: 'combat_start', at: 10 }],
-          planningState: { ...cursor, atSeconds: 20, profession: { [STATE.RESOURCE]: 9 } }
+          planningState: { effects: [], ...cursor, atSeconds: 20, profession: { [STATE.RESOURCE]: 9 } }
         }
       }
     }
@@ -118,6 +119,7 @@ test('captured combat origin remains independent of the cursor clock for cooldow
     combatReferenceMs: 10000,
     build: { selectedSkillIds: { utility1: skill.id } },
     planning: {
+      effects: [],
       atSeconds: 5,
       activeWeaponSet: 1,
       cooldownsBySkillId: { [skill.id]: { remainingMs: 3000, readyAtMs: 8000 } },

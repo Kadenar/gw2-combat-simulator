@@ -1,12 +1,16 @@
 /** Applies optional command settings for both real edits and isolated simulation previews. */
 import type { CastCommand, RotationCommand, WaitCommand } from '#gw2/platform/builds/rotation.js';
+import type { PrecastRelic, RotationBuff } from '#gw2/platform/equipment/rotation-effects.js';
 
 /**
  * Returns a new command with `changes` applied. Keys mapped to a defined value
  * are set/overwritten; keys mapped to undefined are deleted. Does not mutate
  * the input `entry`.
  */
-export type RotationEntryChanges = Partial<Omit<CastCommand, 'type' | 'skillId'> & Pick<WaitCommand, 'durationMs'>>;
+export type RotationEntryChanges = Partial<
+  Omit<CastCommand, 'type' | 'skillId'> &
+    Pick<WaitCommand, 'durationMs'> & { relic: PrecastRelic; buff: RotationBuff; charges: number }
+>;
 
 export function updateRotationEntry(entry: RotationCommand, changes: RotationEntryChanges = {}): RotationCommand {
   // Canonical commands always remain objects; undefined changes remove optional command settings.

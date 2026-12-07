@@ -51,7 +51,7 @@ test('Catalyst snapshots use the active balance catalog before and after simulat
   };
   assert.ok(!rotationStateSnapshot(app).items.some((item) => item.id === 'catalyst-empowering-auras'));
   app.analysis.state.results = {
-    planningState: { atSeconds: 1 },
+    planningState: { effects: [], atSeconds: 1 },
     ...effectFields(
       [
         {
@@ -136,7 +136,7 @@ test('active state shows one countdown per active relic and ignores future, expi
           rotationEndTime: 15,
           observationEndTime: 15,
           combatEndTime: 15,
-          planningState: { atSeconds: 15 },
+          planningState: { effects: [], atSeconds: 15 },
           procSteps: [
             proc('Relic of the Claw', 8000, 16000),
             proc('Relic of the Claw', 0, 8000),
@@ -150,7 +150,7 @@ test('active state shows one countdown per active relic and ignores future, expi
     },
     adapter: {
       eliteSpecialization: () => 'Core',
-      calculateCursorPreview: () => ({ ...app.analysis.state.results, planningState: { atSeconds: 3 } })
+      calculateCursorPreview: () => ({ ...app.analysis.state.results, planningState: { effects: [], atSeconds: 3 } })
     },
     profession: {
       ui: { rotationStateSnapshot: () => [] }
@@ -200,7 +200,7 @@ test('Bloodstone active state clears consumed Volatility during Fervor and start
           simulationError: '',
           patchComparison: null,
           results: {
-            planningState: { atSeconds: 3 },
+            planningState: { effects: [], atSeconds: 3 },
             procSteps: [
               volatility(11000, 1, 21000),
               volatility(3000, 3, 13000),
@@ -214,7 +214,7 @@ test('Bloodstone active state clears consumed Volatility during Fervor and start
       profession: { ui: { rotationStateSnapshot: () => [] } },
       adapter: {
         eliteSpecialization: () => 'Core',
-        calculateCursorPreview: () => ({ ...app.analysis.state.results, planningState: { atSeconds: 2 } })
+        calculateCursorPreview: () => ({ ...app.analysis.state.results, planningState: { effects: [], atSeconds: 2 } })
       },
       rotationInsertionIndex: 1
     };
@@ -294,7 +294,7 @@ test('Aristocracy shows current stacks with the remaining duration in its toolti
         simulationError: '',
         patchComparison: null,
         results: {
-          planningState: { atSeconds: 11 },
+          planningState: { effects: [], atSeconds: 11 },
           procSteps: [proc(2000, 3), proc(11000, 1), proc(0, 1), proc(1000, 2)]
         }
       }
@@ -304,7 +304,7 @@ test('Aristocracy shows current stacks with the remaining duration in its toolti
     },
     adapter: {
       eliteSpecialization: () => 'Core',
-      calculateCursorPreview: () => ({ ...app.analysis.state.results, planningState: { atSeconds: 1.5 } })
+      calculateCursorPreview: () => ({ ...app.analysis.state.results, planningState: { effects: [], atSeconds: 1.5 } })
     },
     rotationInsertionIndex: 1
   };
@@ -364,7 +364,7 @@ test('Chronomancer active state shows only pending conversions from phantasms al
         eliteSpecialization: () => 'Chronomancer',
         calculateCursorPreview: () => ({
           ...result,
-          planningState: { ...effectPlanningState(result, at), profession: {} }
+          planningState: { effects: [], ...effectPlanningState(result, at), profession: {} }
         })
       }
     }).items.filter((item) => item.id.startsWith('chronomancer-phantasm:'));

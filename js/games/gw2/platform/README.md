@@ -83,7 +83,7 @@ store. Recording remains independent of optional chart/report collection.
 
 `equipment/relics/runtime.ts` owns the equipped relic and supported precast relics. A relic selected for both roles
 shares one state and cooldown. Execution and resolver stages call its rule hooks. It resolves delayed activations by
-relic ID, including precast activations that occur after combat starts. It also supplies buff policies and isolated
+relic ID. Rotation commands grant precast buffs directly before combat. It also supplies buff policies and isolated
 damage payloads. The simulation controls scheduling and reaction order.
 
 Relic callers cannot access mutable rule state. Live calculations use the owner's queries. Detached relic queries read

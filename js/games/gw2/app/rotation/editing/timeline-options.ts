@@ -13,6 +13,7 @@ import {
   hasConfigurableDoubleEdgeOutcome,
   openDoubleEdgeEditor
 } from '#gw2/app/rotation/editing/double-edge-editor.js';
+import { openEffectEditor } from '#gw2/app/rotation/editing/effect-editor.js';
 import { updateRotationEntry } from '#gw2/app/rotation/editing/operations.js';
 import { dispatchPaletteDrop } from '#gw2/app/rotation/palette/interactions.js';
 import type { RotationSkill } from '#gw2/app/rotation/skill-types.js';
@@ -86,6 +87,30 @@ function editRotationActivation(app: ProfessionAppState, index: number, event?: 
   const entry = app.build.rotation[index];
 
   if (entry === undefined) return;
+
+  if (entry.type === 'precast' || entry.type === 'buff') {
+    const anchor = event?.currentTarget;
+
+    if (!(anchor instanceof HTMLElement)) return;
+
+    let captured = entry;
+    openEffectEditor({
+      anchor,
+      type: entry.type,
+      command: entry,
+      onChange(command) {
+        if (app.build.rotation[index] !== captured) return;
+
+        const changes =
+          command.type === 'precast'
+            ? { relic: command.relic, durationMs: command.durationMs, charges: command.charges }
+            : { buff: command.buff, durationMs: command.durationMs };
+        commitRotationEdit(app, { type: 'update', index, changes });
+        captured = app.build.rotation[index] as typeof command;
+      }
+    });
+    return;
+  }
 
   const item = timelineItem(entry);
   const results = currentTimelineResults(app);

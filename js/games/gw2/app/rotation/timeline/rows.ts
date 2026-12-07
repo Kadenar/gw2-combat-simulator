@@ -54,6 +54,7 @@ import type { AnalysisResult } from '#gw2/app/simulation/analysis-result-lifecyc
 import type { ProfessionAppState } from '#gw2/app/types.js';
 import type { RotationCommand } from '#gw2/platform/builds/rotation.js';
 import type { Gw2CanonicalBuild } from '#gw2/platform/builds/types.js';
+import { PRECAST_EFFECTS, ROTATION_BUFFS } from '#gw2/platform/equipment/rotation-effects.js';
 import {
   combatActivityEndMs,
   combatActivityStartMs,
@@ -463,22 +464,30 @@ export function timelineRowsView(
       const hotkeyAttribute = hotkeyAction ? ` data-hotkey-action="${esc(hotkeyAction)}"` : '';
       const invalid = Boolean(step?.invalid);
       const cancelWarning = invalid ? undefined : cancelledCastWarnings.get(index);
+      const effect =
+        entry.type === 'precast'
+          ? PRECAST_EFFECTS[entry.relic]
+          : entry.type === 'buff'
+            ? ROTATION_BUFFS[entry.buff]
+            : null;
       const display =
-        item.type === 'wait'
+        effect?.name ??
+        (item.type === 'wait'
           ? 'Wait'
           : item.type === 'combat-start'
             ? 'Combat Start'
             : item.type === 'cooldown-reset'
               ? 'Cooldown Reset'
-              : String(skill?.displayName || skill?.name || item.name);
+              : String(skill?.displayName || skill?.name || item.name));
       const defaultIcon =
-        item.type === 'wait'
+        effect?.icon ??
+        (item.type === 'wait'
           ? WAIT_ICON
           : item.type === 'combat-start'
             ? COMBAT_START_ICON
             : item.type === 'cooldown-reset'
               ? COOLDOWN_RESET_ICON
-              : skill?.icon || (skill?.name ? ACTION_ICONS[skill.name] : '') || PLACEHOLDER_ICON;
+              : skill?.icon || (skill?.name ? ACTION_ICONS[skill.name] : '') || PLACEHOLDER_ICON);
       const icon =
         app.profession.ui.timelineSkillIcon?.({
           entry: item.command,
@@ -561,8 +570,9 @@ export function timelineRowsView(
       const doubleEdgeOutcome = item.doubleEdgeOutcome === 'backfire' ? 'backfire' : 'success';
       const doubleEdgeLabel = doubleEdgeOutcome === 'backfire' ? 'DE!' : 'DE✓';
       // Casts and Combat Start share behavior editing; waits expose their duration through the same pencil affordance.
-      const canEditActivation = (item.type === 'cast' && skill != null) || item.type === 'combat-start';
-      const editLabel = annotation?.editLabel || 'cast behavior';
+      const canEditActivation =
+        effect != null || (item.type === 'cast' && skill != null) || item.type === 'combat-start';
+      const editLabel = effect ? 'effect' : annotation?.editLabel || 'cast behavior';
       const canEditWait = item.type === 'wait';
       // Dead time belongs to this boundary, after its insertion cursor and before the next authored skill.
       const deadTimeHtml = [
@@ -632,7 +642,7 @@ export function timelineRowsView(
                         data-idx="${index}" title="Risky recast: ${esc(doubleEdgeOutcomeLabel(doubleEdgeOutcome))}">${esc(doubleEdgeLabel)}</span>`
                         : ''
                     }
-                    ${item.durationMs != null ? `<span class="rot-gapfill-badge rot-wait-badge" data-idx="${index}">⌛${item.durationMs}ms</span>` : ''}
+                    ${item.type === 'wait' && item.durationMs != null ? `<span class="rot-gapfill-badge rot-wait-badge" data-idx="${index}">⌛${item.durationMs}ms</span>` : ''}
                 </div>`;
       rowItems.push(
         readOnly ? `<div class="rot-entry">${entryHtml}</div>` : rotationTimelineEntryHtml(index, entryHtml)

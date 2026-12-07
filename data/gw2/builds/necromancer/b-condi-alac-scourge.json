@@ -102,6 +102,5 @@
   "initialResource": 100,
   "initialBlight": 0,
   "initialCascadingCorruptionStacks": 0,
-  "precastRelics": [],
   "initialThornsStacks": 0
 }
