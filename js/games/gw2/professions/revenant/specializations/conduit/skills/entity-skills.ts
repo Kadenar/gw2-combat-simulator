@@ -184,7 +184,7 @@ export const CONDUIT_ENTITY_SKILL_MECHANICS: Readonly<Record<number, SkillDefini
     legendId: 'LegendaryEntity',
     castTimeMs: 920,
     // The attack lands before recovery ends, so cancelling recovery must retain the hit.
-    interruptCommitMs: 880,
+    interruptCommitMs: 840,
     // Assassin resonance scales every strike owned by this skill.
     modifiers: [
       {
@@ -203,8 +203,8 @@ export const CONDUIT_ENTITY_SKILL_MECHANICS: Readonly<Record<number, SkillDefini
         effectDelay: 0.04
       }
     ],
-    // Share timing defaults while preserving each packet, effect order, and local schedule.
-    effects: impactEffects({ timingAnchor: 'castStart', timingScale: 'fixed' }, [
+    // Committed sweeps retain their impacts and delayed shatter when recovery is interrupted.
+    effects: impactEffects({ timingAnchor: 'castStart', timingScale: 'fixed', persistsAfterInterrupt: true }, [
       {
         type: 'strike',
         ticks: [{ atMs: 880, coefficient: 2.5 }],
@@ -339,10 +339,10 @@ export const CONDUIT_ENTITY_SKILL_MECHANICS: Readonly<Record<number, SkillDefini
     legendId: 'LegendaryEntity',
     // The local variant selects the projectile count; the scheduler owns their authored impacts.
     castTimeMs: 520,
+    interruptCommitMs: 440,
     energyPaidAt: 280,
-    // Keep each projectile's strike and Torment on the same fixed impact tick.
-    // Share timing defaults while preserving each packet, effect order, and local schedule.
-    effects: impactEffects({ timingAnchor: 'castStart', timingScale: 'fixed' }, [
+    // Committed projectiles retain their strike and Torment impacts after interruption.
+    effects: impactEffects({ timingAnchor: 'castStart', timingScale: 'fixed', persistsAfterInterrupt: true }, [
       {
         type: 'strike',
         name: 'Hex-Eater Vortex',

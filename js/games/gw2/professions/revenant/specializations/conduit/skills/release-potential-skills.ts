@@ -88,6 +88,7 @@ export const CONDUIT_RELEASE_POTENTIAL_SKILL_MECHANICS: Readonly<Record<number, 
     energyCost: 0,
     // Strike and daze use ordinary scheduling; Conduit evaluates the conditions' affinity at impact.
     castTimeMs: 440,
+    interruptCommitMs: 360,
     // Outgoing Torment carries impact-time affinity; self-Torment retains its separate expiry handler.
     modifiers: [
       {

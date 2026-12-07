@@ -17,6 +17,7 @@
     "Weapon1": "Ritualist's",
     "Weapon2": "Ritualist's"
   },
+  "alternateWeaponPrefixes": ["Ritualist's", "Ritualist's"],
   "weapons": ["Spear", ""],
   "alternateWeapons": ["Mace", "Axe"],
   "rune": "Trapper",
@@ -36,10 +37,6 @@
     {
       "stat": "Expertise",
       "count": 3
-    },
-    {
-      "stat": "Condition Damage",
-      "count": 0
     }
   ],
   "specializations": [
@@ -60,6 +57,15 @@
   "selectedLegends": ["LegendaryDemon", "LegendaryEntity"],
   "startingLegend": "LegendaryEntity",
   "assumptions": {
+    "simulationMode": "deterministic",
+    "simulationSeed": 1,
+    "criticalDamageMode": "rolled",
+    "permanentComboField": "none",
+    "fractal": {
+      "enabled": false,
+      "agonyResistance": 150,
+      "augmentation": "none"
+    },
     "might": 25,
     "fury": true,
     "quickness": true,
@@ -70,6 +76,7 @@
     "swiftness": true,
     "vigor": true,
     "aegis": true,
+    "inDamagingField": false,
     "targetMoving": false,
     "targetConditions": {
       "Bleeding": 1,
@@ -80,12 +87,17 @@
       "Confusion": 1,
       "Poisoned": true
     },
+    "hitboxSize": "small",
     "targetSkillActivationsPerSecond": 0
   },
-  "initialEnergy": 50,
   "startingWeaponSet": 2,
   "targetHealth": 4000000,
+  "targetStartingHealthPercent": 100,
   "targetArmor": 2597,
+  "initialEnergy": 50,
+  "initialEndurance": 100,
   "initialResource": 0,
-  "alternateWeaponPrefixes": ["Ritualist's", "Ritualist's"]
+  "precastRelics": [],
+  "initialThornsStacks": 0,
+  "legendUtilityOrder": {}
 }
