@@ -6,6 +6,7 @@ export const RELIC_IDS = Object.freeze({
   AKEEM: 100432,
   BLIGHTBRINGER: 102199,
   BLOODSTONE: 104800,
+  CERUS: 100074,
   FIREWORKS: 100262,
   HERALD: 100219,
   MISTBURN: 104994,
@@ -84,6 +85,15 @@ export const RELIC_DATA = {
       'Completing four blast combos triggers a strike with a 3.0 damage coefficient, applies 6 stacks of Bleeding, and grants 7% more strike damage.',
     cooldown: 0,
     icon: 'https://render.guildwars2.com/file/A7327A7EDB4705EA05261110526D72AFEAF7DAB4/3629397.png'
+  },
+  // Targets have no boons; Cerus contributes only its rotating strike attack.
+  Cerus: {
+    id: RELIC_IDS.CERUS,
+    category: 'Power',
+    trigger:
+      'Using an elite skill summons an Eye of Cerus. Assumes full overlap for 10 strikes, starting after 0.96s and repeating every 0.72s. Each strike has a 1.0 damage coefficient. Targets have no boons to corrupt.',
+    cooldown: 30,
+    icon: 'https://render.guildwars2.com/file/656FCA9408A0FFDB35A3CE20311E0F66423F026B/3122337.png'
   },
   Fireworks: {
     id: RELIC_IDS.FIREWORKS,

@@ -5,6 +5,7 @@ import { aristocracy } from '#gw2/platform/equipment/relics/rules/aristocracy.js
 import { blightbringer } from '#gw2/platform/equipment/relics/rules/blightbringer.js';
 import { bloodstone } from '#gw2/platform/equipment/relics/rules/bloodstone.js';
 import { brawler } from '#gw2/platform/equipment/relics/rules/brawler.js';
+import { cerus } from '#gw2/platform/equipment/relics/rules/cerus.js';
 import { claw } from '#gw2/platform/equipment/relics/rules/claw.js';
 import { deadeye } from '#gw2/platform/equipment/relics/rules/deadeye.js';
 import { dragonhunter } from '#gw2/platform/equipment/relics/rules/dragonhunter.js';
@@ -39,6 +40,7 @@ export const RELIC_RULES: Readonly<Record<number, Readonly<Gw2RelicRule>>> = Obj
   [RELIC_IDS.BLIGHTBRINGER]: blightbringer,
   [RELIC_IDS.BLOODSTONE]: bloodstone,
   [RELIC_IDS.BRAWLER]: brawler,
+  [RELIC_IDS.CERUS]: cerus,
   [RELIC_IDS.CLAW]: claw,
   [RELIC_IDS.DEADEYE]: deadeye,
   [RELIC_IDS.DRAGONHUNTER]: dragonhunter,
