@@ -7,6 +7,8 @@ export const WARRIOR_CORE_SKILL_FIELDS = defineFields(
     dualWieldCastTimeMs: numberField({ unit: 'milliseconds' }),
     /** Fixed commit cutoff with Dual Wielding; independent of cast-duration scaling. */
     dualWieldInterruptCommitMs: numberField({ unit: 'milliseconds' }),
+    /** Exact recovery release with Dual Wielding; selected before shared cast scheduling. */
+    dualWieldInterruptLockoutRelease: numberField({ unit: 'milliseconds' }),
     // Intrinsic skill tuning is editable on its canonical owner.
     enduranceRegenerationBonus: numberField({ patch: 'primary' }),
     pulseInterval: numberField({ unit: 'seconds', patch: 'primary' }),

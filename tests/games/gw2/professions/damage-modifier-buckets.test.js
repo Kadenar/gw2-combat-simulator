@@ -344,7 +344,6 @@ const EXPECTED = {
     rules: {
       'warrior.arcing-slice-target-health': { strike: 'multiplier' },
       'warrior.throw-axe-target-health': { strike: 'multiplier' },
-      'warrior.arcing-slice-id-42707-target-health': { strike: 'multiplier' },
       'warrior.fierce-blow-defiant': { strike: 'multiplier' },
       'warrior.breaching-strike-boonless': { strike: 'multiplier' },
       'warrior.kill-shot-threshold': { strike: 'multiplier' },

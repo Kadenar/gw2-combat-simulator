@@ -7,6 +7,8 @@ import type { RevenantRuntimeState, RevenantSkill } from '#gw2/professions/reven
 
 export const REVENANT_PROFESSION_SKILLS_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition<RevenantSkill>>> = {
   [ID.LEGENDARY_ASSASSIN_STANCE]: {
+    // The palette invokes legends through Swap Legends; stance records supply identity and presentation.
+    rotationInputExcluded: true,
     name: 'Legendary Assassin Stance',
     icon: 'https://render.guildwars2.com/file/67CDD35F6BC3072E0837715A5E0A90646529BAA2/1030005.png',
     type: 'Profession',
@@ -17,6 +19,7 @@ export const REVENANT_PROFESSION_SKILLS_SKILL_MECHANICS: Readonly<Record<number,
     effects: []
   },
   [ID.LEGENDARY_CENTAUR_STANCE]: {
+    rotationInputExcluded: true,
     name: 'Legendary Centaur Stance',
     icon: 'https://render.guildwars2.com/file/6CFF31B50AA00CAF3D35A02562964802B55AD292/1024105.png',
     type: 'Profession',
@@ -27,6 +30,7 @@ export const REVENANT_PROFESSION_SKILLS_SKILL_MECHANICS: Readonly<Record<number,
     effects: []
   },
   [ID.LEGENDARY_DWARF_STANCE]: {
+    rotationInputExcluded: true,
     name: 'Legendary Dwarf Stance',
     icon: 'https://render.guildwars2.com/file/03C66FA8A89697A0C4D309484172080E3A1141EF/961410.png',
     type: 'Profession',
@@ -37,6 +41,7 @@ export const REVENANT_PROFESSION_SKILLS_SKILL_MECHANICS: Readonly<Record<number,
     effects: []
   },
   [ID.LEGENDARY_DEMON_STANCE]: {
+    rotationInputExcluded: true,
     name: 'Legendary Demon Stance',
     icon: 'https://render.guildwars2.com/file/1A1407F7D34E5ED41B59A25F39EBF728CC926423/961413.png',
     type: 'Profession',

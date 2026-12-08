@@ -356,6 +356,7 @@ export const HERALD_BASE_SKILL_MECHANICS: Readonly<Record<number, SkillDefinitio
     HERALD_NATURE_SKILL_MECHANICS,
     {
       [ID.LEGENDARY_DRAGON_STANCE]: {
+        rotationInputExcluded: true,
         name: 'Legendary Dragon Stance',
         icon: 'https://render.guildwars2.com/file/27B5D1D4127A2EE73866E54F5A43E9102618B90B/1058605.png',
         type: 'Profession',
@@ -366,6 +367,8 @@ export const HERALD_BASE_SKILL_MECHANICS: Readonly<Record<number, SkillDefinitio
         effects: []
       },
       [ID.CALL_OF_THE_DRAGON]: {
+        // The legend-swap trait emits this payload without a separate player input.
+        rotationInputExcluded: true,
         name: 'Call of the Dragon',
         icon: 'https://render.guildwars2.com/file/27B5D1D4127A2EE73866E54F5A43E9102618B90B/1058605.png',
         type: 'Action',

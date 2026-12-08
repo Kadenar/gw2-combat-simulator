@@ -119,6 +119,22 @@
         }
       },
       {
+        "label": "Power (Axe/Axe + Sword/Mace) (Arms) - Adapted Rotation",
+        "build": "data/gw2/builds/warrior/b-power-berserker-axe-axe-sword-mace.json",
+        "rotation": "data/gw2/rotations/warrior/r-power-berserker-axe-axe-sword-mace-bench.json",
+        "snowCrowsUrl": "https://snowcrows.com/builds/raids/warrior/power-berserker-axe-axe-sword-mace",
+        "upToDate": false,
+        "benchmarkDps": 43277,
+        "benchmarkApm": 88.3,
+        "benchmarkDpsByHealth": {
+          "100-80": { "cumulative": 42373, "phase": 42373 },
+          "80-60": { "cumulative": 41799, "phase": 41240 },
+          "60-40": { "cumulative": 42208, "phase": 43050 },
+          "40-20": { "cumulative": 42840, "phase": 44892 },
+          "20-0": { "cumulative": 43277, "phase": 45114 }
+        }
+      },
+      {
         "label": "Condition (Longbow + Sword/Torch)",
         "build": "data/gw2/builds/warrior/b-condi-berserker-longbow-sword-torch.json",
         "rotation": "data/gw2/rotations/warrior/r-condi-berserker-longbow-sword-torch-bench.json",

@@ -21,6 +21,33 @@ import { runRevenant } from '#tests/helpers/revenant-simulation.js';
 
 const core = (result) => observedRuntime(result).profession.core;
 
+test('stance identities cannot bypass the legend-swap input', () => {
+  // A stance record also owns Warband data; casting it must not grant that payload.
+  const config = {
+    specialization: 'Renegade',
+    selectedLegends: [LEGEND.ASSASSIN, LEGEND.RENEGADE],
+    startingLegend: LEGEND.ASSASSIN
+  };
+  const direct = runRevenant([ID.LEGENDARY_RENEGADE_STANCE], config);
+  assert.equal(direct.steps[0].invalid, true);
+  assert.equal(core(direct).activeLegendId, LEGEND.ASSASSIN);
+  assert.equal(planningBuffStacks(direct.planningState, 'band-together'), 0);
+  const swapped = runRevenant(['Swap Legends'], config);
+  assert.deepEqual(swapped.warnings, []);
+  assert.equal(core(swapped).activeLegendId, LEGEND.RENEGADE);
+});
+
+test('landing payloads cannot be cast independently of their dodge input', () => {
+  // Reject a free landing while retaining the normal dodge's cost and triggered damage.
+  const direct = runRevenant([ID.DEATH_DROP], { specialization: 'Vindicator' });
+  assert.equal(direct.steps[0].invalid, true);
+  assert.equal(direct.totalDamage, 0);
+  const dodge = runRevenant([SHARED_SKILL_IDS.DODGE], { specialization: 'Vindicator' });
+  assert.deepEqual(dodge.warnings, []);
+  assert.ok(dodge.totalDamage > 0);
+  assert.ok(core(dodge).endurance.value < core(direct).endurance.value);
+});
+
 // One Core-owned input acquires a landing only through the active Vindicator module.
 test('shared Dodge retains its identity and cost while Vindicator owns its landing', () => {
   for (const specialization of ['Core', 'Herald', 'Renegade', 'Vindicator', 'Conduit']) {

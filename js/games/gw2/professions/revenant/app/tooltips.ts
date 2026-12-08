@@ -11,9 +11,9 @@ import { REVENANT_SKILL_IDS as ID, REVENANT_TRAIT_IDS as TRAIT } from '#gw2/prof
 /** Combine owner-local descriptions while keeping presentation separate from runtime behavior. */
 export const revenantTooltips: ProfessionTooltips = {
   modifiers: revenantModifierDescriptions,
-  // Both Energy Meld identities share the selected Vindicator cost rules.
+  // Energy Meld uses the selected Vindicator cost rules.
   skillCosts(_context, skill, selection) {
-    if (skill.id !== ID.ENERGY_MELD && skill.id !== ID.ENERGY_MELD_ID_72058) return;
+    if (skill.id !== ID.ENERGY_MELD) return;
 
     return {
       cooldown: selection.hasTrait(TRAIT.REAVERS_CURSE)

@@ -569,7 +569,12 @@ export function defineNativeProfession<
 
         // Only retryable cost denials reach profession gates; arbitration retains their combined deadline.
         const result = composed.availability?.(context, skill, command) ?? CAST_READY;
-        return combineAvailability(cost ?? CAST_READY, result, context.time);
+        // Preserve profession-specific denials while rejecting unguarded proc payloads as player inputs.
+        const input =
+          result.ready && skill.type === 'Proc'
+            ? denyCast('gw2.proc-input', `${skill.name} is triggered automatically and cannot be cast directly.`)
+            : result;
+        return combineAvailability(cost ?? CAST_READY, input, context.time);
       }
     };
 

@@ -255,7 +255,7 @@ test('one-time multi-stack Burning skills expose each stack to Last Tyrant at th
     necromancer: { 62655: 3 },
     ranger: { 12597: 3 },
     revenant: { 62962: 2, 27162: 2, 46857: 2 },
-    warrior: { 14519: 3, 42803: 2, 80226: 2 }
+    warrior: { 14519: 3, 80226: 2 }
   };
   for (const [profession, skills] of Object.entries(skillsByProfession)) {
     const module = await import(`#gw2/professions/${profession}/catalog.js`);

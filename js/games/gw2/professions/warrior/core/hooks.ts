@@ -5,7 +5,9 @@ import { ENDURANCE, enduranceRegenerationRate } from '#gw2/platform/combat/resou
 import { ACTOR, CONDITION, WEAPON } from '#gw2/platform/constants.js';
 import { applySideEffect, sideEffectAmount } from '#gw2/platform/effects/action-dispatch.js';
 import { requireSkillAction } from '#gw2/platform/effects/actions.js';
+import { gw2PrimaryWeapon } from '#gw2/platform/equipment/weapons/loadout.js';
 import type { Gw2ResolverEvent } from '#gw2/platform/events/resolver-event.js';
+import { denySkillCast } from '#gw2/platform/execution/availability.js';
 import { weaponFlipBlock } from '#gw2/platform/execution/skill-flips.js';
 import { composeRuntimeHooks, type RuntimeHooks } from '#gw2/platform/profession-definition/runtime-hooks.js';
 import type { Gw2HitResolutionContext } from '#gw2/platform/resolver/hit-resolution.js';
@@ -151,6 +153,12 @@ const coreLifecycle: RuntimeHooks<WarriorRuntimeState, WarriorSkill> = {
   rechargeWork: (_runtime, skill, work) => (skill.id === SHARED_SKILL_IDS.SWAP_WEAPONS ? Math.min(5, work) : work),
 
   availability(runtime, skill) {
+    // Weapon ownership comes from the skill; specialization hooks own burst mode restrictions.
+    const weapon = gw2PrimaryWeapon(runtime.config, runtime.activeWeaponSet === 2 ? 2 : 1);
+
+    if (skill.burst && skill.type === 'Profession' && skill.skillWeapon && weapon && skill.skillWeapon !== weapon)
+      return denySkillCast(skill, 'warrior.burst-not-equipped', 'its weapon is not active.');
+
     // Every weapon follow-up (Riposte, Impale, Counterblow) uses the shared bar-slot rule: the follow-up exists only
     // while its window is ready, and its parent stays hidden behind it for that window.
     const block = weaponFlipBlock(runtime.flips, runtime.helpers.skillsById, skill, runtime.time);

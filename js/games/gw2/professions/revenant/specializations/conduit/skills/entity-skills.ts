@@ -428,6 +428,8 @@ export const CONDUIT_ENTITY_SKILL_MECHANICS: Readonly<Record<number, SkillDefini
     ]
   },
   [ID.LEGENDARY_ENTITY_STANCE]: {
+    // Legend invocation uses Swap Legends; this record supplies the stance identity.
+    rotationInputExcluded: true,
     name: 'Legendary Entity Stance',
     icon: 'https://render.guildwars2.com/file/3FEE4B97282956F1F3654BE36119A0030E08C1D7/3680200.png',
     type: 'Profession',

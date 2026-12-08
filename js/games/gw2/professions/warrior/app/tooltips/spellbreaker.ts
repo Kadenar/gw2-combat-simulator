@@ -1,5 +1,4 @@
 import {
-  fromModifier,
   fromProfile,
   maximumBonusFact,
   outsideScopeTooltip,
@@ -13,27 +12,12 @@ import {
   type ProfessionTooltips
 } from '#gw2/app/shared/simulation-tooltip.js';
 import { requireEffect, requireSkill } from '#gw2/platform/skills/balance-profiles.js';
-import { resourceTooltip } from '#gw2/professions/warrior/app/tooltips/shared.js';
 import { WARRIOR_SKILL_IDS as ID, WARRIOR_TRAIT_IDS as TRAIT } from '#gw2/professions/warrior/data/ids.js';
 
 /** Describe spellbreaker tooltips from the selected balance data. */
 export const spellbreakerTooltips = {
   skills: {
     [ID.NATURAL_HEALING]: skillTooltip('Heal yourself for a portion of your maximum health.'),
-    [ID.EARTHSHAKER_ID_40601]: resourceTooltip,
-    [ID.SKULL_CRACK_ID_41110]: resourceTooltip,
-    [ID.ARCING_SLICE_ID_42707]: skillTooltip('Spend adrenaline to perform a burst strike and gain Fury.', [
-      fromModifier(
-        'warrior.arcing-slice-id-42707-target-health',
-        'factor',
-        'Strike damage below 50% target health',
-        tooltipFactorChange
-      )
-    ]),
-    [ID.COMBUSTIVE_SHOT_ID_42803]: resourceTooltip,
-    [ID.EVISCERATE_ID_43566]: resourceTooltip,
-    [ID.PATH_TO_VICTORY_ID_72089]: resourceTooltip,
-    [ID.HARRIERS_TOSS_ID_73014]: resourceTooltip,
     [ID.FULL_COUNTER]: () => ({
       description:
         'Spend adrenaline to prepare Full Counter. Incoming attacks are outside simulation scope, so its counterattack and control do not trigger.',

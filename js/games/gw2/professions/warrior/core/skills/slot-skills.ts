@@ -287,6 +287,8 @@ export const WARRIOR_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, SkillD
     cooldown: 16,
     castTimeMs: 400,
     dualWieldCastTimeMs: 280,
+    // Dual Wielding preserves the activated signet's rewards when its recovery is interrupted.
+    dualWieldInterruptCommitMs: 160,
     effects: [
       {
         type: 'buff',

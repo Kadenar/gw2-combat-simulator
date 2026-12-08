@@ -1173,23 +1173,22 @@ test('Vindicator dodge traits apply current endurance and damage behavior', () =
   );
 });
 
-test('both Energy Meld variants grant resources only on completed casts', () => {
+test('Energy Meld grants resources only on completed casts', () => {
   // Isolate the 25-Energy refund from passive regeneration so cancellation checks do not depend on cast timing.
-  for (const skillId of [SKILL.ENERGY_MELD, SKILL.ENERGY_MELD_ID_72058]) {
-    for (const interruptAfterMs of [undefined, 200]) {
-      const result = simulate('Vindicator', ['__combat_start', { skillId, interruptAfterMs }], {
-        initialEnergy: 0,
-        selectedTraitIds: [TRAIT.ANGSIYANS_TRUST],
-        boons: { quickness: true }
-      });
-      assert.deepEqual(result.warnings, []);
-      const passiveEnergy = (5 * result.steps.at(-1).end) / 1000;
-      assert.ok(
-        Math.abs(
-          result.planningState.profession[STATE.ENERGY].value - passiveEnergy - (interruptAfterMs == null ? 25 : 0)
-        ) < 1e-9
-      );
-    }
+  const skillId = SKILL.ENERGY_MELD;
+  for (const interruptAfterMs of [undefined, 200]) {
+    const result = simulate('Vindicator', ['__combat_start', { skillId, interruptAfterMs }], {
+      initialEnergy: 0,
+      selectedTraitIds: [TRAIT.ANGSIYANS_TRUST],
+      boons: { quickness: true }
+    });
+    assert.deepEqual(result.warnings, []);
+    const passiveEnergy = (5 * result.steps.at(-1).end) / 1000;
+    assert.ok(
+      Math.abs(
+        result.planningState.profession[STATE.ENERGY].value - passiveEnergy - (interruptAfterMs == null ? 25 : 0)
+      ) < 1e-9
+    );
   }
 });
 

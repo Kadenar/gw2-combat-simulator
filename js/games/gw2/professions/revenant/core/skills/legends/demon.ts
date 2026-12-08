@@ -232,6 +232,8 @@ export const REVENANT_DEMON_SKILL_MECHANICS: Readonly<Record<number, SkillDefini
     ]
   },
   [ID.INVOKE_TORMENT]: {
+    // Invocation emits this payload through its trigger, never a separate cast command.
+    rotationInputExcluded: true,
     name: 'Invoke Torment',
     icon: 'https://render.guildwars2.com/file/414A9704F7C62C49DB2604DACDAFABDE7A400499/2261512.png',
     type: 'Action',

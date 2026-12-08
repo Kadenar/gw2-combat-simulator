@@ -147,13 +147,10 @@ test("Angsiyah's Trust waives only Energy Meld's energy cost", () => {
     catalog: revenantCatalog
   };
 
-  // Both catalog variants keep the trait discount without a phase-handler registration.
-  for (const id of [SKILL.ENERGY_MELD, SKILL.ENERGY_MELD_ID_72058]) {
-    const skill = { id, energyCost: 10 };
-    assert.equal(effectiveRevenantEnergyCost(input, skill), 0);
-    assert.equal(effectiveRevenantEnergyCost({ ...input, traits: new Set() }, skill), 10);
-    assert.equal(effectiveRevenantEnergyCost({ ...input, specialization: 'Core' }, skill), 10);
-  }
+  const skill = { id: SKILL.ENERGY_MELD, energyCost: 10 };
+  assert.equal(effectiveRevenantEnergyCost(input, skill), 0);
+  assert.equal(effectiveRevenantEnergyCost({ ...input, traits: new Set() }, skill), 10);
+  assert.equal(effectiveRevenantEnergyCost({ ...input, specialization: 'Core' }, skill), 10);
 
   assert.equal(effectiveRevenantEnergyCost(input, { id: SKILL.CALL_OF_THE_ALLIANCE, energyCost: 10 }), 10);
 });
@@ -184,26 +181,24 @@ test("Angsiyan's Trust grants energy only after combat has begun", () => {
 });
 
 // A setup cast isolates spending from the combat-only trait refund; recovery is accounted for independently.
-test('Energy Meld spending agrees with the composed cost for both variants and trait selections', () => {
+test('Energy Meld spending agrees with the composed cost for each trait selection', () => {
+  const skillId = SKILL.ENERGY_MELD;
   for (const selectedTraitIds of [[], [TRAIT.ANGSIYANS_TRUST]]) {
     const config = { specialization: 'Vindicator', selectedTraitIds, initialEnergy: 20 };
     const catalog = revenantProfession.runtimeFor(config).catalog;
-    for (const skillId of [SKILL.ENERGY_MELD, SKILL.ENERGY_MELD_ID_72058]) {
-      const cost = effectiveRevenantEnergyCost(
-        { specialization: 'Vindicator', traits: new Set(selectedTraitIds), state: {}, time: 0, catalog },
-        catalog.skillsById.get(skillId)
-      );
-      const result = runRevenant([{ skillId }, '__combat_start'], config);
-      assert.deepEqual(result.warnings, []);
-      assert.ok(
-        Math.abs(
-          result.planningState.profession[STATE.ENERGY].value -
-            (config.initialEnergy - cost + 5 * result.rotationEndTime)
-        ) < 1e-9
-      );
-      const planning = planningFixture(revenantProfession, { ...config, initialEnergy: 0 });
-      assert.equal(planning.availability[skillId].ready, cost === 0);
-    }
+    const cost = effectiveRevenantEnergyCost(
+      { specialization: 'Vindicator', traits: new Set(selectedTraitIds), state: {}, time: 0, catalog },
+      catalog.skillsById.get(skillId)
+    );
+    const result = runRevenant([{ skillId }, '__combat_start'], config);
+    assert.deepEqual(result.warnings, []);
+    assert.ok(
+      Math.abs(
+        result.planningState.profession[STATE.ENERGY].value - (config.initialEnergy - cost + 5 * result.rotationEndTime)
+      ) < 1e-9
+    );
+    const planning = planningFixture(revenantProfession, { ...config, initialEnergy: 0 });
+    assert.equal(planning.availability[skillId].ready, cost === 0);
   }
 });
 

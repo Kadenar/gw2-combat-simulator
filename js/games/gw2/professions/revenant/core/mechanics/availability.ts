@@ -8,6 +8,8 @@ import { revenantEnergyAvailability } from '#gw2/professions/revenant/core/mecha
 import { revenantUpkeepAvailability } from '#gw2/professions/revenant/core/mechanics/upkeep.js';
 import { demonAvailability } from '#gw2/professions/revenant/core/skills/legends/demon.js';
 import { imperialGuardAvailability } from '#gw2/professions/revenant/core/skills/weapons/greatsword.js';
+import { REVENANT_SKILL_IDS as ID } from '#gw2/professions/revenant/data/ids.js';
+import type { RevenantSkill } from '#gw2/professions/revenant/types.js';
 
 /** Weapon-specific reasons take precedence over generic closed or open flip windows. */
 function revenantWeaponAvailability(
@@ -32,7 +34,17 @@ function revenantWeaponAvailability(
 }
 
 /** Preserve denial precedence and let a legal legend swap bypass upkeep and Energy gates. */
-export function revenantAvailability(runtime: MechanicQueriesOf<RevenantRuntime>, skill: Skill): AvailabilityResult {
+export function revenantAvailability(
+  runtime: MechanicQueriesOf<RevenantRuntime>,
+  skill: RevenantSkill
+): AvailabilityResult {
+  // Build-only replacements cannot be admitted by live Energy or legend readiness.
+  const config = runtime.config;
+  const specialization = config.specialization ?? 'Core';
+
+  if (skill.id === ID.ANCIENT_ECHO && specialization !== 'Core')
+    return denySkillCast(skill, 'revenant.core-profession-input', 'the specialization replaces this profession skill.');
+
   return (
     demonAvailability(runtime, skill) ??
     revenantWeaponAvailability(runtime, skill) ??

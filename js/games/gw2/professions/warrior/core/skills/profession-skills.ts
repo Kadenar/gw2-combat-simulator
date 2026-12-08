@@ -18,7 +18,6 @@ export const WARRIOR_PROFESSION_SKILLS_SKILL_MECHANICS: Readonly<Record<number, 
     type: 'Profession',
     slot: 'Profession_1',
 
-    requiredMainHand: 'Axe',
     // Movement classification drives completed Brave Stride rewards.
     movementSkill: true,
     // Declare the burst weapon so axe critical traits apply to this strike.
@@ -113,7 +112,6 @@ export const WARRIOR_PROFESSION_SKILLS_SKILL_MECHANICS: Readonly<Record<number, 
     type: 'Profession',
     slot: 'Profession_1',
 
-    requiredMainHand: 'Hammer',
     // Movement classification drives completed Brave Stride rewards.
     movementSkill: true,
     skillWeapon: WEAPON.HAMMER,
@@ -145,7 +143,6 @@ export const WARRIOR_PROFESSION_SKILLS_SKILL_MECHANICS: Readonly<Record<number, 
     type: 'Profession',
     slot: 'Profession_1',
 
-    requiredMainHand: 'Rifle',
     skillWeapon: WEAPON.RIFLE,
     // Kill Shot lands before its measured animation ends; tier scaling preserves this packet.
     cooldown: 8,
@@ -203,7 +200,6 @@ export const WARRIOR_PROFESSION_SKILLS_SKILL_MECHANICS: Readonly<Record<number, 
     type: 'Profession',
     slot: 'Profession_1',
 
-    requiredMainHand: 'Mace',
     // The burst's daze and damage share the observed impact before the animation ends.
     skillWeapon: WEAPON.MACE,
     cooldown: 8,
@@ -306,7 +302,6 @@ export const WARRIOR_PROFESSION_SKILLS_SKILL_MECHANICS: Readonly<Record<number, 
     type: 'Profession',
     slot: 'Profession_1',
 
-    requiredMainHand: 'Dagger',
     // Movement classification drives completed Brave Stride rewards.
     movementSkill: true,
     skillWeapon: WEAPON.DAGGER,
@@ -354,33 +349,8 @@ export const WARRIOR_PROFESSION_SKILLS_SKILL_MECHANICS: Readonly<Record<number, 
     adrenalineCost: 10,
     burst: true,
     castTimeMs: 333,
-    // Numeric variants share the canonical burst's resource and trait contract.
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 1.5,
-        hits: 1
-      },
-      {
-        type: 'boon',
-        audience: { recipients: RECIPIENT.PARTY, maximumRecipients: 5 },
-        boon: BOON.REGENERATION,
-        duration: 5,
-        stacks: 1
-      }
-    ]
-  },
-  [ID.PATH_TO_VICTORY_ID_71932]: {
-    name: 'Path to Victory',
-    icon: 'https://render.guildwars2.com/file/337928249A067249569AA70D78120D0E03257203/3256396.png',
-    type: 'Profession',
-    slot: 'Profession_1',
-
-    cooldown: 8,
-    adrenalineCost: 10,
-    burst: true,
-    castTimeMs: 333,
     skillWeapon: WEAPON.STAFF,
+    // Staff tiers change healing, which is outside combat simulation scope; strike damage stays constant.
     effects: [
       {
         type: 'strike',
@@ -393,57 +363,6 @@ export const WARRIOR_PROFESSION_SKILLS_SKILL_MECHANICS: Readonly<Record<number, 
         boon: BOON.REGENERATION,
         duration: 5,
         stacks: 1
-      }
-    ]
-  },
-  [ID.PATH_TO_VICTORY_ID_71950]: {
-    name: 'Path to Victory',
-    icon: 'https://render.guildwars2.com/file/337928249A067249569AA70D78120D0E03257203/3256396.png',
-    type: 'Profession',
-    slot: 'Profession_1',
-
-    cooldown: 8,
-    adrenalineCost: 10,
-    burst: true,
-    castTimeMs: 333,
-    // Numeric variants share the canonical burst's resource and trait contract.
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 1.5,
-        hits: 1
-      },
-      {
-        type: 'boon',
-        audience: { recipients: RECIPIENT.PARTY, maximumRecipients: 5 },
-        boon: BOON.REGENERATION,
-        duration: 5,
-        stacks: 1
-      }
-    ]
-  },
-  [ID.HARRIERS_TOSS_ID_73006]: {
-    name: "Harrier's Toss",
-    icon: 'https://render.guildwars2.com/file/FE3E5C674895F8B2F59280552A460FE310BE32A0/3379205.png',
-    type: 'Profession',
-    slot: 'Profession_1',
-
-    cooldown: 8,
-    adrenalineCost: 10,
-    burst: true,
-    castTimeMs: 333,
-    // Numeric variants share the canonical burst's resource and trait contract.
-    effects: [
-      {
-        type: 'condition',
-        condition: CONDITION.VULNERABILITY,
-        stacks: 5,
-        duration: 6
-      },
-      {
-        type: 'strike',
-        coefficient: 3.5,
-        hits: 1
       }
     ]
   },
@@ -459,41 +378,27 @@ export const WARRIOR_PROFESSION_SKILLS_SKILL_MECHANICS: Readonly<Record<number, 
     castTimeMs: 333,
     skillWeapon: WEAPON.SPEAR,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 2.5,
+      ...[2.5, 3, 3.5].map((coefficient, index) => ({
+        type: 'strike' as const,
+        name: `Tier ${index + 1}`,
+        coefficient,
         hits: 1
-      },
+      })),
       {
         type: 'condition',
         condition: CONDITION.VULNERABILITY,
         stacks: 5,
         duration: 6
       }
-    ]
-  },
-  [ID.HARRIERS_TOSS_ID_73042]: {
-    name: "Harrier's Toss",
-    icon: 'https://render.guildwars2.com/file/FE3E5C674895F8B2F59280552A460FE310BE32A0/3379205.png',
-    type: 'Profession',
-    slot: 'Profession_1',
-
-    cooldown: 8,
-    adrenalineCost: 10,
-    burst: true,
-    castTimeMs: 333,
-    // Numeric variants share the canonical burst's resource and trait contract.
-    effects: [
+    ],
+    // Select the accepted adrenaline tier without creating another input or recharge.
+    effectVariants: [
       {
-        type: 'condition',
-        condition: CONDITION.VULNERABILITY,
-        stacks: 5,
-        duration: 6
-      },
-      {
-        type: 'strike',
-        coefficient: 3,
-        hits: 1
+        when: () => true,
+        transform(_runtime, cast, effects) {
+          const tier = warriorBurstTier(warriorBurstSpend(cast)!);
+          return effects.filter((effect) => effect.type !== 'strike' || effect.name === `Tier ${tier}`);
+        }
       }
     ]
   },
@@ -504,7 +409,6 @@ export const WARRIOR_PROFESSION_SKILLS_SKILL_MECHANICS: Readonly<Record<number, 
     slot: 'Profession_1',
 
     cooldown: 8,
-    requiredMainHand: 'Sword',
     skillWeapon: WEAPON.SWORD,
     adrenalineCost: 10,
     burst: true,

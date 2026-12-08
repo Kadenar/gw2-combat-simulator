@@ -20,7 +20,7 @@ import {
 } from '#gw2/professions/warrior/core/presentation.js';
 import { WARRIOR_SKILL_IDS as ID } from '#gw2/professions/warrior/data/ids.js';
 import type { BerserkerState } from '#gw2/professions/warrior/specializations/berserker/state.js';
-import type { WarriorUiContext, WarriorUiSlice } from '#gw2/professions/warrior/types.js';
+import type { WarriorSkill, WarriorUiContext, WarriorUiSlice } from '#gw2/professions/warrior/types.js';
 
 const SKILLS = Object.freeze([ID.BERSERK]);
 const BERSERKER_EFFECT_PRESENTATIONS: readonly ProfessionEffectPresentation[] = Object.freeze([
@@ -28,6 +28,20 @@ const BERSERKER_EFFECT_PRESENTATIONS: readonly ProfessionEffectPresentation[] = 
 ]);
 
 export const berserkerUi: WarriorUiSlice = Object.freeze({
+  /** Damage previews include primal bursts even when the rotation palette is outside Berserk. */
+  skillDamageGroups: (context: ProfessionAttributePreviewContext) => [
+    {
+      id: 'primal-bursts',
+      title: 'Primal bursts',
+      skillIds: context.catalog.skills
+        .filter(
+          (skill: WarriorSkill) =>
+            skill.primalBurst &&
+            [context.build.weapons[0], context.build.alternateWeapons[0]].includes(skill.skillWeapon ?? '')
+        )
+        .map((skill) => skill.id)
+    }
+  ],
   /** Declare this module's conditional inputs without adding simulation settings. */
   previewControls(context: ProfessionAttributePreviewContext) {
     const preview = createPreviewControls(context);

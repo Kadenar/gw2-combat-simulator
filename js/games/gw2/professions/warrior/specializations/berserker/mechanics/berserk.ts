@@ -129,6 +129,15 @@ export const berserkLifecycle: RuntimeHooks<WarriorRuntimeState, WarriorSkill> =
     if (skill.primalBurst && state.berserkUntil == null)
       return { ready: false, retryAt: null, code: 'warrior.berserk', reason: 'Primal bursts require berserk mode.' };
 
+    // Berserk replaces ordinary weapon bursts until the mode expires.
+    if (skill.burst && !skill.primalBurst && skill.skillWeapon && state.berserkUntil != null)
+      return {
+        ready: false,
+        retryAt: state.berserkUntil,
+        code: 'warrior.berserk-active',
+        reason: 'Berserk replaces this weapon burst with its primal burst.'
+      };
+
     if (skill.id === ID.BERSERK && state.berserkUntil != null)
       return {
         ready: false,

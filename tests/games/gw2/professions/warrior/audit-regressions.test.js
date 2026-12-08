@@ -111,14 +111,10 @@ test('Invigorating Tempo grants capped adrenaline for each point of Motivation a
   }
 });
 
-test('all accepted Staff and Spear burst variants spend resources and grant first-hit burst traits', () => {
+test('equipped Staff and Spear bursts spend resources and grant first-hit burst traits', () => {
   for (const [skillId, primaryWeapon] of [
-    [71922, 'Staff'],
     [71932, 'Staff'],
-    [71950, 'Staff'],
-    [73006, 'Spear'],
-    [73024, 'Spear'],
-    [73042, 'Spear']
+    [73024, 'Spear']
   ]) {
     for (const [specialization, remaining] of [
       ['Core', 1],

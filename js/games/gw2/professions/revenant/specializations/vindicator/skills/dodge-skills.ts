@@ -39,6 +39,8 @@ export function scheduleLanding(runtime: RevenantRuntime, cast: RuntimeCast<Reve
 export const VINDICATOR_DODGE_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition<RevenantSkill>>> = {
   // Saint's Shield replaces dodge damage with a party alacrity application at the landing effect point.
   [ID.SAINTS_SHIELD]: {
+    // The shared dodge input schedules these landing payloads and pays the endurance cost.
+    rotationInputExcluded: true,
     name: "Saint's Shield",
     icon: 'https://render.guildwars2.com/file/42D514BF15A3F84ECECBACC7E05F95CAE03EBF6D/2491539.png',
     type: 'Action',
@@ -60,6 +62,7 @@ export const VINDICATOR_DODGE_SKILL_MECHANICS: Readonly<Record<number, SkillDefi
     ]
   },
   [ID.DEATH_DROP]: {
+    rotationInputExcluded: true,
     name: 'Death Drop',
     icon: 'https://render.guildwars2.com/file/2864D963D3FC9156E6F52FA95DD34C2DE30306BE/2491537.png',
     type: 'Action',
@@ -86,6 +89,7 @@ export const VINDICATOR_DODGE_SKILL_MECHANICS: Readonly<Record<number, SkillDefi
     ]
   },
   [ID.IMPERIAL_IMPACT]: {
+    rotationInputExcluded: true,
     name: 'Imperial Impact',
     icon: 'https://render.guildwars2.com/file/955F334FAA12550A15127A6200CB7BDE4D41BD0A/2491538.png',
     type: 'Action',

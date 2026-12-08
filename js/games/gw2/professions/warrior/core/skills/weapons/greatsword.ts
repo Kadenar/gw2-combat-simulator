@@ -177,7 +177,7 @@ export const WARRIOR_WEAPONS_GREATSWORD_SKILL_MECHANICS: Readonly<Record<number,
     movementSkill: true,
     castTimeMs: 1000,
     // Require Rush to commit before interruption can preserve its strike, keeping the remaining cast lockout.
-    interruptCommitMs: 840,
+    interruptCommitMs: 800,
     retainsCastLockoutAfterInterrupt: true,
     effects: [
       {

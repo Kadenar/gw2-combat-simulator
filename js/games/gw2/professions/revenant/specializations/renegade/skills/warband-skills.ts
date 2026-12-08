@@ -368,6 +368,7 @@ export const RENEGADE_WARBAND_SKILL_MECHANICS: Readonly<Record<number, SkillDefi
     effects: BASE_BREAKRAZOR_EFFECTS
   },
   [ID.LEGENDARY_RENEGADE_STANCE]: {
+    rotationInputExcluded: true,
     name: 'Legendary Renegade Stance',
     icon: 'https://render.guildwars2.com/file/6B3205EF5ED0802DB74BBF7F0CAE04FAA2089B74/1770592.png',
     type: 'Profession',
@@ -398,6 +399,8 @@ export const RENEGADE_WARBAND_SKILL_MECHANICS: Readonly<Record<number, SkillDefi
     ]
   },
   [ID.CALL_OF_THE_RENEGADE]: {
+    // The legend-swap trait emits this payload without a separate player input.
+    rotationInputExcluded: true,
     name: 'Call of the Renegade',
     icon: 'https://render.guildwars2.com/file/6B3205EF5ED0802DB74BBF7F0CAE04FAA2089B74/1770592.png',
     type: 'Action',

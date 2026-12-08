@@ -32,8 +32,6 @@ import { forerunnerOfDeathActive } from '#gw2/professions/revenant/specializatio
 import type { RevenantConfig, RevenantRuntimeState, RevenantSkill } from '#gw2/professions/revenant/types.js';
 import { boundedNumber } from '#kernel/core/numeric.js';
 
-const ENERGY_MELD_IDS = new Set<SkillId>([ID.ENERGY_MELD, ID.ENERGY_MELD_ID_72058]);
-
 /** Landing consumes an armed Reaver's Curse, strikes with the Forerunner window it lands in, then renews it. */
 function land(runtime: RevenantRuntime, data: unknown): void {
   const { skillId, activationId, origin } = data as { skillId: SkillId; activationId: string; origin: number };
@@ -148,7 +146,7 @@ export const vindicatorHooks: RuntimeHooks<RevenantRuntimeState, RevenantSkill> 
       scheduleLanding(runtime, cast, cast.start + VINDICATOR_AIRBORNE_MS / 1000);
   },
   onCastCommit(runtime, cast) {
-    if (ENERGY_MELD_IDS.has(cast.skill.id)) energyMeld(runtime);
+    if (cast.skill.id === ID.ENERGY_MELD) energyMeld(runtime);
 
     if (cast.skill.id === ID.SWAP_LEGENDS) runtime.fireTrigger(eliteLegendInvoked);
   },

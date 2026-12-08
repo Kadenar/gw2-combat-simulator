@@ -13,8 +13,5 @@ export function applyVindicatorEnergyCostRules(
 
 /** Cost queries need only selected traits; Energy Meld's resource grant remains with active trait behavior. */
 function energyMeldIsFree(input: RevenantEnergyCostInput, skill: RevenantSkill): boolean {
-  return (
-    (skill.id === ID.ENERGY_MELD || skill.id === ID.ENERGY_MELD_ID_72058) &&
-    hasTrait(input.traits, TRAIT.ANGSIYANS_TRUST)
-  );
+  return skill.id === ID.ENERGY_MELD && hasTrait(input.traits, TRAIT.ANGSIYANS_TRUST);
 }

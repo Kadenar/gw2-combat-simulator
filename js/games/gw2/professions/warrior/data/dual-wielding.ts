@@ -15,7 +15,7 @@ export function warriorDualWieldingActive(config: Gw2Config | undefined, activeW
   );
 }
 
-/** Capture measured commitment and packet timing on the cast-local skill, shared by replay and log reconstruction. */
+/** Select trait-specific commitment, recovery release and packet timing for replay and log reconstruction. */
 export function resolveWarriorDualWieldSkill<TSkill extends WarriorSkill>(
   skill: TSkill,
   config: Gw2Config | undefined,
@@ -37,7 +37,8 @@ export function resolveWarriorDualWieldSkill<TSkill extends WarriorSkill>(
 
   if (!warriorDualWieldingActive(config, activeWeaponSet)) return skill;
 
-  if (!offsets && skill.dualWieldInterruptCommitMs == null) return skill;
+  if (!offsets && skill.dualWieldInterruptCommitMs == null && skill.dualWieldInterruptLockoutRelease == null)
+    return skill;
 
   // Fixed recovery anchors already follow the full cast end; only explicitly measured start offsets are replaced.
   const effects = offsets
@@ -65,6 +66,9 @@ export function resolveWarriorDualWieldSkill<TSkill extends WarriorSkill>(
   return {
     ...skill,
     ...(skill.dualWieldInterruptCommitMs == null ? {} : { interruptCommitMs: skill.dualWieldInterruptCommitMs }),
+    ...(skill.dualWieldInterruptLockoutRelease == null
+      ? {}
+      : { interruptLockoutReleaseExactMs: skill.dualWieldInterruptLockoutRelease }),
     ...(offsets ? { effects } : {})
   };
 }

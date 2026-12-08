@@ -52,6 +52,7 @@ test('torch skills detonate King of Fires after a leap earns a fire aura', () =>
 test('Combustive Shot captures its adrenaline tier and scales the field lifetime', () => {
   for (const tier of [1, 2, 3]) {
     const result = simulate(['Combustive Shot'], {
+      specialization: 'Core',
       primaryWeapon: 'Longbow',
       secondaryWeapon: '',
       initialResource: tier * 10

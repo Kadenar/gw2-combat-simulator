@@ -148,7 +148,6 @@ export const BERSERKER_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition<
     slot: 'Profession_1',
 
     cooldown: 5,
-    requiredMainHand: 'Greatsword',
     skillWeapon: WEAPON.GREATSWORD,
     adrenalineCost: 10,
     burst: true,
@@ -175,7 +174,6 @@ export const BERSERKER_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition<
     slot: 'Profession_1',
 
     cooldown: 5,
-    requiredMainHand: 'Longbow',
     skillWeapon: WEAPON.LONGBOW,
     adrenalineCost: 10,
     burst: true,
@@ -441,7 +439,6 @@ export const BERSERKER_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition<
     slot: 'Profession_1',
 
     cooldown: 5,
-    requiredMainHand: 'Sword',
     skillWeapon: WEAPON.SWORD,
     adrenalineCost: 10,
     burst: true,
@@ -474,7 +471,6 @@ export const BERSERKER_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition<
     type: 'Profession',
     slot: 'Profession_1',
 
-    requiredMainHand: 'Axe',
     skillWeapon: WEAPON.AXE,
     cooldown: 0,
     adrenalineCost: 10,
@@ -502,7 +498,6 @@ export const BERSERKER_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition<
     type: 'Profession',
     slot: 'Profession_1',
 
-    requiredMainHand: 'Hammer',
     movementSkill: true,
     skillWeapon: WEAPON.HAMMER,
     cooldown: 5,
@@ -600,7 +595,6 @@ export const BERSERKER_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition<
     slot: 'Profession_1',
 
     cooldown: 5,
-    requiredMainHand: 'Spear',
     skillWeapon: WEAPON.SPEAR,
     adrenalineCost: 10,
     burst: true,

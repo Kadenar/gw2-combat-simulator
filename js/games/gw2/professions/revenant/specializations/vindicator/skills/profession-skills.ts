@@ -56,6 +56,7 @@ export const VINDICATOR_PROFESSION_SKILL_MECHANICS: Readonly<Record<string, Skil
     ]
   },
   [ID.LEGENDARY_ALLIANCE_STANCE_ID_62749]: {
+    rotationInputExcluded: true,
     name: 'Legendary Alliance Stance',
     icon: 'https://render.guildwars2.com/file/E1910F4C5C74E0B00AB262D2D3DBA3FB51BE90CA/2491626.png',
     type: 'Profession',
@@ -78,19 +79,9 @@ export const VINDICATOR_PROFESSION_SKILL_MECHANICS: Readonly<Record<string, Skil
     effects: [],
     sideEffects: energyMeldRewards
   },
-  [ID.ENERGY_MELD_ID_72058]: {
-    name: 'Energy Meld',
-    icon: 'https://render.guildwars2.com/file/CABAB825B746117F51E4F35844622D3A3862D3E4/2491610.png',
-    type: 'Profession',
-    slot: 'Profession_2',
-    cooldown: 20,
-    energyCost: 10,
-    resourceGain: 25,
-    castTimeMs: 440,
-    effects: [],
-    sideEffects: energyMeldRewards
-  },
   [ID.CALL_OF_THE_ALLIANCE]: {
+    // Song of the Mists owns this payload; the player presses the legend swap.
+    rotationInputExcluded: true,
     name: 'Call of the Alliance',
     icon: 'https://render.guildwars2.com/file/E1910F4C5C74E0B00AB262D2D3DBA3FB51BE90CA/2491626.png',
     type: 'Action',
@@ -110,6 +101,7 @@ export const VINDICATOR_PROFESSION_SKILL_MECHANICS: Readonly<Record<string, Skil
     ]
   },
   [ID.LEGENDARY_ALLIANCE_STANCE]: {
+    rotationInputExcluded: true,
     name: 'Legendary Alliance Stance',
     icon: 'https://render.guildwars2.com/file/E1910F4C5C74E0B00AB262D2D3DBA3FB51BE90CA/2491626.png',
     type: 'Profession',

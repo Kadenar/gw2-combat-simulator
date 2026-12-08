@@ -77,25 +77,20 @@ export const vindicatorTooltips = {
         'Start a Vindicator dodge and the current autoattack together. Endurance is spent at takeoff; the trait-selected landing occurs after the airborne phase.',
       facts: []
     }),
-    ...Object.fromEntries(
-      [ID.ENERGY_MELD, ID.ENERGY_MELD_ID_72058].map((id) => [
-        id,
-        skillTooltip(
-          "Restore endurance. Song of Arboreum replaces the base refund and grants vigor. Reaver's Curse empowers the next landing; Angsiyan's Trust also restores energy when used in combat.",
-          (context, skill, build) => {
-            const song = tooltipHasTrait(context, build, TRAIT.SONG_OF_ARBOREUM);
-            return [
-              song
-                ? profileFact(context, TRAIT.SONG_OF_ARBOREUM, 'resourceGain', 'Endurance restored')
-                : { name: 'Endurance restored', detail: tooltipDecimal(tooltipNumber(skill, 'resourceGain')) },
-              ...(song ? simulationEffectFacts(tooltipProfile(context, TRAIT.SONG_OF_ARBOREUM).effects).facts : []),
-              ...(tooltipHasTrait(context, build, TRAIT.ANGSIYANS_TRUST)
-                ? [profileFact(context, TRAIT.ANGSIYANS_TRUST, 'resourceGain', 'Energy gained in combat')]
-                : [])
-            ];
-          }
-        )
-      ])
+    [ID.ENERGY_MELD]: skillTooltip(
+      "Restore endurance. Song of Arboreum replaces the base refund and grants vigor. Reaver's Curse empowers the next landing; Angsiyan's Trust also restores energy when used in combat.",
+      (context, skill, build) => {
+        const song = tooltipHasTrait(context, build, TRAIT.SONG_OF_ARBOREUM);
+        return [
+          song
+            ? profileFact(context, TRAIT.SONG_OF_ARBOREUM, 'resourceGain', 'Endurance restored')
+            : { name: 'Endurance restored', detail: tooltipDecimal(tooltipNumber(skill, 'resourceGain')) },
+          ...(song ? simulationEffectFacts(tooltipProfile(context, TRAIT.SONG_OF_ARBOREUM).effects).facts : []),
+          ...(tooltipHasTrait(context, build, TRAIT.ANGSIYANS_TRUST)
+            ? [profileFact(context, TRAIT.ANGSIYANS_TRUST, 'resourceGain', 'Energy gained in combat')]
+            : [])
+        ];
+      }
     )
   },
   traits: {

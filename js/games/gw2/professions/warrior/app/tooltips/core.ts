@@ -135,11 +135,7 @@ export const warriorCoreTooltips = {
       };
     },
     [ID.PATH_TO_VICTORY]: resourceTooltip,
-    [ID.PATH_TO_VICTORY_ID_71932]: resourceTooltip,
-    [ID.PATH_TO_VICTORY_ID_71950]: resourceTooltip,
-    [ID.HARRIERS_TOSS_ID_73006]: resourceTooltip,
     [ID.HARRIERS_TOSS]: resourceTooltip,
-    [ID.HARRIERS_TOSS_ID_73042]: resourceTooltip,
     [ID.COUNTERBLOW]: skillTooltip(
       'Begin a block and unlock Tactical Blow for the original block window. Tactical Blow can be used as a manual follow-up. Incoming attacks are outside simulation scope.'
     ),

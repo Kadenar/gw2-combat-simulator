@@ -55,19 +55,20 @@ function selectedPrimaryWeapon(context: WarriorUiContext, weaponSet: 1 | 2): str
   return gw2PrimaryWeapon(context.config, weaponSet) || '';
 }
 
+/** Select the weapon's F1 for the inspected mode; Bladesworn supplies separate profession actions. */
 function weaponSetBurstSkillId(context: WarriorUiContext, weaponSet: 1 | 2): number | undefined {
-  // The specialization selects the burst form; Bladesworn uses its own profession actions.
   const specialization = uiSpecialization(context);
 
   if (specialization === 'Bladesworn') return undefined;
 
-  // Read the selected catalog so weapon ownership and burst form stay with the skill.
+  // Read weapon ownership from the selected catalog and mode from the inspected rotation point.
   const weapon = selectedPrimaryWeapon(context, weaponSet);
+  const primal = specialization === 'Berserker' && warriorUiState(context)[STATE.BERSERK_UNTIL] != null;
   const skill = context.catalog.skills.find(
     (skill: WarriorSkill) =>
       skill.burst &&
       skill.skillWeapon === weapon &&
-      (specialization === 'Berserker' ? skill.primalBurst : !skill.specialization && !skill.primalBurst)
+      (primal ? skill.primalBurst : !skill.specialization && !skill.primalBurst)
   );
   return skill == null ? undefined : Number(skill.id);
 }
@@ -130,10 +131,10 @@ export function warriorAdrenalineResourceViews(
   ];
 }
 
-/** True when the build has the Arms trait Signet Mastery selected. */
-function hasSignetMasteryTrait(context: ProfessionStateSnapshotContext): boolean {
+/** Resolve trait-gated state displays against the inspected build and patch. */
+function hasWarriorTrait(context: ProfessionStateSnapshotContext, traitId: number): boolean {
   return selectedTraits(context.balanceContext.catalog, context.build?.specializations || []).some(
-    (trait) => Number(trait.id) === TRAIT.SIGNET_MASTERY
+    (trait) => Number(trait.id) === traitId
   );
 }
 
@@ -158,7 +159,21 @@ function warriorCoreStateSnapshot(
     });
   }
 
-  if (hasSignetMasteryTrait(context)) {
+  // Martial Cadence builds show the player's actual Stability window at the cursor.
+  if (hasWarriorTrait(context, TRAIT.MARTIAL_CADENCE)) {
+    const stability = planningBuffAt(context.planningState, BOON.STABILITY);
+
+    if (stability && stability.remaining > 0) {
+      items.push({
+        id: 'warrior-stability',
+        label: 'Stability',
+        value: formatSecondsRemaining(stability.remaining),
+        title: 'Stability time remaining'
+      });
+    }
+  }
+
+  if (hasWarriorTrait(context, TRAIT.SIGNET_MASTERY)) {
     const profile = requireBalanceProfile(balance.catalog, TRAIT.SIGNET_MASTERY);
     const maximum = balanceProfileNumber(profile, 'maximumStacks');
     const bonus = balanceProfileNumber(profile, 'attributePerStack');

@@ -5,16 +5,28 @@ import { SHARED_SKILL_IDS } from '#gw2/platform/skills/shared-actions.js';
 import { profession } from '#gw2/professions/revenant/build/context.js';
 import { REVENANT_SKILL_IDS as SKILL, REVENANT_TRAIT_IDS as TRAIT } from '#gw2/professions/revenant/data/ids.js';
 import { effectiveRevenantEnergyCost } from '#gw2/professions/revenant/energy-cost.js';
+import { revenantProfession } from '#gw2/professions/revenant/profession.js';
 import { selectedTraits } from '#gw2/professions/shared/trait-data.js';
 import { PROFESSION_STATE_IDS as STATE } from '#gw2/professions/state-ids.js';
 import { withProfile, withSkill } from '#tests/helpers/catalog-overrides.js';
-import { observedRuntime } from '#tests/helpers/observed-runtime.js';
+import { observedRuntime, planningFixture } from '#tests/helpers/observed-runtime.js';
 import { runRevenant } from '#tests/helpers/revenant-simulation.js';
 
 const patchId = 'current';
 const live = profession.resolvePatch({ id: 'current' });
 const config = { specialization: 'Vindicator', patchId };
 const run = (rotation, overrides = {}) => runRevenant(rotation, { ...config, ...overrides }, { profession });
+
+test('Vindicator owns the Archemorus gate for numeric and string trait IDs', () => {
+  // Raw build representations must reach the same trait lookup and specialization denial.
+  for (const selectedTraitIds of [[], [TRAIT.FRIEND_OF_THE_LUXONS], [String(TRAIT.FRIEND_OF_THE_LUXONS)]]) {
+    const state = planningFixture(revenantProfession, { specialization: 'Vindicator', selectedTraitIds });
+    const verdict = state.availability[SKILL.ARCHEMORUS_STRIKE];
+    assert.equal(verdict.ready, selectedTraitIds.length > 0);
+
+    if (!verdict.ready) assert.equal(verdict.code, 'revenant.friend-of-the-luxons-required');
+  }
+});
 
 // Starting endurance is a fixture-only input; a non-damaging swap keeps the precombat case out of combat.
 test('Balance in Discord grants selected endurance once per swap and respects the cap', () => {

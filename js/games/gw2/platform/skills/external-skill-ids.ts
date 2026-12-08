@@ -13,10 +13,22 @@ export const GW2_SKILL_ID_ALIASES: Readonly<Record<number, number>> = Object.fre
   14520: 14506, // Combustive Shot
   14545: 14375, // Arcing Slice
   30435: 30185, // Berserk
+  // Burst log variants share one input and cooldown; accepted adrenaline selects the tier.
+  40601: 14387, // Earthshaker
+  41110: 14414, // Skull Crack
+  42707: 14375, // Arcing Slice
+  42803: 14506, // Combustive Shot
+  43566: 14353, // Eviscerate
   69297: 45252, // Breaching Strike
   69433: 45252, // Breaching Strike
   72029: 71932, // Path to Victory
+  71922: 71932, // Path to Victory
+  71950: 71932, // Path to Victory
+  72089: 71932, // Path to Victory
   72911: 73024, // Harrier's Toss
+  73006: 73024, // Harrier's Toss
+  73014: 73024, // Harrier's Toss
+  73042: 73024, // Harrier's Toss
   80252: 80203, // Bloodthirster
   80263: 80203, // Bloodthirster
 
@@ -67,6 +79,8 @@ export const GW2_SKILL_ID_ALIASES: Readonly<Record<number, number>> = Object.fre
   46474: 44946, // Manifest Sand Shade
 
   // Revenant
+  // Energy Meld log variants use one input and cooldown.
+  72058: 62757, // Energy Meld
   // Cosmic Wisdom button identities use the same skill and cooldown; form hooks supply the altered costs.
   78505: 27322, // Pain Absorption
   78587: 27505, // Banish Enchantment

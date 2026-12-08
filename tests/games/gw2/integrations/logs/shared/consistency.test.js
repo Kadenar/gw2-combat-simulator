@@ -6,10 +6,12 @@ import { reconstructEvtcRotation } from '#gw2/integrations/logs/evtc/rotation/in
 import { selectRotationPlayer } from '#gw2/integrations/logs/shared/rotation/selection.js';
 import { buildReplayTimeline } from '#gw2/integrations/logs/shared/rotation/timeline.js';
 import { SHARED_STATE_IDS as STATE } from '#gw2/platform/results/state-ids.js';
+import { runGw2Runtime } from '#gw2/platform/simulation/runtime.js';
 import { elementalistCatalog, elementalistProfession } from '#gw2/professions/elementalist/profession.js';
 import { necromancerCatalog } from '#gw2/professions/necromancer/profession.js';
 import { revenantCatalog } from '#gw2/professions/revenant/profession.js';
 import { thiefCatalog } from '#gw2/professions/thief/profession.js';
+import { warriorCatalog, warriorProfession } from '#gw2/professions/warrior/profession.js';
 import { runElementalist } from '#tests/helpers/elementalist-simulation.js';
 import { event as evtcEvent, log, EVTC_FIXTURE_PLAYER as PLAYER } from '#tests/helpers/evtc-fixture.js';
 import { defaultSimulationConfig } from '#tests/helpers/fixture-harness-core.js';
@@ -27,6 +29,142 @@ const fixtureSkill = {
   effects: []
 };
 const catalog = rotationCatalog([fixtureSkill]);
+
+test('both importers preserve burst variants as executable canonical inputs', () => {
+  // Log IDs identify tiers and Spellbreaker variants; the runtime owns resource and weapon admission.
+  for (const [rawId, canonicalId, weapon, specialization] of [
+    [71922, 71932, 'Staff', 'Core'],
+    [71950, 71932, 'Staff', 'Core'],
+    [73006, 73024, 'Spear', 'Core'],
+    [73042, 73024, 'Spear', 'Core'],
+    [40601, 14387, 'Hammer', 'Spellbreaker'],
+    [41110, 14414, 'Mace', 'Spellbreaker'],
+    [42707, 14375, 'Greatsword', 'Spellbreaker'],
+    [42803, 14506, 'Longbow', 'Spellbreaker'],
+    [43566, 14353, 'Axe', 'Spellbreaker'],
+    [72089, 71932, 'Staff', 'Spellbreaker'],
+    [73014, 73024, 'Spear', 'Spellbreaker'],
+    [14353, 14353, 'Axe', 'Berserker']
+  ]) {
+    const source = log({
+      agents: [
+        {
+          ...log().agents[0],
+          profession: 2,
+          elite: specialization === 'Spellbreaker' ? 61 : specialization === 'Berserker' ? 18 : 0
+        }
+      ],
+      skills: [{ id: rawId, name: 'Localized burst' }],
+      events: [
+        evtcEvent({ time: 1000, stateChange: 67, skillId: rawId }),
+        evtcEvent({ time: 2200, stateChange: 68, skillId: rawId, value: 1200, activation: 3 })
+      ]
+    });
+    const report = {
+      players: [
+        {
+          name: 'Fixture',
+          profession: specialization === 'Core' ? 'Warrior' : specialization,
+          rotation: [{ id: rawId, skills: [{ castTime: 1000, duration: 1200 }] }]
+        }
+      ],
+      phases: [{ start: 1000, end: 3000, name: 'Full Fight' }],
+      skillMap: { [`s${rawId}`]: { name: 'Localized burst' } }
+    };
+    for (const imported of [
+      reconstructEvtcRotation(source, warriorCatalog),
+      reconstructDpsReportRotation(report, warriorCatalog)
+    ]) {
+      assert.deepEqual(
+        imported.actions.map((action) => action.skillId),
+        [canonicalId],
+        String(rawId)
+      );
+      const config = { specialization, primaryWeapon: weapon, initialResource: 30 };
+      const replay = runGw2Runtime({
+        profession: warriorProfession.runtimeFor(config),
+        config,
+        rotation: imported.rotation
+      });
+      assert.deepEqual(replay.warnings, [], String(rawId));
+      assert.ok(
+        replay.steps.some((step) => step.skillId === canonicalId && !step.invalid),
+        String(rawId)
+      );
+    }
+  }
+});
+
+test('both importers exclude Proc records even when report metadata does not mark them automatic', () => {
+  const skills = [
+    { ...fixtureSkill, id: 999001 },
+    { ...fixtureSkill, id: 999002, type: 'Proc' }
+  ];
+  const catalog = rotationCatalog(skills);
+  const source = log({
+    skills: skills.map(({ id, name }) => ({ id, name })),
+    events: skills.flatMap(({ id }, index) => [
+      evtcEvent({ time: 1000 + index * 1000, stateChange: 67, skillId: id }),
+      evtcEvent({ time: 1400 + index * 1000, stateChange: 68, skillId: id, value: 400, activation: 3 })
+    ])
+  });
+  const report = {
+    players: [
+      {
+        name: 'Fixture',
+        profession: 'Mesmer',
+        rotation: skills.map(({ id }, index) => ({
+          id,
+          skills: [{ castTime: 1000 + index * 1000, duration: 400 }]
+        }))
+      }
+    ],
+    phases: [{ start: 1000, end: 3000, name: 'Full Fight' }],
+    skillMap: Object.fromEntries(skills.map(({ id, name }) => [`s${id}`, { name }]))
+  };
+  for (const imported of [reconstructEvtcRotation(source, catalog), reconstructDpsReportRotation(report, catalog)])
+    assert.deepEqual(
+      imported.actions.map((action) => action.skillId),
+      [999001]
+    );
+});
+
+// External Energy Meld IDs must resolve by ID in either format, including localized logs.
+test('both log importers map Energy Meld variants to one executable skill', () => {
+  for (const rawId of [62757, 72058]) {
+    const source = log({
+      agents: [{ ...log().agents[0], profession: 9, elite: 69 }],
+      skills: [{ id: rawId, name: 'Localized skill' }],
+      events: [
+        evtcEvent({ time: 1000, stateChange: 67, skillId: rawId }),
+        evtcEvent({ time: 1440, stateChange: 68, skillId: rawId, value: 440, activation: 3 })
+      ]
+    });
+    const report = {
+      players: [
+        {
+          name: 'Fixture',
+          profession: 'Vindicator',
+          rotation: [{ id: rawId, skills: [{ castTime: 1000, duration: 440 }] }]
+        }
+      ],
+      phases: [{ start: 1000, end: 3000, name: 'Full Fight' }],
+      skillMap: { [`s${rawId}`]: { name: 'Localized skill' } }
+    };
+    for (const imported of [
+      reconstructEvtcRotation(source, revenantCatalog),
+      reconstructDpsReportRotation(report, revenantCatalog)
+    ]) {
+      assert.deepEqual(
+        imported.actions.map((action) => action.skillId),
+        [62757]
+      );
+      const replay = runRevenant(imported.rotation, { specialization: 'Vindicator' });
+      assert.deepEqual(replay.warnings, []);
+      assert.ok(replay.steps.some((step) => step.skillId === 62757 && !step.invalid));
+    }
+  }
+});
 
 // Recovering takeoff before a preceding animation ends must not shift the recorded combat-entry boundary.
 test('Vindicator overlap reconstruction preserves combat entry in both log formats', () => {

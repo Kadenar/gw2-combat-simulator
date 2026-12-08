@@ -148,14 +148,12 @@ const reaversCurse = defineTrait({
   ],
   rechargeRules: [
     {
-      when: (_runtime, skill) => ENERGY_MELD_IDS.has(skill.id),
+      when: (_runtime, skill) => skill.id === ID.ENERGY_MELD,
       multiplier: { profile: TRAIT.REAVERS_CURSE, field: 'rechargeMultiplier' }
     }
   ],
   triggers: [onTriggerPoint(energyMeldCompleted, { run: armReaversCurse })]
 });
-
-const ENERGY_MELD_IDS = new Set<SkillId>([ID.ENERGY_MELD, ID.ENERGY_MELD_ID_72058]);
 
 const saintOfZuHeltzer = defineTrait({ id: TRAIT.SAINT_OF_ZU_HELTZER });
 
@@ -184,7 +182,7 @@ const songOfArboreum = defineTrait({
     {
       emit: TRAIT.SONG_OF_ARBOREUM,
       on: 'castCommit',
-      when: (_runtime, cast) => ENERGY_MELD_IDS.has(cast.skill.id),
+      when: (_runtime, cast) => cast.skill.id === ID.ENERGY_MELD,
       effects: (effect) => effect.type === 'boon' && effect.name === BOON.VIGOR,
       attribution: (_runtime, cast) => ({
         source: 'revenant',

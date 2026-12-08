@@ -68,6 +68,11 @@ export const WARRIOR_WEAPONS_AXE_SKILL_MECHANICS: Readonly<Record<number, SkillD
     // Ordinary repeatable attack; excluded from player-input metrics.
     castTimeMs: 1280,
     dualWieldCastTimeMs: 960,
+    // Each landed swing grants damage and adrenaline even when the remaining animation is cancelled.
+    interruptMode: 'per-packet',
+    // Interrupted swings retain recovery; Dual Wielding releases it only at the 920 ms cut.
+    retainsCastLockoutAfterInterrupt: true,
+    dualWieldInterruptLockoutRelease: 920,
     effects: [
       {
         type: 'strike',
@@ -185,6 +190,9 @@ export const WARRIOR_WEAPONS_AXE_SKILL_MECHANICS: Readonly<Record<number, SkillD
     dualWieldEffectOffsetsMs: { 400: 280 },
     castTimeMs: 560,
     dualWieldCastTimeMs: 400,
+    // The strike commits before recovery, using the faster impact while Dual Wielding is active.
+    interruptCommitMs: 400,
+    dualWieldInterruptCommitMs: 280,
     // Share impact timing while preserving independent payloads and declaration order.
     effects: impactEffects({ atMs: 400, timingAnchor: 'castStart', timingScale: 'fixed' }, [
       {

@@ -123,7 +123,7 @@ test('Warrior catalog normalizes authored skills and reviewed aliases', () => {
     false
   );
   assert.equal(warriorCatalog.skillsById.has(-6), false);
-  assert.equal(warriorCatalog.skillsById.get(71932).id, ID.PATH_TO_VICTORY_ID_71932);
+  assert.equal(warriorCatalog.skillsById.get(71932).id, ID.PATH_TO_VICTORY);
   assert.equal(warriorCatalog.skillsById.get(73024).id, ID.HARRIERS_TOSS);
   assert.equal(
     warriorCatalog.skills.every((skill) => !Object.hasOwn(skill, 'recharge')),
@@ -194,10 +194,11 @@ test('Warrior modules register runtime hooks without scheduler or resolver repla
 });
 
 test('Warrior F keys follow the selected primary weapons', () => {
-  const groups = (specialization, weapons, alternateWeapons) => {
+  const groups = (specialization, weapons, alternateWeapons, professionState = {}) => {
     const context = {
       catalog: warriorCatalog,
       specialization,
+      professionState,
       config: { specialization },
       build: {
         ...createWarriorBuildDefaults(),
@@ -219,7 +220,9 @@ test('Warrior F keys follow the selected primary weapons', () => {
 
   const berserker = groups('Berserker', ['Axe', 'Axe'], ['Staff', '']);
 
-  assert.deepEqual(berserker.palette, [ID.DECAPITATE, ID.RAMPART_SPLITTER, ID.BERSERK]);
+  assert.deepEqual(berserker.palette, [ID.EVISCERATE, ID.PATH_TO_VICTORY, ID.BERSERK]);
+  const activeBerserker = groups('Berserker', ['Axe', 'Axe'], ['Staff', ''], { [STATE.BERSERK_UNTIL]: 10 });
+  assert.deepEqual(activeBerserker.palette, [ID.DECAPITATE, ID.RAMPART_SPLITTER, ID.BERSERK]);
 
   const spellbreaker = groups('Spellbreaker', ['Dagger', 'Axe'], ['Hammer', '']);
 
@@ -227,7 +230,7 @@ test('Warrior F keys follow the selected primary weapons', () => {
 
   const paragon = groups('Paragon', ['Staff', ''], ['Spear', '']);
 
-  assert.deepEqual(paragon.palette, [ID.PATH_TO_VICTORY_ID_71932, ID.HARRIERS_TOSS]);
+  assert.deepEqual(paragon.palette, [ID.PATH_TO_VICTORY, ID.HARRIERS_TOSS]);
   assert.deepEqual(paragon.paletteGroups.find((group) => group.id === 'paragon-chants').skillIds, [
     ID.CHANT_OF_ACTION,
     ID.CHANT_OF_RECUPERATION,

@@ -116,10 +116,7 @@ test('combat-log catalog helpers resolve canonical actions and aliases through t
 
 test('protected variants and unreviewed IDs remain distinct', () => {
   // Phase 6 retained records either differ behaviorally or still lack an external identity relationship.
-  for (const skillId of [
-    9224, 41746, 73006, 73042, 76550, 76800, 40601, 41110, 41330, 42707, 42803, 43566, 71922, 71950, 72089, 73014, 6091,
-    6092, 45094, 16460, 71967, 76601, 76900, 77288, 72058
-  ]) {
+  for (const skillId of [9224, 41746, 76550, 76800, 41330, 6091, 6092, 45094, 16460, 71967, 76601, 76900, 77288]) {
     assert.equal(canonicalGw2SkillId(skillId), skillId);
   }
 });
