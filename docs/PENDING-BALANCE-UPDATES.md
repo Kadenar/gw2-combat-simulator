@@ -6,6 +6,15 @@ Warrior, Engineer, and Mesmer final notes and the follow-up Firebrand values.
 This tracks unresolved work and confirmations. Code remains the source of truth. All nine professions have received
 final notes. The active balance preview is retired; unresolved mechanics remain listed below.
 
+## Guardian
+
+- [ ] Condition Firebrand rotation, December 8, 2026. The page-refund fix delays tome casts enough for normal mantra
+      charges to regenerate before the recorded final charges. Rejuvenating Respite and Flame Surge availability
+      warnings are expected until an updated rotation is available. Preserve the recorded rotation and its existing
+      not-up-to-date flag in the [Guardian manifest](../data/gw2/builds/guardian/manifest.json). The
+      [Guardian preset test](../tests/games/gw2/app/benchmarks/guardian.test.js) scopes the accepted warnings to this
+      preset.
+
 ## Necromancer
 
 Current limitations are recorded in the [Core tooltips](../js/games/gw2/professions/necromancer/app/tooltips/core.ts).
