@@ -148,6 +148,8 @@ export function createGw2BuildCodec<TBuild extends Gw2CanonicalBuild>({
         targetConditions: { ...targetConditions }
       },
       infusions: normalizeInfusions(saved.infusions, defaults.infusions),
+      includeInfusions:
+        typeof saved.includeInfusions === 'boolean' ? saved.includeInfusions : defaults.includeInfusions,
       // Any value other than exactly 2 collapses to 1.
       startingWeaponSet: Number(saved.startingWeaponSet) === 2 ? 2 : 1,
       targetHealth: Math.max(0, finiteNumber(saved.targetHealth ?? defaults.targetHealth, defaults.targetHealth)),
@@ -919,6 +921,10 @@ function validateCommonBuild(
   ) {
     // Strict validation rejects conflicts; migration replaces them through normalization.
     errors.push('weaponSigils may contain only one stacking sigil across both sets.');
+  }
+
+  if (typeof candidate.includeInfusions !== 'boolean') {
+    errors.push('includeInfusions must be a boolean.');
   }
 
   if (!Array.isArray(candidate.infusions)) {

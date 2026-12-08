@@ -243,12 +243,14 @@ test('Jade Bot icon toggles its core bonus and restores the saved state', async 
   expect(await vitality()).toBe(enabledVitality);
 });
 
-// Both fixed rows remain editable and share the saved 18-infusion budget.
+// Disabled infusions retain their allocation and layout while removing bonuses until re-enabled.
 test('two infusion rows retain selections and enforce the shared infusion limit', async ({ page }) => {
   // Icon selection is an application contract independent of the external render server's availability.
   await mockGw2Icons(page);
   await page.goto('/mesmer.html#workspace', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('#loading-overlay')).toHaveClass(/hidden/);
+  const infusionToggle = page.getByRole('checkbox', { name: 'Include infusions' });
+  await expect(infusionToggle).toBeChecked();
   await expect(page.locator('.infusion-row')).toHaveCount(2);
   await expect(page.locator('.infusion-row').nth(0).locator('img')).toHaveAttribute('src', /\/511835\.png$/);
   await page.getByRole('spinbutton', { name: 'Infusion 1 count' }).fill('12');
@@ -273,6 +275,38 @@ test('two infusion rows retain selections and enforce the shared infusion limit'
   });
   await expect(page.locator('.infusion-row')).toHaveCount(2);
   await expect(page.locator('.inf-total')).toHaveText('18/18');
+  const gearBounds = await page.locator('.gear-loadout').boundingBox();
+  const consumableBounds = await page.locator('#consumable-info').boundingBox();
+  const allocation = await page.evaluate(() => window.professionApp.build.infusions);
+  await infusionToggle.uncheck();
+  await expect(infusionToggle).toBeFocused();
+  await expect(page.locator('#infusion-controls')).toBeVisible();
+  await expect(page.getByRole('spinbutton', { name: 'Infusion 1 count' })).toBeDisabled();
+  await expect(page.getByRole('spinbutton', { name: 'Infusion 1 count' })).toHaveValue(String(allocation[0].count));
+  await expect(page.getByRole('button', { name: 'Infusion 1 stat', exact: true })).toBeDisabled();
+  await expect(page.locator('.inf-total')).toHaveText('Not included');
+  expect(await page.locator('.gear-loadout').boundingBox()).toEqual(gearBounds);
+  expect(await page.locator('#consumable-info').boundingBox()).toEqual(consumableBounds);
+  expect(await page.evaluate(() => window.professionApp.build.infusions)).toEqual(allocation);
+  expect(
+    await page.evaluate(() =>
+      Object.values(window.professionApp.attributeData.attributes).every(({ infusions }) => infusions === 0)
+    )
+  ).toBe(true);
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await expect(page.locator('#loading-overlay')).toHaveClass(/hidden/);
+  await expect(infusionToggle).not.toBeChecked();
+  await expect(page.locator('#infusion-controls')).toBeVisible();
+  await expect(page.getByRole('spinbutton', { name: 'Infusion 1 count' })).toBeDisabled();
+  expect(await page.evaluate(() => window.professionApp.build.infusions)).toEqual(allocation);
+  await infusionToggle.check();
+  await expect(infusionToggle).toBeFocused();
+  await expect(page.locator('#infusion-controls')).toBeVisible();
+  await expect(page.getByRole('spinbutton', { name: 'Infusion 1 count' })).toBeEnabled();
+  await expect(page.getByRole('button', { name: 'Infusion 1 stat', exact: true })).toBeEnabled();
+  expect(await page.locator('.gear-loadout').boundingBox()).toEqual(gearBounds);
+  expect(await page.locator('#consumable-info').boundingBox()).toEqual(consumableBounds);
+  expect(await page.evaluate(() => window.professionApp.build.infusions)).toEqual(allocation);
 });
 
 test('both weapon sets keep their own stats and sigils when switching handedness', async ({ page }) => {

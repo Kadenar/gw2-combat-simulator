@@ -8,6 +8,7 @@ import {
 import { ARMOR_ICONS, EQUIPMENT_ICONS, GEAR_ICONS } from '#gw2/app/shared/equipment/icons.js';
 import { normalizeSimulationSettings } from '#gw2/app/simulation/settings.js';
 import type { ProfessionAppState } from '#gw2/app/types.js';
+import { includedInfusions } from '#gw2/platform/equipment/gear/infusions.js';
 import { RELIC_DATA } from '#gw2/platform/equipment/relics/data.js';
 import { SIGIL_DATA } from '#gw2/platform/equipment/sigils/data.js';
 import { formatSimulationDiagnostic } from '#gw2/platform/results/diagnostics.js';
@@ -115,7 +116,7 @@ export function renderOptimizerPreview(
     item('Food', build.food, EQUIPMENT_ICONS[build.food]) +
     item('Utility', build.utility, EQUIPMENT_ICONS[build.utility]);
   const infusions =
-    build.infusions
+    includedInfusions(build)
       .filter(({ count }) => count)
       .map(({ stat, count }) => item('Infusions', `${count} × ${stat}`))
       .join('') || item('Infusions', 'None');

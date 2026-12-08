@@ -21,7 +21,7 @@ import {
 } from '#gw2/platform/combat/formulas.js';
 import { FOOD_DATA } from '#gw2/platform/equipment/consumables/food.js';
 import { UTILITY_STAT_DATA } from '#gw2/platform/equipment/consumables/utilities.js';
-import { INFUSION_BONUS } from '#gw2/platform/equipment/gear/infusions.js';
+import { includedInfusions, INFUSION_BONUS } from '#gw2/platform/equipment/gear/infusions.js';
 import { GEAR_STATS } from '#gw2/platform/equipment/gear/prefixes/data.js';
 import { RUNE_DATA } from '#gw2/platform/equipment/gear/runes.js';
 import { GEAR_SLOTS } from '#gw2/platform/equipment/gear/slots.js';
@@ -341,7 +341,7 @@ export function calculateCommonAttributes(
   const food = FOOD_DATA[build.food || ''];
   addAttributes(food?.isConverted ? foodConverted : foodBuff, food?.stats);
   addAttributes(foodDurations, food?.durations);
-  for (const infusion of build.infusions || []) {
+  for (const infusion of includedInfusions(build)) {
     if (infusion?.stat && Number(infusion.count) > 0) {
       addAttribute(infusions, infusion.stat, Number(infusion.count) * INFUSION_BONUS);
     }

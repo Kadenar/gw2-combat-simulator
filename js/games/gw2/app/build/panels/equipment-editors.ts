@@ -101,7 +101,11 @@ function bindEditor(trigger: HTMLButtonElement, menu: HTMLElement, populate: () 
 
     menu.showPopover();
     positionGearPopover(menu, trigger);
+    // Equipped weapons start at stat search so typing can filter prefixes immediately.
+    const weapon = menu.querySelector<HTMLInputElement>('input[name="weapon"]:checked');
+    const search = menu.querySelector<HTMLInputElement>('.equipment-weapon-stats input[type="search"]');
     (
+      (weapon?.value && search?.checkVisibility() ? search : null) ||
       menu.querySelector<HTMLInputElement>('input[type="radio"]:checked') ||
       menu.querySelector<HTMLButtonElement>('button[data-group]') ||
       menu.querySelector<HTMLButtonElement>('button')

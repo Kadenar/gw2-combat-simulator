@@ -3,17 +3,14 @@ import { expect, test } from '@playwright/test';
 test.describe('touch equipment pickers', () => {
   test.use({ hasTouch: true, viewport: { width: 390, height: 844 } });
 
-  // Touch users can browse both choices without opening a keyboard until they tap Search.
-  test('weapon configuration waits for a search tap and preserves keyboard access', async ({ page }) => {
+  // Equipped weapons focus stat search on touch devices and preserve keyboard selection.
+  test('weapon configuration focuses search and preserves keyboard access', async ({ page }) => {
     const launcher = page.locator('.weapon-icon-trigger').first();
     const editor = page.locator('#weapon-editor-1-0');
     await launcher.tap();
     await expect(editor).toBeVisible();
-    await expect(editor.locator('input[name="weapon"]:checked')).toBeFocused();
     const search = editor.getByRole('searchbox', { name: 'Search stats' });
     await expect(search).toBeVisible();
-    await expect(search).not.toBeFocused();
-    await search.tap();
     await expect(search).toBeFocused();
     await search.fill('zzzzzz');
     await expect(editor.getByRole('status')).toHaveText('No matching choices');
@@ -47,6 +44,7 @@ test('Escape cancels the weapon editor and restores focus', async ({ page }) => 
     prefix: window.professionApp.build.gear.Weapon1
   }));
   await launcher.click();
+  await expect(editor.getByRole('searchbox', { name: 'Search stats' })).toBeFocused();
   await editor.locator('input[name="weapon"]:not(:checked)').last().check();
   const search = editor.getByRole('searchbox', { name: 'Search stats' });
   await search.fill('viper');

@@ -868,7 +868,7 @@ test('exact and fast searches rank final effective DPS and preserve health check
   }
 });
 
-test('snapshot is immutable; empty selections retain current equipment', () => {
+test('snapshot is immutable; empty prefix selections retain current prefixes', () => {
   const captured = request();
   const space = createOptimizerSpace(captured, adapter);
   assert.equal(space.rawCount, 1n);
@@ -912,7 +912,7 @@ for (const createJob of [createGroupedOptimizer, createFastOptimizer]) {
 
   // Interleave jobs with the same choices but different pinned equipment to expose accidental shared identity state.
   test(`${createJob.name} excludes only its own equipped identity from display groups`, () => {
-    const selections = { rune: ['Scholar', 'Dragonhunter'] };
+    const selections = { rune: ['Scholar', 'Dragonhunter'], locks: ['infusions'] };
     const first = createJob(request(selections, { rune: 'Scholar' }), adapter);
     const firstResult = first.evaluateRange(0n, first.space.count);
     const second = createJob(request(selections, { rune: 'Dragonhunter' }), adapter);

@@ -8,7 +8,7 @@ import type { PatchSelection } from '#gw2/integrations/patches/selection.js';
 import type { Gw2CanonicalBuild } from '#gw2/platform/builds/types.js';
 import { FOOD_NAMES } from '#gw2/platform/equipment/consumables/food.js';
 import { UTILITY_NAMES } from '#gw2/platform/equipment/consumables/utilities.js';
-import { INFUSION_STATS } from '#gw2/platform/equipment/gear/infusions.js';
+import { includedInfusions, INFUSION_STATS } from '#gw2/platform/equipment/gear/infusions.js';
 import { PREFIXES } from '#gw2/platform/equipment/gear/prefixes/catalog.js';
 import { RUNE_NAMES } from '#gw2/platform/equipment/gear/runes.js';
 import { GEAR_SLOTS } from '#gw2/platform/equipment/gear/slots.js';
@@ -83,7 +83,15 @@ export interface GearOptimizerRequest {
 
 export type OptimizerEquipment = Pick<
   Gw2CanonicalBuild,
-  'gear' | 'alternateWeaponPrefixes' | 'weaponSigils' | 'rune' | 'relic' | 'food' | 'utility' | 'infusions'
+  | 'gear'
+  | 'alternateWeaponPrefixes'
+  | 'weaponSigils'
+  | 'rune'
+  | 'relic'
+  | 'food'
+  | 'utility'
+  | 'infusions'
+  | 'includeInfusions'
 >;
 
 export interface OptimizerDimension {
@@ -384,7 +392,7 @@ export function createOptimizerSpace(request: GearOptimizerRequest, adapter: Opt
     dimensions.push({ key: `sigils${set + 1}`, choices: pairs });
   }
 
-  const currentCount = build.infusions.reduce((sum, infusion) => sum + infusion.count, 0);
+  const currentCount = includedInfusions(build).reduce((sum, infusion) => sum + infusion.count, 0);
   const count = selections.infusionCount ?? currentCount;
 
   if (!Number.isInteger(count) || count < 0 || count > 18)
@@ -398,12 +406,8 @@ export function createOptimizerSpace(request: GearOptimizerRequest, adapter: Opt
   const selectedStats = [...new Set(stats)].sort();
   let splits: Gw2CanonicalBuild['infusions'][];
 
-  if (locks.includes('infusions') || !selectedStats.length) {
-    if (!locks.includes('infusions') && count !== currentCount)
-      throw new TypeError('Select infusion stats to change the total count.');
-
-    splits = [build.infusions];
-  } else if (count === 0) splits = [[]];
+  // Empty stat selections or zero slots remove infusions from unlocked candidates.
+  if (!selectedStats.length || count === 0) splits = [[]];
   else if (selectedStats.length === 1) splits = [[{ stat: selectedStats[0], count }]];
   else
     splits = Array.from({ length: count + 1 }, (_, first) =>
@@ -413,7 +417,9 @@ export function createOptimizerSpace(request: GearOptimizerRequest, adapter: Opt
       ].filter((infusion) => infusion.count > 0)
     );
 
-  dimensions.push({ key: 'infusions', choices: splits });
+  // A locked allocation retains both its saved counts and inclusion flag without assigning a new choice.
+  if (!locks.includes('infusions')) dimensions.push({ key: 'infusions', choices: splits });
+
   return {
     request,
     weaponSets,
@@ -436,7 +442,8 @@ export function optimizerEquipment(build: Gw2CanonicalBuild): OptimizerEquipment
     relic: build.relic,
     food: build.food,
     utility: build.utility,
-    infusions: build.infusions
+    infusions: build.infusions,
+    includeInfusions: build.includeInfusions
   });
 }
 
@@ -445,8 +452,10 @@ export function assignOptimizerChoice(
   key: string,
   value: OptimizerDimension['choices'][number]
 ): void {
-  if (key === 'infusions') equipment.infusions = structuredClone(value as Gw2CanonicalBuild['infusions']);
-  else if (key.startsWith('sigils')) equipment.weaponSigils[Number(key.at(-1)) - 1] = [...(value as string[])];
+  if (key === 'infusions') {
+    equipment.infusions = structuredClone(value as Gw2CanonicalBuild['infusions']);
+    equipment.includeInfusions = equipment.infusions.some(({ count }) => count > 0);
+  } else if (key.startsWith('sigils')) equipment.weaponSigils[Number(key.at(-1)) - 1] = [...(value as string[])];
   else if (key.startsWith('Alternate')) equipment.alternateWeaponPrefixes[Number(key.at(-1)) - 1] = value as string;
   else if (['rune', 'relic', 'food', 'utility'].includes(key)) equipment[key as 'rune'] = value as string;
   else equipment.gear[key] = value as string;

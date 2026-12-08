@@ -72,6 +72,7 @@ interface CommonBuildDefaultsOptions {
 }
 
 interface CommonBuildDefaults {
+  readonly includeInfusions: boolean;
   readonly assumptions: ProfessionBuildAssumptions;
   readonly startingWeaponSet: number;
   readonly targetHealth: number;
@@ -87,6 +88,7 @@ interface CommonBuildDefaults {
  */
 export function createCommonBuildDefaults({ assumptions = {} }: CommonBuildDefaultsOptions = {}): CommonBuildDefaults {
   return {
+    includeInfusions: true,
     assumptions: createDefaultSimulationAssumptions(assumptions),
     startingWeaponSet: DEFAULT_STARTING_WEAPON_SET,
     targetHealth: DEFAULT_TARGET_HEALTH,

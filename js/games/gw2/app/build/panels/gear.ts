@@ -29,7 +29,7 @@ import { canEquipWeaponSigil, setWeaponSigil } from '#gw2/platform/equipment/sig
 import { SEVERANCE_PROC_RATE } from '#gw2/platform/equipment/sigils/severance.js';
 import { getProfessionEntry } from '#gw2/profession-registry.js';
 import { boundedInteger, clamp } from '#kernel/core/numeric.js';
-import { requiredElement, requiredSelect } from '#ui/shared/dom.js';
+import { requiredElement, requiredInput, requiredSelect } from '#ui/shared/dom.js';
 import { escapeHtml } from '#ui/shared/html.js';
 import { groupedOptionsHtml, optionHtml } from '#ui/shared/select-options.js';
 
@@ -211,7 +211,11 @@ export function renderGear(app: ProfessionAppState): void {
             ${selectRow('Relic', 'sel-relic', b.relic, groupedOptionsHtml(RELIC_GROUPS, b.relic, relicOptionLabel), (RELIC_DATA as Record<string, { icon?: string }>)[b.relic]?.icon || '')}
             ${b.relic === 'Thorns' ? `<label class="relic-stacks-control" title="Thorns stacks at the start of the simulation. Leave blank to start at 0.">Starting Thorns stacks <input id="initial-thorns-stacks" type="number" min="0" max="${THORNS_MAX_STACKS}" step="1" placeholder="0" value="${boundedInteger(b.initialThornsStacks, 0, 0, THORNS_MAX_STACKS)}"></label>` : ''}
             </section>`;
-  requiredElement('infusion-info').innerHTML = `${sectionHeading('Infusions')}
+  // Disabled controls retain their allocation and layout while the saved flag excludes their bonuses.
+  const includeInfusions = b.includeInfusions;
+  requiredElement('infusion-info').innerHTML =
+    `<label class="gear-section-heading infusion-toggle">Infusions<input id="include-infusions" type="checkbox" aria-label="Include infusions" aria-controls="infusion-controls"${includeInfusions ? ' checked' : ''}></label>
+            <fieldset id="infusion-controls" aria-label="Infusion allocation"${includeInfusions ? '' : ' disabled'}>
             ${b.infusions
               .map(
                 // Keep the full infusion kind in picker IDs so wiki links resolve independently of display labels.
@@ -228,9 +232,18 @@ export function renderGear(app: ProfessionAppState): void {
                 </div>`
               )
               .join('')}
-            <div class="gear-row infusion-total-row"><span class="gear-label">Total</span>
-                <span class="inf-total">${b.infusions.reduce((sum, infusion) => sum + infusion.count, 0)}/18</span>
+            </fieldset>
+            <div aria-live="polite">
+              <div class="gear-row infusion-total-row"><span class="gear-label">Total</span>
+                <span class="inf-total">${includeInfusions ? `${b.infusions.reduce((sum, infusion) => sum + infusion.count, 0)}/18` : 'Not included'}</span>
+              </div>
             </div>`;
+  const infusionToggle = requiredInput('include-infusions');
+  infusionToggle.addEventListener('change', () => {
+    b.includeInfusions = infusionToggle.checked;
+    app.changed();
+    requiredElement('include-infusions').focus({ preventScroll: true });
+  });
   const bindValue = (id: string, setter: (value: string) => void): void => {
     const select = requiredSelect(id);
     select.addEventListener('change', () => {

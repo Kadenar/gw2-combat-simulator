@@ -124,6 +124,8 @@ export interface Gw2Build extends Gw2BuildResources {
   jadeBotCore?: boolean;
   specializations?: unknown[];
   infusions?: Array<{ stat?: string; count?: number }>;
+  /** Controls bonuses independently of the saved infusion allocation. */
+  includeInfusions?: boolean;
 }
 
 export interface Gw2BuildSpecialization {
@@ -159,6 +161,7 @@ export interface Gw2CanonicalBuild extends Gw2Build {
   selectedSkillIds: Record<string, SkillId | null>;
   assumptions: ProfessionBuildAssumptions;
   infusions: Gw2BuildInfusion[];
+  includeInfusions: boolean;
   startingWeaponSet: number;
   targetHealth: number;
   targetStartingHealthPercent: number;

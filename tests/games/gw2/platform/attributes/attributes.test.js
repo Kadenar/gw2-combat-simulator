@@ -69,6 +69,27 @@ test('flat writ attributes feed conversions while converted utility attributes d
   assert.deepEqual(converted.commonContext.conversionPool, baseline.commonContext.conversionPool);
 });
 
+// Excluding infusions removes their contribution before conversions without mutating the saved allocation.
+test('infusion inclusion is reversible and matches an unequipped calculation', () => {
+  const build = createDefaultBuild();
+  build.infusions = [
+    { stat: 'Precision', count: 4 },
+    { stat: 'Power', count: 14 }
+  ];
+  const allocation = structuredClone(build.infusions);
+  const enabled = calculateCommonAttributes(build);
+  build.includeInfusions = false;
+  const disabled = calculateCommonAttributes(build);
+  const empty = calculateCommonAttributes({ ...build, includeInfusions: true, infusions: [] });
+  assert.deepEqual(disabled.attributes, empty.attributes);
+  assert.deepEqual(disabled.commonContext.conversionPool, empty.commonContext.conversionPool);
+  assert.equal(disabled.attributes.Precision.infusions, 0);
+  assert.ok(enabled.attributes.Precision.infusions > 0);
+  assert.deepEqual(build.infusions, allocation);
+  build.includeInfusions = true;
+  assert.deepEqual(calculateCommonAttributes(build).attributes, enabled.attributes);
+});
+
 test('build contexts calculate each requested weapon set once and detach configuration seeds', () => {
   const calculatedSets = [];
   const createBuildContext = bindBuildContext({

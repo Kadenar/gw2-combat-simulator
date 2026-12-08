@@ -40,7 +40,7 @@ import { bindCandidatePickers, candidatePicker, updatePicker } from '#gw2/app/sh
 import type { ProfessionAppState } from '#gw2/app/types.js';
 import { FOOD_NAMES } from '#gw2/platform/equipment/consumables/food.js';
 import { UTILITY_NAMES } from '#gw2/platform/equipment/consumables/utilities.js';
-import { INFUSION_STATS } from '#gw2/platform/equipment/gear/infusions.js';
+import { includedInfusions, INFUSION_STATS } from '#gw2/platform/equipment/gear/infusions.js';
 import { PREFIXES } from '#gw2/platform/equipment/gear/prefixes/catalog.js';
 import { RUNE_NAMES } from '#gw2/platform/equipment/gear/runes.js';
 import { RELIC_DATA } from '#gw2/platform/equipment/relics/data.js';
@@ -176,7 +176,7 @@ function renderResultsTable(
       .map((slot, hand) => ({ slot, set, hand }))
   );
   const infusionCount = (equipment: OptimizerEquipment, stat: string): number =>
-    equipment.infusions.reduce((sum, entry) => sum + (entry.stat === stat ? entry.count : 0), 0);
+    includedInfusions(equipment).reduce((sum, entry) => sum + (entry.stat === stat ? entry.count : 0), 0);
   const infusionStats = INFUSION_STATS.filter((stat) =>
     [equipped, ...candidates.map(({ equipment }) => equipment)].some((equipment) => infusionCount(equipment, stat))
   );
@@ -556,7 +556,13 @@ export function renderGearOptimizer(app: ProfessionAppState): void {
     const slots = optimizerSlots(build, app.adapter);
     // Seed actual choices so adding alternatives preserves the equipped options in the search.
     const prefixes = [...new Set(slots.map((slot) => slotPrefix(build, slot) || build.gear[`Weapon${slot.at(-1)}`]))];
-    const infusionStats = [...new Set(build.infusions.filter((entry) => entry.count).map((entry) => entry.stat))];
+    const infusionStats = [
+      ...new Set(
+        includedInfusions(build)
+          .filter((entry) => entry.count)
+          .map((entry) => entry.stat)
+      )
+    ];
     // Each usable weapon set gets its own row so both sigil slots sit beside the weapons they upgrade.
     const sigilRows = [build.weapons, build.alternateWeapons].map((weapons, set) =>
       !optimizerWeaponSets(build, app.adapter).includes(set)
@@ -635,9 +641,9 @@ export function renderGearOptimizer(app: ProfessionAppState): void {
         'Infusions',
         `${candidatePicker('infusionStats', 'Infusion stats', INFUSION_STATS, infusionStats, {
           limit: 2,
-          emptyLabel: 'Choose stats to change the infusion total',
+          emptyLabel: 'No infusions',
           equipped: infusionStats
-        })}<label class="optimizer-infusion-count">Total slots<input name="infusionCount" aria-label="Total infusions" type="number" min="0" max="18" step="1" value="${build.infusions.reduce((sum, entry) => sum + entry.count, 0)}"></label>`,
+        })}<label class="optimizer-infusion-count">Total slots<input name="infusionCount" aria-label="Total infusions" type="number" min="0" max="18" step="1" value="${includedInfusions(build).reduce((sum, entry) => sum + entry.count, 0)}"></label>`,
         { counter: 'infusionStats' }
       )}
       <details class="optimizer-constraints"><summary><span>Constraints</span><span class="optimizer-constraint-list" data-role="optimizer-constraints"></span></summary>

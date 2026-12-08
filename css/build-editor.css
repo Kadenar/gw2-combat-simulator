@@ -1885,6 +1885,27 @@ body[data-profession] #app {
   font-size: 15px;
 }
 
+/* Keep the allocation visible and the artwork stable when infusion bonuses are disabled. */
+#infusion-info .infusion-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 196px;
+  gap: 6px;
+  cursor: pointer;
+}
+
+#infusion-controls {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+#infusion-controls:disabled {
+  opacity: 0.5;
+}
+
 #infusion-info .infusion-row {
   display: grid;
   grid-template-columns: minmax(0, 150px) 38px;
@@ -1894,7 +1915,7 @@ body[data-profession] #app {
 
 #infusion-info .infusion-total-row {
   max-width: 196px;
-  grid-template-columns: minmax(0, 1fr) 38px;
+  grid-template-columns: minmax(0, 1fr) auto;
 }
 
 :is(#equipment-info, #consumable-info, #infusion-info) .gear-icon-row {
