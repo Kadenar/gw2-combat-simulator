@@ -246,6 +246,8 @@ test('optimizer checks potion attributes and verifies scores under the captured 
   };
   const before = buildContext(warrior, build).attributes(1).attributes;
   const limits = {
+    // Preserve saved infusions so grouped and direct scores use the same equipment.
+    locks: ['infusions'],
     minToughness: before.Toughness.final + potionBonus,
     minVitality: before.Vitality.final + potionBonus,
     minBoonDurationPercent: before['Boon Duration'].final + boonDurationBonus
@@ -284,6 +286,7 @@ test('optimizer checks potion attributes and verifies scores under the captured 
   const job = createGroupedOptimizer(request, warrior);
   const result = job.evaluateRange(0n, job.space.count);
   assert.equal(result.winners.length, 1);
+  assert.deepEqual(result.winners[0].equipment, equipment);
   verifyOptimizerScore(result.winners[0].score, optimizerScore(score));
   applyOptimizerCandidate(app, request, result.winners[0]);
   assert.deepEqual(build.assumptions, savedBuild.assumptions);
