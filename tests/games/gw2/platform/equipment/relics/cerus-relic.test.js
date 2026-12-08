@@ -26,7 +26,7 @@ const run = (rotation, config = {}) => simulateGw2({ profession, rotation, confi
 const hits = (result) =>
   result.resolvedEvents.filter((event) => event.type === 'damage' && event.sourceId === `relic.${RELIC_IDS.CERUS}`);
 
-test('Cerus ignores non-player, interrupted, precombat, and unrelated completions without consuming cooldown', () => {
+test('Cerus ignores non-player, interrupted, and unrelated completions without consuming cooldown', () => {
   const relic = createRelicRuntime('Cerus');
   const captured = captureEffectEmissions();
   const ctx = { effects: captured.effects };
@@ -35,7 +35,6 @@ test('Cerus ignores non-player, interrupted, precombat, and unrelated completion
     { actorType: 'summon' },
     { actorType: 'effect', ownerActorType: 'player' },
     { cancelled: true },
-    { precombat: true },
     { skillType: 'Utility' }
   ])
     relic.completed(ctx, { ...elite, ...overrides });
@@ -48,6 +47,35 @@ test('Cerus ignores non-player, interrupted, precombat, and unrelated completion
   assert.equal(captured.announcements.length, 1);
   relic.completed(ctx, { ...elite, at: elite.at + RELIC_DATA.Cerus.cooldown + 0.001 });
   assert.equal(captured.announcements.length, 2);
+});
+
+// Preparation starts the eye and its cooldown while Combat Start still gates target damage.
+test('Cerus activates before Combat Start and carries pending hits and cooldown into combat', () => {
+  const result = run([
+    'Elite',
+    { type: 'wait', durationMs: 2000 },
+    '__combat_start',
+    'Elite',
+    { type: 'wait', durationMs: 10000 }
+  ]);
+  assert.deepEqual(result.warnings, []);
+  const procs = result.procSteps.filter((step) => step.type === 'relic_proc');
+  assert.equal(procs.length, 1);
+  assert.ok(procs[0].start < result.combatStartTime * 1000);
+  assert.ok(hits(result).length > 0);
+  assert.ok(hits(result).every((event) => event.at >= result.combatStartTime));
+
+  // An eye that finishes during preparation must not restart when combat begins.
+  const expired = run([
+    'Elite',
+    { type: 'wait', durationMs: 10000 },
+    '__combat_start',
+    'Elite',
+    { type: 'wait', durationMs: 10000 }
+  ]);
+  assert.deepEqual(expired.warnings, []);
+  assert.equal(expired.procSteps.filter((step) => step.type === 'relic_proc').length, 1);
+  assert.deepEqual(hits(expired), []);
 });
 
 test('Cerus activates after a completed elite and keeps its own player-owned damage attribution', () => {

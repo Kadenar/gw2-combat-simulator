@@ -1,4 +1,4 @@
-/** Completed elite skills summon a player-owned attack with its own cooldown and damage attribution. */
+/** Completed elite skills summon the eye even during preparation; its cooldown and hits keep their original times. */
 import { isInternalCooldownReady } from '#gw2/platform/combat/procs/registry.js';
 import { isGw2PlayerActorEvent } from '#gw2/platform/combat/state/event-ownership.js';
 import { RELIC_DATA, RELIC_IDS } from '#gw2/platform/equipment/relics/data.js';
@@ -13,7 +13,6 @@ export const cerus = defineRelic({
     if (
       event.skillType !== 'Elite' ||
       event.cancelled ||
-      event.precombat ||
       !isGw2PlayerActorEvent(event) ||
       !isInternalCooldownReady(event.at, state.readyAt)
     )
