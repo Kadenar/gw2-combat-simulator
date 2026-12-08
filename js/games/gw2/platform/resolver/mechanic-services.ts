@@ -52,6 +52,8 @@ export interface MechanicCombatServices extends MechanicCombatQueries {
     expiry: (at: number) => number
   ): void;
   endBuffs(kind: string, at: number, select: (application: Readonly<Gw2TimedBuffApplication>) => boolean): void;
+  /** Consume one executed self intensity-boon stack; configured boon assumptions remain separate. */
+  consumeBoonStack(kind: string, at: number): boolean;
   retireCompanion(companionId: string, removedAt: number): void;
   fieldFor(skillId: SkillId, at: number | undefined): Readonly<ComboFieldEvent> | undefined;
   expireField(fieldId: string, at: number): void;
@@ -64,7 +66,7 @@ export function createMechanicCombatServices(
   runtime: Gw2ResolverRuntime,
   conditions: Pick<Gw2ConditionResolution, 'retireCompanionConditions'>,
   commands: {
-    readonly liveEffects: Pick<LiveEffects, 'reviseBuffExpiry' | 'endBuffs' | 'retireCompanion'>;
+    readonly liveEffects: Pick<LiveEffects, 'reviseBuffExpiry' | 'endBuffs' | 'consumeBoonStack' | 'retireCompanion'>;
     readonly combo: Pick<Gw2ComboController, 'expireField'>;
   }
 ): MechanicCombatServices {
@@ -101,6 +103,7 @@ export function createMechanicCombatServices(
     boonDuration: runtime.liveEffects.queries.boonDuration,
     reviseBuffExpiry: commands.liveEffects.reviseBuffExpiry,
     endBuffs: commands.liveEffects.endBuffs,
+    consumeBoonStack: commands.liveEffects.consumeBoonStack,
     retireCompanion(companionId: string, removedAt: number): void {
       // Retire condition ownership once, after the live recipient's boons and buffs are disposed.
       if (commands.liveEffects.retireCompanion(companionId, removedAt))

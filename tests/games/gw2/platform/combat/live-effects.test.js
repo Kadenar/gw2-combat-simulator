@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import { createGw2TimelineIndex } from '#gw2/platform/combat-calculation/timeline-index.js';
+import { effectStateValue } from '#gw2/platform/combat/effect-state.js';
 import { createLiveEffects } from '#gw2/platform/combat/live-effects.js';
 import { appliedEffectStacks } from '#gw2/platform/combat/query/effect-stacks.js';
 import { createGw2ComboController } from '#gw2/platform/combos/resolution.js';
@@ -78,6 +79,59 @@ test('same-time grants and extensions invalidate observations without changing e
   assert.equal(effects.queries.stacks('fury', 6.000001, 1), 0);
   effects.extend({ type: 'boon_extension', kind: 'fury', at: 6.000001, duration: 2 });
   assert.equal(effects.queries.stacks('fury', 6.000001, 1), 0);
+});
+
+// The shared command changes only one self stack and publishes the revision through existing observations.
+test('boon stack consumption preserves history and other recipients while spending the earliest expiry', () => {
+  const effects = createLiveEffects({ allies: { count: 1 } });
+  const runtime = createGw2ResolverRuntimeState({
+    config: { allies: { count: 1 } },
+    combo: createGw2ComboController(),
+    liveEffects: effects,
+    conditions: createTestConditionResolution()
+  });
+  const audience = { recipients: 'party', eligibleCompanionIds: ['pet'] };
+  effects.grant(grant('stability', { duration: 9, audience }));
+  effects.grant(grant('stability', { stacks: 2, duration: 4, audience }));
+  const policy = { kind: 'stability' };
+  const statesAt = (at) => effects.queries.effectStates('stability', at, policy, false);
+  const value = (states, recipient, at) =>
+    effectStateValue(
+      states.find((state) => state.recipient === recipient),
+      at
+    );
+  const before = statesAt(2);
+  const history = effects.queries.boonApplications('stability');
+
+  assert.equal(runtime.combat.consumeBoonStack('stability', 2), true);
+  assert.equal(value(statesAt(2), 'self', 2).count, 2);
+  assert.equal(value(statesAt(2), 'ally:1', 2).count, 3);
+  assert.equal(effects.queries.stacks('stability', 2, 25, pet('pet')), 3);
+  assert.equal(effects.queries.stacks('stability', 1, 25), 3);
+  assert.equal(value(before, 'self', 2).count, 3);
+  assert.equal(history[1].removedAt, undefined);
+
+  assert.equal(runtime.combat.consumeBoonStack('stability', 3), true);
+  assert.equal(value(statesAt(3), 'self', 3).count, 1);
+  assert.equal(value(statesAt(3), 'self', 3).expiresAt, 9);
+  assert.equal(runtime.combat.consumeBoonStack('stability', 4), true);
+  assert.equal(runtime.combat.consumeBoonStack('stability', 5), false);
+  assert.equal(effects.queries.stacks('stability', 4, 25), 0);
+});
+
+test('boon stack consumption excludes unavailable recipients and rejects duration pools', () => {
+  const effects = createLiveEffects();
+  effects.grant(grant('might', { duration: 1 }));
+  effects.grant(grant('might', { at: 5 }));
+  effects.grant(
+    grant('might', { audience: { recipients: 'summons', affectsSelf: false, eligibleCompanionIds: ['pet'] } })
+  );
+  assert.equal(effects.consumeBoonStack('might', 2), false);
+  assert.equal(effects.queries.stacks('might', 2, 25, pet('pet')), 1);
+  assert.equal(effects.consumeBoonStack('might', 5), true);
+  assert.equal(effects.queries.stacks('might', 5, 25), 0);
+  assert.throws(() => effects.consumeBoonStack('fury', 2), /intensity stack/);
+  assert.throws(() => effects.consumeBoonStack('charges', 2), /intensity stack/);
 });
 
 test('retirement disposes only the named recipient and rejects its delayed grants', () => {

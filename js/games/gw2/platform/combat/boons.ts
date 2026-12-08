@@ -1,5 +1,5 @@
 import type { Gw2Stats } from '#gw2/platform/attributes/stats.js';
-import { buffWindowActive } from '#gw2/platform/combat/buff-expiry.js';
+import { buffApplicationExpiry, buffWindowActive } from '#gw2/platform/combat/buff-expiry.js';
 import { gw2Event, gw2Time } from '#gw2/platform/combat/clock.js';
 import { gw2EffectExpiresAt, roundEffectDuration } from '#gw2/platform/combat/effect-timing.js';
 import { BOON, BOON_NAMES, RECIPIENT, type BoonId } from '#gw2/platform/constants.js';
@@ -476,6 +476,45 @@ export function* boonIntervalsFromWindows(windows: readonly BoonWindow[], start:
     const window = windows[index];
     yield { start: Math.max(start, window.start), end: Math.min(end, window.end), active: window.active };
   }
+}
+
+/** Spend one self intensity stack, preserving other recipients and history; null means no stack was available. */
+export function consumeBoonStack(
+  kind: string,
+  applications: readonly Gw2TimedBuffApplication[],
+  at: number
+): Gw2TimedBuffApplication[] | null {
+  if (!isStandardBoon(kind) || isDurationStackingBoon(kind))
+    throw new TypeError(`Cannot consume an intensity stack of ${kind}.`);
+
+  const time = gw2Time(at);
+  const selected = applications
+    .filter(
+      (application) =>
+        application.resolvedAudience.includesSelf &&
+        application.stacks > 0 &&
+        buffWindowActive(time, application.at, application.expiresAt, application.removedAt)
+    )
+    .sort((left, right) => buffApplicationExpiry(left) - buffApplicationExpiry(right))[0];
+
+  if (!selected) return null;
+
+  const others = {
+    ...selected.resolvedAudience,
+    includesSelf: false,
+    recipientCount: selected.resolvedAudience.recipientCount - 1
+  };
+  return applications.flatMap((application) =>
+    application !== selected
+      ? [application]
+      : [
+          { ...application, stacks: 1, removedAt: time, resolvedAudience: SELF },
+          ...(application.stacks > 1
+            ? [{ ...application, stacks: application.stacks - 1, resolvedAudience: SELF }]
+            : []),
+          ...(others.recipientCount > 0 ? [{ ...application, resolvedAudience: others }] : [])
+        ]
+  );
 }
 
 /** Apply extensions at their own timestamp, keeping past observations and other recipients unchanged. */

@@ -171,15 +171,16 @@ export function createCastExecution<T extends object>(
     });
     execution.castCompleted?.(runtime, completion);
 
-    if (
-      Number(cast.skill.selfStunMs) > 0 &&
-      !config.boons?.stability &&
-      query.timeline.buffStacksAt(BOON.STABILITY, runtime.time, 0, 25) === 0
-    )
-      cursor.selfStunUntil = Math.max(
-        cursor.selfStunUntil,
-        gw2Time(runtime.time + Number(cast.skill.selfStunMs) / 1000)
-      );
+    // A completed self-stun spends one Stability stack before applying a stun; cancelled casts do neither.
+    if (Number(cast.skill.selfStunMs) > 0 && !cast.cancelledBeforeCommit) {
+      const blocked = runtime.combat.consumeBoonStack(BOON.STABILITY, runtime.time);
+
+      if (!blocked && !config.boons?.stability)
+        cursor.selfStunUntil = Math.max(
+          cursor.selfStunUntil,
+          gw2Time(runtime.time + Number(cast.skill.selfStunMs) / 1000)
+        );
+    }
 
     reservations.delete(cast.id);
   }

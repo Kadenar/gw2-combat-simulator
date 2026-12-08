@@ -3,6 +3,7 @@ import {
   applyBoonExtension,
   buffApplicationStacks,
   buffMatchesAudience,
+  consumeBoonStack,
   isDurationStackingBoon,
   isStandardBoon,
   orderedDurationBoonState,
@@ -185,6 +186,15 @@ export function createLiveEffects(config: Gw2Config = {}) {
 
   return Object.freeze({
     queries,
+    /** Replace the revised history so stack queries and cached observations see the same consumption. */
+    consumeBoonStack(kind: string, at: number): boolean {
+      const applications = consumeBoonStack(kind, boons.get(kind) ?? empty, at);
+
+      if (!applications) return false;
+
+      boons.set(kind, applications);
+      return true;
+    },
     /** Accounting observes accepted recipients before the stores change; reactions run after the grant returns. */
     grant(event: SimulationEvent, observeAccepted?: (audience: ResolvedEffectAudience) => void): void {
       const accepted = cloneData({ ...event, resolvedAudience: recipients(event) });
