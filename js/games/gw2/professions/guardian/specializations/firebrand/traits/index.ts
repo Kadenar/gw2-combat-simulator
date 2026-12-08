@@ -47,7 +47,7 @@ const unrelentingCriticism = defineTrait({
 /** Quickness gates outgoing damage without contributing attributes or feeding attribute conversions. */
 const imbuedHaste = defineTrait({
   id: TRAIT.IMBUED_HASTE,
-  balance: { conditionDamageIncrease: 0.1 },
+  balance: { conditionDamageIncrease: 0.05 },
   modifierRules: [
     {
       id: 'guardian.imbued-haste',
@@ -140,7 +140,7 @@ const fervidConviction = defineTrait({
   id: TRAIT.FERVID_CONVICTION,
   balance: {
     internalCooldown: 0,
-    maximumTargets: 5,
+    maximumTargets: 3,
     // Allies receive one charge while the self grant receives two.
     allyStacks: 1,
     effects: [{ type: 'buff', name: 'ashes-of-the-just', kind: 'ashes-of-the-just', stacks: 2, duration: 10 }]

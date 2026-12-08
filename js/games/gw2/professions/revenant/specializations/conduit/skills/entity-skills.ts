@@ -165,8 +165,7 @@ export const CONDUIT_ENTITY_SKILL_MECHANICS: Readonly<Record<number, SkillDefini
         name: 'Beguiling Haze - Follow-Up',
         actorType: ACTOR.PLAYER,
         persistsAfterInterrupt: true,
-        // The November 10 live log retains this damage despite the announced 0.3 coefficient.
-        ticks: [{ atMs: 200, coefficient: 0.6 }],
+        ticks: [{ atMs: 200, coefficient: 0.3 }],
         timingAnchor: 'castStart',
         timingScale: 'fixed'
       }
@@ -316,8 +315,7 @@ export const CONDUIT_ENTITY_SKILL_MECHANICS: Readonly<Record<number, SkillDefini
         type: 'strike',
         name: 'Beguiling Haze',
         actorType: ACTOR.PLAYER,
-        // Match observed November 10 damage; the announced 1.0 coefficient is not reflected in the supplied log.
-        ticks: [{ atMs: 480, coefficient: 2.2 }],
+        ticks: [{ atMs: 480, coefficient: 1 }],
         timingAnchor: 'castStart',
         timingScale: 'fixed'
       }

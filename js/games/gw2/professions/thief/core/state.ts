@@ -59,8 +59,6 @@ export interface ThiefCoreState extends StealthState {
   alliedVenomChargeBatches: Record<string, AlliedVenomBatch[]>;
   activeThievesGuild: ThievesGuildState | null;
   activationClaims: ActivationClaims;
-  /** Track when another strike can consume Deadly Ambition for the active cast. */
-  deadlyAmbitionOpportunity: { id: string; skillId: SkillId; firstEligibleAt: number } | null;
 
   /** The pending Infiltrator's Signet pulse instant; earlier queued pulses retire themselves. */
   infiltratorsSignetPassive: PeriodicTaskState;
@@ -112,7 +110,6 @@ export function createThiefCoreState(
     alliedVenomChargeBatches: {},
     activeThievesGuild: null,
     activationClaims: {},
-    deadlyAmbitionOpportunity: null,
 
     infiltratorsSignetPassive: createPeriodicTaskState(),
     strikeBrokeStealthAt: null,

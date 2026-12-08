@@ -161,30 +161,30 @@
         "build": "data/gw2/builds/revenant/b-power-vindicator-greatsword-energy.json",
         "rotation": "data/gw2/rotations/revenant/r-power-vindicator-greatsword-bench.json",
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/revenant/power-vindicator-greatsword-sword-sword",
-        "benchmarkDps": 43309,
+        "benchmarkDps": 41883,
         "upToDate": false,
         "benchmarkApm": 67,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 57156, "phase": 57156 },
-          "80-60": { "cumulative": 43620, "phase": 35205 },
-          "60-40": { "cumulative": 43062, "phase": 42008 },
-          "40-20": { "cumulative": 42798, "phase": 42013 },
-          "20-0": { "cumulative": 43309, "phase": 45603 }
+          "100-80": { "cumulative": 54730, "phase": 54730 },
+          "80-60": { "cumulative": 42970, "phase": 35375 },
+          "60-40": { "cumulative": 41263, "phase": 38032 },
+          "40-20": { "cumulative": 40035, "phase": 36729 },
+          "20-0": { "cumulative": 41883, "phase": 54326 }
         }
       },
       {
         "label": "Power (Greatsword - Sword/Sword - Hydro)",
         "build": "data/gw2/builds/revenant/b-power-vindicator-greatsword-hydro.json",
         "rotation": "data/gw2/rotations/revenant/r-power-vindicator-greatsword-hydro-bench.json",
-        "benchmarkDps": 45711,
+        "benchmarkDps": 44168,
         "upToDate": true,
         "benchmarkApm": 71.2,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 59139, "phase": 59139 },
-          "80-60": { "cumulative": 47514, "phase": 39670 },
-          "60-40": { "cumulative": 44684, "phase": 40170 },
-          "40-20": { "cumulative": 45248, "phase": 47182 },
-          "20-0": { "cumulative": 45711, "phase": 47714 }
+          "100-80": { "cumulative": 57934, "phase": 57934 },
+          "80-60": { "cumulative": 44406, "phase": 35958 },
+          "60-40": { "cumulative": 42952, "phase": 40293 },
+          "40-20": { "cumulative": 43607, "phase": 45702 },
+          "20-0": { "cumulative": 44168, "phase": 47147 }
         }
       }
     ]
@@ -197,15 +197,15 @@
         "build": "data/gw2/builds/revenant/b-power-conduit.json",
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/revenant/power-conduit-greatsword-sword-sword",
         "rotation": "data/gw2/rotations/revenant/r-power-conduit-bench.json",
-        "benchmarkDps": 44101,
+        "benchmarkDps": 42215,
         "upToDate": true,
         "benchmarkApm": 80.1,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 50132, "phase": 50132 },
-          "80-60": { "cumulative": 43017, "phase": 37620 },
-          "60-40": { "cumulative": 42536, "phase": 41604 },
-          "40-20": { "cumulative": 42941, "phase": 44195 },
-          "20-0": { "cumulative": 44101, "phase": 49193 }
+          "100-80": { "cumulative": 49700, "phase": 49700 },
+          "80-60": { "cumulative": 42489, "phase": 37094 },
+          "60-40": { "cumulative": 41140, "phase": 38714 },
+          "40-20": { "cumulative": 41401, "phase": 42247 },
+          "20-0": { "cumulative": 42215, "phase": 46598 }
         }
       },
       {
@@ -213,15 +213,15 @@
         "build": "data/gw2/builds/revenant/b-power-conduit-greatsword-scepter-sword.json",
         "rotation": "data/gw2/rotations/revenant/r-power-conduit-greatsword-scepter-sword-bench.json",
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/revenant/power-conduit-greatsword-scepter-sword",
-        "benchmarkDps": 43872,
+        "benchmarkDps": 41869,
         "upToDate": true,
         "benchmarkApm": 89,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 49031, "phase": 49031 },
-          "80-60": { "cumulative": 43186, "phase": 38210 },
-          "60-40": { "cumulative": 43545, "phase": 44275 },
-          "40-20": { "cumulative": 43625, "phase": 43869 },
-          "20-0": { "cumulative": 43872, "phase": 44890 }
+          "100-80": { "cumulative": 46675, "phase": 46675 },
+          "80-60": { "cumulative": 41367, "phase": 36995 },
+          "60-40": { "cumulative": 41174, "phase": 40796 },
+          "40-20": { "cumulative": 41523, "phase": 42621 },
+          "20-0": { "cumulative": 41869, "phase": 43556 }
         }
       },
       {
@@ -229,15 +229,15 @@
         "build": "data/gw2/builds/revenant/b-power-conduit-staff-sword-sword.json",
         "rotation": "data/gw2/rotations/revenant/r-power-conduit-staff-sword-sword-bench.json",
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/revenant/power-conduit-staff-sword-sword",
-        "benchmarkDps": 43961,
+        "benchmarkDps": 42258,
         "upToDate": true,
         "benchmarkApm": 66.7,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 47423, "phase": 47423 },
-          "80-60": { "cumulative": 43606, "phase": 40383 },
-          "60-40": { "cumulative": 42440, "phase": 40349 },
-          "40-20": { "cumulative": 43341, "phase": 46543 },
-          "20-0": { "cumulative": 43961, "phase": 46636 }
+          "100-80": { "cumulative": 45056, "phase": 45056 },
+          "80-60": { "cumulative": 42021, "phase": 39307 },
+          "60-40": { "cumulative": 41115, "phase": 39415 },
+          "40-20": { "cumulative": 41545, "phase": 42883 },
+          "20-0": { "cumulative": 42258, "phase": 46132 }
         }
       },
       {
@@ -245,15 +245,15 @@
         "build": "data/gw2/builds/revenant/b-power-quick-conduit-staff-sword-sword.json",
         "rotation": "data/gw2/rotations/revenant/r-power-quick-conduit-staff-sword-sword-bench.json",
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/revenant/power-quickness-conduit-staff-sword-sword",
-        "benchmarkDps": 37725,
+        "benchmarkDps": 36643,
         "upToDate": true,
         "benchmarkApm": 58.6,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 44180, "phase": 44180 },
-          "80-60": { "cumulative": 37567, "phase": 32463 },
-          "60-40": { "cumulative": 36981, "phase": 35862 },
-          "40-20": { "cumulative": 37453, "phase": 38962 },
-          "20-0": { "cumulative": 37725, "phase": 38845 }
+          "100-80": { "cumulative": 42349, "phase": 42349 },
+          "80-60": { "cumulative": 36246, "phase": 31652 },
+          "60-40": { "cumulative": 35736, "phase": 34754 },
+          "40-20": { "cumulative": 36407, "phase": 38574 },
+          "20-0": { "cumulative": 36643, "phase": 37729 }
         }
       },
       {

@@ -1139,25 +1139,6 @@ test('Vindicator dodge traits apply current endurance and damage behavior', () =
   assertFlooredDamageMultiplier(dodges[1].damage, dodges[2].damage, 2);
   assert.equal(dodges[2].coefficient, dodges[0].coefficient);
   assert.equal(result.planningState.profession[STATE.REAVERS_CURSE_UNTIL], 0);
-  assert.equal(
-    revenantModifiers.modifyStrikeDamage(
-      {
-        config: {
-          specialization: 'Vindicator',
-          selectedTraitIds: [TRAIT.FEROCIOUS_AGGRESSION, TRAIT.FORERUNNER_OF_DEATH],
-          boons: { fury: true }
-        },
-        event: {
-          actorType: 'player',
-          metadata: { forerunnerOfDeathActive: true }
-        },
-        time: 1,
-        runtime: { profession: {} }
-      },
-      1
-    ),
-    1.35
-  );
   const baseline = simulate('Vindicator', ['Dodge', { type: 'cast', skillId: 62757 }], {
     ...config,
     selectedTraitIds: []

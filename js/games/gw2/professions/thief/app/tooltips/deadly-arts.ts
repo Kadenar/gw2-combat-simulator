@@ -52,8 +52,7 @@ export const thiefDeadlyArtsTooltips = {
     );
     return {
       ...poison,
-      description:
-        'Your first hit with a dual attack poisons the target. With Death Blossom or Twilight Combo, another strike can trigger the poison before the first hit lands.',
+      description: 'Your first hit with each dual attack poisons the target.',
       facts: [
         profileFact(context, trait.id, 'attributeBonuses.conditionDamage', 'Condition damage'),
         ...poison.facts,
@@ -62,7 +61,7 @@ export const thiefDeadlyArtsTooltips = {
     };
   },
   [TRAIT.EVEN_THE_ODDS]: traitTooltip('Stealing inflicts vulnerability.'),
-  // Distinguish the strike cooldown from poison on every immobilize, including the live stack-count bug.
+  // Distinguish the strike cooldown from poison on every immobilize and its Potent Poison bonus.
   [TRAIT.PANIC_STRIKE]: (balanceContext, entity) => {
     const profile = tooltipProfile(balanceContext, entity.id);
     const effects = (condition: string) =>
@@ -87,8 +86,7 @@ export const thiefDeadlyArtsTooltips = {
         },
         {
           label: 'Poison on immobilize',
-          description:
-            'Current in-game bug: Potent Poison does not grant its extra stack here. The simulator uses one poison stack per immobilize.',
+          description: 'Potent Poison adds an extra poison stack to each immobilize application.',
           facts: [
             ...effects(CONDITION.POISONED),
             {
@@ -105,7 +103,7 @@ export const thiefDeadlyArtsTooltips = {
     ['conditionalAttributeBonuses.power', 'Additional power while revealed']
   ]),
   [TRAIT.POTENT_POISON]: traitTooltip(
-    "Poison deals increased damage and lasts longer. Serpent's Touch and Deadly Ambition apply additional poison stacks. Current in-game bug: Panic Strike does not receive its extra stack.",
+    "Poison deals increased damage and lasts longer. Serpent's Touch, Deadly Ambition, and Panic Strike apply additional poison stacks.",
     [
       fromProfile(TRAIT.POTENT_POISON, 'conditionDamageMultiplier', 'Poison damage', tooltipFactorChange),
       ['conditionDurationBonus', 'Poison duration', tooltipPercent]

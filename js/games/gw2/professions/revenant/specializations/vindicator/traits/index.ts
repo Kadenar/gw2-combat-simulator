@@ -37,10 +37,11 @@ const angsiyansTrust = defineTrait({
   triggers: [onTriggerPoint(energyMeldCompleted, { run: grantAngsiyansTrustEnergy })]
 });
 
+/** Landing grants the outgoing strike bonus for its active buff window. */
 const forerunnerOfDeath = defineTrait({
   id: TRAIT.FORERUNNER_OF_DEATH,
   balance: {
-    damageIncrease: 0.25,
+    damageIncrease: 0.2,
     effects: [
       {
         name: 'forerunner-of-death',

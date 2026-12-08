@@ -57,21 +57,16 @@ test('Deadly Ambition preserves component eligibility and its ID-less identity r
   assert.equal(emitted.length, 3);
 });
 
-// Shared activation IDs do not make trait strikes native hits; older timestamps cannot consume the new cast.
-test('Death Blossom suppression checks activation, skill, source and cast start', () => {
-  for (const [fields, expected] of [
-    [{ sourceId: TRAIT.MUG }, 0],
-    [{ skillId: ID.HEARTSEEKER }, 0],
-    [{ activationId: 'foreign', skillId: ID.DOUBLE_STRIKE, sourceId: ID.DOUBLE_STRIKE }, 0],
-    [{ sourceId: TRAIT.MUG, at: 0.5 }, 1],
-    [{}, 1]
+// Only a native dual-attack hit claims its poison, even when other strikes share the activation ID.
+test('unrelated strikes leave the dual attack poison claim available', () => {
+  for (const fields of [
+    { sourceId: TRAIT.MUG },
+    { skillId: ID.HEARTSEEKER },
+    { activationId: 'foreign', skillId: ID.DOUBLE_STRIKE, sourceId: ID.DOUBLE_STRIKE },
+    { sourceId: TRAIT.MUG, at: 0.5 },
+    {}
   ]) {
     const runtime = observedRuntime(runThief([], { selectedTraitIds: [TRAIT.DEADLY_AMBITION] }));
-    runtime.profession.core.deadlyAmbitionOpportunity = {
-      id: 'blossom',
-      skillId: ID.DEATH_BLOSSOM,
-      firstEligibleAt: 1
-    };
     const emitted = [];
     const context = bindTriggerContext({
       config: runtime.config,
@@ -87,7 +82,7 @@ test('Death Blossom suppression checks activation, skill, source and cast start'
     });
     context.fireTrigger(thiefStruck, { cause: { ...hit, at: 1.5, ...fields }, details: {} });
     context.fireTrigger(thiefStruck, { cause: hit, details: {} });
-    assert.equal(emitted.length, expected);
+    assert.equal(emitted.length, 1);
   }
 });
 

@@ -61,7 +61,7 @@ export const FIREBRAND_TOME_SKILL_MECHANICS: Readonly<Record<number, SkillDefini
           type: 'condition',
           condition: CONDITION.BURNING,
           stacks: 1,
-          duration: 2.5
+          duration: 1
         },
         {
           type: 'condition',

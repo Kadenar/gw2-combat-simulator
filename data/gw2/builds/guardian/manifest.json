@@ -107,15 +107,15 @@
         "build": "data/gw2/builds/guardian/b-condi-firebrand.json",
         "rotation": "data/gw2/rotations/guardian/r-condi-firebrand-bench.json",
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/guardian/condition-firebrand-axe-torch-pistol-pistol",
-        "benchmarkDps": 48578,
-        "upToDate": true,
-        "benchmarkApm": 138.5,
+        "benchmarkDps": 30475,
+        "upToDate": false,
+        "benchmarkApm": 97.5,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 45629, "phase": 45629 },
-          "80-60": { "cumulative": 47158, "phase": 48879 },
-          "60-40": { "cumulative": 48056, "phase": 49964 },
-          "40-20": { "cumulative": 48262, "phase": 48906 },
-          "20-0": { "cumulative": 48578, "phase": 49882 }
+          "100-80": { "cumulative": 40794, "phase": 40794 },
+          "80-60": { "cumulative": 41540, "phase": 42357 },
+          "60-40": { "cumulative": 41522, "phase": 41486 },
+          "40-20": { "cumulative": 34497, "phase": 22513 },
+          "20-0": { "cumulative": 30475, "phase": 15285 }
         }
       },
       {
@@ -123,15 +123,15 @@
         "build": "data/gw2/builds/guardian/b-condi-qfb-ritualists.json",
         "rotation": "data/gw2/rotations/guardian/r-condi-qfb-ritualists-bench.json",
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/guardian/condition-quickness-firebrand-axe-torch-pistol-pistol",
-        "benchmarkDps": 37455,
-        "upToDate": true,
+        "benchmarkDps": 33631,
+        "upToDate": false,
         "benchmarkApm": 126,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 35038, "phase": 35038 },
-          "80-60": { "cumulative": 36718, "phase": 38559 },
-          "60-40": { "cumulative": 37119, "phase": 37958 },
-          "40-20": { "cumulative": 37528, "phase": 38856 },
-          "20-0": { "cumulative": 37455, "phase": 37161 }
+          "100-80": { "cumulative": 32755, "phase": 32755 },
+          "80-60": { "cumulative": 33911, "phase": 35225 },
+          "60-40": { "cumulative": 33512, "phase": 32731 },
+          "40-20": { "cumulative": 33957, "phase": 35332 },
+          "20-0": { "cumulative": 33631, "phase": 32346 }
         }
       }
     ]

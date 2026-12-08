@@ -55,9 +55,7 @@ const mantraSkills: Record<MantraSkillId, SkillDefinition> = {
       { type: 'boon', boon: BOON.AEGIS, duration: 2, audience: { recipients: RECIPIENT.PARTY } },
       { type: 'boon', boon: BOON.PROTECTION, duration: 3, audience: { recipients: RECIPIENT.PARTY } },
       { type: 'boon', boon: BOON.RESOLUTION, duration: 3, audience: { recipients: RECIPIENT.PARTY } }
-    ],
-    // Match the reported in-game extra page on Solace's final charge, before the shared refund and Revelation.
-    sideEffects: [{ on: 'castCommit', do: { type: 'resourceGrant', resource: 'tomePages', amount: 1 } }]
+    ]
   },
   [ID.MANTRA_OF_FLAME]: {
     name: 'Mantra of Flame',
@@ -94,7 +92,7 @@ const mantraSkills: Record<MantraSkillId, SkillDefinition> = {
         type: 'condition',
         condition: CONDITION.BURNING,
         stacks: 1,
-        duration: 12
+        duration: 8
       }
     ]
   },
@@ -117,7 +115,7 @@ const mantraSkills: Record<MantraSkillId, SkillDefinition> = {
         type: 'condition',
         condition: CONDITION.BURNING,
         stacks: 3,
-        duration: 12
+        duration: 8
       }
     ]
   },
@@ -265,15 +263,12 @@ const mantraSkills: Record<MantraSkillId, SkillDefinition> = {
   }
 };
 
-/** Apply the phase after skill-specific actions so Solace grants its extra page before the shared refund. */
+/** Every mantra uses the shared final-charge refund, with Revelation granting its separate bonus. */
 export const FIREBRAND_MANTRA_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition>> = Object.fromEntries(
   MANTRAS.flatMap((mantra) =>
     Object.values(mantraPhases(mantra)).map(({ skillId, type }) => {
       const skill = mantraSkills[skillId];
-      return [
-        skillId,
-        { ...skill, sideEffects: [...(skill.sideEffects ?? []), { on: 'castCommit', do: { type } }] }
-      ] as const;
+      return [skillId, { ...skill, sideEffects: [{ on: 'castCommit', do: { type } }] }] as const;
     })
   )
 );

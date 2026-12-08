@@ -1,7 +1,6 @@
 // Profile materialization owns ordinary payload fields; local handlers retain admission and delivery context.
 import { selectedSkillIdSet } from '#gw2/platform/builds/selected-skills.js';
 import { hasTrait } from '#gw2/platform/builds/selected-traits.js';
-import { gw2Time } from '#gw2/platform/combat/clock.js';
 import { MODIFIER_TARGET } from '#gw2/platform/combat/modifiers.js';
 import { skillForEvent, targetConditionCount, targetHealthBelow } from '#gw2/platform/combat/query/runtime-query.js';
 import { gw2BaseRecharge } from '#gw2/platform/combat/recharge.js';
@@ -41,7 +40,7 @@ import {
 } from '#gw2/professions/thief/core/mechanics/trigger-points.js';
 import { thiefRuntimeState } from '#gw2/professions/thief/core/state-queries.js';
 import { thiefCastCondition } from '#gw2/professions/thief/core/traits/cast-condition.js';
-import { THIEF_SKILL_IDS as ID, THIEF_TRAIT_IDS as TRAIT } from '#gw2/professions/thief/data/ids.js';
+import { THIEF_TRAIT_IDS as TRAIT } from '#gw2/professions/thief/data/ids.js';
 import type { ThiefResolverContext, ThiefResolverEvent, ThiefSkill } from '#gw2/professions/thief/types.js';
 import { claimActivation } from '#kernel/execution/activation-claims.js';
 
@@ -89,21 +88,7 @@ export const deadlyAmbition = defineTrait<ThiefSkill>({
       ]
     };
   },
-  triggers: [
-    {
-      on: 'castStart',
-      when: (_runtime, cast) => cast.skill.id === ID.DEATH_BLOSSOM || cast.skill.id === ID.TWILIGHT_COMBO,
-      run(runtime: ThiefRuntime, cast) {
-        professionCoreState(runtime.profession).deadlyAmbitionOpportunity = {
-          id: cast.id,
-          skillId: cast.skill.id,
-          // Twilight launches at 400 ms. Another strike can take the proc starting on the next tick.
-          firstEligibleAt: cast.skill.id === ID.TWILIGHT_COMBO ? gw2Time(cast.start + 0.44) : cast.start
-        };
-      }
-    },
-    onTriggerPoint(thiefStruck, { run: applyDeadlyAmbition })
-  ]
+  triggers: [onTriggerPoint(thiefStruck, { run: applyDeadlyAmbition })]
 });
 
 /** Owns Even the Odds tuning and behavior at the existing execution boundaries. */
@@ -225,8 +210,8 @@ export const panicStrike = defineTrait({
   balance: {
     threshold: 3,
     internalCooldown: 20,
-    // Match the live bug: Potent Poison currently grants no extra stack to Panic Strike.
-    playerStacks: 1,
+    // Potent Poison replaces the base application with its additional stack.
+    playerStacks: 2,
     effects: [
       {
         type: 'condition',
@@ -364,7 +349,7 @@ function applySerpentsTouch(runtime: ThiefRuntime, { cast }: StealCommitment): v
 }
 
 /**
- * The first landed strike of each dual attack applies poison, even when its cast is interrupted later. Returned
+ * The first landed strike of each dual attack applies poison independently of intervening strikes. Returned
  * projectile damage keeps its original skill label while the dual-wield recall owns this trait proc.
  */
 function applyDeadlyAmbition(context: ThiefResolverContext, { cause }: ThiefStrike): void {
@@ -375,18 +360,6 @@ function applyDeadlyAmbition(context: ThiefResolverContext, { cause }: ThiefStri
   if (event.actorType !== ACTOR.PLAYER || !(Number(event.coefficient) > 0)) return;
 
   const state = professionCoreState(context.profession);
-  const opportunity = state.deadlyAmbitionOpportunity;
-
-  // Another player strike can spend this cast's claim before its own first hit.
-  if (
-    opportunity &&
-    event.at >= opportunity.firstEligibleAt &&
-    (event.activationId !== opportunity.id ||
-      event.skillId !== opportunity.skillId ||
-      event.sourceId !== opportunity.skillId)
-  )
-    claimActivation(state.activationClaims, 'thief.deadly-ambition', opportunity.id);
-
   const skill: ThiefSkill | undefined = skillForEvent(context.helpers, event);
 
   if (!skill || event.sourceId !== skill.id) return;

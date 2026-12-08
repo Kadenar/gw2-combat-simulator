@@ -17,14 +17,14 @@ import { runGuardian } from '#tests/helpers/guardian-simulation.js';
 import { createTestLiveEffects } from '#tests/helpers/live-effects.js';
 import { observedRuntime } from '#tests/helpers/observed-runtime.js';
 
-// Only final charges refund pages; Solace grants an extra page independently of Revelation.
-test('Solace refunds two pages, other mantras refund one, and Revelation adds one independently', () => {
-  for (const [root, normal, final, baseline] of [
-    [ID.MANTRA_OF_SOLACE, ID.RESTORING_REPRIEVE, ID.REJUVENATING_RESPITE, 2],
-    [ID.MANTRA_OF_FLAME, ID.FLAME_RUSH, ID.FLAME_SURGE, 1],
-    [ID.MANTRA_OF_POTENCE, ID.POTENT_HASTE, ID.OVERWHELMING_CELERITY, 1],
-    [ID.MANTRA_OF_TRUTH, ID.ECHO_OF_TRUTH, ID.VOICE_OF_TRUTH, 1],
-    [ID.MANTRA_OF_LIBERATION, ID.PORTENT_OF_FREEDOM, ID.UNHINDERED_DELIVERY, 1]
+// Final charges share one refund; Revelation adds a separate page only when its trigger is enabled.
+test('all final mantra charges refund one page and Revelation adds one independently', () => {
+  for (const [root, normal, final] of [
+    [ID.MANTRA_OF_SOLACE, ID.RESTORING_REPRIEVE, ID.REJUVENATING_RESPITE],
+    [ID.MANTRA_OF_FLAME, ID.FLAME_RUSH, ID.FLAME_SURGE],
+    [ID.MANTRA_OF_POTENCE, ID.POTENT_HASTE, ID.OVERWHELMING_CELERITY],
+    [ID.MANTRA_OF_TRUTH, ID.ECHO_OF_TRUTH, ID.VOICE_OF_TRUTH],
+    [ID.MANTRA_OF_LIBERATION, ID.PORTENT_OF_FREEDOM, ID.UNHINDERED_DELIVERY]
   ])
     for (const selected of [false, true])
       for (const traitTriggers of [false, true])
@@ -41,7 +41,7 @@ test('Solace refunds two pages, other mantras refund one, and Revelation adds on
           );
           assert.deepEqual(result.warnings, []);
           const pages = result.planningState.profession[STATE.TOME_PAGES];
-          assert.equal(pages.value, spendFinal ? baseline + Number(selected && traitTriggers) : 0);
+          assert.equal(pages.value, spendFinal ? 1 + Number(selected && traitTriggers) : 0);
           assert.ok(!result.resolvedEvents.some((event) => event.condition === 'Slow'));
         }
 });
@@ -106,8 +106,8 @@ test('Inspired Virtue caps its damage bonus at five boon types', () => {
   }
 });
 
-// An earned refund grants independent charge pools with one shared expiration.
-test('Fervid grants two self charges and one per ally for ten seconds', () => {
+// The recipient cap includes the player; eligible allies receive independent pools with the same expiry.
+test('Fervid caps allied recipients while preserving self and ally charge ownership', () => {
   const result = runGuardian(
     [wait(100)],
     {
@@ -132,7 +132,8 @@ test('Fervid grants two self charges and one per ally for ten seconds', () => {
   const state = observedRuntime(result).profession.specialization.state;
   const [self] = state.ashes.grants;
   assert.equal(self.count, 2);
-  assert.equal(Object.keys(state.alliedAshes).length, 4);
+  const maximumTargets = guardianCatalog.balanceProfilesById.get(TRAIT.FERVID_CONVICTION).maximumTargets;
+  assert.equal(Object.keys(state.alliedAshes).length, maximumTargets - 1);
   assert.ok(self.expiresAt >= 10.01 && self.expiresAt <= 10.05);
   for (const {
     grants: [ally]

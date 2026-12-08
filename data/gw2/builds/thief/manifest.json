@@ -172,15 +172,15 @@
         "build": "data/gw2/builds/thief/b-condi-antiquary-spear.json",
         "rotation": "data/gw2/rotations/thief/r-condi-antiquary-spear-bench.json",
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/thief/condition-antiquary-spear-only",
-        "benchmarkDps": 39056,
+        "benchmarkDps": 40892,
         "upToDate": true,
         "benchmarkApm": 119.6,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 38162, "phase": 38162 },
-          "80-60": { "cumulative": 39612, "phase": 41135 },
-          "60-40": { "cumulative": 39113, "phase": 38090 },
-          "40-20": { "cumulative": 38990, "phase": 38633 },
-          "20-0": { "cumulative": 39056, "phase": 39345 }
+          "100-80": { "cumulative": 40412, "phase": 40412 },
+          "80-60": { "cumulative": 40172, "phase": 39927 },
+          "60-40": { "cumulative": 40495, "phase": 41153 },
+          "40-20": { "cumulative": 41316, "phase": 44008 },
+          "20-0": { "cumulative": 40892, "phase": 39336 }
         }
       },
       {
@@ -188,15 +188,15 @@
         "build": "data/gw2/builds/thief/b-condi-antiquary-dagger-dagger.json",
         "rotation": "data/gw2/rotations/thief/r-condi-antiquary-dagger-dagger-bench.json",
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/thief/condition-antiquary-dagger-only",
-        "benchmarkDps": 39205,
+        "benchmarkDps": 40185,
         "upToDate": true,
         "benchmarkApm": 61.8,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 38766, "phase": 38766 },
-          "80-60": { "cumulative": 39956, "phase": 41271 },
-          "60-40": { "cumulative": 39135, "phase": 37572 },
-          "40-20": { "cumulative": 39175, "phase": 39297 },
-          "20-0": { "cumulative": 39205, "phase": 39320 }
+          "100-80": { "cumulative": 40280, "phase": 40280 },
+          "80-60": { "cumulative": 41206, "phase": 42180 },
+          "60-40": { "cumulative": 40146, "phase": 38179 },
+          "40-20": { "cumulative": 40493, "phase": 41589 },
+          "20-0": { "cumulative": 40185, "phase": 38957 }
         }
       },
       {
@@ -204,15 +204,15 @@
         "build": "data/gw2/builds/thief/b-condi-antiquary-scepter-dagger.json",
         "rotation": "data/gw2/rotations/thief/r-condi-antiquary-scepter-dagger-evtc.json",
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/thief/condition-antiquary-scepter-dagger",
-        "benchmarkDps": 38941,
+        "benchmarkDps": 39532,
         "upToDate": true,
         "benchmarkApm": 64.5,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 38153, "phase": 38153 },
-          "80-60": { "cumulative": 37570, "phase": 36994 },
-          "60-40": { "cumulative": 38039, "phase": 39010 },
-          "40-20": { "cumulative": 37030, "phase": 34310 },
-          "20-0": { "cumulative": 38941, "phase": 49214 }
+          "100-80": { "cumulative": 39067, "phase": 39067 },
+          "80-60": { "cumulative": 38370, "phase": 37672 },
+          "60-40": { "cumulative": 38534, "phase": 38882 },
+          "40-20": { "cumulative": 37669, "phase": 35353 },
+          "20-0": { "cumulative": 39532, "phase": 49433 }
         }
       },
       {
@@ -220,15 +220,15 @@
         "build": "data/gw2/builds/thief/b-condi-alac-antiquary-scepter-dagger.json",
         "rotation": "data/gw2/rotations/thief/r-condi-alac-antiquary-scepter-dagger-evtc.json",
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/thief/condition-alacrity-antiquary-scepter-dagger-only",
-        "benchmarkDps": 23714,
+        "benchmarkDps": 24096,
         "upToDate": false,
         "benchmarkApm": 46.3,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 32140, "phase": 32140 },
-          "80-60": { "cumulative": 19461, "phase": 13800 },
-          "60-40": { "cumulative": 22925, "phase": 35127 },
-          "40-20": { "cumulative": 23640, "phase": 26119 },
-          "20-0": { "cumulative": 23714, "phase": 24105 }
+          "100-80": { "cumulative": 33384, "phase": 33384 },
+          "80-60": { "cumulative": 19816, "phase": 14001 },
+          "60-40": { "cumulative": 23182, "phase": 34889 },
+          "40-20": { "cumulative": 23855, "phase": 26167 },
+          "20-0": { "cumulative": 24096, "phase": 25321 }
         }
       }
     ]
@@ -241,15 +241,15 @@
         "build": "data/gw2/builds/thief/b-condi-specter-scepter-dagger.json",
         "rotation": "data/gw2/rotations/thief/r-condi-specter-scepter-dagger-bench.json",
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/thief/condition-specter-scepter-dagger-only",
-        "benchmarkDps": 36782,
+        "benchmarkDps": 37236,
         "upToDate": true,
         "benchmarkApm": 71.2,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 36957, "phase": 36957 },
-          "80-60": { "cumulative": 36931, "phase": 36905 },
-          "60-40": { "cumulative": 37132, "phase": 37553 },
-          "40-20": { "cumulative": 36942, "phase": 36355 },
-          "20-0": { "cumulative": 36782, "phase": 36142 }
+          "100-80": { "cumulative": 37401, "phase": 37401 },
+          "80-60": { "cumulative": 37057, "phase": 36698 },
+          "60-40": { "cumulative": 37366, "phase": 37997 },
+          "40-20": { "cumulative": 37278, "phase": 37023 },
+          "20-0": { "cumulative": 37236, "phase": 37065 }
         }
       },
       {
@@ -258,14 +258,14 @@
         "rotation": "data/gw2/rotations/thief/r-condi-specter-spear-bench.json",
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/thief/condition-specter-spear-only",
         "upToDate": true,
-        "benchmarkDps": 35886,
+        "benchmarkDps": 37173,
         "benchmarkApm": 111.2,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 36121, "phase": 36121 },
-          "80-60": { "cumulative": 36197, "phase": 36272 },
-          "60-40": { "cumulative": 36285, "phase": 36463 },
-          "40-20": { "cumulative": 35901, "phase": 34797 },
-          "20-0": { "cumulative": 35886, "phase": 35814 }
+          "100-80": { "cumulative": 36364, "phase": 36364 },
+          "80-60": { "cumulative": 37654, "phase": 38990 },
+          "60-40": { "cumulative": 37620, "phase": 37551 },
+          "40-20": { "cumulative": 37186, "phase": 35923 },
+          "20-0": { "cumulative": 37173, "phase": 37119 }
         }
       }
     ]
@@ -294,15 +294,15 @@
         "build": "data/gw2/builds/thief/b-condi-daredevil-dagger-dagger.json",
         "rotation": "data/gw2/rotations/thief/r-condi-daredevil-dagger-dagger-bench.json",
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/thief/condition-daredevil-dagger-only",
-        "benchmarkDps": 37840,
+        "benchmarkDps": 38428,
         "upToDate": true,
         "benchmarkApm": 63.1,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 37002, "phase": 37002 },
-          "80-60": { "cumulative": 37175, "phase": 37358 },
-          "60-40": { "cumulative": 37808, "phase": 39081 },
-          "40-20": { "cumulative": 37736, "phase": 37515 },
-          "20-0": { "cumulative": 37840, "phase": 38295 }
+          "100-80": { "cumulative": 38026, "phase": 38026 },
+          "80-60": { "cumulative": 38544, "phase": 39063 },
+          "60-40": { "cumulative": 38350, "phase": 37962 },
+          "40-20": { "cumulative": 38199, "phase": 37745 },
+          "20-0": { "cumulative": 38428, "phase": 39390 }
         }
       }
     ]
@@ -314,15 +314,15 @@
         "label": "Condition (Axe / Dagger)",
         "build": "data/gw2/builds/thief/b-condi-core-axe-dagger.json",
         "rotation": "data/gw2/rotations/thief/r-condi-core-axe-dagger-evtc.json",
-        "benchmarkDps": 37767,
+        "benchmarkDps": 38851,
         "upToDate": true,
         "benchmarkApm": 75.8,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 37075, "phase": 37075 },
-          "80-60": { "cumulative": 37195, "phase": 37322 },
-          "60-40": { "cumulative": 37255, "phase": 37376 },
-          "40-20": { "cumulative": 37629, "phase": 38765 },
-          "20-0": { "cumulative": 37767, "phase": 38483 }
+          "100-80": { "cumulative": 38589, "phase": 38589 },
+          "80-60": { "cumulative": 38927, "phase": 39282 },
+          "60-40": { "cumulative": 38885, "phase": 38804 },
+          "40-20": { "cumulative": 38584, "phase": 37663 },
+          "20-0": { "cumulative": 38851, "phase": 40011 }
         }
       }
     ]

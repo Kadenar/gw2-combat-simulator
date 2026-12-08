@@ -303,8 +303,8 @@ function stealPackets(selectedTraitIds) {
   return result.events.filter((event) => ['damage', 'condition', 'buff', 'control'].includes(event.type));
 }
 
-// Preserve the working stack bonuses while matching Panic Strike's current in-game exception.
-test("Potent Poison increases Serpent's Touch and Deadly Ambition stacks but not bugged Panic Strike", () => {
+// Potent Poison increases each eligible trait's application, including poison from immobilize.
+test("Potent Poison increases Serpent's Touch, Deadly Ambition, and Panic Strike stacks", () => {
   const serpent = stealPackets([TRAIT.SERPENTS_TOUCH, TRAIT.POTENT_POISON]);
   assert.equal(serpent.find((event) => event.sourceId === TRAIT.SERPENTS_TOUCH).stacks, 3);
 
@@ -325,19 +325,21 @@ test("Potent Poison increases Serpent's Touch and Deadly Ambition stacks but not
   );
   assert.equal(ambition.conditions.find((event) => event.sourceId === TRAIT.DEADLY_AMBITION).stacks, 2);
 
-  const panic = traitContext([TRAIT.PANIC_STRIKE, TRAIT.POTENT_POISON]);
-  panic.context.fireTrigger(thiefConditionApplied, {
-    cause: {
-      type: 'condition',
-      at: 1,
-      actorType: 'player',
-      condition: 'Immobilized',
-      skillName: 'Panic Strike'
-    }
-  });
-  const poison = panic.context.queue.dequeue();
-  assert.equal(poison.sourceId, TRAIT.PANIC_STRIKE);
-  assert.equal(poison.stacks, 1);
+  for (const potent of [false, true]) {
+    const panic = traitContext([TRAIT.PANIC_STRIKE, ...(potent ? [TRAIT.POTENT_POISON] : [])]);
+    panic.context.fireTrigger(thiefConditionApplied, {
+      cause: {
+        type: 'condition',
+        at: 1,
+        actorType: 'player',
+        condition: 'Immobilized',
+        skillName: 'Panic Strike'
+      }
+    });
+    const poison = panic.context.queue.dequeue();
+    assert.equal(poison.sourceId, TRAIT.PANIC_STRIKE);
+    assert.equal(poison.stacks, potent ? 2 : 1);
+  }
 });
 
 test('Kleptomaniac restores initiative on steal completion', () => {
@@ -472,17 +474,17 @@ test('Deadly Ambition applies once on the first hit of each dual attack', () => 
   );
 });
 
-// Foreign strikes consume only the current Blossom's opportunity; independent damage and later casts survive.
-for (const [name, fields, at, suppressed] of [
-  ['player strike before impact', {}, 1.1, true],
-  ['player strike after impact', {}, 1.9, false],
-  ['strike before cast start', {}, 0.5, false],
-  ['independent summon strike', { actorType: 'summon' }, 1.1, false],
-  ['off-target strike', { offTarget: true }, 1.1, false],
-  ['zero-coefficient packet', { coefficient: 0 }, 1.1, false],
-  ['condition damage', { type: 'condition', condition: 'Burning', stacks: 1, duration: 5 }, 0.1, false]
+// Other damage cannot consume a dual attack's poison claim before its first hit.
+for (const [name, fields, at] of [
+  ['player strike before impact', {}, 1.1],
+  ['player strike after impact', {}, 1.9],
+  ['strike before cast start', {}, 0.5],
+  ['independent summon strike', { actorType: 'summon' }, 1.1],
+  ['off-target strike', { offTarget: true }, 1.1],
+  ['zero-coefficient packet', { coefficient: 0 }, 1.1],
+  ['condition damage', { type: 'condition', condition: 'Burning', stacks: 1, duration: 5 }, 0.1]
 ]) {
-  test(`Deadly Ambition Death Blossom opportunity handles ${name}`, () => {
+  test(`Deadly Ambition survives ${name} during Death Blossom`, () => {
     for (const specialization of ['Core', 'Deadeye', 'Antiquary']) {
       const result = runThief(
         [wait(1000), 'Death Blossom', 'Death Blossom'],
@@ -502,7 +504,7 @@ for (const [name, fields, at, suppressed] of [
       assert.equal(activations.length, 2);
       assert.deepEqual(
         poison.map((event) => event.activationId),
-        (suppressed ? activations.slice(1) : activations).flatMap((id) => [id, id])
+        activations.flatMap((id) => [id, id])
       );
       assert.ok(poison.every((event) => event.condition === 'Poisoned' && event.stacks === 1));
 
@@ -515,12 +517,9 @@ for (const [name, fields, at, suppressed] of [
   });
 }
 
-// Only an intervening strike during flight can consume Twilight's proc. The next cast gets its own claim.
-test('Twilight Combo exposes Deadly Ambition during the first projectile flight', () => {
-  for (const [at, expectedProcs] of [
-    [1.2, 2],
-    [1.44, 1]
-  ]) {
+// Intervening strikes during windup or projectile flight leave each dual attack's claim available.
+test('Twilight Combo preserves Deadly Ambition through intervening strikes', () => {
+  for (const at of [1.2, 1.44]) {
     const result = runThief(
       [wait(1000), 'Twilight Combo', 'Twilight Combo'],
       {
@@ -535,10 +534,7 @@ test('Twilight Combo exposes Deadly Ambition during the first projectile flight'
       }
     );
     assert.deepEqual(result.warnings, []);
-    assert.equal(
-      result.resolvedEvents.filter((event) => event.sourceId === TRAIT.DEADLY_AMBITION).length,
-      expectedProcs
-    );
+    assert.equal(result.resolvedEvents.filter((event) => event.sourceId === TRAIT.DEADLY_AMBITION).length, 2);
   }
 });
 
