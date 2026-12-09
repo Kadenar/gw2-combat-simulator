@@ -73,14 +73,14 @@ export const THIEF_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, SkillDef
     cooldown: 24,
     castTimeMs: 920,
     // Once placed, the field keeps pulsing after the cast is interrupted.
-    interruptCommitMs: 800,
-    // Share timing defaults while preserving each packet, effect order, and local schedule.
-    effects: impactEffects({ timingAnchor: 'castEnd', timingScale: 'fixed', persistsAfterInterrupt: true }, [
+    interruptCommitMs: 720,
+    // The field starts when placement completes, before recovery ends, so its opening bleed can initiate combat.
+    effects: impactEffects({ timingAnchor: 'castStart', timingScale: 'fixed', persistsAfterInterrupt: true }, [
       {
         type: 'condition',
         // Apply one bleed on placement, then ten more at one-second intervals.
         ticks: Array.from({ length: 11 }, (_, index) => ({
-          atMs: index * 1000,
+          atMs: 720 + index * 1000,
           condition: CONDITION.BLEEDING,
           stacks: 1,
           duration: 10
@@ -89,7 +89,7 @@ export const THIEF_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, SkillDef
       {
         type: 'condition',
         ticks: Array.from({ length: 5 }, (_, index) => ({
-          atMs: index * 1000,
+          atMs: 720 + index * 1000,
           condition: CONDITION.CRIPPLED,
           stacks: 1,
           duration: 2

@@ -107,7 +107,8 @@ export const THIEF_WEAPONS_SPEAR_SKILL_MECHANICS: Readonly<Record<number, SkillD
 
     cooldown: 0,
     castTimeMs: 400,
-    effects: impactEffects({ atMs: 0, timingAnchor: 'castEnd', timingScale: 'fixed' }, [
+    // The impact precedes recovery, so its conditions and on-hit effects can affect the next proc window.
+    effects: impactEffects({ atMs: 320, timingAnchor: 'castStart', timingScale: 'fixed' }, [
       {
         type: 'strike',
         coefficient: 1,
@@ -202,7 +203,7 @@ export const THIEF_WEAPONS_SPEAR_SKILL_MECHANICS: Readonly<Record<number, SkillD
         when: (context) => fallingSpiderTargetControlled((condition) => targetConditionActive(context, condition))
       }
     ],
-    effects: impactEffects({ atMs: 0, timingAnchor: 'castEnd', timingScale: 'fixed' }, [
+    effects: impactEffects({ atMs: 560, timingAnchor: 'castStart', timingScale: 'fixed' }, [
       {
         type: 'strike',
         coefficient: 1.8,
@@ -351,10 +352,10 @@ export const THIEF_WEAPONS_SPEAR_SKILL_MECHANICS: Readonly<Record<number, SkillD
     effects: [
       {
         type: 'strike',
-        ticks: [{ atMs: 0, coefficient: 1.8 }],
+        ticks: [{ atMs: 600, coefficient: 1.8 }],
         name: 'Shattering Assault',
         actorType: ACTOR.PLAYER,
-        timingAnchor: 'castEnd',
+        timingAnchor: 'castStart',
         timingScale: 'fixed'
       }
     ],
@@ -398,7 +399,8 @@ export const THIEF_WEAPONS_SPEAR_SKILL_MECHANICS: Readonly<Record<number, SkillD
       }
     ],
     effects: [
-      ...impactEffects({ atMs: 0, timingAnchor: 'castEnd', timingScale: 'fixed' }, [
+      // The landed throw starts hit-triggered cooldowns before its recovery ends.
+      ...impactEffects({ atMs: 280, timingAnchor: 'castStart', timingScale: 'fixed' }, [
         {
           type: 'strike',
           coefficient: 0.5,
@@ -424,7 +426,10 @@ export const THIEF_WEAPONS_SPEAR_SKILL_MECHANICS: Readonly<Record<number, SkillD
       {
         type: 'control',
         actorType: ACTOR.PLAYER,
-        controlKind: CONTROL.DAZE
+        controlKind: CONTROL.DAZE,
+        atMs: 280,
+        timingAnchor: 'castStart',
+        timingScale: 'fixed'
       }
     ],
     // The skill owns this transition at successful commitment.

@@ -74,7 +74,8 @@ export const RELIC_DATA = {
   Blightbringer: {
     id: RELIC_IDS.BLIGHTBRINGER,
     category: 'Condition',
-    trigger: 'Applying Poison through six separate skill activations applies 3 extra stacks of Poison for 10s.',
+    trigger:
+      'Poison applications build up to 5 stacks. The next Poison application consumes them and applies 3 extra Poison stacks for 10s.',
     cooldown: 8,
     icon: 'https://render.guildwars2.com/file/286C60AC6FA239B0070293039091A44476A35E90/3375219.png'
   },

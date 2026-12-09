@@ -8,35 +8,45 @@ import type { Gw2RelicContext } from '#gw2/platform/equipment/relics/types.js';
 import type { SimulationEvent } from '#gw2/platform/events/events.js';
 import { advanceCounter } from '#kernel/resources/counters.js';
 
-// Combat counts distinct poison activations before triggering the payload.
-const REQUIRED_ACTIVATIONS = 6;
+// Poison pulses build five stacks; the next application releases the payload without waiting on the buildup gate.
+const REQUIRED_APPLICATIONS = 6;
 
 export const blightbringer = defineRelic({
   damagePayload: emitDamagePayload,
   createState: () => ({
     readyAt: 0,
     count: 0,
-    trackedActivations: new Set<string>()
+    stackReadyAt: 0,
+    trackedApplications: new Set<string>()
   }),
-  condition(ctx, state, application) {
-    if (application.condition !== CONDITION.POISONED || !isGw2PlayerActorEvent(application)) {
+  condition(ctx, state, application, helpers) {
+    if (
+      application.condition !== CONDITION.POISONED ||
+      !isGw2PlayerActorEvent(application) ||
+      helpers.conditionStackIndex !== 1
+    ) {
       return;
     }
 
-    // Deduplicate by activationId (or a synthesized key) so a single skill
-    // application that produces multiple poison stacks only increments the
-    // Blightbringer counter once.
-    const tracked = state.trackedActivations;
-    const key = application.activationId || `${application.skillId || application.skillName}:${application.at}`;
+    // A skill's base and bonus stacks share an application; later pulses carry a different timestamp.
+    const key = `${application.sourceId}:${application.activationId}:${application.at}`;
 
-    if (tracked?.has(key)) return;
+    if (state.trackedApplications?.has(key)) return;
 
-    tracked?.add(key);
+    state.trackedApplications?.add(key);
 
     // Poison applied during the payload cooldown cannot build progress toward the next proc.
     if (!isInternalCooldownReady(application.at, state.readyAt)) return;
 
-    const progress = advanceCounter(state.count || 0, 1, REQUIRED_ACTIVATIONS, 'cap');
+    // The buildup gate does not delay an already armed payload. Later pulses of the same cast remain eligible.
+    if ((state.count || 0) < REQUIRED_APPLICATIONS - 1) {
+      if (!isInternalCooldownReady(application.at, state.stackReadyAt)) return;
+
+      // Buildup blocks through the 240 ms tick and resumes at the next 40 ms tick.
+      state.stackReadyAt = application.at + 0.24;
+    }
+
+    const progress = advanceCounter(state.count || 0, 1, REQUIRED_APPLICATIONS, 'cap');
     state.count = progress.value;
 
     if (!progress.reached) {

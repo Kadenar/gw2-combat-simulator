@@ -281,11 +281,11 @@ function applyThrillOfTheCrime(runtime: ThiefRuntime, { cast }: StealCommitment)
   });
 }
 
-/** Initiative spent grants Lead Attacks stacks at completion, replacing the oldest at the cap. */
+/** Completion grants Lead Attacks only in combat, including an attack that initiated combat before completing. */
 function grantLeadAttacks(runtime: ThiefRuntime, { cast, initiativeCost: cost }: ThiefCastCompletion): void {
   const skill = cast.skill;
 
-  if (cost <= 0) return;
+  if (cost <= 0 || !runtime.engagement.active) return;
 
   const core = runtime.profession.core;
   const profile = requireBalanceProfile(runtime.helpers, TRAIT.LEAD_ATTACKS);

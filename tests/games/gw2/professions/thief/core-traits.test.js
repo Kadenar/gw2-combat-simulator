@@ -364,6 +364,25 @@ test('Lead Attacks records one stack per initiative spent', () => {
   assert.deepEqual(observedRuntime(result).profession.core.leadAttackExpirations, Array(3).fill(grantedAt + 10));
 });
 
+// Preparation spends initiative without granting damage stacks; an opening hit enables its own completion reward.
+test('Lead Attacks requires combat entry before the initiative-spending cast completes', () => {
+  const config = { selectedTraitIds: [TRAIT.LEAD_ATTACKS] };
+  const grants = (result) => result.events.filter((event) => event.sourceId === TRAIT.LEAD_ATTACKS);
+  const missed = runThief([{ type: 'cast', skillId: ID.HEARTSEEKER, offTarget: true }], config);
+  assert.deepEqual(missed.warnings, []);
+  assert.deepEqual(grants(missed), []);
+
+  const marked = runThief(['Heartseeker', { type: 'combat-start' }, 'Heartseeker'], config);
+  assert.deepEqual(marked.warnings, []);
+  assert.equal(grants(marked).length, 1);
+  assert.ok(grants(marked)[0].at >= marked.combatStartTime);
+
+  const opener = runThief(['Heartseeker'], config);
+  assert.deepEqual(opener.warnings, []);
+  assert.equal(grants(opener).length, 1);
+  assert.equal(grants(opener)[0].stacks, grants(marked)[0].stacks);
+});
+
 test('Lead Attacks replaces oldest stacks across and at the cap while preserving independent expiry', () => {
   // Four grants cross the cap; a fifth arrives at the cap. Both state and chart must retain the new durations.
   for (const grants of [4, 5]) {
@@ -373,7 +392,7 @@ test('Lead Attacks replaces oldest stacks across and at the cap while preserving
     ]).flat();
     // An instant four-initiative attack with a pool large enough for every grant isolates the stack cap.
     const result = runThief(
-      [...rotation, wait(14000)],
+      [{ type: 'combat-start' }, ...rotation, wait(14000)],
       { selectedTraitIds: [TRAIT.LEAD_ATTACKS, TRAIT.PREPAREDNESS], initialInitiative: 30 },
       {
         catalog: (live) =>
@@ -941,7 +960,7 @@ test('Lead Attacks boosts canonical flat life steal independently of its display
 
 // Deferred completion carries the accepted spend instead of reading a replacement catalog skill's cost.
 test('Lead Attacks receives the captured initiative cost across deferred completion', () => {
-  const result = runThief([], { selectedTraitIds: [TRAIT.LEAD_ATTACKS] });
+  const result = runThief([{ type: 'combat-start' }], { selectedTraitIds: [TRAIT.LEAD_ATTACKS] });
   const runtime = observedRuntime(result);
   let scheduled;
   const context = {

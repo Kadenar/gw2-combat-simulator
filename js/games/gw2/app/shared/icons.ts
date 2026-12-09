@@ -166,7 +166,8 @@ export const MODIFIER_EFFECT_ICONS: Readonly<Record<string, string>> = {
   Affinity: 'https://render.guildwars2.com/file/9352ED3244417304995F26CB01AE76BB7E547052/156661.png',
   Energy: 'https://render.guildwars2.com/file/9352ED3244417304995F26CB01AE76BB7E547052/156661.png',
   Endurance: 'https://render.guildwars2.com/file/9352ED3244417304995F26CB01AE76BB7E547052/156661.png',
-  Initiative: 'https://render.guildwars2.com/file/9352ED3244417304995F26CB01AE76BB7E547052/156661.png',
+  // Initiative costs and grants use the resource glyph instead of the generic book.
+  Initiative: 'https://wiki.guildwars2.com/images/e/ea/Initiative.png',
   Motivation: 'https://render.guildwars2.com/file/9352ED3244417304995F26CB01AE76BB7E547052/156661.png',
   // Artifact-use grants share the book glyph with other resource amounts.
   'Artifact uses': 'https://render.guildwars2.com/file/9352ED3244417304995F26CB01AE76BB7E547052/156661.png',

@@ -148,6 +148,30 @@ const freeActionTooltip: DescribeSimulationTooltip = skillTooltip(
   'Stand up, ending Kneel and restoring the standing rifle skills and initiative regeneration.'
 );
 
+// Keep the throw's effects separate from the damage bonus earned after a spear finisher.
+const distractingThrowTooltip: DescribeSimulationTooltip = (context, entity) => {
+  const skill = context.catalog.skillsById.get(entity.id)!;
+  const attack = simulationEffectFacts(skill.effects, '', { strikeName: skill.name });
+  return {
+    description:
+      'Throw a spear to damage, cripple, and daze your target. At the start of a spear chain or after a finisher, counts as a lead attack and unlocks follow-up attacks.',
+    facts: [],
+    factSections: [
+      { label: 'Attack effects', facts: attack.facts },
+      {
+        label: 'After a spear finisher',
+        description: 'Grants a bonus to subsequent damage from all your skills.',
+        facts: [
+          skillFact(context, skill.id, 'duration', 'Bonus duration', tooltipSeconds),
+          modifierFact(context, 'thief.distracting-throw-finisher-strike', 'amount', 'Strike damage'),
+          modifierFact(context, 'thief.distracting-throw-finisher-condition', 'amount', 'Condition damage')
+        ]
+      }
+    ],
+    incomplete: attack.incomplete
+  };
+};
+
 const spearChainTooltip: DescribeSimulationTooltip = (balanceContext, entity) => {
   const selected = balanceContext.catalog.skillsById.get(entity.id)!;
   const stage = spearChainStageForSkill(selected);
@@ -176,25 +200,6 @@ const spearChainTooltip: DescribeSimulationTooltip = (balanceContext, entity) =>
     );
   } else if (entity.id === ID.UNSUSPECTING_STRIKE)
     description += ' Applies additional bleeding against a target above the supported high-health threshold.';
-  else if (entity.id === ID.DISTRACTING_THROW) {
-    description =
-      'At the start of a spear chain, or after a finisher, this acts as a lead attack. Following a finisher also starts a strike and condition damage bonus.';
-    facts.push(
-      skillFact(balanceContext, ID.DISTRACTING_THROW, 'duration', 'Bonus duration', tooltipSeconds),
-      modifierFact(
-        balanceContext,
-        'thief.distracting-throw-finisher-strike',
-        'amount',
-        'Strike damage after a finisher'
-      ),
-      modifierFact(
-        balanceContext,
-        'thief.distracting-throw-finisher-condition',
-        'amount',
-        'Condition damage after a finisher'
-      )
-    );
-  }
 
   return { description, facts };
 };
@@ -281,10 +286,10 @@ export const thiefCoreTooltips = {
     [ID.THIEVES_GUILD]: thievesGuildTooltip,
     [ID.KNEEL]: kneelTooltip,
     [ID.FREE_ACTION]: freeActionTooltip,
+    [ID.DISTRACTING_THROW]: distractingThrowTooltip,
     ...Object.fromEntries(
       [
         ID.ENTANGLING_ASP,
-        ID.DISTRACTING_THROW,
         ID.UNSUSPECTING_STRIKE,
         ID.MANTIS_STING,
         ID.VAMPIRIC_SLASH,

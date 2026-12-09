@@ -103,7 +103,7 @@ test('adjusted skill costs follow the selected trait and revert when it is remov
     ['6s', '2', '0']
   );
   const heading = skillTooltipAttributes(skill, adjusted);
-  assert.match(heading, /data-wiki-energy="0"/);
+  assert.match(heading, /data-wiki-resource="0"/);
   assert.equal(tooltipAttribute(heading, 'recharges')[0].seconds, '6');
   assert.deepEqual(
     describe('0-0-0').facts.map((fact) => fact.detail),
@@ -115,6 +115,28 @@ function tooltipAttribute(markup, name) {
   const value = markup.match(new RegExp(`data-wiki-${name}="([^"]*)"`))?.[1];
   return value && JSON.parse(value.replaceAll('&quot;', '"'));
 }
+
+// Header costs follow the selected model without duplicating or consuming unrelated effect rows.
+test('initiative costs move to the heading and update with the selected skill model', () => {
+  const skill = { id: 'fixture', name: 'Fixture' };
+  const effect = { name: 'Fixture effect', detail: '3' };
+  const card = (cost) =>
+    skillTooltipAttributes(skill, {
+      description: '',
+      facts: [effect, ...(cost == null ? [] : [{ name: 'Initiative cost', detail: String(cost) }])]
+    });
+
+  for (const cost of [2, 5]) {
+    const markup = card(cost);
+    assert.equal(tooltipAttribute(markup, 'resource'), cost);
+    assert.match(markup, /data-wiki-resource-label="Initiative cost"/);
+    assert.deepEqual(tooltipAttribute(markup, 'effects'), [effect]);
+    assert.equal(tooltipAttribute(markup, 'recharges'), undefined);
+  }
+
+  assert.doesNotMatch(card(undefined), /data-wiki-resource=/);
+  assert.deepEqual(tooltipAttribute(card(undefined), 'effects'), [effect]);
+});
 
 test('trait headers collect trigger cooldowns and preserve their scope', () => {
   const trait = { id: 'sample', name: 'Sample' };
@@ -210,6 +232,39 @@ test('finisher facts combine attempts across skill, effect and tick declarations
     [projectile, certain, whirl].map((finisher) => chances.get(detail(finisher))),
     [3, 1, 2]
   );
+});
+
+// Packet rows and conditional bonuses stay together within each skill effect group.
+test('skill cards group strikes before conditions while preserving sections and input order', () => {
+  const effects = [
+    { type: 'strike', coefficient: 0.8 },
+    { type: 'condition', condition: 'Bleeding', duration: 3, stacks: 2 },
+    { type: 'strike', coefficient: 0.2, name: 'Fixture final hit' },
+    { type: 'condition', condition: 'Poisoned', duration: 4 }
+  ];
+  const base = simulationEffectFacts(effects).facts;
+  const bonus = { name: 'Strike damage against a fixture target', detail: '+7%' };
+  const facts = [...base, bonus];
+  const original = structuredClone(facts);
+  const model = {
+    description: '',
+    facts,
+    factSections: [{ label: 'Fixture section', facts }],
+    factTabs: [{ label: 'Fixture alternative', facts }]
+  };
+  const presentation = { traits: {}, skills: { fixture: () => model } };
+  const result = describeSimulationSkill({ catalog: {} }, { id: 'fixture', name: 'Fixture' }, presentation);
+  const expected = [base[0], base[2], bonus, base[1], base[3]].map((fact) => fact.detail);
+
+  for (const rows of [result.facts, result.factSections[0].facts, result.factTabs[0].facts])
+    assert.deepEqual(
+      rows.map((fact) => fact.detail),
+      expected
+    );
+
+  assert.equal(result.factSections[0].label, model.factSections[0].label);
+  assert.equal(result.factTabs[0].label, model.factTabs[0].label);
+  assert.deepEqual(facts, original);
 });
 
 test('effect facts group matching applications and distinguish recipients and stack counts', () => {

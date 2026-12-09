@@ -804,7 +804,19 @@ export function describeSimulationSkill(
         icon: fact.icon || tooltipFactIcon(fact.name)
       }))
   };
-  return presentation.groupSkillFacts?.(tooltip, skill, build) ?? tooltip;
+  const grouped = presentation.groupSkillFacts?.(tooltip, skill, build) ?? tooltip;
+  // Keep strike packets and their conditional bonuses together without crossing section or tab boundaries.
+  const strikesFirst = (facts: readonly TooltipFact[]) =>
+    [...facts].sort(
+      (left, right) => Number(/^Strike damage\b/i.test(right.name)) - Number(/^Strike damage\b/i.test(left.name))
+    );
+
+  return {
+    ...grouped,
+    facts: strikesFirst(grouped.facts),
+    factSections: grouped.factSections?.map((section) => ({ ...section, facts: strikesFirst(section.facts) })),
+    factTabs: grouped.factTabs?.map((tab) => ({ ...tab, facts: strikesFirst(tab.facts) }))
+  };
 }
 
 /** Every trait must have a reviewed local declaration, including traits outside simulation scope. */

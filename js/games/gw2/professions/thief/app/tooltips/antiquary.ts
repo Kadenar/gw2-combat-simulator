@@ -17,10 +17,62 @@ import {
   type DescribeSimulationTooltip,
   type ProfessionTooltips
 } from '#gw2/app/shared/simulation-tooltip.js';
-import { BOON } from '#gw2/platform/constants.js';
+import { BOON, CONDITION } from '#gw2/platform/constants.js';
 import { requireSkillAction } from '#gw2/platform/effects/actions.js';
-import { requireEffect, skillNumber } from '#gw2/platform/skills/balance-profiles.js';
+import type { SkillEffect } from '#gw2/platform/effects/types.js';
+import type { ProfessionBalanceContext } from '#gw2/platform/profession-definition/balance-context.js';
+import { balanceNumber, requireEffect, skillNumber } from '#gw2/platform/skills/balance-profiles.js';
+import type { Skill } from '#gw2/platform/skills/types.js';
 import { THIEF_SKILL_IDS as ID, THIEF_TRAIT_IDS as TRAIT } from '#gw2/professions/thief/data/ids.js';
+
+/** Project enhanced packets without changing the selected skill or applying expertise to base durations. */
+function artifactEffects(
+  effects: readonly SkillEffect[] = [],
+  strikeFactor: (effect: SkillEffect) => number = () => 1,
+  conditionFactor: (condition: string | undefined) => number = () => 1
+): SkillEffect[] {
+  return effects.map((effect) => {
+    if (effect.type === 'strike') {
+      const factor = strikeFactor(effect);
+      return {
+        ...effect,
+        name: undefined,
+        coefficient: effect.coefficient == null ? undefined : effect.coefficient * factor,
+        ticks: effect.ticks?.map((tick) => ({ ...tick, coefficient: tick.coefficient * factor }))
+      };
+    }
+
+    if (effect.type === 'condition')
+      return {
+        ...effect,
+        name: undefined,
+        packetLabel: undefined,
+        duration: effect.duration == null ? undefined : effect.duration * conditionFactor(effect.condition),
+        ticks: effect.ticks?.map((tick) => ({
+          ...tick,
+          duration: tick.duration * conditionFactor(tick.condition)
+        }))
+      };
+
+    return { ...effect, name: undefined };
+  });
+}
+
+/** Each tab reads the same selected lifetime as the artifact's charge or damage window. */
+function artifactDuration(
+  context: ProfessionBalanceContext,
+  skill: Skill,
+  enhanced: boolean,
+  label: string,
+  field = 'duration'
+) {
+  return {
+    ...(enhanced
+      ? profileFact(context, TRAIT.METICULOUS_CUSTODIAN, field, label, tooltipSeconds)
+      : skillFact(context, skill.id, 'duration', label, tooltipSeconds)),
+    icon: MODIFIER_EFFECT_ICONS.Lifetime
+  };
+}
 
 /** Artifact windows supplement the native cast; charges apply to later attacks rather than adding immediate damage. */
 const artifactTooltip: DescribeSimulationTooltip = (balanceContext, entity) => {
@@ -29,25 +81,7 @@ const artifactTooltip: DescribeSimulationTooltip = (balanceContext, entity) => {
     ...simulationEffectFacts(selected.effects?.filter((effect) => effect.packetLabel !== 'meticulous')).facts
   ];
   const description = 'Use and consume this held artifact. Artifact-use traits apply.';
-  // Section headings identify the source; attack rows need only their payload and recipient information.
-  const attacks = () =>
-    simulationEffectFacts(selected.effects?.map((effect) => ({ ...effect, name: undefined }))).facts;
-  const window = (label: string, kryptis = false) => [
-    {
-      ...skillFact(balanceContext, entity.id, 'duration', label, tooltipSeconds),
-      icon: MODIFIER_EFFECT_ICONS.Lifetime
-    },
-    {
-      ...profileFact(
-        balanceContext,
-        TRAIT.METICULOUS_CUSTODIAN,
-        kryptis ? 'kryptisDuration' : 'duration',
-        'With Meticulous Custodian',
-        tooltipSeconds
-      ),
-      icon: MODIFIER_EFFECT_ICONS.Lifetime
-    }
-  ];
+  const bonus = (field: string) => balanceNumber(balanceContext.catalog, TRAIT.METICULOUS_CUSTODIAN, field);
   const charges = (field: string, label: string) => ({
     ...skillFact(balanceContext, entity.id, field, label),
     icon: MODIFIER_EFFECT_ICONS['Maximum stacks']
@@ -58,27 +92,27 @@ const artifactTooltip: DescribeSimulationTooltip = (balanceContext, entity) => {
       description:
         'Consume this artifact to strike foes and grant initiative-refund charges. Artifact-use traits apply.',
       facts: [],
+      factTabs: [false, true].map((enhanced) => ({
+        label: enhanced ? 'Meticulous Custodian' : 'Base',
+        facts: [
+          ...simulationEffectFacts(
+            artifactEffects(
+              [
+                ...(selected.effects ?? []),
+                ...(enhanced ? (tooltipProfile(balanceContext, TRAIT.METICULOUS_CUSTODIAN).effects ?? []) : [])
+              ],
+              () => (enhanced ? bonus('chakFactor') : 1)
+            )
+          ).facts,
+          artifactDuration(balanceContext, selected, enhanced, 'Charge duration')
+        ]
+      })),
       factSections: [
-        { label: 'Base attacks', facts: attacks() },
         {
           label: 'Initiative refunds',
           description:
             'Each paid weapon skill consumes a charge and refunds its full initiative cost. Reusing adds charges without refreshing older ones. Spending still counts toward initiative-spending traits.',
-          facts: [
-            charges('refundCharges', 'Charges per use'),
-            charges('maximumStacks', 'Maximum charges'),
-            ...window('Charge duration')
-          ]
-        },
-        {
-          label: 'With Meticulous Custodian',
-          description: 'Adds a strike when you use this artifact.',
-          facts: simulationEffectFacts(
-            tooltipProfile(balanceContext, TRAIT.METICULOUS_CUSTODIAN).effects?.map((effect) => ({
-              ...effect,
-              name: undefined
-            }))
-          ).facts
+          facts: [charges('refundCharges', 'Charges per use'), charges('maximumStacks', 'Maximum charges')]
         }
       ]
     };
@@ -87,13 +121,25 @@ const artifactTooltip: DescribeSimulationTooltip = (balanceContext, entity) => {
       description:
         'Consume this artifact to summon a turret that strikes and inflicts torment. Gain a temporary bonus to your strike damage. Artifact-use traits apply.',
       facts: [],
+      factTabs: [false, true].map((enhanced) => ({
+        label: enhanced ? 'Meticulous Custodian' : 'Base',
+        facts: [
+          ...simulationEffectFacts(
+            artifactEffects(
+              selected.effects,
+              () => (enhanced ? bonus('kryptisFactor') : 1),
+              (condition) =>
+                enhanced && condition === CONDITION.TORMENT ? bonus('kryptisTormentDurationMultiplier') : 1
+            )
+          ).facts,
+          artifactDuration(balanceContext, selected, enhanced, 'Player damage bonus duration', 'kryptisDuration')
+        ]
+      })),
       factSections: [
-        { label: 'Base turret attacks', facts: attacks() },
         {
           label: 'Player damage bonus',
           facts: [
-            modifierFact(balanceContext, 'thief.kryptis-turret-damage', 'factor', 'Strike damage', tooltipFactorChange),
-            ...window('Bonus duration', true)
+            modifierFact(balanceContext, 'thief.kryptis-turret-damage', 'factor', 'Strike damage', tooltipFactorChange)
           ]
         }
       ]
@@ -103,8 +149,21 @@ const artifactTooltip: DescribeSimulationTooltip = (balanceContext, entity) => {
       description:
         'Consume this artifact to bombard foes with strikes and burning. Grants charges that add burning to later attacks. Artifact-use traits apply.',
       facts: [],
+      factTabs: [false, true].map((enhanced) => ({
+        label: enhanced ? 'Meticulous Custodian' : 'Base',
+        facts: [
+          ...simulationEffectFacts(
+            artifactEffects(
+              selected.effects,
+              () => (enhanced ? bonus('mortarFactor') : 1),
+              (condition) =>
+                enhanced && condition === CONDITION.BURNING ? bonus('mortarBurningDurationMultiplier') : 1
+            )
+          ).facts,
+          artifactDuration(balanceContext, selected, enhanced, 'Charge duration')
+        ]
+      })),
       factSections: [
-        { label: 'Base mortar attacks', facts: attacks() },
         {
           label: 'Charged strikes',
           description:
@@ -114,31 +173,24 @@ const artifactTooltip: DescribeSimulationTooltip = (balanceContext, entity) => {
             ...simulationEffectFacts(requireSkillAction(selected, 'charged').effects).facts.map((fact) => ({
               ...fact,
               name: `${fact.name} per charged strike`
-            })),
-            ...window('Charge duration')
+            }))
           ]
         }
       ]
     };
   } else if (entity.id === ID.ZEPHYRITE_SUN_CRYSTAL) {
-    // Distinguish the base attack from the extra burning triggered by Meticulous Custodian.
+    // The enhanced tab includes the base attack and its additional burning application.
     const crystalEffects = (enhanced: boolean) =>
       simulationEffectFacts(
-        selected.effects
-          ?.filter((effect) => (effect.packetLabel === 'meticulous') === enhanced)
-          .map((effect) => ({ ...effect, name: undefined, packetLabel: undefined }))
+        artifactEffects(selected.effects?.filter((effect) => enhanced || effect.packetLabel !== 'meticulous'))
       ).facts;
     return {
       description: 'Consume this artifact to dash, strike foes, and inflict burning and blindness.',
       facts: [],
-      factSections: [
-        { label: 'Base attack', facts: crystalEffects(false) },
-        {
-          label: 'With Meticulous Custodian',
-          description: 'Adds a second burning stack when the strike hits.',
-          facts: crystalEffects(true).map((fact) => ({ ...fact, name: `Additional ${fact.name.toLowerCase()}` }))
-        }
-      ]
+      factTabs: [false, true].map((enhanced) => ({
+        label: enhanced ? 'Meticulous Custodian' : 'Base',
+        facts: crystalEffects(enhanced)
+      }))
     };
   }
 
@@ -153,91 +205,84 @@ const holoDancerTooltip: DescribeSimulationTooltip = (balanceContext, entity) =>
   return {
     description:
       'Consume this artifact to taunt foes and grant might. The decoy later explodes, dealing damage and granting might and fury. Artifact-use traits apply.',
-    facts: [],
+    facts: explosion.length
+      ? [
+          {
+            name: 'Explosion delay',
+            detail: tooltipSeconds(explosion[0].atMs! / 1000),
+            icon: MODIFIER_EFFECT_ICONS.Interval
+          }
+        ]
+      : [],
+    factTabs: [false, true].map((enhanced) => ({
+      label: enhanced ? 'Meticulous Custodian' : 'Base',
+      facts: [
+        ...simulationEffectFacts(
+          artifactEffects(explosion, () =>
+            enhanced ? balanceNumber(balanceContext.catalog, TRAIT.METICULOUS_CUSTODIAN, 'holoFactor') : 1
+          ),
+          'on explosion'
+        ).facts,
+        artifactDuration(balanceContext, skill, enhanced, 'Utility recharge charge duration')
+      ]
+    })),
     factSections: [
       {
         label: 'On use',
         facts: simulationEffectFacts(effects.filter((effect) => (effect.atMs ?? 0) === 0)).facts
       },
-      ...(explosion.length
-        ? [
-            {
-              label: 'Explosion',
-              facts: [
-                {
-                  name: 'Delay after use',
-                  detail: tooltipSeconds(explosion[0].atMs! / 1000),
-                  icon: MODIFIER_EFFECT_ICONS.Interval
-                },
-                ...simulationEffectFacts(explosion).facts
-              ]
-            }
-          ]
-        : []),
       {
         label: 'Utility recharge',
         description: 'Grants a charge for your next utility skill. Oldest charges are spent first.',
         facts: [
           skillFact(balanceContext, entity.id, 'rechargeMultiplier', 'Recharge reduction', (value) =>
             tooltipPercentValue(1 - value)
-          ),
-          {
-            ...skillFact(balanceContext, entity.id, 'duration', 'Charge duration', tooltipSeconds),
-            icon: MODIFIER_EFFECT_ICONS.Lifetime
-          },
-          {
-            ...profileFact(
-              balanceContext,
-              TRAIT.METICULOUS_CUSTODIAN,
-              'duration',
-              'With Meticulous Custodian',
-              tooltipSeconds
-            ),
-            icon: MODIFIER_EFFECT_ICONS.Lifetime
-          }
+          )
         ]
       }
     ]
   };
 };
 
-/** Separate Guitar's attacks from its charge grants, keeping the final smash and charge cap distinct. */
+/** Compare Guitar's full attack variants while keeping shared charge rules outside the tabs. */
 const guitarTooltip: DescribeSimulationTooltip = (balanceContext, entity) => {
   const skill = balanceContext.catalog.skillsById.get(entity.id)!;
-  const attacks = (skill.effects ?? []).flatMap((effect) =>
-    simulationEffectFacts([{ ...effect, name: undefined }]).facts.map((fact) =>
-      effect.type === 'strike' && effect.metadata?.packetKind === 'thief.metal-legion-guitar-final-smash'
-        ? { ...fact, name: 'Final smash' }
-        : fact
-    )
-  );
+  const bonus = (field: string) => balanceNumber(balanceContext.catalog, TRAIT.METICULOUS_CUSTODIAN, field);
+  const attacks = (enhanced: boolean) =>
+    artifactEffects(
+      skill.effects,
+      (effect) =>
+        enhanced
+          ? bonus(
+              effect.metadata?.packetKind === 'thief.metal-legion-guitar-final-smash'
+                ? 'guitarFinalFactor'
+                : 'guitarFactor'
+            )
+          : 1,
+      (condition) => (enhanced && condition === CONDITION.CONFUSION ? bonus('guitarConfusionDurationMultiplier') : 1)
+    ).flatMap((effect) =>
+      simulationEffectFacts([{ ...effect, name: undefined }]).facts.map((fact) =>
+        effect.type === 'strike' && effect.metadata?.packetKind === 'thief.metal-legion-guitar-final-smash'
+          ? { ...fact, name: 'Strike damage on final smash' }
+          : fact
+      )
+    );
   return {
     description:
       'Consume this artifact to strike, inflict confusion, and stun. Grants charges for stealth attacks without entering stealth. Artifact-use traits apply.',
     facts: [],
+    factTabs: [false, true].map((enhanced) => ({
+      label: enhanced ? 'Meticulous Custodian' : 'Base',
+      facts: [...attacks(enhanced), artifactDuration(balanceContext, skill, enhanced, 'Charge duration')]
+    })),
     factSections: [
-      { label: 'Base attacks', facts: attacks },
       {
         label: 'Stealth-attack charges',
         description:
           'Starting a stealth attack spends the newest charge, even while stealthed. Older grants keep their original expiry.',
         facts: [
           skillFact(balanceContext, entity.id, 'antiquaryStealthAttackCharges', 'Charges per use'),
-          skillFact(balanceContext, entity.id, 'maximumStacks', 'Maximum charges'),
-          {
-            ...skillFact(balanceContext, entity.id, 'duration', 'Charge duration', tooltipSeconds),
-            icon: MODIFIER_EFFECT_ICONS.Lifetime
-          },
-          {
-            ...profileFact(
-              balanceContext,
-              TRAIT.METICULOUS_CUSTODIAN,
-              'duration',
-              'With Meticulous Custodian',
-              tooltipSeconds
-            ),
-            icon: MODIFIER_EFFECT_ICONS.Lifetime
-          }
+          skillFact(balanceContext, entity.id, 'maximumStacks', 'Maximum charges')
         ]
       }
     ]
@@ -428,24 +473,50 @@ export const antiquaryTooltips = {
         ['internalCooldown', 'Grant cooldown', tooltipSeconds]
       ]
     ),
-    [TRAIT.METICULOUS_CUSTODIAN]: traitTooltip(
-      'Enhance artifacts: extend their special-effect windows, improve eligible strikes, burning and turret torment, and add a strike to Chak Shield.',
-      [
-        fromProfile(TRAIT.METICULOUS_CUSTODIAN, 'guitarFactor', 'Guitar strike damage', tooltipFactorChange),
-        fromProfile(TRAIT.METICULOUS_CUSTODIAN, 'guitarFinalFactor', 'Guitar final strike damage', tooltipFactorChange),
-        fromProfile(TRAIT.METICULOUS_CUSTODIAN, 'mortarFactor', 'Mortar strike damage', tooltipFactorChange),
-        fromProfile(TRAIT.METICULOUS_CUSTODIAN, 'holoFactor', 'Holo Dancer strike damage', tooltipFactorChange),
-        fromProfile(TRAIT.METICULOUS_CUSTODIAN, 'kryptisFactor', 'Kryptis Turret strike damage', tooltipFactorChange),
-        ['kryptisTormentDurationMultiplier', 'Kryptis Turret base torment duration', tooltipFactorChange],
-        fromProfile(
-          TRAIT.METICULOUS_CUSTODIAN,
-          'mortarBurningDurationMultiplier',
-          'Mortar base burning duration',
-          tooltipFactorChange
-        )
-      ],
-      'additional Chak Shield strike'
-    ),
+    [TRAIT.METICULOUS_CUSTODIAN]: (context, entity) => {
+      // Each artifact owns one group, so its strike and condition bonuses remain adjacent.
+      const extraStrike = simulationEffectFacts(
+        tooltipProfile(context, entity.id).effects?.map((effect) => ({ ...effect, name: undefined })),
+        'additional strike'
+      );
+      return {
+        description:
+          'Extend artifact effect windows, strengthen their attacks and conditions, and add a strike to Chak Shield.',
+        facts: [],
+        factSections: [
+          ...[
+            {
+              id: ID.METAL_LEGION_GUITAR,
+              fields: [
+                ['guitarFactor', 'Strike damage'],
+                ['guitarFinalFactor', 'Final smash damage'],
+                ['guitarConfusionDurationMultiplier', 'Base confusion duration']
+              ]
+            },
+            {
+              id: ID.MISTBURN_MORTAR,
+              fields: [
+                ['mortarFactor', 'Strike damage'],
+                ['mortarBurningDurationMultiplier', 'Base burning duration']
+              ]
+            },
+            { id: ID.HOLO_DANCER_DECOY, fields: [['holoFactor', 'Strike damage']] },
+            {
+              id: ID.SUMMON_KRYPTIS_TURRET,
+              fields: [
+                ['kryptisFactor', 'Strike damage'],
+                ['kryptisTormentDurationMultiplier', 'Base torment duration']
+              ]
+            }
+          ].map(({ id, fields }) => ({
+            label: context.catalog.skillsById.get(id)!.name,
+            facts: fields.map(([field, name]) => profileFact(context, entity.id, field, name, tooltipFactorChange))
+          })),
+          { label: context.catalog.skillsById.get(ID.CHAK_SHIELD)!.name, facts: extraStrike.facts }
+        ],
+        incomplete: extraStrike.incomplete
+      };
+    },
     [TRAIT.EXHILARATING_EPHEMERA]: traitTooltip(
       'Using an artifact extends a temporary strike-damage bonus, up to the maximum remaining duration.',
       [

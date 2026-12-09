@@ -17,6 +17,91 @@ import { ELEMENTALIST_SKILL_IDS } from '#gw2/professions/elementalist/data/ids.j
 import { guardianZealTooltips } from '#gw2/professions/guardian/app/tooltips/zeal.js';
 import { GUARDIAN_SKILL_IDS, GUARDIAN_TRAIT_IDS } from '#gw2/professions/guardian/data/ids.js';
 import { revenantTooltips } from '#gw2/professions/revenant/app/tooltips.js';
+import { antiquaryTooltips } from '#gw2/professions/thief/app/tooltips/antiquary.js';
+import { THIEF_SKILL_IDS, THIEF_TRAIT_IDS } from '#gw2/professions/thief/data/ids.js';
+
+// Synthetic artifact packets distinguish final-hit scaling and qualifying durations without changing base data.
+test('artifact tabs project selected enhancements and retain unrelated conditions and shared charge facts', () => {
+  const skill = {
+    id: THIEF_SKILL_IDS.METAL_LEGION_GUITAR,
+    name: 'Fixture artifact',
+    duration: 6,
+    antiquaryStealthAttackCharges: 1,
+    maximumStacks: 3,
+    effects: [
+      {
+        type: 'strike',
+        ticks: [
+          { atMs: 0, coefficient: 0.4 },
+          { atMs: 1, coefficient: 0.6 }
+        ]
+      },
+      { type: 'strike', coefficient: 0.5, metadata: { packetKind: 'thief.metal-legion-guitar-final-smash' } },
+      { type: 'condition', ticks: [{ atMs: 0, condition: 'Confusion', duration: 3, stacks: 1 }] },
+      { type: 'condition', condition: 'Bleeding', duration: 2, stacks: 1 }
+    ]
+  };
+  const profile = { guitarFactor: 1.5, guitarFinalFactor: 2, guitarConfusionDurationMultiplier: 2, duration: 9 };
+  const context = {
+    catalog: {
+      skillsById: new Map([[skill.id, skill]]),
+      balanceProfilesById: new Map([[THIEF_TRAIT_IDS.METICULOUS_CUSTODIAN, profile]])
+    }
+  };
+  const original = structuredClone({ skill, profile });
+  const describe = () => antiquaryTooltips.skills[skill.id](context, skill);
+  const model = describe();
+  const [base, enhanced] = model.factTabs;
+  const details = (facts) => facts.map((fact) => fact.detail);
+  const expected = simulationEffectFacts([
+    {
+      type: 'strike',
+      ticks: [
+        { atMs: 0, coefficient: 0.6 },
+        { atMs: 1, coefficient: 0.9 }
+      ]
+    },
+    { type: 'strike', coefficient: 1 },
+    { type: 'condition', condition: 'Confusion', duration: 6, stacks: 1 },
+    skill.effects[3]
+  ]).facts;
+  assert.deepEqual(details(enhanced.facts.slice(0, -1)), details(expected));
+  assert.equal(enhanced.facts.at(-1).detail, `${profile.duration}s`);
+  assert.equal(base.facts.at(-1).detail, `${skill.duration}s`);
+  assert.deepEqual({ skill, profile }, original);
+
+  profile.guitarConfusionDurationMultiplier = 3;
+  const patched = describe();
+  assert.deepEqual(patched.factTabs[0], base);
+  assert.deepEqual(patched.factSections, model.factSections);
+  assert.equal(patched.factTabs[1].facts[2].detail, '9s');
+  assert.deepEqual(patched.factTabs[1].facts[3], enhanced.facts[3]);
+});
+
+// Additional trait packets belong only to the enhanced variant; charge counts remain shared.
+test('artifact tabs add selected trait payloads without changing the ordinary attack', () => {
+  const skill = {
+    id: THIEF_SKILL_IDS.CHAK_SHIELD,
+    name: 'Fixture artifact',
+    duration: 4,
+    refundCharges: 2,
+    maximumStacks: 5,
+    effects: [{ type: 'strike', coefficient: 0.4 }]
+  };
+  const profile = { duration: 7, chakFactor: 1, effects: [{ type: 'strike', coefficient: 0.7 }] };
+  const context = {
+    catalog: {
+      skillsById: new Map([[skill.id, skill]]),
+      balanceProfilesById: new Map([[THIEF_TRAIT_IDS.METICULOUS_CUSTODIAN, profile]])
+    }
+  };
+  const original = structuredClone({ skill, profile });
+  const model = antiquaryTooltips.skills[skill.id](context, skill);
+  const [base, enhanced] = model.factTabs;
+  assert.deepEqual(base.facts.slice(0, -1), simulationEffectFacts(skill.effects).facts);
+  assert.deepEqual(enhanced.facts.slice(0, -1), simulationEffectFacts([...skill.effects, ...profile.effects]).facts);
+  assert.deepEqual({ skill, profile }, original);
+});
 
 // Bullet bonuses remain additional sections, even when they share a condition with the normal hit.
 test('pistol cards separate ordinary effects and each consumed bullet without mutating the skill', () => {

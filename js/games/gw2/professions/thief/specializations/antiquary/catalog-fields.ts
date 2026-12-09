@@ -37,6 +37,8 @@ export const THIEF_ANTIQUARY_PROFILE_FIELDS = defineFields({
 
   // Durations, extensions, and recurring effects.
   mortarBurningDurationMultiplier: numberField({ patch: 'primary', unit: 'factor' }),
+  // Guitar's trait enhancement scales its base duration independently of expertise.
+  guitarConfusionDurationMultiplier: numberField({ patch: 'primary', unit: 'factor' }),
   kryptisTormentDurationMultiplier: numberField({ patch: 'primary', unit: 'factor' }),
   kryptisDuration: numberField({ patch: 'primary', unit: 'seconds' })
 });

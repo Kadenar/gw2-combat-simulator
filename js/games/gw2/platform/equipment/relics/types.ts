@@ -22,7 +22,7 @@ export interface Gw2RelicState {
   refreshedStacks?: Batch;
   combatStartTime?: number;
   timelineEvents?: readonly SimulationEvent[];
-  trackedActivations?: Set<string>;
+  trackedApplications?: Set<string>;
   count?: number;
   combatMarker?: SimulationEvent;
   windows?: { from: number; until: number }[];

@@ -140,6 +140,7 @@ const meticulousCustodian = defineTrait({
     duration: 12,
     kryptisDuration: 10,
     mortarBurningDurationMultiplier: 2 / 1.5,
+    guitarConfusionDurationMultiplier: 10 / 8,
     // Preserve Custodian's 20% increase on the observed base Smash coefficient.
     guitarFinalFactor: 3.6 / 3,
     // Custodian raises each Guitar pulse from 0.8 to 0.96; the final strike has its own factor.
@@ -187,6 +188,17 @@ const meticulousCustodian = defineTrait({
         context.event?.skillId === ID.MISTBURN_MORTAR &&
         context.event.condition === CONDITION.BURNING &&
         context.event.triggeredBy == null // the Charged Strike bonus burn (applied by the landed strike) must not have its duration doubled a second time
+    },
+    {
+      order: 406,
+      id: 'thief.meticulous-custodian-guitar-confusion',
+      // Custodian extends Guitar's native confusion before expertise applies its ordinary cap.
+      target: MODIFIER_TARGET.CONDITION_BASE_DURATION,
+      operation: 'multiply',
+      factor: (context) =>
+        balanceNumber(context.catalog, TRAIT.METICULOUS_CUSTODIAN, 'guitarConfusionDurationMultiplier'),
+      when: (context) =>
+        context.event?.skillId === ID.METAL_LEGION_GUITAR && context.event.condition === CONDITION.CONFUSION
     },
     {
       order: 407,

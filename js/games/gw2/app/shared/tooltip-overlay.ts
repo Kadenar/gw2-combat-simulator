@@ -45,7 +45,10 @@ export function skillTooltipAttributes(
   const recharge = tooltip.facts.find((fact) =>
     ['Base recharge', 'Base ammunition recharge', 'Recharge', 'Ammunition recharge'].includes(fact.name)
   );
-  const energy = tooltip.facts.find((fact) => ['Base energy cost', 'Energy cost'].includes(fact.name));
+  // Resource costs share the heading badge, leaving effect rows for the skill's outcomes.
+  const resource = tooltip.facts.find((fact) =>
+    ['Base energy cost', 'Energy cost', 'Initiative cost'].includes(fact.name)
+  );
   // Builder upkeep belongs beside cast timing; the skill effect list describes what the skill does.
   const upkeep =
     detailsTitle === 'Cast details'
@@ -59,12 +62,12 @@ export function skillTooltipAttributes(
       description,
       skill.displayName || skill.name,
       // Heading costs use the selected model and appear only once, beside the skill name.
-      tooltip.facts.filter((fact) => fact !== recharge && fact !== energy && fact !== upkeep),
+      tooltip.facts.filter((fact) => fact !== recharge && fact !== resource && fact !== upkeep),
       tooltip.factTabs,
       tooltip.factSections
     ) +
-    (energy && (Number(energy.detail) > 0 || energy.name === 'Energy cost')
-      ? ` data-wiki-energy="${esc(energy.detail)}" data-wiki-energy-label="${esc(energy.name)}"`
+    (resource && (Number(resource.detail) > 0 || resource.name === 'Energy cost')
+      ? ` data-wiki-resource="${esc(resource.detail)}" data-wiki-resource-label="${esc(resource.name)}"`
       : '') +
     rechargeAttributes(
       recharge
@@ -140,7 +143,7 @@ export function bindWikiTooltips(): void {
   panel.popover = 'manual';
   panel.setAttribute('role', 'dialog');
   panel.setAttribute('aria-labelledby', 'wiki-tooltip-name');
-  panel.innerHTML = `<div class="wiki-tooltip-heading"><img class="wiki-tooltip-item-icon" alt="" hidden><strong id="wiki-tooltip-name"></strong><span class="wiki-tooltip-costs"><span class="wiki-tooltip-energy"></span><span class="wiki-tooltip-recharge"></span></span></div>
+  panel.innerHTML = `<div class="wiki-tooltip-heading"><img class="wiki-tooltip-item-icon" alt="" hidden><strong id="wiki-tooltip-name"></strong><span class="wiki-tooltip-costs"><span class="wiki-tooltip-resource"></span><span class="wiki-tooltip-recharge"></span></span></div>
     <div class="wiki-tooltip-notice" hidden></div>
     <div id="wiki-tooltip-description" class="wiki-tooltip-description"></div>
     <div class="wiki-tooltip-effects"></div>
@@ -155,7 +158,7 @@ export function bindWikiTooltips(): void {
   const description = panel.querySelector<HTMLElement>('.wiki-tooltip-description')!;
   const link = panel.querySelector('a')!;
   const recharge = panel.querySelector<HTMLElement>('.wiki-tooltip-recharge')!;
-  const energy = panel.querySelector<HTMLElement>('.wiki-tooltip-energy')!;
+  const resource = panel.querySelector<HTMLElement>('.wiki-tooltip-resource')!;
   const effects = panel.querySelector<HTMLElement>('.wiki-tooltip-effects')!;
   const itemIcon = panel.querySelector<HTMLImageElement>('.wiki-tooltip-item-icon')!;
   const upgrades = panel.querySelector<HTMLElement>('.wiki-tooltip-upgrades')!;
@@ -329,15 +332,15 @@ export function bindWikiTooltips(): void {
           : `<div${startsRotationCounts ? ' class="wiki-tooltip-details-divider"' : ''}><dt>${esc(line.slice(0, separator))}</dt><dd>${esc(line.slice(separator + 1).trim())}</dd></div>`;
       })
       .join('');
-    // Clear the shared badge when the next skill has no positive energy cost.
-    // Keep the base qualifier visible when the heading stands in for the full fact row.
-    const energyLabel = element.dataset.wikiEnergyLabel || 'Energy cost';
-    energy.title = energyLabel;
-    energy.innerHTML = element.dataset.wikiEnergy
-      ? `${energyLabel.startsWith('Base') ? 'Base ' : ''}${esc(element.dataset.wikiEnergy)} <img src="${esc(MODIFIER_EFFECT_ICONS['Energy cost'])}" alt="">`
+    // Pair each cost with its resource glyph while retaining the full accessible label.
+    const resourceLabel = element.dataset.wikiResourceLabel || '';
+    const resourceIcon = MODIFIER_EFFECT_ICONS[resourceLabel === 'Initiative cost' ? 'Initiative' : 'Energy cost'];
+    resource.title = resourceLabel;
+    resource.innerHTML = element.dataset.wikiResource
+      ? `${resourceLabel.startsWith('Base') ? 'Base ' : ''}${esc(element.dataset.wikiResource)} <img src="${esc(resourceIcon)}" alt="">`
       : '';
-    energy.setAttribute('aria-label', `${energyLabel}: ${element.dataset.wikiEnergy || 0}`);
-    energy.hidden = !element.dataset.wikiEnergy;
+    resource.setAttribute('aria-label', `${resourceLabel}: ${element.dataset.wikiResource || 0}`);
+    resource.hidden = !element.dataset.wikiResource;
     timers = JSON.parse(element.dataset.wikiRecharges || '[]');
     renderTimers(0);
     const facts: TooltipFact[] = JSON.parse(element.dataset.wikiEffects || '[]');

@@ -1602,6 +1602,34 @@ test('Meticulous Kryptis Torment scales its base duration before the condition-d
   }
 });
 
+// Selecting Custodian extends Guitar's confusion while leaving an unrelated skill's condition lifetime alone.
+test('Meticulous Custodian extends Guitar confusion independently of expertise and other conditions', () => {
+  const durations = (selectedTraitIds) => {
+    const result = runThief(['Skritt Swipe', 'Metal Legion Guitar', 'Death Blossom'], {
+      specialization: 'Antiquary',
+      primaryWeapon: 'Dagger',
+      secondaryWeapon: 'Dagger',
+      selectedTraitIds,
+      attributeInputs: baseAttributeInputs({ expertise: 3000 })
+    });
+    assert.deepEqual(result.warnings, []);
+    return {
+      guitar: result.resolvedEvents.find(
+        (event) => event.skillId === ID.METAL_LEGION_GUITAR && event.condition === 'Confusion'
+      ).effectiveDuration,
+      unrelated: result.resolvedEvents.find(
+        (event) => event.skillId === ID.DEATH_BLOSSOM && event.condition === 'Bleeding'
+      ).effectiveDuration
+    };
+  };
+
+  const base = durations([]);
+  const enhanced = durations([TRAIT.METICULOUS_CUSTODIAN]);
+
+  assert.ok(enhanced.guitar > base.guitar);
+  assert.equal(enhanced.unrelated, base.unrelated);
+});
+
 // Custodian strengthens the Mortar's native burn without consuming the player's duration bonus or changing charges.
 test('Meticulous Mortar enhances base burning before expertise and leaves charged burns unchanged', () => {
   for (const expertise of [0, 1050, 1500, 3000]) {

@@ -44,7 +44,7 @@
   letter-spacing: 0.3px;
 }
 
-/* Keep energy and recharge together at the right edge even when the skill name wraps. */
+/* Keep resource costs and recharge together at the right edge even when the skill name wraps. */
 .wiki-tooltip-costs {
   display: flex;
   gap: 8px;

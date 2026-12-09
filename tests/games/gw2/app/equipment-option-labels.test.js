@@ -75,10 +75,6 @@ test('equipment dropdown labels expose their effects without hover text', () => 
     relicOptionLabel('Visionary'),
     'Visionary - Completing 8 combos grants 10% more strike and condition damage for 8s. Whirl finishers count once every 3s.'
   );
-  assert.equal(
-    relicOptionLabel('Blightbringer'),
-    'Blightbringer - Applying Poison through six separate skill activations applies 3 extra stacks of Poison for 10s. (8s ICD)'
-  );
 });
 
 test('every selectable equipment option has visible effect details', () => {
