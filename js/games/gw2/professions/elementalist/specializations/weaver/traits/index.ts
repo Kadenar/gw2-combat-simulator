@@ -70,7 +70,8 @@ const elementalPolyphony = defineTrait({
           to: 'Power',
           amount: ownerAttributeBonusNumber(profile, 'power'),
           feedsConversions: 'none',
-          enabled: active.has('Fire')
+          // Fulgor's debuff ignores Polyphony Power; ordinary strikes and previews still receive it.
+          enabled: active.has('Fire') && !context.event?.metadata?.elementalistFulgorDamageOverTime
         },
         {
           kind: 'flat',

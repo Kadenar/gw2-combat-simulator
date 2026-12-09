@@ -17,6 +17,8 @@ import type { SkillId } from '#gw2/platform/skills/types.js';
 
 /** Query views observe accepted combat facts without granting mutation. */
 export interface MechanicCombatQueries {
+  /** Non-condition debuffs share the existing target damage clock without creating a second phase. */
+  nextDamagePulseAt(after: number): number;
   /** Detached observations retain the combo controller's eligibility rules without exposing its field storage. */
   activeComboFields(ownerId: string, at: number): readonly Readonly<ComboFieldEvent>[];
   activeBoonStacks(kind: string, at: number, maximum?: number, recipient?: EffectRecipient): number;
@@ -64,13 +66,14 @@ export interface MechanicCombatServices extends MechanicCombatQueries {
 /** Mechanics request shared-state changes at their existing phase; resolver stores never leave their owner. */
 export function createMechanicCombatServices(
   runtime: Gw2ResolverRuntime,
-  conditions: Pick<Gw2ConditionResolution, 'retireCompanionConditions'>,
+  conditions: Pick<Gw2ConditionResolution, 'retireCompanionConditions' | 'nextPulseAt'>,
   commands: {
     readonly liveEffects: Pick<LiveEffects, 'reviseBuffExpiry' | 'endBuffs' | 'consumeBoonStack' | 'retireCompanion'>;
     readonly combo: Pick<Gw2ComboController, 'expireField'>;
   }
 ): MechanicCombatServices {
   const operations = {
+    nextDamagePulseAt: conditions.nextPulseAt,
     companionRetiredAt: runtime.liveEffects.queries.companionRetiredAt,
     activeBoonStacks: (kind: string, at: number, maximum = 25, recipient: EffectRecipient = { actor: ACTOR.PLAYER }) =>
       activeBoonStacks({ config: runtime.config, runtime, time: at }, kind, maximum, recipient),
@@ -123,6 +126,7 @@ export function createMechanicCombatServices(
   };
   // Owner-selected observations expose no resolver mutation or aggregate service reference.
   const queries = Object.freeze({
+    nextDamagePulseAt: operations.nextDamagePulseAt,
     activeComboFields: operations.activeComboFields,
     activeBoonStacks: operations.activeBoonStacks,
     boonApplications: operations.boonApplications,

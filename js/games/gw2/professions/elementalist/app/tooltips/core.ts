@@ -262,20 +262,13 @@ export const elementalistCoreTooltips = {
       [fromSkill(ID.RIDE_THE_LIGHTNING, 'rechargeMultiplier', 'Recharge on hit', tooltipFactorChange)]
     ),
     [ID.FULGOR]: skillTooltip(
-      "Strike and create an additional repeating damage sequence that cannot critically strike. Recasting replaces the previous sequence's remaining pulses.",
-      (_balanceContext, skill) =>
-        simulationEffectFacts(
-          skillActionEffects(skill).flatMap((effect) =>
-            effect.type === 'strike'
-              ? (effect.ticks || []).map((tick) => ({ ...tick, type: 'strike' as const, canCrit: false }))
-              : []
-          ),
-          'additional pulses'
-        ).facts
+      'Each landed strike adds duration to a damaging target debuff. Recasts extend its duration without restarting its damage clock. The debuff uses Power at payout and cannot critically strike. Seethe empowers its payouts until the next Fulgor lands or the empowerment expires, without increasing its direct strikes.',
+      (_balanceContext, skill) => simulationEffectFacts(skillActionEffects(skill), 'debuff damage per second').facts
     ),
-    [ID.SEETHE]: skillTooltip("Empower the next non-autoattack spear skill's strike damage.", [
-      fromSkill(ID.SEETHE, 'nextSkillDamageMultiplier', "Next eligible skill's strike damage", tooltipFactorChange)
-    ]),
+    [ID.SEETHE]: skillTooltip(
+      "Empower the next non-autoattack spear skill's strike damage, or Fulgor's debuff payouts.",
+      [fromSkill(ID.SEETHE, 'nextSkillDamageMultiplier', "Next eligible skill's strike damage", tooltipFactorChange)]
+    ),
     [ID.RIPPLE]: skillTooltip('Reduce the recharge of the next eligible non-autoattack spear skill.', [
       fromSkill(ID.RIPPLE, 'nextSkillRechargeMultiplier', "Next eligible skill's recharge", tooltipFactorChange)
     ]),

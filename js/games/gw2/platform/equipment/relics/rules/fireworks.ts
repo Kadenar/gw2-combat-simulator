@@ -2,10 +2,11 @@
 import { isGw2PlayerActorEvent } from '#gw2/platform/combat/state/event-ownership.js';
 import { RELIC_IDS } from '#gw2/platform/equipment/relics/data.js';
 import { defineRelic, recordTimedBuffProc, timedStrikeBuff } from '#gw2/platform/equipment/relics/rules/shared.js';
+import { requireSkill } from '#gw2/platform/skills/balance-profiles.js';
 import type { Skill, SkillId } from '#gw2/platform/skills/types.js';
 
-/** Engineer kits and Necromancer shrouds strike at their own strength; those professions declare both fields. */
-type FireworksSkill = Skill & { readonly kitId?: SkillId; readonly shroud?: string };
+/** Profession-owned fields identify bundles, shrouds, and the parent cooldown of an etching release. */
+type FireworksSkill = Skill & { readonly kitId?: SkillId; readonly shroud?: string; readonly etchingRootId?: SkillId };
 
 export const fireworks = defineRelic({
   buffPolicies: [{ kind: 'relic-fireworks', name: 'Relic of Fireworks', maximumStacks: 1 }],
@@ -16,6 +17,9 @@ export const fireworks = defineRelic({
   },
   afterHit(ctx, _state, event, hitSkill) {
     const skill: FireworksSkill | null | undefined = hitSkill;
+    // Etching release hits use the root's cooldown for Fireworks; placement alone cannot proc it.
+    // Keep this etching-only until in-game tests establish whether other flips inherit parent cooldowns.
+    const rechargeSkill = skill?.etchingRootId != null ? requireSkill(ctx.helpers, skill.etchingRootId) : skill;
     // Flat strikes (including Binding Blade's tether) ignore weapon strength and cannot activate Fireworks.
     const isFlatStrike =
       event.type === 'damage' &&
@@ -34,7 +38,7 @@ export const fireworks = defineRelic({
       isFlatStrike ||
       !isGw2PlayerActorEvent(event) ||
       (!isWeaponSkill && !skill?.shroud && !isWeaponStrengthProfessionMechanic) ||
-      (skill?.cooldown || 0) < 20
+      (rechargeSkill?.cooldown || 0) < 20
     ) {
       return;
     }

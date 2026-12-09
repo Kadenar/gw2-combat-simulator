@@ -234,25 +234,6 @@ test('Catalyst mechanics execute through native hooks', () => {
   );
 });
 
-test('a Fulgor recast replaces the pending secondary action pulses', () => {
-  const result = runNative({
-    lines: [['Fire'], ['Air'], ['Catalyst']],
-    rotation: ['Fulgor', 1600, 'Elemental Celerity', 'Fulgor', 6000],
-    startAttunement: 'Air',
-    weapons: ['Spear', ''],
-    selectedSkillIds: { Elite: 62725 },
-    targetHealth: 0
-  });
-  const secondary = result.events.filter(
-    (event) => event.type === 'damage' && event.skillName === 'Fulgor' && event.actorType === 'effect'
-  );
-  const activePulses = secondary.filter((event) => event.type === 'damage');
-  const casts = result.events.filter((event) => event.type === 'action' && event.skillName === 'Fulgor');
-  assert.ok(activePulses.some((event) => event.activationId === casts[0].activationId));
-  assert.ok(activePulses.some((event) => event.activationId === casts[1].activationId));
-  assert.ok(activePulses.every((event) => event.activationId !== casts[0].activationId || event.at <= casts[1].endsAt));
-});
-
 test('Tempest party boons affect the summoned elemental', () => {
   const simulateSharing = (sharePlayerBoonsWithSummons) =>
     runNative({

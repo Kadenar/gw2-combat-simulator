@@ -22,16 +22,16 @@
         "label": "Power (Spear)",
         "build": "data/gw2/builds/elementalist/b-power-weaver-spear.json",
         "rotation": "data/gw2/rotations/elementalist/r-power-weaver-spear.json",
-        "benchmarkDps": 43596,
+        "benchmarkDps": 44208,
         "upToDate": true,
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/elementalist/power-weaver-spear",
         "benchmarkApm": 123.2,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 48485, "phase": 48485 },
-          "80-60": { "cumulative": 42352, "phase": 37623 },
-          "60-40": { "cumulative": 41260, "phase": 39228 },
-          "40-20": { "cumulative": 42054, "phase": 44671 },
-          "20-0": { "cumulative": 43596, "phase": 51676 }
+          "100-80": { "cumulative": 48603, "phase": 48603 },
+          "80-60": { "cumulative": 42984, "phase": 38511 },
+          "60-40": { "cumulative": 41457, "phase": 38729 },
+          "40-20": { "cumulative": 42316, "phase": 45116 },
+          "20-0": { "cumulative": 44208, "phase": 54034 }
         }
       },
       {
@@ -138,16 +138,16 @@
         "label": "Power (Spear) - Fresh Air",
         "build": "data/gw2/builds/elementalist/b-power-tempest-spear.json",
         "rotation": "data/gw2/rotations/elementalist/r-power-tempest-spear.json",
-        "benchmarkDps": 42045,
+        "benchmarkDps": 42054,
         "upToDate": true,
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/elementalist/power-tempest-spear",
         "benchmarkApm": 83.1,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 42817, "phase": 42817 },
-          "80-60": { "cumulative": 41818, "phase": 40860 },
-          "60-40": { "cumulative": 42008, "phase": 42394 },
-          "40-20": { "cumulative": 41821, "phase": 41272 },
-          "20-0": { "cumulative": 42045, "phase": 42978 }
+          "100-80": { "cumulative": 43051, "phase": 43051 },
+          "80-60": { "cumulative": 42046, "phase": 41081 },
+          "60-40": { "cumulative": 42564, "phase": 43654 },
+          "40-20": { "cumulative": 42219, "phase": 41221 },
+          "20-0": { "cumulative": 42054, "phase": 41404 }
         }
       },
       {
@@ -381,15 +381,15 @@
         "build": "data/gw2/builds/elementalist/b-power-catalyst-spear.json",
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/elementalist/power-catalyst-spear",
         "rotation": "data/gw2/rotations/elementalist/r-power-catalyst-spear.json",
-        "benchmarkDps": 41867,
+        "benchmarkDps": 42322,
         "upToDate": true,
         "benchmarkApm": 102.8,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 42736, "phase": 42736 },
-          "80-60": { "cumulative": 38743, "phase": 35431 },
-          "60-40": { "cumulative": 39429, "phase": 40894 },
-          "40-20": { "cumulative": 40706, "phase": 44944 },
-          "20-0": { "cumulative": 41867, "phase": 47482 }
+          "100-80": { "cumulative": 42893, "phase": 42893 },
+          "80-60": { "cumulative": 38857, "phase": 35492 },
+          "60-40": { "cumulative": 39668, "phase": 41408 },
+          "40-20": { "cumulative": 41313, "phase": 46981 },
+          "20-0": { "cumulative": 42322, "phase": 46943 }
         }
       },
       {
@@ -496,15 +496,15 @@
         "label": "Power Hare (Spear)",
         "build": "data/gw2/builds/elementalist/b-power-evoker-spear.json",
         "rotation": "data/gw2/rotations/elementalist/r-power-evoker-spear-evtc.json",
-        "benchmarkDps": 39755,
+        "benchmarkDps": 40463,
         "upToDate": true,
         "benchmarkApm": 122.2,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 43587, "phase": 43587 },
-          "80-60": { "cumulative": 37954, "phase": 33615 },
-          "60-40": { "cumulative": 39154, "phase": 41808 },
-          "40-20": { "cumulative": 39507, "phase": 40604 },
-          "20-0": { "cumulative": 39755, "phase": 40778 }
+          "100-80": { "cumulative": 44235, "phase": 44235 },
+          "80-60": { "cumulative": 38479, "phase": 34000 },
+          "60-40": { "cumulative": 39518, "phase": 41842 },
+          "40-20": { "cumulative": 39785, "phase": 40608 },
+          "20-0": { "cumulative": 40463, "phase": 43434 }
         }
       },
       {

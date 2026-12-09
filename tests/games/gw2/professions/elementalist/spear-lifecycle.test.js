@@ -8,6 +8,8 @@ import { elementalistCastCompleted } from '#gw2/professions/elementalist/core/me
 import { createElementalistCoreState } from '#gw2/professions/elementalist/core/state.js';
 import { ELEMENTALIST_SKILL_IDS as ID } from '#gw2/professions/elementalist/data/ids.js';
 import { elementalistCatalog } from '#gw2/professions/elementalist/profession.js';
+import { withSkill } from '#tests/helpers/catalog-overrides.js';
+import { runElementalist } from '#tests/helpers/elementalist-simulation.js';
 
 function spearContext() {
   return {
@@ -84,5 +86,87 @@ test('cancelled activations preserve armed bonuses and earn etching credit only 
     assert.equal(core.spearNextDamageBonus, true);
     assert.equal(core.etchings[root.name].otherCasts, Number(effectiveEnd > cast.start));
     assert.deepEqual(core.spearFollowups, {});
+  }
+});
+
+const spearRelicConfig = {
+  specialization: 'Core',
+  primaryWeapon: 'Spear',
+  startAttunement: 'Air',
+  selectedTraitIds: [],
+  relic: 'Fireworks'
+};
+
+/** Synthetic release hits isolate relic eligibility and refreshes from native packet schedules. */
+function releaseWithFireworks(stage, { offTarget = false, parentCooldown = 30 } = {}) {
+  const root = elementalistCatalog.skillsById.get(ID.ETCHING_DERECHO);
+  const skillId = root.etchingReleases[stage];
+  return runElementalist(
+    [
+      { type: 'cast', skillId, offTarget },
+      { type: 'wait', durationMs: 2000 }
+    ],
+    spearRelicConfig,
+    {
+      initialize(runtime) {
+        runtime.profession.core.etchings[root.name] = { stage, otherCasts: 3, expiresAt: 20 };
+      },
+      catalog(catalog) {
+        return withSkill(withSkill(catalog, root.id, { cooldown: parentCooldown }), skillId, {
+          cooldown: 0,
+          castTimeMs: 0,
+          effects: [{ type: 'strike', ticks: [0, 800].map((atMs) => ({ atMs, coefficient: 1 })) }]
+        });
+      }
+    }
+  );
+}
+
+test('etching placement does not activate Fireworks', () => {
+  const result = runElementalist(
+    [
+      { type: 'cast', skillId: ID.ETCHING_DERECHO },
+      { type: 'wait', durationMs: 1000 }
+    ],
+    spearRelicConfig
+  );
+  assert.deepEqual(result.warnings, []);
+  assert.equal(
+    result.procSteps.some((proc) => proc.skill === 'Relic of Fireworks'),
+    false
+  );
+});
+
+test('lesser and greater release hits activate and refresh Fireworks through their parent cooldown', () => {
+  for (const stage of ['lesser', 'full']) {
+    const result = releaseWithFireworks(stage);
+    const baseline = releaseWithFireworks(stage, { parentCooldown: 10 });
+    assert.deepEqual(result.warnings, []);
+    assert.deepEqual(baseline.warnings, []);
+    const procs = result.procSteps.filter((proc) => proc.skill === 'Relic of Fireworks');
+    assert.deepEqual(
+      procs.map((proc) => proc.detail),
+      ['activated', 'refreshed']
+    );
+    assert.ok(procs[1].expiresAt > procs[0].expiresAt);
+    assert.equal(
+      baseline.procSteps.some((proc) => proc.skill === 'Relic of Fireworks'),
+      false
+    );
+    const hits = (run) => run.resolvedEvents.filter((event) => event.type === 'damage' && event.coefficient > 0);
+    assert.equal(hits(result)[0].damage, hits(baseline)[0].damage);
+    assert.ok(hits(result)[1].damage > hits(baseline)[1].damage);
+    assert.ok(procs.every((proc) => proc.sourceSkill === hits(result)[0].skillName));
+  }
+});
+
+test('missed etching releases cannot activate Fireworks', () => {
+  for (const stage of ['lesser', 'full']) {
+    const result = releaseWithFireworks(stage, { offTarget: true });
+    assert.deepEqual(result.warnings, []);
+    assert.equal(
+      result.procSteps.some((proc) => proc.skill === 'Relic of Fireworks'),
+      false
+    );
   }
 });

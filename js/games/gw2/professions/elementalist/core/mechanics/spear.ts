@@ -1,7 +1,6 @@
-/** Owns spear etchings, recharge entitlements, and empowerment snapshots for casts and Fulgor sequences. */
+/** Owns spear etchings, recharge entitlements, empowerment snapshots, and Fulgor debuffs. */
 import { gw2Time } from '#gw2/platform/combat/clock.js';
-import { ACTOR, CONTROL, WEAPON } from '#gw2/platform/constants.js';
-import type { CustomSideEffectAction } from '#gw2/platform/effects/actions.js';
+import { CONTROL, WEAPON } from '#gw2/platform/constants.js';
 import type { SimulationEventBase } from '#gw2/platform/events/events.js';
 import { denySkillCast, type AvailabilityResult } from '#gw2/platform/execution/availability.js';
 import type { RuntimeCast } from '#gw2/platform/execution/cast-contracts.js';
@@ -9,9 +8,10 @@ import type { MechanicQueriesOf } from '#gw2/platform/profession-definition/mech
 import type { ReadonlyMechanicState } from '#gw2/platform/profession-definition/runtime-context.js';
 import type { RuntimeHooks } from '#gw2/platform/profession-definition/runtime-hooks.js';
 import { professionCoreState } from '#gw2/platform/profession-definition/state.js';
-import { requireEffect, requireSkill, skillNumber, type SkillSource } from '#gw2/platform/skills/balance-profiles.js';
-import { elementalistControlRequest, elementalistStrikeRequest } from '#gw2/professions/elementalist/core/events.js';
+import { requireSkill, skillNumber, type SkillSource } from '#gw2/platform/skills/balance-profiles.js';
+import { elementalistControlRequest } from '#gw2/professions/elementalist/core/events.js';
 import { skillWeapon } from '#gw2/professions/elementalist/core/mechanics/effects.js';
+import { applyFulgor, pulseFulgor, updateFulgorSeethe } from '#gw2/professions/elementalist/core/mechanics/fulgor.js';
 import type { ElementalistCoreState } from '#gw2/professions/elementalist/core/state.js';
 import { ELEMENTALIST_SKILL_IDS as ID } from '#gw2/professions/elementalist/data/ids.js';
 import type {
@@ -34,7 +34,7 @@ function prepareElementalistSpearEvent(context: ElementalistRuntime, event: Simu
   );
 }
 
-/** Retire cast bookkeeping after shared commit observers; delayed Fulgor work retains its own snapshot. */
+/** Retire cast bookkeeping after shared commit observers; prepared strikes retain their accepted bonuses. */
 function finishElementalistSpearCast(context: ElementalistRuntime, cast: RuntimeCast<ElementalistSkill>): void {
   delete context.profession.core.spearFollowups[cast.id];
 }
@@ -227,11 +227,8 @@ export const elementalistSpearLifecycle = {
     return duration * skillNumber(requireSkill(context.helpers, ID.RIPPLE), 'nextSkillRechargeMultiplier');
   },
   sideEffectHandlers: {
-    'elementalist.replace-fulgor'(context, trigger, action) {
-      if (trigger.kind !== 'cast') throw new TypeError('Fulgor requires a cast trigger.');
-
-      replaceFulgor(context, trigger.cast, action);
-    },
+    'elementalist.apply-fulgor': applyFulgor,
+    'elementalist.fulgor-seethe': updateFulgorSeethe,
     'elementalist.open-etching'(context, trigger) {
       if (trigger.kind !== 'cast') throw new TypeError('Etchings require a cast trigger.');
 
@@ -245,7 +242,7 @@ export const elementalistSpearLifecycle = {
   },
   tasks: {
     ...elementalistSpearMechanicHandlers,
-    'elementalist.fulgor-pulse': fulgorPulse,
+    'elementalist.fulgor-pulse': pulseFulgor,
     'elementalist.etching-expire'(runtime) {
       const state = runtime.profession.core;
       for (const [name, progress] of Object.entries(state.etchings))
@@ -253,64 +250,3 @@ export const elementalistSpearLifecycle = {
     }
   }
 } satisfies RuntimeHooks<ElementalistRuntimeState, ElementalistSkill>;
-
-const FULGOR_OWNER = { id: 'elementalist.fulgor', generation: 0 };
-
-/** Pending work owns the snapshot, so cast completion cannot retire a live Fulgor sequence. */
-interface FulgorSequence {
-  packets: ElementalistSimulationEvent[];
-  empowerment: ElementalistCoreState['spearFollowups'][string] | undefined;
-}
-
-function scheduleNextPulse(context: ElementalistRuntime, sequence: FulgorSequence): void {
-  if (sequence.packets.length)
-    context.schedule('elementalist.fulgor-pulse', sequence.packets[0].at, sequence, FULGOR_OWNER);
-}
-
-/** A committed recast replaces only the procedural stream; ordinary strikes keep their existing lifetime. */
-function replaceFulgor(
-  context: ElementalistRuntime,
-  cast: RuntimeCast<ElementalistSkill>,
-  action: CustomSideEffectAction
-): void {
-  const pulse = requireEffect(cast.skill, 'strike', 'Fulgor', action);
-
-  if (!pulse?.ticks?.length) throw new TypeError('Fulgor requires an explicit strike timeline.');
-
-  context.cancelOwner(FULGOR_OWNER);
-  const packets: ElementalistSimulationEvent[] = pulse.ticks.map((tick) => ({
-    type: 'damage',
-    at: gw2Time(Math.max(context.time, cast.start + tick.atMs / 1000)),
-    source: cast.skill.name,
-    sourceId: cast.skill.id,
-    actorType: ACTOR.EFFECT,
-    ownerActorType: ACTOR.PLAYER,
-    skillName: cast.skill.name,
-    skillId: cast.skill.id,
-    // Procedural packets preserve the authored chart label independently of their skill attribution.
-    damageBreakdownName: pulse.damageBreakdownName,
-    coefficient: tick.coefficient,
-    flatStrikeBase: Number(tick.flatStrikeBase),
-    flatStrikePowerCoeff: Number(tick.flatStrikePowerCoeff),
-    canCrit: false,
-    activationId: cast.id,
-    offTarget: cast.command.offTarget
-  }));
-  scheduleNextPulse(context, {
-    packets,
-    empowerment: context.profession.core.spearFollowups[cast.id]
-  });
-}
-
-/** Carry the consumed control flag forward with the remaining pulses, releasing the snapshot after the last one. */
-function fulgorPulse(context: ElementalistRuntime, data: unknown): void {
-  const {
-    packets: [packet, ...remaining],
-    empowerment
-  } = data as FulgorSequence;
-  const empowered = empowerSpearPacket(context, packet, empowerment);
-  context.effects.emit(
-    elementalistStrikeRequest(context, { ...empowered, coefficient: Number(empowered.coefficient) })
-  );
-  scheduleNextPulse(context, { packets: remaining, empowerment });
-}

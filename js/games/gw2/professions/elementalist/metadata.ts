@@ -4,6 +4,8 @@ import type { MetadataFields, MetadataFromFields } from '#gw2/platform/events/me
 export const ELEMENTALIST_METADATA_FIELDS = Object.freeze({
   /** Captured Seethe bonuses survive cast cleanup and resource consumption until their packets resolve. */
   elementalistSeetheDamageFactor: 'number',
+  /** Identifies Fulgor's debuff when traits calculate its payout Power. */
+  elementalistFulgorDamageOverTime: 'boolean',
   hitboxIndex: 'number',
   smallHitboxCap: 'number',
   largeHitboxOnly: 'boolean'

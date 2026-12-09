@@ -88,10 +88,8 @@ test('Fulgor action patches reach procedural damage without changing ordinary at
   const profession = preview({
     [ID.FULGOR]: {
       sideEffects: {
-        pulses: {
-          effects: [
-            { type: 'strike', name: 'Fulgor', tickIndex: 'all', flatStrikeBase: 321, flatStrikePowerCoeff: 0.2 }
-          ]
+        debuff: {
+          effects: [{ type: 'strike', name: 'Fulgor', flatStrikeBase: 321, flatStrikePowerCoeff: 0.2 }]
         }
       }
     }
@@ -114,13 +112,11 @@ test('Fulgor action patches reach procedural damage without changing ordinary at
   const action = result.events.find((event) => event.type === 'action' && event.skillId === ID.FULGOR);
   const pulses = result.resolvedEvents.filter((event) => event.type === 'damage' && event.actorType === 'effect');
   assert.ok(pulses.length > 0);
+  assert.equal(observedRuntime(result).profession.core.fulgor.base, 321);
+  assert.equal(observedRuntime(result).profession.core.fulgor.scaling, 0.2);
   assert.ok(
     pulses.every(
-      (event) =>
-        event.flatStrikeBase === 321 &&
-        event.flatStrikePowerCoeff === 0.2 &&
-        event.canCrit === false &&
-        event.activationId === action.activationId
+      (event) => event.flatDamage > 0 && event.canCrit === false && event.activationId === action.activationId
     )
   );
   assert.ok(
@@ -131,32 +127,28 @@ test('Fulgor action patches reach procedural damage without changing ordinary at
   assert.ok(result.events.some((event) => event.condition === 'Vulnerability'));
 });
 
-test('Fulgor still rejects removal of its required procedural timeline', () => {
-  // Ownership changes must not turn a previously invalid declaration into a silent partial cast.
+test('removing Fulgor debuff damage preserves ordinary attacks without scheduling a debuff', () => {
   const profession = preview({
-    [ID.FULGOR]: {
-      sideEffects: {
-        pulses: {
-          removeEffects: [{ type: 'strike', name: 'Fulgor' }]
-        }
-      }
-    }
+    [ID.FULGOR]: { sideEffects: { debuff: { removeEffects: [{ type: 'strike', name: 'Fulgor' }] } } }
   });
-  assert.throws(
-    () =>
-      runElementalist(
-        [{ type: 'cast', skillId: ID.FULGOR }],
-        {
-          patchId: 'side-effect-ownership',
-          specialization: 'Core',
-          primaryWeapon: 'Spear',
-          startAttunement: 'Air',
-          selectedTraitIds: []
-        },
-        { profession }
-      ),
-    /Fulgor requires an explicit strike timeline/
+  const result = runElementalist(
+    [
+      { type: 'cast', skillId: ID.FULGOR },
+      { type: 'wait', durationMs: 6000 }
+    ],
+    {
+      patchId: 'side-effect-ownership',
+      specialization: 'Core',
+      primaryWeapon: 'Spear',
+      startAttunement: 'Air',
+      selectedTraitIds: []
+    },
+    { profession }
   );
+  assert.deepEqual(result.warnings, []);
+  assert.equal(observedRuntime(result).profession.core.fulgor, null);
+  assert.ok(result.resolvedEvents.some((event) => event.type === 'damage' && event.actorType === 'player'));
+  assert.ok(!result.resolvedEvents.some((event) => event.damageBreakdownName === 'Fulgor (DoT)'));
 });
 
 test('Fervent Stance owns its expiry and later dual-attack reward independently of immediate boons', () => {

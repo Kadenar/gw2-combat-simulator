@@ -1,8 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { createCanonicalCatalog } from '#gw2/platform/skills/catalog.js';
-import { createCatalogNormalizer } from '#gw2/platform/skills/validation.js';
 import {
   ELEMENTALIST_ATTUNEMENT_SKILL_IDS,
   ELEMENTALIST_SKILL_IDS as ID,
@@ -14,8 +12,6 @@ import { withSkill } from '#tests/helpers/catalog-overrides.js';
 import { runElementalist } from '#tests/helpers/elementalist-simulation.js';
 import { observedRuntime } from '#tests/helpers/observed-runtime.js';
 import { assertFlooredDamageMultiplier } from '#tests/helpers/rounded-damage.js';
-
-const { normalizeSkillEffects } = createCatalogNormalizer(createCanonicalCatalog());
 
 // Patch declarations through every catalog lookup while retaining the real lifecycle and state owners.
 function patchedProfession(changes, afterCommit) {
@@ -168,139 +164,6 @@ test('ordinary spear snapshots retire at completion while prepared delayed strik
 
       assert.deepEqual(observedRuntime(result).profession.core.spearFollowups, {});
     }
-  }
-});
-
-test('Fulgor keeps spear bonuses through the final procedural packet and consumes control only once', () => {
-  // Remove ordinary strikes so a delayed packet must consume control; equal-time tail packets share one snapshot.
-  const base = patchedProfession([[ID.FULGOR, { effects: [], cooldown: 0 }]]);
-  const profession = {
-    ...base,
-    runtimeFor(config) {
-      const native = base.runtimeFor(config);
-      return {
-        ...native,
-        catalog: withSkill(native.catalog, ID.FULGOR, {
-          sideEffects: native.catalog.skillsById.get(ID.FULGOR).sideEffects.map((rule) => ({
-            ...rule,
-            do: {
-              ...rule.do,
-              effects: normalizeSkillEffects(
-                [
-                  {
-                    type: 'strike',
-                    name: 'Fulgor',
-                    ticks: [1000, 2000, 2000].map((atMs) => ({
-                      atMs,
-                      coefficient: 2,
-                      flatStrikeBase: 0,
-                      flatStrikePowerCoeff: 0
-                    }))
-                  }
-                ],
-                'Fulgor snapshot fixture'
-              )
-            }
-          }))
-        })
-      };
-    }
-  };
-  const result = runElementalist(
-    [
-      { type: 'cast', skillId: ID.FULGOR },
-      { type: 'wait', durationMs: 1000 },
-      { type: 'cast', skillId: ID.FULGOR, interruptAfterMs: 0 },
-      { type: 'wait', durationMs: 3000 }
-    ],
-    { specialization: 'Core', primaryWeapon: 'Spear', startAttunement: 'Air', selectedTraitIds: [] },
-    {
-      profession,
-      initialize(runtime) {
-        Object.assign(runtime.profession.core, {
-          spearNextDamageBonus: true,
-          spearNextGuaranteedCritical: true,
-          spearNextControlHit: true
-        });
-      },
-      timeline: [
-        {
-          at: 1.5,
-          run(runtime) {
-            // Delayed work retains its own snapshot after the cast's entry has been retired.
-            assert.deepEqual(runtime.profession.core.spearFollowups, {});
-          }
-        },
-        { at: 2.1, run: (runtime) => assert.deepEqual(runtime.profession.core.spearFollowups, {}) }
-      ]
-    }
-  );
-  assert.deepEqual(result.warnings, []);
-  const strikes = result.events.filter((event) => event.type === 'damage' && event.skillId === ID.FULGOR);
-  assert.ok(strikes.every((event) => event.metadata?.elementalistSeetheDamageFactor > 1 && event.forceCrit));
-  assert.ok(strikes.some((event) => event.at === 2));
-  assert.equal(result.events.filter((event) => event.type === 'control' && event.skillId === ID.FULGOR).length, 1);
-});
-
-test('Fulgor replaces only its extra stream on commitment and retains targeting and attribution', () => {
-  for (const mode of ['full', 'cancelled', 'removed']) {
-    const result = runElementalist(
-      [
-        { type: 'cast', skillId: ID.FULGOR },
-        { type: 'wait', durationMs: 1000 },
-        { type: 'cast', skillId: ID.FULGOR, offTarget: true, ...(mode === 'cancelled' ? { interruptAfterMs: 0 } : {}) },
-        { type: 'wait', durationMs: 5500 }
-      ],
-      { specialization: 'Core', primaryWeapon: 'Spear', startAttunement: 'Air', selectedTraitIds: [] },
-      {
-        profession: patchedProfession([
-          [ID.FULGOR, { cooldown: 0, ...(mode === 'removed' ? { sideEffects: [] } : {}) }]
-        ]),
-        initialize(runtime) {
-          runtime.profession.core.spearNextDamageBonus = true;
-        },
-        timeline: [
-          {
-            at: 3,
-            run(runtime) {
-              // Neither surviving nor replaced pulse sequences retain entries in cast state.
-              assert.deepEqual(runtime.profession.core.spearFollowups, {});
-            }
-          }
-        ]
-      }
-    );
-    assert.deepEqual(result.warnings, []);
-    assert.deepEqual(observedRuntime(result).profession.core.spearFollowups, {});
-    const [first, second] = result.events.filter((event) => event.type === 'action' && event.skillId === ID.FULGOR);
-    const extra = result.events.filter(
-      (event) => event.type === 'damage' && event.skillId === ID.FULGOR && event.actorType === 'effect'
-    );
-    const priorTail = extra.filter((event) => event.activationId === first.activationId && event.at > second.endsAt);
-
-    if (mode === 'removed') assert.deepEqual(extra, []);
-    else {
-      assert.ok(extra.length > 0);
-      assert.equal(priorTail.length > 0, mode === 'cancelled');
-      assert.ok(extra.every((event) => event.canCrit === false && event.ownerActorType === 'player'));
-
-      if (mode === 'full') {
-        const replaced = extra.filter((event) => event.activationId === second.activationId);
-        assert.ok(replaced.length > 0);
-        assert.ok(replaced.every((event) => event.offTarget === true && !(event.damage > 0)));
-      }
-    }
-
-    // Replacing the extra stream never cancels the first activation's ordinary weapon packets.
-    assert.ok(
-      result.resolvedEvents.some(
-        (event) =>
-          event.type === 'damage' &&
-          event.actorType === 'player' &&
-          event.activationId === first.activationId &&
-          event.at > second.endsAt
-      )
-    );
   }
 });
 

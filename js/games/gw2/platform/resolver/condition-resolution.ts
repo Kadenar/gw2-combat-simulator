@@ -718,6 +718,7 @@ export function createGw2ConditionResolution({
   }
 
   return Object.freeze({
+    nextPulseAt,
     state: conditionState,
     retireCompanionConditions,
     activeConditionStackCount,
@@ -807,6 +808,8 @@ interface Gw2ConditionTickResult {
 }
 
 export interface Gw2ConditionResolution {
+  /** Non-condition damage over time shares the target's payout phase. */
+  nextPulseAt(after: number): number;
   readonly state: ReadonlyMap<string, Gw2ResolverConditionState>;
   retireCompanionConditions(companionId: string, at: number): void;
   activeConditionStackCount(context: Gw2ResolverRuntime, name: string, at: number): number;

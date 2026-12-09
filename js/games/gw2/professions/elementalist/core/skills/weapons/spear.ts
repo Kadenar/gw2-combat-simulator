@@ -11,7 +11,16 @@
  * `core/mechanics/availability.ts`, and the table is merged in by `core/skills/index.ts`.
  */
 import { isGw2PlayerModifierOwnedEvent } from '#gw2/platform/combat/state/event-ownership.js';
-import { BOON, COMBO_FIELD, COMBO_FINISHER, CONDITION, CONTROL, STATUS, WEAPON } from '#gw2/platform/constants.js';
+import {
+  ACTOR,
+  BOON,
+  COMBO_FIELD,
+  COMBO_FINISHER,
+  CONDITION,
+  CONTROL,
+  STATUS,
+  WEAPON
+} from '#gw2/platform/constants.js';
 import { impactEffects } from '#gw2/platform/effects/authoring.js';
 import type { SkillDefinition } from '#gw2/platform/skills/types.js';
 import { ELEMENTALIST_SKILL_IDS as ID } from '#gw2/professions/elementalist/data/ids.js';
@@ -114,6 +123,8 @@ export const ELEMENTALIST_CORE_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Sk
         factor: (context) => context.event?.metadata?.elementalistSeetheDamageFactor ?? 1,
         when: (context) =>
           isGw2PlayerModifierOwnedEvent(context.event) &&
+          // Fulgor consumes the entitlement through its DoT window, not its direct strikes.
+          context.event?.skillId !== ID.FULGOR &&
           context.event?.metadata?.elementalistSeetheDamageFactor != null
       }
     ],
@@ -529,52 +540,58 @@ export const ELEMENTALIST_CORE_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Sk
     cooldown: 6,
     skillFamily: 'Weapon skill',
     castTimeMs: 560,
+    // Each accepted field strike earns debuff duration; casts and misses do not own its lifetime.
     effects: [
-      ...impactEffects({ atMs: 480, timingAnchor: 'castStart', timingScale: 'cast' }, [
-        { type: 'strike', coefficient: 0.4 },
-        { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 1, duration: 6 }
-      ]),
-      ...impactEffects({ atMs: 1480, timingAnchor: 'castStart', timingScale: 'cast' }, [
-        { type: 'strike', coefficient: 0.4 },
-        { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 1, duration: 6 }
-      ]),
-      ...impactEffects({ atMs: 2480, timingAnchor: 'castStart', timingScale: 'cast' }, [
-        { type: 'strike', coefficient: 0.4 },
-        { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 1, duration: 6 }
-      ]),
-      ...impactEffects({ atMs: 3480, timingAnchor: 'castStart', timingScale: 'cast' }, [
-        { type: 'strike', coefficient: 0.4 },
-        { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 1, duration: 6 }
-      ]),
-      ...impactEffects({ atMs: 4480, timingAnchor: 'castStart', timingScale: 'cast' }, [
-        { type: 'strike', coefficient: 0.4 },
-        { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 1, duration: 6 }
-      ])
-    ].map((effect) => ({ ...effect, damageBreakdownName: 'Fulgor (Strike)' })),
-    // Replace the previous noncritical pulse stream while retaining the ordinary strike and Vulnerability.
-    sideEffects: [
       {
-        on: 'castCommit',
-        do: {
-          type: 'elementalist.replace-fulgor',
-          id: 'pulses',
-          // The replaceable sequence owns this timeline independently of the ordinary attacks below.
-          effects: [
-            {
-              type: 'strike',
-              name: 'Fulgor',
-              // Separate the damage streams in charts while retaining the owning skill and its icon.
-              damageBreakdownName: 'Fulgor (DoT)',
-              ticks: Array.from({ length: 6 }, (_, index) => ({
-                atMs: 320 + index * 1000,
-                coefficient: 0,
-                flatStrikeBase: 200,
-                flatStrikePowerCoeff: 0.4
-              }))
-            }
-          ]
-        }
-      }
+        type: 'strike',
+        damageBreakdownName: 'Fulgor (Strike)',
+        timingAnchor: 'castStart',
+        timingScale: 'cast',
+        // Benchmark and isolated combat logs support 0.48 per strike despite the API's 0.4.
+        ticks: [480, 1480, 2480, 3480, 4480].map((atMs) => ({ atMs, coefficient: 0.48 })),
+        reactions: [
+          {
+            on: 'damage.resolved',
+            actor: ACTOR.PLAYER,
+            packets: 'each',
+            do: [
+              {
+                type: 'elementalist.apply-fulgor',
+                id: 'debuff',
+                amount: 1,
+                effects: [
+                  {
+                    type: 'strike',
+                    name: 'Fulgor',
+                    damageBreakdownName: 'Fulgor (DoT)',
+                    coefficient: 0,
+                    flatStrikeBase: 200,
+                    flatStrikePowerCoeff: 0.4,
+                    canCrit: false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            on: 'damage.resolved',
+            actor: ACTOR.PLAYER,
+            packets: 'first',
+            do: [{ type: 'elementalist.fulgor-seethe', amount: 9 }]
+          }
+        ]
+      },
+      ...[480, 1480, 2480, 3480, 4480].flatMap((atMs) =>
+        impactEffects({ atMs, timingAnchor: 'castStart', timingScale: 'cast' }, [
+          {
+            type: 'condition',
+            condition: CONDITION.VULNERABILITY,
+            stacks: 1,
+            duration: 6,
+            damageBreakdownName: 'Fulgor (Strike)'
+          }
+        ])
+      )
     ]
   },
   [ID.ENERGIZE]: {

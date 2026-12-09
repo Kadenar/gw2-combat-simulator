@@ -2,6 +2,7 @@ import { createChargeGrant, type ChargeGrant } from '#gw2/platform/combat/resour
 import { ENDURANCE } from '#gw2/platform/combat/resources/endurance-rules.js';
 import type { Gw2PlanningStateInput } from '#gw2/platform/results/types.js';
 import type { ElementalistConfig } from '#gw2/professions/elementalist/build/types.js';
+import type { FulgorDebuff } from '#gw2/professions/elementalist/core/mechanics/fulgor.js';
 import { PROFESSION_STATE_IDS as STATE } from '#gw2/professions/state-ids.js';
 import { createResourceClock, type ResourceClock } from '#kernel/resources/accrual.js';
 
@@ -61,6 +62,8 @@ export interface ElementalistCoreState {
   spearNextGuaranteedCritical: boolean;
   spearNextControlHit: boolean;
   spearFollowups: Record<string, { damage: boolean; critical: boolean; control: boolean }>;
+  fulgor: FulgorDebuff | null;
+  fulgorSeethe: { expiresAt: number; factor: number } | null;
   conjureEquipped: string | null;
   conjureExpiresAt: number;
   conjurePickups: Record<string, number>;
@@ -111,6 +114,8 @@ export function createElementalistCoreState(config: ElementalistConfig = {}): El
     spearNextGuaranteedCritical: false,
     spearNextControlHit: false,
     spearFollowups: {},
+    fulgor: null,
+    fulgorSeethe: null,
     conjureEquipped: null,
     conjureExpiresAt: 0,
     conjurePickups: {},
