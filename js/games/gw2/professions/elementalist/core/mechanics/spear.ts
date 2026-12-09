@@ -287,6 +287,8 @@ function replaceFulgor(
     ownerActorType: ACTOR.PLAYER,
     skillName: cast.skill.name,
     skillId: cast.skill.id,
+    // Procedural packets preserve the authored chart label independently of their skill attribution.
+    damageBreakdownName: pulse.damageBreakdownName,
     coefficient: tick.coefficient,
     flatStrikeBase: Number(tick.flatStrikeBase),
     flatStrikePowerCoeff: Number(tick.flatStrikePowerCoeff),

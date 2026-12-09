@@ -195,6 +195,7 @@ test('same-named trait applications do not lend a skill ID or icon to another tr
 test('same-named contributions retain their own parent, actor, display label, and explicit icon', () => {
   const identities = [
     { actorType: 'player', parentSkill: '', damageBreakdownName: 'Player effect', icon: '' },
+    { actorType: 'effect', parentSkill: '', damageBreakdownName: 'Periodic effect', icon: '' },
     {
       actorType: 'summon',
       summonKind: 'clone',

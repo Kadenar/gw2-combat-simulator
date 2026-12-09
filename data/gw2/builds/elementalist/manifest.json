@@ -22,16 +22,16 @@
         "label": "Power (Spear)",
         "build": "data/gw2/builds/elementalist/b-power-weaver-spear.json",
         "rotation": "data/gw2/rotations/elementalist/r-power-weaver-spear.json",
-        "benchmarkDps": 42735,
+        "benchmarkDps": 43596,
         "upToDate": true,
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/elementalist/power-weaver-spear",
-        "benchmarkApm": 122.4,
+        "benchmarkApm": 123.2,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 48976, "phase": 48976 },
-          "80-60": { "cumulative": 42828, "phase": 37926 },
-          "60-40": { "cumulative": 40997, "phase": 37780 },
-          "40-20": { "cumulative": 41597, "phase": 43534 },
-          "20-0": { "cumulative": 42735, "phase": 48023 }
+          "100-80": { "cumulative": 48485, "phase": 48485 },
+          "80-60": { "cumulative": 42352, "phase": 37623 },
+          "60-40": { "cumulative": 41260, "phase": 39228 },
+          "40-20": { "cumulative": 42054, "phase": 44671 },
+          "20-0": { "cumulative": 43596, "phase": 51676 }
         }
       },
       {

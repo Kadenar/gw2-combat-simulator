@@ -65,20 +65,25 @@ export const ELEMENTALIST_CORE_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Sk
     cooldown: 6,
     skillFamily: 'Weapon skill',
     castTimeMs: 560,
-    effects: impactEffects({ atMs: 440, timingAnchor: 'castStart', timingScale: 'cast' }, [
-      {
-        type: 'strike',
-        coefficient: 2.6,
-        comboFinishers: [
-          {
-            attemptGroup: 'effect:1:tick:1',
-            ownerId: 'elementalist',
-            finisherType: COMBO_FINISHER.BLAST
-          }
-        ]
-      },
-      { type: 'condition', condition: CONDITION.BURNING, stacks: 1, duration: 5 }
-    ])
+    // The launched barrage survives a cut to the remaining animation.
+    interruptCommitMs: 400,
+    effects: impactEffects(
+      { atMs: 440, timingAnchor: 'castStart', timingScale: 'cast', persistsAfterInterrupt: true },
+      [
+        {
+          type: 'strike',
+          coefficient: 2.6,
+          comboFinishers: [
+            {
+              attemptGroup: 'effect:1:tick:1',
+              ownerId: 'elementalist',
+              finisherType: COMBO_FINISHER.BLAST
+            }
+          ]
+        },
+        { type: 'condition', condition: CONDITION.BURNING, stacks: 1, duration: 5 }
+      ]
+    )
   },
   [ID.SEETHE]: {
     name: 'Seethe',
@@ -545,7 +550,7 @@ export const ELEMENTALIST_CORE_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Sk
         { type: 'strike', coefficient: 0.4 },
         { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 1, duration: 6 }
       ])
-    ],
+    ].map((effect) => ({ ...effect, damageBreakdownName: 'Fulgor (Strike)' })),
     // Replace the previous noncritical pulse stream while retaining the ordinary strike and Vulnerability.
     sideEffects: [
       {
@@ -558,6 +563,8 @@ export const ELEMENTALIST_CORE_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Sk
             {
               type: 'strike',
               name: 'Fulgor',
+              // Separate the damage streams in charts while retaining the owning skill and its icon.
+              damageBreakdownName: 'Fulgor (DoT)',
               ticks: Array.from({ length: 6 }, (_, index) => ({
                 atMs: 320 + index * 1000,
                 coefficient: 0,

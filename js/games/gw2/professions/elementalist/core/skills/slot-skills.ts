@@ -333,7 +333,8 @@ export const ELEMENTALIST_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, S
     cooldown: 25,
     skillFamily: 'Glyph',
     castTimeMs: 1120,
-    interruptCommitMs: 1080,
+    // The field launches before the remaining animation, so an aftercast cut keeps its damage and burning.
+    interruptCommitMs: 880,
     effects: impactEffects({ timingAnchor: 'castStart', timingScale: 'cast', persistsAfterInterrupt: true }, [
       {
         type: 'strike',
