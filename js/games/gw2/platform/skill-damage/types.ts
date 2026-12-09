@@ -69,6 +69,15 @@ export interface SkillDamageStrikeBreakdown {
   readonly variesAcrossHits: boolean;
 }
 
+/** Player effects and summoned phantasms retain separate totals and calculation inputs. */
+export interface SkillDamageStrikeComponent {
+  readonly source: 'player' | 'phantasm';
+  readonly hits: number;
+  readonly coefficient: number;
+  readonly damage: number;
+  readonly breakdown: SkillDamageStrikeBreakdown | null;
+}
+
 /** Applications with the same owner, duration, and sampled damage facts, aggregated into one row. */
 export interface SkillDamageConditionRow {
   readonly condition: string;
@@ -96,7 +105,7 @@ export interface SkillDamageMeasurement {
   readonly strike: number;
   readonly conditionDamage: number;
   readonly total: number;
-  readonly strikeBreakdown: SkillDamageStrikeBreakdown | null;
+  readonly strikeComponents: readonly SkillDamageStrikeComponent[];
   readonly conditions: readonly SkillDamageConditionRow[];
 }
 

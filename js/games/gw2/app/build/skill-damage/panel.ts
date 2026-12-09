@@ -496,12 +496,22 @@ function breakdownHtml(row: SkillDamageRowView, model: SkillDamageViewModel): st
     `<span class="sd-fact"><span>${esc(label)}</span> <b class="sd-mono">${value}</b></span>`;
   // Row columns already show totals and efficiency; expansion focuses on how the damage is calculated.
   const sections: string[] = [];
-  const strike = m.strikeBreakdown;
+  // Each actor gets its own subtotal and facts; the collapsed row retains the combined strike total.
+  for (const component of m.strikeComponents) {
+    const strike = component.breakdown;
+    const label = component.source === 'phantasm' ? 'Phantasm' : m.strikeComponents.length > 1 ? 'Player' : 'Strike';
 
-  if (strike) {
+    if (!strike) {
+      sections.push(
+        `<section class="sd-component" aria-label="${label} breakdown"><div class="sd-component-heading"><strong>${label}</strong><b class="sd-mono">${integer(component.damage)}</b></div></section>`
+      );
+      continue;
+    }
+
     const inputs = [
+      fact('Hits', integer(component.hits)),
       strike.weaponStrength == null ? '' : fact('Weapon strength', integer(strike.weaponStrength)),
-      fact('Coefficient', m.coefficient.toFixed(2)),
+      fact('Coefficient', component.coefficient.toFixed(2)),
       fact('Power', integer(strike.power)),
       model.targetArmor ? fact('Target armor', integer(model.targetArmor)) : '',
       fact('Crit chance', percent(strike.criticalChance)),
@@ -514,7 +524,7 @@ function breakdownHtml(row: SkillDamageRowView, model: SkillDamageViewModel): st
       ? '<span><small>Sum of individually calculated hits</small></span>'
       : `<span>${integer(strike.baseDamage)} <small>base</small></span><span>&times;</span><span>${strike.outgoingMultiplier.toFixed(3)} <small>modifiers</small></span><span>&times;</span><span>${strike.averagedCriticalMultiplier.toFixed(3)} <small>critical average</small></span><span>=</span>`;
     sections.push(
-      `<section class="sd-component" aria-label="Strike breakdown"><div class="sd-component-heading"><strong>Strike</strong><span class="sd-formula">${formula}<b>${integer(m.strike)}</b></span></div><details class="sd-calculation-details"><summary>Calculation details</summary><div class="sd-facts">${inputs}</div><div class="sd-modifier-list">${contributorList(strike.contributors)}</div>${strike.variesAcrossHits ? '<p class="sd-note">Power, weapon strength, critical values, and modifiers shown describe the first hit. These inputs vary across hits; damage totals include every hit.</p>' : ''}</details></section>`
+      `<section class="sd-component" aria-label="${label} breakdown"><div class="sd-component-heading"><strong>${label}</strong><span class="sd-formula">${formula}<b>${integer(component.damage)}</b></span></div><details class="sd-calculation-details"><summary>Calculation details</summary><div class="sd-facts">${inputs}</div><div class="sd-modifier-list">${contributorList(strike.contributors)}</div>${strike.variesAcrossHits ? '<p class="sd-note">Power, weapon strength, critical values, and modifiers shown describe the first hit. These inputs vary across hits; damage totals include every hit.</p>' : ''}</details></section>`
     );
   }
 

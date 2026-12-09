@@ -381,7 +381,7 @@ test("Assassin's Signet previews Off, Passive and Active as mutually exclusive P
     assert.ok(strike);
     const [result] = evaluateSkillDamage({ ...request, occurrences: [strike] }, app.profession).occurrences;
     assert.equal(result.status, 'measured', result.reason);
-    assert.equal(result.measurement.strikeBreakdown.power, unequipped + bonus);
+    assert.equal(result.measurement.strikeComponents[0].breakdown.power, unequipped + bonus);
   }
 
   assert.deepEqual({ build: app.build, attributes: app.attributeData }, saved);
@@ -488,8 +488,8 @@ test('Berserk gives ordinary and primal previews their native attributes and tra
   assert.ok(primal);
   const [result] = evaluateSkillDamage({ ...request, occurrences: [primal] }, app.profession).occurrences;
   assert.equal(result.status, 'measured', result.reason);
-  close(result.measurement.strikeBreakdown.power, active.Power.final);
-  close(result.measurement.strikeBreakdown.criticalChance * 100, active['Critical Chance'].final);
+  close(result.measurement.strikeComponents[0].breakdown.power, active.Power.final);
+  close(result.measurement.strikeComponents[0].breakdown.criticalChance * 100, active['Critical Chance'].final);
 });
 
 // Skill windows use actual slotted skills, while native profession windows need no prerequisite cast.
@@ -623,7 +623,7 @@ test('Herald can preview Facet of Nature on a weapon without equipping Dragon', 
     const [result] = evaluateSkillDamage({ ...request, occurrences: [strike] }, app.profession).occurrences;
     assert.equal(result.status, 'measured', result.reason);
     close(
-      result.measurement.strikeBreakdown.outgoingMultiplier,
+      result.measurement.strikeComponents[0].breakdown.outgoingMultiplier,
       stats(app, { upkeep: value })['Strike Multiplier'].final
     );
   }
@@ -659,7 +659,7 @@ test('Cartridges apply the selected explosion bonus and leave ordinary strikes a
     });
     const factors = evaluateSkillDamage({ ...request, occurrences }, app.profession).occurrences.map((result) => {
       assert.equal(result.status, 'measured', result.reason);
-      return result.measurement.strikeBreakdown.outgoingMultiplier;
+      return result.measurement.strikeComponents[0].breakdown.outgoingMultiplier;
     });
     baseline ??= factors;
     close(factors[0], baseline[0]);

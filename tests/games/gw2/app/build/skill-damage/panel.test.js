@@ -3,7 +3,9 @@ import test from 'node:test';
 
 import { renderSkillDamage, renderSkillDamageChange } from '#gw2/app/build/skill-damage/panel.js';
 import { evaluateSkillDamage } from '#gw2/platform/skill-damage/measure-occurrences.js';
+import { createCanonicalCatalog } from '#gw2/platform/skills/catalog.js';
 import { inertContainer } from '#tests/helpers/dom.js';
+import { defineTestProfession } from '#tests/helpers/profession.js';
 import { firstPresetBuildPath, headlessApp, skillDamageFixture } from '#tests/helpers/skill-damage.js';
 
 // Exercise panel rendering and worker delivery with detached DOM regions.
@@ -207,6 +209,54 @@ test('skill damage breakdowns identify individual charges and pulses', async (t)
     assert.ok(occurrence, name);
     listeners.get('click')({ target: { closest: () => ({ dataset: { sdRow: occurrence.id } }) } });
     assert.match(table.innerHTML, new RegExp(`class="sd-breakdown"><p class="sd-note">Per ${unit}`));
+  }
+});
+
+// Mixed actors render independent subtotals and facts instead of explaining both with the first hit's inputs.
+test('strike breakdown renders player and phantasm calculations separately', async (t) => {
+  const app = await headlessApp('mesmer', await firstPresetBuildPath('mesmer'));
+  const fixture = panelFixture(t, app);
+  renderSkillDamage(app);
+  const { plan } = fixture;
+  const entry = plan.request.occurrences.find((entry) => entry.effect.kind === 'skill');
+  const profession = defineTestProfession({
+    id: 'split-preview',
+    name: 'Split preview fixture',
+    catalog: createCanonicalCatalog({
+      skills: [
+        {
+          id: 991001,
+          name: 'Split strike',
+          castTimeMs: 0,
+          effects: [
+            { type: 'strike', actorType: 'player', coefficient: 1, weaponStrength: 1000 },
+            { type: 'strike', actorType: 'summon', summonKind: 'phantasm', coefficient: 2, weaponStrength: 2000 }
+          ]
+        }
+      ]
+    })
+  });
+  const result = evaluateSkillDamage(
+    { config: {}, occurrences: [{ ...entry, effect: { kind: 'skill', id: 991001 }, variants: [] }] },
+    profession
+  );
+  fixture.receive(plan.signature, result, '');
+  fixture.click({ sdRow: entry.id });
+  const html = fixture.table.innerHTML;
+  const player = html.match(/<section class="sd-component" aria-label="Player breakdown">[\s\S]*?<\/section>/)?.[0];
+  const phantasm = html.match(/<section class="sd-component" aria-label="Phantasm breakdown">[\s\S]*?<\/section>/)?.[0];
+  assert.ok(player && phantasm);
+  for (const [section, component] of [
+    [player, result.occurrences[0].measurement.strikeComponents[0]],
+    [phantasm, result.occurrences[0].measurement.strikeComponents[1]]
+  ]) {
+    assert.ok(section.includes(`<b>${Math.round(component.damage).toLocaleString('en-US')}</b>`));
+    assert.ok(section.includes(`Coefficient</span> <b class="sd-mono">${component.coefficient.toFixed(2)}</b>`));
+    assert.ok(
+      section.includes(
+        `Weapon strength</span> <b class="sd-mono">${component.breakdown.weaponStrength.toLocaleString('en-US')}</b>`
+      )
+    );
   }
 });
 

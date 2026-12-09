@@ -67,7 +67,7 @@ test('isolated bundle attacks lose held bonuses when the conjure expires before 
     };
     return evaluateSkillDamage({ config, occurrences }, profession).occurrences.map((row) => {
       assert.equal(row.status, 'measured', row.reason);
-      return row.measurement.strikeBreakdown.criticalDamageMultiplier;
+      return row.measurement.strikeComponents[0].breakdown.criticalDamageMultiplier;
     });
   };
 

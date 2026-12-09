@@ -466,8 +466,8 @@ test('damage modifiers retain full player health and selected target health', ()
   const [low] = evaluate(profession, [occurrence(991001)], { target: { health: 100, fixedHealthFraction: 0.25 } });
   assert.equal(high.status, 'measured');
   assert.equal(
-    low.measurement.strikeBreakdown.outgoingMultiplier,
-    high.measurement.strikeBreakdown.outgoingMultiplier * 2
+    low.measurement.strikeComponents[0].breakdown.outgoingMultiplier,
+    high.measurement.strikeComponents[0].breakdown.outgoingMultiplier * 2
   );
   assert.ok(low.measurement.total > high.measurement.total);
 });
@@ -478,6 +478,37 @@ test('a shared cache cannot reuse a result from different content', () => {
   const [second] = evaluate(fixture([{ type: 'strike', coefficient: 2 }]), [occurrence(991001)], {}, cache);
   assert.equal(second.measurement.coefficient, first.measurement.coefficient * 2);
   assert.ok(second.measurement.total > first.measurement.total);
+});
+
+// Summon attribution separates calculation inputs while every component still contributes to the row total.
+test('strike components keep player and phantasm facts separate', () => {
+  const player = { type: 'strike', coefficient: 1, actorType: 'player' };
+  const phantasm = { type: 'strike', coefficient: 2, actorType: 'summon', summonKind: 'phantasm' };
+  for (const effects of [[player], [phantasm], [phantasm, player]]) {
+    const [row] = evaluate(fixture(effects), [occurrence(991001)]);
+    assert.equal(row.status, 'measured');
+    const { strikeComponents: components, strike, hits, coefficient } = row.measurement;
+    assert.deepEqual(
+      components.map((component) => component.source),
+      effects.length === 2 ? ['player', 'phantasm'] : [effects[0] === player ? 'player' : 'phantasm']
+    );
+    assert.equal(
+      components.reduce((sum, component) => sum + component.damage, 0),
+      strike
+    );
+    assert.equal(
+      components.reduce((sum, component) => sum + component.hits, 0),
+      hits
+    );
+    assert.equal(
+      components.reduce((sum, component) => sum + component.coefficient, 0),
+      coefficient
+    );
+    for (const component of components) {
+      assert.equal(component.coefficient, component.source === 'player' ? 1 : 2);
+      assert.equal(component.breakdown.variesAcrossHits, false);
+    }
+  }
 });
 
 // The first hit's factors must never masquerade as a formula for changing later hits.
@@ -511,7 +542,7 @@ test('strike breakdown marks changing critical and attribute inputs while preser
     };
     const [row] = evaluate(profession, [occurrence(991001)], config);
     assert.equal(row.status, 'measured');
-    assert.equal(row.measurement.strikeBreakdown.variesAcrossHits, true);
+    assert.equal(row.measurement.strikeComponents[0].breakdown.variesAcrossHits, true);
     const combat = simulateGw2({
       profession,
       config,
@@ -522,7 +553,7 @@ test('strike breakdown marks changing critical and attribute inputs while preser
   }
 
   const [uniform] = evaluate(fixture([{ type: 'strike', coefficient: 1 }]), [occurrence(991001)]);
-  assert.equal(uniform.measurement.strikeBreakdown.variesAcrossHits, false);
+  assert.equal(uniform.measurement.strikeComponents[0].breakdown.variesAcrossHits, false);
 });
 
 // Unsupported precast declarations cannot borrow the equipped relic's state or produce misleading damage.
@@ -543,5 +574,5 @@ test('relic occurrences require their own runtime owner and retain the equipped 
   );
   const [equipped] = evaluate(profession, [definition], { relic: 'Bloodstone' });
   assert.equal(equipped.status, 'measured');
-  assert.equal(equipped.measurement.strikeBreakdown.outgoingMultiplier, 1.07);
+  assert.equal(equipped.measurement.strikeComponents[0].breakdown.outgoingMultiplier, 1.07);
 });

@@ -12,7 +12,8 @@ import type {
   SkillDamageOccurrence,
   SkillDamageOccurrenceResult,
   SkillDamageRequest,
-  SkillDamageStrikeBreakdown
+  SkillDamageStrikeBreakdown,
+  SkillDamageStrikeComponent
 } from '#gw2/platform/skill-damage/types.js';
 import type { CanonicalCatalog } from '#gw2/platform/skills/types.js';
 
@@ -150,9 +151,28 @@ function measureEvents(
     strike,
     conditionDamage,
     total: strike + conditionDamage,
-    strikeBreakdown: strikeBreakdown(strikeHits),
+    strikeComponents: strikeComponents(strikeHits),
     conditions
   };
+}
+
+/** Group by the damage actor so phantasms never inherit the player's displayed calculation inputs. */
+function strikeComponents(strikes: readonly StrikeHit[]): SkillDamageStrikeComponent[] {
+  return (['player', 'phantasm'] as const).flatMap((source) => {
+    const hits = strikes.filter((hit) => (hit.summonKind === 'phantasm' ? 'phantasm' : 'player') === source);
+
+    if (!hits.length) return [];
+
+    return [
+      {
+        source,
+        hits: hits.reduce((total, hit) => total + (Number(hit.hits) || 1), 0),
+        coefficient: hits.reduce((total, hit) => total + (Number(hit.coefficient) || 0), 0),
+        damage: hits.reduce((total, hit) => total + hit.damage, 0),
+        breakdown: strikeBreakdown(hits)
+      }
+    ];
+  });
 }
 
 /** Sums counted hits; the factor list comes from the first hit, and a flag says when later hits differed. */

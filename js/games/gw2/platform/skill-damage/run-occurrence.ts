@@ -78,7 +78,15 @@ export function executeDamageOccurrence(
     throw new DamageCalculationError('missing-input', `Select ${food.foodId} in the build to measure this occurrence.`);
 
   const belongs = (event: SimulationEventBase): boolean => {
-    if (event.actorType === ACTOR.SUMMON || event.summonOwner != null) return false;
+    // A phantasm's finite attack belongs to its summoning skill; unrelated summons stay outside the occurrence.
+    if (event.actorType === ACTOR.SUMMON || event.summonOwner != null) {
+      if (
+        effect.kind !== 'skill' ||
+        event.summonKind !== 'phantasm' ||
+        (event.skillId !== effect.id && event.sourceId !== effect.id)
+      )
+        return false;
+    }
 
     // Trait-owned packets, including those emitted inline by the skill's own execution, belong to a skill row only
     // when it includes trait procs; ownership outranks the skill attribution and procType exclusions below.

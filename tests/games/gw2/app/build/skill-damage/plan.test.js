@@ -255,7 +255,7 @@ test('Amalgam damage previews apply Willing Host, Evolve and Titanic Strain inde
     assert.ok(strike);
     const [measured] = evaluateSkillDamage({ ...request, occurrences: [strike] }, app.profession, cache).occurrences;
     assert.equal(measured.status, 'measured');
-    assert.equal(measured.measurement.strikeBreakdown.power, strip.Power.final);
+    assert.equal(measured.measurement.strikeComponents[0].breakdown.power, strip.Power.final);
   }
 
   assert.deepEqual({ build: app.build, attributes: app.attributeData }, saved);
@@ -284,13 +284,13 @@ test('Soulbeast damage attributes and occurrences share merge preparation withou
     const strip = calculateSkillDamageAttributes(app, values, controls);
     const [measured] = evaluateSkillDamage({ ...request, occurrences: [strike] }, app.profession, cache).occurrences;
     assert.equal(measured.status, 'measured');
-    assert.equal(measured.measurement.strikeBreakdown.power, strip.attributes.Power.final);
+    assert.equal(measured.measurement.strikeComponents[0].breakdown.power, strip.attributes.Power.final);
     powers.push(strip.attributes.Power.final);
 
     if (!merged) {
       const [beastResult] = evaluateSkillDamage({ ...request, occurrences: [beast] }, app.profession).occurrences;
       assert.equal(beastResult.status, 'measured');
-      assert.ok(beastResult.measurement.strikeBreakdown.power > strip.attributes.Power.final);
+      assert.ok(beastResult.measurement.strikeComponents[0].breakdown.power > strip.attributes.Power.final);
     }
   }
 
@@ -517,7 +517,7 @@ test('zero-damage calculations remain visible while calculation failures have a 
     strike: 0,
     conditionDamage: 0,
     total: 0,
-    strikeBreakdown: null,
+    strikeComponents: [],
     conditions: []
   };
   const model = createSkillDamageViewModel(
@@ -779,7 +779,7 @@ test('Evoker familiar damage follows the preview attunement independently of fam
         results.every((result) => result.measurement != null),
         element
       );
-      measurements.push(results.map((result) => result.measurement.strikeBreakdown?.power ?? null));
+      measurements.push(results.map((result) => result.measurement.strikeComponents[0]?.breakdown?.power ?? null));
     }
 
     for (const index of [0, 1]) {
