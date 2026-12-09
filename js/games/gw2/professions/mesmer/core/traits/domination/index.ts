@@ -140,9 +140,9 @@ export const egotism = defineTrait<MesmerSkill>({
 export const bountifulBlades = defineTrait<MesmerSkill>({
   id: TRAIT.BOUNTIFUL_BLADES,
   balance: {
-    // Extra berserker entities retain summon ownership and the preview's summon exclusion.
+    // Summon two berserkers, each dealing 33% less damage; the player's projectile is unaffected.
     summons: 2,
-    damageMultiplier: 0.66,
+    damageMultiplier: 0.67,
     effects: [
       {
         name: 'Strike',

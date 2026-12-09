@@ -6,16 +6,16 @@
         "label": "Power (Greatsword-Dagger/Sword)",
         "build": "data/gw2/builds/mesmer/b-power-chronomancer.json",
         "rotation": "data/gw2/rotations/mesmer/r-power-chronomancer-bench.json",
-        "benchmarkDps": 43921,
+        "benchmarkDps": 44068,
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/mesmer/power-chronomancer-greatsword-dagger-sword",
         "upToDate": true,
         "benchmarkApm": 100,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 51324, "phase": 51324 },
-          "80-60": { "cumulative": 44338, "phase": 38866 },
-          "60-40": { "cumulative": 42773, "phase": 39961 },
-          "40-20": { "cumulative": 42636, "phase": 42235 },
-          "20-0": { "cumulative": 43921, "phase": 50186 }
+          "100-80": { "cumulative": 51494, "phase": 51494 },
+          "80-60": { "cumulative": 44593, "phase": 39133 },
+          "60-40": { "cumulative": 42843, "phase": 39735 },
+          "40-20": { "cumulative": 42695, "phase": 42255 },
+          "20-0": { "cumulative": 44068, "phase": 50521 }
         }
       },
       {
@@ -54,14 +54,14 @@
         "build": "data/gw2/builds/mesmer/b-power-chronomancer-sword-sword-greatsword.json",
         "rotation": "data/gw2/rotations/mesmer/r-power-chronomancer-sword-sword-greatsword-bench.json",
         "upToDate": true,
-        "benchmarkDps": 44029,
+        "benchmarkDps": 44157,
         "benchmarkApm": 98.4,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 50694, "phase": 50694 },
-          "80-60": { "cumulative": 45791, "phase": 41689 },
-          "60-40": { "cumulative": 42968, "phase": 38137 },
-          "40-20": { "cumulative": 42074, "phase": 39598 },
-          "20-0": { "cumulative": 44029, "phase": 54205 }
+          "100-80": { "cumulative": 50863, "phase": 50863 },
+          "80-60": { "cumulative": 45924, "phase": 41793 },
+          "60-40": { "cumulative": 43042, "phase": 38083 },
+          "40-20": { "cumulative": 42213, "phase": 39900 },
+          "20-0": { "cumulative": 44157, "phase": 54100 }
         }
       },
       {
@@ -89,15 +89,15 @@
         "label": "Power (Spear / Greatsword)",
         "build": "data/gw2/builds/mesmer/b-power-mirage-spear-greatsword.json",
         "rotation": "data/gw2/rotations/mesmer/r-power-mirage-spear-greatsword-bench.json",
-        "benchmarkDps": 40971,
+        "benchmarkDps": 40995,
         "upToDate": true,
         "benchmarkApm": 111.3,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 41811, "phase": 41811 },
-          "80-60": { "cumulative": 40783, "phase": 39744 },
-          "60-40": { "cumulative": 40937, "phase": 41237 },
-          "40-20": { "cumulative": 41422, "phase": 43039 },
-          "20-0": { "cumulative": 40971, "phase": 39271 }
+          "100-80": { "cumulative": 41839, "phase": 41839 },
+          "80-60": { "cumulative": 41174, "phase": 40488 },
+          "60-40": { "cumulative": 40384, "phase": 38888 },
+          "40-20": { "cumulative": 41754, "phase": 46477 },
+          "20-0": { "cumulative": 40995, "phase": 38247 }
         }
       },
       {
@@ -140,16 +140,16 @@
         "label": "Power (Spear / Greatsword)",
         "build": "data/gw2/builds/mesmer/b-power-virtuoso-spear-greatsword.json",
         "rotation": "data/gw2/rotations/mesmer/r-power-virtuoso-spear-greatsword-bench.json",
-        "benchmarkDps": 42245,
+        "benchmarkDps": 41916,
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/mesmer/power-virtuoso-spear-greatsword",
         "upToDate": true,
         "benchmarkApm": 79,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 46298, "phase": 46298 },
-          "80-60": { "cumulative": 41594, "phase": 37761 },
-          "60-40": { "cumulative": 42282, "phase": 43736 },
-          "40-20": { "cumulative": 40614, "phase": 36261 },
-          "20-0": { "cumulative": 42245, "phase": 50404 }
+          "100-80": { "cumulative": 45852, "phase": 45852 },
+          "80-60": { "cumulative": 40898, "phase": 36908 },
+          "60-40": { "cumulative": 41954, "phase": 44256 },
+          "40-20": { "cumulative": 40663, "phase": 37258 },
+          "20-0": { "cumulative": 41916, "phase": 48283 }
         }
       },
       {
@@ -211,13 +211,13 @@
         "rotation": "data/gw2/rotations/mesmer/r-power-quickness-troubadour-spear-greatsword-bench.json",
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/mesmer/power-quickness-troubadour-spear-greatsword",
         "upToDate": true,
-        "benchmarkDps": 31786,
+        "benchmarkDps": 31811,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 31590, "phase": 31590 },
-          "80-60": { "cumulative": 31009, "phase": 30426 },
-          "60-40": { "cumulative": 30997, "phase": 30974 },
-          "40-20": { "cumulative": 31668, "phase": 33908 },
-          "20-0": { "cumulative": 31786, "phase": 32280 }
+          "100-80": { "cumulative": 31614, "phase": 31614 },
+          "80-60": { "cumulative": 31039, "phase": 30461 },
+          "60-40": { "cumulative": 30882, "phase": 30572 },
+          "40-20": { "cumulative": 31696, "phase": 34403 },
+          "20-0": { "cumulative": 31811, "phase": 32294 }
         },
         "benchmarkApm": 75.5
       }

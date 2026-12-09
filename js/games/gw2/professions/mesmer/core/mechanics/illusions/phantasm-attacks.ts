@@ -323,6 +323,8 @@ function emitAttackPacket(
       packet.type === 'damage'
         ? {
             ...packet,
+            // Phantasm strikes do not inherit the player's relic damage bonuses, including repeat attacks.
+            summonUsesEquipmentModifiers: false,
             comboFinishers,
             metadata: { ...packet.metadata, bountifulBladesDamageFactor: execution.damageMultiplier }
           }
