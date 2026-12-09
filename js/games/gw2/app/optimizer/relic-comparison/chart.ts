@@ -152,14 +152,14 @@ function resultsMarkup(model: RelicComparisonModel, point: RelicComparisonPoint 
   </table>`;
 }
 
-/** Kill times retain the original target settings and never use the fixed-health comparison. */
+/** Show each run's kill time even when the shared chart ends before that run finishes. */
 function killMarkup(model: RelicComparisonModel): string {
   const value = (result: RelicKillResult) =>
     result.killTimeMs == null
       ? `No kill within ${formatSeconds(result.observedMs)}`
       : `${(result.killTimeMs / 1000).toFixed(2)}s`;
   return `<section class="relic-cmp-kills" aria-label="Time to kill">
-    <div><h5>Time to kill</h5><p>Original target and encounter settings</p></div>
+    <div><h5>Time to kill</h5><p>Each run's full result, including time beyond the chart</p></div>
     <dl>${model.relics.map((entry) => `<div><dt>${escapeHtml(relicLabel(entry.relic))}</dt><dd>${value(entry.kill)}</dd></div>`).join('')}</dl>
   </section>`;
 }
@@ -170,7 +170,7 @@ export function relicComparisonChartSvg(model: RelicComparisonModel): string {
     <p class="relic-cmp-note">Direct relic DPS counts its strikes and conditions. Total DPS gained also includes buffs and interactions, measured against the same build without a relic.</p>`;
 
   if (model.points.length < 2) {
-    return `${damageSummary}<p class="relic-cmp-empty">Not enough time in this rotation to compare relics.</p>${killMarkup(model)}`;
+    return `${damageSummary}<p class="relic-cmp-empty">Not enough elapsed time before the first target death or rotation end to plot a comparison.</p>${killMarkup(model)}`;
   }
 
   const plotPoints = comparisonPlotPoints(model);
@@ -179,10 +179,10 @@ export function relicComparisonChartSvg(model: RelicComparisonModel): string {
   const scale = createScale(plotPoints, startMs, endMs);
   return `<figure class="relic-cmp-figure">
     <div class="relic-cmp-plot-heading"><h5>DPS gained from relic</h5>
-      <p>Comparison ends when the first rotation finishes. Target health held at ${formatDps(model.targetHealthPercent)}%; encounter phases excluded.</p></div>
+      <p>Uses configured target health and encounter phases. Comparison ends at the first target death or rotation end.</p></div>
     <div class="chart-canvas-wrap">
       <svg class="relic-cmp-svg" data-role="relic-comparison-chart" viewBox="0 0 ${WIDTH} ${HEIGHT}" role="img" tabindex="0" preserveAspectRatio="xMidYMid meet"
-        aria-label="DPS gained versus fight duration for ${escapeHtml(model.relics.map((entry) => entry.relic).join(', '))}. Use left and right arrow keys to inspect durations.">
+        aria-label="DPS gained versus elapsed time for ${escapeHtml(model.relics.map((entry) => entry.relic).join(', '))}. Use left and right arrow keys to inspect times.">
         ${axisMarkup(plotPoints, startMs, endMs, scale)}
         <line x1="${PAD.left}" y1="${scale.yFor(0)}" x2="${PAD.left + PLOT_WIDTH}" y2="${scale.yFor(0)}" stroke="#3a3a48" stroke-dasharray="3 3" />
         ${crossoverMarkup(model, plotPoints, scale)}

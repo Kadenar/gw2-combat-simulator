@@ -1,4 +1,4 @@
-/** Runs fixed-health damage comparisons separately from the configured target's kill simulations. */
+/** Compare relics with the configured target's health progression on one shared observation window. */
 import {
   buildRelicComparisonModel,
   type RelicComparisonModel,
@@ -7,8 +7,6 @@ import {
 import type { RelicComparisonCalculationRequest } from '#gw2/app/optimizer/relic-comparison/types.js';
 import { MAX_RELIC_COMPARISON_ALTERNATIVES } from '#gw2/app/optimizer/relic-comparison/types.js';
 import { buildDamageSeries } from '#gw2/app/results/charts/time-series-model.js';
-import { initialEncounterTarget } from '#gw2/platform/combat/state/encounter.js';
-import { hitboxSizeForWidth } from '#gw2/platform/combat/state/targets.js';
 import type { Gw2ProfessionSource } from '#gw2/platform/profession-definition/family-contract.js';
 import type { Gw2SimulationObservations, Gw2SimulationResult } from '#gw2/platform/results/types.js';
 import { simulateGw2 } from '#gw2/platform/simulation/simulate.js';
@@ -26,42 +24,17 @@ export function calculateRelicComparison(
   if (relics.length > MAX_RELIC_COMPARISON_ALTERNATIVES + 1)
     throw new RangeError(`Compare at most ${MAX_RELIC_COMPARISON_ALTERNATIVES} alternative relics at once.`);
 
-  const originalConfigs = relics.map((relic, index) => ({
+  const configs = [...relics, ''].map((relic, index) => ({
     ...request.baseConfig,
     relic,
     ...(index > 0 && relic === 'Thorns' ? { initialThornsStacks: request.initialStacks } : null)
   }));
-  const kills = originalConfigs.map((config, index) =>
-    index === 0 ? request.baselineResult : simulate({ profession, rotation: request.rotation, config, output: 'score' })
-  );
-  // Holding target health keeps execute modifiers consistent and prevents early death, including at zero health.
-  const fixedHealthFraction =
-    request.baseConfig.target?.fixedHealthFraction ?? request.baseConfig.target?.startingHealthFraction ?? 1;
-  // Retain the opening boss target's geometry and armor when removing encounter phases and death.
-  const encounterTarget = request.baseConfig.encounter ? initialEncounterTarget(request.baseConfig.encounter) : null;
-  const configs = [...originalConfigs, { ...request.baseConfig, relic: '' }].map((config) => ({
-    ...config,
-    encounter: undefined,
-    target: {
-      ...config.target,
-      ...(encounterTarget ? { armor: encounterTarget.armor } : {}),
-      health: 0,
-      fixedHealthFraction
-    },
-    ...(encounterTarget
-      ? {
-          professionAssumptions: {
-            ...config.professionAssumptions,
-            hitboxSize: hitboxSizeForWidth(encounterTarget.hitboxWidth)
-          }
-        }
-      : {})
-  }));
+  // Health thresholds and encounter transitions follow each run's damage, just as in the main simulation.
   const results = configs.map((config) =>
     simulate({ profession, rotation: request.rotation, config, output: 'observations' })
   );
-  // Stop at the first completed rotation, including the no-relic run, so faster runs never idle for slower ones.
-  const end = Math.min(...results.map((result) => result.rotationEndTime));
+  // Stop at the first death or rotation end, including the no-relic run, before any curve would count idle time.
+  const end = Math.min(...results.map((result) => Math.min(result.rotationEndTime, result.combatEndTime)));
   // One origin prevents relic-triggered first hits from changing denominators between runs.
   const start = Math.min(...results.map((result) => result.dpsStartTime));
   const series = (result: Gw2SimulationObservations, direct = false) =>
@@ -84,9 +57,8 @@ export function calculateRelicComparison(
       relic,
       dps: series(results[index]),
       directDps: series(results[index], true),
-      kill: kill(kills[index])
+      kill: kill(results[index])
     })),
-    withoutRelicDps: series(results[results.length - 1]),
-    targetHealthPercent: fixedHealthFraction * 100
+    withoutRelicDps: series(results[results.length - 1])
   });
 }

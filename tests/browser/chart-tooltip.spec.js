@@ -55,7 +55,6 @@ test('graph tooltips stay inside the chart at desktop and mobile widths', async 
       ],
       durationMs: 10000,
       evaluationStartMs: 0,
-      targetHealthPercent: 100,
       points: [
         {
           tMs: 0,

@@ -98,10 +98,9 @@ test('relic comparison derives availability without preparing requests or simula
   runner.schedule();
 });
 
-// Fixed-health runs share an origin and endpoint; kill runs retain the original target.
+// Damage curves and kill times share runs that preserve the configured target and encounter.
 test('relic comparison scopes assumptions and aligns all damage observations', () => {
   const calls = [];
-  const baseline = { ...minimalResult(4000), deathTime: 2, combatEndTime: 2 };
   const baseConfig = {
     relic: 'Fractal',
     initialThornsStacks: 8,
@@ -126,8 +125,6 @@ test('relic comparison scopes assumptions and aligns all damage observations', (
   const simulate = (options) => {
     calls.push(options);
 
-    if (options.output === 'score') return { ...minimalResult(4200), deathTime: 3, combatEndTime: 3 };
-
     const damage = options.config.relic === 'Fractal' ? 4000 : options.config.relic === '' ? 3600 : 4200;
     const end = options.config.relic === 'Thorns' ? 5 : 4;
     return {
@@ -135,7 +132,8 @@ test('relic comparison scopes assumptions and aligns all damage observations', (
       dpsStartTime: options.config.relic === 'Thorns' ? 1 : 0,
       rotationEndTime: end,
       observationEndTime: end,
-      combatEndTime: end
+      combatEndTime: end,
+      deathTime: end
     };
   };
 
@@ -145,28 +143,24 @@ test('relic comparison scopes assumptions and aligns all damage observations', (
       baseConfig,
       equippedRelic: 'Fractal',
       comparisonRelics: ['Thorns'],
-      baselineResult: baseline,
       initialStacks: 4
     },
     {},
     simulate
   );
-  assert.equal(calls.length, 4, 'one kill run and three damage runs need no endpoint reruns');
-  assert.equal(calls[0].config.encounter, baseConfig.encounter);
-  assert.equal(calls[0].config.target.health, 4000);
-  assert.equal(calls[0].config.initialThornsStacks, 4);
-  for (const call of calls.slice(1)) {
+  assert.equal(calls.length, 3, 'one run per relic and the no-relic baseline also supply kill times');
+  for (const call of calls) {
     assert.equal(call.output, 'observations');
-    assert.equal(call.config.target.fixedHealthFraction, 0.5);
-    assert.equal(call.config.target.health, 0);
-    assert.equal(call.config.encounter, undefined);
-    assert.equal(call.config.target.armor, 3000);
-    assert.equal(call.config.professionAssumptions.hitboxSize, 'large');
+    assert.equal(call.config.target.fixedHealthFraction, undefined);
+    assert.equal(call.config.target.startingHealthFraction, 0.5);
+    assert.equal(call.config.target.health, 4000);
+    assert.equal(call.config.encounter, baseConfig.encounter);
+    assert.equal(call.config.target.armor, 2597);
+    assert.equal(call.config.professionAssumptions.hitboxSize, 'small');
     assert.equal(call.config.professionAssumptions.retainedAssumption, true);
     assert.equal(call.config.initialThornsStacks, call.config.relic === 'Thorns' ? 4 : 8);
   }
 
-  assert.equal(comparison.targetHealthPercent, 50);
   assert.equal(comparison.durationMs, 4000);
   assert.deepEqual(comparison.points.at(-1), {
     tMs: 4000,
@@ -175,8 +169,8 @@ test('relic comparison scopes assumptions and aligns all damage observations', (
       { buildDps: 1050, directDps: 0, gainedDps: 150 }
     ]
   });
-  assert.equal(comparison.relics[0].kill.killTimeMs, 2000);
-  assert.equal(comparison.relics[1].kill.killTimeMs, 3000);
+  assert.equal(comparison.relics[0].kill.killTimeMs, 4000);
+  assert.equal(comparison.relics[1].kill.killTimeMs, 4000);
   assert.equal(baseConfig.target.health, 4000);
 });
 
@@ -290,7 +284,11 @@ test('relic controls survive baseline changes while stale output is discarded be
   runner.schedule();
   assert.equal(runner.comparison, null, 'replacement baselines invalidate output even at the same revision');
   runner.run();
-  assert.equal(runner.comparison.relics[0].kill.observedMs, 4000);
+  assert.equal(
+    runner.comparison.relics[0].kill.observedMs,
+    1000,
+    'kill observations come from the rerun rotation, not the replacement baseline'
+  );
   assert.equal(
     runner.comparison.points.at(-1).samples[0].buildDps,
     0,

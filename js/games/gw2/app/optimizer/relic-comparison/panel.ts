@@ -40,7 +40,7 @@ export function mountRelicComparison(
   const pending = model.relicComparisonPending === true;
   container.innerHTML = `<section class="relic-cmp">
     <div class="relic-cmp-heading"><h4>Relic break-even comparison</h4>
-      <p>Compare up to ${MAX_RELIC_COMPARISON_ALTERNATIVES} relics against ${escapeHtml(model.relicComparisonOpponent ? `Relic of ${model.relicComparisonOpponent}` : 'your equipped relic')} across fight durations.</p></div>
+      <p>Compare up to ${MAX_RELIC_COMPARISON_ALTERNATIVES} relics against ${escapeHtml(model.relicComparisonOpponent ? `Relic of ${model.relicComparisonOpponent}` : 'your equipped relic')} over elapsed time in the current rotation.</p></div>
     <div class="relic-cmp-manual">
       <div class="relic-cmp-picker" data-role="relic-comparison-picker">${candidatePicker(
         'comparison-relics',

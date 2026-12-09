@@ -12,8 +12,10 @@ import {
 import { MAX_RELIC_COMPARISON_ALTERNATIVES } from '#gw2/app/optimizer/relic-comparison/types.js';
 import { baseAttributeInputs } from '#gw2/platform/attributes/inputs.js';
 import { simulateGw2 } from '#gw2/platform/simulation/simulate.js';
+import { createCanonicalCatalog } from '#gw2/platform/skills/catalog.js';
 import { guardianProfession } from '#gw2/professions/guardian/profession.js';
 import { inertContainer } from '#tests/helpers/dom.js';
+import { defineTestProfession } from '#tests/helpers/profession.js';
 
 function comparisonModel(opponentDps, targetDps, options = {}) {
   const zero = opponentDps.map(({ t }) => ({ t, v: 0 }));
@@ -33,12 +35,11 @@ function comparisonModel(opponentDps, targetDps, options = {}) {
       },
       ...(options.extraRuns ?? [])
     ],
-    withoutRelicDps: options.withoutRelicDps ?? zero,
-    targetHealthPercent: 100
+    withoutRelicDps: options.withoutRelicDps ?? zero
   });
 }
 
-test('fixed-health comparison survives a lethal target and measures condition payouts through the shared endpoint', () => {
+test('comparison preserves finite target health and reports deaths', () => {
   const config = {
     relic: 'Last Tyrant',
     primaryWeapon: 'Scepter',
@@ -47,60 +48,138 @@ test('fixed-health comparison survives a lethal target and measures condition pa
     target: { health: 1, armor: 2597 }
   };
   const rotation = ['Purging Flames', "Zealot's Flame", { type: 'wait', durationMs: 6000 }];
-  const baseline = simulateGw2({ profession: guardianProfession, config, rotation });
   const runs = [];
+  const configs = [];
   const comparison = calculateRelicComparison(
     {
       rotation,
       baseConfig: config,
       equippedRelic: 'Last Tyrant',
       comparisonRelics: ['Fractal', 'Thorns'],
-      baselineResult: baseline,
       initialStacks: 0
     },
     guardianProfession,
     (options) => {
       const result = simulateGw2(options);
 
-      if (options.output !== 'score') runs.push(result);
-
+      runs.push(result);
+      configs.push(options.config);
       return result;
     }
   );
-  assert.notEqual(baseline.deathTime, null);
-  assert.ok(comparison.durationMs > comparison.relics[0].kill.killTimeMs);
   assert.equal(runs.length, 4);
+  assert.ok(configs.every((entry) => entry.target.health === config.target.health));
+  assert.ok(configs.every((entry) => entry.target.fixedHealthFraction == null));
   for (const result of runs) {
     assert.equal(result.output, 'observations');
     assert.equal('breakdown' in result, false);
-    assert.equal(result.deathTime, null);
+    assert.notEqual(result.deathTime, null);
     assert.deepEqual(result.warnings, []);
-    assert.equal(result.combatEndTime, runs[0].combatEndTime);
   }
 
-  const final = comparison.points.at(-1);
-  // Observation-only output must retain the same condition payouts as detailed results.
-  const detailed = simulateGw2({
-    profession: guardianProfession,
-    rotation,
-    config: { ...config, target: { ...config.target, health: 0, fixedHealthFraction: 1 } },
-    collectChartData: false
+  assert.deepEqual(
+    comparison.relics.map((entry) => entry.kill.killTimeMs),
+    runs.slice(0, -1).map((result) => (result.deathTime - result.dpsStartTime) * 1000)
+  );
+});
+
+// Repeated player strikes cross the health threshold without ending the shared comparison early.
+test('comparison gains Eagle damage only after finite target health falls below half', () => {
+  const profession = defineTestProfession({
+    id: 'relic-comparison',
+    name: 'Relic comparison',
+    catalog: createCanonicalCatalog({
+      skills: [
+        {
+          id: 991001,
+          name: 'Fixture strike',
+          castTimeMs: 0,
+          effects: [{ type: 'strike', coefficient: 1, weaponStrength: 1000 }]
+        }
+      ]
+    })
   });
+  const config = {
+    attributeInputs: baseAttributeInputs({ power: 1000, precision: 1000 }),
+    target: { health: 5000, armor: 1000 }
+  };
+  const runs = [];
+  const comparison = calculateRelicComparison(
+    {
+      rotation: Array.from({ length: 4 }, () => [
+        { type: 'cast', skillId: 991001 },
+        { type: 'wait', durationMs: 1000 }
+      ]).flat(),
+      baseConfig: config,
+      equippedRelic: 'Eagle',
+      comparisonRelics: [],
+      initialStacks: 0
+    },
+    profession,
+    (options) => {
+      const result = simulateGw2(options);
+      runs.push(result);
+      return result;
+    }
+  );
+  const hits = runs[0].resolvedEvents.filter((event) => event.type === 'damage');
+  const halfHealth = config.target.health / 2;
+  assert.ok(hits.slice(0, 2).reduce((sum, hit) => sum + hit.damage, 0) < halfHealth);
+  assert.ok(hits.slice(0, 3).reduce((sum, hit) => sum + hit.damage, 0) > halfHealth);
+  // The hit that crosses half health still uses the target's health before that hit.
+  const beforeThreshold = comparison.points.filter((point) => point.tMs <= 2000);
+  assert.ok(beforeThreshold.length > 0);
+  assert.ok(beforeThreshold.every((point) => point.samples[0].gainedDps === 0));
+  assert.ok(comparison.points.at(-1).samples[0].gainedDps > 0);
+  assert.ok(runs.every((result) => result.deathTime == null));
+});
+
+// Observation output must retain relic condition payouts used by the detailed breakdown.
+test('comparison direct relic DPS matches detailed Last Tyrant damage on an unbounded target', () => {
+  const config = {
+    relic: 'Last Tyrant',
+    primaryWeapon: 'Scepter',
+    secondaryWeapon: 'Torch',
+    attributeInputs: baseAttributeInputs({ power: 2000, precision: 1000, conditionDamage: 1000 }),
+    target: { health: 0, armor: 2597 }
+  };
+  const rotation = ['Purging Flames', "Zealot's Flame", { type: 'wait', durationMs: 6000 }];
+  const runs = [];
+  const comparison = calculateRelicComparison(
+    {
+      rotation,
+      baseConfig: config,
+      equippedRelic: 'Last Tyrant',
+      comparisonRelics: ['Thorns'],
+      initialStacks: 0
+    },
+    guardianProfession,
+    (options) => {
+      const result = simulateGw2(options);
+      runs.push(result);
+      return result;
+    }
+  );
+  const detailed = simulateGw2({ profession: guardianProfession, rotation, config, collectChartData: false });
+  assert.equal(runs[0].output, 'observations');
   assert.equal(runs[0].totalDamage, detailed.totalDamage);
+  assert.ok(
+    runs[0].resolvedEvents.some(
+      (event) =>
+        event.type === 'condition' && event.source === 'Relic' && event.damageTicks?.some((tick) => tick.damage > 0)
+    ),
+    'the comparison must include paid relic condition damage'
+  );
   const relicDamage = detailed.breakdown
     .filter((entry) => entry.source === 'Relic' || entry.name.startsWith('Relic of '))
     .reduce((sum, entry) => sum + entry.damage, 0);
   assert.ok(relicDamage > 0);
+  const final = comparison.points.at(-1);
   assert.ok(Math.abs((final.samples[0].directDps * comparison.durationMs) / 1000 - relicDamage) < 0.000001);
-  assert.ok(
-    Math.abs(
-      final.samples[0].gainedDps - (runs[0].totalDamage - runs.at(-1).totalDamage) / (comparison.durationMs / 1000)
-    ) < 0.000001
-  );
 });
 
 // Clip recorded payouts on one clock, including an exact endpoint between regular chart samples.
-test('the earliest rotation bounds every series without erasing damage earned by finishing sooner', () => {
+test('the earliest death bounds every series and clips condition payouts at the shared endpoint', () => {
   for (const fastest of ['Fractal', 'Thorns', '']) {
     const calls = [];
     const comparison = calculateRelicComparison(
@@ -109,22 +188,20 @@ test('the earliest rotation bounds every series without erasing damage earned by
         baseConfig: {},
         equippedRelic: 'Fractal',
         comparisonRelics: ['Thorns'],
-        initialStacks: 0,
-        baselineResult: { deathTime: 6, dpsStartTime: 0.5, combatEndTime: 6 }
+        initialStacks: 0
       },
       {},
       (options) => {
         calls.push(options);
 
-        if (options.output === 'score') return { deathTime: 7, dpsStartTime: 1, combatEndTime: 7 };
-
         const end = options.config.relic === fastest ? 4.125 : 5.125;
         return {
           dpsStartTime: options.config.relic === 'Thorns' ? 1 : 0.5,
           firstHitTime: 1,
-          rotationEndTime: end,
+          rotationEndTime: 5.125,
           observationEndTime: end,
           combatEndTime: end,
+          deathTime: options.config.relic === fastest ? end : null,
           resolvedEvents: [
             { type: 'damage', at: 1, damage: 1000 },
             { type: 'damage', at: end, damage: 1000 },
@@ -143,7 +220,7 @@ test('the earliest rotation bounds every series without erasing damage earned by
         };
       }
     );
-    assert.equal(calls.length, 4);
+    assert.equal(calls.length, 3);
     assert.ok(
       calls.every((call) => !call.observationPolicy),
       'comparison needs no padded simulation runs'
@@ -160,8 +237,8 @@ test('the earliest rotation bounds every series without erasing damage earned by
       assert.equal(final.samples[index].gainedDps, damage / seconds - baselineDamage / seconds);
     }
 
-    assert.equal(comparison.relics[0].kill.killTimeMs, 5500);
-    assert.equal(comparison.relics[1].kill.killTimeMs, 6000);
+    assert.equal(comparison.relics[0].kill.killTimeMs, fastest === 'Fractal' ? 3625 : null);
+    assert.equal(comparison.relics[1].kill.killTimeMs, fastest === 'Thorns' ? 3125 : null);
   }
 });
 

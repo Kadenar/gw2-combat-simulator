@@ -137,10 +137,7 @@ export class RelicComparisonRunner {
       const request = app.adapter.relicComparisonRequest(app, this.comparisonRelics);
 
       if (request)
-        this.comparison = calculateRelicComparison(
-          { ...request, baselineResult: results, initialStacks: this.initialStacks },
-          app.profession
-        );
+        this.comparison = calculateRelicComparison({ ...request, initialStacks: this.initialStacks }, app.profession);
     } catch (error) {
       this.error = error instanceof Error ? error.message : String(error || 'Relic comparison failed.');
     }

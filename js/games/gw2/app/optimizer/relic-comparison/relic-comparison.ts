@@ -45,7 +45,6 @@ export interface RelicComparisonModel {
   readonly durationMs: number;
   readonly points: readonly RelicComparisonPoint[];
   readonly evaluationStartMs: number;
-  readonly targetHealthPercent: number;
 }
 
 export interface RelicComparisonRun {
@@ -58,15 +57,10 @@ export interface RelicComparisonRun {
 export interface RelicComparisonModelInput {
   readonly runs: readonly RelicComparisonRun[];
   readonly withoutRelicDps: readonly ChartPoint[];
-  readonly targetHealthPercent: number;
 }
 
 /** Retains zero and negative gains; every selected relic subtracts the same no-relic sample. */
-export function buildRelicComparisonModel({
-  runs,
-  withoutRelicDps,
-  targetHealthPercent
-}: RelicComparisonModelInput): RelicComparisonModel {
+export function buildRelicComparisonModel({ runs, withoutRelicDps }: RelicComparisonModelInput): RelicComparisonModel {
   const series = [...runs.map((run) => run.dps), withoutRelicDps];
   const durationMs = Math.min(...series.map((values) => values.at(-1)?.t ?? 0));
   const times = [...new Set(series.flatMap((values) => values.map((point) => point.t)))]
@@ -111,7 +105,6 @@ export function buildRelicComparisonModel({
     relics,
     durationMs,
     points,
-    evaluationStartMs: points[evalStart]?.tMs ?? 0,
-    targetHealthPercent
+    evaluationStartMs: points[evalStart]?.tMs ?? 0
   };
 }
