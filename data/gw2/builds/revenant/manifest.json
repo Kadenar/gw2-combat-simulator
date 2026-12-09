@@ -245,7 +245,7 @@
         "build": "data/gw2/builds/revenant/b-power-quick-conduit-staff-sword-sword.json",
         "rotation": "data/gw2/rotations/revenant/r-power-quick-conduit-staff-sword-sword-bench.json",
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/revenant/power-quickness-conduit-staff-sword-sword",
-        "benchmarkDps": 36643,
+        "benchmarkDps": 36731,
         "upToDate": true,
         "benchmarkApm": 58.6,
         "benchmarkDpsByHealth": {
@@ -253,7 +253,7 @@
           "80-60": { "cumulative": 36246, "phase": 31652 },
           "60-40": { "cumulative": 35736, "phase": 34754 },
           "40-20": { "cumulative": 36407, "phase": 38574 },
-          "20-0": { "cumulative": 36643, "phase": 37729 }
+          "20-0": { "cumulative": 36731, "phase": 38210 }
         }
       },
       {

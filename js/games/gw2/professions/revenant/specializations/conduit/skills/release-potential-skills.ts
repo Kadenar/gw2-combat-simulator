@@ -216,8 +216,8 @@ export const CONDUIT_RELEASE_POTENTIAL_SKILL_MECHANICS: Readonly<Record<number, 
     cooldown: 10,
     energyCost: 0,
     // Conduit snapshots condition-duration scaling; the shared scheduler owns all release packets.
-    // Assassin releases the cast lane at 720 ms; the final strike follows at 800 ms.
-    castTimeMs: 720,
+    // Include recovery in the cast lane so follow-up skills wait until 880 ms.
+    castTimeMs: 880,
     interruptCommitMs: 640,
     retainsCastLockoutAfterInterrupt: true,
     // Strike affinity remains live while the condition durations retain their separate cast snapshot.

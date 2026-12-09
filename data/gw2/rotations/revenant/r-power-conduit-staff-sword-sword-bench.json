@@ -40,10 +40,6 @@
       "skillId": 78845
     },
     {
-      "type": "wait",
-      "durationMs": 160
-    },
-    {
       "type": "cast",
       "skillId": -4
     },
@@ -133,7 +129,7 @@
     },
     {
       "type": "wait",
-      "durationMs": 360
+      "durationMs": 200
     },
     {
       "type": "cast",
@@ -210,10 +206,6 @@
     {
       "type": "cast",
       "skillId": 78845
-    },
-    {
-      "type": "wait",
-      "durationMs": 160
     },
     {
       "type": "cast",
@@ -296,7 +288,7 @@
     },
     {
       "type": "wait",
-      "durationMs": 280
+      "durationMs": 120
     },
     {
       "type": "cast",
@@ -362,7 +354,7 @@
     },
     {
       "type": "wait",
-      "durationMs": 200
+      "durationMs": 40
     },
     {
       "type": "cast",
@@ -450,7 +442,7 @@
     },
     {
       "type": "wait",
-      "durationMs": 280
+      "durationMs": 120
     },
     {
       "type": "cast",
@@ -515,7 +507,7 @@
     },
     {
       "type": "wait",
-      "durationMs": 240
+      "durationMs": 80
     },
     {
       "type": "cast",
@@ -604,7 +596,7 @@
     },
     {
       "type": "wait",
-      "durationMs": 320
+      "durationMs": 160
     },
     {
       "type": "cast",
@@ -671,7 +663,7 @@
     },
     {
       "type": "wait",
-      "durationMs": 200
+      "durationMs": 40
     },
     {
       "type": "cast",
@@ -759,7 +751,7 @@
     },
     {
       "type": "wait",
-      "durationMs": 280
+      "durationMs": 120
     },
     {
       "type": "cast",
@@ -830,7 +822,7 @@
     },
     {
       "type": "wait",
-      "durationMs": 200
+      "durationMs": 40
     },
     {
       "type": "cast",
@@ -914,7 +906,7 @@
     },
     {
       "type": "wait",
-      "durationMs": 280
+      "durationMs": 120
     },
     {
       "type": "cast",
