@@ -213,10 +213,11 @@ export const evokerTooltips = {
       ['resourceGain', 'Charges gained']
     ]),
     [TRAIT.GALVANIC_ENCHANTMENT]: traitTooltip(
-      'Completing a familiar grants Electric Enchantment charges. Your next qualifying player strikes consume charges to trigger an additional strike and burning.',
+      'A familiar finishing its action grants Electric Enchantment charges. Qualifying player strikes consume the newest charges to trigger an additional strike and burning, subject to the shared interval.',
       [
         ['playerStacks', 'Charges granted'],
-        ['duration', 'Charge duration', tooltipSeconds]
+        ['duration', 'Charge duration', tooltipSeconds],
+        ['internalCooldown', 'Trigger interval', tooltipSeconds]
       ],
       'per charge consumed'
     ),

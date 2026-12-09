@@ -57,7 +57,8 @@ export const EVOKER_FAMILIAR_SKILL_MECHANICS: Readonly<Record<number, SkillDefin
           ]
         }
       },
-      { on: 'castCommit', do: { type: 'elementalist.evoker.settle-basic-familiar' } }
+      { on: 'castCommit', do: { type: 'elementalist.evoker.settle-basic-familiar' } },
+      { on: 'castCommit', do: { type: 'elementalist.evoker.complete-familiar', amount: 0 } }
     ]
   },
   [ID.CONFLAGRATION]: {
@@ -87,7 +88,8 @@ export const EVOKER_FAMILIAR_SKILL_MECHANICS: Readonly<Record<number, SkillDefin
     // Acceptance owns flip interruption; commitment applies the intrinsic bonus before settling this form's resources.
     sideEffects: [
       { on: 'castStart', do: { type: 'elementalist.evoker.begin-familiar' } },
-      { on: 'castCommit', do: { type: 'elementalist.evoker.settle-empowered-familiar' } }
+      { on: 'castCommit', do: { type: 'elementalist.evoker.settle-empowered-familiar' } },
+      { on: 'castCommit', do: { type: 'elementalist.evoker.complete-familiar', amount: 0 } }
     ]
   },
   [ID.SPLASH]: {
@@ -119,7 +121,8 @@ export const EVOKER_FAMILIAR_SKILL_MECHANICS: Readonly<Record<number, SkillDefin
     // Acceptance owns flip interruption; commitment applies the intrinsic bonus before settling this form's resources.
     sideEffects: [
       { on: 'castStart', do: { type: 'elementalist.evoker.begin-familiar' } },
-      { on: 'castCommit', do: { type: 'elementalist.evoker.settle-basic-familiar' } }
+      { on: 'castCommit', do: { type: 'elementalist.evoker.settle-basic-familiar' } },
+      { on: 'castCommit', do: { type: 'elementalist.evoker.complete-familiar', amount: 0 } }
     ]
   },
   [ID.BUOYANT_DELUGE]: {
@@ -153,7 +156,8 @@ export const EVOKER_FAMILIAR_SKILL_MECHANICS: Readonly<Record<number, SkillDefin
     // Acceptance owns flip interruption; commitment applies the intrinsic bonus before settling this form's resources.
     sideEffects: [
       { on: 'castStart', do: { type: 'elementalist.evoker.begin-familiar' } },
-      { on: 'castCommit', do: { type: 'elementalist.evoker.settle-empowered-familiar' } }
+      { on: 'castCommit', do: { type: 'elementalist.evoker.settle-empowered-familiar' } },
+      { on: 'castCommit', do: { type: 'elementalist.evoker.complete-familiar', amount: 0 } }
     ]
   },
   [ID.ZAP]: {
@@ -205,7 +209,9 @@ export const EVOKER_FAMILIAR_SKILL_MECHANICS: Readonly<Record<number, SkillDefin
           effects: [{ type: 'buff', name: 'Zap Window', kind: 'zap buff', stacks: 1, duration: 5 }]
         }
       },
-      { on: 'castCommit', do: { type: 'elementalist.evoker.settle-basic-familiar' } }
+      { on: 'castCommit', do: { type: 'elementalist.evoker.settle-basic-familiar' } },
+      // Enchantments arrive when the hare finishes, after the Zap hit and recovery.
+      { on: 'castCommit', do: { type: 'elementalist.evoker.complete-familiar', amount: 1.4 } }
     ]
   },
   [ID.LIGHTNING_BLITZ]: {
@@ -243,7 +249,8 @@ export const EVOKER_FAMILIAR_SKILL_MECHANICS: Readonly<Record<number, SkillDefin
       {
         on: 'castCommit',
         do: {
-          type: 'elementalist.evoker.lightning-blitz',
+          type: 'elementalist.evoker.complete-familiar',
+          amount: 2.28,
           id: 'electric-enchantment',
           // Keep this charge batch independent of Hare's Agility and trait-granted enchantments.
           effects: [{ type: 'buff', name: 'Lightning Blitz Enchantment', stacks: 1, duration: 6 }]
@@ -290,7 +297,8 @@ export const EVOKER_FAMILIAR_SKILL_MECHANICS: Readonly<Record<number, SkillDefin
           ]
         }
       },
-      { on: 'castCommit', do: { type: 'elementalist.evoker.settle-basic-familiar' } }
+      { on: 'castCommit', do: { type: 'elementalist.evoker.settle-basic-familiar' } },
+      { on: 'castCommit', do: { type: 'elementalist.evoker.complete-familiar', amount: 0 } }
     ]
   },
   [ID.SEISMIC_IMPACT]: {
@@ -338,7 +346,8 @@ export const EVOKER_FAMILIAR_SKILL_MECHANICS: Readonly<Record<number, SkillDefin
     // Acceptance owns flip interruption; commitment applies the intrinsic bonus before settling this form's resources.
     sideEffects: [
       { on: 'castStart', do: { type: 'elementalist.evoker.begin-familiar' } },
-      { on: 'castCommit', do: { type: 'elementalist.evoker.settle-empowered-familiar' } }
+      { on: 'castCommit', do: { type: 'elementalist.evoker.settle-empowered-familiar' } },
+      { on: 'castCommit', do: { type: 'elementalist.evoker.complete-familiar', amount: 0 } }
     ]
   }
 };

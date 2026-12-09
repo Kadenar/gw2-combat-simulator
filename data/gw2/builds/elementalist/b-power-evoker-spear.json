@@ -8,8 +8,8 @@
     "Gloves": "Berserker's",
     "Leggins": "Berserker's",
     "Boots": "Berserker's",
-    "Amulet": "Berserker's",
-    "Ring1": "Berserker's",
+    "Amulet": "Assassin's",
+    "Ring1": "Assassin's",
     "Ring2": "Berserker's",
     "Accessory1": "Berserker's",
     "Accessory2": "Berserker's",
@@ -37,10 +37,6 @@
     {
       "stat": "Precision",
       "count": 0
-    },
-    {
-      "stat": "Condition Damage",
-      "count": 0
     }
   ],
   "specializations": [
@@ -64,9 +60,17 @@
     "Utility3": 5635,
     "Elite": 25488
   },
+  "includeInfusions": true,
   "assumptions": {
     "simulationMode": "deterministic",
-    "hitboxSize": "small",
+    "simulationSeed": 1,
+    "criticalDamageMode": "rolled",
+    "permanentComboField": "none",
+    "fractal": {
+      "enabled": false,
+      "agonyResistance": 150,
+      "augmentation": "none"
+    },
     "might": 25,
     "fury": true,
     "quickness": true,
@@ -77,6 +81,7 @@
     "swiftness": true,
     "vigor": true,
     "aegis": true,
+    "inDamagingField": false,
     "targetMoving": false,
     "targetConditions": {
       "Bleeding": 1,
@@ -89,12 +94,13 @@
       "Slow": true,
       "Weakness": true,
       "Vulnerability": 25
-    }
+    },
+    "hitboxSize": "small"
   },
   "startingWeaponSet": 1,
   "targetHealth": 4000000,
+  "targetStartingHealthPercent": 100,
   "targetArmor": 2597,
-  "rotation": [],
   "startAttunement": "Air",
   "secondaryAttunement": "Air",
   "initialCatalystEnergy": 30,
@@ -106,5 +112,7 @@
     "Water": false,
     "Air": false,
     "Earth": false
-  }
+  },
+  "initialThornsStacks": 0,
+  "rotation": []
 }

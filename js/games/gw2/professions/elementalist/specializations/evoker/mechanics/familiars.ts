@@ -30,6 +30,7 @@ import {
 import {
   evokerCastCompleted,
   evokerCastSettled,
+  familiarAttackCompleted,
   familiarSettled
 } from '#gw2/professions/elementalist/specializations/evoker/mechanics/trigger-points.js';
 import { evokerState, type EvokerState } from '#gw2/professions/elementalist/specializations/evoker/state.js';
@@ -140,10 +141,15 @@ function scheduleEvokerSkillCommit(
 }
 
 const evokerSkillCommitTasks: NonNullable<RuntimeHooks<ElementalistRuntimeState, ElementalistSkill>['tasks']> = {
-  'elementalist.evoker.lightning-blitz'(context, data) {
+  'elementalist.evoker.complete-familiar'(context, data) {
     const { cast } = data as SkillTaskData<ElementalistSkill>;
     const skill = cast.skill;
-    const at = cast.effectiveEnd;
+    // Each committed command retains its deferred grant; a later familiar command does not suppress it.
+    context.fireTrigger(familiarAttackCompleted, { cast });
+
+    if (skill.id !== ID.LIGHTNING_BLITZ) return;
+
+    const at = context.time;
     // The selected skill owns the grant; shared enchantment state still owns expiry and consumption.
     const action = requireSkillAction(skill, 'electric-enchantment');
     const enchantment = requireEffect(skill, 'buff', 'Lightning Blitz Enchantment', action);
@@ -311,6 +317,7 @@ function onCastCommit(context: ElementalistRuntime, cast: RuntimeCast<Elementali
     (entry) => entry.activationId !== cast.id
   );
   grantWeaponSkillCharges(context, cast, skill, state);
+
   context.fireTrigger(evokerCastCompleted, { cast });
 }
 
@@ -576,6 +583,20 @@ export const evokerFamiliarLifecycle = {
   },
   sideEffectHandlers: {
     ...Object.fromEntries(Object.keys(evokerSkillCommitTasks).map((type) => [type, scheduleEvokerSkillCommit])),
+    'elementalist.evoker.complete-familiar'(runtime, context, action) {
+      if (context.kind !== 'cast' || !('amount' in action) || typeof action.amount !== 'number')
+        throw new TypeError('Familiar completion requires a cast and its completion delay.');
+
+      // Finish before tied impacts or replacement commands; player Quickness does not shorten the familiar action.
+      runtime.scheduleForCast(
+        action.type,
+        Math.max(runtime.time, context.cast.start + action.amount),
+        context.cast,
+        {},
+        undefined,
+        -101
+      );
+    },
     'elementalist.evoker.begin-familiar'(runtime, context) {
       if (context.kind !== 'cast') throw new TypeError('Familiar activation requires a cast trigger.');
 
@@ -596,6 +617,7 @@ export const evokerFamiliarLifecycle = {
     // Cancelled familiar casts release deferred weapon grants without resetting familiar charges.
     const state = evokerState.from(runtime.profession);
     const execution = familiarExecution(state);
+
     execution.pendingWeaponCompletions = execution.pendingWeaponCompletions.filter(
       (entry) => entry.activationId !== cast.id
     );

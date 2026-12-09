@@ -50,6 +50,7 @@ import {
   evokerEntryObserved,
   evokerEventAccepted,
   evokerInitialized,
+  familiarAttackCompleted,
   familiarSettled,
   type EvokerEvent
 } from '#gw2/professions/elementalist/specializations/evoker/mechanics/trigger-points.js';
@@ -149,16 +150,12 @@ const specializedElements = defineTrait({
   hooks: { availability: specializedElementsAvailability }
 });
 
-/** Familiar completion grants trait enchantments before the skill's resource settlement. */
-function applyGalvanicEnchantment(
-  context: ElementalistRuntime,
-  cast: RuntimeCast<ElementalistSkill>,
-  skill: Skill
-): void {
+/** Familiar completion starts the enchantment lifetime independently of the player's command. */
+function applyGalvanicEnchantment(context: ElementalistRuntime, skill: Skill): void {
   if (skill.skillFamily === 'Familiar') {
     const profile = requireBalanceProfile(context.helpers, TRAIT.GALVANIC_ENCHANTMENT);
     grantElectricEnchantments(context, {
-      at: cast.effectiveEnd,
+      at: context.time,
       stacks: balanceProfileNumber(profile, 'playerStacks'),
       duration: balanceProfileNumber(profile, 'duration'),
       skill,
@@ -174,15 +171,16 @@ const galvanicEnchantment = defineTrait({
     // Trait and familiar grants consume the same Electric Enchantment pool.
     playerStacks: 2,
     duration: 6,
+    internalCooldown: 1,
     effects: [
       { name: 'Galvanic Enchantment', type: 'strike', coefficient: 0.4, hits: 1 },
       { name: CONDITION.BURNING, type: 'condition', condition: CONDITION.BURNING, stacks: 1, duration: 1.5 }
     ]
   },
   triggers: [
-    onTriggerPoint(evokerCastCompleted, {
+    onTriggerPoint(familiarAttackCompleted, {
       run: (runtime: ElementalistRuntime, { cast }: ElementalistCastCompleted) =>
-        applyGalvanicEnchantment(runtime, cast, cast.skill)
+        applyGalvanicEnchantment(runtime, cast.skill)
     })
   ]
 });

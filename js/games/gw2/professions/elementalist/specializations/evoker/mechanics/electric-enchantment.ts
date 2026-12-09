@@ -13,6 +13,7 @@ import { ELEMENTALIST_TRAIT_IDS as TRAIT } from '#gw2/professions/elementalist/d
 import { evokerState } from '#gw2/professions/elementalist/specializations/evoker/state.js';
 import type { ElementalistRuntime } from '#gw2/professions/elementalist/types.js';
 import { appendBatch, consumeBatchFromList } from '#kernel/resources/batch-list.js';
+import { activeBatchCount } from '#kernel/resources/batch.js';
 
 // Combat packets, announcements, and the preview share one identity independently of the granting skill or trait.
 export const electricEnchantment = Object.freeze({
@@ -57,16 +58,15 @@ export function grantElectricEnchantments(
   }
 ): void {
   const state = evokerState.from(context.profession);
-  state.electricEnchantmentGrants = appendBatch(
-    state.electricEnchantmentGrants,
-    {
-      ...createChargeGrant(stacks, gw2EffectExpiresAt(at, duration)),
-      at: gw2Time(at),
-      ...(traitId == null ? {} : { traitId })
-    },
-    at,
-    { order: 'earliest-expiry' }
-  );
+  const grant = {
+    ...createChargeGrant(stacks, gw2EffectExpiresAt(at, duration)),
+    at: gw2Time(at),
+    ...(traitId == null ? {} : { traitId })
+  };
+  // Newer grants are spent first, including a later provider at the same timestamp.
+  state.electricEnchantmentGrants = appendBatch(state.electricEnchantmentGrants, grant, at, {
+    order: 'insertion'
+  }).sort((left, right) => right.at - left.at || Number(right === grant) - Number(left === grant));
   announceElectricEnchantment(context, {
     at,
     procType: traitId == null ? 'skill' : 'trait',
@@ -138,9 +138,15 @@ function emitElectricEnchantment(context: ElementalistRuntime, event: Simulation
     });
 }
 
-/** Consume in grant-established expiry order; start and expiry guards skip ineligible batches without refreshing. */
+/** Only a live charge can arm the shared proc cooldown; blocked hits preserve every grant and its expiry. */
 export function consumeElectricEnchantment(context: ElementalistRuntime, event: SimulationEvent): void {
   const state = evokerState.from(context.profession);
+
+  if (!state.electricEnchantmentGrants.some((grant) => event.at >= grant.at && activeBatchCount(grant, event.at) > 0))
+    return;
+
+  if (!context.procs.claim(TRAIT.GALVANIC_ENCHANTMENT, electricEnchantment.sourceId, event.at)) return;
+
   const grant = consumeBatchFromList(state.electricEnchantmentGrants, event.at, {
     eligible: (candidate) => event.at >= gw2Time(candidate.at)
   });

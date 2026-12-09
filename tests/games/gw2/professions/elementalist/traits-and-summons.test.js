@@ -476,7 +476,7 @@ test('Catalyst traits enforce energy, empowerment, aura, and sphere rules', () =
 test('Evoker traits enforce familiar boons, enchantments, and charge rules', () => {
   const offensive = runNative({
     lines: [['Fire'], ['Air'], ['Evoker']],
-    rotation: ['Zap', 'Charged Strike', 'Polaric Slash', 3000],
+    rotation: ['Zap', 2000, 'Charged Strike', 1200, 'Polaric Slash', 3000],
     startAttunement: 'Air',
     evokerElement: 'Air',
     initialEvokerCharges: 6

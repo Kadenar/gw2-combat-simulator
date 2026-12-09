@@ -370,6 +370,8 @@ export const ELEMENTALIST_CORE_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Sk
     cooldown: 6,
     skillFamily: 'Weapon skill',
     castTimeMs: 840,
+    // Ice Beam commits after its final pulse, before the remaining recovery ends.
+    interruptCommitMs: 760,
     effects: [
       ...impactEffects({ atMs: 360, timingAnchor: 'castStart', timingScale: 'cast' }, [
         { type: 'strike', coefficient: 0.7 },
@@ -547,8 +549,8 @@ export const ELEMENTALIST_CORE_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Sk
         damageBreakdownName: 'Fulgor (Strike)',
         timingAnchor: 'castStart',
         timingScale: 'cast',
-        // Benchmark and isolated combat logs support 0.48 per strike despite the API's 0.4.
-        ticks: [480, 1480, 2480, 3480, 4480].map((atMs) => ({ atMs, coefficient: 0.48 })),
+        // Use the base strike coefficient; the unexplained bonus in some logs is not a universal modifier.
+        ticks: [480, 1480, 2480, 3480, 4480].map((atMs) => ({ atMs, coefficient: 0.4 })),
         reactions: [
           {
             on: 'damage.resolved',
@@ -635,6 +637,8 @@ export const ELEMENTALIST_CORE_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Sk
     cooldown: 20,
     skillFamily: 'Weapon skill',
     castTimeMs: 600,
+    // Twister commits after impact, before the remaining recovery ends.
+    interruptCommitMs: 560,
     effects: impactEffects({ atMs: 520, timingAnchor: 'castStart', timingScale: 'cast' }, [
       {
         type: 'strike',
@@ -755,6 +759,8 @@ export const ELEMENTALIST_CORE_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Sk
     cooldown: 6,
     skillFamily: 'Weapon skill',
     castTimeMs: 680,
+    // Earthen Spear commits after impact, before the remaining recovery ends.
+    interruptCommitMs: 640,
     effects: impactEffects({ atMs: 600, timingAnchor: 'castStart', timingScale: 'cast' }, [
       {
         type: 'strike',

@@ -261,10 +261,31 @@ export const elementalistCoreTooltips = {
       "Strike your target. The simulator applies this skill's hit recharge reduction.",
       [fromSkill(ID.RIDE_THE_LIGHTNING, 'rechargeMultiplier', 'Recharge on hit', tooltipFactorChange)]
     ),
-    [ID.FULGOR]: skillTooltip(
-      'Each landed strike adds duration to a damaging target debuff. Recasts extend its duration without restarting its damage clock. The debuff uses Power at payout and cannot critically strike. Seethe empowers its payouts until the next Fulgor lands or the empowerment expires, without increasing its direct strikes.',
-      (_balanceContext, skill) => simulationEffectFacts(skillActionEffects(skill), 'debuff damage per second').facts
-    ),
+    [ID.FULGOR]: (context, skill) => {
+      // Separate direct hits, sustained damage, and empowerment so each rule stays beside its facts.
+      const strikes = simulationEffectFacts(skill.effects);
+      const debuff = simulationEffectFacts(skillActionEffects(skill).map((effect) => ({ ...effect, name: undefined })));
+      return {
+        description: 'Strike repeatedly, inflicting Vulnerability and extending a damaging debuff.',
+        facts: [],
+        factSections: [
+          { label: 'Direct hits', facts: strikes.facts },
+          {
+            label: 'Damage over time',
+            description:
+              'Each hit adds duration. Recasts extend the debuff without increasing its damage rate or restarting its ticks. Each tick uses your current Power.',
+            facts: debuff.facts.map((fact) => ({ ...fact, name: 'Damage per second' }))
+          },
+          {
+            label: 'With Seethe',
+            description:
+              'Increases debuff damage until the bonus expires or the first hit of your next Fulgor. Direct hits receive no bonus.',
+            facts: [skillFact(context, ID.SEETHE, 'nextSkillDamageMultiplier', 'Debuff damage', tooltipFactorChange)]
+          }
+        ],
+        incomplete: strikes.incomplete || debuff.incomplete
+      };
+    },
     [ID.SEETHE]: skillTooltip(
       "Empower the next non-autoattack spear skill's strike damage, or Fulgor's debuff payouts.",
       [fromSkill(ID.SEETHE, 'nextSkillDamageMultiplier', "Next eligible skill's strike damage", tooltipFactorChange)]

@@ -27,12 +27,17 @@ export const evokerEntryObserved = defineTriggerPoint<ElementalistTransitionDeli
   [TRAIT.ELEMENTAL_BALANCE, TRAIT.ELEMENTAL_DYNAMO]
 );
 
-/** Completion bookkeeping and weapon charge grants precede Prowess, Blessing, then enchantment grants. */
+/** Command completion grants weapon charges before Prowess and Blessing. */
 export const evokerCastCompleted = defineTriggerPoint<ElementalistCastCompleted>('elementalist.evoker-cast-completed', [
   TRAIT.FAMILIARS_PROWESS,
-  TRAIT.FAMILIARS_BLESSING,
-  TRAIT.GALVANIC_ENCHANTMENT
+  TRAIT.FAMILIARS_BLESSING
 ]);
+
+/** The familiar must finish its own action before granting trait enchantments. */
+export const familiarAttackCompleted = defineTriggerPoint<ElementalistCastCompleted>(
+  'elementalist.familiar-attack-completed',
+  [TRAIT.GALVANIC_ENCHANTMENT]
+);
 
 /** Familiar resource settlement precedes Specialized Elements' recharge and synthetic entry rewards. */
 export const familiarSettled = defineTriggerPoint<ElementalistCastCompleted>('elementalist.familiar-settled', [
