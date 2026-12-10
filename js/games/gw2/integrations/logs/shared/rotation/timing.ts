@@ -1,12 +1,17 @@
 import { quantizeGw2ActionTimingMs } from '#gw2/platform/combat/action-tick.js';
 import type { StrikeEffect } from '#gw2/platform/effects/types.js';
-import { cancelledBeforeInterruptCommit } from '#gw2/platform/execution/cast-effects.js';
+import { cancelledBeforeInterruptCommit, interruptCommitCutoffs } from '#gw2/platform/execution/cast-effects.js';
 import {
   castLaneEnd,
   castRelativeEffectTimingScale,
   referenceCastTimeMs
 } from '#gw2/platform/execution/cast-timing.js';
 import type { Skill } from '#gw2/platform/skills/types.js';
+
+/** Uses the scheduler's skill- and effect-level cutoffs so both log importers keep the cancellations it would keep. */
+export function reachedInterruptCommit(skill: Skill | null, interruptMs: number): boolean {
+  return skill != null && interruptCommitCutoffs(skill).some((cutoff) => interruptMs >= cutoff);
+}
 
 /** Extend an observed duration only when the scheduler would reserve recovery beyond its snapped cut. */
 export function replayCastLaneDurationMs(skill: Skill | null, durationMs: number, fullMs: number): number {

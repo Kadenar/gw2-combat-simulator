@@ -3,6 +3,7 @@ import { isStandardBoon } from '#gw2/platform/combat/boons.js';
 import { relicIdForName } from '#gw2/platform/equipment/relics/catalog.js';
 import { RELIC_IDS } from '#gw2/platform/equipment/relics/data.js';
 import { createAristocracyPreviewState } from '#gw2/platform/equipment/relics/rules/aristocracy.js';
+import { prepareCerus } from '#gw2/platform/equipment/relics/rules/cerus.js';
 import { RELIC_RULES } from '#gw2/platform/equipment/relics/rules/index.js';
 import { recordTimedBuffProc } from '#gw2/platform/equipment/relics/rules/shared.js';
 import { prepareVass } from '#gw2/platform/equipment/relics/rules/vass.js';
@@ -74,13 +75,11 @@ export function createRelicRuntime(name: unknown, prepared: readonly PrecastReli
       const duration = command.durationMs == null ? definition.duration : command.durationMs / 1000;
 
       if (command.relic === 'Vass') prepareVass(context, instance.state, event, duration, command.charges ?? 3);
-      else
-        recordTimedBuffProc(context, event, {
-          relicId: definition.id,
-          kind: definition.kind,
-          duration,
-          name: definition.name
-        });
+      else if (command.relic === 'Cerus') prepareCerus(context, event, definition.duration - duration);
+      else {
+        const buff = PRECAST_EFFECTS[command.relic];
+        recordTimedBuffProc(context, event, { relicId: buff.id, kind: buff.kind, duration, name: buff.name });
+      }
 
       // Preparation shares the equipped relic's cooldown when it remains equipped for combat.
       if (definition.cooldown > 0) instance.state.readyAt = event.at + definition.cooldown;
@@ -157,7 +156,11 @@ export function createRelicRuntime(name: unknown, prepared: readonly PrecastReli
 /** Preview grants select their participating relic rules before repeated queries begin. */
 export function precastRelicsForBuffs(buffs: readonly { readonly kind?: string }[]): PrecastRelic[] {
   const kinds = new Set(buffs.map((buff) => buff.kind));
-  return (Object.keys(PRECAST_EFFECTS) as PrecastRelic[]).filter((name) => kinds.has(PRECAST_EFFECTS[name].kind));
+  // Relics without a buff kind, such as Cerus, cannot match an unkinded preview grant.
+  return (Object.keys(PRECAST_EFFECTS) as PrecastRelic[]).filter((name) => {
+    const effect = PRECAST_EFFECTS[name];
+    return 'kind' in effect && kinds.has(effect.kind);
+  });
 }
 
 /** Detached strike rules can read recorded grants. Private stacks start empty. */

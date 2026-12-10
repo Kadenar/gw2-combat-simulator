@@ -232,9 +232,14 @@ export function buildReplayTimeline<Action extends ReplayTimelineAction>(
     const at = entry.type === 'action' ? entry.action.start : entry.at;
     const blockingEnd = Math.max(activeCastEnd, retainedCastEnd);
     const dodge = entry.type === 'action' && entry.action.skill?.inputControl === 'dodge';
+    // Replay occupancy marks instants, so profession variants that drop their cast time match the concurrent rule.
+    const actionReplayEnd = entry.type === 'action' ? Math.max(at, replayEnd(entry.action)) : at;
+    const instant = actionReplayEnd <= at;
+    const instantInput = entry.type === 'action' && instant && entry.action.skill?.canCastConcurrently !== false;
     // Combat can start on the final packet of a cast; action jitter must not postpone its observation window.
-    // Dodge takeoff can overlap the preceding animation, including overlaps shorter than the jitter tolerance.
-    const overlapping = at < blockingEnd - (entry.type === 'combat-start' || dodge ? 0 : timingToleranceMs);
+    // Instant inputs and dodge retain short overlaps because their activation can unlock later actions.
+    const overlapping =
+      at < blockingEnd - (entry.type === 'combat-start' || dodge || instantInput ? 0 : timingToleranceMs);
 
     if (entry.type === 'combat-start') {
       // A recorded cast can end on combat entry even when its simulated animation ends earlier.
@@ -262,7 +267,6 @@ export function buildReplayTimeline<Action extends ReplayTimelineAction>(
     }
 
     const action = entry.action;
-    const actionReplayEnd = Math.max(at, replayEnd(action));
     const runtimeInstant = action.skill?.castTimeMs === 0;
     const bypassesRecovery = runtimeInstant || action.skill?.inputControl === 'dodge';
 
@@ -295,7 +299,6 @@ export function buildReplayTimeline<Action extends ReplayTimelineAction>(
       continue;
     }
 
-    const instant = actionReplayEnd <= at;
     const independent = action.skill?.independentCast === true;
     // An overlappable companion command animates beside the player, so a Wait placed during it idles only the player.
     const overlappingCompanion =
@@ -304,10 +307,7 @@ export function buildReplayTimeline<Action extends ReplayTimelineAction>(
     const swapDuringDodge = activeCast != null && actionKind(activeCast.skill, activeCast.name) === 'dodge';
     const concurrent =
       (action.name !== 'Swap Weapons' || swapDuringDodge) &&
-      (dodge ||
-        independent ||
-        action.concurrentTimeline === true ||
-        (instant && action.skill?.canCastConcurrently !== false));
+      (dodge || independent || action.concurrentTimeline === true || instantInput);
     const boundaryTransition = policy.isBoundaryTransition?.(action, blockingEnd, previousCastStart) === true;
 
     // A companion that holds Waits can open before the player's first cast. Anchor that overlap to rotation start;

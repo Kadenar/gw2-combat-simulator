@@ -496,15 +496,15 @@
         "label": "Power Hare (Spear)",
         "build": "data/gw2/builds/elementalist/b-power-evoker-spear.json",
         "rotation": "data/gw2/rotations/elementalist/r-power-evoker-spear-evtc.json",
-        "benchmarkDps": 40275,
+        "benchmarkDps": 40195,
         "upToDate": true,
-        "benchmarkApm": 123.3,
+        "benchmarkApm": 123.1,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 42581, "phase": 42581 },
-          "80-60": { "cumulative": 37804, "phase": 33976 },
-          "60-40": { "cumulative": 39396, "phase": 43014 },
-          "40-20": { "cumulative": 39532, "phase": 39949 },
-          "20-0": { "cumulative": 40275, "phase": 43536 }
+          "100-80": { "cumulative": 42395, "phase": 42395 },
+          "80-60": { "cumulative": 37718, "phase": 33954 },
+          "60-40": { "cumulative": 39310, "phase": 42924 },
+          "40-20": { "cumulative": 39504, "phase": 40096 },
+          "20-0": { "cumulative": 40195, "phase": 43263 }
         }
       },
       {

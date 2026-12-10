@@ -8,7 +8,7 @@ import type { SimulationEvent } from '#gw2/platform/events/events.js';
 
 export const cerus = defineRelic({
   createState: () => ({ readyAt: -Infinity }),
-  damagePayload: emitDamagePayload,
+  damagePayload: (ctx, event) => summonEye(ctx, event),
   completed(ctx, state, event) {
     if (
       event.skillType !== 'Elite' ||
@@ -19,12 +19,20 @@ export const cerus = defineRelic({
       return;
 
     state.readyAt = event.at + RELIC_DATA.Cerus.cooldown;
-    emitDamagePayload(ctx, event);
+    summonEye(ctx, event);
   }
 });
 
+/**
+ * A precast eye was summoned `elapsed` seconds before the cursor with Cerus equipped. It keeps only its later strikes,
+ * so the player can swap to the combat relic while the eye continues to hit.
+ */
+export function prepareCerus(ctx: Gw2RelicContext, event: SimulationEvent, elapsed: number): void {
+  summonEye(ctx, event, Math.max(0, Math.round(elapsed * 1000)));
+}
+
 /** Full overlap assumes the target remains in the eye; boonless targets cannot produce corruption conditions. */
-function emitDamagePayload(ctx: Gw2RelicContext, event: SimulationEvent): void {
+function summonEye(ctx: Gw2RelicContext, event: SimulationEvent, elapsedMs = 0): void {
   // Repeated hits about 720ms apart. Full overlap reaches ten hits even with Quickness active.
   // Later contact can reduce landed hits; the simulator does not model the beam's position or facing.
   const totalHits = 10;
@@ -45,14 +53,18 @@ function emitDamagePayload(ctx: Gw2RelicContext, event: SimulationEvent): void {
     attribution,
     announcement: { type: 'relic', name, at: event.at, sourceSkill: event.skillName }
   });
+  const summonedAt = event.at - elapsedMs / 1000;
   for (let hitIndex = 1; hitIndex <= totalHits; hitIndex++) {
+    // Strikes that landed before a precast eye's cursor are gone; whole milliseconds keep the boundary inclusive.
+    if (Math.round((firstHitDelay + (hitIndex - 1) * interval) * 1000) < elapsedMs) continue;
+
     ctx.effects.emit({
       kind: 'packet',
       cause: proc,
       event: {
         ...attribution,
         type: 'damage',
-        at: event.at + firstHitDelay + (hitIndex - 1) * interval,
+        at: summonedAt + firstHitDelay + (hitIndex - 1) * interval,
         name,
         coefficient: 1,
         hits: 1,

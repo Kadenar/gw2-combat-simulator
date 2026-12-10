@@ -14,6 +14,32 @@ import { WARRIOR_TRAIT_IDS } from '#gw2/professions/warrior/data/ids.js';
 import { event, log } from '#tests/helpers/evtc-fixture.js';
 import { rotationCatalog } from '#tests/helpers/rotation-catalog.js';
 
+// An instant activation near cast completion must retain its overlap and leave the next serial input in place.
+// Profession variants that replay without their catalog cast time count as instant too.
+test('short instant overlaps retain their activation offset without adding serial delay', () => {
+  const casting = { id: 1000, name: 'Casting', castTimeMs: 600 };
+
+  for (const [instant, variant] of [
+    [{ id: 1001, name: 'Instant', castTimeMs: 0 }, {}],
+    [{ id: 1002, name: 'Runtime instant variant', castTimeMs: 600 }, { replayDurationMs: 0 }]
+  ]) {
+    const actions = [
+      { start: 0, end: 600, skill: casting },
+      { start: 562, end: 562, skill: instant, ...variant },
+      { start: 600, end: 1200, skill: casting }
+    ].map((action, eventIndex) => ({ ...action, eventIndex, skillId: action.skill.id, name: action.skill.name }));
+    const rotation = buildReplayTimeline(actions, 0, null, {
+      quantizeMs: (ms) => Math.max(0, Math.round(ms / 40) * 40),
+      commandFor: (action) => ({ type: 'cast', skillId: action.skillId })
+    });
+    assert.deepEqual(rotation, [
+      { type: 'cast', skillId: casting.id },
+      { type: 'cast', skillId: instant.id, concurrentOffsetMs: 560 },
+      { type: 'cast', skillId: casting.id }
+    ]);
+  }
+});
+
 test('Warrior replay preserves idle gaps with the selected trait and active offhand', () => {
   // A faster selected variant must not consume the recorded gap in the importer's scheduler projection.
   const skill = { id: 1000, name: 'Fixture Warrior action', castTimeMs: 800, dualWieldCastTimeMs: 400 };

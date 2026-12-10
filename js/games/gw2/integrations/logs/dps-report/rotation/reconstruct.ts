@@ -43,7 +43,7 @@ import {
 import { selectRotationPlayer } from '#gw2/integrations/logs/shared/rotation/selection.js';
 import { rotationActionSummary } from '#gw2/integrations/logs/shared/rotation/summary.js';
 import { buildReplayTimeline } from '#gw2/integrations/logs/shared/rotation/timeline.js';
-import { replayCastLaneDurationMs } from '#gw2/integrations/logs/shared/rotation/timing.js';
+import { reachedInterruptCommit, replayCastLaneDurationMs } from '#gw2/integrations/logs/shared/rotation/timing.js';
 import type { RotationCommand } from '#gw2/platform/builds/rotation.js';
 import { quantizeGw2ActionTimingMs } from '#gw2/platform/combat/action-tick.js';
 import { GW2_TICK_MS } from '#gw2/platform/combat/clock.js';
@@ -184,14 +184,12 @@ function observedInterruptMs(action: ResolvedLogAction): number | null {
   // A completed follow-up must not become a cancellation of its longer main skill.
   const runtimeDurationMs = action.replayDurationMs ?? referenceCastTimeMs(action.skill);
 
-  // EI marks a shortened dodge complete once it commits. Preserve that takeoff-to-landing interval on the replay grid.
-  const committedDodge =
-    action.skill?.inputControl === 'dodge' &&
-    action.skill.interruptCommitMs != null &&
-    interruptMs >= action.skill.interruptCommitMs;
+  // Preserve a shortened completed cast when its snapped endpoint reaches any explicit commit.
+  // EI's earlier end is the real finish, so the replay ends the cast and starts recharge there.
+  const reachedCommit = reachedInterruptCommit(action.skill, interruptMs);
 
   // A completed animation can end between the final two replay ticks. Rounding it down would discard its hit.
-  if (!committedDodge && action.status === 'completed' && sourceDurationMs > runtimeDurationMs - GW2_TICK_MS)
+  if (!reachedCommit && action.status === 'completed' && sourceDurationMs > runtimeDurationMs - GW2_TICK_MS)
     return null;
 
   return sourceDurationMs > 0 && interruptMs < runtimeDurationMs ? interruptMs : null;

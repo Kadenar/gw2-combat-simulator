@@ -78,6 +78,30 @@ test('Cerus activates before Combat Start and carries pending hits and cooldown 
   assert.deepEqual(hits(expired), []);
 });
 
+// A precast eye keeps striking after the swap to the combat relic; a shorter remaining lifetime drops earlier strikes.
+test('precast Cerus strikes in combat while unequipped and shares cooldown when equipped', () => {
+  const precast = { type: 'precast', relic: 'Cerus' };
+  const rotation = [precast, { type: 'combat-start' }];
+  const build = migrateGuardianBuild({ relic: 'Thief', rotation });
+  assert.equal(validateGuardianBuild(build).valid, true);
+  assert.deepEqual(migrateGuardianBuild(JSON.parse(JSON.stringify(build))).rotation, rotation);
+
+  const wait = { type: 'wait', durationMs: 10000 };
+  const full = run([precast, '__combat_start', wait], { relic: 'Thief' });
+  assert.deepEqual(full.warnings, []);
+  assert.ok(hits(full).length > 0);
+  assert.ok(hits(full).every((event) => event.ownerActorType === 'player' && event.damage > 0));
+
+  const partial = run([{ ...precast, durationMs: 3000 }, '__combat_start', wait], { relic: 'Thief' });
+  assert.ok(hits(partial).length > 0);
+  assert.ok(hits(partial).length < hits(full).length);
+
+  // Preparation consumes the equipped relic's cooldown, so an opening elite cannot summon a second eye.
+  const equipped = run([precast, '__combat_start', 'Elite', wait]);
+  assert.deepEqual(equipped.warnings, []);
+  assert.equal(equipped.procSteps.filter((step) => step.type === 'relic_proc').length, 1);
+});
+
 test('Cerus activates after a completed elite and keeps its own player-owned damage attribution', () => {
   const result = run([
     '__combat_start',

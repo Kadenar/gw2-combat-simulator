@@ -370,8 +370,8 @@ export const ELEMENTALIST_CORE_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Sk
     cooldown: 6,
     skillFamily: 'Weapon skill',
     castTimeMs: 840,
-    // Ice Beam commits after its final pulse, before the remaining recovery ends.
     interruptCommitMs: 760,
+    retainsCastLockoutAfterInterrupt: true,
     effects: [
       ...impactEffects({ atMs: 360, timingAnchor: 'castStart', timingScale: 'cast' }, [
         { type: 'strike', coefficient: 0.7 },
@@ -435,6 +435,7 @@ export const ELEMENTALIST_CORE_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Sk
     cooldown: 25,
     skillFamily: 'Weapon skill',
     castTimeMs: 240,
+    interruptCommitMs: 200,
     comboFields: [
       {
         ownerId: 'elementalist',
@@ -853,6 +854,7 @@ export const ELEMENTALIST_CORE_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Sk
     cooldown: 0,
     skillFamily: 'Weapon skill',
     castTimeMs: 600,
+    interruptCommitMs: 560,
     etchingRootId: ID.ETCHING_HABOOB,
     effects: impactEffects({ atMs: 560, timingAnchor: 'castStart', timingScale: 'cast' }, [
       { type: 'strike', coefficient: 1.75 },
@@ -880,6 +882,7 @@ export const ELEMENTALIST_CORE_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Sk
     cooldown: 0,
     skillFamily: 'Weapon skill',
     castTimeMs: 600,
+    interruptCommitMs: 560,
     etchingRootId: ID.ETCHING_HABOOB,
     effects: impactEffects({ atMs: 560, timingAnchor: 'castStart', timingScale: 'cast' }, [
       { type: 'strike', coefficient: 4.25 },

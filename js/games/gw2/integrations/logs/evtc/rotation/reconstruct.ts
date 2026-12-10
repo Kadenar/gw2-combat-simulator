@@ -62,7 +62,7 @@ import { findRotationProfile } from '#gw2/integrations/logs/shared/rotation/prof
 import type { RotationProfessionProfile } from '#gw2/integrations/logs/shared/rotation/profiles.js';
 import { rotationActionSummary } from '#gw2/integrations/logs/shared/rotation/summary.js';
 import { buildReplayTimeline } from '#gw2/integrations/logs/shared/rotation/timeline.js';
-import { replayCastLaneDurationMs } from '#gw2/integrations/logs/shared/rotation/timing.js';
+import { reachedInterruptCommit, replayCastLaneDurationMs } from '#gw2/integrations/logs/shared/rotation/timing.js';
 import type { RotationCommand } from '#gw2/platform/builds/rotation.js';
 import { quantizeGw2ActionTimingMs } from '#gw2/platform/combat/action-tick.js';
 import { REVENANT_SKILL_IDS } from '#gw2/professions/revenant/data/ids.js';
@@ -127,11 +127,7 @@ function applyObservedInterruptTiming(
       packets.allObserved &&
       packets.allObservedTimingExplicit;
     // Preserve a valid post-commit cancel. Complete strike evidence only repairs an otherwise uncommitted atomic cast.
-    const reachedCommit =
-      interruptMs != null &&
-      [skill?.interruptCommitMs, ...(skill?.effects ?? []).map((effect) => effect.interruptCommitMs)].some(
-        (cutoff) => cutoff != null && Number.isFinite(cutoff) && interruptMs >= cutoff
-      );
+    const reachedCommit = interruptMs != null && reachedInterruptCommit(skill, interruptMs);
     const observedAtomicCompletion =
       interruptMs != null &&
       !reachedCommit &&

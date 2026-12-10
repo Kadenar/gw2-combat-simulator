@@ -2,6 +2,7 @@
 import { NOURISHMENT_ICON } from '#gw2/platform/equipment/consumables/food.js';
 import { RELIC_DATA } from '#gw2/platform/equipment/relics/data.js';
 
+// Cerus prepares a summoned eye rather than a buff, so it has no buff kind and its duration is the eye's lifetime.
 export const PRECAST_EFFECTS = {
   Brawler: { name: 'Relic of the Brawler', kind: 'relic-brawler', duration: 4, ...RELIC_DATA.Brawler },
   Director: { name: 'Relic of the Director', kind: 'relic-director', duration: 6, ...RELIC_DATA.Director },
@@ -12,6 +13,7 @@ export const PRECAST_EFFECTS = {
     ...RELIC_DATA['Mount Balrior']
   },
   Vass: { name: 'Relic of Vass', kind: 'relic-vass', duration: 10, ...RELIC_DATA.Vass },
+  Cerus: { name: 'Relic of Cerus', duration: 7.44, ...RELIC_DATA.Cerus },
   Claw: { name: 'Relic of the Claw', kind: 'relic-claw', duration: 8, ...RELIC_DATA.Claw },
   Fireworks: { name: 'Relic of Fireworks', kind: 'relic-fireworks', duration: 6, ...RELIC_DATA.Fireworks }
 } as const;
