@@ -57,6 +57,7 @@ export const WARRIOR_WEAPONS_TORCH_SKILL_MECHANICS: Readonly<Record<number, Skil
     slot: 'Weapon_5',
     cooldown: 20,
     castTimeMs: 520,
+    interruptCommitMs: 480,
     comboFields: [
       {
         ownerId: 'warrior',

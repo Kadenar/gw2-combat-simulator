@@ -18,6 +18,7 @@ export const BERSERKER_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition<
     durationExtension: 3,
     movementSkill: true,
     castTimeMs: 960,
+    interruptCommitMs: 920,
     // Retain a field crossed during the leap even when it expires before landing.
     comboFinishers: [
       {
