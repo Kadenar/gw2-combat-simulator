@@ -578,6 +578,16 @@
   accent-color: var(--accent);
 }
 
+.file-export-error {
+  margin-top: 8px;
+  color: #ff6b73;
+  font-size: 12px;
+}
+
+.file-export-error:empty {
+  display: none;
+}
+
 .build-rename-dialog :focus-visible,
 .build-save-dialog :focus-visible,
 .file-export-dialog :focus-visible {

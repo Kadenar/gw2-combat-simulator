@@ -7,31 +7,44 @@ import { normalizeConditionTickOffsetMs } from '#gw2/platform/combat/condition-c
 import { normalizeTransitionDelays, type TransitionDelays } from '#gw2/platform/execution/transition-lockouts.js';
 
 /** One selectable export variant; its filename becomes the default name when chosen. */
-export interface JsonExportChoice {
+export interface FileExportChoice {
   readonly label: string;
   readonly filename: string;
-  readonly payload: unknown;
+  /** Builds the file only on submit, so a costly format such as an image renders once, for the chosen choice. */
+  readonly contents: () => Blob | Promise<Blob>;
 }
 
-/** Normalize the submitted name once so every JSON export preserves a usable extension and default. */
-export function jsonExportFilename(entered: string, fallback: string): string {
+/** Serializes an already detached payload as indented JSON. */
+export function jsonExportChoice(label: string, filename: string, payload: unknown): FileExportChoice {
+  return {
+    label,
+    filename,
+    contents: () => new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' })
+  };
+}
+
+function fileExtension(filename: string): string {
+  return /\.[^./\\]+$/.exec(filename)?.[0] ?? '';
+}
+
+/** Normalize the submitted name once so every export keeps its default's extension and falls back to that default. */
+export function exportFilename(entered: string, fallback: string): string {
   const name = entered.trim() || fallback;
-  return /\.json$/i.test(name) ? name : name + '.json';
+  const extension = fileExtension(fallback);
+  return !extension || name.toLowerCase().endsWith(extension.toLowerCase()) ? name : name + extension;
+}
+
+/** Opens the export dialog for a single JSON file. */
+export function downloadJson(filename: string, payload: unknown): void {
+  exportFile([jsonExportChoice('', filename, payload)]);
 }
 
 /**
  * Uses the app's modal controls to name an export, downloading only when the form is submitted.
  *
- * Passing an array of choices lets the user pick which payload to export; the first choice is selected by default.
+ * More than one choice lets the user pick which file to export; the first choice is selected by default.
  */
-export function downloadJson(filename: string, payload: unknown): void;
-
-export function downloadJson(choices: readonly JsonExportChoice[]): void;
-
-export function downloadJson(filenameOrChoices: string | readonly JsonExportChoice[], payload?: unknown): void {
-  const choices =
-    typeof filenameOrChoices === 'string' ? [{ label: '', filename: filenameOrChoices, payload }] : filenameOrChoices;
-
+export function exportFile(choices: readonly FileExportChoice[]): void {
   if (!choices.length) throw new Error('No export choices provided.');
 
   let selected = choices[0]!;
@@ -58,12 +71,15 @@ export function downloadJson(filenameOrChoices: string | readonly JsonExportChoi
     }
     <label for="file-export-name">File name</label>
     <input id="file-export-name" name="filename" type="text" autocomplete="off" spellcheck="false" autofocus>
+    <p class="file-export-error" role="alert"></p>
     <div class="file-export-actions app-dialog-actions">
       <button type="button" class="btn btn-io" data-dialog-close>Cancel</button>
       <button type="submit" class="btn btn-io">Export</button>
     </div>
   </form>`;
   const input = dialog.querySelector<HTMLInputElement>('#file-export-name')!;
+  const error = dialog.querySelector<HTMLElement>('.file-export-error')!;
+  const submit = dialog.querySelector<HTMLButtonElement>('button[type="submit"]')!;
   input.value = selected.filename;
   input.placeholder = selected.filename;
   dialog.querySelectorAll<HTMLInputElement>('input[type="radio"]').forEach((radio, index) => {
@@ -72,21 +88,38 @@ export function downloadJson(filenameOrChoices: string | readonly JsonExportChoi
     radio.addEventListener('change', () => {
       if (!radio.checked) return;
 
-      // Only replace the name while it is still the previous default, preserving a name the user typed.
-      const untouched = !input.value.trim() || input.value === selected.filename;
+      const previous = selected;
+      const previousExtension = fileExtension(previous.filename);
       selected = choices[index]!;
       input.placeholder = selected.filename;
 
-      if (untouched) input.value = selected.filename;
+      // Replace a name that is still the previous default; a typed name keeps its stem but takes the new extension.
+      if (!input.value.trim() || input.value === previous.filename) input.value = selected.filename;
+      else if (previousExtension && input.value.toLowerCase().endsWith(previousExtension.toLowerCase()))
+        input.value = input.value.slice(0, -previousExtension.length) + fileExtension(selected.filename);
     });
   });
-  dialog.querySelector('form')!.addEventListener('submit', (event) => {
+  dialog.querySelector('form')!.addEventListener('submit', async (event) => {
     event.preventDefault();
-    const exportName = jsonExportFilename(input.value, selected.filename);
 
-    const blob = new Blob([JSON.stringify(selected.payload, null, 2)], {
-      type: 'application/json'
-    });
+    if (submit.disabled) return;
+
+    const choice = selected;
+    const exportName = exportFilename(input.value, choice.filename);
+    submit.disabled = true;
+    error.textContent = '';
+    let blob: Blob;
+    try {
+      blob = await choice.contents();
+    } catch (cause) {
+      error.textContent = `Export failed: ${cause instanceof Error ? cause.message : String(cause)}`;
+      submit.disabled = false;
+      return;
+    }
+
+    // Cancelling while a file renders abandons that export.
+    if (!dialog.open) return;
+
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;

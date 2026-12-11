@@ -3,26 +3,27 @@ import test from 'node:test';
 
 import { createDefaultBuild, replaceBuildConfiguration } from '#gw2/app/build/state/persistence.js';
 import {
+  exportFilename,
   getBuildExportPayload,
   getBuildWithRotationExportPayload,
-  getRotationExportPayload,
-  jsonExportFilename
+  getRotationExportPayload
 } from '#gw2/app/import-export/files.js';
 import { getRotationItems } from '#gw2/integrations/assets.js';
 import { normalizeTransitionDelays } from '#gw2/platform/execution/transition-lockouts.js';
 import { loadProfessionAppAdapter } from '#tests/helpers/profession-app-adapter.js';
 
 // Every export shares fallback, whitespace, and extension handling without requiring a browser download matrix.
-test('JSON export names preserve defaults and existing extensions', () => {
-  for (const [input, expected] of [
-    ['', 'build.json'],
-    ['   ', 'build.json'],
-    ['  My build  ', 'My build.json'],
-    ['My build.JSON', 'My build.JSON'],
-    ['build.json', 'build.json'],
-    ['build.txt', 'build.txt.json']
+test('export names preserve defaults and take the default extension', () => {
+  for (const [input, fallback, expected] of [
+    ['', 'build.json', 'build.json'],
+    ['   ', 'build.json', 'build.json'],
+    ['  My build  ', 'build.json', 'My build.json'],
+    ['My build.JSON', 'build.json', 'My build.JSON'],
+    ['build.json', 'build.json', 'build.json'],
+    ['build.txt', 'build.json', 'build.txt.json'],
+    ['My rotation', 'rotation.png', 'My rotation.png']
   ])
-    assert.equal(jsonExportFilename(input, 'build.json'), expected);
+    assert.equal(exportFilename(input, fallback), expected);
 });
 
 test('build import and export leave rotation state separate', async () => {

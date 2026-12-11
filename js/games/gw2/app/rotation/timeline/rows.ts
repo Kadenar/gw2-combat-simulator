@@ -3,12 +3,12 @@
  * The view reconciles this HTML into the DOM, so imported text must be escaped at each HTML boundary.
  */
 import type { TimelinePresentation } from '#gw2/app/presentation/model.js';
-import { resolveEntryDisplaySkill, resolveEntrySkill } from '#gw2/app/rotation/editing/actions.js';
 import {
   doubleEdgeOutcomeLabel,
   hasConfigurableDoubleEdgeOutcome
 } from '#gw2/app/rotation/editing/double-edge-editor.js';
 import { encounterStepContext } from '#gw2/app/rotation/timeline/encounter.js';
+import { timelineCommandRows, timelineEntryDisplay } from '#gw2/app/rotation/timeline/entries.js';
 import { timelineHotkeyActions } from '#gw2/app/rotation/timeline/hotkeys.js';
 import {
   formatConcurrentTimelineBadge,
@@ -26,27 +26,18 @@ import {
   professionTimelineMarkers,
   relicProcExpirationTimelineMarkers,
   relicProcTimelineMarkers,
-  rotationEntryName,
   rotationSkillHighlightKey,
   sigilProcTimelineMarkers,
   timelineDeadTimeMarkers,
-  timelineItem,
   timelineSkillCastOrdinals,
   timelineTargetImpactDetails,
   timelineTransitionDelayMarkers,
   timelineWeaponRowGroups,
-  timelineWeaponRows,
   traitProcTimelineMarkers
 } from '#gw2/app/rotation/timeline/model.js';
 import { presentedTimelineSteps } from '#gw2/app/rotation/timeline/occupancy.js';
 import { weaponSetActiveSegments, weaponSetDurationTotals } from '#gw2/app/rotation/timeline/weapon-set-duration.js';
-import {
-  ACTION_ICONS,
-  COMBAT_START_ICON,
-  COOLDOWN_RESET_ICON,
-  resolveProcIcon,
-  WAIT_ICON
-} from '#gw2/app/shared/icons.js';
+import { COMBAT_START_ICON, resolveProcIcon } from '#gw2/app/shared/icons.js';
 import { PLACEHOLDER_ICON } from '#gw2/app/shared/placeholder-icon.js';
 import { formatTimelineTime, resultCombatReferenceMs } from '#gw2/app/shared/result-clock.js';
 import { skillTooltipAttributes } from '#gw2/app/shared/tooltip-overlay.js';
@@ -54,7 +45,6 @@ import type { AnalysisResult } from '#gw2/app/simulation/analysis-result-lifecyc
 import type { ProfessionAppState } from '#gw2/app/types.js';
 import type { RotationCommand } from '#gw2/platform/builds/rotation.js';
 import type { Gw2CanonicalBuild } from '#gw2/platform/builds/types.js';
-import { PRECAST_EFFECTS, ROTATION_BUFFS } from '#gw2/platform/equipment/rotation-effects.js';
 import {
   combatActivityEndMs,
   combatActivityStartMs,
@@ -135,46 +125,10 @@ export function timelineRowsView(
   );
   const castOrdinals = timelineSkillCastOrdinals(resultSteps);
   const resourceSpends = mechanicResourceSpends(results);
-  // Partition commands by weapon set and transformation so events can be placed on their owning line.
   const startingWeaponSet = build.startingWeaponSet;
   const specialization = app.adapter.eliteSpecialization(build);
-  const startingWeaponLine =
-    app.profession.ui.timelineWeaponLineTransition({
-      catalog: app.activeCatalog,
-      initial: true,
-      build,
-      specialization,
-      weaponSet: startingWeaponSet,
-      weaponLine: null
-    }) ?? null;
   const hasSecondWeaponSet = Boolean(build.alternateWeapons?.[0]);
-  const rows = timelineWeaponRows(rotation, {
-    startingWeaponSet,
-    startingWeaponLine,
-    isWeaponSwap(_entry, index) {
-      // Step observations preserve confirmed swaps after target death without predicting rejected inputs or kit exits.
-      return hasSecondWeaponSet && steps.get(index)?.weaponSwapTo != null;
-    },
-    skillName: (entry) => resolveEntrySkill(app, entry)?.name || rotationEntryName(entry),
-    weaponLineTransition: (entry, current, index) => {
-      const item = timelineItem(entry);
-      const step = steps.get(index);
-
-      if (step?.invalid) return undefined;
-
-      const skill =
-        (step?.skillId == null ? undefined : app.activeCatalog.skillsById.get(step.skillId)) ??
-        resolveEntrySkill(app, item.command);
-      return app.profession.ui.timelineWeaponLineTransition({
-        catalog: app.activeCatalog,
-        entry: item.command,
-        skill,
-        build,
-        specialization,
-        ...current
-      });
-    }
-  });
+  const rows = timelineCommandRows(app, build, steps);
   const weaponDurationOptions = {
     startingWeaponSet,
     timelineEndMs: Number(results?.rotationEndTime || 0) * 1000,
@@ -454,49 +408,14 @@ export function timelineRowsView(
         rowItems.push(renderProfessionMarker(marker));
       }
 
-      const item = timelineItem(entry);
       const highlightKey = rotationSkillHighlightKey(entry, app.activeCatalog);
       const step = steps.get(index);
-      // Trait-selected variants can differ from saved commands; display the skill that actually ran.
-      const skill = resolveEntryDisplaySkill(app, item.command, step?.invalid ? undefined : step?.skillId);
+      const { item, skill, effect, display, icon } = timelineEntryDisplay(app, build, entry, index, step);
       const hotkeyAction =
         item.command.type === 'cast' && skill ? hotkeyActionForCast(index, item.command, skill) : null;
       const hotkeyAttribute = hotkeyAction ? ` data-hotkey-action="${esc(hotkeyAction)}"` : '';
       const invalid = Boolean(step?.invalid);
       const cancelWarning = invalid ? undefined : cancelledCastWarnings.get(index);
-      const effect =
-        entry.type === 'precast'
-          ? PRECAST_EFFECTS[entry.relic]
-          : entry.type === 'buff'
-            ? ROTATION_BUFFS[entry.buff]
-            : null;
-      const display =
-        effect?.name ??
-        (item.type === 'wait'
-          ? 'Wait'
-          : item.type === 'combat-start'
-            ? 'Combat Start'
-            : item.type === 'cooldown-reset'
-              ? 'Cooldown Reset'
-              : String(skill?.displayName || skill?.name || item.name));
-      const defaultIcon =
-        effect?.icon ??
-        (item.type === 'wait'
-          ? WAIT_ICON
-          : item.type === 'combat-start'
-            ? COMBAT_START_ICON
-            : item.type === 'cooldown-reset'
-              ? COOLDOWN_RESET_ICON
-              : skill?.icon || (skill?.name ? ACTION_ICONS[skill.name] : '') || PLACEHOLDER_ICON);
-      const icon =
-        app.profession.ui.timelineSkillIcon?.({
-          entry: item.command,
-          index,
-          rotation,
-          build,
-          catalog: app.activeCatalog,
-          skill
-        }) || defaultIcon;
       const time = step && !invalid ? formatTime(step.start) : '';
       // Labels use exactly the displayed row skill, including selectors and invalid trait-selected commands.
       const annotation = app.profession.ui.timelineAnnotation({

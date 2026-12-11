@@ -2,13 +2,16 @@ import { buildContextInput } from '#gw2/app/build/isolated-preview.js';
 import { createDefaultBuild } from '#gw2/app/build/state/persistence.js';
 import { bindBuildFileImportDialog } from '#gw2/app/import-export/build-file-import-dialog.js';
 import {
-  downloadJson,
+  exportFile,
   getBuildExportPayload,
   getBuildWithRotationExportPayload,
-  getRotationExportPayload
+  getRotationExportPayload,
+  jsonExportChoice
 } from '#gw2/app/import-export/files.js';
+import { renderRotationImage, rotationImageModel } from '#gw2/app/import-export/rotation-image.js';
 import { bindRotationImportDialog } from '#gw2/app/import-export/rotation-import-dialog.js';
 import { commitBuildReplacement, commitRotationEdit } from '#gw2/app/rotation/editing/commit.js';
+import { currentTimelineResults } from '#gw2/app/rotation/timeline/model.js';
 import type { ProfessionAppState } from '#gw2/app/types.js';
 import { requiredElement, requiredInput, requiredSelect } from '#ui/shared/dom.js';
 
@@ -71,21 +74,17 @@ export function bindSessionControls(app: ProfessionAppState): void {
       return;
     }
 
-    downloadJson([
-      {
-        label: 'Build only',
-        filename: app.adapter.filenames.build,
-        payload: getBuildExportPayload(app.build)
-      },
-      {
-        label: 'Build + rotation',
-        filename: app.adapter.filenames.build.replace(/-build\.json$/i, '-build-rotation.json'),
-        payload: getBuildWithRotationExportPayload(
+    exportFile([
+      jsonExportChoice('Build only', app.adapter.filenames.build, getBuildExportPayload(app.build)),
+      jsonExportChoice(
+        'Build + rotation',
+        app.adapter.filenames.build.replace(/-build\.json$/i, '-build-rotation.json'),
+        getBuildWithRotationExportPayload(
           app.build,
           app.simulationSettings?.transitionDelays,
           app.simulationSettings?.conditionTickOffsetMs
         )
-      }
+      )
     ]);
   });
   const openBuildImport = bindBuildFileImportDialog(app, requiredInput('import-file-input'));
@@ -96,15 +95,34 @@ export function bindSessionControls(app: ProfessionAppState): void {
     else openBuildImport();
   });
   app.adapter.buildEditor.bindControls?.(app);
+  // The image reads the build and result at submit time, so a simulation finishing while the dialog is open is included.
   requiredElement('btn-export-rotation').addEventListener('click', () =>
-    downloadJson(
-      app.adapter.filenames.rotation,
-      getRotationExportPayload(
-        app.build.rotation,
-        app.simulationSettings?.transitionDelays,
-        app.simulationSettings?.conditionTickOffsetMs
-      )
-    )
+    exportFile([
+      jsonExportChoice(
+        'Rotation file (JSON)',
+        app.adapter.filenames.rotation,
+        getRotationExportPayload(
+          app.build.rotation,
+          app.simulationSettings?.transitionDelays,
+          app.simulationSettings?.conditionTickOffsetMs
+        )
+      ),
+      {
+        label: 'Image (PNG)',
+        filename: app.adapter.filenames.rotation.replace(/\.json$/i, '.png'),
+        contents: () => {
+          const tabName = app.workspace?.tabs.find(({ id }) => id === app.workspace?.activeTabId)?.name;
+          const model = rotationImageModel(
+            app,
+            app.build,
+            currentTimelineResults(app),
+            tabName || `${app.adapter.name} rotation`
+          );
+          const accent = getComputedStyle(document.body).getPropertyValue('--accent').trim() || '#ad83df';
+          return renderRotationImage(model, accent);
+        }
+      }
+    ])
   );
   const rotationFileInput = requiredInput('rotation-file-input');
   bindRotationImportDialog(app, requiredElement('btn-import-rotation'), rotationFileInput);
