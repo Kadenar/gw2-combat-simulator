@@ -5,6 +5,7 @@ import { ACTOR } from '#gw2/platform/constants.js';
 import {
   grantRotationEffect,
   rotationEffectName,
+  rotationEffectRejection,
   sharedFieryGreatsword
 } from '#gw2/platform/equipment/rotation-grants.js';
 import type {
@@ -32,6 +33,7 @@ export function createRotationDriver<T extends object>(
     {
       runtime,
       evaluateReadiness,
+      skillOnBar,
       resetCooldowns,
       advanceFrontier,
       acceptCast,
@@ -206,6 +208,13 @@ export function createRotationDriver<T extends object>(
             return 'handled';
           }
 
+          const rejection = rotationEffectRejection(runtime, command);
+
+          if (rejection) {
+            reject(rejection);
+            return 'handled';
+          }
+
           if (runtime.output !== 'score')
             runtime.steps.push({
               rotationCommandIndex: cursor.index,
@@ -214,7 +223,7 @@ export function createRotationDriver<T extends object>(
               end: Math.round(runtime.time * 1000)
             });
 
-          grantRotationEffect(runtime, command);
+          grantRotationEffect(runtime, command, { comboOwnerId: profession.id, skillOnBar });
           cursor.consume();
           return 'handled';
         }

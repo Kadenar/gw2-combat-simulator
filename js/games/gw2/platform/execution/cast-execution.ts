@@ -492,7 +492,37 @@ export function createCastExecution<T extends object>(
     return shared ?? profession.availability?.(runtime.mechanicQueries, skill, command) ?? { ready: true };
   }
 
+  /**
+   * Applies the readiness gates except recharge. A permanent denial means another bar holds the skill: the other weapon
+   * set, a held bundle, or a profession form such as a kit or shroud. A waitable denial, such as a missing resource,
+   * leaves the skill on the current bar.
+   */
+  function skillOnBar(skill: Skill): boolean {
+    const shared = sharedBundleAvailability(runtime, skill);
+
+    if (shared && !shared.ready) return shared.retryAt !== null;
+
+    if (
+      !isGw2WeaponSkillEquipped(
+        { config, weaponSet: runtime.activeWeaponSet, state: runtime, catalog: profession.catalog },
+        skill,
+        profession.weaponSkillMatchesSet
+      )
+    )
+      return false;
+
+    const chain = runtime.autoattackController.availability(skill);
+
+    if (!chain.ready && chain.retryAt === null) return false;
+
+    if (shared) return true;
+
+    const verdict = profession.availability?.(runtime.mechanicQueries, skill, { type: 'cast', skillId: skill.id });
+    return !verdict || verdict.ready || verdict.retryAt !== null;
+  }
+
   return {
+    skillOnBar,
     acceptCast,
     complete,
     reject,

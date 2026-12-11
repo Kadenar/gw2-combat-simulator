@@ -55,6 +55,8 @@ export interface MechanicCooldownController extends CooldownQueries {
   isOnCooldown(skillId: SkillId, at?: number): boolean;
   cooldownSkillIds(): IterableIterator<SkillId>;
   ammoSkillIds(): IterableIterator<SkillId>;
+  /** Linked magazine faces share their source pool's ID, so bulk reductions apply once per pool. */
+  rechargePoolId(skillId: SkillId): SkillId;
   /** Remove one magazine binding and its ordinary timer; other faces retain their shared pool. */
   retireAmmo(skillId: SkillId): void;
   /** Share the source magazine and its recharge policy without copying charges or availability. */

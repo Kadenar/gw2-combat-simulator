@@ -142,6 +142,7 @@ test('gear prefixes and sigils are sorted into Power and Condition groups', () =
         'Cruelty',
         'Energy',
         'Force',
+        'Frenzy',
         'Hydromancy',
         'Impact',
         'Mischief',

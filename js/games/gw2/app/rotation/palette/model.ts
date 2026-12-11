@@ -26,6 +26,7 @@ import type { FixedSlotLoadout, SlotLoadoutContext } from '#gw2/platform/builds/
 import type { Gw2CanonicalBuild } from '#gw2/platform/builds/types.js';
 import { effectStateValue } from '#gw2/platform/combat/effect-state.js';
 import { SHARED_FGS_KIND } from '#gw2/platform/equipment/rotation-effects.js';
+import { weaponSigilsForSet } from '#gw2/platform/equipment/sigils/loadout.js';
 import { defaultWeaponSkillMatchesSet } from '#gw2/platform/equipment/weapons/skill-matcher.js';
 import type { Gw2WeaponDataEntry, Gw2WeaponSkillMatcher } from '#gw2/platform/equipment/weapons/types.js';
 import { autoattackChainSkillAvailable } from '#gw2/platform/execution/autoattack-chains.js';
@@ -178,6 +179,11 @@ export interface PaletteInput extends PaletteQueryInput {
 function queryProfessionState(query: PaletteQueryInput): RotationProfessionState {
   const state = query.planning?.profession;
   return state && typeof state === 'object' ? (state as RotationProfessionState) : {};
+}
+
+/** Sigils on the weapon set active at the captured planning point, matching the simulated sigil sets. */
+export function paletteActiveSetSigils(query: PaletteQueryInput): string[] {
+  return weaponSigilsForSet(query.build, Number(query.planning?.activeWeaponSet || query.build.startingWeaponSet || 1));
 }
 
 export function queryWeaponSkills(query: PaletteQueryInput, weaponSet = 1): PaletteSkill[] {

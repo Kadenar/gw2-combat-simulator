@@ -12,6 +12,8 @@ export function openEffectEditor(options: {
   anchor: HTMLElement;
   type: 'precast' | 'buff';
   command?: RotationEffectCommand;
+  /** Buffs that need equipment offer only where the build carries it; the current selection always stays listed. */
+  buffAvailable?(buff: RotationBuff): boolean;
   onChange(command: RotationEffectCommand): void;
 }): FloatingEditorHandle {
   const editor = document.createElement('div');
@@ -36,6 +38,8 @@ export function openEffectEditor(options: {
   });
   const selected = () => (command?.type === 'precast' ? command.relic : command?.buff);
   for (const [id, effect] of Object.entries(definitions)) {
+    if (options.type === 'buff' && selected() !== id && options.buffAvailable?.(id as RotationBuff) === false) continue;
+
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'rotation-effect-choice';
@@ -46,8 +50,11 @@ export function openEffectEditor(options: {
     button.append(icon, effect.name);
     button.addEventListener('click', () => {
       // Preserve edited values on reselection; another effect retains the lifetime up to its own cap, without Vass charges.
+      // Instant effects have no lifetime to retain.
       const duration =
-        command?.durationMs == null ? {} : { durationMs: Math.min(command.durationMs, effect.duration * 1000) };
+        command?.durationMs == null || effect.duration <= 0
+          ? {}
+          : { durationMs: Math.min(command.durationMs, effect.duration * 1000) };
       const next: RotationEffectCommand =
         command && selected() === id
           ? command
@@ -63,9 +70,10 @@ export function openEffectEditor(options: {
 
   editor.append(heading, choices);
 
-  // Existing entries expose remaining lifetime and Vass charges without an extra apply action.
-  if (command) {
-    const effect = (definitions as Readonly<Record<string, { duration: number }>>)[selected()!];
+  const effect = command && (definitions as Readonly<Record<string, { duration: number }>>)[selected()!];
+
+  // Existing entries expose remaining lifetime and Vass charges without an extra apply action; instant ones have neither.
+  if (command && effect && effect.duration > 0) {
     const durationLabel = document.createElement('label');
     durationLabel.className = 'activation-editor-label';
     durationLabel.textContent = 'Remaining duration, seconds';

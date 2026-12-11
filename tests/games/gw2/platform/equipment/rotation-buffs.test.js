@@ -9,6 +9,7 @@ import { effectStateValue } from '#gw2/platform/combat/effect-state.js';
 import { FOOD_BUFFS, foodBuffKind, SHARED_FGS_KIND } from '#gw2/platform/equipment/rotation-effects.js';
 import { simulateGw2 } from '#gw2/platform/simulation/simulate.js';
 import { createCanonicalCatalog } from '#gw2/platform/skills/catalog.js';
+import { createWeaponSwapSkill } from '#gw2/platform/skills/shared-actions.js';
 import { ELEMENTALIST_SKILL_IDS } from '#gw2/professions/elementalist/data/ids.js';
 import { elementalistProfession } from '#gw2/professions/elementalist/profession.js';
 import { guardianProfession } from '#gw2/professions/guardian/profession.js';
@@ -78,9 +79,32 @@ const fixture = defineTestProfession({
         weapon: 'Sword',
         effects: [{ type: 'strike', coefficient: 1 }],
         castTimeMs: 0
+      },
+      {
+        id: 990002,
+        name: 'Blast',
+        type: 'Weapon',
+        weapon: 'Sword',
+        comboFinishers: [{ ownerId: 'shared-buffs', finisherType: 'Blast' }],
+        effects: [{ type: 'strike', coefficient: 1 }],
+        castTimeMs: 0
       }
     ]
   })
+});
+
+// The ally field is an unowned combo field that player finishers use only while it lasts.
+test('ally fire field combos with player finishers until it expires', () => {
+  const field = { type: 'buff', buff: 'ally-fire-field', durationMs: 1000 };
+  const fireCombos = (rotation) => {
+    const result = observeGw2Runtime({ profession: fixture.runtimeFor({}), config: {}, rotation });
+    assert.deepEqual(result.warnings, []);
+    return result.events.filter((event) => event.type === 'combo' && event.fieldType === 'Fire').length;
+  };
+
+  assert.equal(fireCombos([field, cast(990002)]), 1);
+  assert.equal(fireCombos([field, wait(2000), cast(990002)]), 0);
+  assert.equal(fireCombos([cast(990002)]), 0);
 });
 
 // Shared grants must reach ordinary attacks before either partial or complete actor stat replacement.
@@ -136,6 +160,78 @@ test('shared FGS matches native FGS without double granting held bonuses', () =>
   assert.deepEqual(samples[2], samples[0]);
 });
 
+// A kill recharges only skills on the current bar. The other weapon set and a form-replaced skill keep their recharge,
+// while a skill waiting only on a resource stays on the bar.
+test('sigil of frenzy recharges skills on the current bar once per internal cooldown', () => {
+  const skill = (id, name, overrides) => ({
+    id,
+    name,
+    cooldown: 10,
+    castTimeMs: 0,
+    effects: [{ type: 'strike', coefficient: 1 }],
+    ...overrides
+  });
+  const SLASH = 990010;
+  const CHOP = 990011;
+  const REPLACED = 990012;
+  const COSTLY = 990013;
+  const profession = defineTestProfession({
+    id: 'frenzy',
+    name: 'Frenzy',
+    catalog: createCanonicalCatalog({
+      skills: [
+        createWeaponSwapSkill(),
+        skill(SLASH, 'Slash', { type: 'Weapon', weapon: 'Sword', slot: 'Weapon_2' }),
+        skill(CHOP, 'Chop', { type: 'Weapon', weapon: 'Axe', slot: 'Weapon_2' }),
+        skill(REPLACED, 'Replaced', { type: 'Utility', slot: 'Utility' }),
+        skill(COSTLY, 'Costly', { type: 'Utility', slot: 'Utility' })
+      ]
+    }),
+    hooks: {
+      // After the opening casts, a form hides one utility and a resource delays the other.
+      availability: (context, candidate) =>
+        context.time < 1
+          ? { ready: true }
+          : candidate.id === REPLACED
+            ? { ready: false, retryAt: null, code: 'test.form', reason: 'Replaced by a form.' }
+            : candidate.id === COSTLY
+              ? { ready: false, retryAt: 60, code: 'test.resource', reason: 'Waiting for a resource.' }
+              : { ready: true }
+    }
+  });
+  const config = {
+    primaryWeapon: 'Sword',
+    weaponSet2Primary: 'Axe',
+    startingWeaponSet: 2,
+    sigilSets: [{ names: ['Frenzy'] }, { names: [] }]
+  };
+  const frenzy = { type: 'buff', buff: 'sigil-of-frenzy' };
+  const opening = [cast(CHOP), cast(-3), cast(SLASH), cast(REPLACED), cast(COSTLY), wait(1000)];
+  const readyAt = (rotation, runConfig = config) => {
+    const result = observeGw2Runtime({ profession: profession.runtimeFor(runConfig), config: runConfig, rotation });
+    const cooldowns = observedRuntime(result).cooldownController;
+    return { result, ready: (id) => cooldowns.readyAt(id) };
+  };
+
+  const base = readyAt(opening);
+  const proc = readyAt([...opening, frenzy]);
+  assert.deepEqual(proc.result.warnings, []);
+  assert.ok(proc.ready(SLASH) < base.ready(SLASH));
+  assert.equal(proc.ready(COSTLY), proc.ready(SLASH));
+  assert.equal(proc.ready(CHOP), base.ready(CHOP));
+  assert.equal(proc.ready(REPLACED), base.ready(REPLACED));
+
+  // A second kill inside the internal cooldown is refused and recharges nothing more.
+  const repeated = readyAt([...opening, frenzy, wait(1000), frenzy]);
+  assert.equal(repeated.result.warnings.length, 1);
+  assert.equal(repeated.ready(SLASH), proc.ready(SLASH));
+
+  // Without Frenzy on the active set, the kill entry is refused.
+  const otherSet = readyAt([...opening, frenzy], { ...config, sigilSets: [{ names: [] }, { names: ['Frenzy'] }] });
+  assert.equal(otherSet.result.warnings.length, 1);
+  assert.equal(otherSet.ready(SLASH), base.ready(SLASH));
+});
+
 test('distinct food effects coexist with base food stats, refresh once, and expire independently', () => {
   const config = { attributeInputs: baseAttributeInputs({ power: 2100, ferocity: 70, conditionDamage: 1000 }) };
   const original = structuredClone(config);
@@ -183,6 +279,7 @@ test('rotation effect validation rejects unknown effects and invalid durations o
     { type: 'precast', relic: 'Thief' },
     { ...fgs, durationMs: 0 },
     { ...fgs, durationMs: Infinity },
+    { type: 'buff', buff: 'sigil-of-frenzy', durationMs: 1000 },
     { type: 'precast', relic: 'Vass', charges: 26 },
     { type: 'precast', relic: 'Claw', charges: 2 }
   ]) {

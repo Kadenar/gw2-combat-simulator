@@ -566,6 +566,7 @@ export function runRuntime<T extends object>(
   const driverContext: RuntimeDriverContext<T> = {
     runtime,
     evaluateReadiness: casts.evaluateReadiness,
+    skillOnBar: casts.skillOnBar,
     resetCooldowns: casts.resetCooldowns,
     // A cleanup wake may change readiness; subsequent commands retain that causal phase instead of rewinding it.
     advanceFrontier: (reason) =>

@@ -358,6 +358,7 @@ export function createCooldownController({
       for (const [id, ammo] of ammoPools) if (ammoReadyAt(ammo, clock.time) !== undefined) yield id;
     },
     ammoSkillIds: () => ammoPools.keys(),
+    rechargePoolId: (id: SkillId) => ammoPools.get(id)?.skill.id ?? id,
     retireAmmo(id: SkillId) {
       ammoPools.delete(id);
       clear(id);

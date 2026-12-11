@@ -31,7 +31,8 @@ export type Gw2SigilProc = Gw2SigilProcFields &
   (
     | { readonly effect: 'boon'; readonly boon: BoonId }
     | {
-        readonly effect: 'strike' | 'condition' | 'next-hit-condition' | 'strike-condition' | 'endurance' | 'severance';
+        readonly effect:
+          'strike' | 'condition' | 'next-hit-condition' | 'strike-condition' | 'endurance' | 'severance' | 'recharge';
       }
   );
 

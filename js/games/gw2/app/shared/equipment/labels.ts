@@ -304,13 +304,16 @@ function sigilProcDetail(name: string, proc: Gw2SigilProc | undefined): string {
               ? `+${proc.amount} endurance`
               : proc.effect === 'severance'
                 ? `+${SIGIL_DATA[name].procPrecision} Precision and +${SIGIL_DATA[name].procFerocity} Ferocity for ${proc.duration}s`
-                : '';
+                : proc.effect === 'recharge'
+                  ? `recharge skills on the current bar by ${proc.amount}s`
+                  : '';
   const trigger =
     {
       crit: 'on critical hit',
       swap: 'on weapon swap',
       strike: 'on strike',
-      control: 'after disabling a foe'
+      control: 'after disabling a foe',
+      kill: 'on kill'
     }[String(proc.trigger)] || '';
   return `${effect} ${trigger}${proc.cooldown ? ` (${proc.cooldown}s CD)` : ''}`.trim();
 }

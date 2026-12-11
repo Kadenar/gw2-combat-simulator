@@ -2,16 +2,20 @@
 import { ownerAttributeEffects } from '#gw2/platform/attributes/passives.js';
 import type { Gw2AttributeContributions } from '#gw2/platform/attributes/types.js';
 import type { RotationEffectCommand } from '#gw2/platform/builds/rotation.js';
+import { gw2Time } from '#gw2/platform/combat/clock.js';
 import type { BuffStatePolicy } from '#gw2/platform/combat/effect-state.js';
 import type { PlayerBuffQueries } from '#gw2/platform/combat/live-effects.js';
-import { ACTOR, RECIPIENT } from '#gw2/platform/constants.js';
+import { ACTOR, COMBO_FIELD, RECIPIENT } from '#gw2/platform/constants.js';
 import {
   FOOD_BUFFS,
   foodBuffKind,
   PRECAST_EFFECTS,
   ROTATION_BUFFS,
+  rotationBuffEquipped,
   SHARED_FGS_KIND
 } from '#gw2/platform/equipment/rotation-effects.js';
+import { sigilOfFrenzyRecharging, triggerSigilOfFrenzy } from '#gw2/platform/equipment/sigils/frenzy.js';
+import { gw2SigilSet } from '#gw2/platform/equipment/sigils/loadout.js';
 import type { AvailabilityResult } from '#gw2/platform/execution/availability.js';
 import type { Gw2Runtime } from '#gw2/platform/simulation/runtime-state.js';
 import { FIERY_GREATSWORD_ATTRIBUTES } from '#gw2/platform/skills/fiery-greatsword.js';
@@ -27,8 +31,39 @@ export function rotationEffectName(command: RotationEffectCommand): string {
   return command.type === 'precast' ? PRECAST_EFFECTS[command.relic].name : ROTATION_BUFFS[command.buff].name;
 }
 
-/** Only the explicit relic command is gated by combat entry. Shared bundles and food grants can occur at any cursor. */
-export function grantRotationEffect(runtime: Gw2Runtime, command: RotationEffectCommand): void {
+/** Sigil entries need their sigil on the active set and a ready internal cooldown; other grants are never refused. */
+export function rotationEffectRejection(
+  runtime: Pick<Gw2Runtime, 'config' | 'activeWeaponSet' | 'mechanics' | 'time'>,
+  command: RotationEffectCommand
+): string | null {
+  if (command.type !== 'buff') return null;
+
+  const name = ROTATION_BUFFS[command.buff].name;
+
+  if (!rotationBuffEquipped(command.buff, gw2SigilSet(runtime.config, runtime.activeWeaponSet).names ?? []))
+    return `${name} is not equipped on the active weapon set.`;
+
+  if (command.buff === 'sigil-of-frenzy' && sigilOfFrenzyRecharging(runtime)) return `${name} is recharging.`;
+
+  return null;
+}
+
+/** Live execution capabilities that some grants need beyond the runtime itself. */
+export interface RotationGrantContext {
+  /** Player finishers bind only to fields with their own combo owner, so the ally field takes that owner. */
+  readonly comboOwnerId: string;
+  readonly skillOnBar: (skill: Skill) => boolean;
+}
+
+/**
+ * Only the explicit relic command is gated by combat entry. Shared bundles, food grants, ally fields, and kill procs can
+ * occur at any cursor.
+ */
+export function grantRotationEffect(
+  runtime: Gw2Runtime,
+  command: RotationEffectCommand,
+  { comboOwnerId, skillOnBar }: RotationGrantContext
+): void {
   const event = {
     type: 'marker' as const,
     at: runtime.time,
@@ -43,7 +78,36 @@ export function grantRotationEffect(runtime: Gw2Runtime, command: RotationEffect
     return;
   }
 
+  if (command.buff === 'sigil-of-frenzy') {
+    triggerSigilOfFrenzy(runtime, skillOnBar);
+    return;
+  }
+
   const definition = ROTATION_BUFFS[command.buff];
+  const duration = command.durationMs == null ? definition.duration : command.durationMs / 1000;
+
+  // The ally owns no player modifiers. Ambient priority lets a finisher's own authoritative field win.
+  if (command.buff === 'ally-fire-field') {
+    runtime.effects.emit({
+      kind: 'packet',
+      cause: event,
+      event: {
+        type: 'combo_field',
+        at: event.at,
+        source: 'Preparation',
+        sourceId: command.buff,
+        actorType: ACTOR.ENVIRONMENT,
+        skillName: definition.name,
+        fieldId: `${comboOwnerId}:rotation-buff:${command.buff}:${event.at}`,
+        fieldType: COMBO_FIELD.FIRE,
+        expiresAt: gw2Time(event.at + duration),
+        ownerId: comboOwnerId,
+        ownerActorType: ACTOR.ENVIRONMENT
+      }
+    });
+    return;
+  }
+
   const kind = command.buff === 'fiery-greatsword' ? SHARED_FGS_KIND : foodBuffKind(command.buff);
   runtime.effects.emit({
     kind: 'packet',
@@ -58,7 +122,7 @@ export function grantRotationEffect(runtime: Gw2Runtime, command: RotationEffect
       sourceId: command.buff,
       actorType: ACTOR.PLAYER,
       stacks: 1,
-      duration: command.durationMs == null ? definition.duration : command.durationMs / 1000,
+      duration,
       audience: { recipients: RECIPIENT.SELF }
     }
   });

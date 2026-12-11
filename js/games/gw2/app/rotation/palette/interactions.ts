@@ -11,7 +11,12 @@ import {
 import { openEffectEditor } from '#gw2/app/rotation/editing/effect-editor.js';
 import type { ProfessionRotationDragState, RotationActionOptions } from '#gw2/app/rotation/editing/state.js';
 import { capturePaletteInput } from '#gw2/app/rotation/palette/input.js';
-import { paletteSkillIsInstant, queryPaletteContext, type PaletteContext } from '#gw2/app/rotation/palette/model.js';
+import {
+  paletteActiveSetSigils,
+  paletteSkillIsInstant,
+  queryPaletteContext,
+  type PaletteContext
+} from '#gw2/app/rotation/palette/model.js';
 import type { RotationSkill } from '#gw2/app/rotation/skill-types.js';
 import { clearTimelineDropIndicators } from '#gw2/app/rotation/timeline/interactions.js';
 import { rotationEntryName } from '#gw2/app/rotation/timeline/model.js';
@@ -19,6 +24,7 @@ import { WAIT_ICON } from '#gw2/app/shared/icons.js';
 import type { ProfessionAppState } from '#gw2/app/types.js';
 import type { RotationCommand } from '#gw2/platform/builds/rotation.js';
 import { GW2_TICK_MS } from '#gw2/platform/combat/clock.js';
+import { rotationBuffEquipped } from '#gw2/platform/equipment/rotation-effects.js';
 import { summonQuicknessCastTimeMs } from '#gw2/platform/execution/cast-timing.js';
 import type { Skill } from '#gw2/platform/skills/types.js';
 import { openDurationEditor } from '#ui/rotation/editing/duration-editor.js';
@@ -232,9 +238,11 @@ export function dispatchPaletteAction(
   if (name === '__precast' || name === '__buff') {
     if (!anchor || (name === '__precast' && input.planning?.combatActive)) return;
 
+    const activeSetSigils = paletteActiveSetSigils(input);
     editors.openEffect({
       anchor,
       type: name === '__precast' ? 'precast' : 'buff',
+      buffAvailable: (buff) => rotationBuffEquipped(buff, activeSetSigils),
       onChange: (command) => complete([command])
     });
     return;

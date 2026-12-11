@@ -33,6 +33,7 @@ export const SIGIL_IDS = Object.freeze({
   MISCHIEF: 68436,
   ICE: 24555,
   SEVERANCE: 84505,
+  FRENZY: 82876,
   CONCENTRATION: 72339
 });
 
@@ -185,6 +186,10 @@ export const SIGIL_DATA: Readonly<Record<string, Gw2SigilDataEntry>> = {
     procFerocity: 250,
     icon: 'https://render.guildwars2.com/file/396D7A5DBFA03BC49C12DAB532C4E34D342F0B51/1766396.png'
   },
+  Frenzy: {
+    id: SIGIL_IDS.FRENZY,
+    icon: 'https://render.guildwars2.com/file/AE66AD152AAD72050F7E050AE2E3BBAFC6DF533F/1766395.png'
+  },
   Concentration: {
     id: SIGIL_IDS.CONCENTRATION,
     boonDuration: 10,
@@ -321,5 +326,13 @@ export const SIGIL_PROCS: Readonly<Record<number, Gw2SigilProc>> = Object.freeze
     effect: 'severance',
     duration: 4,
     icon: SIGIL_BY_ID[SIGIL_IDS.SEVERANCE].icon
+  },
+  // Golem fights have no kills, so the rotation's Sigil of Frenzy buff entry stands in for each kill.
+  [SIGIL_IDS.FRENZY]: {
+    trigger: 'kill',
+    cooldown: 10,
+    effect: 'recharge',
+    amount: 2,
+    icon: SIGIL_BY_ID[SIGIL_IDS.FRENZY].icon
   }
 });

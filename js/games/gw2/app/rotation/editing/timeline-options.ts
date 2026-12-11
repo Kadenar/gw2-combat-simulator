@@ -15,7 +15,9 @@ import {
 } from '#gw2/app/rotation/editing/double-edge-editor.js';
 import { openEffectEditor } from '#gw2/app/rotation/editing/effect-editor.js';
 import { updateRotationEntry } from '#gw2/app/rotation/editing/operations.js';
+import { capturePaletteInput } from '#gw2/app/rotation/palette/input.js';
 import { dispatchPaletteDrop } from '#gw2/app/rotation/palette/interactions.js';
+import { paletteActiveSetSigils } from '#gw2/app/rotation/palette/model.js';
 import type { RotationSkill } from '#gw2/app/rotation/skill-types.js';
 import type { TimelineInteractionOptions } from '#gw2/app/rotation/timeline/interactions.js';
 import {
@@ -27,6 +29,7 @@ import {
 import { COMBAT_START_ICON, WAIT_ICON } from '#gw2/app/shared/icons.js';
 import type { ProfessionAppState } from '#gw2/app/types.js';
 import { GW2_TICK_MS } from '#gw2/platform/combat/clock.js';
+import { rotationBuffEquipped } from '#gw2/platform/equipment/rotation-effects.js';
 import type { SimulationStep } from '#gw2/platform/results/types.js';
 import type { Skill } from '#gw2/platform/skills/types.js';
 import { openDurationEditor } from '#ui/rotation/editing/duration-editor.js';
@@ -94,10 +97,13 @@ function editRotationActivation(app: ProfessionAppState, index: number, event?: 
     if (!(anchor instanceof HTMLElement)) return;
 
     let captured = entry;
+    // Offer the buffs whose equipment is on the weapon set active just before this entry.
+    const activeSetSigils = paletteActiveSetSigils(capturePaletteInput(app, index));
     openEffectEditor({
       anchor,
       type: entry.type,
       command: entry,
+      buffAvailable: (buff) => rotationBuffEquipped(buff, activeSetSigils),
       onChange(command) {
         if (app.build.rotation[index] !== captured) return;
 

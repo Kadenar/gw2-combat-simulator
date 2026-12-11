@@ -8,6 +8,8 @@ import type { Skill } from '#gw2/platform/skills/types.js';
 export interface RuntimeDriverContext<T extends object> {
   readonly runtime: Gw2Runtime<T>;
   readonly evaluateReadiness: (skill: Skill, command: CastCommand) => AvailabilityResult;
+  /** True unless a non-recharge gate permanently moves the skill off the current bar. */
+  readonly skillOnBar: (skill: Skill) => boolean;
   readonly resetCooldowns: () => void;
   readonly advanceFrontier: (reason: string) => void;
   readonly acceptCast: (skill: Skill, command: CastCommand) => void;
