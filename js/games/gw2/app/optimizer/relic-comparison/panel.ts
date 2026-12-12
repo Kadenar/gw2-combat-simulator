@@ -51,7 +51,7 @@ export function mountRelicComparison(
           addLabel: '+ Add relic',
           limit: MAX_RELIC_COMPARISON_ALTERNATIVES,
           describe: relicOptionLabel,
-          emptyLabel: 'Add relics to compare',
+          emptyLabel: '',
           heading: 'Compare with'
         }
       )}</div>
