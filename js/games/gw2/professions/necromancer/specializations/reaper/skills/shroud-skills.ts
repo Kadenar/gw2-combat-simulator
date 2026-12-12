@@ -3,10 +3,10 @@
  * Shroud attribute modifiers live in `modifiers.ts`; shroud state and reactions live in `hooks.ts` and `mechanics/shroud-effects.ts`.
  */
 import { targetHealthBelow } from '#gw2/platform/combat/query/runtime-query.js';
-import { ACTOR, COMBO_FIELD, COMBO_FINISHER, CONDITION, CONTROL } from '#gw2/platform/constants.js';
+import { COMBO_FIELD, COMBO_FINISHER, CONDITION, CONTROL } from '#gw2/platform/constants.js';
 import { impactEffects } from '#gw2/platform/effects/authoring.js';
 import type { SkillDefinition } from '#gw2/platform/skills/types.js';
-import { lifeForceGrant } from '#gw2/professions/necromancer/core/skills/life-force-grants.js';
+import { lifeForceOnHit } from '#gw2/professions/necromancer/core/skills/life-force-grants.js';
 import { NECROMANCER_SKILL_IDS as ID, NECROMANCER_TRAIT_IDS as TRAIT } from '#gw2/professions/necromancer/data/ids.js';
 import type { NecromancerSkill } from '#gw2/professions/necromancer/types.js';
 
@@ -77,15 +77,7 @@ export const REAPER_SHROUD_SKILL_MECHANICS: Readonly<Record<number, SkillDefinit
         weaponStrengthProfileId: 'transform.reaper-shroud',
         type: 'strike',
         // Accepted strikes apply their declared percentage through the shared resource owner.
-        reactions: [
-          {
-            on: 'damage.resolved',
-            actor: ACTOR.PLAYER,
-            packets: 'first',
-            when: (_runtime, { event }) => Number(event.coefficient) > 0,
-            do: [lifeForceGrant({ id: 'life-force', unit: 'hit', grant: { percent: 1.5 } })]
-          }
-        ],
+        reactions: [lifeForceOnHit(1.5)],
         ticks: [{ atMs: 280, coefficient: 1.8 }],
         timingAnchor: 'castStart',
         timingScale: 'cast'

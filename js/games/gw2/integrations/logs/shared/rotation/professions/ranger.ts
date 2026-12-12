@@ -3,7 +3,10 @@ import type {
   LogActionNormalizationContext,
   RecordedLogAction
 } from '#gw2/integrations/logs/shared/rotation/normalization.js';
-import { mergeCompositeActions, mergedActionStatus } from '#gw2/integrations/logs/shared/rotation/rules/composites.js';
+import {
+  mergeCompositeActions,
+  mergeSequentialComposite
+} from '#gw2/integrations/logs/shared/rotation/rules/composites.js';
 import { RANGER_SKILL_IDS as ID } from '#gw2/professions/ranger/data/ids.js';
 import { rangerRotationSkillAllowed } from '#gw2/professions/ranger/data/pet-commands.js';
 import type { RangerSkill } from '#gw2/professions/ranger/types.js';
@@ -54,17 +57,7 @@ function mergeSkillAnimations(actions: readonly RecordedLogAction[]): RecordedLo
         dropUnmatchedFinish: true
       }
     ],
-    (action, finish) => ({
-      ...action,
-      end: Math.max(action.end, finish.end),
-      status: mergedActionStatus(action.status, finish.status),
-      metadataAccurate: action.metadataAccurate && finish.metadataAccurate,
-      expectedDurationMs:
-        Number(action.expectedDurationMs || action.end - action.start) +
-        Number(finish.expectedDurationMs || finish.end - finish.start),
-      canonicalSkillId: action.rawSkillId,
-      canonicalName: action.rawName
-    })
+    (action, finish) => mergeSequentialComposite(action, finish)
   );
 }
 

@@ -35,13 +35,7 @@ export const ENGINEER_PROFESSION_SKILLS_SKILL_MECHANICS: Readonly<Record<number,
       {
         when: (runtime) => !runtime.engagement.boundaryPending,
         type: 'condition',
-        ticks: [
-          { atMs: 0, condition: CONDITION.CRIPPLED, stacks: 1, duration: 2.5 },
-          { atMs: 0, condition: CONDITION.CRIPPLED, stacks: 1, duration: 2.5 },
-          { atMs: 0, condition: CONDITION.CRIPPLED, stacks: 1, duration: 2.5 },
-          { atMs: 0, condition: CONDITION.CRIPPLED, stacks: 1, duration: 2.5 },
-          { atMs: 0, condition: CONDITION.CRIPPLED, stacks: 1, duration: 2.5 }
-        ],
+        ticks: [0, 0, 0, 0, 0].map((atMs) => ({ atMs, condition: CONDITION.CRIPPLED, stacks: 1, duration: 2.5 })),
         timingAnchor: 'castStart',
         timingScale: 'fixed',
         actorType: ACTOR.PLAYER

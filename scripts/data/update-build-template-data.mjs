@@ -33,31 +33,52 @@ async function main() {
   }
 
   const snapshotDate = new Date().toISOString().slice(0, 10);
+  const sorted = professions.sort((left, right) => left.code - right.code);
+  const entriesByProfession = sorted.map((profession) => paletteEntries(profession));
+  // Entries present in every profession are emitted once so the snapshot does not repeat them nine times.
+  const entryKey = ([paletteId, skillId]) => `${paletteId}:${skillId}`;
+  const sharedKeys = new Set(
+    entriesByProfession[0]
+      .map(entryKey)
+      .filter((key) => entriesByProfession.every((entries) => entries.some((entry) => entryKey(entry) === key)))
+  );
   const lines = [
     '// Generated from the official Guild Wars 2 /v2/professions palette map.',
     `// Snapshot: ${snapshotDate}. Run scripts/data/update-build-template-data.mjs to refresh.`,
     '',
-    'export interface Gw2BuildTemplateProfessionData {',
+    'interface Gw2BuildTemplateProfessionData {',
     '  readonly paletteEntries: readonly (readonly [number, number])[];',
     '}',
+    '',
+    '/** Palette entries every profession shares are stored once and spread into each profession below. */',
+    'const SHARED_PALETTE_ENTRIES: readonly (readonly [number, number])[] = ['
+  ];
+
+  for (const [paletteId, skillId] of entriesByProfession[0]) {
+    if (sharedKeys.has(entryKey([paletteId, skillId]))) lines.push(`  [${paletteId}, ${skillId}],`);
+  }
+
+  lines.push(
+    '];',
     '',
     '/** Resolves build-template profession and palette IDs without a runtime API call. */',
     'export const GW2_BUILD_TEMPLATE_PROFESSIONS: Readonly<',
     '  Record<number, Gw2BuildTemplateProfessionData>',
     '> = Object.freeze({'
-  ];
+  );
 
-  for (const profession of professions.sort((left, right) => left.code - right.code)) {
+  sorted.forEach((profession, index) => {
     lines.push(
       `  ${profession.code}: {`,
-      '    paletteEntries: Object.freeze<readonly (readonly [number, number])[]>(['
+      '    paletteEntries: Object.freeze<readonly (readonly [number, number])[]>([',
+      '      ...SHARED_PALETTE_ENTRIES,'
     );
-    for (const [paletteId, skillId] of paletteEntries(profession)) {
-      lines.push(`      [${paletteId}, ${skillId}],`);
+    for (const entry of entriesByProfession[index]) {
+      if (!sharedKeys.has(entryKey(entry))) lines.push(`      [${entry[0]}, ${entry[1]}],`);
     }
 
     lines.push('    ]),', '  },');
-  }
+  });
 
   lines.push('});', '');
   await writeFile(OUTPUT, lines.join('\n'), 'utf8');

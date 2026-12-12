@@ -103,22 +103,13 @@ export const ELEMENTALIST_CORE_PISTOL_SKILL_MECHANICS: Readonly<Record<number, S
         },
         { type: 'condition', condition: CONDITION.BURNING, stacks: 1, duration: 7 }
       ]),
-      ...impactEffects({ atMs: 1440, timingAnchor: 'castStart', timingScale: 'cast', persistsAfterInterrupt: true }, [
-        { type: 'strike', coefficient: 0.25 },
-        { type: 'condition', condition: CONDITION.BURNING, stacks: 1, duration: 2 }
-      ]),
-      ...impactEffects({ atMs: 1440, timingAnchor: 'castStart', timingScale: 'cast', persistsAfterInterrupt: true }, [
-        { type: 'strike', coefficient: 0.25 },
-        { type: 'condition', condition: CONDITION.BURNING, stacks: 1, duration: 2 }
-      ]),
-      ...impactEffects({ atMs: 1440, timingAnchor: 'castStart', timingScale: 'cast', persistsAfterInterrupt: true }, [
-        { type: 'strike', coefficient: 0.25 },
-        { type: 'condition', condition: CONDITION.BURNING, stacks: 1, duration: 2 }
-      ]),
-      ...impactEffects({ atMs: 1440, timingAnchor: 'castStart', timingScale: 'cast', persistsAfterInterrupt: true }, [
-        { type: 'strike', coefficient: 0.25 },
-        { type: 'condition', condition: CONDITION.BURNING, stacks: 1, duration: 2 }
-      ])
+      // The four salvo shots land together and each carries its own strike and Burning.
+      ...[1, 2, 3, 4].flatMap(() =>
+        impactEffects({ atMs: 1440, timingAnchor: 'castStart', timingScale: 'cast', persistsAfterInterrupt: true }, [
+          { type: 'strike', coefficient: 0.25 },
+          { type: 'condition', condition: CONDITION.BURNING, stacks: 1, duration: 2 }
+        ])
+      )
     ],
     // Resolve the live bullet bonus before the shared load/spend mutation; cancellation does neither.
     sideEffects: [

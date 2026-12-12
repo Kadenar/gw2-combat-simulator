@@ -4,7 +4,7 @@ import { targetHealthBelow, vulnerabilityStacks } from '#gw2/platform/combat/que
 import { ACTOR, CONDITION, WEAPON } from '#gw2/platform/constants.js';
 import { impactEffects } from '#gw2/platform/effects/authoring.js';
 import type { Skill, SkillDefinition } from '#gw2/platform/skills/types.js';
-import { lifeForceGrant } from '#gw2/professions/necromancer/core/skills/life-force-grants.js';
+import { lifeForceOnHit } from '#gw2/professions/necromancer/core/skills/life-force-grants.js';
 import { NECROMANCER_SKILL_IDS as ID } from '#gw2/professions/necromancer/data/ids.js';
 
 export const NECROMANCER_WEAPONS_AXE_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition>> = {
@@ -80,15 +80,7 @@ export const NECROMANCER_WEAPONS_AXE_SKILL_MECHANICS: Readonly<Record<number, Sk
       {
         type: 'strike',
         // Accepted strikes apply their declared percentage through the shared resource owner.
-        reactions: [
-          {
-            on: 'damage.resolved',
-            actor: ACTOR.PLAYER,
-            packets: 'each',
-            when: (_runtime, { event }) => Number(event.coefficient) > 0,
-            do: [lifeForceGrant({ id: 'life-force', unit: 'hit', grant: { percent: 12 / 8 } })]
-          }
-        ],
+        reactions: [lifeForceOnHit(12 / 8, 'each')],
         // The supplied Quickness logs resolve eight individual hits; interruptions preserve only reached packets.
         ticks: [320, 440, 600, 760, 920, 1040, 1200, 1360].map((atMs) => ({ atMs, coefficient: 4.6 / 8 })),
         timingAnchor: 'castStart',

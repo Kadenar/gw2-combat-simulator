@@ -10,7 +10,7 @@ import { ACTOR, BOON, COMBO_FIELD, CONDITION, RECIPIENT } from '#gw2/platform/co
 import { impactEffects } from '#gw2/platform/effects/authoring.js';
 import type { SkillEffect } from '#gw2/platform/effects/types.js';
 import type { SkillDefinition } from '#gw2/platform/skills/types.js';
-import { lifeForceGrant } from '#gw2/professions/necromancer/core/skills/life-force-grants.js';
+import { lifeForceOnHit } from '#gw2/professions/necromancer/core/skills/life-force-grants.js';
 import { NECROMANCER_SKILL_IDS as ID } from '#gw2/professions/necromancer/data/ids.js';
 import type { NecromancerSkill } from '#gw2/professions/necromancer/types.js';
 
@@ -122,15 +122,7 @@ export const SCOURGE_BASE_SKILL_MECHANICS: Readonly<Record<number, SkillDefiniti
       {
         type: 'strike',
         // Accepted strikes apply their declared percentage through the shared resource owner.
-        reactions: [
-          {
-            on: 'damage.resolved',
-            actor: ACTOR.PLAYER,
-            packets: 'first',
-            when: (_runtime, { event }) => Number(event.coefficient) > 0,
-            do: [lifeForceGrant({ id: 'life-force', unit: 'hit', grant: { percent: 12 } })]
-          }
-        ],
+        reactions: [lifeForceOnHit(12)],
         coefficient: 1,
         hits: 1
       },

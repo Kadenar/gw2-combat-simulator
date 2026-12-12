@@ -379,11 +379,12 @@ function applyArcaneLightning(context: ElementalistRuntime, { cast }: Elementali
     });
   }
 
-  if (skill.id === ID.ARCANE_BRILLIANCE) {
+  // Arcane Brilliance and Arcane Echo grant their own named boon through the same trait emission.
+  if (skill.id === ID.ARCANE_BRILLIANCE || skill.id === ID.ARCANE_ECHO) {
     emitTraitProfile(context, TRAIT.ARCANE_LIGHTNING, TRAIT.ARCANE_LIGHTNING, undefined, {
       at: at,
       fullEnd: at,
-      effect: { type: 'boon', name: 'Arcane Brilliance' },
+      effect: { type: 'boon', name: skill.id === ID.ARCANE_BRILLIANCE ? 'Arcane Brilliance' : 'Arcane Echo' },
       skillId: skill.id,
       skillName: skill.name,
       cast: { activationId: cast.id, skillId: cast.skill.id, offTarget: cast.command.offTarget },
@@ -419,23 +420,6 @@ function applyArcaneLightning(context: ElementalistRuntime, { cast }: Elementali
         actorType: ACTOR.EFFECT,
         ownerActorType: ACTOR.PLAYER,
         skillName: skill.name
-      }
-    });
-  } else if (skill.id === ID.ARCANE_ECHO) {
-    emitTraitProfile(context, TRAIT.ARCANE_LIGHTNING, TRAIT.ARCANE_LIGHTNING, undefined, {
-      at: at,
-      fullEnd: at,
-      effect: { type: 'boon', name: 'Arcane Echo' },
-      skillId: skill.id,
-      skillName: skill.name,
-      cast: { activationId: cast.id, skillId: cast.skill.id, offTarget: cast.command.offTarget },
-      priority: 0,
-      attribution: {
-        source: 'Trait',
-        sourceId: TRAIT.ARCANE_LIGHTNING,
-        actorType: ACTOR.PLAYER,
-        name: skill.name,
-        priority: 0
       }
     });
   }

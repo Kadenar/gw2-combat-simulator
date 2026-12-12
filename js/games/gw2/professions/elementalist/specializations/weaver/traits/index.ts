@@ -341,28 +341,12 @@ function applySwiftRevenge(context: ElementalistRuntime, { cast, dualAttunements
 
   if (dualAttunements) {
     for (const element of dualAttunements) {
-      if (element === 'Fire') {
+      // Fire and Air each grant the boon profiled under their own element name.
+      if (element === 'Fire' || element === 'Air') {
         emitTraitProfile(context, TRAIT.SWIFT_REVENGE, TRAIT.SWIFT_REVENGE, undefined, {
           at: at,
           fullEnd: at,
-          effect: { type: 'boon', name: 'Fire' },
-          skillId: skill.id,
-          skillName: skill.name,
-          cast: { activationId: cast.id, skillId: cast.skill.id, offTarget: cast.command.offTarget },
-          priority: 0,
-          attribution: {
-            source: 'Trait',
-            sourceId: TRAIT.SWIFT_REVENGE,
-            actorType: ACTOR.PLAYER,
-            name: skill.name,
-            priority: 0
-          }
-        });
-      } else if (element === 'Air') {
-        emitTraitProfile(context, TRAIT.SWIFT_REVENGE, TRAIT.SWIFT_REVENGE, undefined, {
-          at: at,
-          fullEnd: at,
-          effect: { type: 'boon', name: 'Air' },
+          effect: { type: 'boon', name: element },
           skillId: skill.id,
           skillName: skill.name,
           cast: { activationId: cast.id, skillId: cast.skill.id, offTarget: cast.command.offTarget },

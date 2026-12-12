@@ -10,7 +10,7 @@ import { effectNumber, requireEffect, requireSkill, skillNumber } from '#gw2/pla
 import type { SkillDefinition } from '#gw2/platform/skills/types.js';
 import { isCorruptionCompletionEffect } from '#gw2/professions/necromancer/core/mechanics/condition-management.js';
 import { grantNecromancerLifeForce } from '#gw2/professions/necromancer/core/mechanics/life-force.js';
-import { lifeForceGrant } from '#gw2/professions/necromancer/core/skills/life-force-grants.js';
+import { lifeForceGrant, lifeForceOnHit } from '#gw2/professions/necromancer/core/skills/life-force-grants.js';
 import type { NecromancerCoreState } from '#gw2/professions/necromancer/core/state.js';
 import { NECROMANCER_SKILL_IDS as ID, NECROMANCER_TRAIT_IDS as TRAIT } from '#gw2/professions/necromancer/data/ids.js';
 import type { NecromancerRuntime, NecromancerSkill } from '#gw2/professions/necromancer/types.js';
@@ -143,15 +143,7 @@ export const NECROMANCER_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, Sk
       {
         type: 'strike',
         // Accepted strikes apply their declared percentage through the shared resource owner.
-        reactions: [
-          {
-            on: 'damage.resolved',
-            actor: ACTOR.PLAYER,
-            packets: 'first',
-            when: (_runtime, { event }) => Number(event.coefficient) > 0,
-            do: [lifeForceGrant({ id: 'life-force', unit: 'hit', grant: { percent: 1 } })]
-          }
-        ],
+        reactions: [lifeForceOnHit(1)],
         ticks: [320, 1280, 2280, 3280, 4280, 5280].map((atMs) => ({ atMs, coefficient: 0.5 })),
         timingAnchor: 'castStart',
         timingScale: 'fixed'

@@ -94,6 +94,56 @@ const LUTE_ACTIONS: NonNullable<MesmerSkill['sideEffects']> = [
   { on: 'castStart', do: { type: 'mesmer.troubadour.schedule-lute-playing' } }
 ];
 
+/** Both Lively Lute variants perform the same three-note sequence with one commit point. */
+const livelyLutePerformance = () =>
+  instrumentSkill({
+    instrument: {
+      slot: 1,
+      instrument: 'Lute',
+      damageAtMs: 440,
+      // All launched notes survive an interruption after the performance commits.
+      persistsAfterInterrupt: true,
+      // Player and afterimage performances share these three note packets.
+      ticks: [
+        { atMs: 0, coefficient: 1 },
+        { atMs: 200, coefficient: 1 },
+        { atMs: 400, coefficient: 1 }
+      ]
+    },
+    castTimeMs: 560,
+    // The performance launches before recovery ends; later cancellation preserves its notes and waves.
+    interruptCommitMs: 360,
+    effects: [],
+    effectVariants: instrumentEffects(),
+    sideEffects: LUTE_ACTIONS
+  });
+
+/** Both Harmonious Harp variants share the damageless pulse, per-packet interruption, and opening Distortion. */
+const harmoniousHarpPerformance = () =>
+  instrumentSkill({
+    // The damageless pulse reaches nearby foes at the shortest valid performance, where hit traits proc.
+    instrument: { slot: 4, instrument: 'Harp', coefficient: 0, hits: 0, damageAtMs: 360 },
+    // Harp packets remain valid independently when the channel is interrupted.
+    castTimeMs: 2000,
+    // Default to a 480ms channel stop while allowing manually shortened 360ms performances.
+    defaultInterruptMs: 480,
+    interruptMode: 'per-packet',
+    effects: [],
+    effectVariants: instrumentEffects(),
+    sideEffects: [
+      ...INSTRUMENT_ACTIONS,
+      {
+        on: 'castStart',
+        when: (_runtime, cast) => !cast.cancelledBeforeCommit,
+        do: {
+          id: 'distortion',
+          type: 'mesmer.troubadour.harp-distortion',
+          effects: [{ name: 'distortion', type: 'buff', kind: 'distortion', duration: 2, stacks: 1 }]
+        }
+      }
+    ]
+  });
+
 const MESMER_TROUBADOUR_SKILL_MECHANICS: Readonly<
   Record<SkillId, SkillDefinition<MesmerSkill> & { readonly instrument?: MesmerInstrument }>
 > = {
@@ -103,27 +153,7 @@ const MESMER_TROUBADOUR_SKILL_MECHANICS: Readonly<
     type: 'Profession',
     slot: 'Profession_1',
     cooldown: 12,
-    ...instrumentSkill({
-      instrument: {
-        slot: 1,
-        instrument: 'Lute',
-        damageAtMs: 440,
-        // All launched notes survive an interruption after the performance commits.
-        persistsAfterInterrupt: true,
-        // Player and afterimage performances share these three note packets.
-        ticks: [
-          { atMs: 0, coefficient: 1 },
-          { atMs: 200, coefficient: 1 },
-          { atMs: 400, coefficient: 1 }
-        ]
-      },
-      castTimeMs: 560,
-      // The performance launches before recovery ends; later cancellation preserves its notes and waves.
-      interruptCommitMs: 360,
-      effects: [],
-      effectVariants: instrumentEffects(),
-      sideEffects: LUTE_ACTIONS
-    })
+    ...livelyLutePerformance()
   },
   [ID.TALE_OF_THE_HONORABLE_ROGUE]: {
     name: 'Tale of the Honorable Rogue',
@@ -274,29 +304,7 @@ const MESMER_TROUBADOUR_SKILL_MECHANICS: Readonly<
     type: 'Profession',
     slot: 'Profession_4',
     cooldown: 25,
-    ...instrumentSkill({
-      // The damageless pulse reaches nearby foes at the shortest valid performance, where hit traits proc.
-      instrument: { slot: 4, instrument: 'Harp', coefficient: 0, hits: 0, damageAtMs: 360 },
-      // Harp packets remain valid independently when the channel is interrupted.
-      castTimeMs: 2000,
-      // Default to a 480ms channel stop while allowing manually shortened 360ms performances.
-      defaultInterruptMs: 480,
-      interruptMode: 'per-packet',
-      effects: [],
-      effectVariants: instrumentEffects(),
-      sideEffects: [
-        ...INSTRUMENT_ACTIONS,
-        {
-          on: 'castStart',
-          when: (_runtime, cast) => !cast.cancelledBeforeCommit,
-          do: {
-            id: 'distortion',
-            type: 'mesmer.troubadour.harp-distortion',
-            effects: [{ name: 'distortion', type: 'buff', kind: 'distortion', duration: 2, stacks: 1 }]
-          }
-        }
-      ]
-    })
+    ...harmoniousHarpPerformance()
   },
   [ID.TALE_OF_THE_AUGUST_QUEEN]: {
     name: 'Tale of the August Queen',
@@ -383,29 +391,7 @@ const MESMER_TROUBADOUR_SKILL_MECHANICS: Readonly<
     type: 'Profession',
     slot: 'Profession_4',
     cooldown: 25,
-    ...instrumentSkill({
-      // Both Harp variants pulse nearby foes at the shortest valid performance.
-      instrument: { slot: 4, instrument: 'Harp', coefficient: 0, hits: 0, damageAtMs: 360 },
-      // Both Harp variants preserve packets independently when interrupted.
-      castTimeMs: 2000,
-      // Match the default stop without restricting the alternate Harp's shorter valid performances.
-      defaultInterruptMs: 480,
-      interruptMode: 'per-packet',
-      effects: [],
-      effectVariants: instrumentEffects(),
-      sideEffects: [
-        ...INSTRUMENT_ACTIONS,
-        {
-          on: 'castStart',
-          when: (_runtime, cast) => !cast.cancelledBeforeCommit,
-          do: {
-            id: 'distortion',
-            type: 'mesmer.troubadour.harp-distortion',
-            effects: [{ name: 'distortion', type: 'buff', kind: 'distortion', duration: 2, stacks: 1 }]
-          }
-        }
-      ]
-    })
+    ...harmoniousHarpPerformance()
   },
   [ID.DEAFENING_DRUM]: {
     name: 'Deafening Drum',
@@ -473,26 +459,7 @@ const MESMER_TROUBADOUR_SKILL_MECHANICS: Readonly<
     ammoCastLockout: 1,
     ammo: 2,
 
-    ...instrumentSkill({
-      instrument: {
-        slot: 1,
-        instrument: 'Lute',
-        damageAtMs: 440,
-        // The alternate performance preserves the same launched note sequence.
-        persistsAfterInterrupt: true,
-        ticks: [
-          { atMs: 0, coefficient: 1 },
-          { atMs: 200, coefficient: 1 },
-          { atMs: 400, coefficient: 1 }
-        ]
-      },
-      castTimeMs: 560,
-      // Both Lute variants share the same performance commit point.
-      interruptCommitMs: 360,
-      effects: [],
-      effectVariants: instrumentEffects(),
-      sideEffects: LUTE_ACTIONS
-    })
+    ...livelyLutePerformance()
   }
 };
 

@@ -187,26 +187,12 @@ export const WEAVER_DAGGER_SKILL_MECHANICS: Readonly<Record<number, SkillDefinit
         { type: 'condition', condition: CONDITION.BLEEDING, stacks: 1, duration: 6 },
         { type: 'boon', boon: BOON.STABILITY, stacks: 1, duration: 5 }
       ]),
-      ...impactEffects({ atMs: 1440, timingAnchor: 'castStart', timingScale: 'cast' }, [
-        { type: 'strike', coefficient: 0.275 },
-        { type: 'condition', condition: CONDITION.BLEEDING, stacks: 1, duration: 6 }
-      ]),
-      ...impactEffects({ atMs: 1960, timingAnchor: 'castStart', timingScale: 'cast' }, [
-        { type: 'strike', coefficient: 0.275 },
-        { type: 'condition', condition: CONDITION.BLEEDING, stacks: 1, duration: 6 }
-      ]),
-      ...impactEffects({ atMs: 2480, timingAnchor: 'castStart', timingScale: 'cast' }, [
-        { type: 'strike', coefficient: 0.275 },
-        { type: 'condition', condition: CONDITION.BLEEDING, stacks: 1, duration: 6 }
-      ]),
-      ...impactEffects({ atMs: 3000, timingAnchor: 'castStart', timingScale: 'cast' }, [
-        { type: 'strike', coefficient: 0.275 },
-        { type: 'condition', condition: CONDITION.BLEEDING, stacks: 1, duration: 6 }
-      ]),
-      ...impactEffects({ atMs: 3520, timingAnchor: 'castStart', timingScale: 'cast' }, [
-        { type: 'strike', coefficient: 0.275 },
-        { type: 'condition', condition: CONDITION.BLEEDING, stacks: 1, duration: 6 }
-      ])
+      ...[1440, 1960, 2480, 3000, 3520].flatMap((atMs) =>
+        impactEffects({ atMs, timingAnchor: 'castStart', timingScale: 'cast' }, [
+          { type: 'strike', coefficient: 0.275 },
+          { type: 'condition', condition: CONDITION.BLEEDING, stacks: 1, duration: 6 }
+        ])
+      )
     ]
   }
 };

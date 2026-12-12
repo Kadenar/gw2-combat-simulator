@@ -21,6 +21,22 @@ const HURRICANE_OF_PAIN_TICKS = [200, 360, 600, 840, 1080, 1320, 1560, 1800, 204
 // Each active hammer orb contacts the target once per second for its fifteen-second lifetime.
 const HAMMER_ORB_PACKET_OFFSETS_MS = Array.from({ length: 15 }, (_, index) => (index + 1) * 1000);
 
+/** Every orb pairs its contact strike with one elemental condition on the same once-per-second timeline. */
+const hammerOrbEffects = (condition: string, duration: number): SkillEffect[] => [
+  {
+    type: 'strike',
+    ticks: HAMMER_ORB_PACKET_OFFSETS_MS.map((atMs) => ({ atMs, coefficient: 0.001, damageKind: 'field-tick' })),
+    timingAnchor: 'castStart',
+    timingScale: 'cast'
+  },
+  {
+    type: 'condition',
+    ticks: HAMMER_ORB_PACKET_OFFSETS_MS.map((atMs) => ({ atMs, condition, stacks: 1, duration })),
+    timingAnchor: 'castStart',
+    timingScale: 'cast'
+  }
+];
+
 /**
  * Skill-id keyed definitions the Core module contributes to the hammer catalog.
  * Each entry declares the packet timeline the scheduler materializes for that skill.
@@ -94,29 +110,7 @@ export const ELEMENTALIST_CORE_HAMMER_SKILL_MECHANICS: Readonly<Record<number, S
         when: (context) => activeBuffStacks(context, 'hammer fire orb', 1) > 0
       }
     ],
-    effects: [
-      {
-        type: 'strike',
-        ticks: HAMMER_ORB_PACKET_OFFSETS_MS.map((atMs) => ({
-          atMs,
-          coefficient: 0.001,
-          damageKind: 'field-tick'
-        })),
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      },
-      {
-        type: 'condition',
-        ticks: HAMMER_ORB_PACKET_OFFSETS_MS.map((atMs) => ({
-          atMs,
-          condition: CONDITION.BURNING,
-          stacks: 1,
-          duration: 0.75
-        })),
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      }
-    ],
+    effects: hammerOrbEffects(CONDITION.BURNING, 0.75),
     // Create this element's orb and refresh existing orb lifetimes without duplicating their buffs.
     orbDuration: 15,
     sideEffects: [{ on: 'castCommit', do: { type: 'elementalist.create-hammer-orbs' } }]
@@ -133,20 +127,12 @@ export const ELEMENTALIST_CORE_HAMMER_SKILL_MECHANICS: Readonly<Record<number, S
     cooldown: 20,
     skillFamily: 'Weapon skill',
     castTimeMs: 560,
-    effects: [
-      ...impactEffects({ atMs: 520, timingAnchor: 'castStart', timingScale: 'cast' }, [
-        { type: 'strike', coefficient: 1 },
-        { type: 'condition', condition: CONDITION.BURNING, stacks: 1, duration: 4 }
-      ]),
-      ...impactEffects({ atMs: 520, timingAnchor: 'castStart', timingScale: 'cast' }, [
-        { type: 'strike', coefficient: 1 },
-        { type: 'condition', condition: CONDITION.BURNING, stacks: 1, duration: 4 }
-      ]),
-      ...impactEffects({ atMs: 520, timingAnchor: 'castStart', timingScale: 'cast' }, [
+    effects: [1, 2, 3].flatMap(() =>
+      impactEffects({ atMs: 520, timingAnchor: 'castStart', timingScale: 'cast' }, [
         { type: 'strike', coefficient: 1 },
         { type: 'condition', condition: CONDITION.BURNING, stacks: 1, duration: 4 }
       ])
-    ]
+    )
   },
   // Blast finisher that also self-buffs, so its Fury and Might land on the same packet time as the strike.
   [ID.MOLTEN_END]: {
@@ -317,29 +303,7 @@ export const ELEMENTALIST_CORE_HAMMER_SKILL_MECHANICS: Readonly<Record<number, S
     cooldown: 18,
     skillFamily: 'Weapon skill',
     castTimeMs: 0,
-    effects: [
-      {
-        type: 'strike',
-        ticks: HAMMER_ORB_PACKET_OFFSETS_MS.map((atMs) => ({
-          atMs,
-          coefficient: 0.001,
-          damageKind: 'field-tick'
-        })),
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      },
-      {
-        type: 'condition',
-        ticks: HAMMER_ORB_PACKET_OFFSETS_MS.map((atMs) => ({
-          atMs,
-          condition: CONDITION.VULNERABILITY,
-          stacks: 1,
-          duration: 6
-        })),
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      }
-    ],
+    effects: hammerOrbEffects(CONDITION.VULNERABILITY, 6),
     // Create this element's orb and refresh existing orb lifetimes without duplicating their buffs.
     orbDuration: 15,
     sideEffects: [{ on: 'castCommit', do: { type: 'elementalist.create-hammer-orbs' } }]
@@ -488,29 +452,7 @@ export const ELEMENTALIST_CORE_HAMMER_SKILL_MECHANICS: Readonly<Record<number, S
         when: (context) => activeBuffStacks(context, 'hammer air orb', 1) > 0
       }
     ],
-    effects: [
-      {
-        type: 'strike',
-        ticks: HAMMER_ORB_PACKET_OFFSETS_MS.map((atMs) => ({
-          atMs,
-          coefficient: 0.001,
-          damageKind: 'field-tick'
-        })),
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      },
-      {
-        type: 'condition',
-        ticks: HAMMER_ORB_PACKET_OFFSETS_MS.map((atMs) => ({
-          atMs,
-          condition: CONDITION.WEAKNESS,
-          stacks: 1,
-          duration: 1.5
-        })),
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      }
-    ],
+    effects: hammerOrbEffects(CONDITION.WEAKNESS, 1.5),
     // Create this element's orb and refresh existing orb lifetimes without duplicating their buffs.
     orbDuration: 15,
     sideEffects: [{ on: 'castCommit', do: { type: 'elementalist.create-hammer-orbs' } }]
@@ -615,28 +557,12 @@ export const ELEMENTALIST_CORE_HAMMER_SKILL_MECHANICS: Readonly<Record<number, S
     skillFamily: 'Weapon skill',
     castTimeMs: 1440,
     interruptMode: 'per-packet',
-    effects: [
-      ...impactEffects({ atMs: 520, timingAnchor: 'castStart', timingScale: 'cast' }, [
-        { type: 'strike', coefficient: 0.84 },
-        { type: 'condition', condition: CONDITION.BLEEDING, stacks: 1, duration: 6 }
-      ]),
-      ...impactEffects({ atMs: 760, timingAnchor: 'castStart', timingScale: 'cast' }, [
-        { type: 'strike', coefficient: 0.84 },
-        { type: 'condition', condition: CONDITION.BLEEDING, stacks: 1, duration: 6 }
-      ]),
-      ...impactEffects({ atMs: 960, timingAnchor: 'castStart', timingScale: 'cast' }, [
-        { type: 'strike', coefficient: 0.84 },
-        { type: 'condition', condition: CONDITION.BLEEDING, stacks: 1, duration: 6 }
-      ]),
-      ...impactEffects({ atMs: 1200, timingAnchor: 'castStart', timingScale: 'cast' }, [
-        { type: 'strike', coefficient: 0.84 },
-        { type: 'condition', condition: CONDITION.BLEEDING, stacks: 1, duration: 6 }
-      ]),
-      ...impactEffects({ atMs: 1400, timingAnchor: 'castStart', timingScale: 'cast' }, [
+    effects: [520, 760, 960, 1200, 1400].flatMap((atMs) =>
+      impactEffects({ atMs, timingAnchor: 'castStart', timingScale: 'cast' }, [
         { type: 'strike', coefficient: 0.84 },
         { type: 'condition', condition: CONDITION.BLEEDING, stacks: 1, duration: 6 }
       ])
-    ]
+    )
   },
   // Earth orb creator; same token-packet shape as Flame Wheel, applying Bleeding.
   [ID.ROCKY_LOOP]: {
@@ -650,29 +576,7 @@ export const ELEMENTALIST_CORE_HAMMER_SKILL_MECHANICS: Readonly<Record<number, S
     cooldown: 18,
     skillFamily: 'Weapon skill',
     castTimeMs: 0,
-    effects: [
-      {
-        type: 'strike',
-        ticks: HAMMER_ORB_PACKET_OFFSETS_MS.map((atMs) => ({
-          atMs,
-          coefficient: 0.001,
-          damageKind: 'field-tick'
-        })),
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      },
-      {
-        type: 'condition',
-        ticks: HAMMER_ORB_PACKET_OFFSETS_MS.map((atMs) => ({
-          atMs,
-          condition: CONDITION.BLEEDING,
-          stacks: 1,
-          duration: 2.5
-        })),
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      }
-    ],
+    effects: hammerOrbEffects(CONDITION.BLEEDING, 2.5),
     // Create this element's orb and refresh existing orb lifetimes without duplicating their buffs.
     orbDuration: 15,
     sideEffects: [{ on: 'castCommit', do: { type: 'elementalist.create-hammer-orbs' } }]

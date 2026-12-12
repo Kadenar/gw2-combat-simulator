@@ -372,20 +372,12 @@ export const ELEMENTALIST_CORE_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Sk
     castTimeMs: 840,
     interruptCommitMs: 760,
     retainsCastLockoutAfterInterrupt: true,
-    effects: [
-      ...impactEffects({ atMs: 360, timingAnchor: 'castStart', timingScale: 'cast' }, [
-        { type: 'strike', coefficient: 0.7 },
-        { type: 'condition', condition: CONDITION.CHILLED, stacks: 1, duration: 1 }
-      ]),
-      ...impactEffects({ atMs: 520, timingAnchor: 'castStart', timingScale: 'cast' }, [
-        { type: 'strike', coefficient: 0.7 },
-        { type: 'condition', condition: CONDITION.CHILLED, stacks: 1, duration: 1 }
-      ]),
-      ...impactEffects({ atMs: 720, timingAnchor: 'castStart', timingScale: 'cast' }, [
+    effects: [360, 520, 720].flatMap((atMs) =>
+      impactEffects({ atMs, timingAnchor: 'castStart', timingScale: 'cast' }, [
         { type: 'strike', coefficient: 0.7 },
         { type: 'condition', condition: CONDITION.CHILLED, stacks: 1, duration: 1 }
       ])
-    ]
+    )
   },
   [ID.RIPPLE]: {
     name: 'Ripple',

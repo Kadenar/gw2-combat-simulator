@@ -1,4 +1,5 @@
 import type { RotationActionStatus } from '#gw2/integrations/logs/shared/rotation/model.js';
+import type { RecordedLogAction } from '#gw2/integrations/logs/shared/rotation/normalization.js';
 
 export interface CompositeAction {
   readonly start: number;
@@ -29,6 +30,25 @@ export function mergedActionStatus(first: RotationActionStatus, second: Rotation
   if (first === 'instant' && second === 'instant') return 'instant';
 
   return 'completed';
+}
+
+/** Joins a start row and its finish as one sequential input: both durations add and the start keeps its identity. */
+export function mergeSequentialComposite(
+  action: RecordedLogAction,
+  finish: RecordedLogAction,
+  canonicalName = action.rawName
+): RecordedLogAction {
+  return {
+    ...action,
+    end: Math.max(action.end, finish.end),
+    status: mergedActionStatus(action.status, finish.status),
+    metadataAccurate: action.metadataAccurate && finish.metadataAccurate,
+    expectedDurationMs:
+      Number(action.expectedDurationMs || action.end - action.start) +
+      Number(finish.expectedDurationMs || finish.end - finish.start),
+    canonicalSkillId: action.rawSkillId,
+    canonicalName
+  };
 }
 
 /** Collapses source rows that describe one player input while allowing each adapter to retain its own metadata. */

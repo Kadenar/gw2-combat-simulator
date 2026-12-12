@@ -2,7 +2,10 @@ import type {
   LogActionNormalizationContext,
   RecordedLogAction
 } from '#gw2/integrations/logs/shared/rotation/normalization.js';
-import { mergeCompositeActions, mergedActionStatus } from '#gw2/integrations/logs/shared/rotation/rules/composites.js';
+import {
+  mergeCompositeActions,
+  mergeSequentialComposite
+} from '#gw2/integrations/logs/shared/rotation/rules/composites.js';
 import { hasTrait } from '#gw2/platform/builds/selected-traits.js';
 import { quantizeGw2ActionTimingMs } from '#gw2/platform/combat/action-tick.js';
 import {
@@ -126,17 +129,8 @@ export function normalizeWarriorLogActions(context: LogActionNormalizationContex
       },
       { startId: 14446, finishId: 14493, maximumGapMs: COMPOSITE_SIGNAL_WINDOW_MS }
     ],
-    (action, followUp) => ({
-      ...action,
-      end: Math.max(action.end, followUp.end),
-      status: mergedActionStatus(action.status, followUp.status),
-      metadataAccurate: action.metadataAccurate && followUp.metadataAccurate,
-      expectedDurationMs:
-        Number(action.expectedDurationMs || action.end - action.start) +
-        Number(followUp.expectedDurationMs || followUp.end - followUp.start),
-      canonicalSkillId: action.rawSkillId,
-      canonicalName: action.rawSkillId === REND_ANIMATION_ID ? 'Rend' : 'Rush'
-    })
+    (action, followUp) =>
+      mergeSequentialComposite(action, followUp, action.rawSkillId === REND_ANIMATION_ID ? 'Rend' : 'Rush')
   );
 
   const gunsaberTransitions = composites.filter((action) => GUNSABER_TRANSITION_IDS.has(action.rawSkillId));

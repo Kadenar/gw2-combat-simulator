@@ -2,7 +2,10 @@ import type {
   LogActionNormalizationContext,
   RecordedLogAction
 } from '#gw2/integrations/logs/shared/rotation/normalization.js';
-import { mergeCompositeActions, mergedActionStatus } from '#gw2/integrations/logs/shared/rotation/rules/composites.js';
+import {
+  mergeCompositeActions,
+  mergeSequentialComposite
+} from '#gw2/integrations/logs/shared/rotation/rules/composites.js';
 import { THIEF_SKILL_IDS as ID } from '#gw2/professions/thief/data/ids.js';
 
 const METAL_LEGION_GUITAR_FINISH_ID = 76_596;
@@ -24,16 +27,10 @@ function mergeThiefCompositeActions(actions: readonly RecordedLogAction[]): Reco
       { startId: ID.SHADOW_SHOT, finishId: 13039, maximumGapMs: COMPOSITE_SIGNAL_WINDOW_MS },
       { startId: ID.SHADOW_STRIKE, finishId: 13051, maximumGapMs: COMPOSITE_SIGNAL_WINDOW_MS }
     ],
-    (action, finish) => ({
-      ...action,
-      end: Math.max(action.end, finish.end),
-      status: mergedActionStatus(action.status, finish.status),
-      metadataAccurate: action.metadataAccurate && finish.metadataAccurate,
-      expectedDurationMs:
-        Number(action.expectedDurationMs || action.end - action.start) +
-        Number(finish.expectedDurationMs || finish.end - finish.start),
-      canonicalSkillId: action.rawSkillId,
-      canonicalName:
+    (action, finish) =>
+      mergeSequentialComposite(
+        action,
+        finish,
         action.rawSkillId === ID.SHADOW_STRIKE
           ? 'Shadow Strike'
           : action.rawSkillId === ID.SHADOW_SHOT
@@ -41,7 +38,7 @@ function mergeThiefCompositeActions(actions: readonly RecordedLogAction[]): Reco
             : action.rawSkillId === 63254
               ? 'Twilight Combo'
               : 'Metal Legion Guitar'
-    })
+      )
   );
 }
 

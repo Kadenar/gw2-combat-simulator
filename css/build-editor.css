@@ -2237,14 +2237,6 @@ body[data-profession] #app {
   border-radius: 3px;
 }
 
-/* Preparation uses the optimizer's removable choices within the equipment column. */
-#precast-relics {
-  margin: 10px 0;
-}
-#precast-relics .optimizer-picker-empty {
-  display: none;
-}
-
 .gear-panel :is(.gear-select, .gear-select-trigger):focus-visible {
   outline: 1px solid var(--accent);
   outline-offset: -1px;

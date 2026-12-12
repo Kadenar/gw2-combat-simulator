@@ -21,126 +21,86 @@ import type { ElementalistSkill } from '#gw2/professions/elementalist/types.js';
  * Its 0.001 coefficient is a placeholder for delivering conditions. Each element supplies one condition.
  * Fire applies Burning, Water applies Vulnerability, Air applies Weakness, and Earth applies Bleeding.
  */
+// Each element's orb delivers one fixed condition duration on contact.
+const ORB_CONDITION_DURATION: Readonly<Record<string, number>> = {
+  [CONDITION.BURNING]: 0.75,
+  [CONDITION.VULNERABILITY]: 6,
+  [CONDITION.WEAKNESS]: 1.5,
+  [CONDITION.BLEEDING]: 2.5
+};
+
+/** Dual orbits differ only by identity, attunement pair, and the two elemental conditions of their contact packet. */
+function dualOrbits(
+  name: string,
+  icon: string,
+  attunement: string,
+  first: string,
+  second: string
+): SkillDefinition<ElementalistSkill> {
+  return {
+    name,
+    icon,
+    type: 'Weapon',
+    slot: 'Weapon_3',
+    weapon: WEAPON.HAMMER,
+    attunement,
+
+    cooldown: 18,
+    skillFamily: 'Weapon skill',
+    castTimeMs: 0,
+    effects: impactEffects({ atMs: 1000, timingAnchor: 'castStart', timingScale: 'cast' }, [
+      { type: 'strike', coefficient: 0.001, damageKind: 'field-tick' },
+      { type: 'condition', condition: first, stacks: 1, duration: ORB_CONDITION_DURATION[first] },
+      { type: 'condition', condition: second, stacks: 1, duration: ORB_CONDITION_DURATION[second] }
+    ]),
+    // Create both authored hand elements and refresh the shared orb lifetime.
+    orbDuration: 15,
+    sideEffects: [{ on: 'castCommit', do: { type: 'elementalist.create-hammer-orbs' } }]
+  };
+}
+
 // Shared impact timing keeps companion payloads independent and in their authored order.
 export const WEAVER_HAMMER_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition<ElementalistSkill>>> = {
-  [ID.DUAL_ORBITS_FIRE_AND_WATER]: {
-    name: 'Dual Orbits: Fire and Water',
-    icon: 'https://render.guildwars2.com/file/0B340C7718CE9B08CBB1EEE163F10455E1F96A6C/3098871.png',
-    type: 'Weapon',
-    slot: 'Weapon_3',
-    weapon: WEAPON.HAMMER,
-    attunement: 'Fire+Water',
-
-    cooldown: 18,
-    skillFamily: 'Weapon skill',
-    castTimeMs: 0,
-    effects: impactEffects({ atMs: 1000, timingAnchor: 'castStart', timingScale: 'cast' }, [
-      { type: 'strike', coefficient: 0.001, damageKind: 'field-tick' },
-      { type: 'condition', condition: CONDITION.BURNING, stacks: 1, duration: 0.75 },
-      { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 1, duration: 6 }
-    ]),
-    // Create both authored hand elements and refresh the shared orb lifetime.
-    orbDuration: 15,
-    sideEffects: [{ on: 'castCommit', do: { type: 'elementalist.create-hammer-orbs' } }]
-  },
-  [ID.DUAL_ORBITS_FIRE_AND_AIR]: {
-    name: 'Dual Orbits: Fire and Air',
-    icon: 'https://render.guildwars2.com/file/D1C0EEFF71955A7512F57C9917077C26EC0BA2C5/3098869.png',
-    type: 'Weapon',
-    slot: 'Weapon_3',
-    weapon: WEAPON.HAMMER,
-    attunement: 'Fire+Air',
-
-    cooldown: 18,
-    skillFamily: 'Weapon skill',
-    castTimeMs: 0,
-    effects: impactEffects({ atMs: 1000, timingAnchor: 'castStart', timingScale: 'cast' }, [
-      { type: 'strike', coefficient: 0.001, damageKind: 'field-tick' },
-      { type: 'condition', condition: CONDITION.BURNING, stacks: 1, duration: 0.75 },
-      { type: 'condition', condition: CONDITION.WEAKNESS, stacks: 1, duration: 1.5 }
-    ]),
-    // Create both authored hand elements and refresh the shared orb lifetime.
-    orbDuration: 15,
-    sideEffects: [{ on: 'castCommit', do: { type: 'elementalist.create-hammer-orbs' } }]
-  },
-  [ID.DUAL_ORBITS_FIRE_AND_EARTH]: {
-    name: 'Dual Orbits: Fire and Earth',
-    icon: 'https://render.guildwars2.com/file/65EA4B5877B26CF67D7CE1F1910B0A0C4C58CBC5/3098870.png',
-    type: 'Weapon',
-    slot: 'Weapon_3',
-    weapon: WEAPON.HAMMER,
-    attunement: 'Fire+Earth',
-
-    cooldown: 18,
-    skillFamily: 'Weapon skill',
-    castTimeMs: 0,
-    effects: impactEffects({ atMs: 1000, timingAnchor: 'castStart', timingScale: 'cast' }, [
-      { type: 'strike', coefficient: 0.001, damageKind: 'field-tick' },
-      { type: 'condition', condition: CONDITION.BURNING, stacks: 1, duration: 0.75 },
-      { type: 'condition', condition: CONDITION.BLEEDING, stacks: 1, duration: 2.5 }
-    ]),
-    // Create both authored hand elements and refresh the shared orb lifetime.
-    orbDuration: 15,
-    sideEffects: [{ on: 'castCommit', do: { type: 'elementalist.create-hammer-orbs' } }]
-  },
-  [ID.DUAL_ORBITS_WATER_AND_AIR]: {
-    name: 'Dual Orbits: Water and Air',
-    icon: 'https://render.guildwars2.com/file/F4D9DB65E7250ED9DEB15E61EDE76A4B9D310B03/3098872.png',
-    type: 'Weapon',
-    slot: 'Weapon_3',
-    weapon: WEAPON.HAMMER,
-    attunement: 'Air+Water',
-
-    cooldown: 18,
-    skillFamily: 'Weapon skill',
-    castTimeMs: 0,
-    effects: impactEffects({ atMs: 1000, timingAnchor: 'castStart', timingScale: 'cast' }, [
-      { type: 'strike', coefficient: 0.001, damageKind: 'field-tick' },
-      { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 1, duration: 6 },
-      { type: 'condition', condition: CONDITION.WEAKNESS, stacks: 1, duration: 1.5 }
-    ]),
-    // Create both authored hand elements and refresh the shared orb lifetime.
-    orbDuration: 15,
-    sideEffects: [{ on: 'castCommit', do: { type: 'elementalist.create-hammer-orbs' } }]
-  },
-  [ID.DUAL_ORBITS_WATER_AND_EARTH]: {
-    name: 'Dual Orbits: Water and Earth',
-    icon: 'https://render.guildwars2.com/file/22A6A8B51B3E68A076F90C2F78BFFE11E65F02A0/3098868.png',
-    type: 'Weapon',
-    slot: 'Weapon_3',
-    weapon: WEAPON.HAMMER,
-    attunement: 'Water+Earth',
-
-    cooldown: 18,
-    skillFamily: 'Weapon skill',
-    castTimeMs: 0,
-    effects: impactEffects({ atMs: 1000, timingAnchor: 'castStart', timingScale: 'cast' }, [
-      { type: 'strike', coefficient: 0.001, damageKind: 'field-tick' },
-      { type: 'condition', condition: CONDITION.BLEEDING, stacks: 1, duration: 2.5 },
-      { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 1, duration: 6 }
-    ]),
-    // Create both authored hand elements and refresh the shared orb lifetime.
-    orbDuration: 15,
-    sideEffects: [{ on: 'castCommit', do: { type: 'elementalist.create-hammer-orbs' } }]
-  },
-  [ID.DUAL_ORBITS_AIR_AND_EARTH]: {
-    name: 'Dual Orbits: Air and Earth',
-    icon: 'https://render.guildwars2.com/file/404A01282D26575AC694B4B70651010F0AFF03B8/3098867.png',
-    type: 'Weapon',
-    slot: 'Weapon_3',
-    weapon: WEAPON.HAMMER,
-    attunement: 'Air+Earth',
-
-    cooldown: 18,
-    skillFamily: 'Weapon skill',
-    castTimeMs: 0,
-    effects: impactEffects({ atMs: 1000, timingAnchor: 'castStart', timingScale: 'cast' }, [
-      { type: 'strike', coefficient: 0.001, damageKind: 'field-tick' },
-      { type: 'condition', condition: CONDITION.BLEEDING, stacks: 1, duration: 2.5 },
-      { type: 'condition', condition: CONDITION.WEAKNESS, stacks: 1, duration: 1.5 }
-    ]),
-    // Create both authored hand elements and refresh the shared orb lifetime.
-    orbDuration: 15,
-    sideEffects: [{ on: 'castCommit', do: { type: 'elementalist.create-hammer-orbs' } }]
-  }
+  [ID.DUAL_ORBITS_FIRE_AND_WATER]: dualOrbits(
+    'Dual Orbits: Fire and Water',
+    'https://render.guildwars2.com/file/0B340C7718CE9B08CBB1EEE163F10455E1F96A6C/3098871.png',
+    'Fire+Water',
+    CONDITION.BURNING,
+    CONDITION.VULNERABILITY
+  ),
+  [ID.DUAL_ORBITS_FIRE_AND_AIR]: dualOrbits(
+    'Dual Orbits: Fire and Air',
+    'https://render.guildwars2.com/file/D1C0EEFF71955A7512F57C9917077C26EC0BA2C5/3098869.png',
+    'Fire+Air',
+    CONDITION.BURNING,
+    CONDITION.WEAKNESS
+  ),
+  [ID.DUAL_ORBITS_FIRE_AND_EARTH]: dualOrbits(
+    'Dual Orbits: Fire and Earth',
+    'https://render.guildwars2.com/file/65EA4B5877B26CF67D7CE1F1910B0A0C4C58CBC5/3098870.png',
+    'Fire+Earth',
+    CONDITION.BURNING,
+    CONDITION.BLEEDING
+  ),
+  [ID.DUAL_ORBITS_WATER_AND_AIR]: dualOrbits(
+    'Dual Orbits: Water and Air',
+    'https://render.guildwars2.com/file/F4D9DB65E7250ED9DEB15E61EDE76A4B9D310B03/3098872.png',
+    'Air+Water',
+    CONDITION.VULNERABILITY,
+    CONDITION.WEAKNESS
+  ),
+  [ID.DUAL_ORBITS_WATER_AND_EARTH]: dualOrbits(
+    'Dual Orbits: Water and Earth',
+    'https://render.guildwars2.com/file/22A6A8B51B3E68A076F90C2F78BFFE11E65F02A0/3098868.png',
+    'Water+Earth',
+    CONDITION.BLEEDING,
+    CONDITION.VULNERABILITY
+  ),
+  [ID.DUAL_ORBITS_AIR_AND_EARTH]: dualOrbits(
+    'Dual Orbits: Air and Earth',
+    'https://render.guildwars2.com/file/404A01282D26575AC694B4B70651010F0AFF03B8/3098867.png',
+    'Air+Earth',
+    CONDITION.BLEEDING,
+    CONDITION.WEAKNESS
+  )
 };

@@ -89,6 +89,27 @@ function tutorialTrigger(root: Document): HTMLButtonElement {
   return trigger;
 }
 
+/** Every tutorial panel shares its animation frame, reduced-motion note, and actions; only the written guide differs. */
+function tutorialPanel(id: string, gifUrl: string, guideHtml: string, hidden = true): string {
+  return `
+      <div class="tutorial-dialog-body" data-tutorial-panel="${id}"${hidden ? ' hidden' : ''}>
+        <div class="tutorial-animation-frame">
+          <img class="tutorial-animation" data-tutorial-src="${gifUrl}" alt="" width="1280" height="900" decoding="async" />
+          <div class="tutorial-reduced-motion" role="note">
+            <strong>Animation is paused.</strong>
+            <span>Your reduced-motion preference is enabled. Use the written steps beside this panel.</span>
+          </div>
+        </div>
+        <div class="tutorial-guide-copy">
+          ${guideHtml}
+          <div class="tutorial-dialog-actions">
+            <button type="button" class="btn tutorial-replay" data-tutorial-replay>Replay animation</button>
+            <button type="button" class="btn btn-clear" data-dialog-close>Close</button>
+          </div>
+        </div>
+      </div>`;
+}
+
 function tutorialDialog(root: Document): HTMLDialogElement {
   const dialog = root.createElement('dialog');
   dialog.id = TUTORIAL_DIALOG_ID;
@@ -109,61 +130,31 @@ function tutorialDialog(root: Document): HTMLDialogElement {
         <button type="button" class="tutorial-picker-button" data-tutorial-choice="rotation-builder" aria-pressed="false">Gear, traits &amp; rotation builder</button>
         <button type="button" class="tutorial-picker-button" data-tutorial-choice="analysis" aria-pressed="false">Analysis</button>
         <button type="button" class="tutorial-picker-button" data-tutorial-choice="gear-optimizer" aria-pressed="false">Gear optimizer &amp; relic comparison</button>
-      </div>
-      <div class="tutorial-dialog-body" data-tutorial-panel="quick-start">
-        <div class="tutorial-animation-frame">
-          <img class="tutorial-animation" data-tutorial-src="${TUTORIAL_GIF_URL}" alt="" width="1280" height="900" decoding="async" />
-          <div class="tutorial-reduced-motion" role="note">
-            <strong>Animation is paused.</strong>
-            <span>Your reduced-motion preference is enabled. Use the written steps beside this panel.</span>
-          </div>
-        </div>
-        <div class="tutorial-guide-copy">
-          <ol class="tutorial-step-list">
+      </div>${tutorialPanel(
+        'quick-start',
+        TUTORIAL_GIF_URL,
+        `<ol class="tutorial-step-list">
             <li><strong>Choose a profession</strong><span>Open the simulator for the profession you want to model.</span></li>
             <li><strong>Load a template</strong><span>In Golem, choose + New, then Browse templates. Select a template to load its gear, traits and matching rotation into an open build.</span></li>
             <li><strong>Review the build and rotation</strong><span>Inspect skills, traits and gear, then scroll to Rotation Builder to review casts and live DPS.</span></li>
             <li><strong>Read the analysis</strong><span>Review DPS, damage sources, conditions, and modifier contributions.</span></li>
-          </ol>
-          <div class="tutorial-dialog-actions">
-            <button type="button" class="btn tutorial-replay" data-tutorial-replay>Replay animation</button>
-            <button type="button" class="btn btn-clear" data-dialog-close>Close</button>
-          </div>
-        </div>
-      </div>
-      <div class="tutorial-dialog-body" data-tutorial-panel="rotation-builder" hidden>
-        <div class="tutorial-animation-frame">
-          <img class="tutorial-animation" data-tutorial-src="${ROTATION_TUTORIAL_GIF_URL}" alt="" width="1280" height="900" decoding="async" />
-          <div class="tutorial-reduced-motion" role="note">
-            <strong>Animation is paused.</strong>
-            <span>Your reduced-motion preference is enabled. Use the written steps beside this panel.</span>
-          </div>
-        </div>
-        <div class="tutorial-guide-copy">
-          <ol class="tutorial-step-list">
+          </ol>`,
+        false
+      )}${tutorialPanel(
+        'rotation-builder',
+        ROTATION_TUTORIAL_GIF_URL,
+        `<ol class="tutorial-step-list">
             <li><strong>Edit gear and traits</strong><span>Click a gear slot to choose its stats. Select major traits within each specialization and use the skill icons above Traits to change equipped skills.</span></li>
             <li><strong>Queue skills manually</strong><span>Select skills in the palette to add them to the timeline in order; skills on cooldown wait until ready. DPS recalculates automatically. Focus a skill and press Enter or Space to queue it, or Alt+Down to inspect its tooltip and wiki link.</span></li>
             <li><strong>Use advanced edits</strong><span>Hold Shift while clicking a skill or pressing Enter or Space to cast an eligible instant skill during the previous cast. Hold Ctrl instead to edit a non-instant skill's interruption. Focus a timeline entry and press Delete or Backspace to remove it, or activate its remove button. Hold Shift to remove that entry and everything after it.</span></li>
             <li><strong>Review and refine</strong><span>Inspect the timeline, then use Undo, Redo, Clear, or the insertion cursor to make changes.</span></li>
             <li><strong>Save the rotation</strong><span>Use Save Rotation to download the current sequence as a portable JSON file.</span></li>
             <li><strong>Load a rotation</strong><span>Use Load Rotation, then Upload file for saved JSON or an EVTC combat log, or Paste link for dps.report and gw2wingman links. Review imports before applying them.</span></li>
-          </ol>
-          <div class="tutorial-dialog-actions">
-            <button type="button" class="btn tutorial-replay" data-tutorial-replay>Replay animation</button>
-            <button type="button" class="btn btn-clear" data-dialog-close>Close</button>
-          </div>
-        </div>
-      </div>
-      <div class="tutorial-dialog-body" data-tutorial-panel="analysis" hidden>
-        <div class="tutorial-animation-frame">
-          <img class="tutorial-animation" data-tutorial-src="${ANALYSIS_TUTORIAL_GIF_URL}" alt="" width="1280" height="900" decoding="async" />
-          <div class="tutorial-reduced-motion" role="note">
-            <strong>Animation is paused.</strong>
-            <span>Your reduced-motion preference is enabled. Use the written steps beside this panel.</span>
-          </div>
-        </div>
-        <div class="tutorial-guide-copy">
-          <ol class="tutorial-step-list">
+          </ol>`
+      )}${tutorialPanel(
+        'analysis',
+        ANALYSIS_TUTORIAL_GIF_URL,
+        `<ol class="tutorial-step-list">
             <li><strong>Open combat analysis</strong><span>Load or build a rotation in Golem, then open Analysis.</span></li>
             <li><strong>Read the summary</strong><span>Check duration, idle time, player damage and baseline DPS.</span></li>
             <li><strong>Trace each damage source</strong><span>Compare strike, condition, total damage, DPS, casts, hits, and average damage per cast.</span></li>
@@ -175,35 +166,18 @@ function tutorialDialog(root: Document): HTMLDialogElement {
             <span>Optional</span>
             <strong>Patch Preview</strong>
             <p>When preview data is available, switch Game data versions to compare total and per-skill DPS changes for the same rotation.</p>
-          </aside>
-          <div class="tutorial-dialog-actions">
-            <button type="button" class="btn tutorial-replay" data-tutorial-replay>Replay animation</button>
-            <button type="button" class="btn btn-clear" data-dialog-close>Close</button>
-          </div>
-        </div>
-      </div>
-      <div class="tutorial-dialog-body" data-tutorial-panel="gear-optimizer" hidden>
-        <div class="tutorial-animation-frame">
-          <img class="tutorial-animation" data-tutorial-src="${OPTIMIZER_TUTORIAL_GIF_URL}" alt="" width="1280" height="900" decoding="async" />
-          <div class="tutorial-reduced-motion" role="note">
-            <strong>Animation is paused.</strong>
-            <span>Your reduced-motion preference is enabled. Use the written steps beside this panel.</span>
-          </div>
-        </div>
-        <div class="tutorial-guide-copy">
-          <ol class="tutorial-step-list">
+          </aside>`
+      )}${tutorialPanel(
+        'gear-optimizer',
+        OPTIMIZER_TUTORIAL_GIF_URL,
+        `<ol class="tutorial-step-list">
             <li><strong>Open Gear Optimizer</strong><span>Load a build and rotation first. The optimizer evaluates equipment against that rotation.</span></li>
             <li><strong>Choose candidates</strong><span>Add or remove stat prefixes, runes, relics, sigils, consumables and infusion stats. Start with a small selection; add optional toughness or duration requirements as needed.</span></li>
             <li><strong>Run and review</strong><span>Run optimizer, compare the ranked results with your equipped build, and click a row to preview its gear and attributes. Apply equips the selected result.</span></li>
             <li><strong>Compare relics over time</strong><span>Scroll to Relic break-even comparison. Choose a different relic, set starting stacks if comparing Thorns, and run the comparison against your equipped relic.</span></li>
             <li><strong>Read the chart</strong><span>Hover to compare DPS across fight durations and inspect any break-even point. Results depend on the current build and rotation.</span></li>
-          </ol>
-          <div class="tutorial-dialog-actions">
-            <button type="button" class="btn tutorial-replay" data-tutorial-replay>Replay animation</button>
-            <button type="button" class="btn btn-clear" data-dialog-close>Close</button>
-          </div>
-        </div>
-      </div>
+          </ol>`
+      )}
     </div>`;
   return dialog;
 }

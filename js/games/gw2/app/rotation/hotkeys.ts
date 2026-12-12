@@ -104,6 +104,37 @@ function currentHotkeyTarget(root: HTMLElement, action: InputControlId): HTMLEle
   return candidates.find((candidate) => !candidate.classList.contains('pal-context-disabled')) || null;
 }
 
+/** Clicks the palette tile bound to an action; keyboard and mouse input share the pending, repeat, and Shift rules. */
+function clickHotkeyTarget(
+  controller: RotationHotkeyController,
+  event: KeyboardEvent | PointerEvent,
+  action: InputControlId
+): void {
+  // Consume bound keys before consulting stale tiles, including function keys with native browser actions.
+  if (controller.root.dataset.palettePending === 'true') {
+    event.preventDefault();
+    return;
+  }
+
+  const target = currentHotkeyTarget(controller.root, action);
+  const MouseEventConstructor = controller.root.ownerDocument.defaultView?.MouseEvent;
+
+  if (!target || !MouseEventConstructor) return;
+
+  event.preventDefault();
+
+  // Only keyboard events repeat while held; pointer events have no repeat state.
+  if ('repeat' in event && event.repeat) return;
+
+  target.dispatchEvent(
+    new MouseEventConstructor('click', {
+      bubbles: true,
+      cancelable: true,
+      shiftKey: event.shiftKey && !controller.bindings[action].includes('Shift+')
+    })
+  );
+}
+
 function activateRotationHotkey(controller: RotationHotkeyController, event: KeyboardEvent): void {
   // Leaving Golem can hide the palette without moving the pointer; hidden controls must not cast.
   if (!controller.root.checkVisibility()) return;
@@ -122,28 +153,7 @@ function activateRotationHotkey(controller: RotationHotkeyController, event: Key
 
   if (!action) return;
 
-  // Consume bound keys before consulting stale tiles, including function keys with native browser actions.
-  if (controller.root.dataset.palettePending === 'true') {
-    event.preventDefault();
-    return;
-  }
-
-  const target = currentHotkeyTarget(controller.root, action);
-  const MouseEventConstructor = controller.root.ownerDocument.defaultView?.MouseEvent;
-
-  if (!target || !MouseEventConstructor) return;
-
-  event.preventDefault();
-
-  if (event.repeat) return;
-
-  target.dispatchEvent(
-    new MouseEventConstructor('click', {
-      bubbles: true,
-      cancelable: true,
-      shiftKey: event.shiftKey && !controller.bindings[action].includes('Shift+')
-    })
-  );
+  clickHotkeyTarget(controller, event, action);
 }
 
 /** Activates standard browser Mouse 3/4/5 events while the pointer remains over the active rotation palette. */
@@ -154,24 +164,7 @@ function activateRotationMouseHotkey(controller: RotationHotkeyController, event
 
   if (!action) return;
 
-  if (controller.root.dataset.palettePending === 'true') {
-    event.preventDefault();
-    return;
-  }
-
-  const target = currentHotkeyTarget(controller.root, action);
-  const MouseEventConstructor = controller.root.ownerDocument.defaultView?.MouseEvent;
-
-  if (!target || !MouseEventConstructor) return;
-
-  event.preventDefault();
-  target.dispatchEvent(
-    new MouseEventConstructor('click', {
-      bubbles: true,
-      cancelable: true,
-      shiftKey: event.shiftKey && !controller.bindings[action].includes('Shift+')
-    })
-  );
+  clickHotkeyTarget(controller, event, action);
 }
 
 function hotkeyFieldsHtml(): string {

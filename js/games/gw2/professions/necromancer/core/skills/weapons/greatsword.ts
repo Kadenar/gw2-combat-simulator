@@ -2,7 +2,7 @@
 import { ACTOR, COMBO_FIELD, COMBO_FINISHER, CONDITION, CONTROL } from '#gw2/platform/constants.js';
 import { impactEffects } from '#gw2/platform/effects/authoring.js';
 import type { SkillDefinition } from '#gw2/platform/skills/types.js';
-import { lifeForceGrant } from '#gw2/professions/necromancer/core/skills/life-force-grants.js';
+import { lifeForceGrant, lifeForceOnHit } from '#gw2/professions/necromancer/core/skills/life-force-grants.js';
 import { NECROMANCER_SKILL_IDS as ID } from '#gw2/professions/necromancer/data/ids.js';
 
 export const NECROMANCER_WEAPONS_GREATSWORD_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition>> = {
@@ -21,15 +21,7 @@ export const NECROMANCER_WEAPONS_GREATSWORD_SKILL_MECHANICS: Readonly<Record<num
       {
         type: 'strike',
         // Accepted strikes apply their declared percentage through the shared resource owner.
-        reactions: [
-          {
-            on: 'damage.resolved',
-            actor: ACTOR.PLAYER,
-            packets: 'first',
-            when: (_runtime, { event }) => Number(event.coefficient) > 0,
-            do: [lifeForceGrant({ id: 'life-force', unit: 'hit', grant: { percent: 2 } })]
-          }
-        ],
+        reactions: [lifeForceOnHit(2)],
         coefficient: 1.2,
         hits: 1
       }
@@ -49,15 +41,7 @@ export const NECROMANCER_WEAPONS_GREATSWORD_SKILL_MECHANICS: Readonly<Record<num
       {
         type: 'strike',
         // Accepted strikes apply their declared percentage through the shared resource owner.
-        reactions: [
-          {
-            on: 'damage.resolved',
-            actor: ACTOR.PLAYER,
-            packets: 'first',
-            when: (_runtime, { event }) => Number(event.coefficient) > 0,
-            do: [lifeForceGrant({ id: 'life-force', unit: 'hit', grant: { percent: 2 } })]
-          }
-        ],
+        reactions: [lifeForceOnHit(2)],
         ticks: [{ atMs: 520, coefficient: 1.4 }],
         timingAnchor: 'castStart',
         timingScale: 'cast'
@@ -84,13 +68,7 @@ export const NECROMANCER_WEAPONS_GREATSWORD_SKILL_MECHANICS: Readonly<Record<num
         type: 'strike',
         // Only this selected application owns its accepted-impact reward.
         reactions: [
-          {
-            on: 'damage.resolved',
-            actor: ACTOR.PLAYER,
-            packets: 'first',
-            when: (_runtime, { event }) => Number(event.coefficient) > 0,
-            do: [lifeForceGrant({ id: 'life-force', unit: 'hit', grant: { percent: 5 } })]
-          },
+          lifeForceOnHit(5),
           {
             on: 'damage.resolved',
             actor: ACTOR.PLAYER,
@@ -254,15 +232,7 @@ export const NECROMANCER_WEAPONS_GREATSWORD_SKILL_MECHANICS: Readonly<Record<num
         {
           type: 'strike',
           // Accepted strikes apply their declared percentage through the shared resource owner.
-          reactions: [
-            {
-              on: 'damage.resolved',
-              actor: ACTOR.PLAYER,
-              packets: 'each',
-              when: (_runtime, { event }) => Number(event.coefficient) > 0,
-              do: [lifeForceGrant({ id: 'life-force', unit: 'hit', grant: { percent: 10 } })]
-            }
-          ],
+          reactions: [lifeForceOnHit(10, 'each')],
           coefficient: 1.3
         },
         { type: 'condition', condition: CONDITION.CHILLED, stacks: 1, duration: 4 },

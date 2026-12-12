@@ -1,4 +1,6 @@
+import { ACTOR } from '#gw2/platform/constants.js';
 import type { ResourceGrantRecipe } from '#gw2/platform/effects/actions.js';
+import type { EffectReaction } from '#gw2/platform/effects/reactions.js';
 import type { ResourceGrantAction } from '#gw2/platform/effects/resource-grants.js';
 import { castResourceGrants, effectResourceGrants } from '#gw2/platform/effects/resource-grants.js';
 import type { SkillEffect } from '#gw2/platform/effects/types.js';
@@ -121,6 +123,15 @@ export function lifeForceGrant({
     amount: { parameters, resolve: resolveLifeForceAmount, validate: validateLifeForceParameters }
   };
 }
+
+/** Rewards accepted damaging strikes with a flat life-force percentage: once per cast, or per packet with `each`. */
+export const lifeForceOnHit = (percent: number, packets: 'first' | 'each' = 'first'): EffectReaction => ({
+  on: 'damage.resolved',
+  actor: ACTOR.PLAYER,
+  packets,
+  when: (_runtime, { event }) => Number(event.coefficient) > 0,
+  do: [lifeForceGrant({ id: 'life-force', unit: 'hit', grant: { percent } })]
+});
 
 /** Tooltip readers use the same parameter record as execution and patch authoring. */
 function lifeForceActions(actions: readonly ResourceGrantAction[]): readonly LifeForceGrantAction[] {

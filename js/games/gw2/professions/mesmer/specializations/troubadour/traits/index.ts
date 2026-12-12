@@ -391,19 +391,17 @@ function applyMayhemInstrument(
   }
 }
 
-/** Keep life of the party at the existing instrument execution boundary. */
-function applyLuteLifeOfTheParty(
+/** Lute and Crescendo grant differently named Life of the Party boons through one party emission. */
+function grantLifeOfThePartyBoons(
   context: MesmerRuntime,
+  names: readonly string[],
   skill: MesmerSkill,
-  data: MesmerInstrument,
   damageAt: number,
-  delivery: EffectDelivery = {}
+  delivery: EffectDelivery
 ): void {
-  if (data.instrument !== 'Lute') return;
-
   const profile = requireBalanceProfile(context.helpers, TRAIT.LIFE_OF_THE_PARTY);
   // Named grants retain independent removal and their original party attribution.
-  for (const name of ['Lute Quickness', 'Lute Might'])
+  for (const name of names)
     emitTraitProfile(context, TRAIT.LIFE_OF_THE_PARTY, TRAIT.LIFE_OF_THE_PARTY, delivery.cause, {
       ...delivery,
       at: damageAt,
@@ -416,6 +414,19 @@ function applyLuteLifeOfTheParty(
       attribution: { actorType: ACTOR.PLAYER, audience: { recipients: RECIPIENT.PARTY, maximumRecipients: 5 } },
       transform: (event) => ({ ...event, sourceSkill: skill.name })
     });
+}
+
+/** Keep life of the party at the existing instrument execution boundary. */
+function applyLuteLifeOfTheParty(
+  context: MesmerRuntime,
+  skill: MesmerSkill,
+  data: MesmerInstrument,
+  damageAt: number,
+  delivery: EffectDelivery = {}
+): void {
+  if (data.instrument !== 'Lute') return;
+
+  grantLifeOfThePartyBoons(context, ['Lute Quickness', 'Lute Might'], skill, damageAt, delivery);
 }
 
 /** Keep call and response at the existing instrument execution boundary. */
@@ -646,21 +657,13 @@ function grantCrescendoPartyBoons(
   context: MesmerRuntime,
   { skill, damageAt, delivery }: TriggerPointInput<typeof troubadourCrescendoResolved>
 ): void {
-  const profile = requireBalanceProfile(context.helpers, TRAIT.LIFE_OF_THE_PARTY);
-  // Named grants retain independent removal and their original party attribution.
-  for (const name of ['Crescendo Quickness', 'Crescendo Might', 'Crescendo Fury'])
-    emitTraitProfile(context, TRAIT.LIFE_OF_THE_PARTY, TRAIT.LIFE_OF_THE_PARTY, delivery.cause, {
-      ...delivery,
-      at: damageAt,
-      effect: { type: 'boon', name },
-      preserveName: true,
-      // Party boons keep the explicit default packet priority their dedicated packets carried.
-      priority: 0,
-      skillId: TRAIT.LIFE_OF_THE_PARTY,
-      skillName: profile.name,
-      attribution: { actorType: ACTOR.PLAYER, audience: { recipients: RECIPIENT.PARTY, maximumRecipients: 5 } },
-      transform: (event) => ({ ...event, sourceSkill: skill.name })
-    });
+  grantLifeOfThePartyBoons(
+    context,
+    ['Crescendo Quickness', 'Crescendo Might', 'Crescendo Fury'],
+    skill,
+    damageAt,
+    delivery
+  );
 }
 
 /** altered chord consumes the captured Crescendo boundary after its strike. */

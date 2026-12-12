@@ -269,35 +269,16 @@ function applySphereStartTraits(
 
   const durationMultiplier = sphereSpecialistDuration(context);
   const spectacularSphereProfile = requireBalanceProfile(context.helpers, TRAIT.SPECTACULAR_SPHERE);
-  const quickness = requireEffect(spectacularSphereProfile, 'boon', BOON.QUICKNESS);
 
-  if (quickness) {
+  // Quickness and the sphere's own elemental boon share one party emission; each survives only if still profiled.
+  for (const name of [BOON.QUICKNESS, String(skill.attunement)]) {
+    if (!requireEffect(spectacularSphereProfile, 'boon', name)) continue;
+
     emitTraitProfile(context, TRAIT.SPECTACULAR_SPHERE, TRAIT.SPECTACULAR_SPHERE, undefined, {
       at: cast.start,
       fullEnd: cast.start,
-      effect: { type: 'boon', name: BOON.QUICKNESS },
+      effect: { type: 'boon', name },
       // Sphere traits scale the authored base duration before the live boon-duration transaction.
-      transform: (packet) => ({ ...packet, duration: Number(packet.duration) * durationMultiplier }),
-      cast: { activationId: cast.id, skillId: cast.skill.id, offTarget: cast.command.offTarget },
-      attribution: {
-        source: skill.name,
-        sourceId: skill.id,
-        actorType: ACTOR.PLAYER,
-        skillName: skill.name,
-        audience: { recipients: RECIPIENT.PARTY, maximumRecipients: 5 },
-        skillId: skill.id,
-        name: skill.name
-      }
-    });
-  }
-
-  const profiledBoon = requireEffect(spectacularSphereProfile, 'boon', String(skill.attunement));
-
-  if (profiledBoon) {
-    emitTraitProfile(context, TRAIT.SPECTACULAR_SPHERE, TRAIT.SPECTACULAR_SPHERE, undefined, {
-      at: cast.start,
-      fullEnd: cast.start,
-      effect: { type: 'boon', name: String(skill.attunement) },
       transform: (packet) => ({ ...packet, duration: Number(packet.duration) * durationMultiplier }),
       cast: { activationId: cast.id, skillId: cast.skill.id, offTarget: cast.command.offTarget },
       attribution: {

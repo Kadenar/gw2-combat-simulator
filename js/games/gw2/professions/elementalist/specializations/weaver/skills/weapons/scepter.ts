@@ -117,18 +117,13 @@ export const WEAVER_SCEPTER_SKILL_MECHANICS: Readonly<Record<number, SkillDefini
     cooldown: 12,
     skillFamily: 'Weapon skill',
     castTimeMs: 920,
-    effects: [
-      ...impactEffects({ atMs: 240, timingAnchor: 'castStart', timingScale: 'cast' }, [
-        { type: 'strike', coefficient: 1.2 },
-        { type: 'condition', condition: CONDITION.BURNING, stacks: 1, duration: 2 },
-        { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 3, duration: 8 }
-      ]),
-      ...impactEffects({ atMs: 840, timingAnchor: 'castStart', timingScale: 'cast' }, [
+    effects: [240, 840].flatMap((atMs) =>
+      impactEffects({ atMs, timingAnchor: 'castStart', timingScale: 'cast' }, [
         { type: 'strike', coefficient: 1.2 },
         { type: 'condition', condition: CONDITION.BURNING, stacks: 1, duration: 2 },
         { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 3, duration: 8 }
       ])
-    ]
+    )
   },
   // Air+Water. One heavy hit that bundles Chilled, self-Stability and a
   // crowd-control application on the same 480 ms packet.
@@ -172,41 +167,13 @@ export const WEAVER_SCEPTER_SKILL_MECHANICS: Readonly<Record<number, SkillDefini
         { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 1, duration: 3 },
         { type: 'condition', condition: CONDITION.CRIPPLED, stacks: 1, duration: 4 }
       ]),
-      ...impactEffects({ atMs: 1040, timingAnchor: 'castStart', timingScale: 'cast' }, [
-        { type: 'strike', coefficient: 0.3 },
-        { type: 'condition', condition: CONDITION.BLEEDING, stacks: 1, duration: 3 },
-        { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 1, duration: 3 }
-      ]),
-      ...impactEffects({ atMs: 1320, timingAnchor: 'castStart', timingScale: 'cast' }, [
-        { type: 'strike', coefficient: 0.3 },
-        { type: 'condition', condition: CONDITION.BLEEDING, stacks: 1, duration: 3 },
-        { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 1, duration: 3 }
-      ]),
-      ...impactEffects({ atMs: 1600, timingAnchor: 'castStart', timingScale: 'cast' }, [
-        { type: 'strike', coefficient: 0.3 },
-        { type: 'condition', condition: CONDITION.BLEEDING, stacks: 1, duration: 3 },
-        { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 1, duration: 3 }
-      ]),
-      ...impactEffects({ atMs: 1880, timingAnchor: 'castStart', timingScale: 'cast' }, [
-        { type: 'strike', coefficient: 0.3 },
-        { type: 'condition', condition: CONDITION.BLEEDING, stacks: 1, duration: 3 },
-        { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 1, duration: 3 }
-      ]),
-      ...impactEffects({ atMs: 2160, timingAnchor: 'castStart', timingScale: 'cast' }, [
-        { type: 'strike', coefficient: 0.3 },
-        { type: 'condition', condition: CONDITION.BLEEDING, stacks: 1, duration: 3 },
-        { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 1, duration: 3 }
-      ]),
-      ...impactEffects({ atMs: 2440, timingAnchor: 'castStart', timingScale: 'cast' }, [
-        { type: 'strike', coefficient: 0.3 },
-        { type: 'condition', condition: CONDITION.BLEEDING, stacks: 1, duration: 3 },
-        { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 1, duration: 3 }
-      ]),
-      ...impactEffects({ atMs: 2720, timingAnchor: 'castStart', timingScale: 'cast' }, [
-        { type: 'strike', coefficient: 0.3 },
-        { type: 'condition', condition: CONDITION.BLEEDING, stacks: 1, duration: 3 },
-        { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 1, duration: 3 }
-      ])
+      ...[1040, 1320, 1600, 1880, 2160, 2440, 2720].flatMap((atMs) =>
+        impactEffects({ atMs, timingAnchor: 'castStart', timingScale: 'cast' }, [
+          { type: 'strike', coefficient: 0.3 },
+          { type: 'condition', condition: CONDITION.BLEEDING, stacks: 1, duration: 3 },
+          { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 1, duration: 3 }
+        ])
+      )
     ]
   },
   // Air+Earth. Opening 1.4 hit at 440 ms, then a second 1.0 hit at 720 ms that
