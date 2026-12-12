@@ -9,7 +9,7 @@ import {
 import type { EffectEventBase } from '#gw2/platform/effects/materializer.js';
 import { materializeSkillEffectApplications } from '#gw2/platform/effects/materializer.js';
 import type { SkillEffect } from '#gw2/platform/effects/types.js';
-import type { SimulationEvent, SimulationEventBase } from '#gw2/platform/events/events.js';
+import type { MutablePacket, SimulationEvent, SimulationEventBase } from '#gw2/platform/events/events.js';
 import type { Gw2ResolverEvent } from '#gw2/platform/events/resolver-event.js';
 import type { BalanceProfile, Skill, SkillId } from '#gw2/platform/skills/types.js';
 import { cloneData } from '#kernel/core/clone.js';
@@ -128,27 +128,58 @@ function procActivationCount(value: unknown): number | undefined {
   throw new TypeError('A proc emission requires true or a positive finite count.');
 }
 
+/** Freezes an object and everything it references. The seen set stops a cycle from recursing forever. */
+function freezeNested(value: unknown, seen: WeakSet<object>): void {
+  if (value == null || typeof value !== 'object' || seen.has(value)) return;
+
+  seen.add(value);
+  const record = value as Record<string, unknown>;
+  const keys = Object.keys(record);
+  for (let index = 0; index < keys.length; index += 1) freezeNested(record[keys[index]!], seen);
+  Object.freeze(value);
+}
+
 /** Receipts detach nested payloads so retaining causality cannot mutate pending combat work. */
 function immutableReceipt(event: SimulationEvent): SimulationEvent {
   const receipt = cloneData(event);
-  const seen = new WeakSet();
-  function freeze(value: unknown): void {
-    if (value == null || typeof value !== 'object' || seen.has(value)) return;
+  // Most receipts are flat packets; allocate a cycle WeakSet only when a nested object appears.
+  const record = receipt as Record<string, unknown>;
+  const keys = Object.keys(record);
+  let seen: WeakSet<object> | null = null;
+  for (let index = 0; index < keys.length; index += 1) {
+    const child = record[keys[index]!];
 
-    seen.add(value);
-    for (const child of Object.values(value)) freeze(child);
-    Object.freeze(value);
+    if (child !== null && typeof child === 'object') {
+      if (seen === null) {
+        seen = new WeakSet();
+        seen.add(receipt);
+      }
+
+      freezeNested(child, seen);
+    }
   }
 
-  freeze(receipt);
-  return receipt;
+  return Object.freeze(receipt);
 }
+
+const EMPTY_DELIVERY: EffectDelivery & { readonly settlement?: 'reaction' } = Object.freeze({});
 
 /** Retain only causal identity; a triggering event's report payload is not part of effect delivery. */
 function deliverySnapshot(
   request: EffectDelivery & { readonly settlement?: 'reaction' }
 ): EffectDelivery & { readonly settlement?: 'reaction' } {
   const cause = request.cause;
+
+  if (
+    request.cast === undefined &&
+    cause === undefined &&
+    request.owner === undefined &&
+    request.priority === undefined &&
+    request.durationContext === undefined &&
+    request.settlement === undefined
+  )
+    return EMPTY_DELIVERY;
+
   return {
     cast: request.cast ? { ...request.cast } : undefined,
     cause: cause
@@ -168,17 +199,29 @@ function deliverySnapshot(
   };
 }
 
-/** Copied events cannot transfer another emission's yield; ordinary packets need no extra copy. */
-function withoutBoonLineage(event: SimulationEventBase): SimulationEventBase {
-  if (!('boonGeneration' in event)) return event;
+/** Detach once and strip inherited yield/proc fields in place instead of spreading before cloning. */
+function detachPreparedPayload(
+  event: SimulationEventBase,
+  procActivation: ProcActivation | undefined
+): MutablePacket<SimulationEventBase> {
+  if (event.metadata && ('procCount' in event.metadata || 'procActivation' in event.metadata))
+    throw new TypeError('Effect metadata has unsupported fields for procs. Use the proc emission option.');
 
-  const { boonGeneration: _lineage, ...packet } = event;
+  const packet: MutablePacket<SimulationEventBase> = cloneData(event);
+
+  if ('boonGeneration' in packet) delete packet.boonGeneration;
+
+  if (procActivation !== undefined) packet.procActivation = procActivation;
+  else if ('procActivation' in packet) delete packet.procActivation;
+
   return packet;
 }
 
 /** Expand authored effects once and submit computed and materialized packets to the same runtime boundary. */
 export function createEffectEmissionService(host: {
   readonly collectBoonLineage: boolean;
+  /** Score runs retain neither proc records nor executed event logs, so non-receipt announcements only validate. */
+  readonly dropUnobservedAnnouncements?: boolean;
   readonly castStartedAt: (activationId: string) => number | undefined;
   readonly expansionBudget: EffectExpansionBudget;
   readonly now: () => number;
@@ -188,6 +231,7 @@ export function createEffectEmissionService(host: {
     delivery: EffectDelivery & { readonly settlement?: 'reaction' }
   ) => SimulationEvent;
   readonly announce: (request: AnnouncementEmission) => SimulationEvent;
+  readonly validateUnobservedAnnouncement?: (request: AnnouncementEmission) => void;
 }): EffectEmissionService {
   let generationSequence = 0;
   let procSequence = 0;
@@ -234,11 +278,17 @@ export function createEffectEmissionService(host: {
 
     if (request.kind === 'announcement') {
       host.expansionBudget.reserve(1, `announcement=${request.announcement.name}`);
+
+      if (host.dropUnobservedAnnouncements && !request.receipt) {
+        host.validateUnobservedAnnouncement?.(request);
+        return undefined;
+      }
+
       const event = host.announce({
         ...delivery,
         kind: 'announcement',
         log: request.log,
-        attribution: cloneData(request.attribution),
+        attribution: request.attribution === undefined ? undefined : cloneData(request.attribution),
         announcement: cloneData(request.announcement)
       });
       return request.receipt ? immutableReceipt(event) : undefined;
@@ -246,19 +296,11 @@ export function createEffectEmissionService(host: {
 
     // IDs belong to accepted emissions, not their cause or any packet copied by a producer.
     const procActivation = resolveProcActivation(request.proc);
-    const stampProc = (event: SimulationEventBase): SimulationEventBase => {
-      // Reject orphan weights and authored identities even from untyped procedural producers.
-      if (event.metadata && ('procCount' in event.metadata || 'procActivation' in event.metadata))
-        throw new TypeError('Effect metadata has unsupported fields for procs. Use the proc emission option.');
-
-      const { procActivation: _inherited, ...packet } = event;
-      return procActivation ? { ...packet, procActivation } : packet;
-    };
 
     if (request.kind === 'packet') {
       host.expansionBudget.reserve(1, `packet=${request.event.type} source=${request.event.sourceId}`);
       // Only profile expansion establishes yield lineage; copied packets cannot inherit another emission's yield.
-      const event = host.submit(cloneData(stampProc(withoutBoonLineage(request.event))), delivery);
+      const event = host.submit(detachPreparedPayload(request.event, procActivation), delivery);
       return request.receipt ? immutableReceipt(event) : undefined;
     }
 
@@ -306,23 +348,20 @@ export function createEffectEmissionService(host: {
       const packet = request.transform ? request.transform(event, effect) : event;
 
       if (packet) {
-        let payload = stampProc(withoutBoonLineage(packet));
+        const payload = detachPreparedPayload(packet, procActivation);
 
         if (host.collectBoonLineage && (payload.type === 'buff' || payload.type === 'boon_extension')) {
           const ownCast = request.cast && payload.traitId == null && payload.sourceId === request.cast.skillId;
-          payload = {
-            ...payload,
-            boonGeneration: {
-              activationId: ownCast ? request.cast.activationId : occurrenceId,
-              at: ownCast ? (host.castStartedAt(request.cast.activationId) ?? at) : at,
-              batchId,
-              applicationIndex,
-              expectedApplications
-            }
+          payload.boonGeneration = {
+            activationId: ownCast ? request.cast.activationId : occurrenceId,
+            at: ownCast ? (host.castStartedAt(request.cast.activationId) ?? at) : at,
+            batchId,
+            applicationIndex,
+            expectedApplications
           };
         }
 
-        const submitted = host.submit(cloneData(payload), delivery);
+        const submitted = host.submit(payload, delivery);
 
         if (events) events.push(immutableReceipt(submitted));
       }

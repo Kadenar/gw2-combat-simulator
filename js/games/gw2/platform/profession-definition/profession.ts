@@ -10,6 +10,7 @@ import { normalizeProfessionBuild } from '#gw2/platform/builds/profession-build.
 import { isBuildSkillAvailable } from '#gw2/platform/builds/selected-skills.js';
 import { hasTrait } from '#gw2/platform/builds/selected-traits.js';
 import type { Gw2Build } from '#gw2/platform/builds/types.js';
+import { tagTraitModifierRule } from '#gw2/platform/combat/modifiers.js';
 import type { EndurancePolicy, ResourcePolicies } from '#gw2/platform/combat/resources/resource-policy.js';
 import { validateCatalogActionHandlers } from '#gw2/platform/effects/action-declarations.js';
 import { validateAutoattackChainOptions } from '#gw2/platform/execution/autoattack-chains.js';
@@ -136,11 +137,14 @@ export function defineNativeModule<
   // Expand once at registration. Preview reconstruction consumes these views without reinstalling base declarations.
   // Gate trait modifiers here so their predicates only need to describe additional combat conditions.
   const traitRules = traits.flatMap((trait) =>
-    (trait.modifierRules ?? []).map(({ requiresSelection = true, ...rule }) => ({
-      ...rule,
-      when: (context: Parameters<NonNullable<typeof rule.when>>[0]) =>
-        (!requiresSelection || hasTrait(context, trait.id)) && (rule.when?.(context) ?? true)
-    }))
+    (trait.modifierRules ?? []).map(({ requiresSelection = true, ...rule }) => {
+      const wrapped = {
+        ...rule,
+        when: (context: Parameters<NonNullable<typeof rule.when>>[0]) =>
+          (!requiresSelection || hasTrait(context, trait.id)) && (rule.when?.(context) ?? true)
+      };
+      return requiresSelection ? tagTraitModifierRule(wrapped, trait.id, rule.when ?? null) : wrapped;
+    })
   );
   const hooks = traits.length
     ? {

@@ -16,12 +16,14 @@ import type { Gw2Config } from '#gw2/platform/simulation/config.js';
 export type EffectRecipient =
   { readonly actor: typeof ACTOR.PLAYER } | { readonly actor: 'companion'; readonly companionId: string | null };
 
+const PLAYER_RECIPIENT: EffectRecipient = Object.freeze({ actor: ACTOR.PLAYER });
+
 /** Read one recipient's accepted grants; only isolated previews may read scheduled applications. */
 export function appliedEffectStacks(
   context: Pick<Gw2ModifierContext, 'runtime' | 'timeline' | 'time'>,
   kind: string,
   maximum: number,
-  recipient: EffectRecipient = { actor: ACTOR.PLAYER },
+  recipient: EffectRecipient = PLAYER_RECIPIENT,
   fallbackDuration = 0
 ): number {
   kind = kind.toLowerCase();

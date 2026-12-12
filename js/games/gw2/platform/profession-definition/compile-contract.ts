@@ -2,7 +2,7 @@
 import { applyAttributeContributions, applyFinalConditionAttributes } from '#gw2/platform/attributes/evaluation.js';
 import { attributeSeed } from '#gw2/platform/attributes/inputs.js';
 import type { Gw2ProfessionCalculations } from '#gw2/platform/combat-calculation/profession-contract.js';
-import { createModifierHooks, type Gw2ModifierContext } from '#gw2/platform/combat/modifiers.js';
+import { createModifierHooks, linkModifierHooks, type Gw2ModifierContext } from '#gw2/platform/combat/modifiers.js';
 import type { ProfessionFamilyContract } from '#gw2/platform/profession-definition/family-contract.js';
 import type {
   NormalizedProfessionContract,
@@ -98,6 +98,7 @@ export function defineProfession<TProfessionState extends object, TSkill extends
     attributeContributions: definition.attributeContributions,
     ...compileAttributePhases(definition.attributeContributions, compiled.modifyAttributes)
   } satisfies Gw2ProfessionCalculations);
+  linkModifierHooks(calculations, compiled);
   const profession: NormalizedProfessionContract<TProfessionState, TSkill> = {
     calculations,
     canSwapWeaponSetsInCombat: definition.canSwapWeaponSetsInCombat ?? true,

@@ -63,17 +63,34 @@ export function* vigorEnduranceIntervals(
     ? [{ start, end, active: true }]
     : boonIntervalsFromWindows(context.vigorWindows(), start, end);
   // Timed profession bonuses split the same windows used by both recovery and affordability forecasts.
-  const boundaries = [...new Set(rateBoundaries.filter((at) => at > start && at < end))].sort((a, b) => a - b);
+  let boundaries: number[] | undefined;
+
+  if (rateBoundaries.length) {
+    for (let index = 0; index < rateBoundaries.length; index += 1) {
+      const boundary = rateBoundaries[index]!;
+
+      if (boundary > start && boundary < end) {
+        boundaries ??= [];
+        boundaries.push(boundary);
+      }
+    }
+
+    if (boundaries && boundaries.length > 1) boundaries = [...new Set(boundaries)].sort((a, b) => a - b);
+  }
+
   let index = 0;
   for (const interval of intervals) {
     let from = interval.start;
-    while (index < boundaries.length && boundaries[index] < interval.end) {
-      const boundary = boundaries[index++];
 
-      if (boundary <= from) continue;
+    if (boundaries) {
+      while (index < boundaries.length && boundaries[index]! < interval.end) {
+        const boundary = boundaries[index++]!;
 
-      yield { start: from, end: boundary, rate: rateAt(interval.active, segmentSample(from, boundary)) };
-      from = boundary;
+        if (boundary <= from) continue;
+
+        yield { start: from, end: boundary, rate: rateAt(interval.active, segmentSample(from, boundary)) };
+        from = boundary;
+      }
     }
 
     yield { start: from, end: interval.end, rate: rateAt(interval.active, segmentSample(from, interval.end)) };
@@ -142,14 +159,23 @@ export function advanceEnduranceIntervals(
   intervals: Iterable<RateInterval>,
   at = Infinity
 ): ResourceClock {
-  let current = { ...state };
+  const current = { ...state };
   for (const interval of intervals) {
     if (interval.start > at) break;
 
     const start = Math.max(current.updatedAt, interval.start);
     const end = Math.min(interval.end, at);
 
-    if (end > start) current = advanceEndurance({ ...current, updatedAt: start }, end, interval.rate);
+    if (end > start) {
+      // Mutate the freshly copied accumulator in place instead of cloning once per interval.
+      const unitsPerSecond = Math.max(0, interval.rate);
+      current.value = cappedResource(
+        current.value + (unitsPerSecond === 0 ? 0 : (end - start) * unitsPerSecond),
+        current.maximum
+      );
+      current.updatedAt = end;
+      current.unitsPerSecond = unitsPerSecond;
+    }
 
     if (interval.end > at) {
       current.unitsPerSecond = Math.max(0, interval.rate);

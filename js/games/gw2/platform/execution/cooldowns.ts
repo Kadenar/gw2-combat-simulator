@@ -35,9 +35,12 @@ type RechargeTimer =
 
 interface AmmoPool {
   readonly skill: Skill;
+  readonly variableRate: boolean;
   charges: number;
   maximum: number;
   recharges: RechargeProgress[];
+  /** Cached detection tick for the front round when recharge rate is constant; null forces recomputation. */
+  frontCompletedAt: number | null;
   lockout?: RechargeTimer;
 }
 
@@ -49,7 +52,11 @@ export function createCooldownController({
   maximumAmmo = (skill) => skill.ammo || 0
 }: CooldownControllerOptions): Readonly<CooldownController> {
   const timers = new Map<SkillId, RechargeTimer>();
+  // Track only timers whose projected deadline depends on live summon Alacrity so refresh skips constant-rate timers.
+  const variableTimers = new Map<SkillId, { skill: Skill; timer: Extract<RechargeTimer, { kind: 'work' }> }>();
   const ammoPools = new Map<SkillId, AmmoPool>();
+  // Maintain distinct ammo pool instances so refresh never allocates a deduplicating Set on every clock advance.
+  const uniqueAmmoPools = new Set<AmmoPool>();
 
   // Only received summon Alacrity can change a running recharge's projected deadline.
   const hasVariableRechargeRate = (skill: Skill): boolean =>
@@ -106,13 +113,22 @@ export function createCooldownController({
   const cloneTimer = (timer: RechargeTimer): RechargeTimer =>
     timer.kind === 'fixed' ? { ...timer } : { ...timer, progress: { ...timer.progress } };
 
+  const setTimer = (id: SkillId, timer: RechargeTimer, skill?: Skill): void => {
+    timers.set(id, timer);
+    const resolvedSkill = skill ?? skillFor(id);
+
+    if (timer.kind === 'work' && resolvedSkill && hasVariableRechargeRate(resolvedSkill))
+      variableTimers.set(id, { skill: resolvedSkill, timer });
+    else variableTimers.delete(id);
+  };
+
   const startRecharge = (skill: Skill, at: number, work?: number, companionId?: string): number => {
     const timer = workTimer(skill, {
       workAnchorAt: at,
       work: Math.max(0, work ?? rechargeDuration(skill, at, companionId) * rate(skill, at, companionId)),
       ...(companionId == null ? {} : { companionId })
     });
-    timers.set(skill.id, timer);
+    setTimer(skill.id, timer, skill);
     return deadline(timer);
   };
 
@@ -121,11 +137,12 @@ export function createCooldownController({
     readyAt: Number.isFinite(readyAt) ? gw2Time(readyAt) : readyAt
   });
   const setReadyAt = (id: SkillId, readyAt: number): void => {
-    timers.set(id, fixedTimer(readyAt));
+    setTimer(id, fixedTimer(readyAt));
   };
 
   const clear = (id: SkillId): void => {
     timers.delete(id);
+    variableTimers.delete(id);
   };
 
   const copy = (sourceId: SkillId, targetId: SkillId): void => {
@@ -133,7 +150,7 @@ export function createCooldownController({
 
     const timer = timers.get(sourceId);
 
-    if (timer) timers.set(targetId, cloneTimer(timer));
+    if (timer) setTimer(targetId, cloneTimer(timer));
     else clear(targetId);
   };
 
@@ -177,26 +194,46 @@ export function createCooldownController({
 
     if (existing) return existing;
 
-    const ammo: AmmoPool = { skill, charges: maximum, maximum, recharges: [] };
+    const ammo: AmmoPool = {
+      skill,
+      variableRate: hasVariableRechargeRate(skill),
+      charges: maximum,
+      maximum,
+      recharges: [],
+      frontCompletedAt: null
+    };
     ammoPools.set(skill.id, ammo);
+    uniqueAmmoPools.add(ammo);
     return ammo;
   };
 
   // The next round starts only after the front completes; reservations may impose a later minimum anchor.
   const settleAmmo = (ammo: AmmoPool, at: number): void => {
     while (ammo.recharges.length) {
-      const completedAt = gw2CooldownReadyAt(project(ammo.skill, ammo.recharges[0]!));
+      let completedAt: number;
+
+      if (!ammo.variableRate && ammo.frontCompletedAt !== null) {
+        completedAt = ammo.frontCompletedAt;
+      } else {
+        completedAt = gw2CooldownReadyAt(project(ammo.skill, ammo.recharges[0]!));
+
+        if (!ammo.variableRate) ammo.frontCompletedAt = completedAt;
+      }
 
       if (completedAt > at) break;
 
       ammo.charges = Math.min(ammo.maximum, ammo.charges + 1);
       ammo.recharges.shift();
+      ammo.frontCompletedAt = null;
       const next = ammo.recharges[0];
 
       if (next) next.workAnchorAt = Math.max(next.workAnchorAt, completedAt);
     }
 
-    if (ammo.charges >= ammo.maximum) ammo.recharges = [];
+    if (ammo.charges >= ammo.maximum) {
+      ammo.recharges = [];
+      ammo.frontCompletedAt = null;
+    }
   };
 
   const refreshPool = (skill: Skill, at: number): AmmoPool | null => {
@@ -216,6 +253,8 @@ export function createCooldownController({
     // A committed cast retains its selected work; direct resource spends calculate work at their own anchor.
     const work = Math.max(0, committedRechargeWork ?? rechargeDuration(skill, at) * rate(skill, at));
     ammo.recharges.push({ workAnchorAt: at, work });
+
+    if (ammo.recharges.length === 1) ammo.frontCompletedAt = null;
   };
 
   // Restore waiting rounds first, preserving the active round's earned work.
@@ -230,6 +269,9 @@ export function createCooldownController({
 
     ammo.charges += restored;
     ammo.recharges.splice(Math.max(0, ammo.recharges.length - restored));
+
+    if (!ammo.recharges.length) ammo.frontCompletedAt = null;
+
     return restored;
   };
 
@@ -252,6 +294,7 @@ export function createCooldownController({
       reducedWork += reduction;
       return { ...progress, workAnchorAt: index === 0 ? at : progress.workAnchorAt, work: work - reduction };
     });
+    ammo.frontCompletedAt = null;
     settleAmmo(ammo, at);
     return reducedWork / rechargeRate;
   };
@@ -360,7 +403,21 @@ export function createCooldownController({
     ammoSkillIds: () => ammoPools.keys(),
     rechargePoolId: (id: SkillId) => ammoPools.get(id)?.skill.id ?? id,
     retireAmmo(id: SkillId) {
+      const removed = ammoPools.get(id);
       ammoPools.delete(id);
+
+      if (removed) {
+        let stillReferenced = false;
+        for (const pool of ammoPools.values()) {
+          if (pool === removed) {
+            stillReferenced = true;
+            break;
+          }
+        }
+
+        if (!stillReferenced) uniqueAmmoPools.delete(removed);
+      }
+
       clear(id);
     },
     linkAmmo(sourceId: SkillId, targetId: SkillId) {
@@ -396,7 +453,10 @@ export function createCooldownController({
       for (let index = 0; index < reserved; index++) ammo.recharges.push({ ...recharge });
 
       // Acceptance precedes future recharge anchors; only the live clock may settle existing rounds.
-      if (reserved) settleAmmo(ammo, clock.time);
+      if (reserved) {
+        ammo.frontCompletedAt = null;
+        settleAmmo(ammo, clock.time);
+      }
 
       return reserved;
     },
@@ -408,6 +468,7 @@ export function createCooldownController({
       ammo.maximum = maximum;
       ammo.charges = charges;
       ammo.recharges = recharges.map((progress) => ({ ...progress }));
+      ammo.frontCompletedAt = null;
     },
     checkpoint(
       at: number,
@@ -476,11 +537,14 @@ export function createCooldownController({
 
       for (const { skillId, readyAt: ready } of deadlines) restoredTimers.set(skillId, fixedTimer(ready));
       const pools = checkpoint.pools.map((snapshot): AmmoPool => {
+        const skill = requireSkill(snapshot.skillId);
         const pool: AmmoPool = {
-          skill: requireSkill(snapshot.skillId),
+          skill,
+          variableRate: hasVariableRechargeRate(skill),
           charges: snapshot.charges,
           maximum: snapshot.maximum,
           recharges: snapshot.recharges.map((progress) => restoreWork(progress, at)),
+          frontCompletedAt: null,
           ...(snapshot.lockout ? { lockout: restoreTimer(snapshot.skillId, snapshot.lockout, at) } : {})
         };
         settleAmmo(pool, at);
@@ -496,9 +560,14 @@ export function createCooldownController({
       }
 
       timers.clear();
-      for (const [id, timer] of restoredTimers) timers.set(id, timer);
+      variableTimers.clear();
+      for (const [id, timer] of restoredTimers) setTimer(id, timer);
       ammoPools.clear();
-      for (const [id, pool] of bindings) ammoPools.set(id, pool);
+      uniqueAmmoPools.clear();
+      for (const [id, pool] of bindings) {
+        ammoPools.set(id, pool);
+        uniqueAmmoPools.add(pool);
+      }
     },
     retireCompanion(companionId: string, at: number) {
       // Freeze remaining pet work at the normal rate before its received-boon history is discarded.
@@ -514,14 +583,9 @@ export function createCooldownController({
     copy,
     refresh(at: number) {
       // Keep completed ordinary work for mechanics, reuse constant-rate caches, and settle each shared pool once.
-      for (const [id, timer] of timers) {
-        const skill = skillFor(id);
+      for (const { skill, timer } of variableTimers.values()) timer.projectedReadyAt = project(skill, timer.progress);
 
-        if (timer.kind === 'work' && skill && hasVariableRechargeRate(skill))
-          timer.projectedReadyAt = project(skill, timer.progress);
-      }
-
-      for (const ammo of new Set(ammoPools.values())) settleAmmo(ammo, at);
+      for (const ammo of uniqueAmmoPools) if (ammo.recharges.length) settleAmmo(ammo, at);
     },
     ensureAmmo(skill: Skill) {
       // Initialization checks capacity without copying observations or projecting recharge deadlines.
@@ -538,7 +602,9 @@ export function createCooldownController({
     ...mechanics,
     resetAll() {
       timers.clear();
+      variableTimers.clear();
       ammoPools.clear();
+      uniqueAmmoPools.clear();
     },
     spendAmmo,
     setAmmoLockout,

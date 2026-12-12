@@ -1,5 +1,5 @@
 /** GW2 rounds runtime timestamps forward to its 40 ms grid; the kernel retains game-neutral precision. */
-import { canonicalInterval, canonicalTime, timeKey } from '#kernel/core/clock.js';
+import { canonicalInterval, timeKey } from '#kernel/core/clock.js';
 import { canonicalEvent, type QueuedEvent } from '#kernel/events/queue.js';
 
 export const GW2_TICK_MS = 40;
@@ -9,7 +9,14 @@ export function gw2Time(seconds: number): number {
   if (seconds === Infinity || seconds === -Infinity) return seconds;
 
   const tick = GW2_TICK_MS * 1000;
-  return canonicalTime((Math.ceil(timeKey(seconds) / tick) * tick) / 1_000_000);
+  // Rounding to integer tick microseconds already produces a canonical microsecond timestamp.
+  const rounded = Math.ceil(timeKey(seconds) / tick) * tick;
+
+  if (!Number.isSafeInteger(rounded)) {
+    throw new RangeError('Timestamp must be finite and representable as safe integer microseconds.');
+  }
+
+  return rounded === 0 ? 0 : rounded / 1_000_000;
 }
 
 /** Recurring intervals must advance at least one GW2 tick. */

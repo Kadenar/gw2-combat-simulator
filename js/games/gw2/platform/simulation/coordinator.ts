@@ -1,5 +1,6 @@
 import { gw2Event, gw2Time } from '#gw2/platform/combat/clock.js';
 import { ACTOR } from '#gw2/platform/constants.js';
+import type { MutablePacket } from '#gw2/platform/events/events.js';
 import type { PacketIdentity } from '#gw2/platform/events/identity.js';
 import type { Gw2ResolverEvent } from '#gw2/platform/events/resolver-event.js';
 import type { RuntimeDriverContext } from '#gw2/platform/execution/driver-contract.js';
@@ -20,7 +21,9 @@ import { observationEndTime } from '#kernel/execution/observation.js';
 import type { WorkOwner } from '#kernel/execution/scheduling.js';
 
 /** Condition pulses are scheduled for every active stack at once, so they carry no causal identity. */
-const SHARED_PULSE_TYPES = new Set(['condition_tick', 'condition_buffer']);
+function isSharedPulseType(type: string): boolean {
+  return type === 'condition_tick' || type === 'condition_buffer';
+}
 
 /** The coordinator is the sole clock authority and retains causal scope on the same stable event heap. */
 export function createExecutionCoordinator<T extends object>(getRuntime: () => Gw2Runtime<T>) {
@@ -85,7 +88,7 @@ export function createExecutionCoordinator<T extends object>(getRuntime: () => G
     const cause = currentCause;
     const causeOrder = cause?.eventOrder;
 
-    if (!cause || causeOrder == null || SHARED_PULSE_TYPES.has(event.type)) return undefined;
+    if (!cause || causeOrder == null || isSharedPulseType(event.type)) return undefined;
 
     // Summons own their scheduled attack loops; only direct reactions (a pet hit's bleed) record a cause.
     if (causeIsScheduled && event.actorType === ACTOR.SUMMON) return undefined;
@@ -109,7 +112,7 @@ export function createExecutionCoordinator<T extends object>(getRuntime: () => G
    * Gives engine-owned pulse output an identity and parent consistent with service-submitted effects.
    */
   function identify<E extends PacketIdentity>(event: E): E {
-    if (event.eventOrder != null || SHARED_PULSE_TYPES.has(event.type)) return event;
+    if (event.eventOrder != null || isSharedPulseType(event.type)) return event;
 
     return allocateIdentity(event);
   }
@@ -118,12 +121,23 @@ export function createExecutionCoordinator<T extends object>(getRuntime: () => G
   function allocateIdentity<E extends PacketIdentity>(event: E): E {
     const order = ++eventOrder;
     const parent = event.parentEventOrder ?? reactionParent(event);
-    return {
-      ...event,
-      eventOrder: order,
-      causalOrder: event.causalOrder ?? queue.currentCausalOrder ?? order,
-      ...(parent == null ? {} : { parentEventOrder: parent })
-    };
+    const causalOrder = event.causalOrder ?? queue.currentCausalOrder ?? order;
+    return parent == null
+      ? { ...event, eventOrder: order, causalOrder }
+      : { ...event, eventOrder: order, causalOrder, parentEventOrder: parent };
+  }
+
+  /** Assign identity directly onto an already-detached packet to avoid copying every emitted event twice. */
+  function assignIdentity<E extends PacketIdentity>(event: E): E {
+    const order = ++eventOrder;
+    const parent = event.parentEventOrder ?? reactionParent(event);
+    const mutable: MutablePacket<PacketIdentity> = event;
+    mutable.eventOrder = order;
+    mutable.causalOrder = event.causalOrder ?? queue.currentCausalOrder ?? order;
+
+    if (parent != null) mutable.parentEventOrder = parent;
+
+    return event;
   }
 
   /** Runs an event's handlers, reactions, or scheduled work with it as the cause of anything they create. */
@@ -186,8 +200,7 @@ export function createExecutionCoordinator<T extends object>(getRuntime: () => G
     const summonOwners = new Set(executed.flatMap((event) => (event.summonOwner == null ? [] : [event.summonOwner])));
     return queue.pending().flatMap((event) => {
       if (!isRuntimeWork(event)) {
-        if (event.actorType === ACTOR.SUMMON || event.summonOwner != null || SHARED_PULSE_TYPES.has(event.type))
-          return [];
+        if (event.actorType === ACTOR.SUMMON || event.summonOwner != null || isSharedPulseType(event.type)) return [];
 
         return [{ at: event.at, cause: event }];
       }
@@ -328,6 +341,7 @@ export function createExecutionCoordinator<T extends object>(getRuntime: () => G
     packets,
     identify,
     allocateIdentity,
+    assignIdentity,
     reactionParent,
     withCause,
     currentCause: () => currentCause,

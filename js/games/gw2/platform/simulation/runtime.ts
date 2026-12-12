@@ -259,13 +259,15 @@ export function runRuntime<T extends object>(
   const effects = createEffectEmissionService({
     // Sustained reports need lineage; ordinary score coverage uses only resolved boon durations.
     collectBoonLineage: boonReport !== null,
+    dropUnobservedAnnouncements: output === 'score',
     // The retained action supplies one anchor for start, completion, and delayed cast grants.
     castStartedAt: (activationId) => coordinator.castAction(activationId)?.at,
     expansionBudget,
     now: () => runtime.time,
     registerReaction: (profile, effect) => effectReactions.register(profile, effect),
     submit: (event, delivery) => deliveryOwner.submitEffect(event, delivery),
-    announce: (request) => deliveryOwner.announceEffect(request)
+    announce: (request) => deliveryOwner.announceEffect(request),
+    validateUnobservedAnnouncement: (request) => deliveryOwner.validateUnobservedAnnouncement(request)
   });
 
   // Reporting observers are composed here; resolution never constructs result services.
@@ -442,6 +444,7 @@ export function runRuntime<T extends object>(
     withCause,
     eventOrder: coordinator.eventOrder,
     allocateIdentity: coordinator.allocateIdentity,
+    assignIdentity: coordinator.assignIdentity,
     observePacket: casts.observePacket,
     weaponSwap: producers.weaponSwap
   });

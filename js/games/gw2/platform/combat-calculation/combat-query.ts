@@ -15,7 +15,12 @@ import {
   gw2ConditionDurationMultiplier
 } from '#gw2/platform/combat/formulas.js';
 import type { LiveEffectQueries } from '#gw2/platform/combat/live-effects.js';
-import type { Gw2DamageInputs, Gw2ModifierContext, Gw2ModifierContribution } from '#gw2/platform/combat/modifiers.js';
+import {
+  specializeModifierHooks,
+  type Gw2DamageInputs,
+  type Gw2ModifierContext,
+  type Gw2ModifierContribution
+} from '#gw2/platform/combat/modifiers.js';
 import { appliedEffectStacks } from '#gw2/platform/combat/query/effect-stacks.js';
 import {
   conditionOwnerEvent,
@@ -63,18 +68,6 @@ interface CreateGw2CombatQueryOptions {
   readonly hasRotationBuffs?: boolean;
   /** Isolated stat previews may vary health; simulation configs cannot supply this query-only input. */
   readonly attributePreviewPlayerHealthFraction?: number;
-}
-
-interface ModifierContextOptions {
-  readonly event?: SimulationEvent | null;
-  readonly condition?: string | null;
-  readonly runtime?: Gw2QueryRuntime | null;
-  readonly damageInputs?: Gw2DamageInputs;
-  readonly criticalChanceContributors?: Gw2CriticalChanceContributor[];
-  readonly damageContributors?: Gw2ModifierContribution[];
-  readonly durationContributors?: Gw2ModifierContribution[];
-  readonly criticalDamageContributors?: Gw2ModifierContribution[];
-  readonly conditionSample?: Gw2ConditionSample;
 }
 
 /** Records a query-owned multiplier; neutral factors are omitted so previews list only active effects. */
@@ -158,6 +151,20 @@ export function createGw2CombatQuery({
   const activeProfession = profession;
   // Snapshot the canonical build selection so later edits cannot change an existing query's trait membership.
   const traits = normalizeSelectedTraitIds(config.selectedTraitIds);
+  // Specialize compiled modifier rules once for this query's fixed trait set to skip unselected traits on hot ticks.
+  const specializedModifiers = specializeModifierHooks(activeProfession.calculations, traits);
+  const modifyCriticalChance =
+    specializedModifiers?.modifyCriticalChance ?? activeProfession.calculations.modifyCriticalChance;
+  const modifyCriticalDamage =
+    specializedModifiers?.modifyCriticalDamage ?? activeProfession.calculations.modifyCriticalDamage;
+  const modifyStrikeDamage =
+    specializedModifiers?.modifyStrikeDamage ?? activeProfession.calculations.modifyStrikeDamage;
+  const modifyConditionDamage =
+    specializedModifiers?.modifyConditionDamage ?? activeProfession.calculations.modifyConditionDamage;
+  const modifyConditionDuration =
+    specializedModifiers?.modifyConditionDuration ?? activeProfession.calculations.modifyConditionDuration;
+  const modifyConditionBaseDuration =
+    specializedModifiers?.modifyConditionBaseDuration ?? activeProfession.calculations.modifyConditionBaseDuration;
   const configuredTargetConditionStacks = createPermanentTargetConditionStacks(config);
   const timeline = createGw2TimelineIndex({
     config,
@@ -170,6 +177,10 @@ export function createGw2CombatQuery({
     config,
     relic: createRelicTimelineQueries(config.relic, resolvedTimelineEvents ?? events)
   });
+  const playerRecipient = Object.freeze({ actor: ACTOR.PLAYER });
+  // Reuse one relic wrapper per live relic owner instead of allocating `{ config, relic }` on every statsAt query.
+  let cachedRuntimeRelic: Gw2RelicQueryOwner | undefined;
+  let cachedRelicContext: { readonly config: Gw2Config; readonly relic: Gw2RelicQueryOwner } | undefined;
   const recordedRelicBuffs = { queries: timeline.playerBuffs };
   // `query` is assigned after `completedQuery` is constructed. Hook handlers
   // that reference `query` are only called during scheduling/resolution (after
@@ -233,6 +244,20 @@ export function createGw2CombatQuery({
     return null;
   };
 
+  // Companion reads go through the shared owner: a retired companion has no live store, so a query before its
+  // retirement must replay its accepted grants from the timeline instead of reading zero.
+  const companionStacksAt = (
+    kind: string,
+    time: number,
+    maximum: number,
+    runtime: Gw2QueryRuntime | null | undefined,
+    event: SimulationEvent | null | undefined
+  ): number =>
+    appliedEffectStacks({ runtime, timeline, time }, kind, maximum, {
+      actor: 'companion',
+      companionId: summonCompanionId(event)
+    });
+
   // Might stays capped at 25; isolated companions read only grants addressed to their own incarnation.
   const mightStacksAt = (
     time: number,
@@ -246,17 +271,15 @@ export function createGw2CombatQuery({
     // they only receive boons explicitly targeted at summons via the runtime.
     const configured = isolatedSummon ? 0 : Number(config.boons?.[kind] || 0);
 
-    if (isolatedSummon) {
-      return appliedEffectStacks({ runtime, timeline, time }, kind, maximum, {
-        actor: 'companion',
-        companionId: summonCompanionId(event)
-      });
-    }
+    if (isolatedSummon) return companionStacksAt(kind, time, maximum, runtime, event);
 
     // Nonnegative dynamic grants cannot change an already-capped permanent assumption.
     if (configured >= maximum) return maximum;
 
-    const dynamic = appliedEffectStacks({ runtime, timeline, time }, kind, maximum, { actor: ACTOR.PLAYER }, 1);
+    const queries = runtime?.liveEffects?.queries;
+    const dynamic = queries
+      ? queries.stacks(kind, time, maximum, playerRecipient)
+      : appliedEffectStacks({ runtime, timeline, time }, kind, maximum, playerRecipient, 1);
     return clamp(configured + dynamic, 0, maximum);
   };
 
@@ -272,16 +295,17 @@ export function createGw2CombatQuery({
       isGw2IllusionEvent(event) ||
       (isBoonIsolatedSummonEvent(event) &&
         (event?.summonUsesOwnBoons === true || event?.summonInheritsCriticalAttributes !== true))
-    ) {
-      return (
-        appliedEffectStacks({ runtime, timeline, time }, BOON.FURY, 1, {
-          actor: 'companion',
-          companionId: summonCompanionId(event)
-        }) > 0
-      );
-    }
+    )
+      return companionStacksAt(BOON.FURY, time, 1, runtime, event) > 0;
 
-    return Boolean(config.boons?.fury) || appliedEffectStacks({ runtime, timeline, time }, BOON.FURY, 1) > 0;
+    if (config.boons?.fury) return true;
+
+    const queries = runtime?.liveEffects?.queries;
+    return (
+      (queries
+        ? queries.stacks(BOON.FURY, time, 1, playerRecipient)
+        : appliedEffectStacks({ runtime, timeline, time }, BOON.FURY, 1)) > 0
+    );
   };
 
   /**
@@ -294,10 +318,7 @@ export function createGw2CombatQuery({
   ): number => {
     if (event?.summonIgnoresBoons === true) return 0;
 
-    return appliedEffectStacks({ runtime, timeline, time }, BOON.MIGHT, 25, {
-      actor: 'companion',
-      companionId: summonCompanionId(event)
-    });
+    return companionStacksAt(BOON.MIGHT, time, 25, runtime, event);
   };
 
   // Reuse normalized assumptions while the canonical target owner caps their combined live intensity.
@@ -320,17 +341,15 @@ export function createGw2CombatQuery({
 
   const modifierContext = (
     time: number,
-    {
-      event = null,
-      condition = null,
-      runtime = null,
-      damageInputs,
-      conditionSample,
-      criticalChanceContributors,
-      damageContributors,
-      durationContributors,
-      criticalDamageContributors
-    }: ModifierContextOptions = {}
+    event: SimulationEvent | null = null,
+    condition: string | null = null,
+    runtime: Gw2QueryRuntime | null = null,
+    damageInputs?: Gw2DamageInputs,
+    conditionSample?: Gw2ConditionSample,
+    criticalChanceContributors?: Gw2CriticalChanceContributor[],
+    damageContributors?: Gw2ModifierContribution[],
+    durationContributors?: Gw2ModifierContribution[],
+    criticalDamageContributors?: Gw2ModifierContribution[]
   ): Gw2ModifierContext => {
     const weaponSet = attributeWeaponSetAt(time, event, runtime);
     // Project only the profession query view; equipment queries and the live runtime retain the destination set.
@@ -367,19 +386,19 @@ export function createGw2CombatQuery({
     if (event?.type === 'condition') event = conditionOwnerEvent(event);
 
     const activeWeaponSet = attributeWeaponSetAt(time, event, runtime);
-    const input = modifierContext(time, { event, runtime });
+    const context = modifierContext(time, event, null, runtime) as {
+      -readonly [Key in keyof Gw2ModifierContext]: Gw2ModifierContext[Key];
+    };
     // Shared grants join profession declarations so fixed actor projections can replace their bonuses.
-    const professionContributions = activeProfession.calculations.attributeContributions?.(input) ?? [];
+    const professionContributions = activeProfession.calculations.attributeContributions?.(context) ?? [];
     const contributions = hasRotationBuffs
       ? [
           ...professionContributions,
           ...rotationBuffContributions(runtime ? runtime.liveEffects?.queries : recordedRelicBuffs.queries, time)
         ]
       : professionContributions;
-    const context = {
-      ...input,
-      attributeContributions: contributions
-    };
+    // Populate the fresh context directly instead of allocating a second 20-field spread copy per sample.
+    context.attributeContributions = contributions;
     const mightStats = applyMightAttributes(
       staticAttributesAt(activeWeaponSet),
       mightStacksAt(time, runtime, event),
@@ -389,7 +408,17 @@ export function createGw2CombatQuery({
     // Time-varying relic Condition Damage (e.g. Relic of Thorns +30/stack) folds
     // into the sampled attribute so every downstream condition tick scales with it.
     // Query runtimes supply live relic state; the combat query owns the configuration that attribute rules require.
-    const relicContext = runtime?.relic ? { config, relic: runtime.relic } : historicalRelicContext;
+    let relicContext = historicalRelicContext;
+
+    if (runtime?.relic) {
+      if (cachedRuntimeRelic !== runtime.relic) {
+        cachedRuntimeRelic = runtime.relic;
+        cachedRelicContext = { config, relic: runtime.relic };
+      }
+
+      relicContext = cachedRelicContext!;
+    }
+
     const relicConditionDamage = relicConditionDamageBonus(relicContext, time);
     // Concentration belongs to sampled attributes so player and companion boons share the same earned bonus.
     const relicConcentration = relicConcentrationBonus(relicContext, time);
@@ -438,7 +467,7 @@ export function createGw2CombatQuery({
         const baseChance = Number(event.summonCriticalChance ?? 0.05) + summonFuryBonus + professionBonus;
         const chance =
           event.summonUsesProfessionModifiers === true
-            ? activeProfession.calculations.modifyCriticalChance(modifierContext(time, { event, runtime }), baseChance)
+            ? modifyCriticalChance(modifierContext(time, event, null, runtime), baseChance)
             : baseChance;
         return {
           furyActive,
@@ -484,12 +513,8 @@ export function createGw2CombatQuery({
 
       const professionContributors: Gw2CriticalChanceContributor[] | undefined = contributors ? [] : undefined;
       const beforeProfession = chance;
-      chance = activeProfession.calculations.modifyCriticalChance(
-        modifierContext(time, {
-          event,
-          runtime,
-          criticalChanceContributors: professionContributors
-        }),
+      chance = modifyCriticalChance(
+        modifierContext(time, event, null, runtime, undefined, undefined, professionContributors),
         chance
       );
 
@@ -517,8 +542,19 @@ export function createGw2CombatQuery({
         bucket: 'additive',
         value: damage - BASE_CRITICAL_DAMAGE_MULTIPLIER
       });
-      damage = activeProfession.calculations.modifyCriticalDamage(
-        modifierContext(time, { event, runtime, criticalDamageContributors: damageContributors }),
+      damage = modifyCriticalDamage(
+        modifierContext(
+          time,
+          event,
+          null,
+          runtime,
+          undefined,
+          undefined,
+          undefined,
+          undefined,
+          undefined,
+          damageContributors
+        ),
         damage
       );
       const severanceCritical = severanceCriticalContribution(runtime, time);
@@ -571,7 +607,7 @@ export function createGw2CombatQuery({
       const relicContext = runtime?.relic ? runtime : historicalRelicContext;
       const usesEquipment = event.summonUsesEquipmentModifiers !== false;
       const relicBonus = usesEquipment ? relicOutgoingDamageBonus(relicContext, time) : 0;
-      const modifier = activeProfession.calculations.modifyStrikeDamage;
+      const modifier = modifyStrikeDamage;
       const vulnerability = 1 + vulnerabilityStacksAt(time, runtime) / 100;
 
       let total: number;
@@ -581,7 +617,7 @@ export function createGw2CombatQuery({
         const base = vulnerability * Number(event.summonStrikeMultiplier ?? 1) * (1 + relicBonus);
         total =
           event.summonUsesProfessionModifiers === true
-            ? modifier(modifierContext(time, { event, runtime, damageContributors: contributors }), base)
+            ? modifier(modifierContext(time, event, null, runtime, undefined, undefined, undefined, contributors), base)
             : base;
 
         if (contributors) traceFactor(contributors, 'target.vulnerability', CONDITION.VULNERABILITY, vulnerability);
@@ -604,12 +640,16 @@ export function createGw2CombatQuery({
           playerMultiplier *
           (config.modifiers?.strike || 1);
         total = modifier(
-          modifierContext(time, {
+          modifierContext(
+            time,
             event,
+            null,
             runtime,
-            damageInputs: { strikeSigilBonus: sigilBonus, equipmentBonus: relicBonus },
-            damageContributors: contributors
-          }),
+            { strikeSigilBonus: sigilBonus, equipmentBonus: relicBonus },
+            undefined,
+            undefined,
+            contributors
+          ),
           base
         );
 
@@ -665,24 +705,38 @@ export function createGw2CombatQuery({
       event = conditionOwnerEvent(event);
       const relicContext = runtime?.relic ? runtime : historicalRelicContext;
       const usesEquipmentModifiers = event?.summonUsesEquipmentModifiers !== false;
-      const relicBonus = usesEquipmentModifiers ? relicOutgoingDamageBonus(relicContext, time) : 0;
+      // Reuse the pass's relic bonus when buffering multiple stacks at the same timestamp.
+      let relicBonus = 0;
+
+      if (usesEquipmentModifiers) {
+        if (sample) {
+          relicBonus =
+            sample.relicOutgoingDamageBonus ??
+            (sample.relicOutgoingDamageBonus = relicOutgoingDamageBonus(relicContext, time));
+        } else {
+          relicBonus = relicOutgoingDamageBonus(relicContext, time);
+        }
+      }
+
       const sigils = activeSigilSetAt(time, runtime);
       // Ordinary summon conditions use their player's bonuses; independent pet/mech owners never inherit Bursting.
       const usesSigil = usesEquipmentModifiers && !isIndependentConditionOwner(event);
       const sigilBonus = usesSigil ? (sigils.conditionAdd ?? 0) : 0;
-      const modifier = activeProfession.calculations.modifyConditionDamage;
+      const modifier = modifyConditionDamage;
       const vulnerability = 1 + (sample?.vulnerabilityStacks ?? vulnerabilityStacksAt(time, runtime)) / 100;
       // Equipment enters the canonical evaluator's additive bucket, separate from target and configured factors.
       const base = vulnerability * playerMultiplier * (config.modifiers?.condition || 1);
       const total = modifier(
-        modifierContext(time, {
+        modifierContext(
+          time,
           event,
-          condition: name,
+          name,
           runtime,
-          conditionSample: sample,
-          damageInputs: { conditionSigilBonus: sigilBonus, equipmentBonus: relicBonus },
-          damageContributors: contributors
-        }),
+          { conditionSigilBonus: sigilBonus, equipmentBonus: relicBonus },
+          sample,
+          undefined,
+          contributors
+        ),
         base
       );
 
@@ -722,13 +776,8 @@ export function createGw2CombatQuery({
         traceBonus(contributors, 'equipment.relic', 'Relic', relicBonus);
       }
 
-      const modified = activeProfession.calculations.modifyConditionDuration(
-        modifierContext(time, {
-          event,
-          condition: name,
-          runtime,
-          durationContributors: contributors
-        }),
+      const modified = modifyConditionDuration(
+        modifierContext(time, event, name, runtime, undefined, undefined, undefined, undefined, contributors),
         base
       );
       // Clamped to [1, 2]: condition duration never drops below baseline and
@@ -749,17 +798,7 @@ export function createGw2CombatQuery({
       runtime: Gw2QueryRuntime | null = null
     ) {
       event = conditionOwnerEvent(event);
-      return Math.max(
-        0,
-        activeProfession.calculations.modifyConditionBaseDuration(
-          modifierContext(time, {
-            event,
-            condition: name,
-            runtime
-          }),
-          1
-        ) || 0
-      );
+      return Math.max(0, modifyConditionBaseDuration(modifierContext(time, event, name, runtime), 1) || 0);
     },
     targetConditionStacks: targetConditionStacksAt,
     targetHasCondition(condition: string, time: number, runtime: Gw2QueryRuntime | null = null) {
@@ -793,6 +832,7 @@ export interface Gw2CriticalResult {
 export interface Gw2ConditionSample {
   readonly vulnerabilityStacks: number;
   readonly modifierValues: Map<object, number | null>;
+  relicOutgoingDamageBonus?: number;
 }
 
 export interface Gw2CombatQuery {

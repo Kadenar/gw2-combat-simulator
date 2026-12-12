@@ -30,10 +30,13 @@ interface RecipientStores {
   buffs: EffectStore;
 }
 const empty: Applications = Object.freeze([]);
+const PLAYER_RECIPIENT: EffectRecipient = Object.freeze({ actor: ACTOR.PLAYER });
 
 export function createLiveEffects(config: Gw2Config = {}) {
   const boons: EffectStore = new Map();
   const buffs: EffectStore = new Map();
+  // Reuse the player store pair across queries instead of allocating { boons, buffs } per lookup.
+  const playerStores: RecipientStores = { boons, buffs };
   const companions = new Map<string, RecipientStores>();
   const retired = new Map<string, number>();
   const effectObservations = new Map<string, BuffObservation>();
@@ -54,11 +57,14 @@ export function createLiveEffects(config: Gw2Config = {}) {
   };
 
   const storesFor = (recipient?: EffectRecipient): RecipientStores | undefined =>
-    recipient?.actor === 'companion' ? companions.get(recipient.companionId ?? '') : { boons, buffs };
+    recipient?.actor === 'companion' ? companions.get(recipient.companionId ?? '') : playerStores;
   const recipients = (event: SimulationEvent): ResolvedEffectAudience => {
     const audience = isStandardBoon((event.kind ?? '').toLowerCase())
       ? gw2BoonApplicationRecipients(config, event)
       : gw2BuffApplicationRecipients(config, event);
+
+    if (!retired.size || !audience.companionIds.length) return audience;
+
     const companionIds = audience.companionIds.filter((id) => event.at < (retired.get(id) ?? Infinity));
     // Grant acceptance clones the complete packet, including this selected audience, once.
     return companionIds.length === audience.companionIds.length
@@ -127,13 +133,16 @@ export function createLiveEffects(config: Gw2Config = {}) {
       const applications = (isStandardBoon(kind) ? boons : buffs).get(kind) ?? empty;
       return observeGenericBuff(effectObservations, kind, applications, at, policy, playerOnly);
     },
-    stacks(kind: string, at: number, maximum: number, recipient: EffectRecipient = { actor: ACTOR.PLAYER }): number {
+    stacks(kind: string, at: number, maximum: number, recipient: EffectRecipient = PLAYER_RECIPIENT): number {
       const companionId = recipient.actor === 'companion' ? recipient.companionId : undefined;
 
       if (companionId && at >= (retired.get(companionId) ?? Infinity)) return 0;
 
       const stores = storesFor(recipient);
-      const applications = (isStandardBoon(kind) ? stores?.boons : stores?.buffs)?.get(kind) ?? empty;
+      const applications = (isStandardBoon(kind) ? stores?.boons : stores?.buffs)?.get(kind);
+
+      if (!applications?.length) return 0;
+
       return buffApplicationStacks(applications, kind, at, maximum, {
         audience: recipient.actor === ACTOR.PLAYER ? RECIPIENT.SELF : RECIPIENT.SUMMONS,
         companionId,
@@ -151,15 +160,19 @@ export function createLiveEffects(config: Gw2Config = {}) {
       return liveBoonSnapshot(storesFor(recipient)?.boons.get(kind) ?? empty, config, kind, at, recipient);
     },
     /** Executed duration only, without configured boon assumptions; repeated reads share the private replay cursor. */
-    boonDuration(kind: string, at: number, recipient: EffectRecipient = { actor: ACTOR.PLAYER }): number {
+    boonDuration(kind: string, at: number, recipient: EffectRecipient = PLAYER_RECIPIENT): number {
       if (!isDurationStackingBoon(kind)) return 0;
 
       const companionId = recipient.actor === 'companion' ? recipient.companionId : undefined;
 
       if (companionId && at >= (retired.get(companionId) ?? Infinity)) return 0;
 
+      const applications = storesFor(recipient)?.boons.get(kind);
+
+      if (!applications?.length) return 0;
+
       return orderedDurationBoonState(
-        storesFor(recipient)?.boons.get(kind) ?? empty,
+        applications,
         kind,
         at,
         recipient.actor === ACTOR.PLAYER ? RECIPIENT.SELF : RECIPIENT.SUMMONS,
@@ -197,7 +210,14 @@ export function createLiveEffects(config: Gw2Config = {}) {
     },
     /** Accounting observes accepted recipients before the stores change; reactions run after the grant returns. */
     grant(event: SimulationEvent, observeAccepted?: (audience: ResolvedEffectAudience) => void): void {
-      const accepted = cloneData({ ...event, resolvedAudience: recipients(event) });
+      // Clone the packet once, then attach the resolved audience instead of spreading before cloning.
+      const accepted = cloneData(event) as SimulationEvent & { resolvedAudience: ResolvedEffectAudience };
+      // Every grant passes recipient selection so a pre-resolved audience still drops retired companions. An
+      // unchanged pre-resolved audience was already detached with the packet above.
+      const audience = recipients(event);
+
+      if (audience !== event.resolvedAudience) accepted.resolvedAudience = audience;
+
       observeAccepted?.(accepted.resolvedAudience);
       const category = isStandardBoon((event.kind ?? '').toLowerCase()) ? 'boons' : 'buffs';
       recordBuffApplication(category === 'boons' ? boons : buffs, accepted);

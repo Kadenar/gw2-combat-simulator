@@ -39,7 +39,13 @@ export function createEnduranceController<TContext>({
     const state = policy.state(context());
     const maximum = resourceAmount(policy.maximum(context()));
 
-    if (![state.value, state.maximum, state.updatedAt, state.unitsPerSecond].every(Number.isFinite) || maximum === 0)
+    if (
+      !Number.isFinite(state.value) ||
+      !Number.isFinite(state.maximum) ||
+      !Number.isFinite(state.updatedAt) ||
+      !Number.isFinite(state.unitsPerSecond) ||
+      maximum === 0
+    )
       throw new TypeError('Invalid endurance pool.');
 
     return { state, maximum };

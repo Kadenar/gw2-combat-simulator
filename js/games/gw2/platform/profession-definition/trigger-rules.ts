@@ -1,4 +1,4 @@
-import { hasTrait } from '#gw2/platform/builds/selected-traits.js';
+import { hasTrait, isNormalizedTraitSet } from '#gw2/platform/builds/selected-traits.js';
 import { ACTOR } from '#gw2/platform/constants.js';
 import { sideEffectAmount } from '#gw2/platform/effects/action-dispatch.js';
 import { type ResourceGrantAmount } from '#gw2/platform/effects/actions.js';
@@ -210,10 +210,31 @@ export function compileRechargeRules<T extends object, TSkill extends Skill = Sk
   rules: readonly RechargeRule<T, TSkill>[]
 ): (runtime: MechanicQueryContext<T, TSkill>, skill: TSkill, work: number) => number {
   const ordered = [...rules].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+  const byTraits = new WeakMap<ReadonlySet<SkillId>, readonly RechargeRule<T, TSkill>[]>();
   return (runtime, skill, work) => {
-    for (const rule of ordered)
-      if ((rule.trait == null || hasTrait(runtime, rule.trait)) && rule.when(runtime, skill))
+    const traits = (runtime as { readonly traits?: unknown }).traits;
+    let active: readonly RechargeRule<T, TSkill>[];
+
+    if (isNormalizedTraitSet(traits)) {
+      let cached = byTraits.get(traits);
+
+      if (!cached) {
+        cached = ordered.filter((rule) => rule.trait == null || hasTrait(traits, rule.trait));
+        byTraits.set(traits, cached);
+      }
+
+      active = cached;
+    } else {
+      active = ordered;
+    }
+
+    for (let index = 0; index < active.length; index += 1) {
+      const rule = active[index]!;
+
+      if ((active !== ordered || rule.trait == null || hasTrait(runtime, rule.trait)) && rule.when(runtime, skill))
         work *= sideEffectAmount(runtime, rule.multiplier, skill);
+    }
+
     return work;
   };
 }
@@ -314,18 +335,42 @@ export function compileProfessionRules<T extends object, TSkill extends Skill = 
   // Stable sorting stays within this module; each contributed stage has one dispatcher before its imperative owner.
   for (const listeners of byStage.values()) listeners.sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
 
+  /** Filter static trigger lists once per immutable simulation trait set to skip unselected traits on hot stages. */
+  const activeListenersFor = (
+    listeners: readonly LooseTrigger[],
+    cache: WeakMap<ReadonlySet<SkillId>, readonly LooseTrigger[]>,
+    runtime: object
+  ): { readonly list: readonly LooseTrigger[]; readonly prefiltered: boolean } => {
+    const traits = (runtime as { readonly traits?: unknown }).traits;
+
+    if (!isNormalizedTraitSet(traits)) return { list: listeners, prefiltered: false };
+
+    let cached = cache.get(traits);
+
+    if (!cached) {
+      cached = listeners.filter((rule) => rule.requiresSelection === false || hasTrait(traits, rule.trait));
+      cache.set(traits, cached);
+    }
+
+    return { list: cached, prefiltered: true };
+  };
+
   for (const [stage, key] of Object.entries(CAST_HOOKS)) {
     const listeners = byStage.get(stage);
 
     if (!listeners?.length) continue;
 
     const imperative = hooks[key];
+    const cache = new WeakMap<ReadonlySet<SkillId>, readonly LooseTrigger[]>();
     compiled[key] = (runtime, cast) => {
       // The runtime dispatches commit hooks only for successful casts, including shortened animations.
       const context = runtime as unknown as MechanicContext;
-      for (const rule of listeners) {
+      const { list, prefiltered } = activeListenersFor(listeners, cache, runtime);
+      for (let index = 0; index < list.length; index += 1) {
+        const rule = list[index]!;
+
         if (
-          selected(runtime, rule) &&
+          (prefiltered || selected(runtime, rule)) &&
           (rule.when?.(runtime.queries as never, cast as never) ?? true) &&
           admitCooldown(context, rule)
         ) {
@@ -355,6 +400,7 @@ export function compileProfessionRules<T extends object, TSkill extends Skill = 
     if (!listeners?.length) return;
 
     const imperative = hooks.reactions?.[stage];
+    const cache = new WeakMap<ReadonlySet<SkillId>, readonly LooseTrigger[]>();
     compiled.reactions = {
       ...compiled.reactions,
       [stage]: (
@@ -363,10 +409,13 @@ export function compileProfessionRules<T extends object, TSkill extends Skill = 
         details: Gw2ResolverStageDetails[Stage]
       ) => {
         const context = runtime as unknown as MechanicContext;
-        for (const rule of listeners) {
+        const { list, prefiltered } = activeListenersFor(listeners, cache, runtime);
+        for (let index = 0; index < list.length; index += 1) {
+          const rule = list[index]!;
+
           // Hit predicates consume the resolved outcome, never a prediction from the packet.
           if (
-            selected(runtime, rule) &&
+            (prefiltered || selected(runtime, rule)) &&
             (rule.when?.(runtime.queries as never, event as never, details as never) ?? true) &&
             admitCooldown(context, rule)
           ) {

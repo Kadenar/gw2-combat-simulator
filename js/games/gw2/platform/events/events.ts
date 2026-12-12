@@ -2,6 +2,7 @@
 import type { Gw2ModifierContribution } from '#gw2/platform/combat/modifiers.js';
 import type { OwnedComboDescriptor } from '#gw2/platform/combos/types.js';
 import {
+  ACTOR,
   ACTOR_TYPES,
   RECIPIENT,
   type EffectRecipientScope,
@@ -71,9 +72,12 @@ export function assertSimulationEvent(candidate: unknown): SimulationEvent {
       event.type !== 'condition' ||
       !formula ||
       typeof formula !== 'object' ||
-      !['base', 'scaling'].every(
-        (key) => typeof formula[key] === 'number' && Number.isFinite(formula[key]) && formula[key] >= 0
-      )
+      typeof formula.base !== 'number' ||
+      !Number.isFinite(formula.base) ||
+      formula.base < 0 ||
+      typeof formula.scaling !== 'number' ||
+      !Number.isFinite(formula.scaling) ||
+      formula.scaling < 0
     )
       throw new TypeError(
         'Condition damage formula requires non-negative finite base and scaling values on a condition event.'
@@ -81,31 +85,37 @@ export function assertSimulationEvent(candidate: unknown): SimulationEvent {
   }
 
   // Procedural emissions use the same profile registry as authored strikes.
-  if (event.weaponStrengthProfileId !== undefined) weaponStrengthProfile(event.weaponStrengthProfileId);
+  if (event.weaponStrengthProfileId !== undefined) {
+    if (typeof event.weaponStrengthProfileId !== 'string' || !event.weaponStrengthProfileId) {
+      throw new Error('Event weaponStrengthProfileId must be a non-empty string.');
+    }
 
-  if (typeof event.type !== 'string' || !event.type) {
+    weaponStrengthProfile(event.weaponStrengthProfileId);
+  }
+
+  const type = event.type;
+
+  if (typeof type !== 'string' || !type) {
     throw new Error('Event type is required.');
   }
 
-  if (!COMMON_EVENT_TYPE_SET.has(event.type) && !event.type.includes('.')) {
-    throw new Error(`Unsupported simulation event type: ${event.type}.`);
+  if (
+    type !== 'damage' &&
+    type !== 'buff' &&
+    type !== 'condition' &&
+    type !== 'action' &&
+    !COMMON_EVENT_TYPE_SET.has(type) &&
+    !type.includes('.')
+  ) {
+    throw new Error(`Unsupported simulation event type: ${type}.`);
   }
 
   if (!isFiniteNumber(event.at) || event.at < 0) {
     throw new Error('Event at must be a non-negative finite number.');
   }
 
-  timeKey(event.at);
-
-  // Extension commands carry finite seconds and one supported recipient scope across the phase boundary.
-  if (
-    event.type === 'boon_extension' &&
-    (!isFiniteNumber(event.duration) ||
-      event.duration < 0 ||
-      (event.extensionAudience !== undefined && ![RECIPIENT.SELF, 'all'].includes(String(event.extensionAudience))))
-  ) {
-    throw new TypeError('Boon extensions require a finite non-negative duration and self/all audience.');
-  }
+  // Normal non-negative timestamps are always representable in microseconds; defer overflow validation to timeKey.
+  if (event.at > 9_007_199_254) timeKey(event.at);
 
   if (typeof event.source !== 'string' || !event.source) {
     throw new Error('Event source is required.');
@@ -116,11 +126,15 @@ export function assertSimulationEvent(candidate: unknown): SimulationEvent {
   }
 
   // Every producer must declare ownership before an event enters the live queue.
-  if (!ACTOR_TYPES.has(event.actorType as SimulationActorType)) {
+  if (event.actorType !== ACTOR.PLAYER && !ACTOR_TYPES.has(event.actorType as SimulationActorType)) {
     throw new Error('Event actorType is invalid. A valid actorType is required.');
   }
 
-  if (event.ownerActorType !== undefined && !ACTOR_TYPES.has(event.ownerActorType as SimulationActorType)) {
+  if (
+    event.ownerActorType !== undefined &&
+    event.ownerActorType !== ACTOR.PLAYER &&
+    !ACTOR_TYPES.has(event.ownerActorType as SimulationActorType)
+  ) {
     throw new Error('Event ownerActorType is invalid.');
   }
 
@@ -132,25 +146,20 @@ export function assertSimulationEvent(candidate: unknown): SimulationEvent {
     throw new Error('Event activationId must be a non-empty string.');
   }
 
-  if (
-    event.weaponStrengthProfileId !== undefined &&
-    (typeof event.weaponStrengthProfileId !== 'string' || !event.weaponStrengthProfileId)
-  ) {
-    throw new Error('Event weaponStrengthProfileId must be a non-empty string.');
-  }
-
   if (event.weaponStrength !== undefined && !isFiniteNumber(event.weaponStrength)) {
     throw new Error('Event weaponStrength must be finite.');
   }
 
-  if (event.type === 'damage') {
+  if (type === 'damage') {
     if (event.didCrit !== undefined && typeof event.didCrit !== 'boolean') {
       throw new Error('Damage event didCrit must be boolean.');
     }
 
-    const hasDamageValue = [event.coefficient, event.flatDamage, event.flatStrikeBase, event.flatStrikePowerCoeff].some(
-      isFiniteNumber
-    );
+    const hasDamageValue =
+      isFiniteNumber(event.coefficient) ||
+      isFiniteNumber(event.flatDamage) ||
+      isFiniteNumber(event.flatStrikeBase) ||
+      isFiniteNumber(event.flatStrikePowerCoeff);
 
     if (!hasDamageValue) {
       throw new Error('Damage events require a finite coefficient or flat strike value.');
@@ -159,9 +168,7 @@ export function assertSimulationEvent(candidate: unknown): SimulationEvent {
     if (event.hits !== undefined && (!isFiniteNumber(event.hits) || !Number.isInteger(event.hits) || event.hits <= 0)) {
       throw new Error('Damage event hits must be a positive integer.');
     }
-  }
-
-  if (event.type === 'condition') {
+  } else if (type === 'condition') {
     if (typeof event.condition !== 'string' || !event.condition) {
       throw new Error('Condition events require a condition.');
     }
@@ -173,6 +180,16 @@ export function assertSimulationEvent(candidate: unknown): SimulationEvent {
     if (!isFiniteNumber(event.duration) || event.duration <= 0) {
       throw new Error('Condition event duration must be positive.');
     }
+  } else if (
+    type === 'boon_extension' &&
+    (!isFiniteNumber(event.duration) ||
+      event.duration < 0 ||
+      (event.extensionAudience !== undefined &&
+        event.extensionAudience !== RECIPIENT.SELF &&
+        event.extensionAudience !== 'all'))
+  ) {
+    // Extension commands carry finite seconds and one supported recipient scope across the phase boundary.
+    throw new TypeError('Boon extensions require a finite non-negative duration and self/all audience.');
   }
 
   return candidate as SimulationEvent;
@@ -278,6 +295,13 @@ export interface SimulationEventBase<TType extends string = string> {
   readonly conditionDamageFormula?: Readonly<{ base: number; scaling: number }>;
   readonly [field: string]: unknown;
 }
+
+/**
+ * Writable view of a packet for the one owner that is still building it. Declared fields keep their types, so a
+ * wrong value on one fails to compile. Packets accept extra fields, so the compiler cannot catch a misspelled name.
+ * Every other reader keeps the readonly packet type.
+ */
+export type MutablePacket<T> = { -readonly [Key in keyof T]: T[Key] };
 
 export type DamageEvent = SimulationEventBase<'damage'> &
   StrikePayloadFields &

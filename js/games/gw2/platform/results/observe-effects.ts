@@ -28,12 +28,151 @@ const sharedPolicies: ReadonlyMap<string, BuffStatePolicy> = new Map([
   ...[STATUS.STEALTH, STATUS.SUPERSPEED].map((kind): [string, BuffStatePolicy] => [kind, { kind, maximumStacks: 1 }])
 ]);
 
+const buffScopeKeys = new Map<string, string>();
+const conditionScopeKeys = new Map<string, string>();
+
+/** Returns the recorder scope for a buff kind. The string is built once per kind, so captures do not allocate it again. */
+function buffScopeKey(kind: string): string {
+  let key = buffScopeKeys.get(kind);
+
+  if (key === undefined) {
+    key = `buff:${kind}`;
+    buffScopeKeys.set(kind, key);
+  }
+
+  return key;
+}
+
+/** Returns the recorder scope for a condition kind, built once per kind like the buff scope. */
+function conditionScopeKey(kind: string): string {
+  let key = conditionScopeKeys.get(kind);
+
+  if (key === undefined) {
+    key = `condition:${kind}`;
+    conditionScopeKeys.set(kind, key);
+  }
+
+  return key;
+}
+
+interface PolicyCache {
+  readonly equipmentRef: readonly BuffStatePolicy[];
+  readonly equipmentMap: Map<string, BuffStatePolicy>;
+  professionSnapshot?: readonly BuffStatePolicy[];
+  merged: Map<string, BuffStatePolicy>;
+}
+const policyCaches = new WeakMap<object, PolicyCache>();
+
+/** Compares two policy lists by position, using the scalar fields that decide a policy's caps, name, and owner. */
+function sameBuffPolicies(
+  left: readonly BuffStatePolicy[] | undefined,
+  right: readonly BuffStatePolicy[] | undefined
+): boolean {
+  if (left === right) return true;
+
+  const leftLen = left?.length ?? 0;
+  const rightLen = right?.length ?? 0;
+
+  if (leftLen !== rightLen) return false;
+
+  for (let index = 0; index < leftLen; index += 1) {
+    const a = left![index]!;
+    const b = right![index]!;
+
+    if (
+      a !== b &&
+      (a.kind !== b.kind ||
+        a.owner !== b.owner ||
+        a.name !== b.name ||
+        a.maximumStacks !== b.maximumStacks ||
+        a.maximumDuration !== b.maximumDuration)
+    )
+      return false;
+  }
+
+  return true;
+}
+
+/** Cache validated equipment and merged profession buff policies per runtime while honoring dynamic policy changes. */
+function resolveBuffPolicies<T extends object>(
+  runtime: Gw2Runtime<T>,
+  profession: RuntimeProfession<T>
+): ReadonlyMap<string, BuffStatePolicy> {
+  const equipmentPolicies = runtime.equipmentBuffPolicies;
+  let cache = policyCaches.get(runtime);
+
+  if (!cache || cache.equipmentRef !== equipmentPolicies) {
+    const equipmentMap = new Map<string, BuffStatePolicy>();
+    for (let index = 0; index < equipmentPolicies.length; index += 1) {
+      const policy = equipmentPolicies[index]!;
+
+      if (sharedPolicies.has(policy.kind))
+        throw new TypeError(`Duplicate equipment buff policy: ${policy.kind} (already owned by shared).`);
+
+      if (equipmentMap.has(policy.kind))
+        throw new TypeError(`Duplicate equipment buff policy: ${policy.kind} (already owned by equipment).`);
+
+      equipmentMap.set(policy.kind, policy);
+    }
+
+    cache = { equipmentRef: equipmentPolicies, equipmentMap, merged: equipmentMap };
+    policyCaches.set(runtime, cache);
+  }
+
+  const professionPolicies = profession.buffPolicies?.(runtime.mechanicQueries);
+
+  if (!professionPolicies?.length) {
+    if (cache.professionSnapshot !== undefined) {
+      cache.professionSnapshot = undefined;
+      cache.merged = cache.equipmentMap;
+    }
+
+    return cache.merged;
+  }
+
+  if (cache.professionSnapshot && sameBuffPolicies(cache.professionSnapshot, professionPolicies)) return cache.merged;
+
+  const merged = new Map<string, BuffStatePolicy>();
+  const snapshot: BuffStatePolicy[] = new Array(professionPolicies.length);
+  for (let index = 0; index < professionPolicies.length; index += 1) {
+    const policy = professionPolicies[index]!;
+
+    if (sharedPolicies.has(policy.kind))
+      throw new TypeError(`Duplicate profession buff policy: ${policy.kind} (already owned by shared).`);
+
+    if (merged.has(policy.kind))
+      throw new TypeError(`Duplicate profession buff policy: ${policy.kind} (already owned by profession).`);
+
+    merged.set(policy.kind, policy);
+    // Snapshot scalar policy fields so in-place test mutations still invalidate the merged cache.
+    snapshot[index] = {
+      kind: policy.kind,
+      owner: policy.owner,
+      name: policy.name,
+      maximumStacks: policy.maximumStacks,
+      maximumDuration: policy.maximumDuration
+    };
+  }
+
+  for (const [kind, policy] of cache.equipmentMap) {
+    if (merged.has(kind))
+      throw new TypeError(`Duplicate equipment buff policy: ${kind} (already owned by profession).`);
+
+    merged.set(kind, policy);
+  }
+
+  cache.professionSnapshot = snapshot;
+  cache.merged = merged;
+  return merged;
+}
+
 /** Select observation work before projecting tracks; native owners still replace only their own generic recipients. */
 function visitRuntimeEffects<T extends object>(
   runtime: Gw2Runtime<T>,
   profession: RuntimeProfession<T>,
   visitor: (scope: string, states: readonly EffectState[]) => void,
-  scope: EffectObservationScope = 'all'
+  scope: EffectObservationScope = 'all',
+  detachOwned = false
 ): void {
   const playerOnly = scope === 'player-buffs';
   // Reuse clipped scopes until another entity retires, preserving unchanged report capture identity.
@@ -75,63 +214,64 @@ function visitRuntimeEffects<T extends object>(
     visitor(scope, clipped);
   };
 
-  const policies = new Map<string, BuffStatePolicy>();
-  // Owners contribute live policies; dynamic profession caps continue following the selected balance profile.
-  const owners = new Map<string, string>();
-  for (const { owner, contributions } of [
-    { owner: 'profession', contributions: profession.buffPolicies?.(runtime.mechanicQueries) ?? [] },
-    { owner: 'equipment', contributions: runtime.equipmentBuffPolicies }
-  ]) {
-    for (const policy of contributions) {
-      const previous = sharedPolicies.has(policy.kind) ? 'shared' : owners.get(policy.kind);
+  const policies = resolveBuffPolicies(runtime, profession);
 
-      if (previous)
-        throw new TypeError(`Duplicate ${owner} buff policy: ${policy.kind} (already owned by ${previous}).`);
+  // Retain native kind order and ownership without copying states that already carry a source or allocating maps when empty.
+  const professionOwned = profession.observeEffects?.(runtime.mechanicQueries);
+  const relicOwned = runtime.relic.observeEffects(runtime.time);
+  const ownedCount = (professionOwned?.length ?? 0) + relicOwned.length;
+  let ownedRecipients: Map<string, Set<string>> | undefined;
+  let nativeScopes: Map<string, EffectState[]> | undefined;
 
-      owners.set(policy.kind, owner);
-      policies.set(policy.kind, policy);
-    }
-  }
+  if (ownedCount > 0) {
+    ownedRecipients = new Map();
+    nativeScopes = new Map();
+    const recordOwned = (list: readonly EffectState[] | undefined): void => {
+      if (!list) return;
 
-  // Retain native kind order and ownership without projecting sources for recipients outside the requested scope.
-  const owned = [
-    ...(profession.observeEffects?.(runtime.mechanicQueries) ?? []),
-    ...runtime.relic.observeEffects(runtime.time)
-  ].map((state) => {
-    if (playerOnly && (state.recipient !== RECIPIENT.SELF || state.category !== 'buff')) return state;
+      for (let index = 0; index < list.length; index += 1) {
+        const raw = list[index]!;
+        let state = raw;
 
-    if (state.source != null) return { ...state };
+        if (!(playerOnly && (raw.recipient !== RECIPIENT.SELF || raw.category !== 'buff')) && raw.source == null) {
+          // Native effects need only the latest source, not a snapshot of every prior application.
+          const latest = runtime.liveEffects.queries.latestApplication(raw.kind, runtime.time)?.event;
 
-    // Native effects need only the latest source, not a snapshot of every prior application.
-    return { ...state, source: runtime.liveEffects.queries.latestApplication(state.kind, runtime.time)?.event };
-  });
-  // Recipient membership uses existing strings rather than allocating a composite key for every observed track.
-  const ownedRecipients = new Map<string, Set<string>>();
-  for (const state of owned) {
-    let recipients = ownedRecipients.get(state.kind);
+          if (latest !== undefined) state = { ...raw, source: latest };
+          else if (detachOwned) state = { ...raw };
+        } else if (detachOwned) {
+          // Public observation readers must not receive the profession's own mutable EffectState instance.
+          state = { ...raw };
+        }
 
-    if (!recipients) {
-      recipients = new Set();
-      ownedRecipients.set(state.kind, recipients);
-    }
+        let recipients = ownedRecipients!.get(state.kind);
 
-    recipients.add(state.recipient);
-  }
+        if (!recipients) {
+          recipients = new Set();
+          ownedRecipients!.set(state.kind, recipients);
+        }
 
-  const nativeScopes = new Map<string, EffectState[]>();
-  for (const state of owned) {
-    const scope = nativeScopes.get(state.kind) ?? [];
+        recipients.add(state.recipient);
 
-    if (!playerOnly || state.recipient === RECIPIENT.SELF) scope.push(state);
+        let scopeStates = nativeScopes!.get(state.kind);
 
-    nativeScopes.set(state.kind, scope);
+        if (!scopeStates) {
+          scopeStates = [];
+          nativeScopes!.set(state.kind, scopeStates);
+        }
+
+        if (!playerOnly || state.recipient === RECIPIENT.SELF) scopeStates.push(state);
+      }
+    };
+
+    recordOwned(professionOwned);
+    recordOwned(relicOwned);
   }
 
   // Both stores share policy enforcement and recipient-specific native overrides.
-  for (const store of playerOnly
-    ? [runtime.liveEffects.queries.effectKinds('buff')]
-    : [runtime.liveEffects.queries.effectKinds('boon'), runtime.liveEffects.queries.effectKinds('buff')])
-    for (const kind of store) {
+  const visitStore = (kinds: readonly string[]): void => {
+    for (let index = 0; index < kinds.length; index += 1) {
+      const kind = kinds[index]!;
       // Registration makes new reportable effects declare their owner instead of silently bypassing caps.
       const policy = policies.get(kind) ?? sharedPolicies.get(kind);
 
@@ -139,28 +279,43 @@ function visitRuntimeEffects<T extends object>(
 
       if (policy.owner === 'profession') continue;
 
-      if (playerOnly && ownedRecipients.get(kind)?.has(RECIPIENT.SELF)) continue;
+      const recipients = ownedRecipients?.get(kind);
+
+      if (playerOnly && recipients?.has(RECIPIENT.SELF)) continue;
 
       const generic = runtime.liveEffects.queries.effectStates(kind, runtime.time, policy, playerOnly);
-      const native = nativeScopes.get(kind);
+      const native = nativeScopes?.get(kind);
 
       if (native) {
-        for (const state of generic) if (!ownedRecipients.get(kind)?.has(state.recipient)) native.push(state);
-      } else visit(`buff:${kind}`, generic);
-    }
+        for (let stateIndex = 0; stateIndex < generic.length; stateIndex += 1) {
+          const state = generic[stateIndex]!;
 
-  for (const [kind, states] of nativeScopes) visit(`buff:${kind}`, states);
+          if (!recipients?.has(state.recipient)) native.push(state);
+        }
+      } else visit(buffScopeKey(kind), generic);
+    }
+  };
+
+  if (playerOnly) {
+    visitStore(runtime.liveEffects.queries.effectKinds('buff'));
+  } else {
+    visitStore(runtime.liveEffects.queries.effectKinds('boon'));
+    visitStore(runtime.liveEffects.queries.effectKinds('buff'));
+  }
+
+  if (nativeScopes) for (const [kind, states] of nativeScopes) visit(buffScopeKey(kind), states);
 
   if (playerOnly) return;
 
   for (const [kind, state] of runtime.conditionState)
-    visit(`condition:${kind}`, observeCondition(kind, state, runtime.time));
+    visit(conditionScopeKey(kind), observeCondition(kind, state, runtime.time));
 }
 
 interface ConditionObservation {
   readonly revision: number;
   readonly at: number;
   readonly until: number;
+  readonly liveStart: number;
   readonly states: readonly EffectState[];
 }
 const conditionObservations = new WeakMap<object, ConditionObservation>();
@@ -172,10 +327,23 @@ function observeCondition(kind: string, state: Gw2ResolverConditionState, at: nu
 
   if (previous && previous.revision === revision && at >= previous.at && at < previous.until) return previous.states;
 
+  const stacks = state.stacks;
   const windows: Array<{ stacks: number; expiresAt: number }> = [];
   let until = Infinity;
+  // Advance past permanently expired leading applications when time moves forward; earlier queries rescan from zero.
+  let liveStart = previous && at >= previous.at ? previous.liveStart : 0;
+
+  while (liveStart < stacks.length) {
+    const application = stacks[liveStart]!;
+
+    if (application.at > at || conditionApplicationExpiry(application) > at) break;
+
+    liveStart += 1;
+  }
+
   // Observe the canonical lifetime; presentation clipping must never shorten a live condition.
-  for (const application of state.stacks) {
+  for (let index = liveStart; index < stacks.length; index += 1) {
+    const application = stacks[index]!;
     const expiresAt = conditionApplicationExpiry(application);
 
     if (application.at > at) until = Math.min(until, application.at);
@@ -197,7 +365,7 @@ function observeCondition(kind: string, state: Gw2ResolverConditionState, at: nu
       windows
     }
   ];
-  conditionObservations.set(state, { revision, at, until, states });
+  conditionObservations.set(state, { revision, at, until, liveStart, states });
   return states;
 }
 
@@ -251,7 +419,8 @@ export function observeRuntimeEffects<T extends object>(
     (_scope, states) => {
       for (const state of states) if (scope === 'all' || state.category === 'buff') result.push(state);
     },
-    scope
+    scope,
+    true
   );
 
   if (scope === 'all') result.push(...observeAssumptions(runtime));
@@ -259,11 +428,62 @@ export function observeRuntimeEffects<T extends object>(
   return result;
 }
 
+interface ScopeRecord {
+  states: readonly EffectState[];
+  seenAt: number;
+}
+
 interface RuntimeCapture {
   readonly recorder: EffectReportObserver;
-  readonly scopes: Map<string, readonly EffectState[]>;
+  readonly scopes: Map<string, ScopeRecord>;
+  generation: number;
 }
 const runtimeCaptures = new WeakMap<object, RuntimeCapture>();
+
+/** Compare two scope snapshots using the same identity and window equality rules as EffectRecorder.capture. */
+function sameEffectStateList(previous: readonly EffectState[], next: readonly EffectState[]): boolean {
+  if (previous === next) return true;
+
+  if (previous.length !== next.length) return false;
+
+  for (let index = 0; index < previous.length; index += 1) {
+    const a = previous[index]!;
+    const b = next[index]!;
+
+    if (a === b) continue;
+
+    if (
+      a.origin !== b.origin ||
+      a.recipient !== b.recipient ||
+      a.category !== b.category ||
+      a.kind !== b.kind ||
+      a.countLimit !== b.countLimit ||
+      a.durationLimit !== b.durationLimit ||
+      a.measure !== b.measure ||
+      a.name !== b.name ||
+      a.source?.eventOrder !== b.source?.eventOrder ||
+      a.source?.at !== b.source?.at ||
+      a.windows.length !== b.windows.length
+    )
+      return false;
+
+    for (let windowIndex = 0; windowIndex < a.windows.length; windowIndex += 1) {
+      const aw = a.windows[windowIndex]!;
+      const bw = b.windows[windowIndex]!;
+
+      if (
+        aw.expiresAt !== bw.expiresAt ||
+        aw.removedAt !== bw.removedAt ||
+        aw.stacks !== bw.stacks ||
+        aw.source?.eventOrder !== bw.source?.eventOrder ||
+        aw.source?.at !== bw.source?.at
+      )
+        return false;
+    }
+  }
+
+  return true;
+}
 
 /** Submit only changed complete scopes, while assumptions are recorded once and native owners remain live. */
 export function captureRuntimeEffects<T extends object>(
@@ -278,26 +498,45 @@ export function captureRuntimeEffects<T extends object>(
   const initial = !capture || capture.recorder !== recorder;
 
   if (initial) {
-    capture = { recorder, scopes: new Map() };
+    capture = { recorder, scopes: new Map(), generation: 0 };
     runtimeCaptures.set(runtime, capture);
   }
 
+  // Stamp each visited scope with the current capture generation so omission detection allocates no Set per timestamp.
+  const generation = ++capture!.generation;
   const scopes = capture!.scopes;
-  const seen = new Set<string>();
+  let seenCount = 0;
   visitRuntimeEffects(runtime, profession, (scope, states) => {
-    seen.add(scope);
+    const record = scopes.get(scope);
 
-    if (scopes.get(scope) === states) return;
+    if (record) {
+      if (record.seenAt !== generation) {
+        record.seenAt = generation;
+        seenCount += 1;
+      }
 
-    recorder.capture(runtime.time, states, scope);
-    scopes.set(scope, states);
+      if (sameEffectStateList(record.states, states)) {
+        record.states = states;
+        return;
+      }
+
+      recorder.capture(runtime.time, states, scope);
+      record.states = states;
+    } else {
+      recorder.capture(runtime.time, states, scope);
+      scopes.set(scope, { states, seenAt: generation });
+      seenCount += 1;
+    }
   });
-  // Omission clears only the disappeared scope; unchanged scopes retain their accepted deadlines.
-  for (const scope of scopes.keys()) {
-    if (seen.has(scope)) continue;
 
-    recorder.capture(runtime.time, [], scope);
-    scopes.delete(scope);
+  // Omission clears only disappeared scopes; skip iterating when every existing scope was visited.
+  if (seenCount < scopes.size) {
+    for (const [scope, record] of scopes) {
+      if (record.seenAt === generation) continue;
+
+      recorder.capture(runtime.time, [], scope);
+      scopes.delete(scope);
+    }
   }
 
   if (initial) recorder.capture(runtime.time, observeAssumptions(runtime), 'assumptions');

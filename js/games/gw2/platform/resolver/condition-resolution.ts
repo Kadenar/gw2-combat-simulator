@@ -19,7 +19,7 @@ import {
 } from '#gw2/platform/combat/state/targets.js';
 import { ACTOR, CONDITION } from '#gw2/platform/constants.js';
 import type { EffectExpansionBudget } from '#gw2/platform/effects/expansion-budget.js';
-import type { Gw2ConditionCalculation, SimulationEventBase } from '#gw2/platform/events/events.js';
+import type { Gw2ConditionCalculation, MutablePacket, SimulationEventBase } from '#gw2/platform/events/events.js';
 import type { Gw2ResolverEvent } from '#gw2/platform/events/resolver-event.js';
 import type { ConditionDamageTick } from '#gw2/platform/resolver/resolved-packet-history.js';
 import type { Gw2ResolverRuntime } from '#gw2/platform/resolver/runtime-state.js';
@@ -363,12 +363,53 @@ export function createGw2ConditionResolution({
     }
   }
 
+  // Cache each application's static condition-damage profile key once at application time instead of per tick.
+  // Keep distinct sources, owners, skills, and fractional stack weights separate to match the observation contract.
+  const applicationProfileKeys = new WeakMap<ConditionApplication, string | null>();
+  const computeConditionDamageProfileKey = (
+    ctx: Gw2ResolverRuntime,
+    application: ConditionApplication
+  ): string | null => {
+    if (application.metadata !== undefined || application.weaponSwapFromSet != null) return null;
+
+    const targetKey = application.encounterTargetKey ?? '';
+
+    if (
+      (application.actorType === ACTOR.PLAYER &&
+        (application.ownerActorType == null || application.ownerActorType === ACTOR.PLAYER)) ||
+      (application.actorType === ACTOR.SUMMON && !isIndependentConditionOwner(application))
+    ) {
+      if (
+        application.independentSummonStrike === true ||
+        application.summonUsesOwnBoons === true ||
+        application.summonIgnoresBoons === true
+      )
+        return null;
+
+      // Include the originating skill's weapon because weapon-gated attribute traits (e.g. Blademaster) inspect it.
+      // Isolated unit tests may supply partial helper stubs without a skill catalog map.
+      const skillsById = (ctx.helpers as { readonly skillsById?: ReadonlyMap<unknown, { readonly weapon?: string }> })
+        .skillsById;
+      const weapon =
+        application.skillId != null && skillsById ? (skillsById.get(application.skillId)?.weapon ?? '') : '';
+      return `${targetKey}\0p\0${application.sourceId}\0${application.skillId ?? ''}\0${application.stacks}\0${application.condition}\0${weapon}`;
+    }
+
+    if (isIndependentConditionOwner(application) && application.summonOwner) {
+      return `${targetKey}\0s\0${application.sourceId}\0${application.skillId ?? ''}\0${application.stacks}\0${application.summonOwner}\0${application.summonKind ?? ''}\0${application.condition}\0${application.independentSummonStrike ? 1 : 0}\0${application.summonInheritsAttributes ? 1 : 0}\0${application.summonUsesOwnBoons ? 1 : 0}\0${application.summonIgnoresBoons ? 1 : 0}\0${application.summonBasePower ?? ''}\0${application.summonBaseConditionDamage ?? ''}`;
+    }
+
+    return null;
+  };
+
   /** Sample every owner before any whole-second payout; never retroactively query earlier mutable state. */
   function bufferConditions(ctx: Gw2ResolverRuntime, at: number): void {
     if (conditionBufferedAt != null && at <= conditionBufferedAt) return;
 
     conditionBufferedAt = at;
     const onGrid = isPulseAt(at);
+    const hostileAllowed = ctx.engagement.hostileEffectsAllowed(at);
+    const atKey = timeKey(at);
     // Each target needs its own vulnerability and modifier sample within this observation pass.
     const samples = new Map<string, { vulnerabilityStacks: number; modifierValues: Map<object, number | null> }>();
     const sampleForTarget = () => {
@@ -385,6 +426,9 @@ export function createGw2ConditionResolution({
 
     // Reuse only within this observation pass; later state changes always get a fresh attribute sample.
     let conditionDamageByBatch: Map<object, number> | undefined;
+    // Applications with identical ownership, condition, and no custom metadata share one conditionDamage per pass.
+    let conditionDamageByProfile: Map<string, number> | undefined;
+
     /** Settle one application through this pass, buffering its damage for its owner's whole-second payout. */
     const settleOnTarget = (application: ConditionApplication): void => {
       if (isRemoved(application, at)) return;
@@ -394,25 +438,40 @@ export function createGw2ConditionResolution({
       // Optional trait damage belongs to the accepted application; ordinary conditions use their shared formula.
       const formula = application.conditionDamageFormula;
       const dealsDamage = formula != null || Object.hasOwn(CONDITION_FORMULAS, condition);
-      const through = Math.min(at, application.naturalExpiresAt);
+      const through = at <= application.naturalExpiresAt ? at : application.naturalExpiresAt;
       const elapsedUs = ctx.encounter
         ? Math.round(
             ctx.encounter.damageableDuration(application.settledThrough, through, application.encounterTargetKey) *
               1_000_000
           )
-        : timeKey(through) - timeKey(application.settledThrough);
+        : (through === at ? atKey : timeKey(through)) - timeKey(application.settledThrough);
 
       // Expiry remainders sampled before Combat Start cannot fund a later in-combat payout.
-      if (elapsedUs > 0 && ctx.engagement.hostileEffectsAllowed(at)) {
+      if (elapsedUs > 0 && hostileAllowed) {
         // Non-damaging conditions still settle and remain queryable; only their zero-damage arithmetic is skipped.
         if (dealsDamage) {
-          const batch = attributeBatches.get(application);
-          let conditionDamage = batch ? conditionDamageByBatch?.get(batch) : undefined;
+          let profileKey = applicationProfileKeys.get(application);
+
+          if (profileKey === undefined) {
+            profileKey = computeConditionDamageProfileKey(ctx, application);
+            applicationProfileKeys.set(application, profileKey);
+          }
+
+          let conditionDamage = profileKey !== null ? conditionDamageByProfile?.get(profileKey) : undefined;
+          let batch: object | undefined;
+
+          if (conditionDamage === undefined && profileKey === null) {
+            batch = attributeBatches.get(application);
+            conditionDamage = batch ? conditionDamageByBatch?.get(batch) : undefined;
+          }
 
           if (conditionDamage === undefined) {
             conditionDamage = ctx.query.statsAt(at, application, ctx).conditionDamage;
 
-            if (batch) {
+            if (profileKey !== null) {
+              conditionDamageByProfile ??= new Map();
+              conditionDamageByProfile.set(profileKey, conditionDamage);
+            } else if (batch) {
               conditionDamageByBatch ??= new Map();
               conditionDamageByBatch.set(batch, conditionDamage);
             }
@@ -526,16 +585,24 @@ export function createGw2ConditionResolution({
     const applications: ConditionApplication[] = [];
     // A cache pays only when at least two equal-weight siblings can reuse the sample.
     const attributeBatch = stacks >= 2 ? {} : undefined;
+    const state = ensureConditionState(name);
+    const groups = (state.groups ??= new Map());
+    const applicationName = event.name || `${event.skillName || event.sourceId || 'Condition'} - ${name}`;
+    // Shared owners depend only on packet ownership, so resolve them once. Isolated owners are each stack's own
+    // application and must stay separate, so those are resolved per stack below.
+    const packetOwner = conditionDamageOwner(event as ConditionApplication);
+    const baseDurationValue = durationTrace ? Math.max(0, event.duration || 0) : 0;
+    let cachedProfileKey: string | null | undefined;
     for (let index = 0; index < stackCount; index += 1) {
-      const application = {
+      const encounterTargetKey = ctx.encounter ? ctx.encounter.activeTargetKey : undefined;
+      const application: MutablePacket<ConditionApplication> = {
         ...event,
         // Split stacks retain the emission identity, so reports can count the activation once.
         sourceId: event.sourceId,
-        name: event.name || `${event.skillName || event.sourceId || 'Condition'} - ${name}`,
+        name: applicationName,
         condition: name,
         stacks: Math.min(1, stacks - index),
         effectiveDuration: duration,
-        ...(ctx.encounter ? { encounterTargetKey: ctx.encounter.activeTargetKey } : {}),
         // Keep the natural lifetime while executing; result finalization clips only the presentation fields.
         activeDuration: duration,
         expiresAt,
@@ -544,33 +611,41 @@ export function createGw2ConditionResolution({
         bufferedRawDamage: 0,
         bufferedDurationUs: 0,
         damage: 0,
-        damageTicks: [],
-        ...(durationTrace
-          ? {
-              conditionCalculation: {
-                baseDuration: Math.max(0, event.duration || 0),
-                baseDurationMultiplier: durationTrace.baseDurationMultiplier ?? 1,
-                durationMultiplier: durationTrace.durationMultiplier ?? 1,
-                durationContributors: durationTrace.durationContributors
-              }
-            }
-          : {})
+        damageTicks: []
       } as ConditionApplication;
+
+      if (encounterTargetKey !== undefined) application.encounterTargetKey = encounterTargetKey;
+
+      if (durationTrace)
+        application.conditionCalculation = {
+          baseDuration: baseDurationValue,
+          baseDurationMultiplier: durationTrace.baseDurationMultiplier ?? 1,
+          durationMultiplier: durationTrace.durationMultiplier ?? 1,
+          durationContributors: durationTrace.durationContributors
+        };
+
+      // Fractional final stacks keep their own weight in the profile key; only unit stacks reuse the loop's cached key.
+      const profileKey =
+        application.stacks === 1
+          ? cachedProfileKey === undefined || ctx.encounter
+            ? (cachedProfileKey = computeConditionDamageProfileKey(ctx, application))
+            : cachedProfileKey
+          : computeConditionDamageProfileKey(ctx, application);
+
+      applicationProfileKeys.set(application, profileKey);
 
       if (attributeBatch && application.stacks === 1) attributeBatches.set(application, attributeBatch);
 
       ctx.resolvedPackets.record(application);
 
       // Queries and queued damage share the accepted application, including its natural expiry and retirement.
-      const state = ensureConditionState(name);
       state.stacks.push(application);
       // Accepted applications invalidate report windows without involving later damage settlement.
       reviseEffectState(state);
-      const groups = (state.groups ??= new Map());
-      const baseOwner = conditionDamageOwner(application);
+      const baseOwner = typeof packetOwner === 'string' ? packetOwner : conditionDamageOwner(application);
       const owner =
-        ctx.encounter && typeof baseOwner === 'string'
-          ? JSON.stringify([baseOwner, ctx.encounter.activeTargetKey])
+        encounterTargetKey !== undefined && typeof baseOwner === 'string'
+          ? JSON.stringify([baseOwner, encounterTargetKey])
           : baseOwner;
       let group = groups.get(owner);
 
@@ -651,9 +726,13 @@ export function createGw2ConditionResolution({
       }
 
     const remainder = damage - contributions.reduce((total, contribution) => total + contribution.damage, 0);
-    // Largest fractional remainders receive the remaining points; stable application order resolves ties.
-    const ranked = [...contributions].sort((a, b) => b.rawDamage - b.damage - (a.rawDamage - a.damage));
-    for (let index = 0; index < remainder; index += 1) ranked[index].damage += 1;
+
+    if (remainder > 0) {
+      // Largest fractional remainders receive the remaining points; stable application order resolves ties.
+      const ranked = [...contributions].sort((a, b) => b.rawDamage - b.damage - (a.rawDamage - a.damage));
+      for (let index = 0; index < remainder; index += 1) ranked[index].damage += 1;
+    }
+
     for (const contribution of contributions) {
       const { application, fraction, damage: share } = contribution;
       application.damage += share;

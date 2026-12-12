@@ -1,11 +1,11 @@
 import type { Gw2Stats } from '#gw2/platform/attributes/stats.js';
-import { buffApplicationExpiry, buffWindowActive } from '#gw2/platform/combat/buff-expiry.js';
+import { buffApplicationExpiry, buffWindowActive, buffWindowActiveAtKey } from '#gw2/platform/combat/buff-expiry.js';
 import { gw2Event, gw2Time } from '#gw2/platform/combat/clock.js';
 import { gw2EffectExpiresAt, roundEffectDuration } from '#gw2/platform/combat/effect-timing.js';
 import { BOON, BOON_NAMES, RECIPIENT, type BoonId } from '#gw2/platform/constants.js';
 import type { Gw2SigilSet } from '#gw2/platform/equipment/sigils/types.js';
 import type { ResolvedEffectAudience, SimulationEvent } from '#gw2/platform/events/events.js';
-import { canonicalTime } from '#kernel/core/clock.js';
+import { canonicalTime, timeKey } from '#kernel/core/clock.js';
 import { clamp } from '#kernel/core/numeric.js';
 import { eventCausalOrder } from '#kernel/events/queue.js';
 
@@ -136,9 +136,15 @@ export function orderedDurationBoonState(
     durationBoonCursors.set(applications, cursors);
   }
 
-  let cursor = cursors.find(
-    (entry) => entry.kind === kind && entry.audience === audience && entry.companionId === companionId
-  );
+  let cursor: DurationBoonCursor | undefined;
+  for (let index = 0; index < cursors.length; index += 1) {
+    const entry = cursors[index]!;
+
+    if (entry.kind === kind && entry.audience === audience && entry.companionId === companionId) {
+      cursor = entry;
+      break;
+    }
+  }
 
   if (!cursor) {
     cursor = { kind, audience, companionId, at: time, length: 0, previousTime: time, remaining: 0 };
@@ -191,7 +197,7 @@ export function buffApplicationStacks<T extends BuffStackApplication>(
     readonly includes?: (application: T) => boolean;
   } = {}
 ): number {
-  const matches = includes ?? ((application: T): boolean => buffMatchesAudience(application, audience, companionId));
+  if (start >= applications.length) return 0;
 
   if (isDurationStackingBoon(kind)) {
     // Custom filters and duration callbacks may change between reads, so only canonical accepted queries reuse a pool.
@@ -199,7 +205,8 @@ export function buffApplicationStacks<T extends BuffStackApplication>(
       ordered && !duration && !includes
         ? orderedDurationBoonState(applications, kind, time, audience, companionId)
         : durationStackState(applications, time, {
-            includes: matches,
+            includes:
+              includes ?? ((application: T): boolean => buffMatchesAudience(application, audience, companionId)),
             duration,
             ordered,
             maximum: durationStackingBoonCapSeconds(kind)
@@ -209,42 +216,44 @@ export function buffApplicationStacks<T extends BuffStackApplication>(
 
   let stacks = 0;
 
-  if (start < applications.length) {
-    // Canonicalize the query instant once and reuse ordered start times in the visibility check.
-    const at = canonicalTime(time);
-    const expiryOf = (application: T): number =>
-      application.expiresAt ??
-      gw2EffectExpiresAt(application.at, duration ? duration(application) : application.duration || 0);
-    // Ordered accepted histories only append, so leading grants expired at one instant stay expired afterward.
-    const reusable = ordered && start === 0 && !duration;
-    const prefix = reusable ? expiredGrantPrefixes.get(applications) : undefined;
-    let expiredThrough = prefix && prefix.at <= at ? prefix.length : start;
-    for (let index = expiredThrough; index < applications.length; index += 1) {
-      const application = applications[index];
-      const startsAt = ordered ? gw2Time(application.at) : application.at;
+  // Canonicalize the query instant once as integer microseconds and reuse it across every window comparison.
+  const atKey = timeKey(time);
+  const at = atKey / 1_000_000;
+  // Ordered accepted histories only append, so leading grants expired at one instant stay expired afterward.
+  const reusable = ordered && start === 0 && !duration;
+  const prefix = reusable ? expiredGrantPrefixes.get(applications) : undefined;
+  let expiredThrough = prefix && prefix.at <= at ? prefix.length : start;
+  for (let index = expiredThrough; index < applications.length; index += 1) {
+    const application = applications[index]!;
+    const startsAt = ordered ? gw2Time(application.at) : application.at;
 
-      if (ordered && startsAt > at) break;
+    if (ordered && startsAt > at) break;
 
-      // Expiry hides a grant from every recipient, so the shared prefix grows before audience filtering.
-      if (reusable && expiredThrough === index) {
-        const expiresAt = expiryOf(application);
+    let expiresAt: number | undefined;
 
-        if (expiresAt !== Infinity && at > gw2Time(expiresAt)) {
-          expiredThrough += 1;
-          continue;
-        }
+    // Expiry hides a grant from every recipient, so the shared prefix grows before audience filtering.
+    if (reusable && expiredThrough === index) {
+      expiresAt = application.expiresAt ?? gw2EffectExpiresAt(application.at, application.duration || 0);
+
+      if (expiresAt !== Infinity && atKey > timeKey(expiresAt)) {
+        expiredThrough += 1;
+        continue;
       }
-
-      if (!matches(application)) continue;
-
-      const expiresAt = expiryOf(application);
-
-      if (buffWindowActive(at, startsAt, expiresAt, application.removedAt)) stacks += application.stacks || 1;
     }
 
-    if (reusable && expiredThrough > (prefix?.length ?? 0))
-      expiredGrantPrefixes.set(applications, { at, length: expiredThrough });
+    if (includes ? !includes(application) : !buffMatchesAudience(application, audience, companionId)) continue;
+
+    if (expiresAt === undefined) {
+      expiresAt =
+        application.expiresAt ??
+        gw2EffectExpiresAt(application.at, duration ? duration(application) : application.duration || 0);
+    }
+
+    if (buffWindowActiveAtKey(atKey, startsAt, expiresAt, application.removedAt)) stacks += application.stacks || 1;
   }
+
+  if (reusable && expiredThrough > (prefix?.length ?? 0))
+    expiredGrantPrefixes.set(applications, { at, length: expiredThrough });
 
   return clamp(stacks, 0, Math.min(maximum, STANDARD_BOON_DEFINITIONS[kind]?.maximumStacks ?? Infinity));
 }

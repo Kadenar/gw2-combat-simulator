@@ -8,8 +8,6 @@ import type { SimulationEvent } from '#gw2/platform/events/events.js';
 import type { Gw2Config } from '#gw2/platform/simulation/config.js';
 import { isTimeKeyInWindow, timeKey } from '#kernel/core/clock.js';
 
-const HOSTILE_TARGET_EVENT_TYPES = new Set(['damage', 'condition', 'condition_tick', 'control']);
-
 /** Full large-golem overlap requires at least its measured 700-unit diameter. */
 export function hitboxSizeForWidth(width: number): 'small' | 'large' {
   return width >= 700 ? 'large' : 'small';
@@ -17,16 +15,20 @@ export function hitboxSizeForWidth(width: number): 'small' | 'large' {
 
 /** Accepted player/summon target actions establish combat before their first damage payout. */
 export function isCombatEntryEvent(event: { readonly type: string; readonly actorType?: string }): boolean {
+  const type = event.type;
+
+  if (type === 'combat_start') return true;
+
   return (
-    event.type === 'combat_start' ||
-    (['damage', 'condition', 'control'].includes(event.type) &&
-      [ACTOR.PLAYER, ACTOR.SUMMON].some((member) => member === String(event.actorType)))
+    (type === 'damage' || type === 'condition' || type === 'control') &&
+    (event.actorType === ACTOR.PLAYER || event.actorType === ACTOR.SUMMON)
   );
 }
 
 /** Identifies enemy-facing packets, which targeting options may suppress or delay independently of self effects. */
 export function isHostileTargetEvent(event: { readonly type: string }): boolean {
-  return HOSTILE_TARGET_EVENT_TYPES.has(event.type);
+  const type = event.type;
+  return type === 'damage' || type === 'condition' || type === 'condition_tick' || type === 'control';
 }
 
 /** Combat Start blocks target damage and conditions; control skill-use notifications can still trigger relic buffs. */

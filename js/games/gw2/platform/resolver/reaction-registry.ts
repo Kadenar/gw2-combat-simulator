@@ -77,13 +77,27 @@ function composeStage<TContext, Stage extends Gw2ResolverStage>(
 ): Gw2ResolverReactions<TContext>[Stage] {
   if (!handlers.length) return undefined;
 
-  // Stage and handlers are gathered together; only the transform stage may return accumulated updates.
+  if (stage !== 'damage.resolving') {
+    // Notification stages never accumulate transform patches; specialize single and multi-handler dispatch.
+    if (handlers.length === 1) {
+      const single = handlers[0]!;
+      return ((context: TContext, event: Gw2ResolverEvent, details: Gw2ResolverStageDetails[Stage]) => {
+        single(context, event, details);
+      }) as NonNullable<Gw2ResolverReactions<TContext>[Stage]>;
+    }
+
+    return ((context: TContext, event: Gw2ResolverEvent, details: Gw2ResolverStageDetails[Stage]) => {
+      for (let index = 0; index < handlers.length; index += 1) handlers[index]!(context, event, details);
+    }) as NonNullable<Gw2ResolverReactions<TContext>[Stage]>;
+  }
+
+  // Only the pre-hit transform stage accumulates returned updates across handlers.
   const composed = (context: TContext, event: Gw2ResolverEvent, details: Gw2ResolverStageDetails[Stage]) => {
     let updates: Record<string, unknown> | undefined;
-    for (const handler of handlers) {
-      const next = handler(context, updates ? { ...event, ...updates } : event, details);
+    for (let index = 0; index < handlers.length; index += 1) {
+      const next = handlers[index]!(context, updates ? { ...event, ...updates } : event, details);
 
-      if (stage === 'damage.resolving' && next) updates = { ...updates, ...next };
+      if (next) updates = updates ? { ...updates, ...next } : { ...next };
     }
 
     return updates;
@@ -149,10 +163,9 @@ export function createGw2ResolverReactionRegistry({
     })
   );
 
-  // Narrow the correlated call once at dispatch; no handler receives another stage's payload.
+  // Narrow the correlated call once at dispatch; the switch validates stage membership without a Set lookup.
   function dispatch<Args extends Gw2ResolverDispatchArgs>(...args: Args): Gw2ResolverReactionResult<Args[0]>;
   function dispatch(...[stage, context, event, details]: Gw2ResolverDispatchArgs): Record<string, unknown> | void {
-    assertStage(stage);
     switch (stage) {
       case 'aura.applied':
       case 'combo.resolved':
@@ -168,8 +181,8 @@ export function createGw2ResolverReactionRegistry({
       case 'control.resolved':
         return dispatchers[stage]?.(context, event, details);
       default:
-        // A newly declared stage must gain a dispatch branch before the registry can compile.
-        throw new TypeError(`Unhandled GW2 resolver stage: ${stage satisfies never}.`);
+        // Unknown runtime inputs and newly declared stages both fail loudly with the shared stage error.
+        throw new TypeError(`Unknown GW2 resolver stage: ${String(stage satisfies never)}.`);
     }
   }
 

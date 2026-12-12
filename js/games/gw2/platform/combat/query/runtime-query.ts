@@ -58,11 +58,13 @@ export function playerHealthFraction(context: Gw2CombatObservationContext): numb
   return boundedNumber(context.attributePreviewPlayerHealthFraction ?? 1, 1, 0, 1);
 }
 
+const PLAYER_RECIPIENT: EffectRecipient = Object.freeze({ actor: ACTOR.PLAYER });
+
 /** Presence and stack queries share recipient, preview, and configured-boon semantics. */
 export function boonActive(
   context: Gw2CombatObservationContext,
   boon: string,
-  recipient: EffectRecipient = { actor: ACTOR.PLAYER }
+  recipient: EffectRecipient = PLAYER_RECIPIENT
 ): boolean {
   return activeBoonStacks(context, boon, 1, recipient) > 0;
 }
@@ -70,7 +72,7 @@ export function boonActive(
 /** Only player counts use preview assumptions; companions count their own accepted boons. */
 export function countActiveBoons(
   context: Gw2CombatObservationContext,
-  recipient: EffectRecipient = { actor: ACTOR.PLAYER },
+  recipient: EffectRecipient = PLAYER_RECIPIENT,
   active = (boon: string) => boonActive(context, boon, recipient)
 ): number {
   if (recipient.actor === ACTOR.PLAYER && context.config?.fixedBoonCount != null)
@@ -84,7 +86,7 @@ export function activeBoonStacks(
   context: Gw2CombatObservationContext,
   boon: string,
   maximum = 25,
-  recipient: EffectRecipient = { actor: ACTOR.PLAYER }
+  recipient: EffectRecipient = PLAYER_RECIPIENT
 ): number {
   if (!isStandardBoon(boon)) return 0;
 
@@ -127,7 +129,7 @@ export function activeBuffStacks(
   context: Gw2CombatObservationContext,
   kind: string,
   maximum = 25,
-  recipient: EffectRecipient = { actor: ACTOR.PLAYER },
+  recipient: EffectRecipient = PLAYER_RECIPIENT,
   fallbackDuration = 0
 ): number {
   if (isStandardBoon(kind)) return 0;
@@ -139,7 +141,7 @@ export function activeBuffStacks(
 export function buffActive(
   context: Gw2CombatObservationContext,
   kind: string,
-  recipient: EffectRecipient = { actor: ACTOR.PLAYER }
+  recipient: EffectRecipient = PLAYER_RECIPIENT
 ): boolean {
   return activeBuffStacks(context, kind, 1, recipient) > 0;
 }

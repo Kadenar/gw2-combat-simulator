@@ -56,7 +56,12 @@ export function createResourceController<TContext>({
 
     const state = policy.state(context());
 
-    if (![state.value, state.maximum, state.updatedAt, state.unitsPerSecond].every(Number.isFinite))
+    if (
+      !Number.isFinite(state.value) ||
+      !Number.isFinite(state.maximum) ||
+      !Number.isFinite(state.updatedAt) ||
+      !Number.isFinite(state.unitsPerSecond)
+    )
       throw new TypeError('Invalid resource clock.');
 
     return { policy, state };
@@ -91,7 +96,10 @@ export function createResourceController<TContext>({
   const refresh = (key: ResourceKey) => {
     const { policy, state } = get(key);
     advanceResource(state, clock.time);
-    const before = [state.maximum, state.value, state.unitsPerSecond, state.recoveryMaximum];
+    const beforeMaximum = state.maximum;
+    const beforeValue = state.value;
+    const beforeRate = state.unitsPerSecond;
+    const beforeRecoveryMaximum = state.recoveryMaximum;
     state.maximum = resourceAmount(policy.maximum(context()));
     state.value = Math.min(state.value, state.maximum);
 
@@ -117,8 +125,9 @@ export function createResourceController<TContext>({
       if (discrete.interval > 0 && gw2Time(discrete.interval) === 0)
         throw new RangeError('Resource cadence is below clock precision.');
 
-      if (!['immediate', 'first-spend'].includes(recovery.start))
-        throw new TypeError('Invalid resource cadence start.');
+      const start: string = recovery.start;
+
+      if (start !== 'immediate' && start !== 'first-spend') throw new TypeError('Invalid resource cadence start.');
 
       if (!discrete.interval || !discrete.unitsPerTick) discrete.nextAt = Infinity;
       else if (disabled && (recovery.start === 'immediate' || state.value < state.maximum))
@@ -126,9 +135,13 @@ export function createResourceController<TContext>({
     }
 
     // Compare one settled snapshot so unchanged policies keep the existing accrual anchor.
-    const after = [state.maximum, state.value, state.unitsPerSecond, state.recoveryMaximum];
-
-    if (before.some((value, index) => value !== after[index])) anchorResourceClock(state);
+    if (
+      beforeMaximum !== state.maximum ||
+      beforeValue !== state.value ||
+      beforeRate !== state.unitsPerSecond ||
+      beforeRecoveryMaximum !== state.recoveryMaximum
+    )
+      anchorResourceClock(state);
 
     syncDepletion(key, { policy, state });
   };

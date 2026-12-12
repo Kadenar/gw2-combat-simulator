@@ -34,14 +34,19 @@ interface OwnedFinisherDescriptor extends UnvalidatedFields {
   readonly successfulCombos: number;
 }
 
+const EMPTY_FIELD_DESCRIPTORS: readonly OwnedFieldDescriptor[] = Object.freeze([]);
+const EMPTY_FINISHER_DESCRIPTORS: readonly OwnedFinisherDescriptor[] = Object.freeze([]);
+const skillHasEffectFinishers = new WeakMap<readonly SkillEffect[], boolean>();
+
 export function fieldDescriptors(catalog: CanonicalCatalog, event: SimulationEvent): readonly OwnedFieldDescriptor[] {
-  const skill = skillForEvent(catalog, event);
-  const descriptors =
-    event.comboFields !== undefined
-      ? event.comboFields
-      : event.type === 'action' && Array.isArray(skill?.comboFields)
-        ? skill.comboFields
-        : [];
+  // Most packets declare no runtime fields and only actions inherit skill-level fields; avoid skill lookups and allocations.
+  if (event.comboFields === undefined && event.type !== 'action') return EMPTY_FIELD_DESCRIPTORS;
+
+  const descriptors = event.comboFields !== undefined ? event.comboFields : skillForEvent(catalog, event)?.comboFields;
+
+  if (descriptors === undefined || (Array.isArray(descriptors) && descriptors.length === 0))
+    return EMPTY_FIELD_DESCRIPTORS;
+
   // Runtime-generated declarations must satisfy the same ownership contract as catalog data.
   return requireOwnedComboDescriptors(
     descriptors,
@@ -64,33 +69,49 @@ export function fieldDescriptors(catalog: CanonicalCatalog, event: SimulationEve
 }
 
 function hasEffectFinishers(effects: readonly SkillEffect[] | undefined): boolean {
-  return Boolean(
-    effects?.some(
-      (effect) =>
-        Array.isArray(effect.comboFinishers) ||
-        Boolean(effectTicks(effect)?.some((tick) => Array.isArray(tick.comboFinishers)))
-    )
+  if (!effects?.length) return false;
+
+  const cached = skillHasEffectFinishers.get(effects);
+
+  if (cached !== undefined) return cached;
+
+  const found = effects.some(
+    (effect) =>
+      Array.isArray(effect.comboFinishers) ||
+      Boolean(effectTicks(effect)?.some((tick) => Array.isArray(tick.comboFinishers)))
   );
+  skillHasEffectFinishers.set(effects, found);
+  return found;
 }
 
 export function finisherDescriptors(
   catalog: CanonicalCatalog,
   event: SimulationEvent
 ): readonly OwnedFinisherDescriptor[] {
-  const skill = skillForEvent(catalog, event);
-  let descriptors: unknown = [];
+  // Only actions and damaging hits can inherit skill-level finishers when the event has none of its own.
+  if (event.comboFinishers === undefined && event.type !== 'action' && event.type !== 'damage')
+    return EMPTY_FINISHER_DESCRIPTORS;
+
+  let descriptors: unknown;
 
   if (event.comboFinishers !== undefined) {
     descriptors = event.comboFinishers;
-  } else if (Array.isArray(skill?.comboFinishers) && !hasEffectFinishers(skill.effects)) {
+  } else {
+    const skill = skillForEvent(catalog, event);
+
+    if (!Array.isArray(skill?.comboFinishers) || !skill.comboFinishers.length || hasEffectFinishers(skill.effects))
+      return EMPTY_FINISHER_DESCRIPTORS;
+
     const sourceMatches = event.sourceId === skill.id;
     const actionWithoutStrikes = event.type === 'action' && !skill.effects?.some((effect) => effect.type === 'strike');
     const damagingPacket = event.type === 'damage' && (event.coefficient || 0) > 0;
 
-    if (sourceMatches && (actionWithoutStrikes || damagingPacket)) {
-      descriptors = skill.comboFinishers;
-    }
+    if (!sourceMatches || (!actionWithoutStrikes && !damagingPacket)) return EMPTY_FINISHER_DESCRIPTORS;
+
+    descriptors = skill.comboFinishers;
   }
+
+  if (Array.isArray(descriptors) && descriptors.length === 0) return EMPTY_FINISHER_DESCRIPTORS;
 
   return requireOwnedComboDescriptors(
     descriptors,

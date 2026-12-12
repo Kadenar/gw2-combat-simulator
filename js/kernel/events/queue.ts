@@ -40,10 +40,14 @@ export function eventCausalOrder(event: Pick<QueuedEvent, 'causalOrder' | 'event
 
 interface HeapEntry<T extends QueuedEvent> {
   readonly event: T;
+  /** Canonical event timestamp retained beside microsecond key to verify integrity without float division. */
+  readonly at: number;
   /** Integer microseconds preserve exact queue ordering while public event timestamps remain seconds. */
   readonly timeKeyMicroseconds: number;
   readonly phase: number;
   readonly causalOrder: number | null;
+  /** Numeric sort key maps untagged entries to Infinity once at insertion so comparisons stay monomorphic. */
+  readonly causalOrderSortKey: number;
   readonly sequence: number;
   readonly priority: number;
   readonly explicitCausalOrder: number | null;
@@ -55,7 +59,7 @@ function compareHeapEntries<T extends QueuedEvent>(left: HeapEntry<T>, right: He
     left.timeKeyMicroseconds - right.timeKeyMicroseconds ||
     left.phase - right.phase ||
     left.priority - right.priority ||
-    (left.causalOrder ?? Infinity) - (right.causalOrder ?? Infinity) ||
+    left.causalOrderSortKey - right.causalOrderSortKey ||
     left.sequence - right.sequence
   );
 }
@@ -120,12 +124,16 @@ export class StableEventQueue<T extends QueuedEvent = QueuedEvent> {
       );
     }
 
+    const explicitCausalOrder = eventCausalOrder(event);
+    const causalOrder = explicitCausalOrder ?? this.currentCausalOrder;
     return {
       event,
+      at,
       timeKeyMicroseconds: timeKey(at),
       phase,
-      causalOrder: eventCausalOrder(event) ?? this.currentCausalOrder,
-      explicitCausalOrder: eventCausalOrder(event),
+      causalOrder,
+      causalOrderSortKey: causalOrder ?? Infinity,
+      explicitCausalOrder,
       priority,
       sequence,
       cancelled: false
@@ -135,17 +143,20 @@ export class StableEventQueue<T extends QueuedEvent = QueuedEvent> {
   enqueue(event: T): T {
     const entry = this.entry(event, this.nextSequence);
     this.nextSequence += 1;
-    this.heap.push(entry);
-    let index = this.heap.length - 1;
+    const heap = this.heap;
+    let index = heap.push(entry) - 1;
+    // Hole-sift up avoids repeated swap tuple allocations and writes the inserted entry once.
     while (index > 0) {
-      const parent = Math.floor((index - 1) / 2);
+      const parent = (index - 1) >>> 1;
+      const parentEntry = heap[parent]!;
 
-      if (compareHeapEntries(this.heap[index], this.heap[parent]) >= 0) break;
+      if (compareHeapEntries(entry, parentEntry) >= 0) break;
 
-      [this.heap[index], this.heap[parent]] = [this.heap[parent], this.heap[index]];
+      heap[index] = parentEntry;
       index = parent;
     }
 
+    heap[index] = entry;
     return entry.event;
   }
 
@@ -158,7 +169,7 @@ export class StableEventQueue<T extends QueuedEvent = QueuedEvent> {
 
     // Keys are captured in the heap; reject edits instead of silently dispatching a corrupted packet.
     if (
-      first.event.at !== first.timeKeyMicroseconds / 1_000_000 ||
+      first.event.at !== first.at ||
       Number(first.event.priority ?? 0) !== first.priority ||
       eventCausalOrder(first.event) !== first.explicitCausalOrder
     ) {
@@ -214,7 +225,15 @@ export class StableEventQueue<T extends QueuedEvent = QueuedEvent> {
     }
 
     this.sameTimeCount = this.current?.at === at ? this.sameTimeCount + 1 : 1;
-    this.current = { at, phase };
+
+    // Reuse the private frontier record because only phaseFor reads it synchronously during enqueue.
+    if (this.current) {
+      this.current.at = at;
+      this.current.phase = phase;
+    } else {
+      this.current = { at, phase };
+    }
+
     this.currentCausalOrder = null;
 
     if (this.sameTimeCount > DEFAULT_EXECUTION_ITERATION_LIMIT) {
@@ -228,11 +247,7 @@ export class StableEventQueue<T extends QueuedEvent = QueuedEvent> {
     if (!this.peek()) return undefined;
 
     const first = this.removeHead()!;
-    this.moveFrontier(
-      first.timeKeyMicroseconds / 1_000_000,
-      first.phase,
-      String(first.event.sourceId ?? first.event.type ?? 'event')
-    );
+    this.moveFrontier(first.at, first.phase, String(first.event.sourceId ?? first.event.type ?? 'event'));
     this.currentCausalOrder = first.causalOrder;
     return first.event;
   }
@@ -242,37 +257,33 @@ export class StableEventQueue<T extends QueuedEvent = QueuedEvent> {
   }
 
   private removeHead(): HeapEntry<T> | undefined {
-    const first = this.heap[0];
-    const last = this.heap.pop();
+    const heap = this.heap;
+    const first = heap[0];
+    const last = heap.pop();
 
-    if (this.heap.length > 0 && last) {
-      this.heap[0] = last;
-      this.siftDown();
+    if (heap.length > 0 && last) {
+      // Hole-sift down places the replacement leaf once without allocating swap tuples.
+      let index = 0;
+      const length = heap.length;
+      while (true) {
+        const left = index * 2 + 1;
+
+        if (left >= length) break;
+
+        const right = left + 1;
+        let smallest = left;
+
+        if (right < length && compareHeapEntries(heap[right]!, heap[left]!) < 0) smallest = right;
+
+        if (compareHeapEntries(last, heap[smallest]!) <= 0) break;
+
+        heap[index] = heap[smallest]!;
+        index = smallest;
+      }
+
+      heap[index] = last;
     }
 
     return first;
-  }
-
-  /** Restore heap order from the replacement head after removing the earliest event. */
-  private siftDown(): void {
-    let index = 0;
-    while (true) {
-      const left = index * 2 + 1;
-      const right = left + 1;
-      let smallest = index;
-
-      if (left < this.heap.length && compareHeapEntries(this.heap[left], this.heap[smallest]) < 0) {
-        smallest = left;
-      }
-
-      if (right < this.heap.length && compareHeapEntries(this.heap[right], this.heap[smallest]) < 0) {
-        smallest = right;
-      }
-
-      if (smallest === index) return;
-
-      [this.heap[index], this.heap[smallest]] = [this.heap[smallest], this.heap[index]];
-      index = smallest;
-    }
   }
 }

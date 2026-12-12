@@ -82,59 +82,78 @@ export function createDamageReportRecorder(): {
   readonly project: (dpsWindow: number) => DamageReportProjection;
 } {
   const breakdown = new Map<string, Omit<Gw2DamageBreakdownEntry, 'damage'>>();
+  // Reuse the resolved breakdown bucket across repeated condition ticks from the same accepted application object.
+  const entryBySource = new WeakMap<
+    DamageSource,
+    { readonly name: string; readonly entry: Omit<Gw2DamageBreakdownEntry, 'damage'> }
+  >();
   const conditions = new Map<string, { name: string; damage: number; stackSeconds: number }>();
   const environment = new Map<string, Gw2EnvironmentConditionBreakdownEntry>();
   const observer: DamageReportObserver = {
     recordDamage({ name, damage, component, hits, source, didCrit }) {
-      const sourceSkill = source?.skillName || source?.name || name;
-      const parentSkill = source?.parentSkillName || '';
-      const skillId = source?.skillId ?? null;
-      const sourceId = source?.sourceId ?? skillId ?? sourceSkill;
-      const identityId = skillId ?? sourceId;
-      // Summon subtype prevents clone and phantasm entries from sharing one identity bucket.
-      const actorIdentity = source?.summonKind
-        ? `${source.actorType}:${source.summonKind}`
-        : (source?.actorType ?? source?.source ?? '');
-      // Named summons keep separate contributions even when both pets use the same skill.
-      const entityName = source?.actorType === ACTOR.SUMMON ? source.entityName || '' : '';
-      const key = source ? `${String(identityId)}|${actorIdentity}|${parentSkill}|${name}|${entityName}` : name;
-      const current: Omit<Gw2DamageBreakdownEntry, 'damage'> = breakdown.get(key) || {
-        name,
-        sourceSkill,
-        parentSkill,
-        damageBreakdownName: source?.damageBreakdownName,
-        icon: source?.icon || '',
-        skillId,
-        sourceId,
-        actorType: source?.actorType,
-        summonKind: source?.summonKind,
-        entityName,
-        source: source?.source,
-        strikeDamage: 0,
-        conditionDamage: 0,
-        hits: 0,
-        critHits: 0,
-        critEligibleHits: 0
-      };
+      let current: Omit<Gw2DamageBreakdownEntry, 'damage'> | undefined;
+      const cached = source ? entryBySource.get(source) : undefined;
 
-      if (current.skillId == null && source?.skillId != null) {
-        current.skillId = source.skillId;
-      }
+      if (cached && cached.name === name) {
+        current = cached.entry;
+      } else {
+        const sourceSkill = source?.skillName || source?.name || name;
+        const parentSkill = source?.parentSkillName || '';
+        const skillId = source?.skillId ?? null;
+        const sourceId = source?.sourceId ?? skillId ?? sourceSkill;
+        const identityId = skillId ?? sourceId;
+        // Summon subtype prevents clone and phantasm entries from sharing one identity bucket.
+        const actorIdentity = source?.summonKind
+          ? `${source.actorType}:${source.summonKind}`
+          : (source?.actorType ?? source?.source ?? '');
+        // Named summons keep separate contributions even when both pets use the same skill.
+        const entityName = source?.actorType === ACTOR.SUMMON ? source.entityName || '' : '';
+        const key = source ? `${String(identityId)}|${actorIdentity}|${parentSkill}|${name}|${entityName}` : name;
+        current = breakdown.get(key);
 
-      if (current.sourceId == null) {
-        current.sourceId = sourceId;
-      }
+        if (!current) {
+          current = {
+            name,
+            sourceSkill,
+            parentSkill,
+            damageBreakdownName: source?.damageBreakdownName,
+            icon: source?.icon || '',
+            skillId,
+            sourceId,
+            actorType: source?.actorType,
+            summonKind: source?.summonKind,
+            entityName,
+            source: source?.source,
+            strikeDamage: 0,
+            conditionDamage: 0,
+            hits: 0,
+            critHits: 0,
+            critEligibleHits: 0
+          };
+          breakdown.set(key, current);
+        } else {
+          if (current.skillId == null && source?.skillId != null) {
+            current.skillId = source.skillId;
+          }
 
-      if (!current.actorType && source?.actorType) {
-        current.actorType = source.actorType;
-      }
+          if (current.sourceId == null) {
+            current.sourceId = sourceId;
+          }
 
-      if (!current.summonKind && source?.summonKind) {
-        current.summonKind = source.summonKind;
-      }
+          if (!current.actorType && source?.actorType) {
+            current.actorType = source.actorType;
+          }
 
-      if (!current.source && source?.source) {
-        current.source = source.source;
+          if (!current.summonKind && source?.summonKind) {
+            current.summonKind = source.summonKind;
+          }
+
+          if (!current.source && source?.source) {
+            current.source = source.source;
+          }
+        }
+
+        if (source) entryBySource.set(source, { name, entry: current });
       }
 
       // Retain only the independent damage components; result projection derives their combined total.
@@ -148,8 +167,6 @@ export function createDamageReportRecorder(): {
         const critShare = didCrit ? eligible : 0;
         current.critHits = (current.critHits || 0) + critShare;
       }
-
-      breakdown.set(key, current);
     },
     recordConditionSettlement({ name, damage, stackSeconds }) {
       const entry = conditions.get(name) ?? { name, damage: 0, stackSeconds: 0 };

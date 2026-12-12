@@ -16,7 +16,7 @@ import { produceRuntimeCombos } from '#gw2/platform/combos/runtime.js';
 import { prepareGw2ComboEvent } from '#gw2/platform/combos/validation.js';
 import { ACTOR } from '#gw2/platform/constants.js';
 import { type AnnouncementEmission, type EffectDelivery } from '#gw2/platform/effects/emission.js';
-import { assertSimulationEvent, type SimulationEventBase } from '#gw2/platform/events/events.js';
+import { assertSimulationEvent, type MutablePacket, type SimulationEventBase } from '#gw2/platform/events/events.js';
 import type { PacketIdentity } from '#gw2/platform/events/identity.js';
 import { normalizeEffectMetadata } from '#gw2/platform/events/metadata.js';
 import type { Gw2ResolverEvent } from '#gw2/platform/events/resolver-event.js';
@@ -65,6 +65,7 @@ interface DeliveryHost {
   reactionParent(event: PacketIdentity): number | undefined;
   eventOrder(): number;
   allocateIdentity<E extends PacketIdentity>(event: E): E;
+  assignIdentity<E extends PacketIdentity>(event: E): E;
   withCause<R>(cause: Gw2ResolverEvent | null, run: () => R): R;
   observePacket(event: Gw2ResolverEvent): void;
   weaponSwap?(event: Gw2ResolverEvent): void;
@@ -171,40 +172,47 @@ export function createEffectDelivery<T extends object>(
     // Direct evaluation admits only the selected owner's payload and explicit environmental assumptions.
     if (!execution.acceptsEffect(event)) return identify(assertSimulationEvent(event));
 
-    if (delivery.cast)
-      event = {
-        activationId:
+    // Mutate delivery defaults onto the freshly detached packet owned by emission instead of stacking spread copies.
+    const mutable: MutablePacket<SimulationEventBase> = event;
+
+    if (delivery.cast) {
+      if (!Object.hasOwn(mutable, 'activationId'))
+        mutable.activationId =
           delivery.cast.independentSourceStrike && event.type === 'damage' && event.sourceId !== delivery.cast.skillId
             ? `${delivery.cast.activationId}:effect:${event.sourceId}`
-            : delivery.cast.activationId,
-        offTarget: delivery.cast.offTarget,
-        ...event
-      };
+            : delivery.cast.activationId;
 
+      if (!Object.hasOwn(mutable, 'offTarget')) mutable.offTarget = delivery.cast.offTarget;
+    }
+
+    // Apply travel after cast eligibility, once at admission, so custom packets land before their derived reactions.
+    let at = gw2Time(event.at);
     const cancelledByCast =
       delivery.cast?.effectiveEnd != null &&
       // Committed actor lifetimes explicitly use Infinity to allow their independent follow-up work.
       delivery.cast.effectiveEnd !== Infinity &&
-      gw2Time(event.at) > gw2Time(delivery.cast.effectiveEnd) &&
+      at > gw2Time(delivery.cast.effectiveEnd) &&
       event.persistsAfterInterrupt !== true;
 
-    // Apply travel after cast eligibility, once at admission, so custom packets land before their derived reactions.
-    if (delivery.cast?.impactDelayMs && isHostileTargetEvent(event))
-      event = { ...event, at: gw2Time(event.at + delivery.cast.impactDelayMs / 1000) };
+    if (delivery.cast?.impactDelayMs && isHostileTargetEvent(event)) {
+      at = gw2Time(event.at + delivery.cast.impactDelayMs / 1000);
+      mutable.at = at;
+    }
 
-    if (cause)
-      event = {
-        activationId:
+    if (cause) {
+      if (!Object.hasOwn(mutable, 'activationId'))
+        mutable.activationId =
           event.type === 'damage' && (event.sourceId !== cause.sourceId || event.actorType !== cause.actorType)
             ? `effect:derived:${++derivedActivationOrder}`
-            : cause.activationId,
-        // Authored fields, including explicit undefined, retain precedence over inherited identity.
-        causalOrder: cause.causalOrder ?? cause.eventOrder,
-        parentEventOrder: cause.eventOrder,
-        ...event
-      };
+            : cause.activationId;
 
-    if (delivery.priority != null) event = { ...event, priority: delivery.priority };
+      // Authored fields, including explicit undefined, retain precedence over inherited identity.
+      if (!Object.hasOwn(mutable, 'causalOrder')) mutable.causalOrder = cause.causalOrder ?? cause.eventOrder;
+
+      if (!Object.hasOwn(mutable, 'parentEventOrder')) mutable.parentEventOrder = cause.eventOrder;
+    }
+
+    if (delivery.priority != null) mutable.priority = delivery.priority;
 
     // Future boons and owned packets reserve identity now, then prepare from live application state.
     const owner = delivery.owner ?? profession.effectOwner?.(ownershipContext, event);
@@ -217,20 +225,33 @@ export function createEffectDelivery<T extends object>(
     }
 
     // Encounter packets must sample the target at delivery, after any intervening phase transition.
-    const deferPreparation =
-      (owner != null || event.type === 'buff' || runtime.encounter != null) && gw2Time(event.at) > runtime.time;
+    const deferPreparation = (owner != null || event.type === 'buff' || runtime.encounter != null) && at > runtime.time;
     const sourceWeaponSet = runtime.activeWeaponSet;
     const prepared = cancelledByCast || deferPreparation ? event : prepareEvent(event, sourceWeaponSet);
+    const beforeValidation = prepared ?? event;
+    // Track whether the packet is still exclusively our freshly cloned instance so identity assignment can mutate in place.
+    const detachedPacket = prepared === event;
     // Deferred packets are validated after their live preparation at dispatch.
-    event = prepareGw2ComboEvent(deferPreparation ? event : withValidatedMetadata(prepared ?? event));
+    const normalized = prepareGw2ComboEvent(deferPreparation ? event : withValidatedMetadata(beforeValidation));
+    const canMutate = detachedPacket && normalized === event;
+    event = normalized;
 
     if (event.kind === 'internal') throw new TypeError('Internal work must use the work factory.');
 
+    const finalAt = Object.is(event.at, at) ? at : gw2Time(event.at);
     // Reserve before validation/admission so suppressed submissions retain their place in causal ordering.
-    const identified = host.allocateIdentity(event);
-    const at = gw2Time(event.at);
-    // Identity allocation already copied the packet. Reuse it when its delivery fields are final.
-    const packet = assertSimulationEvent(Object.is(identified.at, at) ? identified : { ...identified, at });
+    let identified: MutablePacket<SimulationEventBase>;
+
+    if (canMutate) {
+      identified = host.assignIdentity(event);
+      identified.at = finalAt;
+    } else {
+      identified = host.allocateIdentity(event);
+
+      if (!Object.is(identified.at, finalAt)) identified.at = finalAt;
+    }
+
+    const packet = assertSimulationEvent(identified);
 
     if (packet.at < runtime.time) throw new RangeError('Events cannot backdate the live clock.');
 
@@ -247,7 +268,10 @@ export function createEffectDelivery<T extends object>(
 
       if (delivery.settlement === 'reaction') {
         // A reaction transaction exposes its accepted application before the caller's next query, while its queued children remain pending.
-        if (!['condition', 'buff', 'boon_extension'].includes(packet.type) || packet.at !== runtime.time)
+        if (
+          (packet.type !== 'condition' && packet.type !== 'buff' && packet.type !== 'boon_extension') ||
+          packet.at !== runtime.time
+        )
           throw new RangeError('Reaction settlement requires a condition, buff, or boon extension at the live clock.');
 
         withCause(packet, () => {
@@ -314,6 +338,17 @@ export function createEffectDelivery<T extends object>(
     return event;
   }
 
+  /** Validate score-mode announcements that have no proc/log observer without building or queueing a proc packet. */
+  function validateUnobservedAnnouncement(request: AnnouncementEmission): void {
+    const { announcement } = request;
+    const at = gw2Time(announcement.at);
+
+    if (at < runtime.time && request.log) throw new RangeError('Visible announcements cannot backdate the live clock.');
+
+    if (request.attribution?.metadata !== undefined)
+      normalizeEffectMetadata(request.attribution.metadata, profession.catalog.metadataFields);
+  }
+
   function publishAnnouncement(request: AnnouncementEmission, event: Gw2ResolverEvent): void {
     const info = request.announcement;
     runtime.procRecorder?.record(info, runtime.deathTime);
@@ -339,6 +374,28 @@ export function createEffectDelivery<T extends object>(
   }
 
   function dispatchEvent(event: Gw2ResolverEvent): void {
+    // Shared condition pulses bypass deferred preparation, boon scaling, combos, and executed-event history.
+    if (event.type === 'condition_buffer' && !deferredWeaponSets.has(event)) {
+      handlers.dispatch(event, runtime);
+      return;
+    }
+
+    if (event.type === 'condition_tick' && event.offTarget !== true && !deferredWeaponSets.has(event)) {
+      if (runtime.deathTime != null && event.at !== runtime.deathTime) return;
+
+      handlers.dispatch(event, runtime);
+
+      if (
+        runtime.deathTime == null &&
+        (runtime.encounter ? runtime.encounter.deathTime !== null : targetHealthReached(config, runtime, 0))
+      ) {
+        runtime.deathTime = event.at;
+        lethalActivation = event.activationId;
+      }
+
+      return;
+    }
+
     const sourceWeaponSet = deferredWeaponSets.get(event);
 
     if (sourceWeaponSet !== undefined) {
@@ -365,25 +422,29 @@ export function createEffectDelivery<T extends object>(
     // Every boon samples live modifiers exactly once at application, retaining its reserved queue position.
     const delivery = packetDelivery.get(event);
 
-    if (event.type === 'buff' && isStandardBoon(event.kind ?? '')) {
-      const baseDuration = event.duration ?? 0;
-      const scaledDuration = gw2ResolverBoonDuration(
-        runtime,
-        delivery?.durationContext ? { ...delivery.durationContext, at: event.at } : event,
-        event.kind ?? '',
-        baseDuration,
-        { fixedDuration: event.fixedDuration === true }
-      );
-      event = {
-        ...event,
-        duration:
-          event.fixedDuration === true
-            ? scaledDuration
-            : (profession.boonDuration?.(boonDurationContext, event, baseDuration, scaledDuration) ?? scaledDuration)
-      };
-    }
+    if (event.type === 'buff') {
+      if (isStandardBoon(event.kind ?? '')) {
+        const baseDuration = event.duration ?? 0;
+        const scaledDuration = gw2ResolverBoonDuration(
+          runtime,
+          delivery?.durationContext ? { ...delivery.durationContext, at: event.at } : event,
+          event.kind ?? '',
+          baseDuration,
+          { fixedDuration: event.fixedDuration === true }
+        );
+        event = {
+          ...event,
+          duration:
+            event.fixedDuration === true
+              ? scaledDuration
+              : (profession.boonDuration?.(boonDurationContext, event, baseDuration, scaledDuration) ?? scaledDuration)
+        };
+      }
 
-    event = normalizeBoonDuration(event);
+      event = normalizeBoonDuration(event);
+    } else if (event.type === 'boon_extension') {
+      event = normalizeBoonDuration(event);
+    }
 
     // Inherited combat boundaries remain pending until their queued marker actually executes.
     if (event.type === 'combat_start') runtime.engagementController.dispatchMarker(event.at);
@@ -480,11 +541,20 @@ export function createEffectDelivery<T extends object>(
 
     if (event.type === 'weapon_set' || event.type === 'sigil_swap') host.weaponSwap?.(event);
 
-    if (['action', 'weapon_set', 'boon_extension', 'marker'].includes(event.type)) runtime.observations.record(event);
+    const eventType = event.type;
+
+    if (
+      eventType === 'action' ||
+      eventType === 'weapon_set' ||
+      eventType === 'boon_extension' ||
+      eventType === 'marker'
+    )
+      runtime.observations.record(event);
 
     if (!preparedCombos.has(event)) produceRuntimeCombos(runtime, profession.catalog, event);
 
-    if (!['condition_buffer', 'condition_tick', 'action_update'].includes(event.type)) recordExecuted(event);
+    if (eventType !== 'condition_buffer' && eventType !== 'condition_tick' && eventType !== 'action_update')
+      recordExecuted(event);
 
     if (
       runtime.deathTime == null &&
@@ -498,6 +568,7 @@ export function createEffectDelivery<T extends object>(
   return {
     submitEffect,
     announceEffect,
+    validateUnobservedAnnouncement,
     publishAnnouncement,
     dispatchEvent,
     executed,

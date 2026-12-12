@@ -15,9 +15,16 @@ export function produceRuntimeCombos(
   // Non-damaging activations can declare a finisher explicitly without inventing a strike or boon.
   const explicitMarkerFinisher = event.type === 'marker' && Array.isArray(event.comboFinishers);
 
+  const type = event.type;
+
   if (
     event.cancelled ||
-    (!explicitMarkerFinisher && !['action', 'damage', 'condition', 'control', 'buff'].includes(event.type))
+    (!explicitMarkerFinisher &&
+      type !== 'action' &&
+      type !== 'damage' &&
+      type !== 'condition' &&
+      type !== 'control' &&
+      type !== 'buff')
   )
     return;
 

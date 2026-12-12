@@ -12,6 +12,8 @@ const AUDIENCE_FIELDS = new Set([
   'eligibleCompanionIds'
 ]);
 
+const normalizedAudiences = new WeakSet<EffectAudience>();
+
 /** Validates and freezes the one recipient-selection shape accepted by authored and procedural effects. */
 export function normalizeEffectAudience(value: unknown): EffectAudience | undefined {
   if (value == null) return undefined;
@@ -20,10 +22,19 @@ export function normalizeEffectAudience(value: unknown): EffectAudience | undefi
     throw new TypeError('Effect audience must be an object.');
   }
 
-  const audience = value as UnvalidatedFields;
-  const unknownFields = Object.keys(audience).filter((field) => !AUDIENCE_FIELDS.has(field));
+  // Frozen audiences produced here are immutable; skip re-validating on repeated recipient queries.
+  if (normalizedAudiences.has(value as EffectAudience)) return value as EffectAudience;
 
-  if (unknownFields.length) {
+  const audience = value as UnvalidatedFields;
+  let unknownFields: string[] | undefined;
+  for (const field of Object.keys(audience)) {
+    if (!AUDIENCE_FIELDS.has(field)) {
+      unknownFields ??= [];
+      unknownFields.push(field);
+    }
+  }
+
+  if (unknownFields) {
     throw new TypeError(
       `Effect audience has unsupported field${unknownFields.length === 1 ? '' : 's'}: ${unknownFields.join(', ')}`
     );
@@ -68,7 +79,7 @@ export function normalizeEffectAudience(value: unknown): EffectAudience | undefi
     throw new TypeError('Effect audience eligibleCompanionIds must be non-empty strings.');
   }
 
-  return Object.freeze({
+  const normalized = Object.freeze({
     recipients: audience.recipients,
     ...(alliedPlayerIndex == null ? {} : { alliedPlayerIndex }),
     ...(audience.affectsSelf == null ? {} : { affectsSelf: audience.affectsSelf }),
@@ -77,4 +88,6 @@ export function normalizeEffectAudience(value: unknown): EffectAudience | undefi
       ? {}
       : { eligibleCompanionIds: Object.freeze([...new Set(audience.eligibleCompanionIds)]) })
   }) as EffectAudience;
+  normalizedAudiences.add(normalized);
+  return normalized;
 }

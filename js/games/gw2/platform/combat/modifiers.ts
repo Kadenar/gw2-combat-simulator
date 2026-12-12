@@ -4,6 +4,7 @@
  * apply in order, while damage additions share one outgoing bucket before independent multipliers.
  */
 import type { Gw2Stats } from '#gw2/platform/attributes/stats.js';
+import { hasTrait } from '#gw2/platform/builds/selected-traits.js';
 import type {
   Gw2CombatQuery,
   Gw2ConditionSample,
@@ -73,6 +74,24 @@ const EMPTY_MODIFIER_PARAMETERS: Readonly<Record<string, number>> = Object.freez
 
 /** Unauthored targets preserve their read-only input without allocating per-selection evaluators or attribute copies. */
 const unchangedValue = Object.freeze(<T>(_context: Gw2ModifierContext, value: T): T => value);
+
+interface TraitModifierGate {
+  readonly traitId: SkillId;
+  readonly innerWhen: ((context: Gw2ModifierContext) => boolean) | null;
+}
+
+// Track trait-selection gates privately so per-build specialization can prune unselected rules without changing rule shapes.
+const traitModifierGates = new WeakMap<object, TraitModifierGate>();
+
+/** Records a trait-gated modifier's required trait and inner predicate for per-selection specialization. */
+export function tagTraitModifierRule<TRule extends Gw2ModifierRule>(
+  rule: TRule,
+  traitId: SkillId,
+  innerWhen: ((context: Gw2ModifierContext) => boolean) | null
+): TRule {
+  traitModifierGates.set(rule, { traitId, innerWhen });
+  return rule;
+}
 
 /**
  * Creates an error tied to a declaration's stable id so invalid profession
@@ -211,18 +230,26 @@ function normalizeRule(rule: Gw2ModifierRule, declarationIndex: number): Readonl
     }
   }
 
+  const allowZero = targets.every(
+    (target) => target === MODIFIER_TARGET.CONDITION_BASE_DURATION || target === MODIFIER_TARGET.STRIKE_DAMAGE
+  );
+  const field: 'amount' | 'factor' = operation === 'multiply' ? 'factor' : 'amount';
+  const gate = traitModifierGates.get(rule);
   const normalized = {
     id,
     label: label || null,
     targets,
     operation,
+    field,
+    allowZero,
     parameters: normalizeParameters({ ...rule, id }),
     when: rule.when || null,
+    requiredTraitId: gate?.traitId,
+    innerWhen: gate ? gate.innerWhen : rule.when || null,
     order,
     declarationIndex,
     conditionSampleInvariant: rule.conditionSampleInvariant === true
   };
-  const field = operation === 'multiply' ? 'factor' : 'amount';
   // Zero suppresses strike damage or a base-duration application; other scalar multipliers stay positive.
   const resolver = normalizeResolver(
     { ...rule, id },
@@ -230,9 +257,7 @@ function normalizeRule(rule: Gw2ModifierRule, declarationIndex: number): Readonl
     field === 'factor'
       ? {
           positive: true,
-          allowZero: targets.every(
-            (target) => target === MODIFIER_TARGET.CONDITION_BASE_DURATION || target === MODIFIER_TARGET.STRIKE_DAMAGE
-          )
+          allowZero
         }
       : undefined
   );
@@ -308,21 +333,20 @@ function resolveNumeric(
   target: Gw2ModifierTarget
 ): number {
   const declared = rule[field];
-  const value = typeof declared === 'function' ? declared(context, target, rule.parameters) : declared;
 
-  const allowZero = rule.targets.every(
-    (ruleTarget) =>
-      ruleTarget === MODIFIER_TARGET.CONDITION_BASE_DURATION || ruleTarget === MODIFIER_TARGET.STRIKE_DAMAGE
-  );
+  // Static operands were validated during normalization, so avoid repeating numeric checks on every combat tick.
+  if (typeof declared === 'number') return declared;
+
+  const value = declared!(context, target, rule.parameters);
 
   if (
     typeof value !== 'number' ||
     !Number.isFinite(value) ||
-    (field === 'factor' && !(value > 0 || (allowZero && value === 0)))
+    (field === 'factor' && !(value > 0 || (rule.allowZero && value === 0)))
   ) {
     throw ruleError(
       rule.id,
-      `${field} must resolve to ${field === 'factor' ? (allowZero ? 'a non-negative ' : 'a positive ') : 'a '}finite number.`
+      `${field} must resolve to ${field === 'factor' ? (rule.allowZero ? 'a non-negative ' : 'a positive ') : 'a '}finite number.`
     );
   }
 
@@ -546,6 +570,90 @@ function createDamageHook(
   return Object.freeze(hook);
 }
 
+/** Keeps the sorted rules and bucket policies of one compiled hook set so a trait selection can rebuild pruned hooks. */
+interface CompiledModifierSpec {
+  readonly rulesByTarget: Readonly<Record<Gw2ModifierTarget, readonly Readonly<Gw2NormalizedModifierRule>[]>>;
+  readonly policies: Readonly<Record<Gw2DamageModifierTarget, Gw2DamageBucketPolicy>>;
+  readonly specializedByTraitKey: Map<string, Readonly<Gw2SpecializedModifierHooks>>;
+}
+
+/**
+ * Attribute rules stay on the compiled hook set. The profession's attribute phases wrap that evaluator, so a
+ * specialized copy would never run.
+ */
+type Gw2SpecializedModifierHooks = Omit<Gw2ModifierHooks, 'modifyAttributes'>;
+
+const MAX_SPECIALIZED_CACHE_ENTRIES = 64;
+const compiledModifierSpecs = new WeakMap<object, CompiledModifierSpec>();
+
+/** Share compiled rule metadata with wrapper objects (e.g. compiled profession calculations) for per-build specialization. */
+export function linkModifierHooks(target: object, source: Readonly<Gw2ModifierHooks>): void {
+  const spec = compiledModifierSpecs.get(source);
+
+  if (spec) compiledModifierSpecs.set(target, spec);
+}
+
+/**
+ * Specializes compiled modifier hooks for a fixed trait selection, pruning unselected trait rules and removing
+ * redundant per-hit trait-membership checks while preserving rule ordering and equipment bucket policies.
+ */
+export function specializeModifierHooks(
+  source: object,
+  traits: ReadonlySet<string | number>
+): Readonly<Gw2SpecializedModifierHooks> | null {
+  const spec = compiledModifierSpecs.get(source);
+
+  if (!spec) return null;
+
+  const key = [...traits].map(String).sort().join(',');
+  const cached = spec.specializedByTraitKey.get(key);
+
+  if (cached) return cached;
+
+  const filterTarget = (target: Gw2ModifierTarget): readonly Readonly<Gw2NormalizedModifierRule>[] => {
+    const original = spec.rulesByTarget[target];
+
+    if (!original.length) return original;
+
+    const filtered: Readonly<Gw2NormalizedModifierRule>[] = [];
+    for (let index = 0; index < original.length; index += 1) {
+      const rule = original[index]!;
+
+      if (rule.requiredTraitId !== undefined && !hasTrait(traits, rule.requiredTraitId)) continue;
+
+      filtered.push(rule.requiredTraitId !== undefined ? Object.freeze({ ...rule, when: rule.innerWhen }) : rule);
+    }
+
+    return Object.freeze(filtered);
+  };
+
+  const filteredByTarget = {
+    criticalChance: filterTarget('criticalChance'),
+    criticalDamage: filterTarget('criticalDamage'),
+    strikeDamage: filterTarget('strikeDamage'),
+    conditionDamage: filterTarget('conditionDamage'),
+    conditionDuration: filterTarget('conditionDuration'),
+    conditionBaseDuration: filterTarget('conditionBaseDuration')
+  };
+  const specialized = Object.freeze({
+    modifyCriticalChance: createScalarHook(filteredByTarget.criticalChance, 'criticalChance'),
+    modifyCriticalDamage: createScalarHook(filteredByTarget.criticalDamage, 'criticalDamage'),
+    modifyConditionBaseDuration: createScalarHook(filteredByTarget.conditionBaseDuration, 'conditionBaseDuration'),
+    modifyConditionDuration: createScalarHook(filteredByTarget.conditionDuration, 'conditionDuration'),
+    modifyStrikeDamage: createDamageHook(filteredByTarget.strikeDamage, 'strikeDamage', spec.policies.strikeDamage),
+    modifyConditionDamage: createDamageHook(
+      filteredByTarget.conditionDamage,
+      'conditionDamage',
+      spec.policies.conditionDamage
+    )
+  });
+
+  if (spec.specializedByTraitKey.size >= MAX_SPECIALIZED_CACHE_ENTRIES) spec.specializedByTraitKey.clear();
+
+  spec.specializedByTraitKey.set(key, specialized);
+  return specialized;
+}
+
 /**
  * Compiles one complete evaluator object: unused scalar/attribute targets are identities,
  * while damage targets always evaluate equipment participation, even without authored rules.
@@ -597,7 +705,7 @@ export function createModifierHooks({
 
   Object.freeze(rulesByTarget);
 
-  return Object.freeze({
+  const hooks = Object.freeze({
     modifyAttributes: createAttributeHook(rulesByTarget),
     modifyCriticalChance: createScalarHook(rulesByTarget.criticalChance, 'criticalChance'),
     modifyCriticalDamage: createScalarHook(rulesByTarget.criticalDamage, 'criticalDamage'),
@@ -606,6 +714,12 @@ export function createModifierHooks({
     modifyStrikeDamage: createDamageHook(rulesByTarget.strikeDamage, 'strikeDamage', policies.strikeDamage),
     modifyConditionDamage: createDamageHook(rulesByTarget.conditionDamage, 'conditionDamage', policies.conditionDamage)
   });
+  compiledModifierSpecs.set(hooks, {
+    rulesByTarget,
+    policies,
+    specializedByTraitKey: new Map()
+  });
+  return hooks;
 }
 
 type Gw2ModifierTarget =
@@ -706,10 +820,14 @@ interface Gw2NormalizedModifierRule {
   readonly label: string | null;
   readonly targets: readonly Gw2ModifierTarget[];
   readonly operation: Gw2ModifierOperation;
+  readonly field: 'amount' | 'factor';
+  readonly allowZero: boolean;
   readonly amount?: number | Gw2ModifierNumericResolver;
   readonly factor?: number | Gw2ModifierNumericResolver;
   readonly parameters: Readonly<Record<string, number>>;
   readonly when: ((context: Gw2ModifierContext) => boolean) | null;
+  readonly requiredTraitId?: SkillId;
+  readonly innerWhen: ((context: Gw2ModifierContext) => boolean) | null;
   readonly order: number;
   readonly declarationIndex: number;
   readonly conditionSampleInvariant: boolean;

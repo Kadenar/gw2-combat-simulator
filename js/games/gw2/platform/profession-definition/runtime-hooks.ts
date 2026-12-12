@@ -174,7 +174,36 @@ const transformFourth: CombineRule = (fns) => {
 };
 
 /** Policy lists concatenate in declaration order; contributors with no entries return an empty array. */
-const collect: CombineRule = (fns) => (a) => fns.flatMap((fn) => fn(a) as readonly unknown[]);
+const collect: CombineRule = (fns) => {
+  if (fns.length === 1) {
+    const [only] = fns;
+    return (a) => only(a);
+  }
+
+  if (fns.length === 2) {
+    const [first, second] = fns;
+    return (a) => {
+      const left = first(a) as readonly unknown[];
+      const right = second(a) as readonly unknown[];
+
+      if (!left.length) return right;
+
+      if (!right.length) return left;
+
+      return [...left, ...right];
+    };
+  }
+
+  return (a) => {
+    const result: unknown[] = [];
+    for (let index = 0; index < fns.length; index += 1) {
+      const items = fns[index]!(a) as readonly unknown[];
+      for (let itemIndex = 0; itemIndex < items.length; itemIndex += 1) result.push(items[itemIndex]);
+    }
+
+    return result;
+  };
+};
 
 /** Later defined labels override earlier ones; a nullish label keeps the prior one. */
 const lastDefined: CombineRule = (fns) => {

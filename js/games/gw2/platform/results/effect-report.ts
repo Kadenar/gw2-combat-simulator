@@ -44,10 +44,19 @@ export interface EffectReportObserver {
   finish(end: number): EffectReport;
 }
 
+interface RecordedSegment {
+  readonly source?: EffectSource;
+  readonly start: number;
+  end: number;
+  readonly count: number;
+  readonly countLimit: number | null;
+  readonly expiresAt: number | null;
+}
+
 interface RecordedEffect {
   state: EffectState<EffectSource>;
   at: number;
-  segments: EffectSegment[];
+  segments: RecordedSegment[];
   owner: string;
   capture: number;
 }
@@ -68,6 +77,8 @@ function effectGroup<T>(groups: Map<string, Map<string, T>>, key: string): Map<s
 export class EffectRecorder implements EffectReportObserver {
   private readonly tracks = new Map<string, RecordedEffect>();
   private readonly owners = new Map<string, Set<RecordedEffect>>();
+  // Fast-path single-track scopes (nearly all buff/condition scopes) to avoid 4-level Map lookups per update.
+  private readonly primaryTrackByOwner = new Map<string, RecordedEffect>();
   private readonly origins = new Map<string, Map<string, Map<string, Map<string, RecordedEffect>>>>();
   private readonly sources = new WeakMap<SimulationEvent, EffectSource>();
   private captureNumber = 0;
@@ -97,10 +108,32 @@ export class EffectRecorder implements EffectReportObserver {
 
   /** Keep scalar windows detached while sharing their compact, immutable source records across captures. */
   private snapshotEffectState(state: EffectState): EffectState<EffectSource> {
+    const sourceWindows = state.windows;
+    const length = sourceWindows.length;
+    const windows: Array<{
+      readonly expiresAt: number | null;
+      readonly removedAt?: number;
+      readonly stacks: number;
+      readonly source?: EffectSource;
+    }> = new Array(length);
+
+    for (let index = 0; index < length; index += 1) {
+      const window = sourceWindows[index]!;
+      const source = window.source === undefined ? undefined : this.copySource(window.source);
+      windows[index] =
+        window.removedAt === undefined
+          ? source === undefined
+            ? { expiresAt: window.expiresAt, stacks: window.stacks }
+            : { expiresAt: window.expiresAt, stacks: window.stacks, source }
+          : source === undefined
+            ? { expiresAt: window.expiresAt, removedAt: window.removedAt, stacks: window.stacks }
+            : { expiresAt: window.expiresAt, removedAt: window.removedAt, stacks: window.stacks, source };
+    }
+
     return {
       ...state,
-      source: this.copySource(state.source),
-      windows: state.windows.map((window) => ({ ...window, source: this.copySource(window.source) }))
+      source: state.source === undefined ? undefined : this.copySource(state.source),
+      windows
     };
   }
 
@@ -113,9 +146,25 @@ export class EffectRecorder implements EffectReportObserver {
       this.owners.set(owner, owned);
     }
 
-    for (const state of states) {
-      const kinds = effectGroup(effectGroup(effectGroup(this.origins, state.origin), state.recipient), state.category);
-      const previous = kinds.get(state.kind);
+    const primary = this.primaryTrackByOwner.get(owner);
+
+    for (let stateIndex = 0; stateIndex < states.length; stateIndex += 1) {
+      const state = states[stateIndex]!;
+      let previous: RecordedEffect | undefined;
+      let kinds: Map<string, RecordedEffect> | undefined;
+
+      if (
+        primary &&
+        primary.state.kind === state.kind &&
+        primary.state.origin === state.origin &&
+        primary.state.recipient === state.recipient &&
+        primary.state.category === state.category
+      ) {
+        previous = primary;
+      } else {
+        kinds = effectGroup(effectGroup(effectGroup(this.origins, state.origin), state.recipient), state.category);
+        previous = kinds.get(state.kind);
+      }
 
       if (previous && previous.owner !== owner)
         throw new TypeError(`Effect track already belongs to ${previous.owner}: ${state.kind}`);
@@ -135,17 +184,29 @@ export class EffectRecorder implements EffectReportObserver {
         previous.state.name === state.name &&
         previous.state.source?.eventOrder === state.source?.eventOrder &&
         previous.state.source?.at === state.source?.at &&
-        previous.state.windows.length === state.windows.length &&
-        previous.state.windows.every(
-          (window, index) =>
-            window.expiresAt === state.windows[index]!.expiresAt &&
-            window.removedAt === state.windows[index]!.removedAt &&
-            window.stacks === state.windows[index]!.stacks &&
-            window.source?.eventOrder === state.windows[index]!.source?.eventOrder &&
-            window.source?.at === state.windows[index]!.source?.at
-        )
-      )
-        continue;
+        previous.state.windows.length === state.windows.length
+      ) {
+        const previousWindows = previous.state.windows;
+        const nextWindows = state.windows;
+        let equal = true;
+        for (let index = 0; index < previousWindows.length; index += 1) {
+          const prev = previousWindows[index]!;
+          const next = nextWindows[index]!;
+
+          if (
+            prev.expiresAt !== next.expiresAt ||
+            prev.removedAt !== next.removedAt ||
+            prev.stacks !== next.stacks ||
+            prev.source?.eventOrder !== next.source?.eventOrder ||
+            prev.source?.at !== next.source?.at
+          ) {
+            equal = false;
+            break;
+          }
+        }
+
+        if (equal) continue;
+      }
 
       if (previous) {
         this.advance(previous, at);
@@ -154,11 +215,17 @@ export class EffectRecorder implements EffectReportObserver {
         previous.owner = owner;
       } else {
         const track = { state: this.snapshotEffectState(state), at, segments: [], owner, capture };
-        kinds.set(state.kind, track);
+        kinds!.set(state.kind, track);
         owned.add(track);
+
+        if (owned.size === 1) this.primaryTrackByOwner.set(owner, track);
+
         this.tracks.set(`${state.origin}:${state.recipient}:${state.category}:${state.kind}`, track);
       }
     }
+
+    // Fast path: when this scope's single track was just visited, nothing in `owned` can have been omitted.
+    if (owned.size === 1 && primary && primary.capture === capture) return;
 
     // Complete snapshots clear only their own tracks; incremental callers never scan unrelated owners.
     for (const track of owned) {
@@ -169,44 +236,86 @@ export class EffectRecorder implements EffectReportObserver {
     }
   }
 
+  /**
+   * Records the track's value over one interval. A zero count adds nothing, and an interval that continues the last
+   * segment with the same value extends that segment.
+   */
+  private appendInterval(track: RecordedEffect, start: number, finish: number): void {
+    if (finish <= start) return;
+
+    // Each segment is half-open, so its value is the state just after its start.
+    const value = effectStateIntervalValue(track.state, start);
+
+    if (!value.count) return;
+
+    const previous = track.segments.at(-1);
+
+    if (
+      previous &&
+      previous.end === start &&
+      previous.count === value.count &&
+      previous.countLimit === track.state.countLimit &&
+      previous.expiresAt === value.expiresAt &&
+      previous.source?.eventOrder === value.source?.eventOrder &&
+      previous.source?.at === value.source?.at
+    ) {
+      // Segments remain private until finish(), so extend the contiguous tail in place.
+      previous.end = finish;
+    } else {
+      track.segments.push({
+        start,
+        end: finish,
+        count: value.count,
+        expiresAt: value.expiresAt,
+        countLimit: track.state.countLimit,
+        source: value.source
+      });
+    }
+  }
+
   private advance(track: RecordedEffect, end: number): void {
     if (end < track.at) throw new RangeError('Effect observations must follow execution time.');
 
-    const boundaries = [
-      track.at,
-      ...new Set(
-        // A removed window's segment ends at its removal, not its natural deadline.
-        track.state.windows.map(buffApplicationExpiry).filter((at) => at > track.at && at < end)
-      ),
-      end
-    ].sort((a, b) => a - b);
-    for (let index = 1; index < boundaries.length; index++) {
-      const start = boundaries[index - 1]!;
-      const finish = boundaries[index]!;
+    if (end === track.at) return;
 
-      if (finish <= start) continue;
+    const windows = track.state.windows;
 
-      // Each segment is half-open, so its value is the state just after its start.
-      const value = effectStateIntervalValue(track.state, start);
-
-      if (!value.count) continue;
-
-      const segment = { start, end: finish, ...value, countLimit: track.state.countLimit, source: value.source };
-      const previous = track.segments.at(-1);
-
-      if (
-        previous &&
-        previous.end === start &&
-        previous.count === segment.count &&
-        previous.countLimit === segment.countLimit &&
-        previous.expiresAt === segment.expiresAt &&
-        previous.source?.eventOrder === segment.source?.eventOrder &&
-        previous.source?.at === segment.source?.at
-      )
-        track.segments[track.segments.length - 1] = { ...previous, end: finish };
-      else track.segments.push(segment);
+    if (!windows.length) {
+      track.at = end;
+      return;
     }
 
+    // Fast path: most transitions have no window expiring strictly inside (track.at, end).
+    let innerBoundaries: number[] | undefined;
+    for (let index = 0; index < windows.length; index += 1) {
+      // A removed window's segment ends at its removal, not its natural deadline.
+      const expiry = buffApplicationExpiry(windows[index]!);
+
+      if (expiry > track.at && expiry < end) {
+        innerBoundaries ??= [];
+        innerBoundaries.push(expiry);
+      }
+    }
+
+    if (!innerBoundaries) {
+      this.appendInterval(track, track.at, end);
+      track.at = end;
+      return;
+    }
+
+    if (innerBoundaries.length > 1) innerBoundaries.sort((a, b) => a - b);
+
+    let start = track.at;
+    for (let index = 0; index < innerBoundaries.length; index += 1) {
+      const boundary = innerBoundaries[index]!;
+
+      if (boundary === start) continue;
+
+      this.appendInterval(track, start, boundary);
+      start = boundary;
+    }
+
+    this.appendInterval(track, start, end);
     track.at = end;
   }
 
@@ -215,9 +324,15 @@ export class EffectRecorder implements EffectReportObserver {
     for (const [id, track] of this.tracks) {
       this.advance(track, end);
       const { windows: _windows, ...metadata } = track.state;
-      const segments = track.segments
-        .filter((segment) => segment.start < end)
-        .map((segment) => ({ ...segment, end: Math.min(end, segment.end) }));
+      const segments: EffectSegment[] = [];
+      for (let index = 0; index < track.segments.length; index += 1) {
+        const segment = track.segments[index]!;
+
+        if (segment.start >= end) continue;
+
+        segments.push({ ...segment, end: Math.min(end, segment.end) });
+      }
+
       const terminal = effectStateIntervalValue(track.state, end);
       tracks.push({ ...metadata, id, segments, terminal });
     }

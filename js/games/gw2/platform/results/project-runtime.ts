@@ -20,6 +20,7 @@ import type {
 } from '#gw2/platform/results/types.js';
 import type { DamageRuntimeResult, RuntimeExecution } from '#gw2/platform/simulation/run-contract.js';
 import type { Gw2Runtime } from '#gw2/platform/simulation/runtime-state.js';
+import { cloneData } from '#kernel/core/clone.js';
 
 /** Project settled combat and planning facts without dispatching work or advancing time. */
 export function projectRuntimeResult<T extends object>(
@@ -65,30 +66,28 @@ export function projectRuntimeResult<T extends object>(
   if (!projectDamageReport) throw new Error('Detailed results require a damage report projector.');
 
   execution.report?.(runtime, score.combatEndTime);
-  // Queued companion commands can start later with a different speed; report the executed animation, not its reservation.
-  const companionActions = new Map(
-    executed
-      .filter(
-        (event) =>
-          event.type === 'action' &&
-          event.actorType === ACTOR.SUMMON &&
-          event.activationId &&
-          event.skillId != null &&
-          profession.catalog.skillsById.get(event.skillId)?.independentCast
-      )
-      .map((event) => [event.activationId, event])
-  );
-  // Keep actual equipment transitions on authored steps beyond the combat event window; bar refreshes are excluded.
-  const weaponSwaps = new Map(
-    executed
-      .filter(
-        (event) =>
-          event.type === 'weapon_set' &&
-          event.skillId != null &&
-          profession.catalog.skillsById.get(event.skillId)?.inputCategory === 'weapon-swap'
-      )
-      .map((event) => [event.activationId, event.weaponSet])
-  );
+  // Index companion casts and weapon swaps in one scan over executed events.
+  const companionActions = new Map<unknown, Gw2ResolverEvent>();
+  const weaponSwaps = new Map<unknown, number | undefined>();
+  for (let index = 0; index < executed.length; index += 1) {
+    const event = executed[index]!;
+
+    if (
+      event.type === 'action' &&
+      event.actorType === ACTOR.SUMMON &&
+      event.activationId &&
+      event.skillId != null &&
+      profession.catalog.skillsById.get(event.skillId)?.independentCast
+    )
+      companionActions.set(event.activationId, event);
+    else if (
+      event.type === 'weapon_set' &&
+      event.skillId != null &&
+      profession.catalog.skillsById.get(event.skillId)?.inputCategory === 'weapon-swap'
+    )
+      weaponSwaps.set(event.activationId, event.weaponSet);
+  }
+
   const steps = runtime.steps.map((step) => {
     const weaponSwapTo = weaponSwaps.get(step.activationId);
 
@@ -121,7 +120,7 @@ export function projectRuntimeResult<T extends object>(
     warnings: locateDiagnostics(combat.warnings, steps),
     output: 'detailed' as const,
     // Output consumers may edit their observations without changing accepted command history.
-    steps: structuredClone(steps),
+    steps: cloneData(steps),
     inputTrace,
     rotationApm: rotationApm(
       {
