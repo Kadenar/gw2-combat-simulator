@@ -19,11 +19,7 @@ export function templateSpecializations(manifest: readonly BuildTemplateSection[
   return [...new Set(manifest.map(({ section }) => section))];
 }
 
-export function templateTileContent(preset: BuildTemplatePreset): {
-  name: string;
-  weapons: string;
-  dps: string;
-} {
+export function templateTileContent(preset: BuildTemplatePreset): { name: string; weapons: string; dps: string } {
   // Split labels into role, weapons, and a numeric benchmark; the list supplies a shared DPS heading.
   const category = templateCategory(preset);
   const boon = templateBoon(preset);

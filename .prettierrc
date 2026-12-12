@@ -4,6 +4,7 @@
   "htmlWhitespaceSensitivity": "css",
   "insertPragma": false,
   "jsxSingleQuote": true,
+  "objectWrap": "collapse",
   "printWidth": 120,
   "proseWrap": "always",
   "quoteProps": "as-needed",

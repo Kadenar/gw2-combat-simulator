@@ -37,13 +37,7 @@
     { "name": "Tactics", "traits": "1-1-1" },
     { "name": "Berserker", "traits": "1-1-1" }
   ],
-  "selectedSkillIds": {
-    "Heal": 30189,
-    "Utility1": 14516,
-    "Utility2": 14404,
-    "Utility3": 30258,
-    "Elite": 30343
-  },
+  "selectedSkillIds": { "Heal": 30189, "Utility1": 14516, "Utility2": 14404, "Utility3": 30258, "Elite": 30343 },
   "assumptions": {
     "simulationMode": "deterministic",
     "might": 25,

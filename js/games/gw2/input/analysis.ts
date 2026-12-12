@@ -27,10 +27,7 @@ export interface InputAnalysis {
   windows: InputWindow[];
   reachCounts: Record<InputReach | 'unknown', number>;
   modifierActions: number;
-  coverage: {
-    actions: number;
-    missing: { control: InputControlId | null; count: number }[];
-  };
+  coverage: { actions: number; missing: { control: InputControlId | null; count: number }[] };
 }
 
 /** Descriptive WASD reach groups, not weights or a measure of execution difficulty. */
@@ -110,9 +107,6 @@ export function analyzeInputTrace(trace: InputTrace, profile: InputProfile): Inp
     windows: selected,
     reachCounts,
     modifierActions,
-    coverage: {
-      actions: inputs.length,
-      missing: [...missing.values()]
-    }
+    coverage: { actions: inputs.length, missing: [...missing.values()] }
   };
 }

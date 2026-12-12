@@ -83,17 +83,8 @@ const mantraSkills: Record<MantraSkillId, SkillDefinition> = {
     castTimeMs: 0,
     canCastConcurrently: true,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 0.7,
-        hits: 1
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.BURNING,
-        stacks: 1,
-        duration: 8
-      }
+      { type: 'strike', coefficient: 0.7, hits: 1 },
+      { type: 'condition', condition: CONDITION.BURNING, stacks: 1, duration: 8 }
     ]
   },
   [ID.FLAME_SURGE]: {
@@ -106,17 +97,8 @@ const mantraSkills: Record<MantraSkillId, SkillDefinition> = {
     castTimeMs: 0,
     canCastConcurrently: true,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 0.7,
-        hits: 1
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.BURNING,
-        stacks: 3,
-        duration: 8
-      }
+      { type: 'strike', coefficient: 0.7, hits: 1 },
+      { type: 'condition', condition: CONDITION.BURNING, stacks: 3, duration: 8 }
     ]
   },
   [ID.MANTRA_OF_POTENCE]: {
@@ -189,11 +171,7 @@ const mantraSkills: Record<MantraSkillId, SkillDefinition> = {
     castTimeMs: 0,
     canCastConcurrently: true,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 0.7,
-        hits: 1
-      },
+      { type: 'strike', coefficient: 0.7, hits: 1 },
       { type: 'condition', condition: CONDITION.CRIPPLED, stacks: 1, duration: 4 },
       { type: 'condition', condition: CONDITION.WEAKNESS, stacks: 1, duration: 4 },
       { type: 'condition', condition: CONDITION.BLINDNESS, stacks: 1, duration: 4 }

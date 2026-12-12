@@ -8,9 +8,7 @@ export interface SavedAuthoringPayload {
 
 /** Loads live registry metadata and the active preview from the local authoring API. */
 export async function loadPatchAuthoring(): Promise<AuthoringPayload> {
-  const response = await fetch('api/patch-preview', {
-    headers: { Accept: 'application/json' }
-  });
+  const response = await fetch('api/patch-preview', { headers: { Accept: 'application/json' } });
   const result = (await response.json()) as AuthoringPayload & { error?: string };
 
   if (!response.ok) throw new Error(result.error || 'Authoring API failed.');
@@ -22,10 +20,7 @@ export async function loadPatchAuthoring(): Promise<AuthoringPayload> {
 export async function savePatchAuthoring(preview: PatchPreview): Promise<SavedAuthoringPayload> {
   const response = await fetch('api/patch-preview', {
     method: 'PUT',
-    headers: {
-      'Content-Type': 'application/json',
-      Accept: 'application/json'
-    },
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
     body: JSON.stringify({ preview })
   });
   const result = (await response.json()) as Partial<SavedAuthoringPayload> & { error?: string };

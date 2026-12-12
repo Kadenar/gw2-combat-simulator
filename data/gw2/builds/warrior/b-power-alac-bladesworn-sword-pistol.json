@@ -30,36 +30,15 @@
   "utility": "Furious Sharpening Stone",
   "jadeBotCore": true,
   "infusions": [
-    {
-      "stat": "Power",
-      "count": 17
-    },
-    {
-      "stat": "Precision",
-      "count": 1
-    }
+    { "stat": "Power", "count": 17 },
+    { "stat": "Precision", "count": 1 }
   ],
   "specializations": [
-    {
-      "name": "Strength",
-      "traits": "3-3-1"
-    },
-    {
-      "name": "Tactics",
-      "traits": "1-1-1"
-    },
-    {
-      "name": "Bladesworn",
-      "traits": "1-2-3"
-    }
+    { "name": "Strength", "traits": "3-3-1" },
+    { "name": "Tactics", "traits": "1-1-1" },
+    { "name": "Bladesworn", "traits": "1-2-3" }
   ],
-  "selectedSkillIds": {
-    "Heal": 14402,
-    "Utility1": 62960,
-    "Utility2": 62967,
-    "Utility3": 68085,
-    "Elite": 62901
-  },
+  "selectedSkillIds": { "Heal": 14402, "Utility1": 62960, "Utility2": 62967, "Utility3": 68085, "Elite": 62901 },
   "assumptions": {
     "simulationMode": "deterministic",
     "simulationSeed": 1,

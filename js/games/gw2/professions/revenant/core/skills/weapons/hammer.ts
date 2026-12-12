@@ -29,13 +29,7 @@ export const REVENANT_WEAPONS_HAMMER_SKILL_MECHANICS: Readonly<Record<number, Sk
         timingAnchor: 'castStart',
         timingScale: 'fixed',
         persistsAfterInterrupt: true,
-        comboFinishers: [
-          {
-            ownerId: 'revenant',
-            finisherType: COMBO_FINISHER.PROJECTILE,
-            chance: 1
-          }
-        ]
+        comboFinishers: [{ ownerId: 'revenant', finisherType: COMBO_FINISHER.PROJECTILE, chance: 1 }]
       }
     ]
   },
@@ -81,20 +75,9 @@ export const REVENANT_WEAPONS_HAMMER_SKILL_MECHANICS: Readonly<Record<number, Sk
         hits: 1,
         name: 'Phase Smash',
         actorType: ACTOR.PLAYER,
-        comboFinishers: [
-          {
-            ownerId: 'revenant',
-            finisherType: COMBO_FINISHER.BLAST
-          }
-        ]
+        comboFinishers: [{ ownerId: 'revenant', finisherType: COMBO_FINISHER.BLAST }]
       },
-      {
-        type: 'condition',
-        condition: CONDITION.CHILLED,
-        stacks: 1,
-        duration: 2,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'condition', condition: CONDITION.CHILLED, stacks: 1, duration: 2, actorType: ACTOR.PLAYER }
     ]
   },
   [ID.FIELD_OF_THE_MISTS]: {
@@ -108,13 +91,7 @@ export const REVENANT_WEAPONS_HAMMER_SKILL_MECHANICS: Readonly<Record<number, Sk
     // Measured Quickness animations include recovery time beyond the tooltip cast.
     castTimeMs: 600,
     comboFields: [
-      {
-        ownerId: 'revenant',
-        fieldType: COMBO_FIELD.DARK,
-        duration: 6,
-        startMs: 680,
-        startAnchor: 'castStart'
-      }
+      { ownerId: 'revenant', fieldType: COMBO_FIELD.DARK, duration: 6, startMs: 680, startAnchor: 'castStart' }
     ],
     effects: [
       {
@@ -125,20 +102,9 @@ export const REVENANT_WEAPONS_HAMMER_SKILL_MECHANICS: Readonly<Record<number, Sk
         timingAnchor: 'castStart',
         timingScale: 'fixed',
 
-        comboFinishers: [
-          {
-            ownerId: 'revenant',
-            finisherType: COMBO_FINISHER.PROJECTILE,
-            chance: 1
-          }
-        ]
+        comboFinishers: [{ ownerId: 'revenant', finisherType: COMBO_FINISHER.PROJECTILE, chance: 1 }]
       },
-      {
-        type: 'boon',
-        boon: BOON.AEGIS,
-        duration: 2,
-        stacks: 1
-      }
+      { type: 'boon', boon: BOON.AEGIS, duration: 2, stacks: 1 }
     ]
   },
   [ID.DROP_THE_HAMMER]: {
@@ -169,18 +135,9 @@ export const REVENANT_WEAPONS_HAMMER_SKILL_MECHANICS: Readonly<Record<number, Sk
         name: 'Drop the Hammer',
         actorType: ACTOR.PLAYER,
 
-        comboFinishers: [
-          {
-            ownerId: 'revenant',
-            finisherType: COMBO_FINISHER.BLAST
-          }
-        ]
+        comboFinishers: [{ ownerId: 'revenant', finisherType: COMBO_FINISHER.BLAST }]
       },
-      {
-        type: 'control',
-        actorType: ACTOR.PLAYER,
-        controlKind: CONTROL.KNOCKDOWN
-      }
+      { type: 'control', actorType: ACTOR.PLAYER, controlKind: CONTROL.KNOCKDOWN }
     ])
   }
 };

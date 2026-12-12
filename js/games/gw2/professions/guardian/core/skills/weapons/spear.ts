@@ -62,11 +62,7 @@ function illuminatedSpearEffects(
 
       if (!effect) continue;
 
-      projectiles.push({
-        ...effect,
-        name: `Solar Storm - ${index}th Strike`,
-        persistsAfterInterrupt: true
-      });
+      projectiles.push({ ...effect, name: `Solar Storm - ${index}th Strike`, persistsAfterInterrupt: true });
     }
 
     firstBonus = projectiles.length
@@ -200,12 +196,7 @@ export const GUARDIAN_WEAPONS_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Ski
     // Damage commits at 400 ms, allowing a queued cancel to release the action lane early.
     interruptCommitMs: 400,
     effects: [
-      {
-        type: 'strike',
-        ticks: [{ atMs: 400, coefficient: 0.7 }],
-        timingAnchor: 'castStart',
-        timingScale: 'fixed'
-      }
+      { type: 'strike', ticks: [{ atMs: 400, coefficient: 0.7 }], timingAnchor: 'castStart', timingScale: 'fixed' }
     ]
   },
   [ID.HELIO_RUSH]: {
@@ -228,10 +219,7 @@ export const GUARDIAN_WEAPONS_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Ski
     interruptCommitMs: 240,
     // Grant Resolution with the charge's collision strike.
     effects: impactEffects({ atMs: 240, timingAnchor: 'castStart', timingScale: 'cast' }, [
-      {
-        type: 'strike',
-        coefficient: 1.5
-      },
+      { type: 'strike', coefficient: 1.5 },
       {
         type: 'boon',
         audience: { recipients: RECIPIENT.PARTY, affectsSelf: false, maximumRecipients: 5 },
@@ -408,13 +396,7 @@ export const GUARDIAN_WEAPONS_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Ski
           type: 'guardian.spear-luminance',
           id: 'illumination',
           effects: [
-            {
-              type: 'buff',
-              name: 'illuminated',
-              kind: 'illuminated',
-              stacks: 1,
-              duration: 5
-            },
+            { type: 'buff', name: 'illuminated', kind: 'illuminated', stacks: 1, duration: 5 },
             {
               type: 'buff',
               name: 'guardian-spear-luminance',

@@ -33,12 +33,7 @@ export function runOrdinaryOptimizer(request, adapter) {
 
     retainOptimizerCandidate(
       winners,
-      {
-        key: JSON.stringify(equipment),
-        equipment,
-        score,
-        representedCombinationCount: '1'
-      },
+      { key: JSON.stringify(equipment), equipment, score, representedCombinationCount: '1' },
       request.limit
     );
   }

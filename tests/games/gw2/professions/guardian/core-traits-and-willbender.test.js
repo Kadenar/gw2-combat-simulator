@@ -27,10 +27,7 @@ const config = {
 test('Guardian player strikes trigger shared player-owned sigils', () => {
   const result = createObservedProfessionSimulator(guardianProfession, {
     ...config,
-    attributeInputs: baseAttributeInputs({
-      ...config.attributeInputs?.weaponSets[0].commonTotals,
-      precision: 3100
-    }),
+    attributeInputs: baseAttributeInputs({ ...config.attributeInputs?.weaponSets[0].commonTotals, precision: 3100 }),
     boons: { fury: true },
     sigilSets: [
       { names: ['Air'], strikeAdd: 0, conditionAdd: 0 },
@@ -386,10 +383,7 @@ test('Phoenix Protocol activation grants remain distinct from hit-cycle rewards'
       { skillId: GUARDIAN_SKILL_IDS.FLOWING_RESOLVE, offTarget: true },
       { type: 'wait', durationMs: 1000 }
     ],
-    {
-      specialization: 'Willbender',
-      selectedTraitIds: [GUARDIAN_TRAIT_IDS.PHOENIX_PROTOCOL]
-    },
+    { specialization: 'Willbender', selectedTraitIds: [GUARDIAN_TRAIT_IDS.PHOENIX_PROTOCOL] },
     { extend }
   );
   assert.deepEqual(result.warnings, []);
@@ -712,10 +706,7 @@ test('out-of-scope Guardian slot skills are absent and rejected in saved builds'
     () =>
       migrateGuardianBuild({
         ...createGuardianBuildDefaults(),
-        selectedSkillIds: {
-          ...createGuardianBuildDefaults().selectedSkillIds,
-          Utility1: 'Contemplation of Purity'
-        }
+        selectedSkillIds: { ...createGuardianBuildDefaults().selectedSkillIds, Utility1: 'Contemplation of Purity' }
       }),
     /Unknown selected skill ID/
   );

@@ -45,9 +45,7 @@ test('critical ICDs block through the canonical deadline without spending second
     assert.equal(advanceCriticalProc(criticalOpportunity(1, true), { ...request, at }, state), null);
   assert.equal(rolls, 0);
   assert.equal(state.readyAt, 5);
-  assert.deepEqual(advanceCriticalProc(criticalOpportunity(1, true), { ...request, at: 5.04 }, state), {
-    quantity: 1
-  });
+  assert.deepEqual(advanceCriticalProc(criticalOpportunity(1, true), { ...request, at: 5.04 }, state), { quantity: 1 });
   assert.equal(rolls, 1);
   assert.equal(state.readyAt, 5.04 + 3);
   assert.ok(advanceCriticalProc(criticalOpportunity(1, true), { ...request, at: 0 }, { readyAt: 0 }));

@@ -138,13 +138,7 @@ test('relic comparison scopes assumptions and aligns all damage observations', (
   };
 
   const comparison = calculateRelicComparison(
-    {
-      rotation: STRIKE_ROTATION,
-      baseConfig,
-      equippedRelic: 'Fractal',
-      comparisonRelics: ['Thorns'],
-      initialStacks: 4
-    },
+    { rotation: STRIKE_ROTATION, baseConfig, equippedRelic: 'Fractal', comparisonRelics: ['Thorns'], initialStacks: 4 },
     {},
     simulate
   );
@@ -665,11 +659,7 @@ test('build edits cancel prior analysis even when browser storage rejects writes
     buildEditor: {}
   };
   // Supply normalized build inputs and a real tab so the edit reaches the failing storage write.
-  const tab = createBuildTab({
-    rotation: [{ type: 'wait', durationMs: 1000 }],
-    selectedSkillIds: {},
-    infusions: []
-  });
+  const tab = createBuildTab({ rotation: [{ type: 'wait', durationMs: 1000 }], selectedSkillIds: {}, infusions: [] });
   const app = Object.assign(Object.create(ProfessionApp.prototype), {
     patch: { id: 'current', catalog: { skills: [], skillsById: new Map() } },
     initialRenderGeneration: 0,

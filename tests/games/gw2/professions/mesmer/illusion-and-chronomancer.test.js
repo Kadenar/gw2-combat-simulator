@@ -95,9 +95,7 @@ test('Lingering Thoughts grants its clone after its damage and cast completion',
   const result = observeGw2Runtime({
     profession: {
       ...native,
-      catalog: withSkill(native.catalog, skill.id, {
-        resource: { ...skill.resource, count: 1, atMs: 200 }
-      })
+      catalog: withSkill(native.catalog, skill.id, { resource: { ...skill.resource, count: 1, atMs: 200 } })
     },
     config,
     rotation: [
@@ -169,10 +167,7 @@ test('Rewinder cooldown applies shatter CDR, source refunds, then Alacrity', () 
 
   const fullShatter = simulateMesmer(
     ['Rewinder'],
-    defaultSimulationConfig({
-      specialization: 'Chronomancer',
-      initialResource: 3
-    })
+    defaultSimulationConfig({ specialization: 'Chronomancer', initialResource: 3 })
   );
 
   assert.deepEqual(mechanicResourceSpends(fullShatter).get(0), {
@@ -190,21 +185,14 @@ test('Rewinder cooldown applies shatter CDR, source refunds, then Alacrity', () 
 test('clone state remains capped at three when input or new summons exceed the cap', () => {
   const initial = simulateMesmer(
     [{ name: '__wait', waitMs: 1 }],
-    defaultSimulationConfig({
-      specialization: 'Chronomancer',
-      initialResource: 99
-    })
+    defaultSimulationConfig({ specialization: 'Chronomancer', initialResource: 99 })
   );
 
   assert.equal(initial.planningState.profession[STATE.RESOURCE], 3);
 
   const replaced = simulateMesmer(
     ['Mirror Images', { name: '__wait', waitMs: 1 }],
-    defaultSimulationConfig({
-      specialization: 'Chronomancer',
-      selectedSkillIds: [10202],
-      initialResource: 3
-    })
+    defaultSimulationConfig({ specialization: 'Chronomancer', selectedSkillIds: [10202], initialResource: 3 })
   );
   const resourceEvents = replaced.events.filter((event) => event.type === 'resource' && event.resource === 'clones');
 
@@ -218,9 +206,7 @@ test('clone resource pips render without a redundant numeric count', () => {
       ui: mesmerProfession.ui,
       build: { initialResource: 0 },
       specialization: 'Chronomancer',
-      planning: {
-        profession: { [STATE.RESOURCE]: 3 }
-      },
+      planning: { profession: { [STATE.RESOURCE]: 3 } },
       catalog: mesmerProfession.catalog
     })
   );
@@ -245,11 +231,7 @@ test('non-Chronomancer alacrity starts the reduced cooldown after the cast', () 
 test('Virtuoso alacrity starts Imaginary Inversion recharge after the cast', () => {
   const result = simulateMesmer(
     ['Imaginary Inversion', 'Imaginary Inversion'],
-    defaultSimulationConfig({
-      specialization: 'Virtuoso',
-      primaryWeapon: 'Spear',
-      secondaryWeapon: ''
-    })
+    defaultSimulationConfig({ specialization: 'Virtuoso', primaryWeapon: 'Spear', secondaryWeapon: '' })
   );
 
   assert.equal(result.steps[1].start, 8680);
@@ -323,11 +305,7 @@ test('Chronomancer shatter boons consume patched balance-profile values', () => 
             [TRAIT.SEIZE_THE_MOMENT]: {
               fields: { durationPerTier: { from: 1, to: 2 } },
               effects: [
-                {
-                  effectIndex: 0,
-                  duration: { from: 3, to: 4 },
-                  audience: { maximumRecipients: { from: 5, to: 10 } }
-                }
+                { effectIndex: 0, duration: { from: 3, to: 4 }, audience: { maximumRecipients: { from: 5, to: 10 } } }
               ]
             }
           }
@@ -423,18 +401,8 @@ test('clones do not inherit permanent Might while phantasms remain player-owned'
         primaryWeapon: 'Staff',
         secondaryWeapon: '',
         initialResource: 0,
-        attributeInputs: baseAttributeInputs({
-          power: 1000,
-          precision: 1000,
-          ferocity: 0,
-          conditionDamage: 0
-        }),
-        boons: {
-          might,
-          fury: false,
-          quickness: false,
-          alacrity: false
-        }
+        attributeInputs: baseAttributeInputs({ power: 1000, precision: 1000, ferocity: 0, conditionDamage: 0 }),
+        boons: { might, fury: false, quickness: false, alacrity: false }
       })
     );
   const withoutMight = simulateWithMight(0);
@@ -470,10 +438,7 @@ test('shift-queued Rewinder waits past its parent cast for cooldown expiry', () 
       { type: 'cast', skillId: 62560 },
       { name: 'Rewinder', offset: 100 }
     ],
-    defaultSimulationConfig({
-      specialization: 'Chronomancer',
-      initialResource: 3
-    })
+    defaultSimulationConfig({ specialization: 'Chronomancer', initialResource: 3 })
   );
   assert.equal(result.steps.findLast((step) => step.skillName === 'Rewinder').start, 12000);
   assert.deepEqual(result.warnings, []);
@@ -526,10 +491,7 @@ test('phantasm conditions use the summoner condition sigil modifiers', () => {
     primaryWeapon: 'Staff',
     secondaryWeapon: '',
     initialResource: 0,
-    target: {
-      ...defaults.target,
-      health: 0
-    }
+    target: { ...defaults.target, health: 0 }
   };
   const rotation = ['Phantasmal Warlock', { name: '__wait', waitMs: 9000 }];
   const plain = simulateMesmer(rotation, defaultSimulationConfig(base));
@@ -538,11 +500,7 @@ test('phantasm conditions use the summoner condition sigil modifiers', () => {
     defaultSimulationConfig({
       ...base,
       sigilSets: [
-        {
-          names: ['Bursting', 'Demons'],
-          conditionAdd: 0.05,
-          conditionDurationBonuses: { Torment: 20 }
-        },
+        { names: ['Bursting', 'Demons'], conditionAdd: 0.05, conditionDurationBonuses: { Torment: 20 } },
         { names: [] }
       ]
     })
@@ -751,11 +709,7 @@ test('Mirror Blade resolves target-facing bounce damage as separate hits', () =>
 test('Mimic allows the next utility to repeat after its reduced recharge', () => {
   const result = simulateMesmer(
     ['Mimic', 'Tale of the Tortured Mastermind', 'Tale of the Tortured Mastermind'],
-    defaultSimulationConfig({
-      specialization: 'Troubadour',
-      selectedSkillIds: [29578, 77066],
-      initialResource: 0
-    })
+    defaultSimulationConfig({ specialization: 'Troubadour', selectedSkillIds: [29578, 77066], initialResource: 0 })
   );
 
   assert.deepEqual(result.warnings, []);

@@ -96,14 +96,7 @@ export const ELEMENTALIST_CORE_WARHORN_SKILL_MECHANICS: Readonly<Record<number, 
     castTimeMs: 840,
     // Commit the field before the remaining cast animation ends.
     interruptCommitMs: 720,
-    comboFields: [
-      {
-        ownerId: 'elementalist',
-        fieldType: COMBO_FIELD.FIRE,
-        duration: 8,
-        startAnchor: 'castEnd'
-      }
-    ],
+    comboFields: [{ ownerId: 'elementalist', fieldType: COMBO_FIELD.FIRE, duration: 8, startAnchor: 'castEnd' }],
     // Committed field pulses survive interruption. The regular pulses repeat once per second; the calibrated
     // large-target overlap pulses are a separate timeline that field extensions do not lengthen.
     effects: impactEffects({ timingAnchor: 'castStart', timingScale: 'cast', persistsAfterInterrupt: true }, [
@@ -117,20 +110,9 @@ export const ELEMENTALIST_CORE_WARHORN_SKILL_MECHANICS: Readonly<Record<number, 
         applications: 7,
         intervalMs: 1000
       },
-      strikeTimeline(
-        WILDFIRE_OVERLAP_TICKS.map((tick) => ({
-          ...tick,
-          coefficient: 0.44,
-          damageKind: 'field-tick'
-        }))
-      ),
+      strikeTimeline(WILDFIRE_OVERLAP_TICKS.map((tick) => ({ ...tick, coefficient: 0.44, damageKind: 'field-tick' }))),
       conditionTimeline(
-        WILDFIRE_OVERLAP_TICKS.map((tick) => ({
-          ...tick,
-          condition: CONDITION.BURNING,
-          stacks: 1,
-          duration: 2.5
-        })),
+        WILDFIRE_OVERLAP_TICKS.map((tick) => ({ ...tick, condition: CONDITION.BURNING, stacks: 1, duration: 2.5 })),
         {}
       )
     ])
@@ -151,11 +133,7 @@ export const ELEMENTALIST_CORE_WARHORN_SKILL_MECHANICS: Readonly<Record<number, 
         type: 'strike',
         coefficient: 1,
         comboFinishers: [
-          {
-            attemptGroup: 'effect:1:tick:1',
-            ownerId: 'elementalist',
-            finisherType: COMBO_FINISHER.BLAST
-          }
+          { attemptGroup: 'effect:1:tick:1', ownerId: 'elementalist', finisherType: COMBO_FINISHER.BLAST }
         ],
 
         canCrit: true
@@ -175,14 +153,7 @@ export const ELEMENTALIST_CORE_WARHORN_SKILL_MECHANICS: Readonly<Record<number, 
     cooldown: 30,
     skillFamily: 'Weapon skill',
     castTimeMs: 840,
-    comboFields: [
-      {
-        ownerId: 'elementalist',
-        fieldType: COMBO_FIELD.WATER,
-        duration: 4,
-        startAnchor: 'castEnd'
-      }
-    ],
+    comboFields: [{ ownerId: 'elementalist', fieldType: COMBO_FIELD.WATER, duration: 4, startAnchor: 'castEnd' }],
     effects: []
   },
   [ID.CYCLONE]: {
@@ -228,12 +199,7 @@ export const ELEMENTALIST_CORE_WARHORN_SKILL_MECHANICS: Readonly<Record<number, 
       effects: LIGHTNING_ORB_STRIKE_TICK_LAYERS.flatMap((ticks) => [
         strikeTimeline(ticks, { timingAnchor: 'castStart', timingScale: 'cast' }),
         conditionTimeline(
-          ticks.map(({ atMs }) => ({
-            atMs,
-            condition: CONDITION.VULNERABILITY,
-            stacks: 1,
-            duration: 10
-          })),
+          ticks.map(({ atMs }) => ({ atMs, condition: CONDITION.VULNERABILITY, stacks: 1, duration: 10 })),
           { timingAnchor: 'castStart', timingScale: 'cast' }
         )
       ])
@@ -252,12 +218,7 @@ export const ELEMENTALIST_CORE_WARHORN_SKILL_MECHANICS: Readonly<Record<number, 
     cooldown: 30,
     skillFamily: 'Weapon skill',
     castTimeMs: 840,
-    comboFinishers: [
-      {
-        ownerId: 'elementalist',
-        finisherType: COMBO_FINISHER.BLAST
-      }
-    ],
+    comboFinishers: [{ ownerId: 'elementalist', finisherType: COMBO_FINISHER.BLAST }],
     effects: [
       { type: 'aura', aura: AURA.MAGNETIC, duration: 4 },
       {
@@ -289,19 +250,9 @@ export const ELEMENTALIST_CORE_WARHORN_SKILL_MECHANICS: Readonly<Record<number, 
       castTimeMs: 840,
       // Share pulse timing without changing the hitbox pairing or the independent Resistance grant.
       effects: impactEffects({ timingAnchor: 'castStart', timingScale: 'cast' }, [
-        strikeTimeline(
-          DUST_STORM_TICK_OFFSETS_MS.map((atMs) => ({
-            atMs,
-            coefficient: 0.3
-          }))
-        ),
+        strikeTimeline(DUST_STORM_TICK_OFFSETS_MS.map((atMs) => ({ atMs, coefficient: 0.3 }))),
         conditionTimeline(
-          DUST_STORM_TICK_OFFSETS_MS.map((atMs) => ({
-            atMs,
-            condition: CONDITION.BLEEDING,
-            stacks: 2,
-            duration: 10
-          })),
+          DUST_STORM_TICK_OFFSETS_MS.map((atMs) => ({ atMs, condition: CONDITION.BLEEDING, stacks: 2, duration: 10 })),
           {}
         ),
         ...DUST_STORM_TICK_OFFSETS_MS.map((atMs) => ({

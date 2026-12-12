@@ -7,10 +7,7 @@ interface Gw2TargetDamageState {
     readonly maximumHealth: number;
     readonly remainingHealth: number;
   };
-  readonly totals?: {
-    readonly strike?: number;
-    readonly condition?: number;
-  };
+  readonly totals?: { readonly strike?: number; readonly condition?: number };
   readonly environmentDamage?: number;
 }
 

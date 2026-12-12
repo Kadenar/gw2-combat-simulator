@@ -68,10 +68,7 @@ export function createMirageMechanics(state: MesmerRuntime): MesmerMirageControl
     const owner = mirageState.from(state.profession);
     owner.mirrors = owner.mirrors.filter((mirror) => mirror.expiresAt > at);
     for (let index = 0; index < Math.max(0, count); index += 1) {
-      owner.mirrors.push({
-        availableAt: at,
-        expiresAt: gw2Time(at + mirror.duration)
-      });
+      owner.mirrors.push({ availableAt: at, expiresAt: gw2Time(at + mirror.duration) });
     }
   };
 
@@ -81,12 +78,7 @@ export function createMirageMechanics(state: MesmerRuntime): MesmerMirageControl
     clones: readonly MesmerClone[] = professionCoreState(state.profession).clones,
     delivery: EffectDelivery = {}
   ) => {
-    state.fireTrigger(mirageCloneAmbushRequested, {
-      at,
-      weapon: activePrimaryWeapon(),
-      delivery,
-      clones: [...clones]
-    });
+    state.fireTrigger(mirageCloneAmbushRequested, { at, weapon: activePrimaryWeapon(), delivery, clones: [...clones] });
   };
 
   // The selected balance profile sets every ambush window; refresh it without shortening a surviving deadline.
@@ -105,11 +97,7 @@ export function createMirageMechanics(state: MesmerRuntime): MesmerMirageControl
         name: 'Ambush Window',
         detail: `${source} (${duration}s)`
       });
-      state.effects.emit({
-        ...delivery,
-        kind: 'packet',
-        event: packet
-      });
+      state.effects.emit({ ...delivery, kind: 'packet', event: packet });
     }
   };
 
@@ -131,11 +119,7 @@ export function createMirageMechanics(state: MesmerRuntime): MesmerMirageControl
         duration,
         sourceSkill: source
       });
-      state.effects.emit({
-        ...delivery,
-        kind: 'packet',
-        event: packet
-      });
+      state.effects.emit({ ...delivery, kind: 'packet', event: packet });
     }
 
     state.fireTrigger(mirageCloakGranted, { at, source, duration, delivery });
@@ -165,12 +149,7 @@ export function createMirageMechanics(state: MesmerRuntime): MesmerMirageControl
 
     mirrors.splice(index, 1);
     const payload = requireSkill(state.helpers, skill.mirrorPayloadSkillId!);
-    const pseudo = {
-      id: payload.id,
-      name: payload.name,
-      weapon: activePrimaryWeapon(),
-      blade: false
-    };
+    const pseudo = { id: payload.id, name: payload.name, weapon: activePrimaryWeapon(), blade: false };
     const strike = requireEffect(payload, 'strike', 'Strike');
 
     if (strike)
@@ -180,10 +159,7 @@ export function createMirageMechanics(state: MesmerRuntime): MesmerMirageControl
         summonKind: undefined,
         source: 'Player'
       }).forEach((packet) => {
-        state.effects.emit({
-          kind: 'packet',
-          event: packet
-        });
+        state.effects.emit({ kind: 'packet', event: packet });
       });
 
     // Only a consumed, available mirror applies its authored Weakness.
@@ -195,24 +171,14 @@ export function createMirageMechanics(state: MesmerRuntime): MesmerMirageControl
         sourceId: pseudo.id,
         actorType: ACTOR.PLAYER
       }).forEach((packet) => {
-        state.effects.emit({
-          kind: 'packet',
-          event: packet
-        });
+        state.effects.emit({ kind: 'packet', event: packet });
       });
 
     grantMirageCloak(at, skill.name);
     return true;
   };
 
-  return {
-    createMirrors,
-    executeCloneAmbushes,
-    acceptPlayerAmbush,
-    grantMirageCloak,
-    grantAmbushWindow,
-    pickUpMirror
-  };
+  return { createMirrors, executeCloneAmbushes, acceptPlayerAmbush, grantMirageCloak, grantAmbushWindow, pickUpMirror };
 }
 
 /** Gates mirror pickups on an available mirror and ambushes on an active or queued ambush window. */
@@ -301,12 +267,7 @@ export function executeMirageCloneAmbushPackets(
     const attack = MESMER_CORE_CLONE_ATTACKS[weapon] || MESMER_CORE_CLONE_ATTACKS.Sword;
     const attribution = mesmerCloneAttribution(clone.id);
     // Keep catalog identity on summon packets so ownership, rather than a synthetic skill ID, separates actors.
-    const pseudo = {
-      id: ambush.id,
-      name: ambush.name,
-      weapon,
-      blade: false
-    };
+    const pseudo = { id: ambush.id, name: ambush.name, weapon, blade: false };
     // Explicit summon ownership keeps clone ambush packets independent of their display labels.
     const impactAt = gw2Time(at + (ambush.clone.castTimeMs || 0) / 1000);
     // Clone ambushes use the weapon's authored control and retain summon ownership.
@@ -318,19 +279,10 @@ export function executeMirageCloneAmbushPackets(
         effect,
         start: at,
         fullEnd: impactAt,
-        baseEvent: {
-          ...attribution,
-          sourceId: ambush.id,
-          skillId: ambush.id,
-          skillName: ambush.name
-        }
+        baseEvent: { ...attribution, sourceId: ambush.id, skillId: ambush.id, skillName: ambush.name }
       })) {
         const packet = buildMesmerPacket({ ...application.event, summonKind: 'clone' });
-        state.effects.emit({
-          ...delivery,
-          kind: 'packet',
-          event: packet
-        });
+        state.effects.emit({ ...delivery, kind: 'packet', event: packet });
       }
     }
 
@@ -341,30 +293,15 @@ export function executeMirageCloneAmbushPackets(
         ambush.clone.ticks?.length ? at : impactAt,
         {
           ...(ambush.clone.ticks?.length
-            ? {
-                ticks: ambush.clone.ticks,
-                timingAnchor: 'castStart' as const,
-                timingScale: 'fixed' as const
-              }
-            : {
-                ...ambush.clone,
-                name: undefined,
-                summonKind: undefined
-              }),
+            ? { ticks: ambush.clone.ticks, timingAnchor: 'castStart' as const, timingScale: 'fixed' as const }
+            : { ...ambush.clone, name: undefined, summonKind: undefined }),
           source: attribution.source,
           // Materialize clone strength as part of the strike so it cannot fall back to player weapon strength.
           weaponStrength: attack.weaponStrength
         },
-        {
-          ...attribution,
-          name: `${ambush.name} - Clone`
-        }
+        { ...attribution, name: `${ambush.name} - Clone` }
       ).forEach((packet) => {
-        state.effects.emit({
-          ...delivery,
-          kind: 'packet',
-          event: packet
-        });
+        state.effects.emit({ ...delivery, kind: 'packet', event: packet });
       });
 
     for (const condition of ambush.clone.conditions || []) {
@@ -372,20 +309,13 @@ export function executeMirageCloneAmbushPackets(
         ...attribution,
         skillId: ambush.id
       }).forEach((packet) => {
-        state.effects.emit({
-          ...delivery,
-          kind: 'packet',
-          event: packet
-        });
+        state.effects.emit({ ...delivery, kind: 'packet', event: packet });
       });
     }
 
     if (ambush.clone.boons?.length) {
       // Emit the clone's complete boon yield together under its delivery owner.
-      state.effects.emit({
-        ...delivery,
-        ...mirageCloneBoonRequest(impactAt, ambush.clone.boons, ambush, clone.id)
-      });
+      state.effects.emit({ ...delivery, ...mirageCloneBoonRequest(impactAt, ambush.clone.boons, ambush, clone.id) });
     }
   }
 }
@@ -402,10 +332,7 @@ function registerMirageMirrors(runtime: MesmerRuntime, cast: RuntimeCast<MesmerS
   for (const taskDefinition of cast.skill.tasks ?? []) {
     if (taskDefinition.type !== 'mesmer.mirage.create-mirror') continue;
 
-    state.pendingMirrors.push({
-      activationId: cast.id,
-      at: skillTaskAt(cast, taskDefinition, runtime.time)
-    });
+    state.pendingMirrors.push({ activationId: cast.id, at: skillTaskAt(cast, taskDefinition, runtime.time) });
   }
 }
 

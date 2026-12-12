@@ -39,24 +39,10 @@ export const ELEMENTALIST_CORE_FOCUS_SKILL_MECHANICS: Readonly<Record<number, Sk
     skillFamily: 'Weapon skill',
     castTimeMs: 560,
     interruptCommitMs: 480,
-    comboFields: [
-      {
-        ownerId: 'elementalist',
-        fieldType: COMBO_FIELD.FIRE,
-        duration: 8,
-        startAnchor: 'castEnd'
-      }
-    ],
+    comboFields: [{ ownerId: 'elementalist', fieldType: COMBO_FIELD.FIRE, duration: 8, startAnchor: 'castEnd' }],
     // Flamewall pulses on creation and each second through its eight-second duration, including the final boundary.
     effects: impactEffects({ timingAnchor: 'castStart', timingScale: 'cast', persistsAfterInterrupt: true }, [
-      {
-        type: 'strike',
-        coefficient: 0.1,
-        damageKind: 'field-tick',
-        atMs: 560,
-        applications: 9,
-        intervalMs: 1000
-      },
+      { type: 'strike', coefficient: 0.1, damageKind: 'field-tick', atMs: 560, applications: 9, intervalMs: 1000 },
       {
         type: 'condition',
         condition: CONDITION.BURNING,
@@ -148,11 +134,7 @@ export const ELEMENTALIST_CORE_FOCUS_SKILL_MECHANICS: Readonly<Record<number, Sk
         type: 'strike',
         coefficient: 0.75,
         comboFinishers: [
-          {
-            attemptGroup: 'effect:1:tick:1',
-            ownerId: 'elementalist',
-            finisherType: COMBO_FINISHER.BLAST
-          }
+          { attemptGroup: 'effect:1:tick:1', ownerId: 'elementalist', finisherType: COMBO_FINISHER.BLAST }
         ],
 
         canCrit: true
@@ -214,11 +196,7 @@ export const ELEMENTALIST_CORE_FOCUS_SKILL_MECHANICS: Readonly<Record<number, Sk
         type: 'strike',
         coefficient: 1,
         comboFinishers: [
-          {
-            attemptGroup: 'effect:1:tick:1',
-            ownerId: 'elementalist',
-            finisherType: COMBO_FINISHER.BLAST
-          }
+          { attemptGroup: 'effect:1:tick:1', ownerId: 'elementalist', finisherType: COMBO_FINISHER.BLAST }
         ]
       },
       { type: 'condition', condition: CONDITION.CRIPPLED, stacks: 1, duration: 5 }

@@ -125,29 +125,15 @@ test('profession effect descriptors supply labels for engine-capped stacks', () 
       combatEndTime: 8,
       ...effectFields(
         [
-          playerBuff({
-            at: 0,
-            kind: 'custom-armaments',
-            duration: 6
-          }),
-          playerBuff({
-            at: 1,
-            kind: 'custom-armaments',
-            duration: 7
-          })
+          playerBuff({ at: 0, kind: 'custom-armaments', duration: 6 }),
+          playerBuff({ at: 1, kind: 'custom-armaments', duration: 7 })
         ],
         8,
         { policies: [{ kind: 'custom-armaments', maximumStacks: 1 }] }
       )
     },
     1000,
-    [
-      {
-        id: 'custom-armaments',
-        kind: 'custom-armaments',
-        name: 'Custom Armaments'
-      }
-    ]
+    [{ id: 'custom-armaments', kind: 'custom-armaments', name: 'Custom Armaments' }]
   );
 
   assert.deepEqual(
@@ -249,33 +235,19 @@ test('chart series classify boons, conditions, and profession buffs', () => {
         [
           playerBuff({ at: 0, kind: 'might', duration: 2 }),
           playerBuff({ at: 0, kind: 'custom-effect', duration: 2 }),
-          {
-            type: 'condition',
-            at: 0,
-            condition: 'burning',
-            duration: 2,
-            stacks: 1
-          }
+          { type: 'condition', at: 0, condition: 'burning', duration: 2, stacks: 1 }
         ],
         2
       ),
       events: [
         playerBuff({ at: 0, kind: 'might', duration: 2 }),
-        playerBuff({
-          at: 0,
-          kind: 'custom-effect',
-          duration: 2
-        })
+        playerBuff({ at: 0, kind: 'custom-effect', duration: 2 })
       ]
     },
     1000
   );
 
-  assert.deepEqual(series.effectTypes, {
-    Burning: 'condition',
-    might: 'boon',
-    'Custom Effect': 'buff'
-  });
+  assert.deepEqual(series.effectTypes, { Burning: 'condition', might: 'boon', 'Custom Effect': 'buff' });
 });
 
 test('duration-stacking boon charts show remaining stacked seconds', () => {

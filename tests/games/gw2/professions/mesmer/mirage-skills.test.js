@@ -91,11 +91,7 @@ test('Rain of Swords conditions and Aristocracy follow surviving pulses', () => 
   for (const relic of ['', 'Aristocracy']) {
     const result = simulateMesmer(
       ['Rain of Swords', wait(5500)],
-      config({
-        specialization: 'Virtuoso',
-        selectedSkillIds: [45425],
-        relic
-      })
+      config({ specialization: 'Virtuoso', selectedSkillIds: [45425], relic })
     );
     const hits = result.events.filter((event) => event.type === 'damage' && event.skillName === 'Rain of Swords');
     const conditions = result.events.filter((event) => event.condition === 'Vulnerability');
@@ -115,11 +111,7 @@ test('Rain of Swords conditions and Aristocracy follow surviving pulses', () => 
 
   const missed = simulateMesmer(
     [{ name: 'Rain of Swords', offTarget: true }, wait(5500)],
-    config({
-      specialization: 'Virtuoso',
-      selectedSkillIds: [45425],
-      relic: 'Aristocracy'
-    })
+    config({ specialization: 'Virtuoso', selectedSkillIds: [45425], relic: 'Aristocracy' })
   );
   assert.equal(procs(missed, 'Relic of Aristocracy').length, 0);
 });
@@ -148,11 +140,7 @@ test('Gravity Well controls occur once on each authored pulse and cancelled cast
   for (const interrupted of [false, true]) {
     const result = simulateMesmer(
       [{ name: 'Gravity Well', ...(interrupted ? { interruptMs: 100 } : {}) }, wait(3500)],
-      config({
-        specialization: 'Chronomancer',
-        selectedSkillIds: [30359],
-        selectedTraitIds: [TRAIT.DAZZLING]
-      })
+      config({ specialization: 'Chronomancer', selectedSkillIds: [30359], selectedTraitIds: [TRAIT.DAZZLING] })
     );
     const controls = result.events.filter((event) => event.type === 'control');
     assert.equal(controls.length, interrupted ? 0 : 3);
@@ -174,11 +162,7 @@ test('Mental Collapse requires Clarity consumed by its own accepted activation',
   for (const empowered of [false, true]) {
     const result = simulateMesmer(
       [...(empowered ? ['Mind the Gap'] : []), 'Mental Collapse', wait(1000)],
-      config({
-        specialization: 'Core',
-        primaryWeapon: 'Spear',
-        secondaryWeapon: ''
-      })
+      config({ specialization: 'Core', primaryWeapon: 'Spear', secondaryWeapon: '' })
     );
     const controls = result.events.filter((event) => event.type === 'control');
     assert.equal(controls.length, empowered ? 1 : 0);
@@ -220,10 +204,7 @@ test('effect-driven relic procs stay inside each observation window', () => {
   ]) {
     for (const durationMs of [0, 2000, 6000]) {
       const simulationConfig = config({ relic });
-      const options = {
-        profession: mesmerProfession,
-        observation: { kind: 'tail', durationMs }
-      };
+      const options = { profession: mesmerProfession, observation: { kind: 'tail', durationMs } };
       const detailed = runMesmer(rotation, simulationConfig, options);
       const endTimeMs = Math.max(...detailed.steps.map((step) => step.end)) + durationMs;
       assert.ok(detailed.procSteps.every((proc) => proc.start <= endTimeMs));

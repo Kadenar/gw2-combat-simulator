@@ -8,17 +8,8 @@ export const DAREDEVIL_THIEVES_GUILD_ACTOR: ThiefSummonDefinition = Object.freez
   weapon: 'Staff',
   weaponStrengthProfileId: 'weapon.staff',
   attacks: [
-    {
-      skillId: 41056,
-      initialDelay: 1.72
-    },
-    {
-      skillId: 40482,
-      initialDelay: 2.72
-    },
-    {
-      skillId: 40005,
-      initialDelay: 4.04
-    }
+    { skillId: 41056, initialDelay: 1.72 },
+    { skillId: 40482, initialDelay: 2.72 },
+    { skillId: 40005, initialDelay: 4.04 }
   ]
 });

@@ -76,11 +76,7 @@ export const engineerFirearmsTooltips = {
       return (['upper', 'middle', 'lower'] as const).map((tier) => {
         const threshold = tooltipDecimal(tooltipNumber(profile, `${tier}Threshold`) * 100);
         const bonus = tooltipDecimal(tooltipNumber(profile, `${tier}Bonus`) * 100);
-        return {
-          name: `Increase below ${threshold}%`,
-          detail: `${bonus}%`,
-          icon: MODIFIER_EFFECT_ICONS.Target
-        };
+        return { name: `Increase below ${threshold}%`, detail: `${bonus}%`, icon: MODIFIER_EFFECT_ICONS.Target };
       });
     }
   ),

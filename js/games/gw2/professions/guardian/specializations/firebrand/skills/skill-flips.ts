@@ -10,31 +10,11 @@ export interface MantraDefinition {
 }
 
 export const MANTRAS = Object.freeze([
-  {
-    rootId: ID.MANTRA_OF_SOLACE,
-    normalId: ID.RESTORING_REPRIEVE,
-    finalId: ID.REJUVENATING_RESPITE
-  },
-  {
-    rootId: ID.MANTRA_OF_FLAME,
-    normalId: ID.FLAME_RUSH,
-    finalId: ID.FLAME_SURGE
-  },
-  {
-    rootId: ID.MANTRA_OF_POTENCE,
-    normalId: ID.POTENT_HASTE,
-    finalId: ID.OVERWHELMING_CELERITY
-  },
-  {
-    rootId: ID.MANTRA_OF_TRUTH,
-    normalId: ID.ECHO_OF_TRUTH,
-    finalId: ID.VOICE_OF_TRUTH
-  },
-  {
-    rootId: ID.MANTRA_OF_LIBERATION,
-    normalId: ID.PORTENT_OF_FREEDOM,
-    finalId: ID.UNHINDERED_DELIVERY
-  }
+  { rootId: ID.MANTRA_OF_SOLACE, normalId: ID.RESTORING_REPRIEVE, finalId: ID.REJUVENATING_RESPITE },
+  { rootId: ID.MANTRA_OF_FLAME, normalId: ID.FLAME_RUSH, finalId: ID.FLAME_SURGE },
+  { rootId: ID.MANTRA_OF_POTENCE, normalId: ID.POTENT_HASTE, finalId: ID.OVERWHELMING_CELERITY },
+  { rootId: ID.MANTRA_OF_TRUTH, normalId: ID.ECHO_OF_TRUTH, finalId: ID.VOICE_OF_TRUTH },
+  { rootId: ID.MANTRA_OF_LIBERATION, normalId: ID.PORTENT_OF_FREEDOM, finalId: ID.UNHINDERED_DELIVERY }
 ] as const satisfies readonly MantraDefinition[]);
 
 type Mantra = (typeof MANTRAS)[number];

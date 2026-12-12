@@ -48,10 +48,7 @@ export function schedulePrimordialStance(
 function emitPrimordialStancePulse(
   context: ElementalistRuntime,
   at: number,
-  captured: {
-    readonly sourceId: Skill['id'];
-    readonly skillName: string;
-  },
+  captured: { readonly sourceId: Skill['id']; readonly skillName: string },
   emissionCast?: EffectDelivery['cast']
 ): void {
   const core = professionCoreState(context.profession);
@@ -108,9 +105,7 @@ function emitPrimordialStancePulse(
 
 /** Every pulse retains the cast targeting policy but reads the current hand pair. */
 export function primordialStancePulse(runtime: ElementalistRuntime, data: unknown): void {
-  const { cast } = data as {
-    cast: RuntimeCast<ElementalistSkill>;
-  };
+  const { cast } = data as { cast: RuntimeCast<ElementalistSkill> };
   emitPrimordialStancePulse(
     runtime,
     runtime.time,

@@ -15,20 +15,8 @@ export const RAZORCLAW_PROC_ID = 'revenant.renegade.razorclaws-rage-proc';
 export const SOULCLEAVE_PROC_ID = 'revenant.renegade.soulcleaves-summit-proc';
 
 const BASE_RAZORCLAW_EFFECTS = Object.freeze([
-  {
-    type: 'strike',
-    coefficient: 2,
-    hits: 1,
-    name: "Razorclaw's Rage",
-    actorType: ACTOR.PLAYER
-  },
-  {
-    type: 'condition',
-    condition: CONDITION.BLEEDING,
-    stacks: 4,
-    duration: 8,
-    actorType: ACTOR.PLAYER
-  },
+  { type: 'strike', coefficient: 2, hits: 1, name: "Razorclaw's Rage", actorType: ACTOR.PLAYER },
+  { type: 'condition', condition: CONDITION.BLEEDING, stacks: 4, duration: 8, actorType: ACTOR.PLAYER },
   {
     type: 'buff',
     kind: 'razorclaws-rage',
@@ -83,25 +71,10 @@ export const RENEGADE_WARBAND_SKILL_MECHANICS: Readonly<Record<number, SkillDefi
         type: 'condition',
         actorType: ACTOR.PLAYER,
         ticks: [
-          {
-            atMs: 480,
-            condition: CONDITION.VULNERABILITY,
-            stacks: 10,
-            duration: 8
-          },
+          { atMs: 480, condition: CONDITION.VULNERABILITY, stacks: 10, duration: 8 },
           { atMs: 480, condition: CONDITION.TORMENT, stacks: 3, duration: 6 },
-          {
-            atMs: 480,
-            condition: CONDITION.VULNERABILITY,
-            stacks: 5,
-            duration: 8
-          },
-          {
-            atMs: 800,
-            condition: CONDITION.IMMOBILIZED,
-            stacks: 1,
-            duration: 2
-          }
+          { atMs: 480, condition: CONDITION.VULNERABILITY, stacks: 5, duration: 8 },
+          { atMs: 800, condition: CONDITION.IMMOBILIZED, stacks: 1, duration: 2 }
         ]
       }
     ]),
@@ -138,18 +111,8 @@ export const RENEGADE_WARBAND_SKILL_MECHANICS: Readonly<Record<number, SkillDefi
       { type: 'boon', boon: BOON.STABILITY, duration: 1, stacks: 1, audience: { recipients: RECIPIENT.SELF } },
       // Share one impact timing while preserving independent payloads and declaration order.
       ...impactEffects({ atMs: 1000, timingAnchor: 'castEnd', timingScale: 'fixed' }, [
-        {
-          type: 'boon',
-          boon: BOON.STABILITY,
-          duration: 6,
-          stacks: 3,
-          audience: { recipients: RECIPIENT.PARTY }
-        },
-        {
-          type: 'control',
-          actorType: ACTOR.PLAYER,
-          controlKind: CONTROL.DAZE
-        }
+        { type: 'boon', boon: BOON.STABILITY, duration: 6, stacks: 3, audience: { recipients: RECIPIENT.PARTY } },
+        { type: 'control', actorType: ACTOR.PLAYER, controlKind: CONTROL.DAZE }
       ])
     ],
     // Skill-owned triggers delegate shared state transitions to the registered mechanic.
@@ -261,27 +224,12 @@ export const RENEGADE_WARBAND_SKILL_MECHANICS: Readonly<Record<number, SkillDefi
         type: 'condition',
         actorType: ACTOR.PLAYER,
         ticks: [
-          {
-            atMs: 640,
-            condition: CONDITION.VULNERABILITY,
-            stacks: 10,
-            duration: 8
-          },
+          { atMs: 640, condition: CONDITION.VULNERABILITY, stacks: 10, duration: 8 },
           { atMs: 640, condition: CONDITION.TORMENT, stacks: 3, duration: 6 },
-          {
-            atMs: 640,
-            condition: CONDITION.VULNERABILITY,
-            stacks: 5,
-            duration: 8
-          },
+          { atMs: 640, condition: CONDITION.VULNERABILITY, stacks: 5, duration: 8 },
           { atMs: 640, condition: CONDITION.CHILLED, stacks: 1, duration: 1.5 },
           { atMs: 800, condition: CONDITION.CHILLED, stacks: 1, duration: 1.5 },
-          {
-            atMs: 960,
-            condition: CONDITION.IMMOBILIZED,
-            stacks: 1,
-            duration: 2
-          },
+          { atMs: 960, condition: CONDITION.IMMOBILIZED, stacks: 1, duration: 2 },
           { atMs: 960, condition: CONDITION.CHILLED, stacks: 1, duration: 1.5 }
         ]
       }
@@ -302,13 +250,7 @@ export const RENEGADE_WARBAND_SKILL_MECHANICS: Readonly<Record<number, SkillDefi
     effects: [
       BASE_RAZORCLAW_EFFECTS[0],
       BASE_RAZORCLAW_EFFECTS[1],
-      {
-        type: 'condition',
-        condition: CONDITION.TORMENT,
-        stacks: 3,
-        duration: 6,
-        actorType: ACTOR.PLAYER
-      },
+      { type: 'condition', condition: CONDITION.TORMENT, stacks: 3, duration: 6, actorType: ACTOR.PLAYER },
       BASE_RAZORCLAW_EFFECTS[2]
     ]
   },
@@ -338,18 +280,8 @@ export const RENEGADE_WARBAND_SKILL_MECHANICS: Readonly<Record<number, SkillDefi
       { type: 'boon', boon: BOON.PROTECTION, duration: 4, stacks: 1, audience: { recipients: RECIPIENT.PARTY } },
       // Share one impact timing while preserving independent payloads and declaration order.
       ...impactEffects({ atMs: 1000, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-        {
-          type: 'boon',
-          boon: BOON.STABILITY,
-          duration: 6,
-          stacks: 3,
-          audience: { recipients: RECIPIENT.PARTY }
-        },
-        {
-          type: 'control',
-          actorType: ACTOR.PLAYER,
-          controlKind: CONTROL.DAZE
-        }
+        { type: 'boon', boon: BOON.STABILITY, duration: 6, stacks: 3, audience: { recipients: RECIPIENT.PARTY } },
+        { type: 'control', actorType: ACTOR.PLAYER, controlKind: CONTROL.DAZE }
       ])
     ]
   },
@@ -409,20 +341,8 @@ export const RENEGADE_WARBAND_SKILL_MECHANICS: Readonly<Record<number, SkillDefi
     energyCost: 0,
     castTimeMs: 0,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 0.5,
-        hits: 1,
-        name: 'Call of the Renegade',
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.BLEEDING,
-        stacks: 2,
-        duration: 8,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'strike', coefficient: 0.5, hits: 1, name: 'Call of the Renegade', actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.BLEEDING, stacks: 2, duration: 8, actorType: ACTOR.PLAYER }
     ]
   }
 };

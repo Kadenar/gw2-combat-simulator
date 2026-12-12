@@ -53,12 +53,7 @@ export const ROTATION_BUFFS = {
     duration: 10,
     icon: 'https://render.guildwars2.com/file/646CD9EA044A959A0A0D6143B29707EADB31B2B9/103675.png'
   },
-  'sigil-of-frenzy': {
-    name: 'Sigil of Frenzy',
-    duration: 0,
-    requiredSigil: 'Frenzy',
-    icon: SIGIL_DATA.Frenzy.icon
-  },
+  'sigil-of-frenzy': { name: 'Sigil of Frenzy', duration: 0, requiredSigil: 'Frenzy', icon: SIGIL_DATA.Frenzy.icon },
   'fiery-greatsword': {
     name: 'Shared Fiery Greatsword',
     duration: 30,

@@ -72,14 +72,8 @@ test('declared numeric bounds validate authored and patched catalogs', () => {
 
 // Compiled rules must read each skill's current own values and retain the bounds of their specific registry.
 test('numeric validation keeps grouped values and registry bounds independent', () => {
-  const fields = defineFields({
-    fixtureGroup: dataField,
-    'fixtureGroup.amount': numberField({ maximum: 1 })
-  });
-  const otherFields = defineFields({
-    fixtureGroup: dataField,
-    'fixtureGroup.amount': numberField({ maximum: 3 })
-  });
+  const fields = defineFields({ fixtureGroup: dataField, 'fixtureGroup.amount': numberField({ maximum: 1 }) });
+  const otherFields = defineFields({ fixtureGroup: dataField, 'fixtureGroup.amount': numberField({ maximum: 3 }) });
   for (const skill of [
     {},
     { fixtureGroup: {} },

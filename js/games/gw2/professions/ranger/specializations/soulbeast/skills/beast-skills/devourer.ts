@@ -27,11 +27,7 @@ export const SOULBEAST_DEVOURER_BEAST_SKILL_MECHANICS: Readonly<Record<number, S
     beastmodeSkill: true,
     castTimeMs: 0,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 0.5,
-        hits: 1
-      },
+      { type: 'strike', coefficient: 0.5, hits: 1 },
       {
         // The merged Tail Lash disables foes just like the pet skill, including on-disable trait triggers.
         type: 'control',

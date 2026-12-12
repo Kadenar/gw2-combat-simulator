@@ -16,13 +16,7 @@ export const SOULBEAST_CANINE_BEAST_SKILL_MECHANICS: Readonly<Record<number, Ski
     cooldown: 20,
     beastmodeSkill: true,
     castTimeMs: 0,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 0.64,
-        hits: 1
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 0.64, hits: 1 }]
   },
   [ID.CRIPPLING_LEAP]: {
     name: 'Crippling Leap',
@@ -33,17 +27,8 @@ export const SOULBEAST_CANINE_BEAST_SKILL_MECHANICS: Readonly<Record<number, Ski
     beastmodeSkill: true,
     castTimeMs: 0,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 0.98,
-        hits: 1
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.CRIPPLED,
-        stacks: 1,
-        duration: 5
-      }
+      { type: 'strike', coefficient: 0.98, hits: 1 },
+      { type: 'condition', condition: CONDITION.CRIPPLED, stacks: 1, duration: 5 }
     ]
   }
 };

@@ -130,9 +130,7 @@ for (const expiryPhase of ['during cast', 'after commit']) {
       timeline,
       catalog: (catalog) =>
         applySkillPatch(catalog, {
-          skills: {
-            [ID.DUAL_ORBITS_FIRE_AND_AIR]: { fields: { orbDuration: originalExpiry - opening.end / 1000 } }
-          }
+          skills: { [ID.DUAL_ORBITS_FIRE_AND_AIR]: { fields: { orbDuration: originalExpiry - opening.end / 1000 } } }
         }),
       probes: [
         [
@@ -203,12 +201,7 @@ for (const expiryPhase of ['during cast', 'after commit']) {
 test('Grand Finale snapshots active orbs and resolves each condition stack separately', () => {
   const result = runElementalist(
     ['Grand Finale', { type: 'wait', durationMs: 2000 }],
-    {
-      specialization: 'Core',
-      primaryWeapon: 'Hammer',
-      startAttunement: 'Fire',
-      selectedTraitIds: []
-    },
+    { specialization: 'Core', primaryWeapon: 'Hammer', startAttunement: 'Fire', selectedTraitIds: [] },
     {
       initialize(runtime) {
         Object.assign(runtime.profession.core.hammerOrbs, { Fire: 10, Water: -1, Air: null, Earth: 10 });
@@ -249,12 +242,7 @@ test('cancelled Grand Finale preserves the active orb and its attacks', () => {
       { type: 'cast', skillId: ID.GRAND_FINALE, interruptAfterMs: 0 },
       { type: 'wait', durationMs: 2000 }
     ],
-    {
-      specialization: 'Core',
-      primaryWeapon: 'Hammer',
-      startAttunement: 'Fire',
-      selectedTraitIds: []
-    }
+    { specialization: 'Core', primaryWeapon: 'Hammer', startAttunement: 'Fire', selectedTraitIds: [] }
   );
   assert.deepEqual(result.warnings, []);
   assert.ok(observedRuntime(result).profession.core.hammerOrbs.Fire > 0);

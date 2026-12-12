@@ -48,10 +48,7 @@ for (const [professionId, patch] of Object.entries(activePatchPreview.profession
     'Core',
     ...(profession.nativeDefinition.modules.slice(1).map((module) => module.id) || [])
   ]) {
-    profession.resolveProfession({
-      specialization,
-      patchId: activePatchPreview.id
-    });
+    profession.resolveProfession({ specialization, patchId: activePatchPreview.id });
   }
 
   console.log(`\n${profession.name}`);

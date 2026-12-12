@@ -63,9 +63,6 @@ export const antiquaryHooks: RuntimeHooks<ThiefRuntimeState, ThiefSkill> = compo
         antiquaryResolverEventReactions.condition(runtime, event);
       }
     },
-    tasks: {
-      [FORGED_SURFER]: forgedSurfer,
-      [SKRITT_SCUFFLE]: skrittScufflePilfer
-    }
+    tasks: { [FORGED_SURFER]: forgedSurfer, [SKRITT_SCUFFLE]: skrittScufflePilfer }
   }
 ]);

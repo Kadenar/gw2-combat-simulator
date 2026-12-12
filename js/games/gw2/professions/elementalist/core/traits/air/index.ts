@@ -129,9 +129,7 @@ export const zephyrsBoon = defineTrait({
 
 export const oneWithAir = defineTrait({
   id: TRAIT.ONE_WITH_AIR,
-  balance: {
-    effects: [{ type: 'buff', name: 'Superspeed', kind: STATUS.SUPERSPEED, stacks: 1, duration: 3 }]
-  },
+  balance: { effects: [{ type: 'buff', name: 'Superspeed', kind: STATUS.SUPERSPEED, stacks: 1, duration: 3 }] },
   triggers: [
     onTriggerPoint(attunementChanged, {
       when: (_runtime: unknown, input: ElementalistEntry) => input.target === 'Air',
@@ -166,12 +164,7 @@ export const electricDischarge = defineTrait({
   balance: {
     criticalDamage: 2,
     effects: [
-      {
-        type: 'strike',
-        name: 'Electric Discharge',
-        coefficient: 0.35,
-        hits: 1
-      },
+      { type: 'strike', name: 'Electric Discharge', coefficient: 0.35, hits: 1 },
       { type: 'condition', name: 'Electric Discharge', condition: CONDITION.VULNERABILITY, stacks: 1, duration: 8 }
     ]
   },
@@ -265,10 +258,7 @@ export const ragingStorm = defineTrait({
 
 export const aeromancersTraining = defineTrait<ElementalistSkill>({
   id: TRAIT.AEROMANCERS_TRAINING,
-  balance: {
-    attributeBonuses: { ferocity: 150 },
-    rechargeMultiplier: 0.8
-  },
+  balance: { attributeBonuses: { ferocity: 150 }, rechargeMultiplier: 0.8 },
   // The attunement bonus is evaluated alongside ordinary trait contributions.
   // Keep permanent Ferocity and the additional Air bonus in one selected declaration.
   attributes(context) {

@@ -25,8 +25,6 @@ export const heraldHooks = composeRuntimeHooks<RevenantRuntimeState, RevenantSki
         if (context.kind === 'cast') trueNatureDragon(runtime, context.cast);
       }
     },
-    reactions: {
-      'damage.resolved': natureSiphon
-    }
+    reactions: { 'damage.resolved': natureSiphon }
   }
 ]);

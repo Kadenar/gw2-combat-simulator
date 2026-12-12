@@ -27,10 +27,7 @@ test('Haze grants Shared Wisdom Fury before Core rewards and opens follow-ups af
   const chargesAtReward = [];
   const result = runRevenant(
     ['__combat_start', haze],
-    {
-      ...config,
-      selectedTraitIds: [TRAIT.SHARED_WISDOM, TRAIT.NOTORIETY]
-    },
+    { ...config, selectedTraitIds: [TRAIT.SHARED_WISDOM, TRAIT.NOTORIETY] },
     {
       extend(native) {
         const triggerListeners = new Map(native.triggerListeners);

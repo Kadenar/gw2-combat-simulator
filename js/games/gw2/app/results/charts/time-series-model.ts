@@ -89,14 +89,7 @@ export interface ChartSeries extends DamageSeries {
   // Exact full-DPS-window summaries are independent of graph sampling and chart zoom.
   readonly effectSummaries?: Readonly<Record<string, ChartEffectSummary>>;
   readonly sustainedBoonGeneration?: Readonly<Record<string, SustainedBoonByAudience>>;
-  readonly boonGeneration?: Readonly<
-    Record<
-      string,
-      BoonGenerationByAudience & {
-        readonly maximumStacks?: number;
-      }
-    >
-  >;
+  readonly boonGeneration?: Readonly<Record<string, BoonGenerationByAudience & { readonly maximumStacks?: number }>>;
   // Individual hits/ticks per skill breakdown row key (`group|name`), each
   // timestamped relative to the DPS window. Backs the per-skill damage-events
   // timeline in the expanded table row.
@@ -183,11 +176,7 @@ function sampleDamageSeries(
 
     return { t: time, v: damage / elapsed };
   });
-  return {
-    durationMs,
-    dps,
-    cumulativeDamage: dps.map((point) => ({ t: point.t, v: point.v * (point.t / 1000) }))
-  };
+  return { durationMs, dps, cumulativeDamage: dps.map((point) => ({ t: point.t, v: point.v * (point.t / 1000) })) };
 }
 
 /** Build comparison curves without allocating effect, per-skill, or condition-inspection records. */
@@ -229,10 +218,7 @@ export function buildChartSeries(
 
     if (t < 0 || t >= series.durationMs) continue;
 
-    (skillApplications[application.series] ||= []).push({
-      t,
-      empowered: application.empowered
-    });
+    (skillApplications[application.series] ||= []).push({ t, empowered: application.empowered });
   }
 
   return { ...series, skillApplications };
@@ -377,16 +363,10 @@ export function buildPhaseDpsSeries(
     if (!(timeMs > startMs && timeMs < endMs)) continue;
 
     const elapsedMs = timeMs - startMs;
-    points.push({
-      t: elapsedMs,
-      v: Math.max(0, Number(point.v) - startDamage) / Math.max(0.001, elapsedMs / 1000)
-    });
+    points.push({ t: elapsedMs, v: Math.max(0, Number(point.v) - startDamage) / Math.max(0.001, elapsedMs / 1000) });
   }
 
-  points.push({
-    t: durationMs,
-    v: Math.max(0, endDamage - startDamage) / Math.max(0.001, durationMs / 1000)
-  });
+  points.push({ t: durationMs, v: Math.max(0, endDamage - startDamage) / Math.max(0.001, durationMs / 1000) });
   return points;
 }
 
@@ -473,15 +453,7 @@ function buildEffectSeries(
   for (const original of report.tracks) {
     const displayName = (source?: EffectSource) =>
       original.name ??
-      effectName(
-        original.kind,
-        source ?? {
-          type: 'buff',
-          kind: original.kind,
-          at: 0,
-          source: 'effect'
-        }
-      );
+      effectName(original.kind, source ?? { type: 'buff', kind: original.kind, at: 0, source: 'effect' });
     // A metadata-dependent label can split an already-resolved track into visual variants without replaying mechanics.
     const names = new Set(original.segments.map((segment) => displayName(segment.source)));
 
@@ -564,10 +536,7 @@ function buildEffectSeries(
     boonGeneration: Object.fromEntries(
       [...generation].map(([name, value]) => [
         name,
-        {
-          ...value,
-          maximumStacks: report.tracks.find((track) => track.kind === name)?.countLimit ?? undefined
-        }
+        { ...value, maximumStacks: report.tracks.find((track) => track.kind === name)?.countLimit ?? undefined }
       ])
     ),
     effectUnits

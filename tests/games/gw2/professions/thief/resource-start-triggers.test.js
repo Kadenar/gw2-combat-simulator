@@ -22,15 +22,9 @@ function traitReward(trait, specialization, resource, id, interrupted) {
       },
       {
         catalog: (catalog) =>
-          withProfile(
-            withSkill(catalog, id, {
-              castTimeMs: 1000,
-              interruptMode: 'commit',
-              effects: []
-            }),
-            trait,
-            { resourceGain: 7 }
-          )
+          withProfile(withSkill(catalog, id, { castTimeMs: 1000, interruptMode: 'commit', effects: [] }), trait, {
+            resourceGain: 7
+          })
       }
     );
     assert.deepEqual(result.warnings, []);

@@ -174,12 +174,7 @@ test('a pinned reference carries its own captured rotation when adopted as Curre
   const referenceRotation = [{ type: 'wait', durationMs: 2000 }];
   const lifecycle = analysisFixture({
     captureInputs: f.capture,
-    context: () => ({
-      build: f.input.build,
-      damageDiagnostics: false,
-      referenceRotation,
-      referenceQueued: true
-    })
+    context: () => ({ build: f.input.build, damageDiagnostics: false, referenceRotation, referenceQueued: true })
   });
   lifecycle.lifecycle.refreshBaseline();
   const operation = lifecycle.work.baseline.at(-1);

@@ -90,10 +90,7 @@ for (const [trait, traitId, key, profile, invoke] of [
   test(`${trait} retains eligibility, zero override and strict owner-local deadlines`, () => {
     for (const duration of [2, 0]) {
       const profiles = new Map(elementalistCatalog.balanceProfilesById);
-      profiles.set(profile, {
-        ...profiles.get(profile),
-        internalCooldown: duration
-      });
+      profiles.set(profile, { ...profiles.get(profile), internalCooldown: duration });
       const elapsed = duration;
       // The unselected and selected builds each own a context; neither changes selection after its first use.
       const prepare = (traits) => {

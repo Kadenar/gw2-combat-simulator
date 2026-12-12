@@ -169,11 +169,7 @@ test('removed Cosmic Wisdom leaves no Mesmer discount and zero-duration patches 
   assert.throws(
     () =>
       applySkillPatch(revenantCatalog, {
-        skills: {
-          [ID.COSMIC_WISDOM]: {
-            effects: [{ type: 'buff', name: 'cosmic-wisdom', duration: 0 }]
-          }
-        }
+        skills: { [ID.COSMIC_WISDOM]: { effects: [{ type: 'buff', name: 'cosmic-wisdom', duration: 0 }] } }
       }),
     /positive duration/
   );
@@ -258,12 +254,7 @@ test('Mesmer entry and legend reselection reject missing or invalid selected ski
             const skillsById = new Map(base.skillsById);
 
             if (fault === 'missing') skillsById.delete(profileId);
-            else
-              skillsById.set(profileId, {
-                ...skillsById.get(profileId),
-                balanceDataContext,
-                mesmerEnergyCost: NaN
-              });
+            else skillsById.set(profileId, { ...skillsById.get(profileId), balanceDataContext, mesmerEnergyCost: NaN });
 
             return { ...base, balanceDataContext, skillsById };
           };
@@ -323,9 +314,7 @@ test('removed Enhanced Embodiment extension leaves the form deadline and expiry 
       }),
       {
         balanceProfiles: {
-          [TRAIT.ENHANCED_EMBODIMENT]: {
-            removeEffects: [{ type: 'buff', name: 'cosmic-wisdom-extension' }]
-          }
+          [TRAIT.ENHANCED_EMBODIMENT]: { removeEffects: [{ type: 'buff', name: 'cosmic-wisdom-extension' }] }
         }
       }
     );

@@ -34,20 +34,9 @@ function flyingCutterDamage(config) {
 test('Night sigil uses an additive 3% strike bonus and a night-only 7% multiplier', () => {
   const noSigil = aggregateSigilSet([]);
   const nightSigil = aggregateSigilSet(['Night']);
-  const base = defaultSimulationConfig({
-    sigilSets: [noSigil, noSigil],
-    target: { armor: 2597, conditions: {} }
-  });
-  const dayDamage = flyingCutterDamage({
-    ...base,
-    timeOfDay: 'day',
-    sigilSets: [nightSigil, nightSigil]
-  });
-  const nightDamage = flyingCutterDamage({
-    ...base,
-    timeOfDay: 'night',
-    sigilSets: [nightSigil, nightSigil]
-  });
+  const base = defaultSimulationConfig({ sigilSets: [noSigil, noSigil], target: { armor: 2597, conditions: {} } });
+  const dayDamage = flyingCutterDamage({ ...base, timeOfDay: 'day', sigilSets: [nightSigil, nightSigil] });
+  const nightDamage = flyingCutterDamage({ ...base, timeOfDay: 'night', sigilSets: [nightSigil, nightSigil] });
   const unsigiledDamage = flyingCutterDamage(base);
 
   assert.equal(nightSigil.strikeAdd, 0.03);
@@ -86,11 +75,7 @@ function pepperSimulation(timeOfDay) {
         conditionDurationBonus: 0,
         conditionDurationBonuses: {}
       }),
-      boons: {
-        ...defaults.boons,
-        might: 0,
-        fury: false
-      }
+      boons: { ...defaults.boons, might: 0, fury: false }
     })
   );
 }
@@ -102,18 +87,8 @@ test('Ghost Pepper Popper grants Might by day and inflicts Chilled by night', ()
   assert.equal(food.icon, 'https://render.guildwars2.com/file/1C1D9D0407CD96F3E80266DEBD2B544E799AF658/433666.png');
   assert.equal(proc.chance, 0.4);
   assert.equal(proc.icdMs, 1000);
-  assert.deepEqual(proc.dayEffect, {
-    type: 'boon',
-    boon: 'might',
-    stacks: 1,
-    duration: 5
-  });
-  assert.deepEqual(proc.nightEffect, {
-    type: 'condition',
-    name: 'Chilled',
-    stacks: 1,
-    duration: 1
-  });
+  assert.deepEqual(proc.dayEffect, { type: 'boon', boon: 'might', stacks: 1, duration: 5 });
+  assert.deepEqual(proc.nightEffect, { type: 'condition', name: 'Chilled', stacks: 1, duration: 1 });
 
   const day = pepperSimulation('day');
   // Food procs own independent boon yields rather than inheriting the triggering attack's activation.

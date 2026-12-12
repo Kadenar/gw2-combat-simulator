@@ -41,9 +41,7 @@ import type {
 /** Owns Resounding Timbre's live tuning and trait behavior. */
 export const resoundingTimbre = defineTrait({
   id: TRAIT.RESOUNDING_TIMBRE,
-  balance: {
-    duration: 2
-  },
+  balance: { duration: 2 },
   triggers: [
     onTriggerPoint(mergedCommandApplied, {
       run: (runtime, input: TriggerPointInput<typeof mergedCommandApplied>) =>
@@ -173,9 +171,7 @@ export const packAlpha = defineTrait<RangerSkill>({
 /** Owns Pet's Prowess's live tuning and trait behavior. */
 export const petsProwess = defineTrait({
   id: TRAIT.PETS_PROWESS,
-  balance: {
-    attributeBonuses: { ferocity: 300 }
-  },
+  balance: { attributeBonuses: { ferocity: 300 } },
   attributes: ({ balanceContext: profileContext, loadout, runtime }) => {
     return {
       attributeEffects: [
@@ -210,15 +206,7 @@ export const goForTheEyes = defineTrait({
   id: TRAIT.GO_FOR_THE_EYES,
   balance: {
     internalCooldown: 12,
-    effects: [
-      {
-        name: 'Blind',
-        type: 'condition',
-        condition: CONDITION.BLINDNESS,
-        stacks: 1,
-        duration: 5
-      }
-    ]
+    effects: [{ name: 'Blind', type: 'condition', condition: CONDITION.BLINDNESS, stacks: 1, duration: 5 }]
   },
   triggers: [
     onTriggerPoint(mergedBeastHit, {

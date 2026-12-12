@@ -71,14 +71,7 @@ export const ENGINEER_BOMB_KIT_SKILL_MECHANICS: Readonly<Record<string, SkillDef
         applications: 4,
         intervalMs: 1000,
         // The first explosion opens the field after the fuse; later pulses do not renew it.
-        comboFields: [
-          {
-            ownerId: 'engineer',
-            fieldType: COMBO_FIELD.FIRE,
-            duration: 3,
-            inclusiveExpiry: true
-          }
-        ],
+        comboFields: [{ ownerId: 'engineer', fieldType: COMBO_FIELD.FIRE, duration: 3, inclusiveExpiry: true }],
         name: 'Fire Bomb',
         actorType: ACTOR.PLAYER,
         damageKind: 'explosion'
@@ -113,12 +106,7 @@ export const ENGINEER_BOMB_KIT_SKILL_MECHANICS: Readonly<Record<string, SkillDef
     interruptCommitMs: 440,
     retainsCastLockoutAfterInterrupt: true,
     interruptLockoutReleaseMs: 560,
-    comboFinishers: [
-      {
-        ownerId: 'engineer',
-        finisherType: COMBO_FINISHER.BLAST
-      }
-    ],
+    comboFinishers: [{ ownerId: 'engineer', finisherType: COMBO_FINISHER.BLAST }],
     // Share one impact timing while preserving independent payloads and declaration order.
     effects: impactEffects({ atMs: 760, timingAnchor: 'castEnd', timingScale: 'fixed', persistsAfterInterrupt: true }, [
       {
@@ -130,18 +118,8 @@ export const ENGINEER_BOMB_KIT_SKILL_MECHANICS: Readonly<Record<string, SkillDef
         actorType: ACTOR.PLAYER,
         damageKind: 'explosion'
       },
-      {
-        type: 'condition',
-        condition: CONDITION.CONFUSION,
-        stacks: 6,
-        duration: 8,
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'control',
-        actorType: ACTOR.PLAYER,
-        controlKind: CONTROL.DAZE
-      }
+      { type: 'condition', condition: CONDITION.CONFUSION, stacks: 6, duration: 8, actorType: ACTOR.PLAYER },
+      { type: 'control', actorType: ACTOR.PLAYER, controlKind: CONTROL.DAZE }
     ])
   },
   [ID.SMOKE_BOMB_ENGINEER_SKILL]: {
@@ -153,15 +131,7 @@ export const ENGINEER_BOMB_KIT_SKILL_MECHANICS: Readonly<Record<string, SkillDef
     cooldown: 20,
     toolbeltParentId: ID.BOMB_KIT,
     castTimeMs: 0,
-    effects: [
-      {
-        type: 'condition',
-        condition: CONDITION.BLINDNESS,
-        stacks: 1,
-        duration: 3,
-        actorType: ACTOR.PLAYER
-      }
-    ]
+    effects: [{ type: 'condition', condition: CONDITION.BLINDNESS, stacks: 1, duration: 3, actorType: ACTOR.PLAYER }]
   },
   [ID.MAGNETIC_BOMB]: {
     name: 'Magnetic Bomb',
@@ -187,11 +157,7 @@ export const ENGINEER_BOMB_KIT_SKILL_MECHANICS: Readonly<Record<string, SkillDef
           actorType: ACTOR.PLAYER,
           damageKind: 'explosion'
         },
-        {
-          type: 'control',
-          actorType: ACTOR.PLAYER,
-          controlKind: CONTROL.PULL
-        }
+        { type: 'control', actorType: ACTOR.PLAYER, controlKind: CONTROL.PULL }
       ]
     )
   },
@@ -223,13 +189,7 @@ export const ENGINEER_BOMB_KIT_SKILL_MECHANICS: Readonly<Record<string, SkillDef
     castTimeMs: 600,
     // Placement commits at 480 ms; the persistent explosion and knockdown keep their original detonation time.
     interruptCommitMs: 480,
-    comboFinishers: [
-      {
-        ownerId: 'engineer',
-        finisherType: COMBO_FINISHER.BLAST,
-        successfulCombos: 2
-      }
-    ],
+    comboFinishers: [{ ownerId: 'engineer', finisherType: COMBO_FINISHER.BLAST, successfulCombos: 2 }],
     // Share one impact timing while preserving independent payloads and declaration order.
     effects: impactEffects(
       { atMs: 2760, timingAnchor: 'castEnd', timingScale: 'fixed', persistsAfterInterrupt: true },
@@ -243,11 +203,7 @@ export const ENGINEER_BOMB_KIT_SKILL_MECHANICS: Readonly<Record<string, SkillDef
           actorType: ACTOR.PLAYER,
           damageKind: 'explosion'
         },
-        {
-          type: 'control',
-          actorType: ACTOR.PLAYER,
-          controlKind: CONTROL.KNOCKDOWN
-        }
+        { type: 'control', actorType: ACTOR.PLAYER, controlKind: CONTROL.KNOCKDOWN }
       ]
     )
   }

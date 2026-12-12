@@ -29,36 +29,15 @@
   "utility": "Toxic Tuning Crystal",
   "jadeBotCore": true,
   "infusions": [
-    {
-      "stat": "Expertise",
-      "count": 9
-    },
-    {
-      "stat": "Condition Damage",
-      "count": 9
-    }
+    { "stat": "Expertise", "count": 9 },
+    { "stat": "Condition Damage", "count": 9 }
   ],
   "specializations": [
-    {
-      "name": "Curses",
-      "traits": "1-1-3"
-    },
-    {
-      "name": "Soul Reaping",
-      "traits": "1-1-3"
-    },
-    {
-      "name": "Harbinger",
-      "traits": "3-2-2"
-    }
+    { "name": "Curses", "traits": "1-1-3" },
+    { "name": "Soul Reaping", "traits": "1-1-3" },
+    { "name": "Harbinger", "traits": "3-2-2" }
   ],
-  "selectedSkillIds": {
-    "Heal": 62667,
-    "Utility1": 10544,
-    "Utility2": 62662,
-    "Utility3": 62530,
-    "Elite": 62655
-  },
+  "selectedSkillIds": { "Heal": 62667, "Utility1": 10544, "Utility2": 62662, "Utility3": 62530, "Elite": 62655 },
   "assumptions": {
     "simulationMode": "deterministic",
     "might": 25,

@@ -39,14 +39,7 @@ export function indexAutoattackChains(chains: readonly (readonly SkillId[])[]): 
         throw new TypeError(`Skill ${skillId} belongs to multiple autoattack chains.`);
       }
 
-      positions.set(
-        skillId,
-        Object.freeze({
-          rootSkillId: chain[0],
-          index,
-          nextSkillId: chain[index + 1] ?? null
-        })
-      );
+      positions.set(skillId, Object.freeze({ rootSkillId: chain[0], index, nextSkillId: chain[index + 1] ?? null }));
     });
   }
 
@@ -69,10 +62,7 @@ export function resolveAutoattackChainStep(
   if (!position) return null;
 
   const expectedSkillId = Number(chainState[position.rootSkillId]) || position.rootSkillId;
-  return {
-    expectedSkillId,
-    matchesExpectedStep: normalizedSkillId === expectedSkillId
-  };
+  return { expectedSkillId, matchesExpectedStep: normalizedSkillId === expectedSkillId };
 }
 
 /** Execution and reporting distinguish automatic attacks from manual activations using the same canonical classification. */

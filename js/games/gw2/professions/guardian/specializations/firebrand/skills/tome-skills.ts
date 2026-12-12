@@ -52,23 +52,9 @@ export const FIREBRAND_TOME_SKILL_MECHANICS: Readonly<Record<number, SkillDefini
     effects: impactEffects(
       { atMs: 320, timingAnchor: 'castStart', timingScale: 'fixed', persistsAfterInterrupt: true },
       [
-        {
-          weaponStrengthProfileId: 'bundle.exotic',
-          type: 'strike',
-          coefficient: 0.95
-        },
-        {
-          type: 'condition',
-          condition: CONDITION.BURNING,
-          stacks: 1,
-          duration: 1
-        },
-        {
-          type: 'condition',
-          condition: CONDITION.VULNERABILITY,
-          stacks: 2,
-          duration: 10
-        }
+        { weaponStrengthProfileId: 'bundle.exotic', type: 'strike', coefficient: 0.95 },
+        { type: 'condition', condition: CONDITION.BURNING, stacks: 1, duration: 1 },
+        { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 2, duration: 10 }
       ]
     )
   },
@@ -84,23 +70,9 @@ export const FIREBRAND_TOME_SKILL_MECHANICS: Readonly<Record<number, SkillDefini
     castTimeMs: 480,
     // Keep the page's strike, Burning, and Weakness on one impact.
     effects: impactEffects({ atMs: 440, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        weaponStrengthProfileId: 'bundle.exotic',
-        type: 'strike',
-        coefficient: 0.55
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.BURNING,
-        stacks: 1,
-        duration: 10
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.WEAKNESS,
-        stacks: 1,
-        duration: 4
-      }
+      { weaponStrengthProfileId: 'bundle.exotic', type: 'strike', coefficient: 0.55 },
+      { type: 'condition', condition: CONDITION.BURNING, stacks: 1, duration: 10 },
+      { type: 'condition', condition: CONDITION.WEAKNESS, stacks: 1, duration: 4 }
     ])
   },
   [ID.HEATED_REBUKE]: {
@@ -114,16 +86,8 @@ export const FIREBRAND_TOME_SKILL_MECHANICS: Readonly<Record<number, SkillDefini
     cost: { resource: 'tomePages', amount: 1, spendOn: 'castCommit' },
     castTimeMs: 200,
     effects: [
-      {
-        weaponStrengthProfileId: 'bundle.exotic',
-        type: 'strike',
-        coefficient: 0.45,
-        hits: 1
-      },
-      {
-        type: 'control',
-        controlKind: CONTROL.PULL
-      }
+      { weaponStrengthProfileId: 'bundle.exotic', type: 'strike', coefficient: 0.45, hits: 1 },
+      { type: 'control', controlKind: CONTROL.PULL }
     ]
   },
   [ID.SCORCHED_AFTERMATH]: {
@@ -200,14 +164,7 @@ export const FIREBRAND_TOME_SKILL_MECHANICS: Readonly<Record<number, SkillDefini
               duration: 10,
               actorType: ACTOR.PLAYER
             },
-            {
-              type: 'boon',
-              name: 'might',
-              boon: BOON.MIGHT,
-              stacks: 8,
-              duration: 10,
-              actorType: ACTOR.PLAYER
-            }
+            { type: 'boon', name: 'might', boon: BOON.MIGHT, stacks: 8, duration: 10, actorType: ACTOR.PLAYER }
           ]
         }
       }
@@ -280,12 +237,7 @@ export const FIREBRAND_TOME_SKILL_MECHANICS: Readonly<Record<number, SkillDefini
     cost: { resource: 'tomePages', amount: 1, spendOn: 'castCommit' },
     castTimeMs: 200,
     effects: [
-      {
-        type: 'boon',
-        audience: { recipients: RECIPIENT.PARTY, maximumRecipients: 5 },
-        boon: BOON.VIGOR,
-        duration: 5
-      },
+      { type: 'boon', audience: { recipients: RECIPIENT.PARTY, maximumRecipients: 5 }, boon: BOON.VIGOR, duration: 5 },
       {
         type: 'boon',
         audience: { recipients: RECIPIENT.PARTY, maximumRecipients: 5 },
@@ -314,16 +266,7 @@ export const FIREBRAND_TOME_SKILL_MECHANICS: Readonly<Record<number, SkillDefini
     castTimeMs: 0,
     canCastConcurrently: true,
     effects: [
-      {
-        type: 'boon',
-        name: 'aegis',
-        boon: BOON.AEGIS,
-        stacks: 1,
-        duration: 40,
-        metadata: {
-          trigger: 'virtue'
-        }
-      }
+      { type: 'boon', name: 'aegis', boon: BOON.AEGIS, stacks: 1, duration: 40, metadata: { trigger: 'virtue' } }
     ],
     effectVariants: [triggeredVirtueEffects],
     // Reopening preserves the shared dormancy and session controller.
@@ -434,16 +377,8 @@ export const FIREBRAND_TOME_SKILL_MECHANICS: Readonly<Record<number, SkillDefini
     cost: { resource: 'tomePages', amount: 1, spendOn: 'castCommit' },
     castTimeMs: 200,
     effects: [
-      {
-        weaponStrengthProfileId: 'bundle.exotic',
-        type: 'strike',
-        coefficient: 1.4,
-        hits: 1
-      },
-      {
-        type: 'control',
-        controlKind: CONTROL.TAUNT
-      },
+      { weaponStrengthProfileId: 'bundle.exotic', type: 'strike', coefficient: 1.4, hits: 1 },
+      { type: 'control', controlKind: CONTROL.TAUNT },
       {
         type: 'boon',
         audience: { recipients: RECIPIENT.PARTY, maximumRecipients: 5 },
@@ -540,12 +475,7 @@ export const FIREBRAND_TOME_SKILL_MECHANICS: Readonly<Record<number, SkillDefini
     cost: { resource: 'tomePages', amount: 2, spendOn: 'castCommit' },
     castTimeMs: 200,
     effects: [
-      {
-        type: 'buff',
-        kind: 'toughness',
-        duration: 5,
-        stacks: 300
-      },
+      { type: 'buff', kind: 'toughness', duration: 5, stacks: 300 },
       {
         type: 'boon',
         audience: { recipients: RECIPIENT.PARTY, maximumRecipients: 5 },
@@ -558,12 +488,7 @@ export const FIREBRAND_TOME_SKILL_MECHANICS: Readonly<Record<number, SkillDefini
         boon: BOON.STABILITY,
         duration: 5
       },
-      {
-        type: 'boon',
-        audience: { recipients: RECIPIENT.PARTY, maximumRecipients: 5 },
-        boon: BOON.AEGIS,
-        duration: 4
-      }
+      { type: 'boon', audience: { recipients: RECIPIENT.PARTY, maximumRecipients: 5 }, boon: BOON.AEGIS, duration: 4 }
     ]
   }
 };

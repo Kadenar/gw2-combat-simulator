@@ -172,9 +172,7 @@ export const thermalVision = defineTrait({
 
 export const sanguineArray = defineTrait({
   id: TRAIT.SANGUINE_ARRAY,
-  balance: {
-    effects: [{ name: BOON.MIGHT, type: 'boon', boon: BOON.MIGHT, stacks: 1, duration: 4 }]
-  },
+  balance: { effects: [{ name: BOON.MIGHT, type: 'boon', boon: BOON.MIGHT, stacks: 1, duration: 4 }] },
   // Selection and isolation gate the accepted-condition reward before any proc claim.
   triggers: [{ on: 'condition.applied', run: applySanguineArray }]
 });
@@ -202,10 +200,7 @@ export const hematicFocus = defineTrait({
 
 export const chemicalRounds = defineTrait({
   id: TRAIT.CHEMICAL_ROUNDS,
-  balance: {
-    conditionDurationMultiplier: 4 / 3,
-    attributeBonuses: { conditionDamage: 120 }
-  },
+  balance: { conditionDurationMultiplier: 4 / 3, attributeBonuses: { conditionDamage: 120 } },
   attributes: traitAttributeEffects(TRAIT.CHEMICAL_ROUNDS, [
     { kind: 'flat', to: 'Condition Damage', feedsConversions: 'all' }
   ]),
@@ -223,9 +218,7 @@ export const chemicalRounds = defineTrait({
 
 export const highCaliber = defineTrait({
   id: TRAIT.HIGH_CALIBER,
-  balance: {
-    criticalChance: 0.15
-  },
+  balance: { criticalChance: 0.15 },
   modifierRules: [
     {
       order: -13,
@@ -272,9 +265,7 @@ export const heavyMetal = defineTrait({
 
 export const sharpshooter = defineTrait({
   id: TRAIT.SHARPSHOOTER,
-  balance: {
-    coefficientMultiplier: 2 / 3
-  },
+  balance: { coefficientMultiplier: 2 / 3 },
   // Sample final Power after specialization, relics, and actor projection.
   attributes: (context) => ({
     finalCondition: {

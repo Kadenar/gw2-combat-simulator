@@ -46,10 +46,7 @@ export function snapshotHolosmithHeat(
   state: Pick<HolosmithState, 'heat'>,
   config: EngineerConfig
 ): HolosmithHeatSnapshot {
-  return Object.freeze({
-    heat: state.heat.value,
-    enhancedCapacitySelected: enhancedCapacitySelected(config)
-  });
+  return Object.freeze({ heat: state.heat.value, enhancedCapacitySelected: enhancedCapacitySelected(config) });
 }
 
 /** Reconstructs a cast-time heat snapshot from the custom event payload. */

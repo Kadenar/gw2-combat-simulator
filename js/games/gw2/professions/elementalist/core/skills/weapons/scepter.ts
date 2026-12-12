@@ -39,13 +39,7 @@ export const ELEMENTALIST_CORE_SCEPTER_SKILL_MECHANICS: Readonly<Record<number, 
     effects: [
       ...impactEffects({ atMs: 240, timingAnchor: 'castStart', timingScale: 'cast', persistsAfterInterrupt: true }, [
         { type: 'strike', coefficient: 0.5, interruptCommitMs: 320 },
-        {
-          type: 'condition',
-          condition: CONDITION.BURNING,
-          stacks: 1,
-          duration: 1.5,
-          interruptCommitMs: 320
-        }
+        { type: 'condition', condition: CONDITION.BURNING, stacks: 1, duration: 1.5, interruptCommitMs: 320 }
       ]),
       ...impactEffects({ atMs: 520, timingAnchor: 'castStart', timingScale: 'cast' }, [
         { type: 'strike', coefficient: 0.7 },
@@ -74,11 +68,7 @@ export const ELEMENTALIST_CORE_SCEPTER_SKILL_MECHANICS: Readonly<Record<number, 
           type: 'strike',
           coefficient: 2.25,
           comboFinishers: [
-            {
-              attemptGroup: 'effect:1:tick:1',
-              ownerId: 'elementalist',
-              finisherType: COMBO_FINISHER.BLAST
-            }
+            { attemptGroup: 'effect:1:tick:1', ownerId: 'elementalist', finisherType: COMBO_FINISHER.BLAST }
           ]
         },
         { type: 'condition', condition: CONDITION.BURNING, stacks: 1, duration: 10 }
@@ -100,35 +90,16 @@ export const ELEMENTALIST_CORE_SCEPTER_SKILL_MECHANICS: Readonly<Record<number, 
     castTimeMs: 480,
     interruptCommitMs: 440,
     effects: [
-      {
-        type: 'strike',
-        ticks: [
-          {
-            atMs: 320,
-            coefficient: 0.75
-          }
-        ],
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      },
+      { type: 'strike', ticks: [{ atMs: 320, coefficient: 0.75 }], timingAnchor: 'castStart', timingScale: 'cast' },
       ...impactEffects({ atMs: 360, timingAnchor: 'castStart', timingScale: 'cast' }, [
         {
           type: 'strike',
           coefficient: 1.7,
           comboFinishers: [
-            {
-              attemptGroup: 'effect:2:tick:1',
-              ownerId: 'elementalist',
-              finisherType: COMBO_FINISHER.BLAST
-            }
+            { attemptGroup: 'effect:2:tick:1', ownerId: 'elementalist', finisherType: COMBO_FINISHER.BLAST }
           ]
         },
-        {
-          type: 'condition',
-          condition: CONDITION.BURNING,
-          stacks: 2,
-          duration: 6
-        }
+        { type: 'condition', condition: CONDITION.BURNING, stacks: 2, duration: 6 }
       ]),
       ...impactEffects({ atMs: 400, timingAnchor: 'castStart', timingScale: 'cast' }, [
         { type: 'strike', coefficient: 0.75 },
@@ -150,16 +121,7 @@ export const ELEMENTALIST_CORE_SCEPTER_SKILL_MECHANICS: Readonly<Record<number, 
     skillFamily: 'Weapon skill',
     castTimeMs: 560,
     interruptCommitMs: 520,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 1.2,
-        hits: 3,
-        atMs: 480,
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 1.2, hits: 3, atMs: 480, timingAnchor: 'castStart', timingScale: 'cast' }]
   },
   // Impact at 360ms plus a delayed detonation at 1040ms, each chilling separately.
   [ID.SHATTERSTONE]: {
@@ -200,17 +162,7 @@ export const ELEMENTALIST_CORE_SCEPTER_SKILL_MECHANICS: Readonly<Record<number, 
     castTimeMs: 680,
     interruptCommitMs: 640,
     effects: [
-      {
-        type: 'strike',
-        ticks: [
-          {
-            atMs: 520,
-            coefficient: 2.4
-          }
-        ],
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      }
+      { type: 'strike', ticks: [{ atMs: 520, coefficient: 2.4 }], timingAnchor: 'castStart', timingScale: 'cast' }
     ]
   },
   [ID.ARC_LIGHTNING]: {
@@ -279,13 +231,7 @@ export const ELEMENTALIST_CORE_SCEPTER_SKILL_MECHANICS: Readonly<Record<number, 
     skillFamily: 'Weapon skill',
     castTimeMs: 0,
     effects: impactEffects({ atMs: 0, timingAnchor: 'castStart', timingScale: 'cast' }, [
-      {
-        type: 'condition',
-        condition: CONDITION.BLINDNESS,
-        stacks: 1,
-        duration: 6,
-        applications: 1
-      },
+      { type: 'condition', condition: CONDITION.BLINDNESS, stacks: 1, duration: 6, applications: 1 },
       { type: 'condition', condition: CONDITION.WEAKNESS, stacks: 1, duration: 4 }
     ])
   },
@@ -368,12 +314,7 @@ export const ELEMENTALIST_CORE_SCEPTER_SKILL_MECHANICS: Readonly<Record<number, 
     cooldown: 8,
     skillFamily: 'Weapon skill',
     // Rock Barrier opens Hurl's stored-barrier window after completion.
-    tasks: [
-      {
-        type: 'elementalist.core.open-rock-barrier',
-        timingAnchor: 'castCommit'
-      }
-    ],
+    tasks: [{ type: 'elementalist.core.open-rock-barrier', timingAnchor: 'castCommit' }],
     castTimeMs: 760,
     effects: [
       {
@@ -399,12 +340,7 @@ export const ELEMENTALIST_CORE_SCEPTER_SKILL_MECHANICS: Readonly<Record<number, 
     cooldown: 0,
     skillFamily: 'Weapon skill',
     // Hurl consumes the stored barrier and starts Rock Barrier's real recharge.
-    tasks: [
-      {
-        type: 'elementalist.core.release-rock-barrier',
-        timingAnchor: 'castCommit'
-      }
-    ],
+    tasks: [{ type: 'elementalist.core.release-rock-barrier', timingAnchor: 'castCommit' }],
     castTimeMs: 0,
     // Share timing defaults while preserving each packet, effect order, and local schedule.
     effects: impactEffects({ timingAnchor: 'castStart', timingScale: 'cast' }, [
@@ -412,21 +348,11 @@ export const ELEMENTALIST_CORE_SCEPTER_SKILL_MECHANICS: Readonly<Record<number, 
         HURL_PACKET_TIMES.map((atMs) => ({
           atMs,
           coefficient: 0.44,
-          comboFinishers: [
-            {
-              ownerId: 'elementalist',
-              finisherType: COMBO_FINISHER.PROJECTILE
-            }
-          ]
+          comboFinishers: [{ ownerId: 'elementalist', finisherType: COMBO_FINISHER.PROJECTILE }]
         }))
       ),
       conditionTimeline(
-        HURL_PACKET_TIMES.map((atMs) => ({
-          atMs,
-          condition: CONDITION.BLEEDING,
-          stacks: 1,
-          duration: 8
-        }))
+        HURL_PACKET_TIMES.map((atMs) => ({ atMs, condition: CONDITION.BLEEDING, stacks: 1, duration: 8 }))
       )
     ])
   },
@@ -452,14 +378,7 @@ export const ELEMENTALIST_CORE_SCEPTER_SKILL_MECHANICS: Readonly<Record<number, 
         ticks: [160, 1160, 2160].map((atMs) => ({ atMs, coefficient: 0.4 })),
         persistsAfterInterrupt: true
       },
-      {
-        type: 'condition',
-        condition: CONDITION.BLINDNESS,
-        stacks: 1,
-        duration: 6,
-        atMs: 160,
-        applications: 1
-      },
+      { type: 'condition', condition: CONDITION.BLINDNESS, stacks: 1, duration: 6, atMs: 160, applications: 1 },
       {
         type: 'condition',
         ticks: [160, 1160, 2160].map((atMs) => ({ atMs, condition: CONDITION.CRIPPLED, stacks: 1, duration: 1.5 })),

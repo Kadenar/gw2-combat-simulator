@@ -591,11 +591,7 @@ export function applyBoonExtension(boons: Map<string, Gw2TimedBuffApplication[]>
             recipientCount: application.resolvedAudience.recipientCount - 1
           };
           return [
-            {
-              ...application,
-              removedAt: event.at,
-              resolvedAudience: all ? application.resolvedAudience : SELF
-            },
+            { ...application, removedAt: event.at, resolvedAudience: all ? application.resolvedAudience : SELF },
             ...(!all && others.recipientCount > 0 ? [{ ...application, resolvedAudience: others }] : []),
             {
               ...application,

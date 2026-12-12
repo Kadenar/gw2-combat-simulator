@@ -35,22 +35,14 @@ test('The Prestige blasts the active field with its delayed burning explosion', 
 test('Mental Collapse resets Mind the Gap cooldown', () => {
   const result = simulateMesmer(
     ['Mind the Gap', 'Mental Collapse', 'Mind the Gap'],
-    defaultSimulationConfig({
-      specialization: 'Virtuoso',
-      primaryWeapon: 'Spear',
-      secondaryWeapon: ''
-    })
+    defaultSimulationConfig({ specialization: 'Virtuoso', primaryWeapon: 'Spear', secondaryWeapon: '' })
   );
 
   assert.equal(result.steps.length, 3);
   assert.ok(Math.abs(result.steps[2].start - result.steps[1].end) <= 1);
   const resetOnly = simulateMesmer(
     ['Mind the Gap', 'Mental Collapse'],
-    defaultSimulationConfig({
-      specialization: 'Virtuoso',
-      primaryWeapon: 'Spear',
-      secondaryWeapon: ''
-    })
+    defaultSimulationConfig({ specialization: 'Virtuoso', primaryWeapon: 'Spear', secondaryWeapon: '' })
   );
 
   assert.equal(resetOnly.planningState.cooldownsBySkillId[ID.MIND_THE_GAP], undefined);
@@ -76,11 +68,7 @@ test('Mesmer spear skills 3, 4, and 5 consume Clarity', () => {
   for (const consumer of ['Imaginary Inversion', 'Phantasmal Lancer', 'Mental Collapse']) {
     const result = simulateMesmer(
       ['Mind the Gap', consumer],
-      defaultSimulationConfig({
-        specialization: 'Virtuoso',
-        primaryWeapon: 'Spear',
-        secondaryWeapon: ''
-      })
+      defaultSimulationConfig({ specialization: 'Virtuoso', primaryWeapon: 'Spear', secondaryWeapon: '' })
     );
 
     assert.equal(result.planningState.profession[STATE.CLARITY_REMAINING], 0, consumer);
@@ -124,11 +112,7 @@ test('Clarity makes Phantasmal Lancer summon and attack with a second phantasm',
 test('Flying Cutter and Unstable Bladestorm remain available outside Virtuoso', () => {
   const result = simulateMesmer(
     ['Flying Cutter', 'Unstable Bladestorm'],
-    defaultSimulationConfig({
-      specialization: 'Mirage',
-      primaryWeapon: 'Dagger',
-      secondaryWeapon: ''
-    })
+    defaultSimulationConfig({ specialization: 'Mirage', primaryWeapon: 'Dagger', secondaryWeapon: '' })
   );
 
   assert.deepEqual(
@@ -139,11 +123,7 @@ test('Flying Cutter and Unstable Bladestorm remain available outside Virtuoso', 
 });
 
 test('Clarity makes only an empowered Mental Collapse a control skill', () => {
-  const config = defaultSimulationConfig({
-    specialization: 'Virtuoso',
-    primaryWeapon: 'Spear',
-    secondaryWeapon: ''
-  });
+  const config = defaultSimulationConfig({ specialization: 'Virtuoso', primaryWeapon: 'Spear', secondaryWeapon: '' });
   const normal = simulateMesmer(['Mental Collapse'], config);
   const empowered = simulateMesmer(['Mind the Gap', 'Mental Collapse'], config);
   const activeNearExpiry = simulateMesmer(

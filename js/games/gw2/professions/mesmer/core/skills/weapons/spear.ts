@@ -83,12 +83,7 @@ export const MESMER_WEAPONS_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Skill
         actorType: ACTOR.PLAYER,
         weapon: WEAPON.SPEAR.toLowerCase()
       },
-      {
-        type: 'condition',
-        condition: CONDITION.WEAKNESS,
-        stacks: 1,
-        duration: 2
-      }
+      { type: 'condition', condition: CONDITION.WEAKNESS, stacks: 1, duration: 2 }
     ])
   },
   [ID.MIND_THE_GAP]: {
@@ -99,12 +94,7 @@ export const MESMER_WEAPONS_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Skill
     slot: 'Weapon_2',
     cooldown: 5,
     // The impact uses the next action tick after 480 ms so a just-prior shatter cannot consume this clone.
-    resource: {
-      mode: 'add',
-      count: 1,
-      timingAnchor: 'castStart',
-      atMs: 520
-    },
+    resource: { mode: 'add', count: 1, timingAnchor: 'castStart', atMs: 520 },
     castTimeMs: 600,
     // Committed interrupts preserve the attack while its full cast still occupies the casting lane.
     interruptCommitMs: 520,
@@ -176,11 +166,7 @@ export const MESMER_WEAPONS_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Skill
       phantasmalBladeDelayAfterSpawnMs: 120
     },
     phantasm: true,
-    resource: {
-      mode: 'phantasm',
-      count: 1,
-      clarityCount: 2
-    },
+    resource: { mode: 'phantasm', count: 1, clarityCount: 2 },
     castTimeMs: 520,
     effects: [
       {
@@ -199,12 +185,7 @@ export const MESMER_WEAPONS_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Skill
         actorType: ACTOR.SUMMON,
         summonKind: 'phantasm',
         weapon: 'phantasm medium',
-        comboFinishers: [
-          {
-            ownerId: 'mesmer',
-            finisherType: COMBO_FINISHER.LEAP
-          }
-        ]
+        comboFinishers: [{ ownerId: 'mesmer', finisherType: COMBO_FINISHER.LEAP }]
       },
       {
         type: 'condition',
@@ -268,12 +249,7 @@ export const MESMER_WEAPONS_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Skill
         name: 'Damage',
         actorType: ACTOR.PLAYER,
         weapon: WEAPON.SPEAR.toLowerCase(),
-        comboFinishers: [
-          {
-            ownerId: 'mesmer',
-            finisherType: COMBO_FINISHER.BLAST
-          }
-        ]
+        comboFinishers: [{ ownerId: 'mesmer', finisherType: COMBO_FINISHER.BLAST }]
       }
     ],
     // A committed cast resets Mind the Gap even when the remaining animation is interrupted.

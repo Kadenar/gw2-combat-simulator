@@ -149,9 +149,7 @@ test('invoked trait skills are measured from their emitted damage', () => {
         'damage.resolved'(runtime, event) {
           if (event.traitId != null) return;
 
-          invokeTraitSkill(runtime, TRAIT, 991003, event, {
-            transform: (packet) => ({ ...packet, coefficient: 2 })
-          });
+          invokeTraitSkill(runtime, TRAIT, 991003, event, { transform: (packet) => ({ ...packet, coefficient: 2 }) });
         }
       }
     }

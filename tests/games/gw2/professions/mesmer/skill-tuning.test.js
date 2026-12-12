@@ -103,11 +103,7 @@ test('Mirage player ambush retains ordinary added effects without an explicit so
 // Flute's specialization override changes only its player's Confusion; ordinary Cry of Pain stays trait-owned.
 test('Flute Cry of Pain fields preserve separate trait and skill tuning', () => {
   const catalog = applySkillPatch(mesmerCatalog, {
-    skills: {
-      [ID.FLUSTERING_FLUTE]: {
-        fields: { cryOfPainAdditionalStacks: 4, cryOfPainDurationMultiplier: 1 }
-      }
-    }
+    skills: { [ID.FLUSTERING_FLUTE]: { fields: { cryOfPainAdditionalStacks: 4, cryOfPainDurationMultiplier: 1 } } }
   });
   const context = { catalog, traits: new Set([TRAIT.CRY_OF_PAIN]) };
   const condition = { type: 'condition', condition: 'Confusion', stacks: 3, duration: 6 };
@@ -125,9 +121,7 @@ test('Signet of Illusions skill fields control passive resource generation', () 
   const profession = withPatchPreview(mesmerProfession, {
     id: 'signet-owner',
     label: 'Signet owner',
-    professions: {
-      mesmer: { skills: { [ID.SIGNET_OF_ILLUSIONS]: { fields: { pulseInterval: 1, resourceGain: 2 } } } }
-    }
+    professions: { mesmer: { skills: { [ID.SIGNET_OF_ILLUSIONS]: { fields: { pulseInterval: 1, resourceGain: 2 } } } } }
   });
   const result = runMesmer(
     ['Ether Bolt', { type: 'wait', durationMs: 700 }],
@@ -161,9 +155,7 @@ test('Chronophantasma owns captured repeat damage across phantasm packet builder
         id: 'repeat-owner',
         label: 'Repeat owner',
         professions: {
-          mesmer: {
-            balanceProfiles: { [TRAIT.CHRONOPHANTASMA]: { fields: { damageMultiplier: factor } } }
-          }
+          mesmer: { balanceProfiles: { [TRAIT.CHRONOPHANTASMA]: { fields: { damageMultiplier: factor } } } }
         }
       });
       return runMesmer(
@@ -296,9 +288,7 @@ test('Bountiful Blades composes captured Berserker damage with Chronophantasma w
       id: 'bountiful-owner',
       label: 'Bountiful owner',
       professions: {
-        mesmer: {
-          balanceProfiles: { [TRAIT.BOUNTIFUL_BLADES]: { fields: { damageMultiplier: factor } } }
-        }
+        mesmer: { balanceProfiles: { [TRAIT.BOUNTIFUL_BLADES]: { fields: { damageMultiplier: factor } } } }
       }
     });
     return runMesmer(

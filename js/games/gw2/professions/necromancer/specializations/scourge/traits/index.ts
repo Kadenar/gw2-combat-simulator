@@ -79,14 +79,7 @@ const sandSavant = defineTrait({
     maximumStacks: 1,
     rechargePenalty: 1.25,
     effects: [
-      {
-        name: 'active-shade',
-        type: 'buff',
-        kind: 'active-shade',
-        stacks: 1,
-        duration: 8,
-        actorType: ACTOR.PLAYER
-      }
+      { name: 'active-shade', type: 'buff', kind: 'active-shade', stacks: 1, duration: 8, actorType: ACTOR.PLAYER }
     ]
   },
   rechargeRules: [
@@ -208,10 +201,7 @@ const sadisticSearing = defineTrait({
 /** Owns Fell Beacon tuning and behavior at its existing execution boundaries. */
 const fellBeacon = defineTrait({
   id: TRAIT.FELL_BEACON,
-  balance: {
-    conditionDamageMultiplier: 1.1,
-    attributeConversion: 0.07
-  },
+  balance: { conditionDamageMultiplier: 1.1, attributeConversion: 0.07 },
   attributes: traitAttributeEffects(TRAIT.FELL_BEACON, [
     {
       kind: 'conversion',
@@ -237,9 +227,7 @@ const fellBeacon = defineTrait({
 /** Owns Sand Sage tuning and behavior at its existing execution boundaries. */
 const sandSage = defineTrait({
   id: TRAIT.SAND_SAGE,
-  balance: {
-    attributeBonuses: { concentration: 225, expertise: 225 }
-  },
+  balance: { attributeBonuses: { concentration: 225, expertise: 225 } },
   // A living shade grants conversion-eligible duration attributes; expiry also removes their utility contribution.
   attributes(context) {
     const profile = requireBalanceProfile(context.balanceContext.catalog, TRAIT.SAND_SAGE);
@@ -270,10 +258,7 @@ const sandSage = defineTrait({
 /** Owns Nourishing Ashes tuning and behavior at its existing execution boundaries. */
 const nourishingAshes = defineTrait({
   id: TRAIT.NOURISHING_ASHES,
-  balance: {
-    lifeForceGain: 5,
-    cooldown: 3
-  },
+  balance: { lifeForceGain: 5, cooldown: 3 },
   triggers: [
     onTriggerPoint(scourgeConditionApplied, {
       run: (runtime: NecromancerRuntime, input: TriggerPointInput<typeof scourgeConditionApplied>) =>

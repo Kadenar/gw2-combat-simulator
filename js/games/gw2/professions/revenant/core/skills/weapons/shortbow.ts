@@ -18,24 +18,12 @@ export const REVENANT_WEAPONS_SHORTBOW_SKILL_MECHANICS: Readonly<Record<number, 
     energyCost: 0,
     castTimeMs: 480,
     interruptCommitMs: 400,
-    comboFinishers: [
-      {
-        ownerId: 'revenant',
-        finisherType: COMBO_FINISHER.PROJECTILE,
-        chance: 0.2
-      }
-    ],
+    comboFinishers: [{ ownerId: 'revenant', finisherType: COMBO_FINISHER.PROJECTILE, chance: 0.2 }],
     // Share one impact timing while preserving independent payloads and declaration order.
     effects: impactEffects(
       { atMs: 400, timingAnchor: 'castStart', timingScale: 'fixed', persistsAfterInterrupt: true },
       [
-        {
-          type: 'strike',
-          coefficient: 0.65,
-          hits: 1,
-          name: 'Shattershot',
-          actorType: ACTOR.PLAYER
-        },
+        { type: 'strike', coefficient: 0.65, hits: 1, name: 'Shattershot', actorType: ACTOR.PLAYER },
         {
           type: 'condition',
           // Shattershot's Bleeding lands with the projectile on its 400 ms commit frame.
@@ -86,13 +74,7 @@ export const REVENANT_WEAPONS_SHORTBOW_SKILL_MECHANICS: Readonly<Record<number, 
     // Once the volley releases, its projectiles keep traveling after the remaining animation is interrupted.
     interruptCommitMs: 400,
     energyPaidAt: 'castCommit',
-    comboFinishers: [
-      {
-        ownerId: 'revenant',
-        finisherType: COMBO_FINISHER.PROJECTILE,
-        chance: 0.2
-      }
-    ],
+    comboFinishers: [{ ownerId: 'revenant', finisherType: COMBO_FINISHER.PROJECTILE, chance: 0.2 }],
     // Share timing defaults while preserving each packet, effect order, and local schedule.
     effects: impactEffects({ timingAnchor: 'castEnd', timingScale: 'fixed', persistsAfterInterrupt: true }, [
       {
@@ -125,22 +107,10 @@ export const REVENANT_WEAPONS_SHORTBOW_SKILL_MECHANICS: Readonly<Record<number, 
     energyPaidAt: 'castCommit',
     // Commit before cast end so later interrupts preserve the skill.
     interruptCommitMs: 320,
-    comboFields: [
-      {
-        ownerId: 'revenant',
-        fieldType: COMBO_FIELD.FIRE,
-        duration: 3,
-        startAnchor: 'castEnd'
-      }
-    ],
+    comboFields: [{ ownerId: 'revenant', fieldType: COMBO_FIELD.FIRE, duration: 3, startAnchor: 'castEnd' }],
     // Share timing defaults while preserving each packet, effect order, and local schedule.
     effects: impactEffects({ timingAnchor: 'castEnd', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        ticks: [{ atMs: 1320, coefficient: 1.25 }],
-        name: 'Initial Damage',
-        actorType: ACTOR.PLAYER
-      },
+      { type: 'strike', ticks: [{ atMs: 1320, coefficient: 1.25 }], name: 'Initial Damage', actorType: ACTOR.PLAYER },
       {
         type: 'strike',
         ticks: Array.from({ length: 3 }, (_, index) => ({ atMs: 2320 + index * 1000, coefficient: 0.75 / 3 })),
@@ -181,25 +151,9 @@ export const REVENANT_WEAPONS_SHORTBOW_SKILL_MECHANICS: Readonly<Record<number, 
     energyPaidAt: 'castCommit',
     // Share one impact timing while preserving independent payloads and declaration order.
     effects: impactEffects({ atMs: 440, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        coefficient: 1,
-        hits: 1,
-        name: 'Scorchrazor',
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.BURNING,
-        stacks: 1,
-        duration: 4,
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'control',
-        actorType: ACTOR.PLAYER,
-        controlKind: CONTROL.KNOCKDOWN
-      }
+      { type: 'strike', coefficient: 1, hits: 1, name: 'Scorchrazor', actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.BURNING, stacks: 1, duration: 4, actorType: ACTOR.PLAYER },
+      { type: 'control', actorType: ACTOR.PLAYER, controlKind: CONTROL.KNOCKDOWN }
     ])
   }
 };

@@ -39,10 +39,7 @@ const baseConfig = Object.freeze({
     expertise: 0,
     vitality: 1000
   }),
-  target: {
-    armor: 2597,
-    conditions: { Vulnerability: 25 }
-  }
+  target: { armor: 2597, conditions: { Vulnerability: 25 } }
 });
 
 const simulate = createObservedProfessionSimulator(engineerProfession, baseConfig);
@@ -409,11 +406,7 @@ test('Engineer kits render beneath weapons while Holosmith mechanics stay groupe
 });
 
 test('Engineer event log exposes Heat only for Holosmith heat transitions', () => {
-  const event = {
-    type: 'engineer.heat',
-    reason: 'heat',
-    heat: 25
-  };
+  const event = { type: 'engineer.heat', reason: 'heat', heat: 25 };
   const eventLogRow = (specialization, value) => {
     const config = { specialization };
     const runtime = engineerProfession.resolveProfession(config);
@@ -434,13 +427,7 @@ test('Engineer event log exposes Heat only for Holosmith heat transitions', () =
   };
 
   assert.equal(eventLogRow('Amalgam', event), null);
-  assert.equal(
-    eventLogRow('Holosmith', {
-      ...event,
-      reason: 'equip-kit'
-    }),
-    null
-  );
+  assert.equal(eventLogRow('Holosmith', { ...event, reason: 'equip-kit' }), null);
   assert.equal(eventLogRow('Holosmith', event).description, 'heat - Heat 25.0');
 });
 
@@ -485,35 +472,14 @@ test('Engineer defaults migrate and validate morph branch choices', () => {
   const defaults = createEngineerBuildDefaults();
 
   assert.equal(defaults.assumptions.inDamagingField, false);
-  assert.deepEqual(validateEngineerBuild(defaults), {
-    valid: true,
-    errors: []
-  });
-  const migrated = migrateEngineerBuild({
-    ...defaults,
-    selectedMorphSkillIds: [76568, 76959, 76693]
-  });
+  assert.deepEqual(validateEngineerBuild(defaults), { valid: true, errors: [] });
+  const migrated = migrateEngineerBuild({ ...defaults, selectedMorphSkillIds: [76568, 76959, 76693] });
 
   assert.deepEqual(migrated.selectedMorphSkillIds, [76568, 76959, 76693]);
-  assert.equal(
-    validateEngineerBuild({
-      ...defaults,
-      selectedMorphSkillIds: [76568, 76959, 999999]
-    }).valid,
-    false
-  );
-  assert.equal(
-    validateEngineerBuild({
-      ...defaults,
-      selectedMorphSkillIds: [76568, 76568, 76693]
-    }).valid,
-    false
-  );
+  assert.equal(validateEngineerBuild({ ...defaults, selectedMorphSkillIds: [76568, 76959, 999999] }).valid, false);
+  assert.equal(validateEngineerBuild({ ...defaults, selectedMorphSkillIds: [76568, 76568, 76693] }).valid, false);
   assert.deepEqual(
-    migrateEngineerBuild({
-      ...defaults,
-      selectedMorphSkillIds: [76568, 76568, 76693]
-    }).selectedMorphSkillIds,
+    migrateEngineerBuild({ ...defaults, selectedMorphSkillIds: [76568, 76568, 76693] }).selectedMorphSkillIds,
     [76568, 76959, 76693]
   );
 });
@@ -522,19 +488,11 @@ test('Engineer build imports do not coerce string booleans to true', () => {
   const defaults = createEngineerBuildDefaults();
   const migrated = migrateEngineerBuild({
     ...defaults,
-    assumptions: {
-      ...defaults.assumptions,
-      targetMoving: 'false',
-      inDamagingField: 'false'
-    }
+    assumptions: { ...defaults.assumptions, targetMoving: 'false', inDamagingField: 'false' }
   });
   const invalid = {
     ...defaults,
-    assumptions: {
-      ...defaults.assumptions,
-      targetMoving: 'false',
-      inDamagingField: 'false'
-    }
+    assumptions: { ...defaults.assumptions, targetMoving: 'false', inDamagingField: 'false' }
   };
 
   assert.equal(migrated.assumptions.targetMoving, false);
@@ -617,11 +575,7 @@ test('Photon Forge entry and exit start dedicated timeline rows', () => {
   const transition = engineerProfession.ui.timelineWeaponLineTransition;
 
   assert.equal(
-    transition({
-      specialization: 'Holosmith',
-      skill: engineerCatalog.skillsById.get(42938),
-      weaponLine: null
-    }),
+    transition({ specialization: 'Holosmith', skill: engineerCatalog.skillsById.get(42938), weaponLine: null }),
     'Photon Forge'
   );
   assert.equal(
@@ -637,15 +591,7 @@ test('Photon Forge entry and exit start dedicated timeline rows', () => {
 test('Engineer kit palettes stack and include their linked stow skills', () => {
   const paletteGroups = engineerProfession.ui.paletteGroups({
     specialization: 'Core',
-    build: {
-      selectedSkillIds: {
-        Heal: 5802,
-        Utility1: 5805,
-        Utility2: 5927,
-        Utility3: 5812,
-        Elite: 5868
-      }
-    },
+    build: { selectedSkillIds: { Heal: 5802, Utility1: 5805, Utility2: 5927, Utility3: 5812, Elite: 5868 } },
     professionState: { [STATE.ACTIVE_KIT]: ID.GRENADE_KIT }
   });
   const groups = paletteGroups.filter((group) => group.stackId === 'engineer-kits');
@@ -665,15 +611,7 @@ test('Engineer kit palettes stack and include their linked stow skills', () => {
 test('Scrapper F skills follow selected skill-slot order', () => {
   const context = {
     specialization: 'Scrapper',
-    build: {
-      selectedSkillIds: {
-        Heal: 5857,
-        Utility1: 5805,
-        Utility2: 6161,
-        Utility3: 5933,
-        Elite: 5868
-      }
-    },
+    build: { selectedSkillIds: { Heal: 5857, Utility1: 5805, Utility2: 6161, Utility3: 5933, Elite: 5868 } },
     professionState: {}
   };
   const group = engineerProfession.ui
@@ -713,13 +651,7 @@ test('Engineer build validation matches unsupported slot filtering', () => {
   const defaults = createEngineerBuildDefaults();
 
   for (const name of ['Elixir B', 'Harpoon Turret']) {
-    const build = {
-      ...defaults,
-      selectedSkillIds: {
-        ...defaults.selectedSkillIds,
-        Utility1: name
-      }
-    };
+    const build = { ...defaults, selectedSkillIds: { ...defaults.selectedSkillIds, Utility1: name } };
     const validation = validateEngineerBuild(build);
 
     assert.equal(validation.valid, false, name);
@@ -797,10 +729,7 @@ test('Engineer mine and healing turret detonations are armed by their parent ski
       { type: 'cast', skillId: 6161 },
       'Detonate'
     ],
-    {
-      selectedSkillIds: [...baseConfig.selectedSkillIds, 5812],
-      selectedTraitIds: [TRAIT.GADGETEER]
-    }
+    { selectedSkillIds: [...baseConfig.selectedSkillIds, 5812], selectedTraitIds: [TRAIT.GADGETEER] }
   );
   assert.equal(
     gadgeteer.resolvedEvents.filter((event) => event.type === 'damage' && event.name === 'Detonate (engineer skill)')
@@ -889,9 +818,7 @@ test('tool-belt skills derive from selected slot skills', () => {
   assert.equal(available.warnings.length, 0);
   assert.ok(available.totalDamage > 0);
 
-  const denied = simulate('Core', ['Grenade Barrage'], {
-    selectedSkillIds: [5857, 6161, 5933, 5868]
-  });
+  const denied = simulate('Core', ['Grenade Barrage'], { selectedSkillIds: [5857, 6161, 5933, 5868] });
 
   assert.match(denied.warnings[0].message, /Grenade Kit is not equipped/);
 });

@@ -83,18 +83,13 @@ const doubleHelix = defineTrait({
   // Double Helix increases the base 10% Evolve attribute bonus by 50%, producing a 15% bonus.
   // Store the bonus directly so subtracting one cannot shift half-point attribute rounding.
   balance: { attributeIncrease: 0.15 },
-  hooks: {
-    modifySkillId: (context, skillId) => resolveAmalgamSkillId(context.hasTrait(TRAIT.DOUBLE_HELIX), skillId)
-  }
+  hooks: { modifySkillId: (context, skillId) => resolveAmalgamSkillId(context.hasTrait(TRAIT.DOUBLE_HELIX), skillId) }
 });
 
 /** Owns Mercurial Tendencies tuning and its existing Morph/Evolve contribution. */
 const mercurialTendencies = defineTrait({
   id: TRAIT.MERCURIAL_TENDENCIES,
-  balance: {
-    internalCooldown: 0.24,
-    rechargeReduction: 2.5
-  },
+  balance: { internalCooldown: 0.24, rechargeReduction: 2.5 },
   // Selected control admission owns recharge rewards; only actual reductions consume the interval.
   triggers: [{ on: 'control.resolved', run: reactToMercurialTendencies }]
 });
@@ -109,11 +104,7 @@ const hybridVigor = defineTrait({
 /** Owns Willing Host tuning and its existing Morph/Evolve contribution. */
 const willingHost = defineTrait({
   id: TRAIT.WILLING_HOST,
-  balance: {
-    damageIncrease: 0.05,
-    conditionDamageIncrease: 0.05,
-    duration: 10
-  },
+  balance: { damageIncrease: 0.05, conditionDamageIncrease: 0.05, duration: 10 },
   modifierRules: [
     {
       id: 'engineer.willing-host',
@@ -204,10 +195,7 @@ const newGenes = defineTrait({
 /** Owns Hardened Chrome tuning and its existing Morph/Evolve contribution. */
 const hardenedChrome = defineTrait({
   id: TRAIT.HARDENED_CHROME,
-  balance: {
-    minimumStacks: 2.5,
-    maximumStacks: 4
-  },
+  balance: { minimumStacks: 2.5, maximumStacks: 4 },
   // Morph and Evolve share protection attribution while choosing their own duration field.
   triggers: [
     onTriggerPoint(amalgamMorphed, {

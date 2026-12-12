@@ -63,12 +63,7 @@ for (const [professionId, elite, resourceId, key] of [
 test('starting resource clamps cover every active resource view', () => {
   const app = {
     patch: patchSelectionFixture(undefined),
-    build: {
-      initialResource: 25,
-      initialBlight: 15,
-      initialInitiative: 15,
-      unchanged: 9
-    },
+    build: { initialResource: 25, initialBlight: 15, initialInitiative: 15, unchanged: 9 },
     resourceDefinitions: (specialization) => {
       assert.equal(specialization, 'Multi Resource');
       return [
@@ -82,12 +77,7 @@ test('starting resource clamps cover every active resource view', () => {
 
   clampStartingResourceValues(app, 'Multi Resource');
 
-  assert.deepEqual(app.build, {
-    initialResource: 10,
-    initialBlight: 5,
-    initialInitiative: 15,
-    unchanged: 9
-  });
+  assert.deepEqual(app.build, { initialResource: 10, initialBlight: 5, initialInitiative: 15, unchanged: 9 });
 });
 
 test('15-pip initiative uses specialization-neutral rows', () => {

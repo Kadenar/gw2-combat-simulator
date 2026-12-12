@@ -125,10 +125,7 @@ test('Axe variants retain acceptance snapshots versus live pre-cast clone select
     { id: 2, weapon: 'Axe', createdAt: 1, attackSequenceIndex: 0 },
     { id: 3, weapon: 'Axe', createdAt: 1.1, attackSequenceIndex: 0 }
   );
-  completeAxesConfusion(runtime, {
-    ...cast,
-    skill: mesmerCatalog.skillsById.get(ID.AXES_OF_SYMMETRY_NON_MIRAGE)
-  });
+  completeAxesConfusion(runtime, { ...cast, skill: mesmerCatalog.skillsById.get(ID.AXES_OF_SYMMETRY_NON_MIRAGE) });
   assert.deepEqual(
     strikes.map((event) => event.metadata.cloneId),
     [1]

@@ -51,9 +51,7 @@ export function mesmerRelease(runtime: RevenantRuntime, data: unknown): void {
   // Self-Torment is tracked as an expiry for profession mechanics, outside outgoing condition damage resolution.
   if (event.target === RECIPIENT.SELF) {
     const duration = Number(event.duration) * Math.max(0, 1 - affinity * durationReductionPerAffinity);
-    runtime.profession.core.selfConditions.push({
-      expiresAt: gw2Time(event.at + duration)
-    });
+    runtime.profession.core.selfConditions.push({ expiresAt: gw2Time(event.at + duration) });
     return;
   }
 

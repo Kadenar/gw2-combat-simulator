@@ -9,10 +9,7 @@ import { simulateMesmer } from '#tests/helpers/mesmer-simulation.js';
 test('Signet of the Ether resets every phantasm skill cooldown', () => {
   const result = simulateMesmer(
     ['Phantasmal Duelist', 'Phantasmal Warlock', 'Signet of the Ether', 'Phantasmal Duelist', 'Phantasmal Warlock'],
-    defaultSimulationConfig({
-      specialization: 'Core',
-      initialResource: 0
-    })
+    defaultSimulationConfig({ specialization: 'Core', initialResource: 0 })
   );
 
   assert.equal(result.steps.length, 5);
@@ -37,11 +34,7 @@ test('Signet of Illusions passively generates one resource every ten combat seco
   const passiveEvents = (specialization) =>
     simulateMesmer(
       [{ name: '__wait', waitMs: 20001 }],
-      defaultSimulationConfig({
-        specialization,
-        selectedSkillIds: [10247],
-        initialResource: 0
-      })
+      defaultSimulationConfig({ specialization, selectedSkillIds: [10247], initialResource: 0 })
     ).events.filter((event) => event.type === 'resource' && event.reason === 'Signet of Illusions');
 
   assert.deepEqual(
@@ -61,11 +54,7 @@ test('Signet of Illusions passively generates one resource every ten combat seco
   assert.equal(
     simulateMesmer(
       [{ name: '__wait', waitMs: 20001 }],
-      defaultSimulationConfig({
-        specialization: 'Core',
-        selectedSkillIds: [],
-        initialResource: 0
-      })
+      defaultSimulationConfig({ specialization: 'Core', selectedSkillIds: [], initialResource: 0 })
     ).events.some((event) => event.reason === 'Signet of Illusions'),
     false
   );
@@ -74,11 +63,7 @@ test('Signet of Illusions passively generates one resource every ten combat seco
 test('Signet of Illusions starts its passive cycle at combat start', () => {
   const result = simulateMesmer(
     [{ name: '__wait', waitMs: 5000 }, '__combat_start', { name: '__wait', waitMs: 10001 }],
-    defaultSimulationConfig({
-      specialization: 'Core',
-      selectedSkillIds: [10247],
-      initialResource: 0
-    })
+    defaultSimulationConfig({ specialization: 'Core', selectedSkillIds: [10247], initialResource: 0 })
   );
   const passiveEvents = result.events.filter(
     (event) => event.type === 'resource' && event.reason === 'Signet of Illusions'
@@ -97,10 +82,7 @@ test('Signet of Illusions restarts its ten-second cycle after recharge', () => {
       specialization: 'Core',
       selectedSkillIds: [10247],
       initialResource: 0,
-      boons: {
-        quickness: false,
-        alacrity: false
-      }
+      boons: { quickness: false, alacrity: false }
     })
   );
   const passiveEvents = result.events.filter(
@@ -116,11 +98,7 @@ test('Signet of Illusions restarts its ten-second cycle after recharge', () => {
 test('Signet of Illusions does not recharge Continuum Split or Crescendo', () => {
   const chronomancer = simulateMesmer(
     ['Continuum Split', { name: '__wait', waitMs: 2000 }, 'Split Second', 'Signet of Illusions'],
-    defaultSimulationConfig({
-      specialization: 'Chronomancer',
-      selectedSkillIds: [10247],
-      initialResource: 0
-    })
+    defaultSimulationConfig({ specialization: 'Chronomancer', selectedSkillIds: [10247], initialResource: 0 })
   );
 
   assert.ok(chronomancer.planningState.cooldownsBySkillId[ID.CONTINUUM_SPLIT]);
@@ -128,11 +106,7 @@ test('Signet of Illusions does not recharge Continuum Split or Crescendo', () =>
 
   const troubadour = simulateMesmer(
     [{ type: 'cast', skillId: 76552 }, 'Crescendo', 'Signet of Illusions'],
-    defaultSimulationConfig({
-      specialization: 'Troubadour',
-      selectedSkillIds: [10247],
-      initialResource: 1
-    })
+    defaultSimulationConfig({ specialization: 'Troubadour', selectedSkillIds: [10247], initialResource: 1 })
   );
 
   assert.ok(troubadour.planningState.cooldownsBySkillId[ID.CRESCENDO]);
@@ -142,10 +116,7 @@ test('Signet of Illusions does not recharge Continuum Split or Crescendo', () =>
 test('Signet of the Ether does not generate a clone', () => {
   const result = simulateMesmer(
     ['Signet of the Ether'],
-    defaultSimulationConfig({
-      specialization: 'Core',
-      initialResource: 0
-    })
+    defaultSimulationConfig({ specialization: 'Core', initialResource: 0 })
   );
 
   assert.equal(result.planningState.profession[STATE.RESOURCE], 0);
@@ -206,10 +177,7 @@ test('clones from shift-queued Mirror Images are available to the next shatter',
 
 // The healing mantra uses the same prepared flip lifecycle, with an independent ammo pool and use lockout.
 test('Power Return starts prepared, respects its recharge and use lockout, and exhausts to its parent', () => {
-  const config = defaultSimulationConfig({
-    specialization: 'Core',
-    selectedSkillIds: [ID.MANTRA_OF_RECOVERY]
-  });
+  const config = defaultSimulationConfig({ specialization: 'Core', selectedSkillIds: [ID.MANTRA_OF_RECOVERY] });
   const primed = simulateMesmer([], config);
   assert.equal(primed.planningState.ammoBySkillId[ID.POWER_RETURN].charges, 2);
   assert.equal(primed.planningState.ammoBySkillId[ID.POWER_RETURN].maximum, 2);
@@ -238,10 +206,7 @@ test('Mantra of Recovery and Mantra of Pain prepare only their own flips', () =>
   ]) {
     const result = simulateMesmer(
       [{ type: 'cast', skillId: other }, { type: 'cast', skillId: flip }, { type: 'cast', skillId: flip }, parent],
-      defaultSimulationConfig({
-        specialization: 'Core',
-        selectedSkillIds: [ID.MANTRA_OF_RECOVERY, ID.MANTRA_OF_PAIN]
-      })
+      defaultSimulationConfig({ specialization: 'Core', selectedSkillIds: [ID.MANTRA_OF_RECOVERY, ID.MANTRA_OF_PAIN] })
     );
     assert.deepEqual(result.warnings, []);
     assert.equal(result.planningState.ammoBySkillId[flip].charges, 2);

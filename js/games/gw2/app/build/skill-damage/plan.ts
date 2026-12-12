@@ -573,9 +573,7 @@ export function createSkillDamagePlan(
   if (slots.length) {
     const group = { id: 'slot', title: 'Heal, utility and elite' };
     const rowIds = slots.map(({ skill, status }) =>
-      addRow(group, skill, status, {
-        context: `${skill.type} · ${status === 'equipped' ? 'slotted' : 'not slotted'}`
-      })
+      addRow(group, skill, status, { context: `${skill.type} · ${status === 'equipped' ? 'slotted' : 'not slotted'}` })
     );
     groups.push({ ...group, rowIds });
   }

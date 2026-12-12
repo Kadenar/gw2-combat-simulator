@@ -28,10 +28,7 @@ const baseConfig = Object.freeze({
     expertise: 0,
     vitality: 1000
   }),
-  target: {
-    armor: 2597,
-    conditions: { Vulnerability: 25 }
-  }
+  target: { armor: 2597, conditions: { Vulnerability: 25 } }
 });
 
 const simulate = createObservedProfessionSimulator(engineerProfession, baseConfig);
@@ -105,10 +102,7 @@ test('Refraction Cutter Blade rejects standalone names and IDs while parent blad
         { type: 'cast', skillId: 44110 },
         { type: 'wait', durationMs: 1000 }
       ],
-      {
-        ...config,
-        initialHeat
-      }
+      { ...config, initialHeat }
     );
     assert.deepEqual(result.warnings, []);
     assert.ok(result.resolvedEvents.some((event) => event.name === blade.name && event.damage > 0));
@@ -239,27 +233,18 @@ test('Mechanist commands use a serial mech lane without reserving the engineer l
 });
 
 test('Amalgam exposes only persisted F2-F4 morph choices', () => {
-  const selected = simulate('Amalgam', [76568], {
-    selectedMorphSkillIds: [76568, 76959, 76693]
-  });
+  const selected = simulate('Amalgam', [76568], { selectedMorphSkillIds: [76568, 76959, 76693] });
 
   assert.equal(selected.warnings.length, 0);
   assert.ok(selected.totalDamage > 0);
 
-  const denied = simulate('Amalgam', [ID.DEFENSIVE_PROTOCOL_THORNS], {
-    selectedMorphSkillIds: [76568, 76959, 76693]
-  });
+  const denied = simulate('Amalgam', [ID.DEFENSIVE_PROTOCOL_THORNS], { selectedMorphSkillIds: [76568, 76959, 76693] });
 
   assert.match(denied.warnings[0].message, /protocol is not equipped/);
 
   const groups = engineerProfession.ui.skillBarGroups({
     specialization: 'Amalgam',
-    build: {
-      selectedSkillIds: {
-        Heal: 5857
-      },
-      selectedMorphSkillIds: [76568, 76959, 76693]
-    }
+    build: { selectedSkillIds: { Heal: 5857 }, selectedMorphSkillIds: [76568, 76959, 76693] }
   });
 
   assert.deepEqual(
@@ -290,17 +275,11 @@ test('Amalgam exposes only persisted F2-F4 morph choices', () => {
 });
 
 test('Amalgam protocol selection swaps conflicting protocol names', () => {
-  const build = {
-    selectedMorphSkillIds: [76568, 76959, 76693]
-  };
+  const build = { selectedMorphSkillIds: [76568, 76959, 76693] };
   const select = (index, skillId) =>
     engineerProfession.ui.updateSkillBarSelection(
       { specialization: 'Amalgam', build },
-      {
-        key: 'selectedMorphSkillIds',
-        index,
-        skillId
-      }
+      { key: 'selectedMorphSkillIds', index, skillId }
     );
 
   assert.equal(select(0, 76959), true);
@@ -440,11 +419,7 @@ test('Bomb Kit blasts trigger Bloodstone only inside a combo field', () => {
       'Glue Shot',
       { type: 'wait', durationMs: 5000 }
     ],
-    {
-      selectedSkillIds,
-      weapons: ['Pistol', 'Pistol'],
-      relic: 'Bloodstone'
-    }
+    { selectedSkillIds, weapons: ['Pistol', 'Pistol'], relic: 'Bloodstone' }
   );
 
   assert.ok(
@@ -538,10 +513,7 @@ test('Engineer spear focus selects its condition branch and consumes Lightning R
   const unfocused = simulate(
     'Amalgam',
     ['Lightning Rod', 'Electric Artillery'],
-    {
-      selectedMorphSkillIds: [76568, 76640, 76705],
-      target: { conditions: { Vulnerability: 0 } }
-    },
+    { selectedMorphSkillIds: [76568, 76640, 76705], target: { conditions: { Vulnerability: 0 } } },
     // Artillery's condition contract is observed at impact after cast completion.
     { kind: 'tail', durationMs: 1000 }
   );
@@ -577,9 +549,7 @@ test('Engineer spear focus selects its condition branch and consumes Lightning R
 });
 
 test('Electric Artillery is unavailable until Lightning Rod creates its flip', () => {
-  const result = simulate('Amalgam', ['Electric Artillery'], {
-    selectedMorphSkillIds: [76568, 76640, 76705]
-  });
+  const result = simulate('Amalgam', ['Electric Artillery'], { selectedMorphSkillIds: [76568, 76640, 76705] });
 
   assert.equal(result.warnings.length, 1);
   assert.match(result.warnings[0].message, /Lightning Rod has not finished charging/);
@@ -590,9 +560,7 @@ test('Electric Artillery is unavailable until Lightning Rod creates its flip', (
 });
 
 test('Lightning Rod exposes Electric Artillery after charging', () => {
-  const charging = simulate('Amalgam', ['Lightning Rod'], {
-    selectedMorphSkillIds: [76568, 76640, 76705]
-  });
+  const charging = simulate('Amalgam', ['Lightning Rod'], { selectedMorphSkillIds: [76568, 76640, 76705] });
   const charged = simulate('Amalgam', ['Lightning Rod', { type: 'wait', durationMs: 4000 }], {
     selectedMorphSkillIds: [76568, 76640, 76705]
   });
@@ -613,9 +581,7 @@ test('Lightning Rod exposes Electric Artillery after charging', () => {
 });
 
 test('Roiling Skies changes control branch with focus and always cripples', () => {
-  const unfocused = simulate('Amalgam', ['Roiling Skies'], {
-    selectedMorphSkillIds: [76568, 76640, 76705]
-  });
+  const unfocused = simulate('Amalgam', ['Roiling Skies'], { selectedMorphSkillIds: [76568, 76640, 76705] });
   const focused = simulate('Amalgam', ['Conduit Surge', 'Roiling Skies'], {
     selectedMorphSkillIds: [76568, 76640, 76705]
   });

@@ -102,10 +102,7 @@ export function renderSkillInspector(
     const pulseHits = hits.map((hit) =>
       hit.damageType !== 'condition' && empowerment.has(hit.t) ? { ...hit, empowered: empowerment.get(hit.t) } : hit
     );
-    mountHitTimeline(damageTimeline, pulseHits, {
-      durationMs: chartSeries.durationMs,
-      label: 'Damage Events'
-    });
+    mountHitTimeline(damageTimeline, pulseHits, { durationMs: chartSeries.durationMs, label: 'Damage Events' });
   }
 }
 

@@ -99,13 +99,7 @@ export function schedulePhantasmStrike(
       state,
       execution.skill,
       damageGroup.atMs == null ? execution.damageAt : execution.endpoint(damageGroup.atMs),
-      {
-        ...damageGroup,
-        atMs: undefined,
-        intervalMs: undefined,
-        timingAnchor: undefined,
-        timingScale: undefined
-      }
+      { ...damageGroup, atMs: undefined, intervalMs: undefined, timingAnchor: undefined, timingScale: undefined }
     );
   }
 

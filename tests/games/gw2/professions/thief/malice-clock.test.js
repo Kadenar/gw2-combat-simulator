@@ -14,14 +14,8 @@ import { runThief, thiefHit } from '#tests/helpers/thief-simulation.js';
 test('malice initializes once with selected capacity and projects a detached clock', () => {
   const result = runThief(
     [],
-    {
-      specialization: 'Deadeye',
-      initialInitiative: 0,
-      selectedTraitIds: [TRAIT.MALEFICENT_SEVEN]
-    },
-    {
-      catalog: (catalog) => withProfile(catalog, TRAIT.MALEFICENT_SEVEN, { maximumStacks: 9 })
-    }
+    { specialization: 'Deadeye', initialInitiative: 0, selectedTraitIds: [TRAIT.MALEFICENT_SEVEN] },
+    { catalog: (catalog) => withProfile(catalog, TRAIT.MALEFICENT_SEVEN, { maximumStacks: 9 }) }
   );
   const runtime = observedRuntime(result);
   const state = runtime.profession.specialization.state;
@@ -57,11 +51,7 @@ test('marks replace or add malice and ignore stale expiry generations', () => {
     [ID.DEADEYES_MARK, { type: 'wait', durationMs: 1000 }, ID.DEADEYES_MARK, { type: 'wait', durationMs: 2500 }],
     { specialization: 'Deadeye', selectedTraitIds: [TRAIT.MALICIOUS_INTENT] },
     {
-      catalog: (catalog) =>
-        withSkill(catalog, ID.DEADEYES_MARK, {
-          duration: 2,
-          cooldown: 0
-        }),
+      catalog: (catalog) => withSkill(catalog, ID.DEADEYES_MARK, { duration: 2, cooldown: 0 }),
       initialize(runtime) {
         runtime.resourceController.replace('malice', 5);
         Object.assign(runtime.profession.specialization.state, { markedTargetId: 'other-target', markExpiresAt: 10 });
@@ -136,11 +126,7 @@ for (const [precision, expected] of [
             runtime.schedule(
               'test.emit',
               at,
-              thiefHit(at, {
-                skillId: ID.DEATH_BLOSSOM,
-                activationId: 'one-activation',
-                offTarget
-              })
+              thiefHit(at, { skillId: ID.DEATH_BLOSSOM, activationId: 'one-activation', offTarget })
             );
         },
         probes: [0.1, 0.2, 0.3].map((at) => [
@@ -267,11 +253,7 @@ test('Maleficent Seven rewards once per cycle through capped grants and maliciou
       selectedTraitIds: [TRAIT.MALEFICENT_SEVEN, TRAIT.MALICIOUS_INTENT]
     },
     {
-      catalog: (catalog) =>
-        withProfile(catalog, TRAIT.MALEFICENT_SEVEN, {
-          maximumStacks: 3,
-          resourceGain: 3
-        }),
+      catalog: (catalog) => withProfile(catalog, TRAIT.MALEFICENT_SEVEN, { maximumStacks: 3, resourceGain: 3 }),
       initialize(runtime) {
         runtime.resourceController.replace('malice', 2);
         Object.assign(runtime.profession.specialization.state, { markedTargetId: 'primary-target', markExpiresAt: 10 });

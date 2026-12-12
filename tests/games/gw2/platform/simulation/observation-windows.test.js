@@ -120,14 +120,7 @@ test('post-death planning retains later self cooldowns without changing the comb
 test('resolver cutoff includes the canonical instant and excludes the following microsecond', () => {
   const events = Object.freeze(
     [0.56 + 0.04, 0.600001].map((at) =>
-      Object.freeze({
-        type: 'damage',
-        at,
-        source: 'Player',
-        sourceId: 'probe',
-        actorType: 'player',
-        flatDamage: 1
-      })
+      Object.freeze({ type: 'damage', at, source: 'Player', sourceId: 'probe', actorType: 'player', flatDamage: 1 })
     )
   );
   const scenario = Object.freeze({ ...{ events: [], endTime: 0.6 }, events });
@@ -229,12 +222,7 @@ test('target death finishes the lethal activation and stops future events', () =
   const defaults = defaultSimulationConfig();
   const result = simulateMesmer(
     [{ type: 'cast', skillId: 69311 }, { name: '__wait', waitMs: 5000 }, 'Unstable Bladestorm'],
-    defaultSimulationConfig({
-      target: {
-        ...defaults.target,
-        health: 1
-      }
-    })
+    defaultSimulationConfig({ target: { ...defaults.target, health: 1 } })
   );
   const damageEvents = result.resolvedEvents.filter((event) => event.type === 'damage');
 
@@ -296,30 +284,17 @@ test('target death finishes explicitly owned multi-hit siblings', () => {
   };
   const result = resolveTestGw2Events({
     ...scenario,
-    config: {
-      target: { health: 1 },
-      sigilSets: [{ names: [] }]
-    },
+    config: { target: { health: 1 }, sigilSets: [{ names: [] }] },
     traits: new Set(),
     query: {
-      statsAt: () => ({
-        power: 1_000,
-        precision: 1_000,
-        ferocity: 0,
-        conditionDamage: 0,
-        expertise: 0
-      }),
+      statsAt: () => ({ power: 1_000, precision: 1_000, ferocity: 0, conditionDamage: 0, expertise: 0 }),
       critical: () => ({ chance: 0, damage: 1.5 }),
       strikeMultiplier: () => 1,
       conditionMultiplier: () => 1,
       conditionDurationMultiplier: () => 1,
       activeWeaponSetAt: () => 1
     },
-    helpers: {
-      conditionName: (name) => name,
-      skills: [],
-      weaponStrength: () => 1_000
-    }
+    helpers: { conditionName: (name) => name, skills: [], weaponStrength: () => 1_000 }
   });
 
   assert.deepEqual(
@@ -369,30 +344,17 @@ test('pending damage can kill mid-cast and suppress the current skill packet', (
   };
   const result = resolveTestGw2Events({
     ...scenario,
-    config: {
-      target: { health: 1 },
-      sigilSets: [{ names: [] }]
-    },
+    config: { target: { health: 1 }, sigilSets: [{ names: [] }] },
     traits: new Set(),
     query: {
-      statsAt: () => ({
-        power: 1_000,
-        precision: 1_000,
-        ferocity: 0,
-        conditionDamage: 0,
-        expertise: 0
-      }),
+      statsAt: () => ({ power: 1_000, precision: 1_000, ferocity: 0, conditionDamage: 0, expertise: 0 }),
       critical: () => ({ chance: 0, damage: 1.5 }),
       strikeMultiplier: () => 1,
       conditionMultiplier: () => 1,
       conditionDurationMultiplier: () => 1,
       activeWeaponSetAt: () => 1
     },
-    helpers: {
-      conditionName: (name) => name,
-      skills: [],
-      weaponStrength: () => 1_000
-    }
+    helpers: { conditionName: (name) => name, skills: [], weaponStrength: () => 1_000 }
   });
 
   assert.equal(result.deathTime, 89.44);
@@ -428,12 +390,7 @@ test('explicit combat start keeps precombat projectiles that land afterward', ()
 test('zero-length combat windows report zero DPS instead of epsilon DPS', () => {
   const result = simulateMesmer(
     ['Mind Slash', '__combat_start'],
-    defaultSimulationConfig({
-      specialization: 'Core',
-      primaryWeapon: 'Sword',
-      secondaryWeapon: '',
-      initialResource: 0
-    })
+    defaultSimulationConfig({ specialization: 'Core', primaryWeapon: 'Sword', secondaryWeapon: '', initialResource: 0 })
   );
 
   assert.equal(result.dpsStartTime, result.rotationEndTime);
@@ -447,12 +404,7 @@ test('generic simulation starts combat at a delayed marker within a cast', () =>
     profession: testProfession,
     rotation: ['Fixture Slash', { name: '__combat_start', offset: 100 }, { type: 'wait', durationMs: 1000 }],
     config: {
-      attributeInputs: baseAttributeInputs({
-        power: 1000,
-        precision: 1000,
-        ferocity: 0,
-        conditionDamage: 0
-      }),
+      attributeInputs: baseAttributeInputs({ power: 1000, precision: 1000, ferocity: 0, conditionDamage: 0 }),
       target: { armor: 2597 },
       weaponStrength: 1000
     }
@@ -475,12 +427,7 @@ test('generic simulation uses the first hit after a standalone combat marker', (
     profession: testProfession,
     rotation: ['__combat_start', 'Fixture Slash', { type: 'wait', durationMs: 1000 }],
     config: {
-      attributeInputs: baseAttributeInputs({
-        power: 1000,
-        precision: 1000,
-        ferocity: 0,
-        conditionDamage: 0
-      }),
+      attributeInputs: baseAttributeInputs({ power: 1000, precision: 1000, ferocity: 0, conditionDamage: 0 }),
       target: { armor: 2597 },
       weaponStrength: 1000
     }

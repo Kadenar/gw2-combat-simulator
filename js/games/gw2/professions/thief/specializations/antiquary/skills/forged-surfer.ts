@@ -73,10 +73,7 @@ export function startForgedSurfer(runtime: ThiefRuntime, skill: ThiefSkill): voi
   runtime.schedule(
     FORGED_SURFER,
     runtime.time + skillNumber(requireSkill(runtime.helpers, ID.FORGED_SURFER_DASH), 'initialDelay'),
-    {
-      skillId: skill.id,
-      occurrence: 0
-    },
+    { skillId: skill.id, occurrence: 0 },
     FORGED_SURFER_OWNER
   );
 }

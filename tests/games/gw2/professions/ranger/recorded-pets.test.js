@@ -67,12 +67,7 @@ test('swapping Aether Hunter cancels its vortex and retires its applied conditio
   const swappedAt = 1.5;
   const result = runRanger(
     [ID.AETHER_HUNTER_LEY_LINE_VORTEX, wait(10000)],
-    {
-      specialization: 'Untamed',
-      selectedPet: 'Aether Hunter',
-      selectedPet2: 'Pig',
-      initialUntamedState: 'Ranger'
-    },
+    { specialization: 'Untamed', selectedPet: 'Aether Hunter', selectedPet2: 'Pig', initialUntamedState: 'Ranger' },
     {
       timeline: [
         {

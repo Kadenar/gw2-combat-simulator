@@ -17,18 +17,8 @@ export const SOULBEAST_AETHER_HUNTER_BEAST_SKILL_MECHANICS: Readonly<Record<numb
     beastmodeSkill: true,
     castTimeMs: 0,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 2.8,
-        hits: 8,
-        atMs: 0
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.TORMENT,
-        stacks: 1,
-        duration: 6
-      }
+      { type: 'strike', coefficient: 2.8, hits: 8, atMs: 0 },
+      { type: 'condition', condition: CONDITION.TORMENT, stacks: 1, duration: 6 }
     ]
   },
   [ID.LUNGE]: {
@@ -40,17 +30,8 @@ export const SOULBEAST_AETHER_HUNTER_BEAST_SKILL_MECHANICS: Readonly<Record<numb
     beastmodeSkill: true,
     castTimeMs: 0,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1,
-        hits: 1
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.CRIPPLED,
-        stacks: 1,
-        duration: 5
-      }
+      { type: 'strike', coefficient: 1, hits: 1 },
+      { type: 'condition', condition: CONDITION.CRIPPLED, stacks: 1, duration: 5 }
     ]
   }
 };

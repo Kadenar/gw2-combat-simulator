@@ -42,10 +42,7 @@ test('Mesmer build migrations produce validated schema version 3 data', () => {
   assert.equal(migrated.targetStartingHealthPercent, 40);
   assert.equal(migrated.assumptions.targetConditions.Vulnerability, 10);
   assert.equal(migrated.assumptions.targetConditions.Slow, true);
-  assert.deepEqual(migrated.rotation[0], {
-    type: 'cast',
-    skillId: mesmerCatalog.skillsById.get(10218).id
-  });
+  assert.deepEqual(migrated.rotation[0], { type: 'cast', skillId: mesmerCatalog.skillsById.get(10218).id });
   assert.equal(validateMesmerBuild(migrated).valid, true);
   assert.equal(migrateMesmerBuild({ targetStartingHealthPercent: 150 }).targetStartingHealthPercent, 100);
   assert.throws(() => migrateMesmerBuild({ profession: 'guardian' }), /Cannot load guardian/);
@@ -86,9 +83,7 @@ test('common weapon data includes Guardian weapon families', () => {
 });
 
 test('Mesmer state creation and planning projections are profession owned', () => {
-  const virtuosoRuntime = mesmerProfession.runtimeFor({
-    specialization: 'Virtuoso'
-  });
+  const virtuosoRuntime = mesmerProfession.runtimeFor({ specialization: 'Virtuoso' });
   // The public planning projection reports the active specialization's live resource.
   const result = simulateMesmer([], { specialization: 'Virtuoso', initialResource: 3 });
   const state = observedRuntime(result).profession;

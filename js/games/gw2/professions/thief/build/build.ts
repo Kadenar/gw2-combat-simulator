@@ -61,9 +61,7 @@ export function createThiefBuildDefaults(): ThiefCanonicalBuild {
       Elite: SKILL.THIEVES_GUILD
     },
     selectedDodge: 'Dodge',
-    ...createCommonBuildDefaults({
-      assumptions: createProfessionAssumptionDefaults(THIEF_ASSUMPTION_CONTROLS)
-    }),
+    ...createCommonBuildDefaults({ assumptions: createProfessionAssumptionDefaults(THIEF_ASSUMPTION_CONTROLS) }),
     initialInitiative: 12,
     initialSpinningAxes: 0,
     initialPreSteal: 0,
@@ -80,31 +78,12 @@ const thiefBuildCodec = createProfessionBuildCodec<ThiefCanonicalBuild>({
   // Initiative, shadow force, and dodge choice share one persisted schema.
   extraFields: {
     // One starting pip supplies a full pre-steal inventory using the selected traits.
-    initialPreSteal: {
-      type: 'integer',
-      minimum: 0,
-      maximum: 1
-    },
+    initialPreSteal: { type: 'integer', minimum: 0, maximum: 1 },
     // Precast autoattack axes occupy the same six slots as axes created during the rotation.
-    initialSpinningAxes: {
-      type: 'integer',
-      minimum: 0,
-      maximum: MAXIMUM_SPINNING_AXES
-    },
-    initialInitiative: {
-      type: 'number',
-      minimum: 0,
-      maximum: 15
-    },
-    initialShadowForce: {
-      type: 'number',
-      minimum: 0,
-      maximum: 100
-    },
-    selectedDodge: {
-      type: 'enum',
-      values: THIEF_DODGES
-    }
+    initialSpinningAxes: { type: 'integer', minimum: 0, maximum: MAXIMUM_SPINNING_AXES },
+    initialInitiative: { type: 'number', minimum: 0, maximum: 15 },
+    initialShadowForce: { type: 'number', minimum: 0, maximum: 100 },
+    selectedDodge: { type: 'enum', values: THIEF_DODGES }
   },
   validateExtra(build) {
     const errors: string[] = [];
@@ -123,9 +102,7 @@ const thiefBuildCodec = createProfessionBuildCodec<ThiefCanonicalBuild>({
           skill.type === 'Weapon' &&
           skill.slot === 'Weapon_3' &&
           !skill.flipParentId &&
-          thiefWeaponSkillMatchesSet(skill, pair, {
-            catalog: thiefCatalog
-          })
+          thiefWeaponSkillMatchesSet(skill, pair, { catalog: thiefCatalog })
       );
 
       if (!hasThirdSkill) {

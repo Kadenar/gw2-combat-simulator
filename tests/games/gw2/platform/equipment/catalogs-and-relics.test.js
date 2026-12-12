@@ -80,22 +80,12 @@ test('canonical catalogs carry validated traits and specializations', () => {
 test('canonical catalogs validate and freeze skill-group lockouts', () => {
   const catalog = createCanonicalCatalog({
     skills: [
-      {
-        id: 930030,
-        name: 'Lockout Fixture',
-        lockouts: [{ group: 'fixture.family', durationMs: 50 }],
-        effects: []
-      }
+      { id: 930030, name: 'Lockout Fixture', lockouts: [{ group: 'fixture.family', durationMs: 50 }], effects: [] }
     ]
   });
   const skill = catalog.skillsById.get(930030);
 
-  assert.deepEqual(skill.lockouts, [
-    {
-      group: 'fixture.family',
-      durationMs: 50
-    }
-  ]);
+  assert.deepEqual(skill.lockouts, [{ group: 'fixture.family', durationMs: 50 }]);
   assert.equal(Object.isFrozen(skill.lockouts), true);
   assert.equal(Object.isFrozen(skill.lockouts[0]), true);
 
@@ -111,16 +101,7 @@ test('canonical catalogs validate and freeze skill-group lockouts', () => {
   ]) {
     assert.throws(
       () =>
-        createCanonicalCatalog({
-          skills: [
-            {
-              id: 930031,
-              name: 'Invalid Lockout Fixture',
-              lockouts,
-              effects: []
-            }
-          ]
-        }),
+        createCanonicalCatalog({ skills: [{ id: 930031, name: 'Invalid Lockout Fixture', lockouts, effects: [] }] }),
       /lockout/i
     );
   }
@@ -146,10 +127,7 @@ test('summon-owned cooldowns use received Alacrity until it expires', () => {
             type: 'buff',
             kind: 'alacrity',
             duration: 10,
-            audience: {
-              recipients: 'summons',
-              eligibleCompanionIds: ['fixture-summon']
-            }
+            audience: { recipients: 'summons', eligibleCompanionIds: ['fixture-summon'] }
           }
         ]
       }
@@ -161,11 +139,7 @@ test('summon-owned cooldowns use received Alacrity until it expires', () => {
     hooks: { rechargeCompanionId: () => 'fixture-summon' },
     catalog
   });
-  const playerAlacrity = simulateGw2({
-    profession,
-    rotation: ['Summon Skill'],
-    config: { boons: { alacrity: true } }
-  });
+  const playerAlacrity = simulateGw2({ profession, rotation: ['Summon Skill'], config: { boons: { alacrity: true } } });
   const summonAlacrity = simulateGw2({
     profession,
     rotation: ['Grant Summon Alacrity', 'Summon Skill'],
@@ -185,12 +159,7 @@ test('the shared effect contract rejects recipient fields nested in metadata', (
             id: 930043,
             name: 'Nested Recipients',
             effects: [
-              {
-                type: 'buff',
-                kind: 'might',
-                duration: 1,
-                metadata: { recipients: 'party', maximumRecipients: 5 }
-              }
+              { type: 'buff', kind: 'might', duration: 1, metadata: { recipients: 'party', maximumRecipients: 5 } }
             ]
           }
         ]
@@ -223,12 +192,7 @@ test('target-health modifiers resolve remaining health per hit', () => {
         name: 'Threshold Strike',
         type: 'Utility',
         castTimeMs: 0,
-        effects: [
-          {
-            type: 'strike',
-            coefficient: 1
-          }
-        ]
+        effects: [{ type: 'strike', coefficient: 1 }]
       }
     ]
   });
@@ -238,32 +202,18 @@ test('target-health modifiers resolve remaining health per hit', () => {
     modifiers: { modifierRules: thresholdModifier },
     catalog
   });
-  const opening = simulateGw2({
-    profession,
-    rotation: ['Opening Strike']
-  });
+  const opening = simulateGw2({ profession, rotation: ['Opening Strike'] });
   const openingDamage = opening.resolvedEvents.find((event) => event.type === 'damage')?.damage;
   const result = simulateGw2({
     profession,
     rotation: ['Opening Strike', 'Threshold Strike'],
-    config: {
-      target: {
-        health: openingDamage * 1.5,
-        armor: 2597
-      }
-    }
+    config: { target: { health: openingDamage * 1.5, armor: 2597 } }
   });
   const thresholdDamage = result.resolvedEvents.find((event) => event.skillId === 930035)?.damage;
   const startingBelowHalf = simulateGw2({
     profession,
     rotation: ['Threshold Strike'],
-    config: {
-      target: {
-        health: openingDamage * 10,
-        startingHealthFraction: 0.49,
-        armor: 2597
-      }
-    }
+    config: { target: { health: openingDamage * 10, startingHealthFraction: 0.49, armor: 2597 } }
   });
   const startingBelowHalfDamage = startingBelowHalf.resolvedEvents.find((event) => event.skillId === 930035)?.damage;
 
@@ -294,11 +244,7 @@ test('shared relic behavior resolves triggering skills by stable id', () => {
       }
     ]
   });
-  const profession = defineTestProfession({
-    id: 'stable-id-fixture',
-    name: 'Stable ID Fixture',
-    catalog
-  });
+  const profession = defineTestProfession({ id: 'stable-id-fixture', name: 'Stable ID Fixture', catalog });
   const result = simulateGw2({
     profession,
     rotation: [{ type: 'cast', skillId: 930004 }],
@@ -313,10 +259,7 @@ test('shared relic behavior resolves triggering skills by stable id', () => {
 
 // Name-to-ID resolution belongs to the runtime boundary and must not rewrite authored equipment selections.
 test('named equipment inputs resolve item identities without changing the saved vocabulary', () => {
-  const config = {
-    relic: 'Thief',
-    sigilSets: [{ names: ['Force', 'Doom'] }, { names: ['Severance', 'Ice'] }]
-  };
+  const config = { relic: 'Thief', sigilSets: [{ names: ['Force', 'Doom'] }, { names: ['Severance', 'Ice'] }] };
   const original = structuredClone(config);
   assert.deepEqual(gw2SigilIds(config, 1), [SIGIL_IDS.FORCE, SIGIL_IDS.DOOM]);
   assert.deepEqual(gw2SigilIds(config, 2), [SIGIL_IDS.SEVERANCE, SIGIL_IDS.ICE]);
@@ -361,11 +304,7 @@ test('resolver runtimes own isolated relic and equipment state', () => {
 });
 
 test('Severance critical contributions are data-driven and expire exactly', () => {
-  assert.deepEqual(severanceCriticalContribution(null, 0), {
-    chance: 0,
-    damage: 0,
-    chanceContributors: []
-  });
+  assert.deepEqual(severanceCriticalContribution(null, 0), { chance: 0, damage: 0, chanceContributors: [] });
   const runtime = { liveEffects: createTestLiveEffects() };
   grantTestEffect(runtime.liveEffects, {
     type: 'buff',
@@ -380,18 +319,10 @@ test('Severance critical contributions are data-driven and expire exactly', () =
     chance: 250 / PRECISION_PER_CRITICAL_CHANCE_FRACTION,
     damage: 250 / FEROCITY_PER_CRITICAL_DAMAGE_MULTIPLIER,
     chanceContributors: [
-      {
-        id: 'sigil-severance',
-        label: 'Sigil of Severance',
-        amount: 250 / PRECISION_PER_CRITICAL_CHANCE_FRACTION
-      }
+      { id: 'sigil-severance', label: 'Sigil of Severance', amount: 250 / PRECISION_PER_CRITICAL_CHANCE_FRACTION }
     ]
   });
-  assert.deepEqual(severanceCriticalContribution(runtime, 4.000001), {
-    chance: 0,
-    damage: 0,
-    chanceContributors: []
-  });
+  assert.deepEqual(severanceCriticalContribution(runtime, 4.000001), { chance: 0, damage: 0, chanceContributors: [] });
 });
 
 // Recorded applications preserve past windows, refresh without stacking bonuses, and share effect expiry rounding.
@@ -551,15 +482,7 @@ test('Brawler requires player-cast Protection or Resolution that reaches the pla
         relic: createRelicRuntime('Brawler'),
         ...captureAcceptedBuffEmissions()
       };
-      const event = {
-        type: 'buff',
-        kind,
-        at: 1,
-        duration: 2,
-        stacks: 1,
-        actorType,
-        audience
-      };
+      const event = { type: 'buff', kind, at: 1, duration: 2, stacks: 1, actorType, audience };
       event.resolvedAudience = gw2BoonApplicationRecipients({ allies: { count: 1 } }, event);
       context.relic.boon(context, event);
       assert.equal(relicStrikeMultiplier(context, { at: 1.5, actorType: 'player' }), activates ? 1.1 : 1, label);
@@ -626,14 +549,7 @@ test('Mistburn also grants once per eligible resolver-created player Might appli
         'fixture.might': (context, event) => {
           context.effects.emit({
             kind: 'packet',
-            event: {
-              ...event,
-              type: 'buff',
-              kind: 'might',
-              stacks: 1,
-              duration: 3,
-              skillName: 'Resolved Might'
-            }
+            event: { ...event, type: 'buff', kind: 'might', stacks: 1, duration: 3, skillName: 'Resolved Might' }
           });
         }
       }
@@ -663,9 +579,7 @@ test('Mistburn also grants once per eligible resolver-created player Might appli
 test('Relic of Mistburn uses a strict one-second internal cooldown', () => {
   const relic = createRelicRuntime('Mistburn');
   const emitted = [];
-  const context = {
-    effects: captureEffectEmissions({ submit: (event) => emitted.push(event) }).effects
-  };
+  const context = { effects: captureEffectEmissions({ submit: (event) => emitted.push(event) }).effects };
   const grantMight = (at, extra = {}) =>
     relic.boon(context, {
       type: 'buff',
@@ -717,14 +631,7 @@ test('Relic of Bloodstone records three Volatility stacks before the fourth blas
         name: 'Bloodstone Fixture Field',
         type: 'Utility',
         castTimeMs: 0,
-        comboFields: [
-          {
-            ownerId: 'bloodstone-fixture',
-            fieldType: 'Light',
-            duration: 5,
-            startAnchor: 'castEnd'
-          }
-        ],
+        comboFields: [{ ownerId: 'bloodstone-fixture', fieldType: 'Light', duration: 5, startAnchor: 'castEnd' }],
         effects: []
       },
       {
@@ -733,25 +640,12 @@ test('Relic of Bloodstone records three Volatility stacks before the fourth blas
         type: 'Utility',
         castTimeMs: 0,
         effects: [
-          {
-            type: 'strike',
-            coefficient: 1,
-            comboFinishers: [
-              {
-                ownerId: 'bloodstone-fixture',
-                finisherType: 'Blast'
-              }
-            ]
-          }
+          { type: 'strike', coefficient: 1, comboFinishers: [{ ownerId: 'bloodstone-fixture', finisherType: 'Blast' }] }
         ]
       }
     ]
   });
-  const profession = defineTestProfession({
-    id: 'bloodstone-fixture',
-    name: 'Bloodstone Fixture',
-    catalog
-  });
+  const profession = defineTestProfession({ id: 'bloodstone-fixture', name: 'Bloodstone Fixture', catalog });
   const config = {
     relic: 'Bloodstone',
     attributeInputs: baseAttributeInputs({ power: 2000, precision: 1000, ferocity: 0 }),
@@ -831,29 +725,12 @@ test('Bloodstone Fervor follows modifier ownership', () => {
     resolvedAudience: { includesSelf: true }
   });
 
-  const effect = {
-    type: 'damage',
-    at: 1,
-    actorType: 'effect',
-    skillName: 'Owned Effect'
-  };
+  const effect = { type: 'damage', at: 1, actorType: 'effect', skillName: 'Owned Effect' };
 
-  assert.equal(
-    relicStrikeMultiplier(context, {
-      ...effect,
-      ownerActorType: 'player'
-    }),
-    1.07
-  );
+  assert.equal(relicStrikeMultiplier(context, { ...effect, ownerActorType: 'player' }), 1.07);
   assert.equal(relicStrikeMultiplier(context, effect), 1);
   assert.equal(relicStrikeMultiplier(context, { ...effect, actorType: 'player' }), 1.07);
-  assert.equal(
-    relicStrikeMultiplier(context, {
-      ...effect,
-      ownerActorType: 'summon'
-    }),
-    1
-  );
+  assert.equal(relicStrikeMultiplier(context, { ...effect, ownerActorType: 'summon' }), 1);
 });
 
 test('Claw and Peitha follow player modifier ownership for direct and triggered strikes', () => {

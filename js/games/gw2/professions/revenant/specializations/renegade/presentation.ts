@@ -78,13 +78,7 @@ function renegadeStateSnapshot(
 
 /** Publishes Renegade effect presentation from the same patchable cap used by its mechanics. */
 function renegadeEffectPresentations(): ProfessionEffectPresentation[] {
-  return [
-    {
-      id: 'revenant-kallas-fervor',
-      kind: 'kallas-fervor',
-      name: "Kalla's Fervor"
-    }
-  ];
+  return [{ id: 'revenant-kallas-fervor', kind: 'kallas-fervor', name: "Kalla's Fervor" }];
 }
 
 export const renegadeUi: RevenantUiSlice = Object.freeze({

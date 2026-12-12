@@ -69,13 +69,7 @@ const engineerBuildCodec = createProfessionBuildCodec<EngineerCanonicalBuild>({
   createDefaults: createEngineerBuildDefaults,
 
   // Heat normalization and validation share this one persisted-field contract.
-  extraFields: {
-    initialHeat: {
-      type: 'number',
-      minimum: 0,
-      maximum: 150
-    }
-  },
+  extraFields: { initialHeat: { type: 'number', minimum: 0, maximum: 150 } },
   normalizeExtra(build, { saved }) {
     const selectedMorphSkillIds = normalizeAmalgamMorphs(engineerCatalog, saved.selectedMorphSkillIds);
     return {

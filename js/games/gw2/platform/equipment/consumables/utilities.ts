@@ -66,9 +66,7 @@ export const UTILITY_STAT_DATA = {
 };
 
 // Slaying potions assume a matching enemy and multiply strike damage without granting attributes.
-export const UTILITY_STRIKE_DAMAGE_BONUSES: Readonly<Record<string, number>> = {
-  'Potion of Slaying': 10
-};
+export const UTILITY_STRIKE_DAMAGE_BONUSES: Readonly<Record<string, number>> = { 'Potion of Slaying': 10 };
 
 export const UTILITY_NAMES = [
   ...new Set([
@@ -101,12 +99,6 @@ export const UTILITY_GROUPS = [
       'Writ of Masterful Malice'
     ]
   },
-  {
-    label: 'Boon',
-    items: ['Potent Lucent Oil', 'Toxic Maintenance Oil']
-  },
-  {
-    label: 'All Attributes',
-    items: ['Leviathan Tempering Oil']
-  }
+  { label: 'Boon', items: ['Potent Lucent Oil', 'Toxic Maintenance Oil'] },
+  { label: 'All Attributes', items: ['Leviathan Tempering Oil'] }
 ];

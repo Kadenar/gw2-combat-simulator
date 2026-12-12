@@ -19,11 +19,7 @@ import { observedRuntime } from '#tests/helpers/observed-runtime.js';
 import { createProfessionSimulator } from '#tests/helpers/profession-simulation.js';
 
 const preview = (family, profession, edits) =>
-  withPatchPreview(family, {
-    id: 'direct-ownership',
-    label: 'Direct ownership',
-    professions: { [profession]: edits }
-  });
+  withPatchPreview(family, { id: 'direct-ownership', label: 'Direct ownership', professions: { [profession]: edits } });
 const context = (family, patchId = 'direct-ownership') => family.resolvePatch({ id: patchId }).balanceContext;
 // Soul Shards consume a charge even when a patch removes the siphon.
 test('Soul Shards spend their charge when the siphon is removed', () => {
@@ -32,11 +28,7 @@ test('Soul Shards spend their charge when the siphon is removed', () => {
   });
   const result = createProfessionSimulator(removed)(
     ['Perforate'],
-    {
-      patchId: 'direct-ownership',
-      specialization: 'Core',
-      primaryWeapon: 'Spear'
-    },
+    { patchId: 'direct-ownership', specialization: 'Core', primaryWeapon: 'Spear' },
     { initialize: (owner) => grantNecromancerSoulShards(owner.mechanics, 1) }
   );
   assert.deepEqual(result.warnings, []);
@@ -85,12 +77,7 @@ test('Standing ends the extra initiative recovery from Kneel', () => {
     const bonus = selected.catalog.skillsById.get(THIEF.KNEEL).kneelingInitiativeRegenerationBonus;
     const result = createProfessionSimulator(family)(
       [wait(2000)],
-      {
-        patchId,
-        specialization: 'Deadeye',
-        initialInitiative: 0,
-        selectedTraitIds: []
-      },
+      { patchId, specialization: 'Deadeye', initialInitiative: 0, selectedTraitIds: [] },
       {
         initialize: (owner) => setThiefKneeling(owner.mechanics, true),
         timeline: [{ at: 1, run: (owner) => setThiefKneeling(owner.mechanics, false) }]
@@ -121,12 +108,7 @@ for (const removal of [null, 'strike', 'condition'])
     const pickups = [];
     const result = createProfessionSimulator(family)(
       [wait(4000)],
-      {
-        patchId: 'direct-ownership',
-        specialization: 'Mirage',
-        primaryWeapon: 'Axe',
-        selectedTraitIds: []
-      },
+      { patchId: 'direct-ownership', specialization: 'Mirage', primaryWeapon: 'Axe', selectedTraitIds: [] },
       {
         initialize(owner) {
           controller = createMirageMechanics(owner.mechanics);
@@ -162,12 +144,7 @@ test('A minion shares its weapon strength between automatic and commanded attack
   });
   const result = createProfessionSimulator(family)(
     [summonId, { type: 'combat-start' }, wait(2000), NECRO.CHARGE, wait(3000)],
-    {
-      patchId: 'direct-ownership',
-      specialization: 'Core',
-      selectedSkillIds: [summonId],
-      selectedTraitIds: []
-    }
+    { patchId: 'direct-ownership', specialization: 'Core', selectedSkillIds: [summonId], selectedTraitIds: [] }
   );
   assert.deepEqual(result.warnings, []);
   const packets = result.events.filter((event) => event.type === 'damage' && event.actorType === 'summon');

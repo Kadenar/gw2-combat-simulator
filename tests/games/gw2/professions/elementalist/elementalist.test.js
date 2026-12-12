@@ -101,20 +101,10 @@ test('Elementalist build defaults and canonical builds normalize explicitly', ()
 
   assert.equal(migratedHitbox.assumptions.hitboxSize, 'large');
 
-  const twoSets = migrateElementalistBuild({
-    ...defaults,
-    alternateWeapons: ['Staff', ''],
-    startingWeaponSet: 2
-  });
+  const twoSets = migrateElementalistBuild({ ...defaults, alternateWeapons: ['Staff', ''], startingWeaponSet: 2 });
 
   assert.deepEqual(twoSets.alternateWeapons, ['Staff', '']);
   assert.equal(twoSets.startingWeaponSet, 2);
   assert.equal(validateElementalistBuild(twoSets).valid, true);
-  assert.equal(
-    validateElementalistBuild({
-      ...defaults,
-      alternateWeapons: ['Staff', '']
-    }).valid,
-    true
-  );
+  assert.equal(validateElementalistBuild({ ...defaults, alternateWeapons: ['Staff', ''] }).valid, true);
 });

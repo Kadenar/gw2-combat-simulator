@@ -71,10 +71,7 @@ function nextValue(state: number): GeneratedRandomValue {
   let mixed = value;
   mixed = Math.imul(mixed ^ (mixed >>> 15), mixed | 1);
   mixed ^= mixed + Math.imul(mixed ^ (mixed >>> 7), mixed | 61);
-  return {
-    state: value,
-    value: ((mixed ^ (mixed >>> 14)) >>> 0) / 4_294_967_296
-  };
+  return { state: value, value: ((mixed ^ (mixed >>> 14)) >>> 0) / 4_294_967_296 };
 }
 
 /**
@@ -105,9 +102,5 @@ export function createSimulationRandom(value: SimulationRandomnessConfig = {}): 
     return next(stream) < chance;
   }
 
-  return Object.freeze({
-    ...config,
-    next,
-    roll
-  });
+  return Object.freeze({ ...config, next, roll });
 }

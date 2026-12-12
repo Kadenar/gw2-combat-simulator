@@ -57,12 +57,7 @@ function superiorityComplexFactor(context: Gw2ModifierContext): number {
 /** Fencer's Finesse shares active tuning with its ordered imperative reactions. */
 export const fencersFinesse = defineTrait<MesmerSkill>({
   id: TRAIT.FENCERS_FINESSE,
-  balance: {
-    attributePerStack: 15,
-    maximumStacks: 10,
-    duration: 6,
-    rechargeMultiplier: 0.8
-  },
+  balance: { attributePerStack: 15, maximumStacks: 10, duration: 6, rechargeMultiplier: 0.8 },
   // Accepted self grants retain their expiry independently of current trait selection.
   grantedAttributes: (context) =>
     !context.runtime && !context.timeline && !context.events
@@ -164,9 +159,7 @@ export const sharperImages = defineTrait<MesmerSkill>({
 /** Phantasmal Fury shares active tuning with its ordered imperative reactions. */
 export const phantasmalFury = defineTrait<MesmerSkill>({
   id: TRAIT.PHANTASMAL_FURY,
-  balance: {
-    criticalChance: 0.25
-  },
+  balance: { criticalChance: 0.25 },
   modifierRules: [
     {
       id: 'mesmer.phantasmal-fury-critical-chance',
@@ -182,11 +175,7 @@ export const phantasmalFury = defineTrait<MesmerSkill>({
 /** Superiority Complex shares active tuning with its ordered imperative reactions. */
 export const superiorityComplex = defineTrait<MesmerSkill>({
   id: TRAIT.SUPERIORITY_COMPLEX,
-  balance: {
-    highHealthFactor: 1.15,
-    lowHealthOrDisabledFactor: 1.25,
-    threshold: 0.5
-  },
+  balance: { highHealthFactor: 1.15, lowHealthOrDisabledFactor: 1.25, threshold: 0.5 },
   modifierRules: [
     {
       id: 'mesmer.superiority-complex',
@@ -367,10 +356,7 @@ function triggerMasterFencer(context: MesmerRuntime, event: SimulationEvent, cha
 
   const application = advanceCriticalProc(
     criticalOpportunity(chance, typeof event.didCrit === 'boolean' ? event.didCrit : undefined),
-    {
-      id: 'mesmer.core.master-fencer',
-      at: event.at
-    }
+    { id: 'mesmer.core.master-fencer', at: event.at }
   );
 
   // Only the canonical critical outcome can claim Master Fencer's cooldown.
@@ -428,10 +414,7 @@ function triggerSharperImages(context: MesmerRuntime, event: SimulationEvent, ch
 
   const application = advanceCriticalProc(
     criticalOpportunity(chance, typeof event.didCrit === 'boolean' ? event.didCrit : undefined),
-    {
-      id: 'mesmer.core.sharper-images',
-      at: event.at
-    }
+    { id: 'mesmer.core.sharper-images', at: event.at }
   );
 
   // The illusion's critical roll decides the proc, so report it; strikes that cannot crit are not triggers.
@@ -495,10 +478,7 @@ function triggerDeceptiveEvasion(runtime: MesmerRuntime, at: number): void {
     1,
     gw2ActivePrimaryWeapon(runtime.config, runtime.activeWeaponSet === 1 ? 1 : 2) || '',
     'Deceptive Evasion',
-    {
-      traitId: TRAIT.DECEPTIVE_EVASION,
-      traitName: 'Deceptive Evasion'
-    }
+    { traitId: TRAIT.DECEPTIVE_EVASION, traitName: 'Deceptive Evasion' }
   );
 }
 

@@ -139,14 +139,7 @@ test('Unravel requires Elements of Rage and disables new dual attacks without ca
   const unravel = elementalistCatalog.skillsById.get(80231);
   const queuedDualAttack = runNative({
     lines: [['Fire'], ['Air'], ['Weaver', '1-1-1']],
-    rotation: [
-      'Pyro Vortex',
-      {
-        type: 'cast',
-        skillId: unravel.id,
-        concurrentOffsetMs: 100
-      }
-    ],
+    rotation: ['Pyro Vortex', { type: 'cast', skillId: unravel.id, concurrentOffsetMs: 100 }],
     startAttunement: 'Fire',
     secondaryAttunement: 'Air',
     weapons: ['Sword', 'Dagger']
@@ -252,11 +245,7 @@ test('Primordial Stance does not restore removed action effects through fallback
     effects: captureEffectEmissions({ submit: () => assert.fail('Removed action effects must not emit') }).effects
   };
   primordialStancePulse(context, {
-    cast: {
-      skill: elementalistCatalog.skillsById.get(ID.PRIMORDIAL_STANCE),
-      id: 'stance',
-      command: {}
-    }
+    cast: { skill: elementalistCatalog.skillsById.get(ID.PRIMORDIAL_STANCE), id: 'stance', command: {} }
   });
 });
 

@@ -291,9 +291,10 @@ test('skill and trait providers share grant announcements while retaining patche
       skillName: 'Zap'
     });
     assert.equal(
-      activeBatches(state.electricEnchantmentGrants, context.time, {
-        order: 'earliest-expiry'
-      }).reduce((sum, grant) => sum + grant.count, 0),
+      activeBatches(state.electricEnchantmentGrants, context.time, { order: 'earliest-expiry' }).reduce(
+        (sum, grant) => sum + grant.count,
+        0
+      ),
       remaining
     );
     const packets = emittedEvents.slice(before);
@@ -336,10 +337,7 @@ test('combat and preview share patched payloads while only combat spends a charg
             { type: 'strike', name: 'Galvanic Enchantment', coefficient: 1.25 },
             { type: 'condition', name: 'Burning', stacks: 3, duration: 7 }
           ],
-          removeEffects: removed.map((type) => ({
-            type,
-            name: type === 'strike' ? 'Galvanic Enchantment' : 'Burning'
-          }))
+          removeEffects: removed.map((type) => ({ type, name: type === 'strike' ? 'Galvanic Enchantment' : 'Burning' }))
         }
       }
     });

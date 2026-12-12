@@ -19,15 +19,7 @@ export const RANGER_CORE_CHAK_PET_SKILL_MECHANICS: Readonly<Record<number, Skill
     cooldown: 0,
     castTimeMs: RANGER_PET_SKILL_TIMINGS[ID.CHAK_UNLEASH_ENERGY]!.castTimeMs,
     quicknessCastTimeMs: RANGER_PET_SKILL_TIMINGS[ID.CHAK_UNLEASH_ENERGY]!.quicknessCastTimeMs,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 0.425,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON,
-        projectile: true
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 0.425, source: 'ranger-pet', actorType: ACTOR.SUMMON, projectile: true }]
   }),
   // Natural Electrocute uses wiki PvE effects; the selected pet profile supplies its measured action cadence.
   [ID.CHAK_ELECTROCUTE]: definePetSkill({
@@ -40,13 +32,7 @@ export const RANGER_CORE_CHAK_PET_SKILL_MECHANICS: Readonly<Record<number, Skill
     castTimeMs: RANGER_PET_SKILL_TIMINGS[ID.CHAK_ELECTROCUTE]!.castTimeMs,
     quicknessCastTimeMs: RANGER_PET_SKILL_TIMINGS[ID.CHAK_ELECTROCUTE]!.quicknessCastTimeMs,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 0.67,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON,
-        projectile: true
-      },
+      { type: 'strike', coefficient: 0.67, source: 'ranger-pet', actorType: ACTOR.SUMMON, projectile: true },
       {
         type: 'condition',
         condition: CONDITION.VULNERABILITY,
@@ -68,13 +54,7 @@ export const RANGER_CORE_CHAK_PET_SKILL_MECHANICS: Readonly<Record<number, Skill
     castTimeMs: RANGER_PET_SKILL_TIMINGS[ID.CHAK_SPIT_GOOP]!.castTimeMs,
     quicknessCastTimeMs: RANGER_PET_SKILL_TIMINGS[ID.CHAK_SPIT_GOOP]!.quicknessCastTimeMs,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON,
-        projectile: true
-      },
+      { type: 'strike', coefficient: 1, source: 'ranger-pet', actorType: ACTOR.SUMMON, projectile: true },
       {
         type: 'condition',
         condition: CONDITION.CRIPPLED,
@@ -93,14 +73,6 @@ export const RANGER_CORE_CHAK_PET_SKILL_MECHANICS: Readonly<Record<number, Skill
 
     cooldown: 20,
     quicknessCastTimeMs: 500,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 0.8,
-        hits: 1,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 0.8, hits: 1, source: 'ranger-pet', actorType: ACTOR.SUMMON }]
   })
 };

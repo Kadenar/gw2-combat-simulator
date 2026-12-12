@@ -56,27 +56,14 @@ test('new prefixes load in every gear slot and use ascended attribute budgets', 
 });
 
 test('legacy weapon prefixes migrate onto the alternate weapon set', () => {
-  const build = replaceBuild(
-    {
-      gear: {
-        Weapon1: "Assassin's",
-        Weapon2: "Viper's"
-      }
-    },
-    mesmerAppAdapter
-  );
+  const build = replaceBuild({ gear: { Weapon1: "Assassin's", Weapon2: "Viper's" } }, mesmerAppAdapter);
 
   assert.deepEqual(build.alternateWeaponPrefixes, ["Assassin's", "Viper's"]);
   assert.equal(mesmerAppAdapter.profession.validateBuild(build).valid, true);
 });
 
 test('invalid alternate weapon prefixes are independently normalized', () => {
-  const build = replaceBuild(
-    {
-      alternateWeaponPrefixes: ["Viper's", 'Unknown prefix']
-    },
-    mesmerAppAdapter
-  );
+  const build = replaceBuild({ alternateWeaponPrefixes: ["Viper's", 'Unknown prefix'] }, mesmerAppAdapter);
 
   assert.deepEqual(build.alternateWeaponPrefixes, ["Viper's", "Berserker's"]);
 });

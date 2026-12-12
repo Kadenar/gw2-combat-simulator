@@ -113,9 +113,7 @@ test('Battle Scars honors skill damage patches and trait grant removal and expir
   for (const removed of [false, true]) {
     const result = runRevenant(
       [{ type: 'wait', durationMs: 4000 }],
-      {
-        selectedTraitIds: [TRAIT.DANCE_OF_DEATH]
-      },
+      { selectedTraitIds: [TRAIT.DANCE_OF_DEATH] },
       {
         catalog: (catalog) =>
           applySkillPatch(
@@ -123,9 +121,7 @@ test('Battle Scars honors skill damage patches and trait grant removal and expir
               balanceProfiles: {
                 [TRAIT.DANCE_OF_DEATH]: removed
                   ? remove('buff', 'battle-scars')
-                  : {
-                      effects: [{ type: 'buff', name: 'battle-scars', duration: 2, stacks: 2 }]
-                    }
+                  : { effects: [{ type: 'buff', name: 'battle-scars', duration: 2, stacks: 2 }] }
               }
             }),
             {
@@ -282,21 +278,11 @@ test('Twin Moon Sweep selects patchable Shared Wisdom Might independently of tar
                 mode === 'removed'
                   ? remove('boon', 'twin-moon-sweep')
                   : {
-                      effects: [
-                        {
-                          type: 'boon',
-                          name: 'twin-moon-sweep',
-                          stacks: 7,
-                          applications: 3,
-                          intervalMs: 120
-                        }
-                      ]
+                      effects: [{ type: 'boon', name: 'twin-moon-sweep', stacks: 7, applications: 3, intervalMs: 120 }]
                     }
             })(catalog),
             skillId,
-            {
-              effects: [{ type: 'boon', boon: 'might', stacks: 1, duration: 1, atMs: 300, timingAnchor: 'castStart' }]
-            }
+            { effects: [{ type: 'boon', boon: 'might', stacks: 1, duration: 1, atMs: 300, timingAnchor: 'castStart' }] }
           )
       }
     );
@@ -324,9 +310,7 @@ test('a missing required Revenant profile fails in the selected catalog', () => 
       runRevenant(
         ['Swap Weapons'],
         { ...RENEGADE_CONFIG, selectedTraitIds: [TRAIT.INCENSED_RESPONSE] },
-        {
-          catalog: (catalog) => ({ ...catalog, balanceProfilesById: new Map() })
-        }
+        { catalog: (catalog) => ({ ...catalog, balanceProfilesById: new Map() }) }
       ),
     /Invalid balance data: .*missing required profile/
   );

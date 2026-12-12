@@ -17,28 +17,10 @@ export const SOULBEAST_SMOKESCALE_BEAST_SKILL_MECHANICS: Readonly<Record<number,
     beastmodeSkill: true,
     castTimeMs: 0,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 0.5,
-        hits: 1
-      },
-      {
-        type: 'strike',
-        coefficient: 0.35,
-        hits: 1
-      },
-      {
-        type: 'boon',
-        boon: BOON.MIGHT,
-        duration: 8,
-        stacks: 1
-      },
-      {
-        type: 'boon',
-        boon: BOON.MIGHT,
-        duration: 6,
-        stacks: 1
-      }
+      { type: 'strike', coefficient: 0.5, hits: 1 },
+      { type: 'strike', coefficient: 0.35, hits: 1 },
+      { type: 'boon', boon: BOON.MIGHT, duration: 8, stacks: 1 },
+      { type: 'boon', boon: BOON.MIGHT, duration: 6, stacks: 1 }
     ]
   },
   [ID.TAKEDOWN]: {
@@ -50,17 +32,8 @@ export const SOULBEAST_SMOKESCALE_BEAST_SKILL_MECHANICS: Readonly<Record<number,
     beastmodeSkill: true,
     castTimeMs: 0,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1,
-        hits: 1
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.CRIPPLED,
-        stacks: 1,
-        duration: 3
-      }
+      { type: 'strike', coefficient: 1, hits: 1 },
+      { type: 'condition', condition: CONDITION.CRIPPLED, stacks: 1, duration: 3 }
     ]
   }
 };

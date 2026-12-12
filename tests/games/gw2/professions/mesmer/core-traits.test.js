@@ -301,10 +301,7 @@ test('canonical phantasm ownership triggers Sharper Images without Master Fencer
     state: {
       traits: new Set([TRAIT.MASTER_FENCER, TRAIT.SHARPER_IMAGES]),
       helpers: mesmerCatalog,
-      profession: {
-        core: createMesmerCoreState(),
-        specialization: { kind: 'Core', state: {} }
-      }
+      profession: { core: createMesmerCoreState(), specialization: { kind: 'Core', state: {} } }
     }
   };
   context.state.effects = captureEffectEmissions({

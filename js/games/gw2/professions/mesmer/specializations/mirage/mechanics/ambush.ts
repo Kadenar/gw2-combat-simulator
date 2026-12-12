@@ -46,10 +46,7 @@ export function mesmerSelectedAmbush(source: SkillSource, id: SkillId): MesmerAm
       boons: ambushStatuses(profile, 'boon', 'Clone')
     },
     vulnerability: vulnerability
-      ? {
-          duration: Number(vulnerability.duration),
-          stacks: Number(vulnerability.stacks)
-        }
+      ? { duration: Number(vulnerability.duration), stacks: Number(vulnerability.stacks) }
       : undefined
   };
 }

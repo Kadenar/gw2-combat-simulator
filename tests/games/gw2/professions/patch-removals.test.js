@@ -131,9 +131,7 @@ test('removing a mech chain entry keeps later attacks bound to their own names',
 test('removing Bountiful Power window preserves its independent Quickness', () => {
   const result = run(
     elementalistProfession,
-    {
-      [ELE.BOUNTIFUL_POWER]: { fields: { threshold: 1 }, removeEffects: [{ type: 'buff', name: 'Damage Window' }] }
-    },
+    { [ELE.BOUNTIFUL_POWER]: { fields: { threshold: 1 }, removeEffects: [{ type: 'buff', name: 'Damage Window' }] } },
     'Core',
     [{ type: 'combat-start' }, 'Air Attunement'],
     { selectedTraitIds: [ELE.BOUNTIFUL_POWER] }

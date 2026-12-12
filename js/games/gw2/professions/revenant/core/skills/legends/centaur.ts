@@ -65,13 +65,7 @@ export const REVENANT_CENTAUR_SKILL_MECHANICS: Readonly<Record<number, SkillDefi
     energyCost: 35,
     legendId: 'LegendaryCentaur',
     castTimeMs: 0,
-    effects: [
-      {
-        type: 'control',
-        actorType: ACTOR.PLAYER,
-        controlKind: CONTROL.KNOCKDOWN
-      }
-    ],
+    effects: [{ type: 'control', actorType: ACTOR.PLAYER, controlKind: CONTROL.KNOCKDOWN }],
     // Empowered Stability belongs to the cast, independently of the tablet's explosion.
     sideEffects: [
       {

@@ -15,12 +15,7 @@ export function mirageCloneBoonRequest(
     kind: 'profile',
     profile: skill,
     at,
-    attribution: {
-      ...mesmerCloneAttribution(cloneId),
-      skillId: skill.id,
-      sourceId: skill.id,
-      skillName: sourceSkill
-    },
+    attribution: { ...mesmerCloneAttribution(cloneId), skillId: skill.id, sourceId: skill.id, skillName: sourceSkill },
     effects: boons.map((boon) => ({
       type: 'boon',
       boon: boon.boon,

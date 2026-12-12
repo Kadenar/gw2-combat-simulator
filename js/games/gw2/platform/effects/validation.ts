@@ -192,12 +192,7 @@ export function createEffectNormalizer(vocabulary: CatalogVocabulary) {
 
         previousAtMs = atMs;
         const metadata = normalizeEffectMetadata(tick.metadata, vocabulary.metadataFields);
-        return Object.freeze({
-          ...tick,
-          atMs,
-          coefficient,
-          ...(metadata ? { metadata } : {})
-        });
+        return Object.freeze({ ...tick, atMs, coefficient, ...(metadata ? { metadata } : {}) });
       })
     );
   }
@@ -245,14 +240,7 @@ export function createEffectNormalizer(vocabulary: CatalogVocabulary) {
 
         previousAtMs = atMs;
         const metadata = normalizeEffectMetadata(tick.metadata, vocabulary.metadataFields);
-        return Object.freeze({
-          ...tick,
-          atMs,
-          condition,
-          stacks,
-          duration,
-          ...(metadata ? { metadata } : {})
-        });
+        return Object.freeze({ ...tick, atMs, condition, stacks, duration, ...(metadata ? { metadata } : {}) });
       })
     );
   }
@@ -378,10 +366,7 @@ export function createEffectNormalizer(vocabulary: CatalogVocabulary) {
         : undefined;
     const customEvent =
       normalizedEffect.type === 'custom'
-        ? Object.freeze({
-            ...normalizedEffect.event,
-            ...(customMetadata ? { metadata: customMetadata } : {})
-          })
+        ? Object.freeze({ ...normalizedEffect.event, ...(customMetadata ? { metadata: customMetadata } : {}) })
         : undefined;
 
     // Autonomous summon packets may declare an animation separately from their fixed idle interval.
@@ -631,9 +616,7 @@ export function createEffectNormalizer(vocabulary: CatalogVocabulary) {
       ...normalizedEffect,
       ...(normalizedEffect.reactions === undefined
         ? {}
-        : {
-            reactions: snapshotEffectReactions(normalizedEffect.reactions, normalizeSkillEffects)
-          }),
+        : { reactions: snapshotEffectReactions(normalizedEffect.reactions, normalizeSkillEffects) }),
       ...(customEvent ? { event: customEvent } : {}),
       ...(modifiers ? { modifiers } : {}),
       ...(normalizedEffect.type === 'strike' && !strikeTicks ? { hits: normalizedEffect.hits ?? 1 } : {}),

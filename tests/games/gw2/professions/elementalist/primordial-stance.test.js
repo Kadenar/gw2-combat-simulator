@@ -86,11 +86,7 @@ test('retired stance IDs are absent from the runtime catalog and rejected in cur
     assert.equal(elementalistCatalog.skillsById.has(id), false);
     const defaults = createElementalistBuildDefaults();
     assert.throws(
-      () =>
-        migrateElementalistBuild({
-          ...defaults,
-          selectedSkillIds: { ...defaults.selectedSkillIds, Utility1: id }
-        }),
+      () => migrateElementalistBuild({ ...defaults, selectedSkillIds: { ...defaults.selectedSkillIds, Utility1: id } }),
       /Unknown selected skill ID/
     );
   }
@@ -99,10 +95,7 @@ test('retired stance IDs are absent from the runtime catalog and rejected in cur
 test('stance palette and highlight identities remain the same in every live attunement', () => {
   const { app } = createNativeApp({
     lines: [['Fire'], ['Air'], ['Weaver']],
-    selectedSkillIds: {
-      ...createElementalistBuildDefaults().selectedSkillIds,
-      Utility1: ID.PRIMORDIAL_STANCE
-    }
+    selectedSkillIds: { ...createElementalistBuildDefaults().selectedSkillIds, Utility1: ID.PRIMORDIAL_STANCE }
   });
   const keys = new Set();
   for (const element of ['Fire', 'Water', 'Air', 'Earth']) {

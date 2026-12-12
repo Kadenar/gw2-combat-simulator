@@ -222,12 +222,7 @@ test('same-time queued events retain stable insertion order', () => {
 
   queue.enqueue({ type: 'damage', at: 1, name: 'first' });
   queue.enqueue({ type: 'damage', at: 1, name: 'second' });
-  queue.enqueue({
-    type: 'damage',
-    at: 1,
-    priority: -1,
-    name: 'priority'
-  });
+  queue.enqueue({ type: 'damage', at: 1, priority: -1, name: 'priority' });
 
   assert.deepEqual(
     Array.from({ length: queue.pending().length }, () => queue.dequeue().name),
@@ -241,12 +236,7 @@ test('heap event queues preserve priority and stable insertion order', () => {
   queue.enqueue({ type: 'damage', at: 1, name: 'first' });
   queue.enqueue({ type: 'damage', at: 1, name: 'second' });
 
-  queue.enqueue({
-    type: 'damage',
-    at: 1,
-    priority: -1,
-    name: 'priority'
-  });
+  queue.enqueue({ type: 'damage', at: 1, priority: -1, name: 'priority' });
   queue.enqueue({ type: 'damage', at: 1, name: 'third' });
 
   const names = [];
@@ -301,11 +291,7 @@ test('heap event queues keep derived causal order local to each queue', () => {
 
   warmup.dequeue();
   for (let index = 0; index < 20; index += 1) {
-    warmup.enqueue({
-      type: 'damage',
-      at: 0,
-      name: `warmup-derived-${index}`
-    });
+    warmup.enqueue({ type: 'damage', at: 0, name: `warmup-derived-${index}` });
   }
 
   const queue = new StableEventQueue();
@@ -317,18 +303,10 @@ test('heap event queues keep derived causal order local to each queue', () => {
   // Explicit causal placement wins over the current cause and the event's emission order.
   queue.enqueue({ at: 1, name: 'explicit', causalOrder: 12, eventOrder: 9 });
 
-  queue.enqueue({
-    type: 'damage',
-    at: 1,
-    name: 'derived'
-  });
+  queue.enqueue({ type: 'damage', at: 1, name: 'derived' });
   assert.equal(queue.dequeue().name, 'derived');
 
-  queue.enqueue({
-    type: 'damage',
-    at: 1,
-    name: 'nested-derived'
-  });
+  queue.enqueue({ type: 'damage', at: 1, name: 'nested-derived' });
   assert.deepEqual(
     [queue.dequeue().name, queue.dequeue().name, queue.dequeue().name],
     ['nested-derived', 'unrelated', 'explicit']

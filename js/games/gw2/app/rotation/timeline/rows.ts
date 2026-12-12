@@ -138,11 +138,7 @@ export function timelineRowsView(
     )
   };
   const weaponDurationSegments = results ? weaponSetActiveSegments(resultSteps, weaponDurationOptions) : [];
-  const weaponDurationTotals = results
-    ? weaponSetDurationTotals(resultSteps, {
-        ...weaponDurationOptions
-      })
-    : null;
+  const weaponDurationTotals = results ? weaponSetDurationTotals(resultSteps, { ...weaponDurationOptions }) : null;
   const combatReferenceMs = resultCombatReferenceMs(results);
   // Timeline timestamps keep millisecond precision so authored waits display their exact boundaries.
   const formatTime = (timeMs: number): string => formatTimelineTime(timeMs, combatReferenceMs, 3);

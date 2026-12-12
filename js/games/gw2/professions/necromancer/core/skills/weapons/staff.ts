@@ -23,13 +23,7 @@ export const NECROMANCER_WEAPONS_STAFF_SKILL_MECHANICS: Readonly<Record<number, 
         reactions: [lifeForceOnHit(4)],
         coefficient: 1,
         hits: 1,
-        comboFinishers: [
-          {
-            ownerId: 'necromancer',
-            finisherType: COMBO_FINISHER.PROJECTILE,
-            chance: 0.2
-          }
-        ]
+        comboFinishers: [{ ownerId: 'necromancer', finisherType: COMBO_FINISHER.PROJECTILE, chance: 0.2 }]
       }
     ]
   },
@@ -43,17 +37,8 @@ export const NECROMANCER_WEAPONS_STAFF_SKILL_MECHANICS: Readonly<Record<number, 
     cooldown: 4.8,
     castTimeMs: 480,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1.5,
-        hits: 1
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.BLEEDING,
-        stacks: 2,
-        duration: 8
-      }
+      { type: 'strike', coefficient: 1.5, hits: 1 },
+      { type: 'condition', condition: CONDITION.BLEEDING, stacks: 2, duration: 8 }
     ]
   },
   [ID.CHILLBLAINS]: {
@@ -66,23 +51,9 @@ export const NECROMANCER_WEAPONS_STAFF_SKILL_MECHANICS: Readonly<Record<number, 
     cooldown: 12,
     castTimeMs: 480,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1.8,
-        hits: 1
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.POISONED,
-        stacks: 2,
-        duration: 8
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.CHILLED,
-        stacks: 1,
-        duration: 4
-      }
+      { type: 'strike', coefficient: 1.8, hits: 1 },
+      { type: 'condition', condition: CONDITION.POISONED, stacks: 2, duration: 8 },
+      { type: 'condition', condition: CONDITION.CHILLED, stacks: 1, duration: 4 }
     ]
   },
   [ID.PUTRID_MARK]: {
@@ -111,12 +82,7 @@ export const NECROMANCER_WEAPONS_STAFF_SKILL_MECHANICS: Readonly<Record<number, 
         ],
         coefficient: 1.32,
         hits: 1,
-        comboFinishers: [
-          {
-            ownerId: 'necromancer',
-            finisherType: COMBO_FINISHER.BLAST
-          }
-        ]
+        comboFinishers: [{ ownerId: 'necromancer', finisherType: COMBO_FINISHER.BLAST }]
       }
     ]
   },
@@ -130,17 +96,8 @@ export const NECROMANCER_WEAPONS_STAFF_SKILL_MECHANICS: Readonly<Record<number, 
     cooldown: 18,
     castTimeMs: 520,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 3,
-        hits: 1
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.FEAR,
-        stacks: 1,
-        duration: 1
-      }
+      { type: 'strike', coefficient: 3, hits: 1 },
+      { type: 'condition', condition: CONDITION.FEAR, stacks: 1, duration: 1 }
     ]
   }
 };

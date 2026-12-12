@@ -46,18 +46,14 @@ test('analysis modules stay inert on import and execute their CLI when launched 
     const imported = spawnSync(
       process.execPath,
       ['--input-type=module', '--eval', `await import(${JSON.stringify(entry.href)});`],
-      {
-        encoding: 'utf8'
-      }
+      { encoding: 'utf8' }
     );
     assert.equal(imported.status, 0, imported.stderr);
     assert.equal(imported.stdout, '');
     const invoked = spawnSync(
       process.execPath,
       [path.resolve(import.meta.dirname, '../../scripts/analysis', script), ...args],
-      {
-        encoding: 'utf8'
-      }
+      { encoding: 'utf8' }
     );
     assert.equal(invoked.status, status, invoked.stderr);
     assert.match(invoked.stdout + invoked.stderr, output);
@@ -159,11 +155,7 @@ test('commit mode writes simulated DPS and APM to matching manifest entries', as
               rotation: 'data/gw2/rotations/mesmer/power.json',
               benchmarkDps: 40_000
             },
-            {
-              label: 'No rotation',
-              build: 'data/gw2/builds/mesmer/no-rotation.json',
-              benchmarkDps: 30_000
-            }
+            { label: 'No rotation', build: 'data/gw2/builds/mesmer/no-rotation.json', benchmarkDps: 30_000 }
           ]
         }
       ],
@@ -215,13 +207,7 @@ test('commit mode writes simulated DPS and APM to matching manifest entries', as
     manifestsWritten: 1,
     previewUpdatedEntries: 0,
     previewRemovedEntries: 0,
-    skippedPresets: [
-      {
-        profession: 'mesmer',
-        section: 'Chronomancer',
-        label: 'No rotation'
-      }
-    ]
+    skippedPresets: [{ profession: 'mesmer', section: 'Chronomancer', label: 'No rotation' }]
   });
 
   // Invalid simulated APM must leave the complete manifest untouched, even when DPS is otherwise valid.

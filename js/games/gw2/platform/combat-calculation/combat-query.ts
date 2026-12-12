@@ -580,14 +580,7 @@ export function createGw2CombatQuery({
         chance = 1;
         chanceBeforeCap = 1;
 
-        if (contributors)
-          contributors = [
-            {
-              id: 'forced-critical-hit',
-              label: 'Forced critical hit',
-              amount: 1
-            }
-          ];
+        if (contributors) contributors = [{ id: 'forced-critical-hit', label: 'Forced critical hit', amount: 1 }];
       }
 
       return {

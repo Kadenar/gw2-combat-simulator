@@ -235,10 +235,7 @@ for (const [label, grantAt, duration] of [
             (runtime) => {
               const progress = runtime.cooldownController.rechargeFor(ID.PET_TAIL_LASH);
               assert.equal(progress.companionId, rangerPetCompanionId(runtime));
-              sample = {
-                ...progress,
-                readyAt: runtime.cooldownController.readyAt(ID.PET_TAIL_LASH)
-              };
+              sample = { ...progress, readyAt: runtime.cooldownController.readyAt(ID.PET_TAIL_LASH) };
             }
           ]
         ]
@@ -287,12 +284,7 @@ test('autonomous recharge discards Alacrity and retains earned work across retir
       'Swap Pets',
       { type: 'wait', durationMs: 1000 }
     ],
-    {
-      selectedPet: 'Carrion Devourer',
-      selectedPet2: 'Tiger',
-      allies: { count: 0 },
-      sharePlayerBoonsWithSummons: true
-    },
+    { selectedPet: 'Carrion Devourer', selectedPet2: 'Tiger', allies: { count: 0 }, sharePlayerBoonsWithSummons: true },
     {
       initialize: (runtime) => grantAlacrity(runtime, 30),
       timeline: [8, 26.1].map((at) => ({ at, run: (runtime) => grantAlacrity(runtime, 30) })),
@@ -379,12 +371,7 @@ test('swap-back grants cannot accelerate recharge earned by the previous pet inc
       'Poisonous Cloud',
       { type: 'wait', durationMs: 40000 }
     ],
-    {
-      selectedPet: 'Carrion Devourer',
-      selectedPet2: 'Tiger',
-      allies: { count: 0 },
-      sharePlayerBoonsWithSummons: true
-    },
+    { selectedPet: 'Carrion Devourer', selectedPet2: 'Tiger', allies: { count: 0 }, sharePlayerBoonsWithSummons: true },
     {
       timeline: [
         {

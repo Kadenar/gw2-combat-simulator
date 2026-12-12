@@ -89,11 +89,7 @@ export function rangerPetPaletteGroup(
     resourceAnchor: options.resourceAnchor === true,
     stackId: options.stackId,
     includeActionSkills: true,
-    statusIcon: {
-      icon: activePet.icon,
-      label: activePet.name,
-      title: `Active pet: ${activePet.name}`
-    }
+    statusIcon: { icon: activePet.icon, label: activePet.name, title: `Active pet: ${activePet.name}` }
   };
 }
 

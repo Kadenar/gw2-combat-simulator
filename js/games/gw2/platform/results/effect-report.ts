@@ -25,11 +25,7 @@ export interface EffectSegment {
 export interface EffectTrack extends Omit<EffectState<EffectSource>, 'windows'> {
   readonly id: string;
   readonly segments: readonly EffectSegment[];
-  readonly terminal: {
-    readonly count: number;
-    readonly expiresAt: number | null;
-    readonly source?: EffectSource;
-  };
+  readonly terminal: { readonly count: number; readonly expiresAt: number | null; readonly source?: EffectSource };
 }
 
 export interface EffectReport {
@@ -130,11 +126,7 @@ export class EffectRecorder implements EffectReportObserver {
             : { expiresAt: window.expiresAt, removedAt: window.removedAt, stacks: window.stacks, source };
     }
 
-    return {
-      ...state,
-      source: state.source === undefined ? undefined : this.copySource(state.source),
-      windows
-    };
+    return { ...state, source: state.source === undefined ? undefined : this.copySource(state.source), windows };
   }
 
   capture(at: number, states: readonly EffectState[], owner = 'runtime'): void {

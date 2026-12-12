@@ -25,10 +25,7 @@ const baseConfig = Object.freeze({
     expertise: 0,
     vitality: 1000
   }),
-  target: {
-    armor: 2597,
-    conditions: { Vulnerability: 25 }
-  }
+  target: { armor: 2597, conditions: { Vulnerability: 25 } }
 });
 
 const simulate = createObservedProfessionSimulator(engineerProfession, baseConfig);
@@ -124,15 +121,10 @@ test('Scrapper traits apply gyro control, superspeed, boons, and charges', () =>
     reconstructionField.events.some((event) => event.name === 'Speed of Synergy - superspeed' && event.duration === 5)
   );
 
-  const base = simulate('Scrapper', ['Puncturing Jab'], {
-    target: { conditions: {} }
-  });
+  const base = simulate('Scrapper', ['Puncturing Jab'], { target: { conditions: {} } });
   const moving = simulate('Scrapper', ['Puncturing Jab'], {
     selectedTraitIds: [TRAIT.OBJECT_IN_MOTION],
-    boons: {
-      stability: true,
-      swiftness: true
-    },
+    boons: { stability: true, swiftness: true },
     target: { conditions: {} }
   });
 
@@ -271,10 +263,7 @@ test('Kinetic Accelerators grants setup boons from precombat combos', () => {
   const result = simulate(
     'Scrapper',
     ['Medic Gyro', 'Function Gyro', { type: 'wait', durationMs: 2000 }, '__combat_start', 'Positive Strike'],
-    {
-      selectedSkillIds: [30357, 5805, 6161, 5933, 5868],
-      selectedTraitIds: [TRAIT.KINETIC_ACCELERATORS]
-    }
+    { selectedSkillIds: [30357, 5805, 6161, 5933, 5868], selectedTraitIds: [TRAIT.KINETIC_ACCELERATORS] }
   );
   assert.deepEqual(result.warnings, []);
   assert.equal(

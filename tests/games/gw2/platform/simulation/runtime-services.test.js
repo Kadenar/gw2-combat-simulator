@@ -204,12 +204,7 @@ test('live modifier hooks read executed history independently of report collecti
         ]
       }
     ).runtimeFor({ specialization: 'Core' });
-    observeGw2Runtime({
-      profession: source,
-      config,
-      rotation: [wait(2000)],
-      output
-    });
+    observeGw2Runtime({ profession: source, config, rotation: [wait(2000)], output });
     assert.deepEqual(observations, [
       [0.52, false],
       [1.52, true]
@@ -896,14 +891,7 @@ test('boon duration snapshots the weapon set at application, and history exclude
     initialize(runtime) {
       runtime.effects.emit({
         kind: 'packet',
-        event: {
-          type: 'weapon_set',
-          at: 0.5,
-          weaponSet: 2,
-          source: 'live',
-          sourceId: 'swap',
-          actorType: 'player'
-        }
+        event: { type: 'weapon_set', at: 0.5, weaponSet: 2, source: 'live', sourceId: 'swap', actorType: 'player' }
       });
       runtime.schedule('inspect', 0.75);
     },
@@ -991,14 +979,7 @@ test('an accepted control opener establishes combat for sigils before the first 
     initialize(runtime) {
       runtime.effects.emit({
         kind: 'packet',
-        event: {
-          type: 'control',
-          at: 0,
-          source: 'live',
-          sourceId: 'control',
-          actorType: 'player',
-          controlKind: 'stun'
-        }
+        event: { type: 'control', at: 0, source: 'live', sourceId: 'control', actorType: 'player', controlKind: 'stun' }
       });
     }
   });
@@ -1299,11 +1280,7 @@ test('cast query construction is deferred and exposes no lockout authority', () 
 // Owner observations are detached values; shared restricted views reflect real mutations without permitting store edits.
 test('cooldown capabilities share live state while ammunition observations cannot mutate owner storage', () => {
   const skill = { id: 1, name: 'Magazine', ammo: 2 };
-  const controller = createCooldownController({
-    clock: { time: 0 },
-    rechargeDuration: () => 2,
-    skillFor: () => skill
-  });
+  const controller = createCooldownController({ clock: { time: 0 }, rechargeDuration: () => 2, skillFor: () => skill });
   controller.mechanics.ensureAmmo(skill);
   controller.spendAmmo(skill, 0);
   const observation = controller.queries.readAmmo(skill.id);

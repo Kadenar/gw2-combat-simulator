@@ -31,10 +31,7 @@ export const firebrandTestProfession = withPatchPreview(guardianProfession, {
       balanceProfiles: {
         [TRAIT.IMBUED_HASTE]: { fields: { conditionDamageIncrease: 0.1 } },
         [TRAIT.UNRELENTING_CRITICISM]: { fields: { conditionDamageIncrease: 0.1, conditionDurationBonus: 0.33 } },
-        [TRAIT.RIGHTEOUS_FLAMES]: {
-          assumption: 'Explicit test tuning.',
-          fields: { durationMultiplier: 1.5 }
-        },
+        [TRAIT.RIGHTEOUS_FLAMES]: { assumption: 'Explicit test tuning.', fields: { durationMultiplier: 1.5 } },
         [TRAIT.FERVID_CONVICTION]: {
           assumption: 'Explicit test tuning.',
           effects: [{ type: 'buff', name: 'ashes-of-the-just', kind: 'ashes-of-the-just', stacks: 1, duration: 10 }]

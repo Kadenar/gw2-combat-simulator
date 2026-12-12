@@ -231,10 +231,7 @@ test('Earth and Water retain completion-owned Transcendent Tempest grants', () =
 
 // An attunement's entry boon must not let its stat transition overtake the finishing channel hit.
 test('a tied attunement swap observes Overload Air completion damage before changing stats', () => {
-  const options = {
-    lines: [['Fire'], ['Air'], ['Tempest', '3-2-1']],
-    startAttunement: 'Air'
-  };
+  const options = { lines: [['Fire'], ['Air'], ['Tempest', '3-2-1']], startAttunement: 'Air' };
   const baseline = runNative({ ...options, rotation: ['Overload Air'] });
   const completion = baseline.events.find((event) => event.type === 'buff' && event.kind === 'transcendent-tempest');
   const swapped = runNative({

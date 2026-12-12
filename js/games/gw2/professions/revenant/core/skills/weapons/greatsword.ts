@@ -52,20 +52,8 @@ export const REVENANT_WEAPONS_GREATSWORD_SKILL_MECHANICS: Readonly<Record<number
     interruptCommitMs: 520,
     // Share one impact timing while preserving independent payloads and declaration order.
     effects: impactEffects({ atMs: 400, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        coefficient: 0.8,
-        hits: 1,
-        name: 'Mist Slash',
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.VULNERABILITY,
-        stacks: 1,
-        duration: 10,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'strike', coefficient: 0.8, hits: 1, name: 'Mist Slash', actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 1, duration: 10, actorType: ACTOR.PLAYER }
     ])
   },
   [ID.ARCING_MISTS]: {
@@ -85,27 +73,9 @@ export const REVENANT_WEAPONS_GREATSWORD_SKILL_MECHANICS: Readonly<Record<number
     interruptLockoutReleaseMs: 600,
     // Share one impact timing while preserving independent payloads and declaration order.
     effects: impactEffects({ atMs: 440, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        coefficient: 1.2,
-        hits: 1,
-        name: 'Arcing Mists',
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.CHILLED,
-        stacks: 1,
-        duration: 3,
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.VULNERABILITY,
-        stacks: 2,
-        duration: 10,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'strike', coefficient: 1.2, hits: 1, name: 'Arcing Mists', actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.CHILLED, stacks: 1, duration: 3, actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 2, duration: 10, actorType: ACTOR.PLAYER }
     ])
   },
   [ID.MIST_UNLEASHED]: {
@@ -129,13 +99,7 @@ export const REVENANT_WEAPONS_GREATSWORD_SKILL_MECHANICS: Readonly<Record<number
         timingAnchor: 'castStart',
         timingScale: 'fixed'
       },
-      {
-        type: 'condition',
-        condition: CONDITION.VULNERABILITY,
-        stacks: 3,
-        duration: 10,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 3, duration: 10, actorType: ACTOR.PLAYER }
     ]
   },
   [ID.PHANTOMS_ONSLAUGHT]: {
@@ -153,26 +117,9 @@ export const REVENANT_WEAPONS_GREATSWORD_SKILL_MECHANICS: Readonly<Record<number
 
     castTimeMs: 440,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1.6,
-        hits: 1,
-        name: "Phantom's Onslaught",
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.CHILLED,
-        stacks: 1,
-        duration: 3,
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'boon',
-        boon: BOON.FURY,
-        duration: 3,
-        stacks: 1
-      }
+      { type: 'strike', coefficient: 1.6, hits: 1, name: "Phantom's Onslaught", actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.CHILLED, stacks: 1, duration: 3, actorType: ACTOR.PLAYER },
+      { type: 'boon', boon: BOON.FURY, duration: 3, stacks: 1 }
     ]
   },
   // The log's hit identity is not a second player input; import resolves it to the Greatsword activation.

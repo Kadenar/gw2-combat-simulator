@@ -11,15 +11,6 @@ export const ANTIQUARY_GUILD_ATTACK_SKILLS: readonly Skill[] = [
     rotationInputExcluded: true,
     castTimeMs: 0,
     cooldown: 1,
-    effects: [
-      {
-        type: 'strike',
-        atMs: 0,
-        name: 'Strike',
-        coefficient: 1.2,
-        hits: 1,
-        sourceId: 13082
-      }
-    ]
+    effects: [{ type: 'strike', atMs: 0, name: 'Strike', coefficient: 1.2, hits: 1, sourceId: 13082 }]
   }
 ];

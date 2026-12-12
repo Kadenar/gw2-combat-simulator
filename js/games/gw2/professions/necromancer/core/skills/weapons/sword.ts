@@ -20,13 +20,7 @@ export const NECROMANCER_WEAPONS_SWORD_SKILL_MECHANICS: Readonly<Record<number, 
     autoattack: true,
     // Ordinary repeatable attack; excluded from player-input metrics.
     castTimeMs: 360,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 1.1,
-        hits: 1
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 1.1, hits: 1 }]
   },
   [ID.ENERVATION_ECHO]: {
     name: 'Enervation Echo',
@@ -38,13 +32,7 @@ export const NECROMANCER_WEAPONS_SWORD_SKILL_MECHANICS: Readonly<Record<number, 
     autoattack: true,
     // Ordinary repeatable attack; excluded from player-input metrics.
     castTimeMs: 520,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 1.1,
-        hits: 1
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 1.1, hits: 1 }]
   },
   [ID.DEATHLY_ENERVATION]: {
     name: 'Deathly Enervation',
@@ -57,17 +45,8 @@ export const NECROMANCER_WEAPONS_SWORD_SKILL_MECHANICS: Readonly<Record<number, 
     // Ordinary repeatable attack; excluded from player-input metrics.
     castTimeMs: 600,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1.4,
-        hits: 1
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.CHILLED,
-        stacks: 1,
-        duration: 2
-      }
+      { type: 'strike', coefficient: 1.4, hits: 1 },
+      { type: 'condition', condition: CONDITION.CHILLED, stacks: 1, duration: 2 }
     ]
   },
   [ID.RAVENOUS_WAVE]: {
@@ -127,19 +106,8 @@ export const NECROMANCER_WEAPONS_SWORD_SKILL_MECHANICS: Readonly<Record<number, 
     slot: 'Weapon_3',
     cooldown: 10,
     castTimeMs: 760,
-    comboFinishers: [
-      {
-        ownerId: 'necromancer',
-        finisherType: COMBO_FINISHER.LEAP
-      }
-    ],
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 2,
-        hits: 1
-      }
-    ],
+    comboFinishers: [{ ownerId: 'necromancer', finisherType: COMBO_FINISHER.LEAP }],
+    effects: [{ type: 'strike', coefficient: 2, hits: 1 }],
     // With no shorter flipDuration, Gorge remains available for this parent's selected cooldown.
     // The skill owns this transaction; its shared helper retains state and lifetime rules.
     sideEffects: [{ on: 'castCommit', do: { type: 'necromancer.weapon-flip' } }]
@@ -152,19 +120,8 @@ export const NECROMANCER_WEAPONS_SWORD_SKILL_MECHANICS: Readonly<Record<number, 
     slot: 'Weapon_3',
     cooldown: 0,
     castTimeMs: 760,
-    comboFinishers: [
-      {
-        ownerId: 'necromancer',
-        finisherType: COMBO_FINISHER.LEAP
-      }
-    ],
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 2,
-        hits: 1
-      }
-    ],
+    comboFinishers: [{ ownerId: 'necromancer', finisherType: COMBO_FINISHER.LEAP }],
+    effects: [{ type: 'strike', coefficient: 2, hits: 1 }],
     // Successful follow-up commitment consumes only this weapon window.
     sideEffects: [{ on: 'castCommit', do: { type: 'flipConsume', skillId: ID.GORGE } }]
   },
@@ -219,12 +176,7 @@ export const NECROMANCER_WEAPONS_SWORD_SKILL_MECHANICS: Readonly<Record<number, 
         reactions: [lifeForceOnHit(10)],
         coefficient: 1.5
       },
-      {
-        type: 'condition',
-        condition: CONDITION.FEAR,
-        stacks: 1,
-        duration: 2
-      }
+      { type: 'condition', condition: CONDITION.FEAR, stacks: 1, duration: 2 }
     ]),
     // The skill owns this transaction; its shared helper retains state and lifetime rules.
     sideEffects: [{ on: 'castCommit', do: { type: 'necromancer.weapon-flip' } }]

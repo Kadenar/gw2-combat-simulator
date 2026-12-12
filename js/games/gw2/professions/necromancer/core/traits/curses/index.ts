@@ -141,14 +141,7 @@ export const furiousDemise = defineTrait({
   balance: {
     attributeBonuses: { precision: 180 },
     effects: [
-      {
-        name: BOON.FURY,
-        type: 'boon',
-        boon: BOON.FURY,
-        stacks: 1,
-        duration: 8,
-        packetLabel: 'on shroud entry'
-      }
+      { name: BOON.FURY, type: 'boon', boon: BOON.FURY, stacks: 1, duration: 8, packetLabel: 'on shroud entry' }
     ]
   },
   attributes: traitAttributeEffects(TRAIT.FURIOUS_DEMISE, [
@@ -166,11 +159,7 @@ export const furiousDemise = defineTrait({
 /** Owns Target the Weak tuning and behavior at its existing execution boundaries. */
 export const targetTheWeak = defineTrait({
   id: TRAIT.TARGET_THE_WEAK,
-  balance: {
-    criticalChancePerCondition: 0.04,
-    maximumConditions: 5,
-    attributeConversion: 0.13
-  },
+  balance: { criticalChancePerCondition: 0.04, maximumConditions: 5, attributeConversion: 0.13 },
   attributes: traitAttributeEffects(TRAIT.TARGET_THE_WEAK, [
     {
       kind: 'conversion',
@@ -203,10 +192,7 @@ export const targetTheWeak = defineTrait({
 /** Owns Lingering Curse tuning and behavior at its existing execution boundaries. */
 export const lingeringCurse = defineTrait({
   id: TRAIT.LINGERING_CURSE,
-  balance: {
-    attributeBonuses: { conditionDamage: 200 },
-    durationMultiplier: 1.5
-  },
+  balance: { attributeBonuses: { conditionDamage: 200 }, durationMultiplier: 1.5 },
   attributes: traitAttributeEffects(TRAIT.LINGERING_CURSE, [
     { kind: 'flat', to: 'Condition Damage', feedsConversions: 'none' }
   ]),

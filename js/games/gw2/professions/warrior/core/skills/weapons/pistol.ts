@@ -24,23 +24,9 @@ export const WARRIOR_WEAPONS_PISTOL_SKILL_MECHANICS: Readonly<Record<number, Ski
     cooldown: 15,
     castTimeMs: 600,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 0.9,
-        hits: 1
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.VULNERABILITY,
-        stacks: 5,
-        duration: 8
-      },
-      {
-        type: 'boon',
-        boon: BOON.AEGIS,
-        duration: 3,
-        stacks: 1
-      }
+      { type: 'strike', coefficient: 0.9, hits: 1 },
+      { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 5, duration: 8 },
+      { type: 'boon', boon: BOON.AEGIS, duration: 3, stacks: 1 }
     ],
     // Gunstinger restores three Dragon's Roar charges after completion.
     sideEffects: [{ on: 'castCommit', do: { type: 'ammoRestore', skillIds: [ID.DRAGONS_ROAR], count: 3 } }]

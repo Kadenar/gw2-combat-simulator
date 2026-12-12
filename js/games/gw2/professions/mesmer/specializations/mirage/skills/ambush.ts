@@ -12,10 +12,7 @@ function attackStatusEffect(status: ConditionEffect, source: 'Player' | 'Clone')
 }
 
 function boonStatusEffect(status: StatusEffect, source: 'Player' | 'Clone'): SkillEffect {
-  return {
-    ...status,
-    source
-  };
+  return { ...status, source };
 }
 
 /** Keeps each ambush skill in the same compact-or-explicit packet form as its mechanic definition. */

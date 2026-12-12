@@ -30,12 +30,7 @@ import { stackingSigilForBuild, weaponSigilsForSet } from '#gw2/platform/equipme
 import { WEAPON_DATA } from '#gw2/platform/equipment/weapons/data.js';
 
 /** Level-80 character baseline that gear and food attributes build on top of. */
-const BASE_STATS: Readonly<Gw2NumericAttributes> = {
-  Power: 1000,
-  Precision: 1000,
-  Toughness: 1000,
-  Vitality: 1000
-};
+const BASE_STATS: Readonly<Gw2NumericAttributes> = { Power: 1000, Precision: 1000, Toughness: 1000, Vitality: 1000 };
 
 // Tier 10 Jade Bot Vitality belongs in the conversion pool used by profession traits.
 const JBC_BONUS: Readonly<Gw2NumericAttributes> = { Vitality: 235 };
@@ -515,9 +510,5 @@ export function finalizeBuildAttributes(
   });
 
   // Return calculated attributes and their trait context; equipment selections belong to the build.
-  return {
-    attributeSeed,
-    attributes,
-    activeTraits
-  };
+  return { attributeSeed, attributes, activeTraits };
 }

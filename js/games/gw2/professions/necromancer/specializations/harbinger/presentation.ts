@@ -53,12 +53,7 @@ function harbingerStateSnapshot(
     (trait) => trait.id === TRAIT.CASCADING_CORRUPTION
   );
   const items: RotationStateSnapshotItem[] = [
-    {
-      id: 'harbinger-blight',
-      label: 'Blight',
-      value: `${blight}/${maximum}`,
-      title: 'Current Harbinger Blight stacks'
-    }
+    { id: 'harbinger-blight', label: 'Blight', value: `${blight}/${maximum}`, title: 'Current Harbinger Blight stacks' }
   ];
 
   // Only show Cascading Corruption if the player has the trait or already has stacks (e.g. from a saved initial state).
@@ -88,21 +83,9 @@ function harbingerStateSnapshot(
 
 /** Executed transitions and buffs supply shroud, Blight, and Meltdown windows. */
 const HARBINGER_EFFECT_PRESENTATIONS: readonly ProfessionEffectPresentation[] = Object.freeze([
-  {
-    id: 'harbinger-blight',
-    kind: 'harbinger-blight',
-    name: 'Blight'
-  },
-  {
-    id: 'harbinger-shroud',
-    kind: 'harbinger-shroud',
-    name: 'Harbinger Shroud'
-  },
-  {
-    id: 'meltdown',
-    kind: 'meltdown',
-    name: 'Meltdown'
-  }
+  { id: 'harbinger-blight', kind: 'harbinger-blight', name: 'Blight' },
+  { id: 'harbinger-shroud', kind: 'harbinger-shroud', name: 'Harbinger Shroud' },
+  { id: 'meltdown', kind: 'meltdown', name: 'Meltdown' }
 ]);
 
 const SHROUD_SKILLS = Object.freeze([

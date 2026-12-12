@@ -55,13 +55,7 @@ export const NECROMANCER_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, Sk
     castTimeMs: 360,
     effects: [
       { type: 'strike', coefficient: 1, hits: 1, actorType: ACTOR.SUMMON },
-      {
-        type: 'condition',
-        condition: CONDITION.POISONED,
-        stacks: 1,
-        duration: 5,
-        actorType: ACTOR.SUMMON
-      }
+      { type: 'condition', condition: CONDITION.POISONED, stacks: 1, duration: 5, actorType: ACTOR.SUMMON }
     ],
     effectVariants: [{ when: () => true, transform: () => [] }],
     // Commitment invokes the shared creature owner once; it retains command and generation lifetimes.
@@ -162,10 +156,7 @@ export const NECROMANCER_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, Sk
     interruptCommitMs: 320,
     // Share timing defaults while preserving each packet, effect order, and local schedule.
     effects: impactEffects({ timingAnchor: 'castStart', timingScale: 'fixed', persistsAfterInterrupt: true }, [
-      {
-        type: 'strike',
-        ticks: [280, 1280, 2280, 3280, 4280, 5280].map((atMs) => ({ atMs, coefficient: 1 }))
-      },
+      { type: 'strike', ticks: [280, 1280, 2280, 3280, 4280, 5280].map((atMs) => ({ atMs, coefficient: 1 })) },
       {
         type: 'condition',
         ticks: [280, 1280, 2280, 3280, 4280, 5280].map((atMs) => ({
@@ -311,10 +302,7 @@ export const NECROMANCER_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, Sk
             duration: 2
           }))
         },
-        {
-          type: 'condition',
-          ticks: [{ atMs: 9000, condition: CONDITION.BURNING, stacks: 1, duration: 10 }]
-        }
+        { type: 'condition', ticks: [{ atMs: 9000, condition: CONDITION.BURNING, stacks: 1, duration: 10 }] }
       ]),
       // Corruption completion owns self-conditions and boons independently of hostile impacts.
       {
@@ -382,13 +370,7 @@ export const NECROMANCER_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, Sk
             sourceId: 3634,
             name: 'Rigor Mortis - Bone Shard',
 
-            comboFinishers: [
-              {
-                ownerId: 'necromancer',
-                finisherType: COMBO_FINISHER.PROJECTILE,
-                chance: 1
-              }
-            ]
+            comboFinishers: [{ ownerId: 'necromancer', finisherType: COMBO_FINISHER.PROJECTILE, chance: 1 }]
           },
           {
             atMs: 760,
@@ -396,13 +378,7 @@ export const NECROMANCER_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, Sk
             sourceId: 3634,
             name: 'Rigor Mortis - Bone Shard',
 
-            comboFinishers: [
-              {
-                ownerId: 'necromancer',
-                finisherType: COMBO_FINISHER.PROJECTILE,
-                chance: 1
-              }
-            ]
+            comboFinishers: [{ ownerId: 'necromancer', finisherType: COMBO_FINISHER.PROJECTILE, chance: 1 }]
           }
         ],
         timingAnchor: 'castEnd',
@@ -471,27 +447,9 @@ export const NECROMANCER_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, Sk
           }
         ]
       },
-      {
-        type: 'condition',
-        condition: CONDITION.BLINDNESS,
-        stacks: 1,
-        duration: 5,
-        actorType: ACTOR.SUMMON
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.CHILLED,
-        stacks: 1,
-        duration: 3,
-        actorType: ACTOR.SUMMON
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.WEAKNESS,
-        stacks: 1,
-        duration: 5,
-        actorType: ACTOR.SUMMON
-      }
+      { type: 'condition', condition: CONDITION.BLINDNESS, stacks: 1, duration: 5, actorType: ACTOR.SUMMON },
+      { type: 'condition', condition: CONDITION.CHILLED, stacks: 1, duration: 3, actorType: ACTOR.SUMMON },
+      { type: 'condition', condition: CONDITION.WEAKNESS, stacks: 1, duration: 5, actorType: ACTOR.SUMMON }
     ],
     effectVariants: [{ when: () => true, transform: () => [] }],
     // Commitment invokes the shared creature owner once; it retains command and generation lifetimes.
@@ -599,12 +557,7 @@ export const NECROMANCER_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, Sk
       { type: 'condition', condition: CONDITION.BLEEDING, stacks: 2, duration: 10 },
       { type: 'condition', condition: CONDITION.POISONED, stacks: 2, duration: 10 },
       { type: 'condition', condition: CONDITION.TORMENT, stacks: 2, duration: 6 },
-      {
-        type: 'condition',
-        condition: CONDITION.BLINDNESS,
-        stacks: 1,
-        duration: 5
-      },
+      { type: 'condition', condition: CONDITION.BLINDNESS, stacks: 1, duration: 5 },
       { type: 'condition', condition: CONDITION.CRIPPLED, stacks: 1, duration: 10 },
       { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 5, duration: 10 },
       { type: 'condition', condition: CONDITION.WEAKNESS, stacks: 1, duration: 10 }
@@ -636,11 +589,7 @@ export const NECROMANCER_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, Sk
     castTimeMs: 680,
     effects: [
       { type: 'strike', coefficient: 1.5, hits: 1, actorType: ACTOR.SUMMON },
-      {
-        type: 'control',
-        actorType: ACTOR.SUMMON,
-        controlKind: CONTROL.KNOCKDOWN
-      }
+      { type: 'control', actorType: ACTOR.SUMMON, controlKind: CONTROL.KNOCKDOWN }
     ],
     effectVariants: [{ when: () => true, transform: () => [] }],
     // Commitment invokes the shared creature owner once; it retains command and generation lifetimes.
@@ -655,12 +604,7 @@ export const NECROMANCER_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, Sk
     cooldown: 30,
     castTimeMs: 600,
     effects: [
-      {
-        type: 'condition',
-        condition: CONDITION.POISONED,
-        stacks: 4,
-        duration: 2
-      },
+      { type: 'condition', condition: CONDITION.POISONED, stacks: 4, duration: 2 },
       // Corruption completion owns self-conditions and boons independently of hostile impacts.
       {
         name: 'Self Weakness',
@@ -749,16 +693,8 @@ export function playerModifierContext(context: Gw2ModifierContext): boolean {
 
 /** Equipped signets activate without a cast; their scheduler retains cadence through suppression and overflow. */
 export const NECROMANCER_SIGNET_PASSIVES = [
-  {
-    passive: 'undeath',
-    name: 'Signet of Undeath',
-    skillId: ID.SIGNET_OF_UNDEATH
-  },
-  {
-    passive: 'vampirism',
-    name: 'Signet of Vampirism',
-    skillId: ID.SIGNET_OF_VAMPIRISM
-  }
+  { passive: 'undeath', name: 'Signet of Undeath', skillId: ID.SIGNET_OF_UNDEATH },
+  { passive: 'vampirism', name: 'Signet of Vampirism', skillId: ID.SIGNET_OF_VAMPIRISM }
 ] as const;
 
 /** Resolve the selected signet's live cooldown/shroud policy at each independently scheduled pulse. */

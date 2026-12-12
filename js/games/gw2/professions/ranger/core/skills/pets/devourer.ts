@@ -74,13 +74,7 @@ export const RANGER_CORE_DEVOURER_PET_SKILL_MECHANICS: Readonly<Record<number, S
     cooldown: 20,
     quicknessCastTimeMs: 1667,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 0.65,
-        hits: 1,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      },
+      { type: 'strike', coefficient: 0.65, hits: 1, source: 'ranger-pet', actorType: ACTOR.SUMMON },
       {
         type: 'condition',
         condition: CONDITION.POISONED,
@@ -100,14 +94,7 @@ export const RANGER_CORE_DEVOURER_PET_SKILL_MECHANICS: Readonly<Record<number, S
     cooldown: 20,
     quicknessCastTimeMs: 2667,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1.8,
-        hits: 6,
-        atMs: 0,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      },
+      { type: 'strike', coefficient: 1.8, hits: 6, atMs: 0, source: 'ranger-pet', actorType: ACTOR.SUMMON },
       {
         type: 'condition',
         condition: CONDITION.BLEEDING,
@@ -133,23 +120,12 @@ export const RANGER_CORE_DEVOURER_PET_SKILL_MECHANICS: Readonly<Record<number, S
         ticks: [840, 920].map((atMs) => ({ atMs, coefficient: 0.15 })),
         source: 'ranger-pet',
         actorType: ACTOR.SUMMON,
-        comboFinishers: [
-          {
-            ownerId: 'ranger',
-            finisherType: COMBO_FINISHER.PROJECTILE,
-            chance: 0.2
-          }
-        ]
+        comboFinishers: [{ ownerId: 'ranger', finisherType: COMBO_FINISHER.PROJECTILE, chance: 0.2 }]
       },
       {
         // Each projectile applies one full four-second bleed; Arachnophobia's pet expertise extends it to five.
         type: 'condition',
-        ticks: [840, 920].map((atMs) => ({
-          atMs,
-          condition: CONDITION.BLEEDING,
-          stacks: 1,
-          duration: 4
-        })),
+        ticks: [840, 920].map((atMs) => ({ atMs, condition: CONDITION.BLEEDING, stacks: 1, duration: 4 })),
         source: 'ranger-pet',
         actorType: ACTOR.SUMMON
       }
@@ -164,18 +140,8 @@ export const RANGER_CORE_DEVOURER_PET_SKILL_MECHANICS: Readonly<Record<number, S
     cooldown: 20,
     quicknessCastTimeMs: 1280,
     effects: impactEffects({ atMs: 1280, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        coefficient: 0.5,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      },
-      {
-        type: 'control',
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON,
-        controlKind: CONTROL.KNOCKBACK
-      }
+      { type: 'strike', coefficient: 0.5, source: 'ranger-pet', actorType: ACTOR.SUMMON },
+      { type: 'control', source: 'ranger-pet', actorType: ACTOR.SUMMON, controlKind: CONTROL.KNOCKBACK }
     ])
   })
 };

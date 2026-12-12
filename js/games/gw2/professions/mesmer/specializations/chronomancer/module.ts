@@ -18,10 +18,7 @@ export const chronomancerModule = defineNativeModule({
     traitLines: TRAIT_LINES,
     skills: MESMER_CHRONOMANCER_SKILLS
   }),
-  state: {
-    create: chronomancerState.create,
-    project: projectChronomancerPlanningState
-  },
+  state: { create: chronomancerState.create, project: projectChronomancerPlanningState },
   traitDefinitions: chronomancerTraits,
   hooks: chronomancerHooks,
   presentation: chronomancerUi

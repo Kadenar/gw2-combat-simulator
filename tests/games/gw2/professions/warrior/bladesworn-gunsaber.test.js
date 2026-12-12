@@ -12,18 +12,8 @@ function simulate(rotation, overrides = {}) {
   const config = {
     specialization: 'Bladesworn',
     initialResource: 100,
-    attributeInputs: baseAttributeInputs({
-      power: 2000,
-      precision: 1500,
-      ferocity: 500,
-      conditionDamage: 1000
-    }),
-    target: {
-      armor: 2597,
-      health: 3_970_000,
-      defiant: true,
-      conditions: { Vulnerability: 25 }
-    },
+    attributeInputs: baseAttributeInputs({ power: 2000, precision: 1500, ferocity: 500, conditionDamage: 1000 }),
+    target: { armor: 2597, health: 3_970_000, defiant: true, conditions: { Vulnerability: 25 } },
     ...overrides
   };
   // Native family state and equipment reactions share one queue.

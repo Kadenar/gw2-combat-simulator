@@ -60,17 +60,8 @@ export const GUARDIAN_WEAPONS_TORCH_SKILL_MECHANICS: Readonly<Record<number, Ski
     effects: impactEffects(
       { atMs: 480, timingAnchor: 'castStart', timingScale: 'fixed', persistsAfterInterrupt: true },
       [
-        {
-          type: 'strike',
-          coefficient: 2.25,
-          projectile: true
-        },
-        {
-          type: 'condition',
-          condition: CONDITION.BURNING,
-          stacks: 3,
-          duration: 3
-        }
+        { type: 'strike', coefficient: 2.25, projectile: true },
+        { type: 'condition', condition: CONDITION.BURNING, stacks: 3, duration: 3 }
       ]
     ),
     // Consume once before blocking immediate Flame reuse.
@@ -96,10 +87,7 @@ export const GUARDIAN_WEAPONS_TORCH_SKILL_MECHANICS: Readonly<Record<number, Ski
         type: 'strike',
         ticks: [280, 520, 760, 1000, 1240, 1480, 1720, 1960, 2200, 2520].map((atMs) => ({ atMs, coefficient: 4 / 10 }))
       },
-      {
-        type: 'condition',
-        ticks: [{ atMs: 2520, condition: CONDITION.BURNING, stacks: 2, duration: 4 }]
-      }
+      { type: 'condition', ticks: [{ atMs: 2520, condition: CONDITION.BURNING, stacks: 2, duration: 4 }] }
     ])
   }
 };

@@ -46,10 +46,7 @@ function grantThiefGroundAxe(runtime: ThiefRuntime, context: ActionContext<Thief
     : release + Math.max(0, impact + 0.56 - release) * (1500 / 1800);
   const landsAt = gw2Time(Math.max(runtime.time, landing));
   for (let index = 0; index < (strike.hits ?? 1); index++) {
-    const axe = {
-      id: `${cast.id}:${index}`,
-      skillId: context.skill.id
-    };
+    const axe = { id: `${cast.id}:${index}`, skillId: context.skill.id };
     runtime.profession.core.outboundAxes.push(axe);
     runtime.schedule(THIEF_AXE_LAND, landsAt, { id: axe.id });
   }
@@ -153,12 +150,7 @@ function recallThiefAxes(runtime: ThiefRuntime, cast: RuntimeCast<ThiefSkill>): 
         // Keep projectile ownership for damage and traits; the recall marker selects the returning-damage modifier.
         metadata: { recallSkillId: cast.skill.id }
       },
-      transform: (event) => ({
-        ...event,
-        at,
-        name: `${event.name} (Recall)`,
-        offTarget: cast.command.offTarget
-      })
+      transform: (event) => ({ ...event, at, name: `${event.name} (Recall)`, offTarget: cast.command.offTarget })
     });
     // Recall adds its condition per returning axe; a target's condition cap can hide later applications in EVTC.
     runtime.effects.emit({
@@ -206,10 +198,7 @@ export const thiefAxeLifecycle = {
   onCastStart(runtime, cast) {
     if (!cast.skill.independentCast) runtime.profession.core.cancelledAxeFollowupAt = null;
   },
-  sideEffectHandlers: {
-    'thief.ground-axe': grantThiefGroundAxe,
-    'thief.recall-axes': scheduleThiefAxeRecall
-  },
+  sideEffectHandlers: { 'thief.ground-axe': grantThiefGroundAxe, 'thief.recall-axes': scheduleThiefAxeRecall },
   onCombatStart: startThiefAxeExpiry,
   tasks: {
     [THIEF_AXE_LAND]: landThiefAxe,

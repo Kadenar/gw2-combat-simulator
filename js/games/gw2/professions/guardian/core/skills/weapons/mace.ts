@@ -14,13 +14,7 @@ export const GUARDIAN_WEAPONS_MACE_SKILL_MECHANICS: Readonly<Record<number, Skil
     autoattack: true,
     // Ordinary repeatable attack; excluded from player-input metrics.
     castTimeMs: 360,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 0.8,
-        hits: 1
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 0.8, hits: 1 }]
   },
   [ID.PURE_STRIKE]: {
     name: 'Pure Strike',
@@ -32,13 +26,7 @@ export const GUARDIAN_WEAPONS_MACE_SKILL_MECHANICS: Readonly<Record<number, Skil
     autoattack: true,
     // Ordinary repeatable attack; excluded from player-input metrics.
     castTimeMs: 360,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 1,
-        hits: 1
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 1, hits: 1 }]
   },
   [ID.FAITHFUL_STRIKE]: {
     name: 'Faithful Strike',
@@ -50,13 +38,7 @@ export const GUARDIAN_WEAPONS_MACE_SKILL_MECHANICS: Readonly<Record<number, Skil
     autoattack: true,
     // Ordinary repeatable attack; excluded from player-input metrics.
     castTimeMs: 520,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 1.55,
-        hits: 1
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 1.55, hits: 1 }]
   },
   [ID.SYMBOL_OF_FAITH]: {
     name: 'Symbol of Faith',
@@ -108,11 +90,7 @@ export const GUARDIAN_WEAPONS_MACE_SKILL_MECHANICS: Readonly<Record<number, Skil
     cooldown: 15,
     castTimeMs: 520,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 2,
-        hits: 1
-      },
+      { type: 'strike', coefficient: 2, hits: 1 },
       // The modeled counterattack grants its boons alongside the strike.
       { type: 'boon', boon: BOON.PROTECTION, duration: 3, stacks: 1, audience: { recipients: RECIPIENT.PARTY } },
       { type: 'boon', boon: BOON.AEGIS, duration: 6, stacks: 1, audience: { recipients: RECIPIENT.PARTY } }

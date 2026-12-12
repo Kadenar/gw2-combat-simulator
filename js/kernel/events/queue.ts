@@ -81,9 +81,7 @@ export class StableEventQueue<T extends QueuedEvent = QueuedEvent> {
 
   /** Start empty with the shared execution limit so commands and packets cannot bypass the same-time budget. */
   constructor(
-    options: {
-      phaseFor?: (event: T, current: Readonly<{ at: number; phase: number }> | null) => number;
-    } = {}
+    options: { phaseFor?: (event: T, current: Readonly<{ at: number; phase: number }> | null) => number } = {}
   ) {
     this.phaseFor = options.phaseFor;
   }

@@ -58,9 +58,7 @@ const wanderingMinstrel = defineTrait<MesmerSkill>({
 /** Harmonize owns its existing profile and ordered performance consequences. */
 export const harmonize = defineTrait<MesmerSkill>({
   id: TRAIT.HARMONIZE,
-  balance: {
-    resourceGain: 1
-  },
+  balance: { resourceGain: 1 },
   // Harmonize is an implicit minor; isolation still suppresses its new note reward.
   triggers: [{ on: 'castCommit', requiresSelection: false, run: completeTroubadourPhantasm }]
 });
@@ -102,9 +100,7 @@ const mayhem = defineTrait<MesmerSkill>({
 /** Raconteur owns its existing profile and ordered performance consequences. */
 const raconteur = defineTrait<MesmerSkill>({
   id: TRAIT.RACONTEUR,
-  balance: {
-    effects: [{ name: BOON.PROTECTION, type: 'boon', boon: BOON.PROTECTION, duration: 3, stacks: 1 }]
-  },
+  balance: { effects: [{ name: BOON.PROTECTION, type: 'boon', boon: BOON.PROTECTION, duration: 3, stacks: 1 }] },
   triggers: [
     onTriggerPoint(troubadourTaleResolved, {
       run: (runtime, input: TriggerPointInput<typeof troubadourTaleResolved>) =>
@@ -145,41 +141,11 @@ const lifeOfTheParty = defineTrait<MesmerSkill>({
   id: TRAIT.LIFE_OF_THE_PARTY,
   balance: {
     effects: [
-      {
-        type: 'boon',
-        name: 'Lute Quickness',
-        boon: BOON.QUICKNESS,
-        duration: 6,
-        stacks: 1
-      },
-      {
-        type: 'boon',
-        name: 'Lute Might',
-        boon: BOON.MIGHT,
-        duration: 8,
-        stacks: 5
-      },
-      {
-        type: 'boon',
-        name: 'Crescendo Quickness',
-        boon: BOON.QUICKNESS,
-        duration: 8,
-        stacks: 1
-      },
-      {
-        type: 'boon',
-        name: 'Crescendo Might',
-        boon: BOON.MIGHT,
-        duration: 15,
-        stacks: 8
-      },
-      {
-        type: 'boon',
-        name: 'Crescendo Fury',
-        boon: BOON.FURY,
-        duration: 8,
-        stacks: 1
-      }
+      { type: 'boon', name: 'Lute Quickness', boon: BOON.QUICKNESS, duration: 6, stacks: 1 },
+      { type: 'boon', name: 'Lute Might', boon: BOON.MIGHT, duration: 8, stacks: 5 },
+      { type: 'boon', name: 'Crescendo Quickness', boon: BOON.QUICKNESS, duration: 8, stacks: 1 },
+      { type: 'boon', name: 'Crescendo Might', boon: BOON.MIGHT, duration: 15, stacks: 8 },
+      { type: 'boon', name: 'Crescendo Fury', boon: BOON.FURY, duration: 8, stacks: 1 }
     ]
   },
   triggers: [
@@ -197,12 +163,7 @@ const lifeOfTheParty = defineTrait<MesmerSkill>({
 /** Fortissimo owns its existing profile and ordered performance consequences. */
 export const fortissimo = defineTrait<MesmerSkill>({
   id: TRAIT.FORTISSIMO,
-  balance: {
-    attributeConversion: 0.04,
-    maximumStacks: 5,
-    pulseInterval: 1,
-    resourceGain: 1
-  },
+  balance: { attributeConversion: 0.04, maximumStacks: 5, pulseInterval: 1, resourceGain: 1 },
   // Convert eligible attributes once, excluding Might, signet passives, and other conversion results.
   attributes: (context) => {
     const multiplier =
@@ -230,9 +191,7 @@ export const fortissimo = defineTrait<MesmerSkill>({
 /** Call and Response owns its existing profile and ordered performance consequences. */
 const callAndResponse = defineTrait<MesmerSkill>({
   id: TRAIT.CALL_AND_RESPONSE,
-  balance: {
-    threshold: 3
-  },
+  balance: { threshold: 3 },
   triggers: [
     onTriggerPoint(troubadourInstrumentCommitted, {
       run: (runtime, input: TriggerPointInput<typeof troubadourInstrumentCommitted>) =>
@@ -306,9 +265,7 @@ export const syncopate = defineTrait<MesmerSkill>({
         scheduleSyncopateDrumWave(runtime, input.skill, input.data, input.damageAt, input.delivery)
     })
   ],
-  lifetime: {
-    tasks: { 'mesmer.syncopate': triggerMethodOfMadnessSyncopate }
-  }
+  lifetime: { tasks: { 'mesmer.syncopate': triggerMethodOfMadnessSyncopate } }
 });
 
 /** Collect trait owners while instruments, notes, afterimage packets, and endurance remain shared mechanics. */
@@ -523,10 +480,7 @@ function observeSyncopateEvent(context: MesmerRuntime, event: SimulationEvent): 
     },
     { source: 'Trait', sourceId: TRAIT.SYNCOPATE, actorType: ACTOR.PLAYER }
   ).forEach((packet) => {
-    context.effects.emit({
-      kind: 'packet',
-      event: packet
-    });
+    context.effects.emit({ kind: 'packet', event: packet });
   });
   context.effects.emit({
     kind: 'announcement',
@@ -551,10 +505,7 @@ function triggerMethodOfMadnessSyncopate(context: MesmerRuntime): void {
     source: 'Player',
     weapon: 'utility'
   }).forEach((packet) => {
-    context.effects.emit({
-      kind: 'packet',
-      event: packet
-    });
+    context.effects.emit({ kind: 'packet', event: packet });
   });
   context.effects.emit({
     kind: 'announcement',
@@ -585,12 +536,7 @@ function scheduleSyncopateDrumWave(
   if (delayedWave)
     buildMesmerStrikes(
       context,
-      {
-        id: 'Syncopate delayed wave',
-        name: 'Syncopate',
-        weapon: 'Utility',
-        blade: false
-      },
+      { id: 'Syncopate delayed wave', name: 'Syncopate', weapon: 'Utility', blade: false },
       delayedAt,
       {
         ...delayedWave,
@@ -611,11 +557,7 @@ function scheduleSyncopateDrumWave(
         name: 'Syncopate - delayed wave'
       }
     ).forEach((packet) => {
-      context.effects.emit({
-        ...delivery,
-        kind: 'packet',
-        event: packet
-      });
+      context.effects.emit({ ...delivery, kind: 'packet', event: packet });
     });
 
   if (daze) {
@@ -630,11 +572,7 @@ function scheduleSyncopateDrumWave(
       sourceId: TRAIT.SYNCOPATE,
       actorType: ACTOR.PLAYER
     });
-    context.effects.emit({
-      ...delivery,
-      kind: 'packet',
-      event: packet
-    });
+    context.effects.emit({ ...delivery, kind: 'packet', event: packet });
   }
 
   context.effects.emit({
@@ -697,12 +635,7 @@ function resolveAlteredChord(
         stacks: 1,
         duration: balanceProfileNumber(alteredChordProfile, 'duration')
       });
-      context.effects.emit({
-        ...delivery,
-        kind: 'packet',
-        cause: proc,
-        event: packet
-      });
+      context.effects.emit({ ...delivery, kind: 'packet', cause: proc, event: packet });
     }
   } else if (lastInstrument === 'Flute') {
     const condition = mesmerConditionFromProfile(context.helpers, TRAIT.ALTERED_CHORD, CONDITION.CONFUSION);
@@ -745,11 +678,7 @@ function resolveAlteredChord(
         sourceId: TRAIT.ALTERED_CHORD,
         actorType: ACTOR.PLAYER
       });
-      context.effects.emit({
-        ...delivery,
-        kind: 'packet',
-        event: packet
-      });
+      context.effects.emit({ ...delivery, kind: 'packet', event: packet });
     }
 
     context.effects.emit({
@@ -777,10 +706,7 @@ function queueFortissimoNotes(
       resourceGain,
       mesmerActivePrimaryWeapon(context),
       'Fortissimo',
-      {
-        traitId: TRAIT.FORTISSIMO,
-        traitName: 'Fortissimo'
-      }
+      { traitId: TRAIT.FORTISSIMO, traitName: 'Fortissimo' }
     );
   }
 }

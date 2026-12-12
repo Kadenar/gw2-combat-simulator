@@ -35,9 +35,7 @@ export const soothingIce = defineTrait({
 
 export const aquamancersTraining = defineTrait<ElementalistSkill>({
   id: TRAIT.AQUAMANCERS_TRAINING,
-  balance: {
-    rechargeMultiplier: 0.8
-  },
+  balance: { rechargeMultiplier: 0.8 },
   // Only this element's weapon skills receive the selected profile's persistent recharge multiplier.
   rechargeRules: [
     {

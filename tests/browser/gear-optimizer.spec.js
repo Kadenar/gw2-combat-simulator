@@ -169,9 +169,7 @@ async function addChoice(panel, label, choice) {
   await trigger
     .locator('..')
     .getByRole('option')
-    .filter({
-      has: panel.page().getByText(choice || 'None', { exact: true })
-    })
+    .filter({ has: panel.page().getByText(choice || 'None', { exact: true }) })
     .click();
 }
 

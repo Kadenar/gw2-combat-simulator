@@ -84,12 +84,7 @@ export const COMBO_FIELD = Object.freeze({
   WATER: 'Water'
 });
 
-export const COMBO_FINISHER = Object.freeze({
-  BLAST: 'Blast',
-  LEAP: 'Leap',
-  PROJECTILE: 'Projectile',
-  WHIRL: 'Whirl'
-});
+export const COMBO_FINISHER = Object.freeze({ BLAST: 'Blast', LEAP: 'Leap', PROJECTILE: 'Projectile', WHIRL: 'Whirl' });
 
 /** Actor ownership determines eligibility for player-only procs independently of display labels. */
 export const ACTOR = Object.freeze({
@@ -103,11 +98,7 @@ export const ACTOR = Object.freeze({
 /** Reuse actor membership checks across event, effect, and ownership validation. */
 export const ACTOR_TYPES: ReadonlySet<string> = new Set(Object.values(ACTOR));
 
-export const RECIPIENT = Object.freeze({
-  SELF: 'self',
-  PARTY: 'party',
-  SUMMONS: 'summons'
-});
+export const RECIPIENT = Object.freeze({ SELF: 'self', PARTY: 'party', SUMMONS: 'summons' });
 
 export const WEAPON = Object.freeze({
   AXE: 'Axe',
@@ -129,10 +120,7 @@ export const WEAPON = Object.freeze({
   WARHORN: 'Warhorn'
 });
 
-export const STATUS = Object.freeze({
-  STEALTH: 'stealth',
-  SUPERSPEED: 'superspeed'
-});
+export const STATUS = Object.freeze({ STEALTH: 'stealth', SUPERSPEED: 'superspeed' });
 
 type ValueOf<T> = T[keyof T];
 

@@ -8,95 +8,39 @@ export const RUNE_DATA = {
   // ── Power ──
   Dragonhunter: { stats: { Power: 100, Ferocity: 300 }, durations: {} },
   Scholar: { stats: { Power: 175, Ferocity: 225 }, durations: {} },
-  Mesmer: {
-    stats: { Power: 175, Precision: 100 },
-    durations: {},
-    description: '+33% Daze Duration (not simulated)'
-  },
+  Mesmer: { stats: { Power: 175, Precision: 100 }, durations: {}, description: '+33% Daze Duration (not simulated)' },
   // ── Precision ──
-  Deadeye: {
-    stats: { Power: 175, Precision: 125, Ferocity: 100 },
-    durations: {}
-  },
+  Deadeye: { stats: { Power: 175, Precision: 125, Ferocity: 100 }, durations: {} },
   Infiltration: { stats: { Power: 175, Precision: 225 }, durations: {} },
   Thief: { stats: { Precision: 300, 'Condition Damage': 100 }, durations: {} },
   Eagle: { stats: { Precision: 175, Ferocity: 225 }, durations: {} },
   Golemancer: { stats: { Precision: 100, Ferocity: 300 }, durations: {} },
   // ── Condition ──
-  Trapper: {
-    stats: { 'Condition Damage': 300 },
-    durations: { 'Condition Duration': 15 }
-  },
-  Krait: {
-    stats: { 'Condition Damage': 175 },
-    durations: { 'Bleeding Duration': 50 }
-  },
-  Balthazar: {
-    stats: { 'Condition Damage': 175 },
-    durations: { 'Burning Duration': 50 }
-  },
-  Perplexity: {
-    stats: { 'Condition Damage': 175 },
-    durations: { 'Confusion Duration': 50 }
-  },
-  Thorns: {
-    stats: { 'Condition Damage': 175 },
-    durations: { 'Poison Duration': 50 }
-  },
+  Trapper: { stats: { 'Condition Damage': 300 }, durations: { 'Condition Duration': 15 } },
+  Krait: { stats: { 'Condition Damage': 175 }, durations: { 'Bleeding Duration': 50 } },
+  Balthazar: { stats: { 'Condition Damage': 175 }, durations: { 'Burning Duration': 50 } },
+  Perplexity: { stats: { 'Condition Damage': 175 }, durations: { 'Confusion Duration': 50 } },
+  Thorns: { stats: { 'Condition Damage': 175 }, durations: { 'Poison Duration': 50 } },
   Afflicted: {
     stats: { 'Condition Damage': 175 },
-    durations: {
-      'Condition Duration': 10,
-      'Bleeding Duration': 20,
-      'Poison Duration': 10
-    }
+    durations: { 'Condition Duration': 10, 'Bleeding Duration': 20, 'Poison Duration': 10 }
   },
-  Tormenting: {
-    stats: { 'Condition Damage': 175 },
-    durations: { 'Torment Duration': 50 }
-  },
+  Tormenting: { stats: { 'Condition Damage': 175 }, durations: { 'Torment Duration': 50 } },
   // ── Hybrid ──
-  'Flame Legion': {
-    stats: { Power: 175 },
-    durations: { 'Burning Duration': 50 }
-  },
-  Baelfire: {
-    stats: { Power: 175 },
-    durations: { 'Condition Duration': 10, 'Burning Duration': 30 }
-  },
-  'Mad King': {
-    stats: { Power: 175 },
-    durations: { 'Bleeding Duration': 40, 'Condition Duration': 5 }
-  },
-  Elementalist: {
-    stats: { Power: 175, 'Condition Damage': 225 },
-    durations: {}
-  },
+  'Flame Legion': { stats: { Power: 175 }, durations: { 'Burning Duration': 50 } },
+  Baelfire: { stats: { Power: 175 }, durations: { 'Condition Duration': 10, 'Burning Duration': 30 } },
+  'Mad King': { stats: { Power: 175 }, durations: { 'Bleeding Duration': 40, 'Condition Duration': 5 } },
+  Elementalist: { stats: { Power: 175, 'Condition Damage': 225 }, durations: {} },
   Berserker: { stats: { Power: 100, 'Condition Damage': 300 }, durations: {} },
   Adventurer: { stats: { Power: 225, 'Condition Damage': 175 }, durations: {} },
-  Renegade: {
-    stats: { Ferocity: 100, 'Condition Damage': 300 },
-    durations: {}
-  },
-  Fire: {
-    stats: { Power: 175 },
-    durations: { 'Burning Duration': 20, 'Might Duration': 30 }
-  },
+  Renegade: { stats: { Ferocity: 100, 'Condition Damage': 300 }, durations: {} },
+  Fire: { stats: { Power: 175 }, durations: { 'Burning Duration': 20, 'Might Duration': 30 } },
   // ── Boon Duration ──
-  Firebrand: {
-    stats: { 'Condition Damage': 175 },
-    durations: { 'Boon Duration': 10, 'Quickness Duration': 30 }
-  },
+  Firebrand: { stats: { 'Condition Damage': 175 }, durations: { 'Boon Duration': 10, 'Quickness Duration': 30 } },
   Fireworks: { stats: { Power: 175 }, durations: { 'Boon Duration': 25 } },
-  Pack: {
-    stats: { Power: 175, Precision: 125 },
-    durations: { 'Boon Duration': 15 }
-  },
+  Pack: { stats: { Power: 175, Precision: 125 }, durations: { 'Boon Duration': 15 } },
   Strength: { stats: { Power: 175 }, durations: { 'Might Duration': 50 } },
-  Aristocracy: {
-    stats: { 'Condition Damage': 175 },
-    durations: { 'Might Duration': 50 }
-  },
+  Aristocracy: { stats: { 'Condition Damage': 175 }, durations: { 'Might Duration': 50 } },
   Rage: { stats: { Ferocity: 300 }, durations: { 'Fury Duration': 30 } },
   // ── All Stat ──
   // Include Healing Power in all-stat bonuses so build attributes remain complete without simulating healing.
@@ -162,24 +106,12 @@ export const RUNE_NAMES = [...Object.keys(RUNE_DATA)].sort((a, b) => a.localeCom
 
 export const RUNE_GROUPS = [
   { label: 'Power', items: ['Dragonhunter', 'Scholar', 'Mesmer'] },
-  {
-    label: 'Precision',
-    items: ['Deadeye', 'Infiltration', 'Thief', 'Eagle', 'Golemancer']
-  },
-  {
-    label: 'Condition',
-    items: ['Trapper', 'Krait', 'Balthazar', 'Perplexity', 'Thorns', 'Afflicted', 'Tormenting']
-  },
+  { label: 'Precision', items: ['Deadeye', 'Infiltration', 'Thief', 'Eagle', 'Golemancer'] },
+  { label: 'Condition', items: ['Trapper', 'Krait', 'Balthazar', 'Perplexity', 'Thorns', 'Afflicted', 'Tormenting'] },
   {
     label: 'Hybrid',
     items: ['Flame Legion', 'Baelfire', 'Mad King', 'Elementalist', 'Berserker', 'Adventurer', 'Renegade', 'Fire']
   },
-  {
-    label: 'Boon Duration',
-    items: ['Firebrand', 'Fireworks', 'Pack', 'Strength', 'Aristocracy', 'Rage']
-  },
-  {
-    label: 'All Stats',
-    items: ['Leadership', 'Tempest', 'Weaver', 'Divinity']
-  }
+  { label: 'Boon Duration', items: ['Firebrand', 'Fireworks', 'Pack', 'Strength', 'Aristocracy', 'Rage'] },
+  { label: 'All Stats', items: ['Leadership', 'Tempest', 'Weaver', 'Divinity'] }
 ];

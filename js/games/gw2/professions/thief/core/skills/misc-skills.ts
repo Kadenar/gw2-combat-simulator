@@ -48,27 +48,9 @@ export const THIEF_MISC_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition
     cooldown: 60,
     castTimeMs: 0,
     effects: [
-      {
-        type: 'boon',
-        boon: BOON.QUICKNESS,
-        duration: 6,
-        stacks: 1,
-        audience: { recipients: RECIPIENT.SELF }
-      },
-      {
-        type: 'boon',
-        boon: BOON.FURY,
-        duration: 6,
-        stacks: 1,
-        audience: { recipients: RECIPIENT.SELF }
-      },
-      {
-        type: 'boon',
-        boon: BOON.SWIFTNESS,
-        duration: 6,
-        stacks: 1,
-        audience: { recipients: RECIPIENT.SELF }
-      }
+      { type: 'boon', boon: BOON.QUICKNESS, duration: 6, stacks: 1, audience: { recipients: RECIPIENT.SELF } },
+      { type: 'boon', boon: BOON.FURY, duration: 6, stacks: 1, audience: { recipients: RECIPIENT.SELF } },
+      { type: 'boon', boon: BOON.SWIFTNESS, duration: 6, stacks: 1, audience: { recipients: RECIPIENT.SELF } }
     ]
   },
   [ID.BURST_OF_SHADOWS]: {
@@ -88,13 +70,7 @@ export const THIEF_MISC_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition
         timingAnchor: 'castEnd',
         timingScale: 'fixed'
       },
-      {
-        type: 'condition',
-        condition: CONDITION.BLINDNESS,
-        stacks: 1,
-        duration: 2,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'condition', condition: CONDITION.BLINDNESS, stacks: 1, duration: 2, actorType: ACTOR.PLAYER }
     ]
   }
 };

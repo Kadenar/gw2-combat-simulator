@@ -50,12 +50,6 @@ export function severanceCriticalContribution(
     chanceContributors:
       runtime.output === 'score' || runtime.output === 'observations'
         ? NO_CRITICAL_CONTRIBUTION.chanceContributors
-        : [
-            {
-              id: 'sigil-severance',
-              label: 'Sigil of Severance',
-              amount: chance
-            }
-          ]
+        : [{ id: 'sigil-severance', label: 'Sigil of Severance', amount: chance }]
   };
 }

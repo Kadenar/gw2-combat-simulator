@@ -178,10 +178,7 @@ function empowermentEquipmentPool(seed: Gw2AttributeSeed): Readonly<Gw2NumericAt
 
 /** Empowerment reads common sources plus declared trait Condition Damage, excluding temporary buffs and passives. */
 export function catalystAttributePool(context: ElementalistModifierContext): Gw2NumericAttributes {
-  const facts = attributeContext(context, {
-    catalog: context.catalog,
-    modifierRulesById: new Map()
-  });
+  const facts = attributeContext(context, { catalog: context.catalog, modifierRulesById: new Map() });
   const seed = attributeSeed(context.config ?? {}, facts.weaponSet);
   const pool = empowermentEquipmentPool(seed);
   const traits = [burningRage, strengthOfStone].filter((trait) => hasTrait(context, trait.id));

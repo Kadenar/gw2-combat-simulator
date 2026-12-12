@@ -19,9 +19,7 @@ export interface AppLogReconstructionOptions {
 
 /** Builds the source-neutral catalog and profession inputs used by every application log importer. */
 export function appLogReconstructionOptions(app: ProfessionAppState): AppLogReconstructionOptions {
-  return {
-    professionConfig: app.adapter.createBuildContext(buildContextInput(app)).simulationConfig()
-  };
+  return { professionConfig: app.adapter.createBuildContext(buildContextInput(app)).simulationConfig() };
 }
 
 /** Selects the strongest matching player with the same tie contract used by the analyzer registries. */

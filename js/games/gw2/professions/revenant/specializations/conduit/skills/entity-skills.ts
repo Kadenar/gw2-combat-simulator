@@ -194,14 +194,7 @@ export const CONDUIT_ENTITY_SKILL_MECHANICS: Readonly<Record<number, SkillDefini
         when: (context) => assassinLegendEquipped(context)
       }
     ],
-    comboFinishers: [
-      {
-        ownerId: 'revenant',
-        finisherType: COMBO_FINISHER.WHIRL,
-        applications: 2,
-        effectDelay: 0.04
-      }
-    ],
+    comboFinishers: [{ ownerId: 'revenant', finisherType: COMBO_FINISHER.WHIRL, applications: 2, effectDelay: 0.04 }],
     // Committed sweeps retain their impacts and delayed shatter when recovery is interrupted.
     effects: impactEffects({ timingAnchor: 'castStart', timingScale: 'fixed', persistsAfterInterrupt: true }, [
       {
@@ -235,15 +228,7 @@ export const CONDUIT_ENTITY_SKILL_MECHANICS: Readonly<Record<number, SkillDefini
         })),
         actorType: ACTOR.PLAYER
       },
-      {
-        type: 'boon',
-        boon: BOON.MIGHT,
-        stacks: 2,
-        duration: 8,
-        applications: 2,
-        intervalMs: 0,
-        atMs: 880
-      },
+      { type: 'boon', boon: BOON.MIGHT, stacks: 2, duration: 8, applications: 2, intervalMs: 0, atMs: 880 },
       {
         type: 'condition',
         ticks: [{ atMs: 880, condition: CONDITION.IMMOBILIZED, stacks: 1, duration: 2 }],
@@ -345,10 +330,7 @@ export const CONDUIT_ENTITY_SKILL_MECHANICS: Readonly<Record<number, SkillDefini
         type: 'strike',
         name: 'Hex-Eater Vortex',
         actorType: ACTOR.PLAYER,
-        ticks: [440, 560, 680, 800, 920, 1040].map((atMs) => ({
-          atMs,
-          coefficient: 0.2
-        }))
+        ticks: [440, 560, 680, 800, 920, 1040].map((atMs) => ({ atMs, coefficient: 0.2 }))
       },
       {
         type: 'condition',
@@ -366,10 +348,7 @@ export const CONDUIT_ENTITY_SKILL_MECHANICS: Readonly<Record<number, SkillDefini
     effectVariants: [{ when: () => true, transform: hexEaterEffects }],
     // Only a successful cast cleanses its selected conditions and grants Shared Wisdom's Resolution.
     sideEffects: [
-      {
-        on: 'castCommit',
-        do: { type: 'revenant.hex-eater-cleanse' }
-      },
+      { on: 'castCommit', do: { type: 'revenant.hex-eater-cleanse' } },
       { on: 'castCommit', do: { type: 'revenant.entity-boon-completed' } }
     ]
   },

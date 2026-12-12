@@ -52,11 +52,7 @@ export async function firstPresetBuildPath(professionId) {
 /** Supplies a runner whose completion can be controlled without a worker or DOM. */
 export function skillDamageFixture(t, { open = true, changed = () => {}, schedule = () => {} } = {}) {
   let receive;
-  const runner = {
-    cancel: t.mock.fn(),
-    discardQueued: t.mock.fn(),
-    schedule: t.mock.fn(schedule)
-  };
+  const runner = { cancel: t.mock.fn(), discardQueued: t.mock.fn(), schedule: t.mock.fn(schedule) };
   const lifecycle = new SkillDamageLifecycle({
     open,
     changed,

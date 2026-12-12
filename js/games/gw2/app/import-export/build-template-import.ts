@@ -55,10 +55,7 @@ export function previewBuildTemplateCode(app: ProfessionAppState, chatCode: stri
     throw new BuildTemplateProfessionMismatchError(actualProfession, expectedProfession);
   }
 
-  return resolveGw2BuildTemplate(decoded, {
-    catalog: app.activeCatalog,
-    expectedProfession
-  });
+  return resolveGw2BuildTemplate(decoded, { catalog: app.activeCatalog, expectedProfession });
 }
 
 /** Applies a previously reviewed preview while retaining gear stats and rotation. */
@@ -73,10 +70,7 @@ export function applyBuildTemplatePreview(
       ...current,
       ...(weapons ? { weapons: [...weapons] } : {}),
       specializations: [...preview.specializations],
-      selectedSkillIds: {
-        ...current.selectedSkillIds,
-        ...preview.selectedSkillIds
-      }
+      selectedSkillIds: { ...current.selectedSkillIds, ...preview.selectedSkillIds }
     },
     current,
     app.adapter

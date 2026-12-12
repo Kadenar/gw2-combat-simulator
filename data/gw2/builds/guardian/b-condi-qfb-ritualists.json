@@ -29,40 +29,16 @@
   "utility": "Magnanimous Tuning Crystal",
   "jadeBotCore": true,
   "infusions": [
-    {
-      "stat": "Power",
-      "count": 0
-    },
-    {
-      "stat": "Precision",
-      "count": 0
-    },
-    {
-      "stat": "Condition Damage",
-      "count": 18
-    }
+    { "stat": "Power", "count": 0 },
+    { "stat": "Precision", "count": 0 },
+    { "stat": "Condition Damage", "count": 18 }
   ],
   "specializations": [
-    {
-      "name": "Radiance",
-      "traits": "2-2-1"
-    },
-    {
-      "name": "Virtues",
-      "traits": "1-2-1"
-    },
-    {
-      "name": "Firebrand",
-      "traits": "2-2-1"
-    }
+    { "name": "Radiance", "traits": "2-2-1" },
+    { "name": "Virtues", "traits": "1-2-1" },
+    { "name": "Firebrand", "traits": "2-2-1" }
   ],
-  "selectedSkillIds": {
-    "Heal": 41714,
-    "Utility1": 40915,
-    "Utility2": 46148,
-    "Utility3": 9151,
-    "Elite": 29965
-  },
+  "selectedSkillIds": { "Heal": 41714, "Utility1": 40915, "Utility2": 46148, "Utility3": 9151, "Elite": 29965 },
   "assumptions": {
     "simulationMode": "deterministic",
     "might": 25,

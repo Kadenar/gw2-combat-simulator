@@ -22,12 +22,7 @@ export const GUARDIAN_WEAPONS_FOCUS_SKILL_MECHANICS: Readonly<Record<number, Ski
         timingAnchor: 'castStart',
         timingScale: 'fixed'
       },
-      {
-        type: 'condition',
-        condition: CONDITION.BLINDNESS,
-        stacks: 1,
-        duration: 3
-      }
+      { type: 'condition', condition: CONDITION.BLINDNESS, stacks: 1, duration: 3 }
     ]
   },
   [ID.SHIELD_OF_WRATH]: {
@@ -39,12 +34,7 @@ export const GUARDIAN_WEAPONS_FOCUS_SKILL_MECHANICS: Readonly<Record<number, Ski
     cooldown: 25,
     castTimeMs: 0,
     effects: [
-      {
-        type: 'strike',
-        ticks: [{ atMs: 4000, coefficient: 2.5 }],
-        timingAnchor: 'castStart',
-        timingScale: 'fixed'
-      }
+      { type: 'strike', ticks: [{ atMs: 4000, coefficient: 2.5 }], timingAnchor: 'castStart', timingScale: 'fixed' }
     ]
   }
 };

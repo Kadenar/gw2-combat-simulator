@@ -29,26 +29,9 @@ export const WEAVER_DAGGER_SKILL_MECHANICS: Readonly<Record<number, SkillDefinit
     cooldown: 18,
     skillFamily: 'Weapon skill',
     castTimeMs: 560,
-    comboFields: [
-      {
-        ownerId: 'elementalist',
-        fieldType: COMBO_FIELD.WATER,
-        duration: 4,
-        startAnchor: 'castEnd'
-      }
-    ],
+    comboFields: [{ ownerId: 'elementalist', fieldType: COMBO_FIELD.WATER, duration: 4, startAnchor: 'castEnd' }],
     effects: [
-      {
-        type: 'strike',
-        ticks: [
-          {
-            atMs: 560,
-            coefficient: 1.75
-          }
-        ],
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      }
+      { type: 'strike', ticks: [{ atMs: 560, coefficient: 1.75 }], timingAnchor: 'castStart', timingScale: 'cast' }
     ]
   },
   // Fire+Air. Single hit that doubles as a Blast finisher into the oldest
@@ -69,11 +52,7 @@ export const WEAVER_DAGGER_SKILL_MECHANICS: Readonly<Record<number, SkillDefinit
         type: 'strike',
         coefficient: 2,
         comboFinishers: [
-          {
-            attemptGroup: 'effect:1:tick:1',
-            ownerId: 'elementalist',
-            finisherType: COMBO_FINISHER.BLAST
-          }
+          { attemptGroup: 'effect:1:tick:1', ownerId: 'elementalist', finisherType: COMBO_FINISHER.BLAST }
         ]
       },
       { type: 'condition', condition: CONDITION.BURNING, stacks: 1, duration: 6 }
@@ -95,13 +74,7 @@ export const WEAVER_DAGGER_SKILL_MECHANICS: Readonly<Record<number, SkillDefinit
     effects: [
       ...impactEffects({ atMs: 440, timingAnchor: 'castStart', timingScale: 'cast' }, [
         { type: 'strike', coefficient: 0.1 },
-        {
-          type: 'condition',
-          condition: CONDITION.BLINDNESS,
-          stacks: 1,
-          duration: 3,
-          applications: 1
-        }
+        { type: 'condition', condition: CONDITION.BLINDNESS, stacks: 1, duration: 3, applications: 1 }
       ]),
       ...impactEffects({ atMs: 920, timingAnchor: 'castStart', timingScale: 'cast' }, [
         { type: 'strike', coefficient: 1.4 },
@@ -130,11 +103,7 @@ export const WEAVER_DAGGER_SKILL_MECHANICS: Readonly<Record<number, SkillDefinit
           type: 'strike',
           coefficient: 0.1,
           comboFinishers: [
-            {
-              attemptGroup: 'effect:1:tick:1',
-              ownerId: 'elementalist',
-              finisherType: COMBO_FINISHER.BLAST
-            }
+            { attemptGroup: 'effect:1:tick:1', ownerId: 'elementalist', finisherType: COMBO_FINISHER.BLAST }
           ],
 
           canCrit: true

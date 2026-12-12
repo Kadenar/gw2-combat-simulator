@@ -274,13 +274,7 @@ export const thiefCoreUi = Object.freeze({
     };
   },
   // Equal-duration grants replace oldest stacks, so capping their active sum matches the engine's stack count.
-  effectPresentations: () => [
-    {
-      id: 'thief-lead-attacks',
-      kind: 'lead-attacks',
-      name: 'Lead Attacks'
-    }
-  ],
+  effectPresentations: () => [{ id: 'thief-lead-attacks', kind: 'lead-attacks', name: 'Lead Attacks' }],
   assumptionControls: buildAssumptionControls(THIEF_CORE_ASSUMPTION_CONTROLS),
   rotationStateSnapshot: thiefCoreStateSnapshot,
   paletteGroups: (context: ThiefUiContext) =>

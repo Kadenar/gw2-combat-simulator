@@ -12,12 +12,7 @@ function createPistolApp() {
   const build = elementalistAppAdapter.toApplicationBuild({
     ...elementalistProfession.createBuildDefaults(),
     weapons: ['Pistol', 'Warhorn'],
-    pistolBullets: {
-      Fire: true,
-      Water: false,
-      Air: false,
-      Earth: false
-    },
+    pistolBullets: { Fire: true, Water: false, Air: false, Earth: false },
     specializations: [
       { name: 'Fire', traits: '1-1-1' },
       { name: 'Air', traits: '1-1-1' },
@@ -41,12 +36,7 @@ function createPistolApp() {
             profession: {
               [STATE.PRIMARY_ATTUNEMENT]: 'Air',
               [STATE.AUTOATTACK_CHAINS]: {},
-              [STATE.PISTOL_BULLETS]: {
-                Fire: false,
-                Water: true,
-                Air: true,
-                Earth: false
-              }
+              [STATE.PISTOL_BULLETS]: { Fire: false, Water: true, Air: true, Earth: false }
             }
           }
         }

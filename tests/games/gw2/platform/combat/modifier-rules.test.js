@@ -80,10 +80,7 @@ function context({
   return {
     active,
     time: 1,
-    damageInputs: {
-      strikeSigilBonus: sigils.strikeAdd ?? 0,
-      conditionSigilBonus: sigils.conditionAdd ?? 0
-    }
+    damageInputs: { strikeSigilBonus: sigils.strikeAdd ?? 0, conditionSigilBonus: sigils.conditionAdd ?? 0 }
   };
 }
 
@@ -154,13 +151,7 @@ test('condition sample declarations require a condition-damage target', () => {
 test('modifier rules apply scalar operations in stable order', () => {
   const hooks = createModifierHooks({
     rules: [
-      {
-        id: 'test.add-last',
-        target: MODIFIER_TARGET.CRITICAL_DAMAGE,
-        operation: 'add',
-        amount: 2,
-        order: 20
-      },
+      { id: 'test.add-last', target: MODIFIER_TARGET.CRITICAL_DAMAGE, operation: 'add', amount: 2, order: 20 },
       {
         id: 'test.multiply-first',
         target: MODIFIER_TARGET.CRITICAL_DAMAGE,
@@ -168,13 +159,7 @@ test('modifier rules apply scalar operations in stable order', () => {
         factor: 3,
         order: 10
       },
-      {
-        id: 'test.multiply-tie',
-        target: MODIFIER_TARGET.CRITICAL_DAMAGE,
-        operation: 'multiply',
-        factor: 2,
-        order: 20
-      }
+      { id: 'test.multiply-tie', target: MODIFIER_TARGET.CRITICAL_DAMAGE, operation: 'multiply', factor: 2, order: 20 }
     ]
   });
 
@@ -184,18 +169,8 @@ test('modifier rules apply scalar operations in stable order', () => {
 test('modifier rules compose declarative attribute targets', () => {
   const hooks = createModifierHooks({
     rules: [
-      {
-        id: 'test.power-add',
-        target: MODIFIER_TARGET.ATTRIBUTE_POWER,
-        operation: 'add',
-        amount: 100
-      },
-      {
-        id: 'test.power-multiply',
-        target: MODIFIER_TARGET.ATTRIBUTE_POWER,
-        operation: 'multiply',
-        factor: 1.1
-      },
+      { id: 'test.power-add', target: MODIFIER_TARGET.ATTRIBUTE_POWER, operation: 'add', amount: 100 },
+      { id: 'test.power-multiply', target: MODIFIER_TARGET.ATTRIBUTE_POWER, operation: 'multiply', factor: 1.1 },
       {
         id: 'test.other-attributes',
         target: [
@@ -280,12 +255,7 @@ test('critical chance rules expose their active contributions', () => {
         operation: 'add',
         amount: 0.15
       },
-      {
-        id: 'test.dynamic-critical-chance',
-        target: MODIFIER_TARGET.CRITICAL_CHANCE,
-        operation: 'add',
-        amount: 0.2
-      }
+      { id: 'test.dynamic-critical-chance', target: MODIFIER_TARGET.CRITICAL_CHANCE, operation: 'add', amount: 0.2 }
     ]
   });
   const criticalChanceContributors = [];
@@ -368,24 +338,9 @@ test('inactive rules do not call their numeric resolver', () => {
 test('damage rules combine explicit equipment and profession additions before multiplication', () => {
   const hooks = createModifierHooks({
     rules: [
-      {
-        id: 'test.additive-one',
-        target: MODIFIER_TARGET.STRIKE_DAMAGE,
-        operation: 'damage-additive',
-        amount: 0.1
-      },
-      {
-        id: 'test.additive-two',
-        target: MODIFIER_TARGET.STRIKE_DAMAGE,
-        operation: 'damage-additive',
-        amount: 0.2
-      },
-      {
-        id: 'test.multiplier',
-        target: MODIFIER_TARGET.STRIKE_DAMAGE,
-        operation: 'multiply',
-        factor: 1.5
-      }
+      { id: 'test.additive-one', target: MODIFIER_TARGET.STRIKE_DAMAGE, operation: 'damage-additive', amount: 0.1 },
+      { id: 'test.additive-two', target: MODIFIER_TARGET.STRIKE_DAMAGE, operation: 'damage-additive', amount: 0.2 },
+      { id: 'test.multiplier', target: MODIFIER_TARGET.STRIKE_DAMAGE, operation: 'multiply', factor: 1.5 }
     ]
   });
 
@@ -394,28 +349,14 @@ test('damage rules combine explicit equipment and profession additions before mu
 
 test('damage bucket policies can exclude the active sigil', () => {
   const hooks = createModifierHooks({
-    rules: [
-      {
-        id: 'test.additive',
-        target: MODIFIER_TARGET.STRIKE_DAMAGE,
-        operation: 'damage-additive',
-        amount: 0.1
-      }
-    ],
-    damageBuckets: {
-      strikeDamage: {
-        includeSigil: (current) => !current.illusion
-      }
-    }
+    rules: [{ id: 'test.additive', target: MODIFIER_TARGET.STRIKE_DAMAGE, operation: 'damage-additive', amount: 0.1 }],
+    damageBuckets: { strikeDamage: { includeSigil: (current) => !current.illusion } }
   });
 
   assert.ok(Math.abs(hooks.modifyStrikeDamage({ ...context(), illusion: true }, 1) - 1.1) < 1e-12);
   assert.ok(Math.abs(hooks.modifyStrikeDamage({ ...context(), illusion: false }, 1) - 1.18) < 1e-12);
 
-  const nourysContext = {
-    ...context(),
-    damageInputs: { ...context().damageInputs, equipmentBonus: 0.25 }
-  };
+  const nourysContext = { ...context(), damageInputs: { ...context().damageInputs, equipmentBonus: 0.25 } };
 
   assert.ok(Math.abs(hooks.modifyStrikeDamage({ ...nourysContext, illusion: true }, 1) - 1.35) < 1e-12);
   assert.ok(Math.abs(hooks.modifyStrikeDamage({ ...nourysContext, illusion: false }, 1) - 1.43) < 1e-12);
@@ -430,23 +371,14 @@ test('empty modifier sets preserve scalar and coherent damage inputs', () => {
   assert.equal(hooks.modifyConditionDuration(context(), 1.25), 1.25);
   assert.equal(hooks.modifyStrikeDamage(context(), 1), 1.08);
   assert.equal(hooks.modifyConditionDamage(context(), 1), 1.05);
-  assert.deepEqual(hooks.modifyAttributes(context(), { power: 1000 }), {
-    power: 1000
-  });
+  assert.deepEqual(hooks.modifyAttributes(context(), { power: 1000 }), { power: 1000 });
   assert.equal(Object.isFrozen(hooks), true);
   assert.equal(Object.isFrozen(hooks.modifyStrikeDamage), true);
 });
 
 test('scalar modifier hooks leave clamping to their consumer', () => {
   const hooks = createModifierHooks({
-    rules: [
-      {
-        id: 'test.duration',
-        target: MODIFIER_TARGET.CONDITION_DURATION,
-        operation: 'add',
-        amount: 0.25
-      }
-    ]
+    rules: [{ id: 'test.duration', target: MODIFIER_TARGET.CONDITION_DURATION, operation: 'add', amount: 0.25 }]
   });
 
   assert.equal(hooks.modifyConditionDuration(context(), 1.9), 2.15);
@@ -455,71 +387,17 @@ test('scalar modifier hooks leave clamping to their consumer', () => {
 test('modifier declarations reject invalid schemas with the rule id', () => {
   const invalidRules = [
     [{ id: 'bad.target', target: 'unsupported', operation: 'add', amount: 1 }, /bad\.target/],
-    [
-      {
-        id: 'bad.targets',
-        target: [],
-        operation: 'add',
-        amount: 1
-      },
-      /bad\.targets/
-    ],
-    [
-      {
-        id: 'bad.operation',
-        target: 'criticalChance',
-        operation: 'divide',
-        amount: 1
-      },
-      /bad\.operation/
-    ],
+    [{ id: 'bad.targets', target: [], operation: 'add', amount: 1 }, /bad\.targets/],
+    [{ id: 'bad.operation', target: 'criticalChance', operation: 'divide', amount: 1 }, /bad\.operation/],
     [{ id: 'bad.amount', target: 'criticalChance', operation: 'add' }, /bad\.amount/],
+    [{ id: 'bad.factor', target: 'criticalDamage', operation: 'multiply', factor: 0 }, /bad\.factor/],
     [
-      {
-        id: 'bad.factor',
-        target: 'criticalDamage',
-        operation: 'multiply',
-        factor: 0
-      },
-      /bad\.factor/
-    ],
-    [
-      {
-        id: 'bad.damage-additive',
-        target: 'criticalChance',
-        operation: 'damage-additive',
-        amount: 0.1
-      },
+      { id: 'bad.damage-additive', target: 'criticalChance', operation: 'damage-additive', amount: 0.1 },
       /bad\.damage-additive/
     ],
-    [
-      {
-        id: 'bad.damage-add',
-        target: 'strikeDamage',
-        operation: 'add',
-        amount: 0.1
-      },
-      /bad\.damage-add/
-    ],
-    [
-      {
-        id: 'bad.order',
-        target: 'criticalChance',
-        operation: 'add',
-        amount: 0.1,
-        order: Number.NaN
-      },
-      /bad\.order/
-    ],
-    [
-      {
-        id: 'bad.numeric-string',
-        target: 'criticalChance',
-        operation: 'add',
-        amount: '0.1'
-      },
-      /bad\.numeric-string/
-    ],
+    [{ id: 'bad.damage-add', target: 'strikeDamage', operation: 'add', amount: 0.1 }, /bad\.damage-add/],
+    [{ id: 'bad.order', target: 'criticalChance', operation: 'add', amount: 0.1, order: Number.NaN }, /bad\.order/],
+    [{ id: 'bad.numeric-string', target: 'criticalChance', operation: 'add', amount: '0.1' }, /bad\.numeric-string/],
     [
       {
         id: 'bad.parameters',
@@ -563,53 +441,25 @@ test('modifier declarations and resolvers reject invalid runtime values', () => 
   assert.throws(
     () =>
       createModifierHooks({
-        rules: [
-          {
-            id: 'bad.static',
-            target: 'criticalChance',
-            operation: 'add',
-            amount: Number.POSITIVE_INFINITY
-          }
-        ]
+        rules: [{ id: 'bad.static', target: 'criticalChance', operation: 'add', amount: Number.POSITIVE_INFINITY }]
       }),
     /bad\.static/
   );
 
   const amountHooks = createModifierHooks({
-    rules: [
-      {
-        id: 'bad.runtime-amount',
-        target: 'criticalChance',
-        operation: 'add',
-        amount: () => Number.NaN
-      }
-    ]
+    rules: [{ id: 'bad.runtime-amount', target: 'criticalChance', operation: 'add', amount: () => Number.NaN }]
   });
 
   assert.throws(() => amountHooks.modifyCriticalChance(context(), 0), /bad\.runtime-amount/);
 
   const amountTypeHooks = createModifierHooks({
-    rules: [
-      {
-        id: 'bad.runtime-amount-type',
-        target: 'criticalChance',
-        operation: 'add',
-        amount: () => '0.1'
-      }
-    ]
+    rules: [{ id: 'bad.runtime-amount-type', target: 'criticalChance', operation: 'add', amount: () => '0.1' }]
   });
 
   assert.throws(() => amountTypeHooks.modifyCriticalChance(context(), 0), /bad\.runtime-amount-type/);
 
   const factorHooks = createModifierHooks({
-    rules: [
-      {
-        id: 'bad.runtime-factor',
-        target: 'criticalDamage',
-        operation: 'multiply',
-        factor: () => 0
-      }
-    ]
+    rules: [{ id: 'bad.runtime-factor', target: 'criticalDamage', operation: 'multiply', factor: () => 0 }]
   });
 
   assert.throws(() => factorHooks.modifyCriticalDamage(context(), 1), /bad\.runtime-factor/);
@@ -617,18 +467,11 @@ test('modifier declarations and resolvers reject invalid runtime values', () => 
 
 test('modifier bucket policies reject unsupported declarations and results', () => {
   assert.throws(
-    () =>
-      createModifierHooks({
-        damageBuckets: { criticalChance: { includeSigil: true } }
-      }),
+    () => createModifierHooks({ damageBuckets: { criticalChance: { includeSigil: true } } }),
     /criticalChance/
   );
 
-  const hooks = createModifierHooks({
-    damageBuckets: {
-      strikeDamage: { includeSigil: () => 'yes' }
-    }
-  });
+  const hooks = createModifierHooks({ damageBuckets: { strikeDamage: { includeSigil: () => 'yes' } } });
 
   assert.throws(() => hooks.modifyStrikeDamage(context(), 1), /strikeDamage/);
 });

@@ -97,9 +97,6 @@ export function buildCombatResult(
     events: cloneData(effectiveEvents),
     ...projectCombatObservations(ctx, effectiveEnd),
     procRates: projectProcRateObservations(ctx),
-    randomness: {
-      mode: ctx.random.mode,
-      seed: ctx.random.seed
-    }
+    randomness: { mode: ctx.random.mode, seed: ctx.random.seed }
   };
 }

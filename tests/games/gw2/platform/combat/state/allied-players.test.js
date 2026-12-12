@@ -27,20 +27,12 @@ test('targeted party audiences preserve ally identity and reject invalid indices
 });
 
 test('buff preparation binds unique companion candidates inside the audience request', () => {
-  const event = {
-    type: 'buff',
-    at: 1,
-    source: 'test',
-    audience: { recipients: 'party', maximumRecipients: 5 }
-  };
+  const event = { type: 'buff', at: 1, source: 'test', audience: { recipients: 'party', maximumRecipients: 5 } };
   const prepared = prepareGw2BuffCompanionCandidates(event, ['pet:one', 'pet:one', '', 'pet:two']);
 
   assert.deepEqual(prepared, {
     ...event,
-    audience: {
-      ...event.audience,
-      eligibleCompanionIds: ['pet:one', 'pet:two']
-    }
+    audience: { ...event.audience, eligibleCompanionIds: ['pet:one', 'pet:two'] }
   });
   assert.equal(
     prepareGw2BuffCompanionCandidates({ ...event, audience: { recipients: 'self' } }, ['pet:one']).audience.recipients,
@@ -59,11 +51,7 @@ test('party audiences prioritize players and use summons only as fallback', () =
   assert.deepEqual(
     gw2AlliedEffectRecipients(
       { allies: { count: 2 }, sharePlayerBoonsWithSummons: true },
-      {
-        recipients: 'party',
-        maximumRecipients: 5,
-        eligibleCompanionIds: ['minion:one', 'minion:two', 'minion:three']
-      }
+      { recipients: 'party', maximumRecipients: 5, eligibleCompanionIds: ['minion:one', 'minion:two', 'minion:three'] }
     ),
     {
       includesSelf: true,
@@ -77,19 +65,9 @@ test('party audiences prioritize players and use summons only as fallback', () =
   assert.deepEqual(
     gw2AlliedEffectRecipients(
       { allies: { count: 4 }, sharePlayerBoonsWithSummons: true },
-      {
-        recipients: 'party',
-        maximumRecipients: 5,
-        eligibleCompanionIds: ['minion:one']
-      }
+      { recipients: 'party', maximumRecipients: 5, eligibleCompanionIds: ['minion:one'] }
     ),
-    {
-      includesSelf: true,
-      includesSummons: false,
-      alliedPlayerCount: 4,
-      companionIds: [],
-      recipientCount: 5
-    }
+    { includesSelf: true, includesSummons: false, alliedPlayerCount: 4, companionIds: [], recipientCount: 5 }
   );
 });
 
@@ -97,19 +75,9 @@ test('party summon fallback respects the boon-sharing configuration', () => {
   assert.deepEqual(
     gw2AlliedEffectRecipients(
       { allies: { count: 2 }, sharePlayerBoonsWithSummons: false },
-      {
-        recipients: 'party',
-        maximumRecipients: 5,
-        eligibleCompanionIds: ['minion:one', 'minion:two']
-      }
+      { recipients: 'party', maximumRecipients: 5, eligibleCompanionIds: ['minion:one', 'minion:two'] }
     ),
-    {
-      includesSelf: true,
-      includesSummons: false,
-      alliedPlayerCount: 2,
-      companionIds: [],
-      recipientCount: 3
-    }
+    { includesSelf: true, includesSummons: false, alliedPlayerCount: 2, companionIds: [], recipientCount: 3 }
   );
 });
 
@@ -117,13 +85,7 @@ test('generic buffs keep summon fallback independent from boon sharing', () => {
   assert.deepEqual(
     gw2BuffApplicationRecipients(
       { allies: { count: 2 }, sharePlayerBoonsWithSummons: false },
-      {
-        audience: {
-          recipients: 'party',
-          maximumRecipients: 5,
-          eligibleCompanionIds: ['minion:one', 'minion:two']
-        }
-      }
+      { audience: { recipients: 'party', maximumRecipients: 5, eligibleCompanionIds: ['minion:one', 'minion:two'] } }
     ).companionIds,
     ['minion:one', 'minion:two']
   );
@@ -133,19 +95,9 @@ test('summons means the caster plus eligible summons and counts the caster again
   assert.deepEqual(
     gw2AlliedEffectRecipients(
       { allies: { count: 4 }, sharePlayerBoonsWithSummons: false },
-      {
-        recipients: 'summons',
-        maximumRecipients: 2,
-        eligibleCompanionIds: ['ranger-pet', 'extra-pet']
-      }
+      { recipients: 'summons', maximumRecipients: 2, eligibleCompanionIds: ['ranger-pet', 'extra-pet'] }
     ),
-    {
-      includesSelf: true,
-      includesSummons: true,
-      alliedPlayerCount: 0,
-      companionIds: ['ranger-pet'],
-      recipientCount: 2
-    }
+    { includesSelf: true, includesSummons: true, alliedPlayerCount: 0, companionIds: ['ranger-pet'], recipientCount: 2 }
   );
 });
 
@@ -153,12 +105,7 @@ test('affectsSelf false selects only allies or summons and leaves the player out
   assert.deepEqual(
     gw2AlliedEffectRecipients(
       { allies: { count: 2 }, sharePlayerBoonsWithSummons: true },
-      {
-        recipients: 'party',
-        affectsSelf: false,
-        maximumRecipients: 3,
-        eligibleCompanionIds: ['ranger-pet']
-      }
+      { recipients: 'party', affectsSelf: false, maximumRecipients: 3, eligibleCompanionIds: ['ranger-pet'] }
     ),
     {
       includesSelf: false,
@@ -172,12 +119,7 @@ test('affectsSelf false selects only allies or summons and leaves the player out
   assert.deepEqual(
     gw2AlliedEffectRecipients(
       {},
-      {
-        recipients: 'summons',
-        affectsSelf: false,
-        maximumRecipients: 1,
-        eligibleCompanionIds: ['ranger-pet']
-      }
+      { recipients: 'summons', affectsSelf: false, maximumRecipients: 1, eligibleCompanionIds: ['ranger-pet'] }
     ),
     {
       includesSelf: false,
@@ -206,11 +148,7 @@ test('a summon self-buff includes its caster without affecting the simulated pla
   assert.deepEqual(
     gw2BoonApplicationRecipients(
       { allies: { count: 4 }, sharePlayerBoonsWithSummons: false },
-      {
-        actorType: 'summon',
-        summonOwner: 'ranger-pet:1',
-        audience: { recipients: 'self' }
-      }
+      { actorType: 'summon', summonOwner: 'ranger-pet:1', audience: { recipients: 'self' } }
     ),
     {
       includesSelf: false,

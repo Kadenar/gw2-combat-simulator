@@ -79,14 +79,7 @@ const config = {
 test('compares critical packets with duration-matched Bloodlust applications on the primary target', () => {
   const criticalHits = Array.from({ length: 5 }, (_, index) => event({ time: 1_000 + index }));
   const applications = Array.from({ length: 2 }, (_, index) =>
-    event({
-      time: 1_100 + index,
-      value: 6_000,
-      skillId: 736,
-      buff: 1,
-      result: 0,
-      stateChange: 69
-    })
+    event({ time: 1_100 + index, value: 6_000, skillId: 736, buff: 1, result: 0, stateChange: 69 })
   );
   const result = analyzeWarriorBloodlustObservation(
     fixture([

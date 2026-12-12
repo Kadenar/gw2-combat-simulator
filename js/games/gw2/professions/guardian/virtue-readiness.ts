@@ -76,10 +76,6 @@ export const guardianVirtueActions = {
     const specialization = runtime.profession.specialization;
 
     if (specialization.kind === 'Firebrand')
-      specialization.state.tomeDormantReadyAt = {
-        justice: runtime.time,
-        resolve: runtime.time,
-        courage: runtime.time
-      };
+      specialization.state.tomeDormantReadyAt = { justice: runtime.time, resolve: runtime.time, courage: runtime.time };
   }
 } satisfies NonNullable<RuntimeHooks<GuardianRuntimeState, GuardianSkill>['sideEffectHandlers']>;

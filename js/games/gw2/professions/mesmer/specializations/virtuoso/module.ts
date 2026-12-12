@@ -18,10 +18,7 @@ export const virtuosoModule = defineNativeModule({
     profileFields: MESMER_VIRTUOSO_PROFILE_FIELDS,
     skills: materializeSkillDefinitions(MESMER_VIRTUOSO_SKILL_MECHANICS)
   }),
-  state: {
-    create: virtuosoState.create,
-    project: projectVirtuosoPlanningState
-  },
+  state: { create: virtuosoState.create, project: projectVirtuosoPlanningState },
   traitDefinitions: virtuosoTraits,
   hooks: virtuosoHooks,
   presentation: virtuosoUi

@@ -25,10 +25,7 @@ const packet = {
   weaponStrength: 1000
 };
 const catalog = (effects = []) =>
-  createCanonicalCatalog({
-    metadataFields: declarations,
-    skills: [{ id: 1, name: 'Fixture', effects }]
-  });
+  createCanonicalCatalog({ metadataFields: declarations, skills: [{ id: 1, name: 'Fixture', effects }] });
 const profession = (hooks = {}) =>
   defineTestProfession({ id: 'metadata-fixture', name: 'Metadata fixture', catalog: catalog(), hooks });
 
@@ -82,10 +79,7 @@ test('metadata declarations are detached, family scoped, and reject duplicate ow
       { trigger: 'fixture', packetKind: 'fixture' },
       createCanonicalCatalog({ metadataFields: declared }).metadataFields
     ),
-    {
-      trigger: 'fixture',
-      packetKind: 'fixture'
-    }
+    { trigger: 'fixture', packetKind: 'fixture' }
   );
 });
 

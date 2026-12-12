@@ -48,10 +48,7 @@ function artifactEffects(
         name: undefined,
         packetLabel: undefined,
         duration: effect.duration == null ? undefined : effect.duration * conditionFactor(effect.condition),
-        ticks: effect.ticks?.map((tick) => ({
-          ...tick,
-          duration: tick.duration * conditionFactor(tick.condition)
-        }))
+        ticks: effect.ticks?.map((tick) => ({ ...tick, duration: tick.duration * conditionFactor(tick.condition) }))
       };
 
     return { ...effect, name: undefined };
@@ -227,10 +224,7 @@ const holoDancerTooltip: DescribeSimulationTooltip = (balanceContext, entity) =>
       ]
     })),
     factSections: [
-      {
-        label: 'On use',
-        facts: simulationEffectFacts(effects.filter((effect) => (effect.atMs ?? 0) === 0)).facts
-      },
+      { label: 'On use', facts: simulationEffectFacts(effects.filter((effect) => (effect.atMs ?? 0) === 0)).facts },
       {
         label: 'Utility recharge',
         description: 'Grants a charge for your next utility skill. Oldest charges are spent first.',
@@ -407,14 +401,8 @@ const doubleEdgeTooltip: DescribeSimulationTooltip = (balanceContext, entity) =>
         "Toss three coins to restore initiative. The simulator alternates heads and tails across uses, starting with heads. Always succeeds when ready. During recharge, uses the selected outcome unless Scoundrel's Luck consumes a charge to guarantee success. You can reuse it after a backfire.",
       facts: [],
       factSections: [
-        {
-          label: 'Success',
-          facts: [{ name: 'Initiative restored', detail: '2 per head · 1 per tail' }]
-        },
-        {
-          label: 'Backfire',
-          facts: [{ name: 'Initiative restored', detail: '1 per head · 0 per tail' }]
-        }
+        { label: 'Success', facts: [{ name: 'Initiative restored', detail: '2 per head · 1 per tail' }] },
+        { label: 'Backfire', facts: [{ name: 'Initiative restored', detail: '1 per head · 0 per tail' }] }
       ]
     };
 

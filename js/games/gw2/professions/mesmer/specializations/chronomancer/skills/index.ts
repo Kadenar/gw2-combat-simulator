@@ -73,12 +73,7 @@ const MESMER_CHRONOMANCER_SKILL_MECHANICS: Readonly<Record<SkillId, SkillDefinit
       },
       'mesmer.chronomancer.begin-continuum'
     ),
-    lockouts: [
-      {
-        group: 'mesmer.shatter',
-        durationMs: 50
-      }
-    ],
+    lockouts: [{ group: 'mesmer.shatter', durationMs: 50 }],
     castTimeMs: 0,
     effects: []
   },
@@ -137,24 +132,9 @@ const MESMER_CHRONOMANCER_SKILL_MECHANICS: Readonly<Record<SkillId, SkillDefinit
         actorType: ACTOR.PLAYER,
         weapon: 'utility'
       },
-      {
-        type: 'control',
-        actorType: ACTOR.PLAYER,
-        atMs: 720,
-        controlKind: CONTROL.KNOCKDOWN
-      },
-      {
-        type: 'control',
-        actorType: ACTOR.PLAYER,
-        atMs: 1720,
-        controlKind: CONTROL.PULL
-      },
-      {
-        type: 'control',
-        actorType: ACTOR.PLAYER,
-        atMs: 2720,
-        controlKind: CONTROL.FLOAT
-      }
+      { type: 'control', actorType: ACTOR.PLAYER, atMs: 720, controlKind: CONTROL.KNOCKDOWN },
+      { type: 'control', actorType: ACTOR.PLAYER, atMs: 1720, controlKind: CONTROL.PULL },
+      { type: 'control', actorType: ACTOR.PLAYER, atMs: 2720, controlKind: CONTROL.FLOAT }
     ])
   },
   [ID.WELL_OF_CALAMITY]: {
@@ -168,13 +148,7 @@ const MESMER_CHRONOMANCER_SKILL_MECHANICS: Readonly<Record<SkillId, SkillDefinit
     // The well is created on its first observed pulse, so later pulses survive an interrupted cast after that point.
     interruptCommitMs: 560,
     comboFields: [
-      {
-        ownerId: 'mesmer',
-        fieldType: COMBO_FIELD.ETHEREAL,
-        duration: 3,
-        startMs: 560,
-        startAnchor: 'castStart'
-      }
+      { ownerId: 'mesmer', fieldType: COMBO_FIELD.ETHEREAL, duration: 3, startMs: 560, startAnchor: 'castStart' }
     ],
     // Share timing defaults while preserving each packet, effect order, and local schedule.
     effects: impactEffects({ timingAnchor: 'castStart', timingScale: 'fixed', persistsAfterInterrupt: true }, [
@@ -194,21 +168,11 @@ const MESMER_CHRONOMANCER_SKILL_MECHANICS: Readonly<Record<SkillId, SkillDefinit
       },
       {
         type: 'condition',
-        ticks: [560, 1560, 2560, 3560].map((atMs) => ({
-          atMs,
-          condition: CONDITION.CRIPPLED,
-          stacks: 1,
-          duration: 2
-        }))
+        ticks: [560, 1560, 2560, 3560].map((atMs) => ({ atMs, condition: CONDITION.CRIPPLED, stacks: 1, duration: 2 }))
       },
       {
         type: 'condition',
-        ticks: [560, 1560, 2560, 3560].map((atMs) => ({
-          atMs,
-          condition: CONDITION.WEAKNESS,
-          stacks: 1,
-          duration: 2
-        }))
+        ticks: [560, 1560, 2560, 3560].map((atMs) => ({ atMs, condition: CONDITION.WEAKNESS, stacks: 1, duration: 2 }))
       }
     ])
   },
@@ -224,13 +188,7 @@ const MESMER_CHRONOMANCER_SKILL_MECHANICS: Readonly<Record<SkillId, SkillDefinit
     // The first pulse commits the well before its animation can be shortened by a shatter or another instant action.
     interruptCommitMs: 520,
     comboFields: [
-      {
-        ownerId: 'mesmer',
-        fieldType: COMBO_FIELD.ETHEREAL,
-        duration: 3,
-        startMs: 520,
-        startAnchor: 'castStart'
-      }
+      { ownerId: 'mesmer', fieldType: COMBO_FIELD.ETHEREAL, duration: 3, startMs: 520, startAnchor: 'castStart' }
     ],
     effects: [
       {
@@ -256,18 +214,8 @@ const MESMER_CHRONOMANCER_SKILL_MECHANICS: Readonly<Record<SkillId, SkillDefinit
     slot: 'Profession_3',
     cooldown: 38,
     // Skill-owned resource policy and patchable packet tiers feed the shared transaction.
-    ...shatterSkill({
-      slot: 3,
-      kind: 'control',
-      resolver: 'mesmer.core.clone-shatter',
-      coefficients: [0, 0, 0, 0]
-    }),
-    lockouts: [
-      {
-        group: 'mesmer.shatter',
-        durationMs: 50
-      }
-    ],
+    ...shatterSkill({ slot: 3, kind: 'control', resolver: 'mesmer.core.clone-shatter', coefficients: [0, 0, 0, 0] }),
+    lockouts: [{ group: 'mesmer.shatter', durationMs: 50 }],
     castTimeMs: 0,
     effects: [
       {
@@ -299,12 +247,7 @@ const MESMER_CHRONOMANCER_SKILL_MECHANICS: Readonly<Record<SkillId, SkillDefinit
         { name: CONDITION.CONFUSION, type: 'condition', condition: CONDITION.CONFUSION, duration: 3, stacks: 1 }
       ]
     }),
-    lockouts: [
-      {
-        group: 'mesmer.shatter',
-        durationMs: 50
-      }
-    ],
+    lockouts: [{ group: 'mesmer.shatter', durationMs: 50 }],
     castTimeMs: 0,
     effects: []
   },
@@ -326,12 +269,7 @@ const MESMER_CHRONOMANCER_SKILL_MECHANICS: Readonly<Record<SkillId, SkillDefinit
         { atMs: 1000, coefficient: coefficient / 2 }
       ])
     }),
-    lockouts: [
-      {
-        group: 'mesmer.shatter',
-        durationMs: 50
-      }
-    ],
+    lockouts: [{ group: 'mesmer.shatter', durationMs: 50 }],
     castTimeMs: 0,
     effects: []
   }
@@ -351,12 +289,7 @@ export const MESMER_CHRONOMANCER_SKILLS: readonly MesmerSkill[] = Object.freeze(
     slot: 'Action',
     cooldown: 0,
     // Manual Continuum Shift restores the captured state when the action completes.
-    tasks: [
-      {
-        type: 'mesmer.chronomancer.restore-continuum',
-        timingAnchor: 'castEnd'
-      }
-    ],
+    tasks: [{ type: 'mesmer.chronomancer.restore-continuum', timingAnchor: 'castEnd' }],
     castTimeMs: 0,
     effects: []
   }

@@ -208,11 +208,7 @@ test('pet swaps cancel outgoing projectiles and unfinished melee attacks', () =>
 test('a swap retires a queued command before its pet can start it', () => {
   const result = runRanger(
     [ID.FURIOUS_POUNCE, ID.PET_SWAP, wait(12000)],
-    {
-      ...config,
-      selectedPet: 'Tiger',
-      selectedPet2: 'Pig'
-    },
+    { ...config, selectedPet: 'Tiger', selectedPet2: 'Pig' },
     {
       initialize(runtime) {
         // Reserve the pet lane past the swap; the player remains free to replace the pet immediately.

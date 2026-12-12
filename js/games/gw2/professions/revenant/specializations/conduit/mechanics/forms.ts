@@ -134,10 +134,10 @@ export const cosmicWisdomEntered = defineTriggerPoint<{ readonly cast: RuntimeCa
 );
 
 /** Captured form activity survives affinity reset; affinity rewards precede the extension. */
-export const conduitLegendReset = defineTriggerPoint<{
-  readonly combat: boolean;
-  readonly formActive: boolean;
-}>('revenant.conduit-legend-reset', [TRAIT.LINGERING_DETERMINATION, TRAIT.ENHANCED_EMBODIMENT]);
+export const conduitLegendReset = defineTriggerPoint<{ readonly combat: boolean; readonly formActive: boolean }>(
+  'revenant.conduit-legend-reset',
+  [TRAIT.LINGERING_DETERMINATION, TRAIT.ENHANCED_EMBODIMENT]
+);
 
 /** Found Purpose shares invocation boons after the form follows the destination legend. */
 export const conduitLegendSettled = defineTriggerPoint<{

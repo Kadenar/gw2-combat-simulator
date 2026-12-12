@@ -15,11 +15,7 @@ export interface MesmerVirtuosoState {
 
 // Private lifecycle state gives the scheduler one cancellable Infinite Forge occurrence per run.
 function createVirtuosoState(): MesmerVirtuosoState {
-  return {
-    blades: createResourceClock(),
-    bloodsongProgress: 0,
-    infiniteForge: createPeriodicTaskState()
-  };
+  return { blades: createResourceClock(), bloodsongProgress: 0, infiniteForge: createPeriodicTaskState() };
 }
 
 export const virtuosoState = defineProfessionSpecializationState('Virtuoso', createVirtuosoState);

@@ -112,10 +112,7 @@ test('duration and flip patches reject obsolete names while real multipliers rem
     const patched = patch(catalog, { [patchKey]: { [id]: { fields: { [field]: 7 } } } });
     assert.equal(patched[collection].get(id)[field], 7);
     assert.throws(
-      () =>
-        patch(catalog, {
-          [patchKey]: { [id]: { fields: { [field]: 7, durationMultiplier: 7 } } }
-        }),
+      () => patch(catalog, { [patchKey]: { [id]: { fields: { [field]: 7, durationMultiplier: 7 } } } }),
       /unsupported patch field durationMultiplier/
     );
   }
@@ -124,9 +121,7 @@ test('duration and flip patches reject obsolete names while real multipliers rem
     () => applySkillPatch(thiefCatalog, { skills: { [ID.PREPARE_PITFALL]: { fields: { durationMultiplier: 7 } } } }),
     /unsupported patch field durationMultiplier/
   );
-  const factors = createCanonicalCatalog({
-    balanceProfiles: [{ id: 1, name: 'Factor', durationMultiplier: 1.5 }]
-  });
+  const factors = createCanonicalCatalog({ balanceProfiles: [{ id: 1, name: 'Factor', durationMultiplier: 1.5 }] });
   assert.equal(
     applyBalanceProfilePatch(factors, {
       balanceProfiles: { 1: { fields: { durationMultiplier: 2 } } }

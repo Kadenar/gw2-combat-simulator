@@ -15,12 +15,7 @@ interface MeasuredPatchBenchmark {
 
 /** TBD rows carry no preview measurement, so they cannot enter numerical rankings. */
 type PatchBenchmark =
-  | MeasuredPatchBenchmark
-  | {
-      readonly build: Benchmark;
-      readonly outcome: 'tbd';
-      readonly reason: string;
-    };
+  MeasuredPatchBenchmark | { readonly build: Benchmark; readonly outcome: 'tbd'; readonly reason: string };
 
 type BenchmarkPreview = Pick<PatchPreview, 'id' | 'pendingBenchmarks'>;
 

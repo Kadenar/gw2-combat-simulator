@@ -17,18 +17,8 @@ export const SOULBEAST_MOA_BEAST_SKILL_MECHANICS: Readonly<Record<number, SkillD
     beastmodeSkill: true,
     castTimeMs: 0,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 2,
-        hits: 5,
-        atMs: 0
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.VULNERABILITY,
-        stacks: 5,
-        duration: 10
-      }
+      { type: 'strike', coefficient: 2, hits: 5, atMs: 0 },
+      { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 5, duration: 10 }
     ]
   },
   [ID.HARMONIC_CRY]: {

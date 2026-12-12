@@ -45,12 +45,7 @@ for (const [pet, first, next] of [
   test(`${pet} waits for the patched command before starting its queued command`, () => {
     const result = runRanger(
       ['__combat_start', first, next, wait(8000)],
-      {
-        patchId,
-        selectedPet: pet,
-        specialization: 'Untamed',
-        initialUntamedState: 'Ranger'
-      },
+      { patchId, selectedPet: pet, specialization: 'Untamed', initialUntamedState: 'Ranger' },
       { profession }
     );
     assert.deepEqual(result.warnings, []);

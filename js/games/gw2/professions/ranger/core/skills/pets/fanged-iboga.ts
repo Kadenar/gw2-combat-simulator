@@ -24,12 +24,7 @@ export const RANGER_CORE_FANGED_IBOGA_PET_SKILL_MECHANICS: Readonly<Record<numbe
     cooldown: 20,
     quicknessCastTimeMs: 1000,
     effects: impactEffects({ atMs: 1040, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        coefficient: 0.2,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      },
+      { type: 'strike', coefficient: 0.2, source: 'ranger-pet', actorType: ACTOR.SUMMON },
       {
         type: 'condition',
         condition: CONDITION.IMMOBILIZED,
@@ -38,12 +33,7 @@ export const RANGER_CORE_FANGED_IBOGA_PET_SKILL_MECHANICS: Readonly<Record<numbe
         source: 'ranger-pet',
         actorType: ACTOR.SUMMON
       },
-      {
-        type: 'control',
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON,
-        controlKind: CONTROL.PULL
-      }
+      { type: 'control', source: 'ranger-pet', actorType: ACTOR.SUMMON, controlKind: CONTROL.PULL }
     ])
   }),
   [ID.CONSUMING_BITE]: definePetSkill({
@@ -62,10 +52,7 @@ export const RANGER_CORE_FANGED_IBOGA_PET_SKILL_MECHANICS: Readonly<Record<numbe
         order: 19,
         target: MODIFIER_TARGET.STRIKE_DAMAGE,
         operation: 'multiply',
-        parameters: {
-          maximumConditions: 5,
-          coefficientPerCondition: 0.025
-        },
+        parameters: { maximumConditions: 5, coefficientPerCondition: 0.025 },
         factor: (context, _target, parameters) => {
           const coefficient = Number(context.event?.coefficient || 0);
 
@@ -98,12 +85,7 @@ export const RANGER_CORE_FANGED_IBOGA_PET_SKILL_MECHANICS: Readonly<Record<numbe
     quicknessAutonomousRecharge: 12,
     quicknessCastTimeMs: 600,
     effects: impactEffects({ atMs: 600, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        coefficient: 0.3,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      },
+      { type: 'strike', coefficient: 0.3, source: 'ranger-pet', actorType: ACTOR.SUMMON },
       {
         type: 'condition',
         condition: CONDITION.CONFUSION,
@@ -131,22 +113,12 @@ export const RANGER_CORE_FANGED_IBOGA_PET_SKILL_MECHANICS: Readonly<Record<numbe
     cooldown: 15,
     autonomousRecharge: 16.5,
     quicknessCastTimeMs: 720,
-    comboFields: [
-      {
-        ownerId: 'ranger',
-        fieldType: COMBO_FIELD.ETHEREAL,
-        duration: 6,
-        startAnchor: 'castEnd'
-      }
-    ],
+    comboFields: [{ ownerId: 'ranger', fieldType: COMBO_FIELD.ETHEREAL, duration: 6, startAnchor: 'castEnd' }],
     // Share timing defaults while preserving each packet, effect order, and local schedule.
     effects: impactEffects({ timingAnchor: 'castStart', timingScale: 'fixed' }, [
       {
         type: 'strike',
-        ticks: [720, 1720, 2720, 3720, 4720, 5720].map((atMs) => ({
-          atMs,
-          coefficient: 0.1
-        })),
+        ticks: [720, 1720, 2720, 3720, 4720, 5720].map((atMs) => ({ atMs, coefficient: 0.1 })),
         source: 'ranger-pet',
         actorType: ACTOR.SUMMON
       },

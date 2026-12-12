@@ -40,8 +40,6 @@ export const scourgeHooks = composeRuntimeHooks<NecromancerRuntimeState, Necroma
 
       runtime.fireTrigger(scourgeShadeCommitted, { cast });
     },
-    reactions: {
-      'condition.applied': (runtime, event) => runtime.fireTrigger(scourgeConditionApplied, { event })
-    }
+    reactions: { 'condition.applied': (runtime, event) => runtime.fireTrigger(scourgeConditionApplied, { event }) }
   }
 ]);

@@ -113,11 +113,7 @@ export function grantAshes(runtime: GuardianRuntime, request: AshesGrantRequest)
           runtime.effects.emit({
             kind: 'packet',
             proc: spent.grant.source.proc,
-            event: buildAshesBurningPacket(spent.resolved, {
-              kind: 'ally',
-              opportunity,
-              grant: spent.grant
-            })
+            event: buildAshesBurningPacket(spent.resolved, { kind: 'ally', opportunity, grant: spent.grant })
           });
         }
       };
@@ -149,11 +145,7 @@ function spendAshesCharge<T extends Batch>(
 
 type AshesTrigger =
   | { readonly kind: 'self'; readonly strike: GuardianResolverEvent; readonly icon?: string }
-  | {
-      readonly kind: 'ally';
-      readonly grant: AlliedAshesGrant;
-      readonly opportunity: AlliedStrikeOpportunity;
-    }
+  | { readonly kind: 'ally'; readonly grant: AlliedAshesGrant; readonly opportunity: AlliedStrikeOpportunity }
   | { readonly kind: 'inspection'; readonly cause: Gw2ResolverEvent; readonly icon?: string };
 
 // Identity and payload construction are shared; causal fields remain trigger-specific.
@@ -319,6 +311,7 @@ const firebrandAshesTasks = {
 };
 
 /** Registers scheduled Firebrand effect work with the Firebrand hook assembly. */
-export const firebrandAshesLifecycle = {
-  tasks: firebrandAshesTasks
-} satisfies RuntimeHooks<GuardianRuntimeState, GuardianSkill>;
+export const firebrandAshesLifecycle = { tasks: firebrandAshesTasks } satisfies RuntimeHooks<
+  GuardianRuntimeState,
+  GuardianSkill
+>;

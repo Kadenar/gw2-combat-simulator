@@ -36,12 +36,7 @@ export const RANGER_CORE_HAMMER_SKILL_MECHANICS: Readonly<Record<number, SkillDe
     castTimeMs: 480,
     interruptCommitMs: 360,
     effects: [
-      {
-        type: 'strike',
-        ticks: [{ atMs: 360, coefficient: 0.8 }],
-        timingAnchor: 'castStart',
-        timingScale: 'fixed'
-      }
+      { type: 'strike', ticks: [{ atMs: 360, coefficient: 0.8 }], timingAnchor: 'castStart', timingScale: 'fixed' }
     ]
   },
   [ID.HAMMER_SLAM]: {
@@ -56,12 +51,7 @@ export const RANGER_CORE_HAMMER_SKILL_MECHANICS: Readonly<Record<number, SkillDe
     castTimeMs: 640,
     interruptCommitMs: 320,
     effects: [
-      {
-        type: 'strike',
-        ticks: [{ atMs: 320, coefficient: 1 }],
-        timingAnchor: 'castStart',
-        timingScale: 'fixed'
-      }
+      { type: 'strike', ticks: [{ atMs: 320, coefficient: 1 }], timingAnchor: 'castStart', timingScale: 'fixed' }
     ]
   },
   [ID.HEAVY_SMASH]: {
@@ -76,12 +66,7 @@ export const RANGER_CORE_HAMMER_SKILL_MECHANICS: Readonly<Record<number, SkillDe
     castTimeMs: 440,
     interruptCommitMs: 320,
     effects: [
-      {
-        type: 'strike',
-        ticks: [{ atMs: 320, coefficient: 1.4 }],
-        timingAnchor: 'castStart',
-        timingScale: 'fixed'
-      }
+      { type: 'strike', ticks: [{ atMs: 320, coefficient: 1.4 }], timingAnchor: 'castStart', timingScale: 'fixed' }
     ]
   },
   [ID.WILD_SWING]: {
@@ -93,16 +78,8 @@ export const RANGER_CORE_HAMMER_SKILL_MECHANICS: Readonly<Record<number, SkillDe
     cooldown: 7,
     castTimeMs: 480,
     effects: impactEffects({ atMs: 400, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        coefficient: 1.5
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.CRIPPLED,
-        stacks: 1,
-        duration: 5
-      }
+      { type: 'strike', coefficient: 1.5 },
+      { type: 'condition', condition: CONDITION.CRIPPLED, stacks: 1, duration: 5 }
     ])
   },
   [ID.UNLEASHED_WILD_SWING]: {
@@ -127,12 +104,7 @@ export const RANGER_CORE_HAMMER_SKILL_MECHANICS: Readonly<Record<number, SkillDe
       }
     ],
     effects: [
-      {
-        type: 'strike',
-        ticks: [{ atMs: 400, coefficient: 2 }],
-        timingAnchor: 'castStart',
-        timingScale: 'fixed'
-      }
+      { type: 'strike', ticks: [{ atMs: 400, coefficient: 2 }], timingAnchor: 'castStart', timingScale: 'fixed' }
     ]
   },
   [ID.OVERBEARING_SMASH]: {
@@ -146,26 +118,12 @@ export const RANGER_CORE_HAMMER_SKILL_MECHANICS: Readonly<Record<number, SkillDe
     interruptCommitMs: 240,
     effects: [
       ...impactEffects({ atMs: 240, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-        {
-          type: 'strike',
-          coefficient: 0.4
-        },
-        {
-          type: 'control',
-          controlKind: CONTROL.DAZE
-        }
+        { type: 'strike', coefficient: 0.4 },
+        { type: 'control', controlKind: CONTROL.DAZE }
       ]),
       ...impactEffects({ atMs: 800, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-        {
-          type: 'strike',
-          sourceId: ID.OVERBEARING_SMASH_SECOND_STRIKE,
-          coefficient: 1
-        },
-        {
-          type: 'control',
-          sourceId: ID.OVERBEARING_SMASH_SECOND_STRIKE,
-          controlKind: CONTROL.DAZE
-        }
+        { type: 'strike', sourceId: ID.OVERBEARING_SMASH_SECOND_STRIKE, coefficient: 1 },
+        { type: 'control', sourceId: ID.OVERBEARING_SMASH_SECOND_STRIKE, controlKind: CONTROL.DAZE }
       ])
     ]
   },
@@ -181,16 +139,8 @@ export const RANGER_CORE_HAMMER_SKILL_MECHANICS: Readonly<Record<number, SkillDe
     interruptMode: 'per-packet',
     effects: [
       ...impactEffects({ atMs: 240, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-        {
-          type: 'strike',
-          coefficient: 0.75
-        },
-        {
-          type: 'condition',
-          condition: CONDITION.BLINDNESS,
-          stacks: 1,
-          duration: 2
-        }
+        { type: 'strike', coefficient: 0.75 },
+        { type: 'condition', condition: CONDITION.BLINDNESS, stacks: 1, duration: 2 }
       ]),
       {
         type: 'strike',
@@ -212,37 +162,12 @@ export const RANGER_CORE_HAMMER_SKILL_MECHANICS: Readonly<Record<number, SkillDe
     cooldown: 15,
     castTimeMs: 560,
     effects: [
-      {
-        type: 'strike',
-        ticks: [{ atMs: 520, coefficient: 0.5 }],
-        timingAnchor: 'castStart',
-        timingScale: 'fixed'
-      },
-      {
-        type: 'boon',
-        boon: BOON.PROTECTION,
-        duration: 3,
-        stacks: 1
-      },
+      { type: 'strike', ticks: [{ atMs: 520, coefficient: 0.5 }], timingAnchor: 'castStart', timingScale: 'fixed' },
+      { type: 'boon', boon: BOON.PROTECTION, duration: 3, stacks: 1 },
       ...impactEffects({ atMs: 520, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-        {
-          type: 'condition',
-          condition: CONDITION.WEAKNESS,
-          stacks: 1,
-          duration: 4
-        },
-        {
-          type: 'condition',
-          condition: CONDITION.VULNERABILITY,
-          stacks: 8,
-          duration: 6
-        },
-        {
-          type: 'condition',
-          condition: CONDITION.IMMOBILIZED,
-          stacks: 1,
-          duration: 2
-        }
+        { type: 'condition', condition: CONDITION.WEAKNESS, stacks: 1, duration: 4 },
+        { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 8, duration: 6 },
+        { type: 'condition', condition: CONDITION.IMMOBILIZED, stacks: 1, duration: 2 }
       ])
     ]
   },
@@ -276,10 +201,7 @@ export const RANGER_CORE_HAMMER_SKILL_MECHANICS: Readonly<Record<number, SkillDe
     effects: [
       {
         type: 'strike',
-        ticks: [520, 800, 1080].map((atMs) => ({
-          atMs,
-          coefficient: 0.96
-        })),
+        ticks: [520, 800, 1080].map((atMs) => ({ atMs, coefficient: 0.96 })),
         timingAnchor: 'castStart',
         timingScale: 'fixed',
         persistsAfterInterrupt: true
@@ -295,14 +217,8 @@ export const RANGER_CORE_HAMMER_SKILL_MECHANICS: Readonly<Record<number, SkillDe
     cooldown: 20,
     castTimeMs: 960,
     effects: impactEffects({ atMs: 800, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        coefficient: 1.25
-      },
-      {
-        type: 'control',
-        controlKind: CONTROL.KNOCKDOWN
-      }
+      { type: 'strike', coefficient: 1.25 },
+      { type: 'control', controlKind: CONTROL.KNOCKDOWN }
     ])
   },
   [ID.UNLEASHED_THUMP]: {
@@ -315,22 +231,9 @@ export const RANGER_CORE_HAMMER_SKILL_MECHANICS: Readonly<Record<number, SkillDe
     castTimeMs: 960,
     interruptCommitMs: 800,
     effects: impactEffects({ atMs: 800, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        coefficient: 2.3
-      },
-      {
-        type: 'boon',
-        boon: BOON.MIGHT,
-        duration: 6.5,
-        stacks: 6
-      },
-      {
-        type: 'boon',
-        boon: BOON.FURY,
-        duration: 6.5,
-        stacks: 1
-      }
+      { type: 'strike', coefficient: 2.3 },
+      { type: 'boon', boon: BOON.MIGHT, duration: 6.5, stacks: 6 },
+      { type: 'boon', boon: BOON.FURY, duration: 6.5, stacks: 1 }
     ])
   }
 };

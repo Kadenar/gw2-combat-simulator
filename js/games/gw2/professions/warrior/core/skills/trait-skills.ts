@@ -14,14 +14,6 @@ export const WARRIOR_CORE_TRAIT_SKILLS: readonly Skill[] = [
     slotSelectable: false,
     cooldown: 20,
     castTimeMs: 0,
-    effects: [
-      {
-        name: BOON.MIGHT,
-        type: 'boon',
-        boon: BOON.MIGHT,
-        stacks: 10,
-        duration: 6
-      }
-    ]
+    effects: [{ name: BOON.MIGHT, type: 'boon', boon: BOON.MIGHT, stacks: 10, duration: 6 }]
   }
 ];

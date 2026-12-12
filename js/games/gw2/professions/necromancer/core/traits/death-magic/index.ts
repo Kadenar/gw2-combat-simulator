@@ -39,10 +39,7 @@ export const necromanticCorruption = defineTrait({
 /** Owns Flesh of the Master tuning and behavior at its existing execution boundaries. */
 export const fleshOfTheMaster = defineTrait({
   id: TRAIT.FLESH_OF_THE_MASTER,
-  balance: {
-    resourceGain: 2,
-    maximumStacks: 30
-  }
+  balance: { resourceGain: 2, maximumStacks: 30 }
 });
 
 /** Owns Deadly Strength tuning and behavior at its existing execution boundaries. */

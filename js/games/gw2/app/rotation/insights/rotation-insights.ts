@@ -163,10 +163,7 @@ export function analyzeRotationInsights(
       a.id.localeCompare(b.id)
   );
   const invalid = current.steps.some((step) => step.invalid) || reference.steps.some((step) => step.invalid);
-  const summary = (run: Gw2SimulationResult, windowDamage: number) => ({
-    windowDamage,
-    warnings: run.warnings
-  });
+  const summary = (run: Gw2SimulationResult, windowDamage: number) => ({ windowDamage, warnings: run.warnings });
   // No execution grade is manufactured, including for incompatible or incomplete references.
   return {
     window: { mode, currentDuration, referenceDuration },

@@ -44,17 +44,8 @@ test('Writ and symbol reactions survive renamed skills, including ordinary and s
 test('symbol wording and a Light field cannot grant Writ extensions without the authored skill tag', () => {
   const result = runGuardian(
     [ID.SYMBOL_OF_FAITH, { type: 'wait', durationMs: 8000 }],
-    {
-      primaryWeapon: 'Mace',
-      selectedTraitIds: [TRAIT.WRIT_OF_PERSISTENCE]
-    },
-    {
-      catalog: (catalog) =>
-        withSkill(catalog, ID.SYMBOL_OF_FAITH, {
-          tags: [],
-          name: 'Symbol of Imposture'
-        })
-    }
+    { primaryWeapon: 'Mace', selectedTraitIds: [TRAIT.WRIT_OF_PERSISTENCE] },
+    { catalog: (catalog) => withSkill(catalog, ID.SYMBOL_OF_FAITH, { tags: [], name: 'Symbol of Imposture' }) }
   );
   assert.deepEqual(result.warnings, []);
   const field = result.events.find((event) => event.type === 'combo_field');
@@ -64,9 +55,7 @@ test('symbol wording and a Light field cannot grant Writ extensions without the 
 test('symbol reactions use delivered packet metadata rather than skill tags or names', () => {
   const result = runGuardian(
     [ID.ORB_OF_WRATH, { type: 'wait', durationMs: 2000 }],
-    {
-      selectedTraitIds: [TRAIT.SYMBOLIC_AVENGER, TRAIT.SYMBOLIC_EXPOSURE]
-    },
+    { selectedTraitIds: [TRAIT.SYMBOLIC_AVENGER, TRAIT.SYMBOLIC_EXPOSURE] },
     {
       // Three otherwise identical packets isolate missing, explicit false, and explicit true classifications.
       catalog: (catalog) =>

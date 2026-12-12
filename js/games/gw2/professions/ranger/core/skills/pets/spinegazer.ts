@@ -20,13 +20,7 @@ export const RANGER_CORE_SPINEGAZER_PET_SKILL_MECHANICS: Readonly<Record<number,
     castTimeMs: RANGER_PET_SKILL_TIMINGS[ID.SPINEGAZER_EVIL_EYE]!.castTimeMs,
     quicknessCastTimeMs: RANGER_PET_SKILL_TIMINGS[ID.SPINEGAZER_EVIL_EYE]!.quicknessCastTimeMs,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 0.45,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON,
-        projectile: true
-      },
+      { type: 'strike', coefficient: 0.45, source: 'ranger-pet', actorType: ACTOR.SUMMON, projectile: true },
       {
         type: 'condition',
         condition: CONDITION.TORMENT,
@@ -78,12 +72,7 @@ export const RANGER_CORE_SPINEGAZER_PET_SKILL_MECHANICS: Readonly<Record<number,
     castTimeMs: RANGER_PET_SKILL_TIMINGS[ID.SPINEGAZER_STARING_VOID]!.castTimeMs,
     quicknessCastTimeMs: RANGER_PET_SKILL_TIMINGS[ID.SPINEGAZER_STARING_VOID]!.quicknessCastTimeMs,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 0.5,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      },
+      { type: 'strike', coefficient: 0.5, source: 'ranger-pet', actorType: ACTOR.SUMMON },
       {
         type: 'condition',
         condition: 'Blinded',
@@ -110,14 +99,6 @@ export const RANGER_CORE_SPINEGAZER_PET_SKILL_MECHANICS: Readonly<Record<number,
 
     cooldown: 20,
     quicknessCastTimeMs: 667,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 0.5,
-        hits: 1,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 0.5, hits: 1, source: 'ranger-pet', actorType: ACTOR.SUMMON }]
   })
 };

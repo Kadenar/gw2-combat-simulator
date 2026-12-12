@@ -45,11 +45,7 @@ function namedSkill(context: LogActionNormalizationContext, name: string): Eleme
 }
 
 function canonicalize(action: RecordedLogAction, identity: ElementalistSkillIdentity): RecordedLogAction {
-  return {
-    ...action,
-    canonicalSkillId: identity.skillId,
-    canonicalName: identity.name
-  };
+  return { ...action, canonicalSkillId: identity.skillId, canonicalName: identity.name };
 }
 
 function swappedElement(action: RecordedLogAction): Element | null {

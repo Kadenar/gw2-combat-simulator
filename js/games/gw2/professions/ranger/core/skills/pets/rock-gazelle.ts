@@ -19,14 +19,7 @@ export const RANGER_CORE_ROCK_GAZELLE_PET_SKILL_MECHANICS: Readonly<Record<numbe
     cooldown: 0,
     castTimeMs: RANGER_PET_SKILL_TIMINGS[ID.ROCK_GAZELLE_HEADBUTT]!.castTimeMs,
     quicknessCastTimeMs: RANGER_PET_SKILL_TIMINGS[ID.ROCK_GAZELLE_HEADBUTT]!.quicknessCastTimeMs,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 0.415,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 0.415, source: 'ranger-pet', actorType: ACTOR.SUMMON }]
   }),
   // Natural Kick uses wiki PvE effects; the selected pet profile supplies its measured action cadence.
   [ID.ROCK_GAZELLE_KICK]: definePetSkill({
@@ -39,14 +32,7 @@ export const RANGER_CORE_ROCK_GAZELLE_PET_SKILL_MECHANICS: Readonly<Record<numbe
     castTimeMs: RANGER_PET_SKILL_TIMINGS[ID.ROCK_GAZELLE_KICK]!.castTimeMs,
     quicknessCastTimeMs: RANGER_PET_SKILL_TIMINGS[ID.ROCK_GAZELLE_KICK]!.quicknessCastTimeMs,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1.55,
-        hits: 5,
-        atMs: 0,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      },
+      { type: 'strike', coefficient: 1.55, hits: 5, atMs: 0, source: 'ranger-pet', actorType: ACTOR.SUMMON },
       {
         type: 'condition',
         condition: CONDITION.VULNERABILITY,
@@ -73,20 +59,9 @@ export const RANGER_CORE_ROCK_GAZELLE_PET_SKILL_MECHANICS: Readonly<Record<numbe
         coefficient: 1.1,
         source: 'ranger-pet',
         actorType: ACTOR.SUMMON,
-        comboFinishers: [
-          {
-            ownerId: 'ranger',
-            ownerActorType: ACTOR.SUMMON,
-            finisherType: COMBO_FINISHER.LEAP
-          }
-        ]
+        comboFinishers: [{ ownerId: 'ranger', ownerActorType: ACTOR.SUMMON, finisherType: COMBO_FINISHER.LEAP }]
       },
-      {
-        type: 'control',
-        controlKind: CONTROL.DAZE,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      }
+      { type: 'control', controlKind: CONTROL.DAZE, source: 'ranger-pet', actorType: ACTOR.SUMMON }
     ]
   }),
   [ID.HEAD_TOSS]: definePetSkill({
@@ -97,14 +72,6 @@ export const RANGER_CORE_ROCK_GAZELLE_PET_SKILL_MECHANICS: Readonly<Record<numbe
 
     cooldown: 20,
     quicknessCastTimeMs: 500,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 1.11,
-        hits: 1,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 1.11, hits: 1, source: 'ranger-pet', actorType: ACTOR.SUMMON }]
   })
 };

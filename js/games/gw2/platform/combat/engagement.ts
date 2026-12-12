@@ -17,11 +17,7 @@ export function createCombatEngagement(
     authoredMarkers = 0,
     inheritedStartTime,
     onBoundaryDiscovered
-  }: {
-    authoredMarkers?: number;
-    inheritedStartTime?: number;
-    onBoundaryDiscovered?: (at: number) => void;
-  } = {},
+  }: { authoredMarkers?: number; inheritedStartTime?: number; onBoundaryDiscovered?: (at: number) => void } = {},
   now: () => number = () => 0
 ) {
   if (authoredMarkers > 1 || (authoredMarkers > 0 && inheritedStartTime != null))

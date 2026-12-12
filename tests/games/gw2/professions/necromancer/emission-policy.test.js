@@ -64,10 +64,7 @@ test('Harbinger cast policy preserves per-effect ownership and independent trait
 // Eligibility must be sampled for each emission so summoned and removed companions occupy the correct party slots.
 test('Ritualist party policy uses live companion eligibility and preserves the triggering cast', () => {
   const runtime = {
-    profession: {
-      core: { activeMinions: {} },
-      specialization: { kind: 'Ritualist', state: { activeSpirits: {} } }
-    }
+    profession: { core: { activeMinions: {} }, specialization: { kind: 'Ritualist', state: { activeSpirits: {} } } }
   };
   const skill = { id: 'test.preservation', name: 'Preservation', icon: 'spirit-icon' };
   const cast = { id: 'cast:preservation', skill, effectiveEnd: 0, command: { offTarget: true } };

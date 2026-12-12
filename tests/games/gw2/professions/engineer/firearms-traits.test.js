@@ -153,9 +153,7 @@ test('Firearms respects selected profile effect removal and Serrated proc quanti
     balanceProfiles: Object.fromEntries(
       [TRAIT.SERRATED_STEEL, TRAIT.INCENDIARY_POWDER].map((id) => [
         id,
-        {
-          removeEffects: [{ type: 'condition', all: true }]
-        }
+        { removeEffects: [{ type: 'condition', all: true }] }
       ])
     )
   });

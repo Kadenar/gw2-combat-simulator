@@ -108,12 +108,7 @@ export const blastZone = defineTrait<EngineerSkill>({
         eventType: 'marker',
         event: {},
         comboFinishers: [
-          {
-            ownerId: 'engineer',
-            finisherType: COMBO_FINISHER.BLAST,
-            chance: 1,
-            attemptGroup: 'blast-zone'
-          }
+          { ownerId: 'engineer', finisherType: COMBO_FINISHER.BLAST, chance: 1, attemptGroup: 'blast-zone' }
         ]
       }
     ]

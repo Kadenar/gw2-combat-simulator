@@ -132,11 +132,7 @@ export const REVENANT_LEGENDS: readonly RevenantLegend[] = Object.freeze(
       ]
     }
   ].map((entry) =>
-    Object.freeze({
-      ...entry,
-      compactName: compactLegendName(entry.name),
-      skillIds: Object.freeze(entry.skillIds)
-    })
+    Object.freeze({ ...entry, compactName: compactLegendName(entry.name), skillIds: Object.freeze(entry.skillIds) })
   )
 );
 

@@ -30,36 +30,15 @@
   "utility": "Superior Sharpening Stone",
   "jadeBotCore": true,
   "infusions": [
-    {
-      "stat": "Power",
-      "count": 18
-    },
-    {
-      "stat": "Precision",
-      "count": 0
-    }
+    { "stat": "Power", "count": 18 },
+    { "stat": "Precision", "count": 0 }
   ],
   "specializations": [
-    {
-      "name": "Skirmishing",
-      "traits": "1-2-3"
-    },
-    {
-      "name": "Beastmastery",
-      "traits": "3-3-3"
-    },
-    {
-      "name": "Soulbeast",
-      "traits": "2-2-3"
-    }
+    { "name": "Skirmishing", "traits": "1-2-3" },
+    { "name": "Beastmastery", "traits": "3-3-3" },
+    { "name": "Soulbeast", "traits": "2-2-3" }
   ],
-  "selectedSkillIds": {
-    "Heal": 31914,
-    "Utility1": 12633,
-    "Utility2": 12492,
-    "Utility3": 12491,
-    "Elite": 12516
-  },
+  "selectedSkillIds": { "Heal": 31914, "Utility1": 12633, "Utility2": 12492, "Utility3": 12491, "Elite": 12516 },
   "selectedPet": "Tiger",
   "selectedPet2": "Lynx",
   "selectedHammerSkillIds": [63335, 69262, 63131, 63208],
@@ -69,11 +48,7 @@
     "simulationSeed": 1,
     "criticalDamageMode": "rolled",
     "permanentComboField": "none",
-    "fractal": {
-      "enabled": false,
-      "agonyResistance": 150,
-      "augmentation": "none"
-    },
+    "fractal": { "enabled": false, "agonyResistance": 150, "augmentation": "none" },
     "might": 25,
     "fury": true,
     "quickness": true,
@@ -106,11 +81,5 @@
   "initialAstralForce": 100,
   "initialArrows": 8,
   "initialThornsStacks": 0,
-  "transitionDelays": {
-    "weaponSwapMs": 0,
-    "forgeEntryMs": 0,
-    "forgeExitMs": 0,
-    "shroudEntryMs": 0,
-    "shroudExitMs": 0
-  }
+  "transitionDelays": { "weaponSwapMs": 0, "forgeEntryMs": 0, "forgeExitMs": 0, "shroudEntryMs": 0, "shroudExitMs": 0 }
 }

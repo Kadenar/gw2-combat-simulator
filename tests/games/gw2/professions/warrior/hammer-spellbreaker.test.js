@@ -16,12 +16,7 @@ const baseConfig = Object.freeze({
     expertise: 0,
     vitality: 1000
   }),
-  target: {
-    armor: 2597,
-    health: 4_000_000,
-    defiant: false,
-    conditions: {}
-  },
+  target: { armor: 2597, health: 4_000_000, defiant: false, conditions: {} },
   boons: { quickness: true }
 });
 
@@ -42,10 +37,9 @@ test('hammer skills expose their combo finishers', () => {
 
 test('Backbreaker resets Fierce Blow and hammer control triggers Defense traits', () => {
   const fierceStrike = (defiant) =>
-    simulate('Core', ['Fierce Blow'], {
-      primaryWeapon: 'Hammer',
-      target: { defiant }
-    }).resolvedEvents.find((event) => event.type === 'damage');
+    simulate('Core', ['Fierce Blow'], { primaryWeapon: 'Hammer', target: { defiant } }).resolvedEvents.find(
+      (event) => event.type === 'damage'
+    );
 
   const ordinary = fierceStrike(false);
   const defiant = fierceStrike(true);
@@ -77,9 +71,7 @@ test('Backbreaker resets Fierce Blow and hammer control triggers Defense traits'
 });
 
 test("Spellbreaker only gains Attacker's Insight from control and lightning leap combos", () => {
-  const insightConfig = {
-    selectedTraitIds: [TRAIT.ATTACKERS_INSIGHT]
-  };
+  const insightConfig = { selectedTraitIds: [TRAIT.ATTACKERS_INSIGHT] };
   const insightStacks = (result) => result.planningState.profession[STATE.ATTACKER_INSIGHT_EXPIRIES].length;
 
   const breaching = simulate('Spellbreaker', [69297], {
@@ -114,25 +106,16 @@ test("Spellbreaker only gains Attacker's Insight from control and lightning leap
   const boonlessWinds = simulate(
     'Spellbreaker',
     [ID.WINDS_OF_DISENCHANTMENT],
-    {
-      ...insightConfig,
-      target: {}
-    },
+    { ...insightConfig, target: {} },
     observationTail(5000)
   );
   assert.equal(insightStacks(boonlessWinds), 0);
 
-  const breakEnchantments = simulate('Spellbreaker', [ID.BREAK_ENCHANTMENTS], {
-    ...insightConfig,
-    target: {}
-  });
+  const breakEnchantments = simulate('Spellbreaker', [ID.BREAK_ENCHANTMENTS], { ...insightConfig, target: {} });
 
   assert.equal(insightStacks(breakEnchantments), 0);
 
-  const bullsCharge = simulate('Spellbreaker', [ID.BULLS_CHARGE], {
-    ...insightConfig,
-    target: { defiant: true }
-  });
+  const bullsCharge = simulate('Spellbreaker', [ID.BULLS_CHARGE], { ...insightConfig, target: { defiant: true } });
 
   assert.equal(insightStacks(bullsCharge), 1);
 
@@ -178,9 +161,7 @@ test('"To the Limit!" restores endurance, grants flow, and triggers Thick Skin',
 
   assert.deepEqual({ boon: protection.kind, duration: protection.duration }, { boon: 'protection', duration: 3 });
 
-  const bladesworn = simulate('Bladesworn', ['"To the Limit!"'], {
-    initialResource: 0
-  });
+  const bladesworn = simulate('Bladesworn', ['"To the Limit!"'], { initialResource: 0 });
 
   assert.ok(bladesworn.planningState.profession[STATE.FLOW].value >= 30);
 });

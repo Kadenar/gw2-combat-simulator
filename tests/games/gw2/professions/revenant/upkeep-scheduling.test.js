@@ -158,10 +158,7 @@ test('only actual Core pulse producers emit Core upkeep pulses', () => {
     const result = simulate(
       specialization,
       [revenantProfession.catalog.skills.find((skill) => skill.name === name).id, wait(3000)],
-      {
-        selectedLegends: [legend, LEGEND.CENTAUR],
-        startingLegend: legend
-      }
+      { selectedLegends: [legend, LEGEND.CENTAUR], startingLegend: legend }
     );
     assert.deepEqual(result.warnings, []);
     const damage = result.events.filter((event) => event.type === 'damage');
@@ -380,9 +377,7 @@ test('background affinity does not extend an occurrence but still accrues in com
   assert.equal(preview.runtime.time, preview.runtime.rotationEndTime);
   assert.equal(preview.runtime.profession.core.activeUpkeeps.length, 1);
 
-  const combat = runRevenant(['Protective Solace', wait(3100)], config, {
-    catalog: () => profession.catalog
-  });
+  const combat = runRevenant(['Protective Solace', wait(3100)], config, { catalog: () => profession.catalog });
   assert.deepEqual(combat.warnings, []);
   assert.ok(affinity(combat) > preview.runtime.profession.specialization.state.affinity.value);
 });

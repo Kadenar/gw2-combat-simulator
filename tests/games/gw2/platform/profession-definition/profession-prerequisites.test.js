@@ -44,10 +44,7 @@ test('shared build eligibility follows module labels for weapons, slot skills, a
   assert.equal(isBuildSkillAvailable({ type: 'Weapon', rotationInputExcluded: true }, context), false);
 });
 
-const queryProfession = defineProfession({
-  id: 'query-fixture',
-  name: 'Query Fixture'
-});
+const queryProfession = defineProfession({ id: 'query-fixture', name: 'Query Fixture' });
 
 /** Builds self and companion recipient facts for the low-level query fixtures. */
 function resolvedAudience({ includesSelf = true, companionIds = [] } = {}) {
@@ -83,14 +80,7 @@ test('profession composition validates the completed palette override', () => {
 test('target-condition queries combine assumptions and chronological runtime state', () => {
   const query = createGw2CombatQuery({
     profession: queryProfession,
-    config: {
-      target: {
-        conditions: {
-          Crippled: true,
-          Vulnerability: 2
-        }
-      }
-    }
+    config: { target: { conditions: { Crippled: true, Vulnerability: 2 } } }
   });
   const runtime = {
     conditionState: new Map([
@@ -103,18 +93,8 @@ test('target-condition queries combine assumptions and chronological runtime sta
           ]
         }
       ],
-      [
-        'Chilled',
-        {
-          stacks: [{ at: 0.5, naturalExpiresAt: 1.5, stacks: 1 }]
-        }
-      ],
-      [
-        'Vulnerability',
-        {
-          stacks: [{ at: 0, naturalExpiresAt: 2, stacks: 3 }]
-        }
-      ]
+      ['Chilled', { stacks: [{ at: 0.5, naturalExpiresAt: 1.5, stacks: 1 }] }],
+      ['Vulnerability', { stacks: [{ at: 0, naturalExpiresAt: 2, stacks: 3 }] }]
     ]),
     liveEffects: createTestLiveEffects()
   };
@@ -163,10 +143,7 @@ test('combat queries honor canonical caps on combined permanent and live target 
 });
 
 test('combat lookups normalize once per query without stale cross-query state', () => {
-  const config = {
-    selectedTraitIds: [123],
-    target: { conditions: { poisoned: 1 } }
-  };
+  const config = { selectedTraitIds: [123], target: { conditions: { poisoned: 1 } } };
   const traits = normalizeSelectedTraitIds(config.selectedTraitIds);
 
   assert.equal(hasTrait({ config, traits }, 123), true);
@@ -185,16 +162,11 @@ test('combat lookups normalize once per query without stale cross-query state', 
 });
 
 test('same-time target-condition visibility follows runtime insertion order', () => {
-  const query = createGw2CombatQuery({
-    profession: queryProfession,
-    config: { target: { conditions: {} } }
-  });
+  const query = createGw2CombatQuery({ profession: queryProfession, config: { target: { conditions: {} } } });
   const runtime = { conditionState: new Map(), liveEffects: createTestLiveEffects() };
 
   assert.equal(query.targetHasCondition('Weakness', 1, runtime), false);
-  runtime.conditionState.set('Weakness', {
-    stacks: [{ at: 1, naturalExpiresAt: 3, stacks: 1 }]
-  });
+  runtime.conditionState.set('Weakness', { stacks: [{ at: 1, naturalExpiresAt: 3, stacks: 1 }] });
   assert.equal(query.targetHasCondition('Weakness', 1, runtime), true);
   assert.equal(query.targetHasCondition('Weakness', 3, runtime), false);
 });
@@ -307,20 +279,11 @@ test('effective boon and Vulnerability queries use their canonical runtime state
   ];
   const query = createGw2CombatQuery({
     profession: queryProfession,
-    config: {
-      boons: { might: 2, fury: false },
-      target: { conditions: { Vulnerability: 1, Slow: true } }
-    },
+    config: { boons: { might: 2, fury: false }, target: { conditions: { Vulnerability: 1, Slow: true } } },
     events
   });
   const runtime = { liveEffects: createTestLiveEffects(), conditionState: new Map() };
-  const event = {
-    type: 'damage',
-    at: 1,
-    source: 'Player',
-    sourceId: 'hit',
-    actorType: 'player'
-  };
+  const event = { type: 'damage', at: 1, source: 'Player', sourceId: 'hit', actorType: 'player' };
 
   assert.equal(query.mightStacksAt(1, runtime, event), 2);
   assert.equal(query.furyActiveAt(1, runtime, event), false);
@@ -336,9 +299,7 @@ test('effective boon and Vulnerability queries use their canonical runtime state
   [{ at: 1, expiresAt: 6, stacks: 1, resolvedAudience: resolvedAudience() }].forEach((application) =>
     grantTestEffect(runtime.liveEffects, { ...application, kind: 'fury' })
   );
-  runtime.conditionState.set('Vulnerability', {
-    stacks: [{ at: 1, naturalExpiresAt: 6, stacks: 3 }]
-  });
+  runtime.conditionState.set('Vulnerability', { stacks: [{ at: 1, naturalExpiresAt: 6, stacks: 3 }] });
 
   assert.equal(query.mightStacksAt(1, runtime, event), 7);
   assert.equal(query.furyActiveAt(1, runtime, event), true);
@@ -348,10 +309,7 @@ test('effective boon and Vulnerability queries use their canonical runtime state
 test('capped permanent Might skips history while uncapped and isolated summon queries stay dynamic', () => {
   // Saturated player assumptions bypass history; lower assumptions and each summon still observe their own grants.
   for (const configured of [0, 20, 25, 40]) {
-    const query = createGw2CombatQuery({
-      profession: queryProfession,
-      config: { boons: { might: configured } }
-    });
+    const query = createGw2CombatQuery({ profession: queryProfession, config: { boons: { might: configured } } });
     const boons = new Map([
       [
         'might',
@@ -460,14 +418,8 @@ test('player boon sharing can exclude non-mech summons', () => {
     ])
   };
   const config = {
-    attributeInputs: baseAttributeInputs({
-      power: 1000,
-      precision: 1000
-    }),
-    boons: {
-      might: 5,
-      fury: false
-    }
+    attributeInputs: baseAttributeInputs({ power: 1000, precision: 1000 }),
+    boons: { might: 5, fury: false }
   };
   const damageEvent = {
     type: 'damage',
@@ -477,22 +429,14 @@ test('player boon sharing can exclude non-mech summons', () => {
     actorType: 'player',
     coefficient: 1
   };
-  const summonEvent = {
-    ...damageEvent,
-    source: 'Minion',
-    actorType: 'summon'
-  };
+  const summonEvent = { ...damageEvent, source: 'Minion', actorType: 'summon' };
   const mechEvent = {
     ...summonEvent,
     source: 'engineer',
     metadata: { engineerMech: true },
     summonInheritsAttributes: true
   };
-  const phantasmEvent = {
-    ...summonEvent,
-    summonKind: 'phantasm',
-    source: 'Phantasm'
-  };
+  const phantasmEvent = { ...summonEvent, summonKind: 'phantasm', source: 'Phantasm' };
   const spiritSkillEvent = {
     ...summonEvent,
     source: 'Spirit',
@@ -500,25 +444,15 @@ test('player boon sharing can exclude non-mech summons', () => {
     summonKind: 'spirit',
     spiritAttackType: 'initial'
   };
-  const spiritAutoattackEvent = {
-    ...spiritSkillEvent,
-    actorType: 'summon',
-    spiritAttackType: 'autoattack'
-  };
+  const spiritAutoattackEvent = { ...spiritSkillEvent, actorType: 'summon', spiritAttackType: 'autoattack' };
   const shared = createGw2CombatQuery({
     profession: queryProfession,
-    config: {
-      ...config,
-      sharePlayerBoonsWithSummons: true
-    },
+    config: { ...config, sharePlayerBoonsWithSummons: true },
     events
   });
   const isolated = createGw2CombatQuery({
     profession: queryProfession,
-    config: {
-      ...config,
-      sharePlayerBoonsWithSummons: false
-    },
+    config: { ...config, sharePlayerBoonsWithSummons: false },
     events
   });
 
@@ -619,17 +553,7 @@ test('summon-targeted trait boons bypass disabled player boon sharing independen
   );
   assert.equal(query.critical(summonEvent, 1).chance, 0.3);
   assert.equal(query.critical(summonEvent, 5).chance, 0.05);
-  assert.equal(
-    query.critical(
-      {
-        ...summonEvent,
-        source: 'Player',
-        actorType: 'player'
-      },
-      5
-    ).chance,
-    0.3
-  );
+  assert.equal(query.critical({ ...summonEvent, source: 'Player', actorType: 'player' }, 5).chance, 0.3);
 
   const runtime = { liveEffects: createTestLiveEffects() };
 
@@ -720,12 +644,7 @@ test('profession event-log hooks present, hide, and diagnose custom events', () 
         if (event.type === 'engineer.state') return null;
 
         if (event.type === 'engineer.kit-equipped') {
-          return {
-            type: 'trigger',
-            description: `KIT EQUIPPED ${event.kitName}`,
-            className: 'trigger',
-            order: 20
-          };
+          return { type: 'trigger', description: `KIT EQUIPPED ${event.kitName}`, className: 'trigger', order: 20 };
         }
 
         return undefined;
@@ -761,12 +680,7 @@ test('Engineer contracts present state and suppress known packet events', () => 
   const engineerRows = simulationEventLogRows(
     {
       events: [
-        {
-          type: 'engineer.heat',
-          at: 1,
-          reason: 'enter-forge',
-          heat: 25
-        },
+        { type: 'engineer.heat', at: 1, reason: 'enter-forge', heat: 25 },
         { type: 'engineer.lightning-rod-pulse', at: 1.1 },
         { type: 'engineer.conduit-surge', at: 1.2 },
         { type: 'engineer.electric-artillery', at: 1.3 }
@@ -789,11 +703,7 @@ test('Engineer contracts present state and suppress known packet events', () => 
 
   try {
     const [unknown] = simulationEventLogRows(
-      {
-        events: [{ type: 'engineer.unhandled', at: 3 }],
-        resolvedEvents: [],
-        planningState: { profession: {} }
-      },
+      { events: [{ type: 'engineer.unhandled', at: 3 }], resolvedEvents: [], planningState: { profession: {} } },
       null,
       { profession: withPatchPreview(engineerProfession), catalog: engineerProfession.catalog }
     );
@@ -850,11 +760,7 @@ test('Guardian weapon-bar transitions and canonical Necromancer conditions have 
       { profession: withPatchPreview(necromancerProfession), catalog: necromancerProfession.catalog }
     );
     const ritualistRows = simulationEventLogRows(
-      {
-        events: [{ type: 'necromancer.painful-bond', at: 2 }],
-        resolvedEvents: [],
-        planningState: { profession: {} }
-      },
+      { events: [{ type: 'necromancer.painful-bond', at: 2 }], resolvedEvents: [], planningState: { profession: {} } },
       { specializations: [{ name: 'Ritualist', traits: '' }] },
       { profession: withPatchPreview(necromancerProfession), catalog: necromancerProfession.catalog }
     );
@@ -881,42 +787,23 @@ test('fixed slot loadouts normalize, validate, render, and gate alternate bars',
     entries: [
       { id: 'jalis', name: 'Jalis', skillIds: [1, 2, 3, 4, 5] },
       { id: 'mallyx', name: 'Mallyx', skillIds: [6, 7, 8, 9, 10] },
-      {
-        id: 'glint',
-        name: 'Glint',
-        specialization: 'Herald',
-        skillIds: [11, 12, 13, 14, 15]
-      }
+      { id: 'glint', name: 'Glint', specialization: 'Herald', skillIds: [11, 12, 13, 14, 15] }
     ],
     defaults: ['jalis', 'mallyx']
   });
   const normalized = loadout.normalizeBuild(
-    {
-      selectedLegends: ['jalis', 'jalis'],
-      startingLegend: 'missing'
-    },
+    { selectedLegends: ['jalis', 'jalis'], startingLegend: 'missing' },
     { specialization: 'Core' }
   );
 
-  assert.deepEqual(normalized, {
-    selectedLegends: ['jalis', 'mallyx'],
-    startingLegend: 'jalis'
-  });
+  assert.deepEqual(normalized, { selectedLegends: ['jalis', 'mallyx'], startingLegend: 'jalis' });
   assert.deepEqual(loadout.validateBuild(normalized, { specialization: 'Core' }), []);
   assert.ok(
-    loadout.validateBuild(
-      {
-        selectedLegends: ['jalis', 'glint'],
-        startingLegend: 'glint'
-      },
-      { specialization: 'Core' }
-    ).length > 0
+    loadout.validateBuild({ selectedLegends: ['jalis', 'glint'], startingLegend: 'glint' }, { specialization: 'Core' })
+      .length > 0
   );
 
-  const build = {
-    selectedLegends: ['jalis', 'mallyx'],
-    startingLegend: 'jalis'
-  };
+  const build = { selectedLegends: ['jalis', 'mallyx'], startingLegend: 'jalis' };
   let view = loadout.view({ build, specialization: 'Core' });
 
   assert.deepEqual(view.activeBar.skillIds, [1, 2, 3, 4, 5]);
@@ -928,10 +815,7 @@ test('fixed slot loadouts normalize, validate, render, and gate alternate bars',
   assert.equal(loadout.view(projected).activeBar.id, 'mallyx');
   assert.equal(build.startingLegend, 'jalis');
   assert.equal(loadout.view({ ...projected, professionState: null }).activeBar.id, 'jalis');
-  loadout.updateBuild(build, 'startingLegend', 'mallyx', {
-    build,
-    specialization: 'Core'
-  });
+  loadout.updateBuild(build, 'startingLegend', 'mallyx', { build, specialization: 'Core' });
   view = loadout.view({ build, specialization: 'Core' });
   assert.equal(view.activeBar.id, 'mallyx');
   assert.equal(loadout.paletteGroups({ build, specialization: 'Core' }).length, 2);
@@ -964,13 +848,7 @@ test('weapon-set matching supports exact dual-wield and empty-offhand bars', () 
       ]
     },
     {
-      skill: {
-        type: 'Weapon',
-        weapon: 'Dagger',
-        slot: 'Weapon_3',
-        requiredMainHand: 'Dagger',
-        requiredOffHand: false
-      },
+      skill: { type: 'Weapon', weapon: 'Dagger', slot: 'Weapon_3', requiredMainHand: 'Dagger', requiredOffHand: false },
       valid: [['Dagger', '']],
       invalid: [
         ['Dagger', 'Pistol'],
@@ -983,10 +861,7 @@ test('weapon-set matching supports exact dual-wield and empty-offhand bars', () 
       invalid: [['Dagger', 'Pistol']]
     },
     {
-      skill: {
-        type: 'Profession',
-        requiredMainHand: 'Dagger'
-      },
+      skill: { type: 'Profession', requiredMainHand: 'Dagger' },
       valid: [['Dagger', 'Mace']],
       invalid: [['Sword', 'Axe']]
     }
@@ -1010,30 +885,16 @@ test('weapon-set matching supports exact dual-wield and empty-offhand bars', () 
 
   assert.equal(
     isGw2WeaponSkillEquipped(
-      {
-        config: { primaryWeapon: 'Dagger', secondaryWeapon: 'Pistol' },
-        weaponSet: 1
-      },
-      {
-        type: 'Weapon',
-        weapon: 'Dagger',
-        combo: 'Dagger/Pistol'
-      },
+      { config: { primaryWeapon: 'Dagger', secondaryWeapon: 'Pistol' }, weaponSet: 1 },
+      { type: 'Weapon', weapon: 'Dagger', combo: 'Dagger/Pistol' },
       exactMatcher
     ),
     true
   );
   assert.equal(
     isGw2WeaponSkillEquipped(
-      {
-        config: { primaryWeapon: 'Dagger', secondaryWeapon: '' },
-        weaponSet: 1
-      },
-      {
-        type: 'Weapon',
-        weapon: 'Dagger',
-        combo: 'Dagger/Pistol'
-      },
+      { config: { primaryWeapon: 'Dagger', secondaryWeapon: '' }, weaponSet: 1 },
+      { type: 'Weapon', weapon: 'Dagger', combo: 'Dagger/Pistol' },
       exactMatcher
     ),
     false
@@ -1065,18 +926,7 @@ test('profession assumption controls normalize and validate deterministic inputs
     controls
   );
 
-  assert.deepEqual(assumptions, {
-    targetDefiant: false,
-    stolenSkillChoice: 'golem'
-  });
+  assert.deepEqual(assumptions, { targetDefiant: false, stolenSkillChoice: 'golem' });
   assert.deepEqual(validateProfessionAssumptions(assumptions, controls), []);
-  assert.ok(
-    validateProfessionAssumptions(
-      {
-        ...assumptions,
-        stolenSkillChoice: 'missing'
-      },
-      controls
-    ).length >= 1
-  );
+  assert.ok(validateProfessionAssumptions({ ...assumptions, stolenSkillChoice: 'missing' }, controls).length >= 1);
 });

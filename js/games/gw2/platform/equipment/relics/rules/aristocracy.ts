@@ -29,11 +29,7 @@ interface AristocracyState extends Gw2RelicState {
 }
 
 function createAristocracyState(): AristocracyState {
-  return {
-    readyAt: 0,
-    batch: createBatch(0, 0),
-    activations: []
-  };
+  return { readyAt: 0, batch: createBatch(0, 0), activations: [] };
 }
 
 /**
@@ -69,11 +65,7 @@ function applyAristocracyTrigger(state: AristocracyState, event: SimulationEvent
   }).batch;
   state.readyAt = event.at + ARISTOCRACY_INTERNAL_COOLDOWN;
   // Historical duration queries need stack windows, without retaining their triggering events.
-  const activation = {
-    at: event.at,
-    expiresAt: state.batch.expiresAt,
-    stacks: state.batch.count
-  };
+  const activation = { at: event.at, expiresAt: state.batch.expiresAt, stacks: state.batch.count };
   state.activations.push(activation);
   return activation;
 }

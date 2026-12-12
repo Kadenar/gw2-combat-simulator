@@ -26,13 +26,7 @@ export function scheduleChaosStormPoison(context: MesmerRuntime, cast: RuntimeCa
     ...mesmerCastDelivery(cast, skill, Infinity),
     kind: 'profile',
     profile: skill,
-    effects: [
-      {
-        ...effect,
-        name: undefined,
-        ticks
-      }
-    ],
+    effects: [{ ...effect, name: undefined, ticks }],
     at: castStart,
     fullEnd: castEnd,
     attribution: {

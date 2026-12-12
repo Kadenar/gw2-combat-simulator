@@ -109,9 +109,7 @@ function antiquaryStateSnapshot(
   }
 
   // Guitar grants remain spendable through their own deadline, including when the next expiry reads 0.0s.
-  const guitarCharges = activeBatches(state[STATE.BONUS_STEALTH_ATTACK_CHARGES] || [], at, {
-    order: 'insertion'
-  });
+  const guitarCharges = activeBatches(state[STATE.BONUS_STEALTH_ATTACK_CHARGES] || [], at, { order: 'insertion' });
 
   if (guitarCharges.length) {
     const count = guitarCharges.reduce((sum, grant) => sum + grant.count, 0);
@@ -124,9 +122,7 @@ function antiquaryStateSnapshot(
     });
   }
 
-  const chakRefunds = activeBatches(state[STATE.CHAK_INITIATIVE_REFUNDS] || [], at, {
-    order: 'earliest-expiry'
-  });
+  const chakRefunds = activeBatches(state[STATE.CHAK_INITIATIVE_REFUNDS] || [], at, { order: 'earliest-expiry' });
   for (const [id, label, grant] of [
     ['antiquary-mistburn-mortar', 'Mistburn Mortar', state[STATE.MISTBURN]],
     [

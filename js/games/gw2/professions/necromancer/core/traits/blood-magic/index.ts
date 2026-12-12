@@ -419,9 +419,7 @@ function addTasteForBloodApplication(
     at: gw2Time(event.at),
     ...(cause === undefined ? {} : { cause })
   };
-  grants[recipient] = appendBatch(grants[recipient] ?? [], application, event.at, {
-    order: 'insertion'
-  });
+  grants[recipient] = appendBatch(grants[recipient] ?? [], application, event.at, { order: 'insertion' });
 }
 
 // Trait-derived Taste for Blood packets and proc markers keep Overflowing
@@ -444,13 +442,7 @@ function consumeTasteForBlood(
   // Application time remains owner metadata: future grants cannot pay for an earlier hit.
   const grants = professionCoreState(context.profession).tasteForBloodGrants[recipient] ?? [];
 
-  if (
-    !effect ||
-    !consumeBatchFromList(grants, event.at, {
-      eligible: (grant) => grant.at <= event.at
-    })
-  )
-    return false;
+  if (!effect || !consumeBatchFromList(grants, event.at, { eligible: (grant) => grant.at <= event.at })) return false;
 
   // Taste for Blood is a power-only life siphon, so armor and weapon strength
   // must not enter its flat base plus Power damage formula.

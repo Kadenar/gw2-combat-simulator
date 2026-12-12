@@ -21,13 +21,7 @@ export const SCRAPPER_SKILL_MECHANICS: Readonly<Record<string, SkillDefinition<E
     mechanicSlot: 1,
     castTimeMs: 360,
     comboFields: [
-      {
-        ownerId: 'engineer',
-        fieldType: COMBO_FIELD.WATER,
-        duration: 2,
-        startAnchor: 'castEnd',
-        inclusiveExpiry: true
-      }
+      { ownerId: 'engineer', fieldType: COMBO_FIELD.WATER, duration: 2, startAnchor: 'castEnd', inclusiveExpiry: true }
     ],
     effects: [
       {
@@ -78,13 +72,7 @@ export const SCRAPPER_SKILL_MECHANICS: Readonly<Record<string, SkillDefinition<E
     cooldown: 20,
     castTimeMs: 360,
     comboFields: [
-      {
-        ownerId: 'engineer',
-        fieldType: COMBO_FIELD.WATER,
-        duration: 5,
-        startAnchor: 'castEnd',
-        inclusiveExpiry: true
-      }
+      { ownerId: 'engineer', fieldType: COMBO_FIELD.WATER, duration: 5, startAnchor: 'castEnd', inclusiveExpiry: true }
     ],
     effects: []
   },
@@ -135,11 +123,7 @@ export const SCRAPPER_SKILL_MECHANICS: Readonly<Record<string, SkillDefinition<E
         name: 'Blast Gyro',
         actorType: ACTOR.EFFECT
       },
-      {
-        type: 'control',
-        actorType: ACTOR.EFFECT,
-        controlKind: CONTROL.STUN
-      },
+      { type: 'control', actorType: ACTOR.EFFECT, controlKind: CONTROL.STUN },
       {
         type: 'boon',
         audience: { recipients: RECIPIENT.PARTY, maximumRecipients: 5 },
@@ -169,13 +153,7 @@ export const SCRAPPER_SKILL_MECHANICS: Readonly<Record<string, SkillDefinition<E
       }
     ],
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1,
-        hits: 1,
-        name: 'Function Gyro (tool belt skill)',
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'strike', coefficient: 1, hits: 1, name: 'Function Gyro (tool belt skill)', actorType: ACTOR.PLAYER }
     ]
   }
 };

@@ -28,11 +28,7 @@ import { defineTestProfession } from '#tests/helpers/profession.js';
 const catalog = createCanonicalCatalog();
 
 function context(overrides = {}) {
-  return {
-    time: 5,
-    config: {},
-    ...overrides
-  };
+  return { time: 5, config: {}, ...overrides };
 }
 
 // A sampled zero must bypass a fresh lookup without changing the independent Vulnerability reporting query.
@@ -277,9 +273,7 @@ test('Force and Bursting neither boost nor dilute independent companion damage',
   });
   const query = createGw2CombatQuery({
     profession,
-    config: {
-      sigilSets: [{ strikeAdd: 0.05, conditionAdd: 0.05 }, {}]
-    }
+    config: { sigilSets: [{ strikeAdd: 0.05, conditionAdd: 0.05 }, {}] }
   });
   for (const summonUsesEquipmentModifiers of [true, false]) {
     const companion = {
@@ -323,9 +317,7 @@ test('Force and Bursting neither boost nor dilute independent companion damage',
 test('Malice and condition-specific duration sigils do not extend independent companion conditions', () => {
   const query = createGw2CombatQuery({
     profession: defineTestProfession({ id: 'companion-duration-test', name: 'Companion duration test', catalog }),
-    config: {
-      sigilSets: [{ conditionDurationBonus: 10, conditionDurationBonuses: { Bleeding: 20 } }, {}]
-    }
+    config: { sigilSets: [{ conditionDurationBonus: 10, conditionDurationBonuses: { Bleeding: 20 } }, {}] }
   });
   const stats = { expertise: 375 };
   for (const summonUsesEquipmentModifiers of [undefined, true, false]) {
@@ -350,13 +342,7 @@ test('Malice and condition-specific duration sigils do not extend independent co
 
 test('boon-dependent damage sees same-time buffs only after their live application', () => {
   const hit = { type: 'strike', at: 5 };
-  const buff = {
-    type: 'buff',
-    kind: 'fury',
-    at: 5,
-    duration: 5,
-    resolvedAudience: { includesSelf: true }
-  };
+  const buff = { type: 'buff', kind: 'fury', at: 5, duration: 5, resolvedAudience: { includesSelf: true } };
   const query = createGw2CombatQuery({
     profession: defineTestProfession({
       id: 'test',
@@ -425,9 +411,7 @@ test('skill lookup shares event, application, and explicit context identity prec
     { id: 3, name: 'Context' },
     { id: 'generated', name: 'Generated' }
   ];
-  const catalog = {
-    skillsById: new Map(skills.map((skill) => [skill.id, skill]))
-  };
+  const catalog = { skillsById: new Map(skills.map((skill) => [skill.id, skill])) };
   assert.equal(skillForEvent(catalog, { skillId: 1, application: { skillId: 2 } }, 3), skills[0]);
   assert.equal(skillForEvent(catalog, { application: { skillId: 2 } }, 3), skills[1]);
   assert.equal(skillForEvent(catalog, {}, 3), skills[2]);
@@ -577,9 +561,7 @@ test('target condition and vulnerability queries use canonical combat-query fact
 test('target condition activity prefers the query adapter and falls back to canonical target state', () => {
   const configured = context({ config: { target: { conditions: { Burning: true } } } });
   const runtime = context({
-    runtime: {
-      conditionState: new Map([['Weakness', { stacks: [{ at: 0, naturalExpiresAt: 10, stacks: 1 }] }]])
-    }
+    runtime: { conditionState: new Map([['Weakness', { stacks: [{ at: 0, naturalExpiresAt: 10, stacks: 1 }] }]]) }
   });
 
   assert.equal(targetConditionActive(configured, 'Burning'), true);

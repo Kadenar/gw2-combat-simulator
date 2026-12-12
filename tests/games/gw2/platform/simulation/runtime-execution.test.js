@@ -280,12 +280,7 @@ function fixture({ skill = {}, hooks = {} } = {}) {
 }
 
 function combat(profession, options = {}) {
-  return simulateGw2({
-    profession,
-    config,
-    rotation: [{ type: 'cast', skillId }],
-    ...options
-  });
+  return simulateGw2({ profession, config, rotation: [{ type: 'cast', skillId }], ...options });
 }
 
 test('isolated casts preserve resources at acceptance and commit while combat pays at the declared phase', () => {

@@ -8,11 +8,7 @@ import { createCanonicalCatalog } from '#gw2/platform/skills/catalog.js';
 const procContext: ProcRegistryContext = {
   time: 1,
   helpers: { balanceProfilesById: new Map() },
-  query: {
-    timeline: {
-      rechargeIntervals: (_skill, start, end) => [{ start, end, rate: 1 }]
-    }
-  }
+  query: { timeline: { rechargeIntervals: (_skill, start, end) => [{ start, end, rate: 1 }] } }
 };
 createProcRegistry(() => procContext).claimCooldown('trait', 1, 2);
 

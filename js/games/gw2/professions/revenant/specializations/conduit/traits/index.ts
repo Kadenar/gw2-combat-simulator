@@ -95,13 +95,7 @@ const enhancedEmbodiment = defineTrait({
   balance: {
     rechargeMultiplier: 0.6,
     effects: [
-      {
-        name: 'cosmic-wisdom-extension',
-        type: 'buff',
-        kind: 'cosmic-wisdom-extension',
-        duration: 1,
-        stacks: 1
-      }
+      { name: 'cosmic-wisdom-extension', type: 'buff', kind: 'cosmic-wisdom-extension', duration: 1, stacks: 1 }
     ]
   },
   triggers: [
@@ -154,13 +148,7 @@ const mistfire = defineTrait({
   balance: {
     internalCooldown: 1,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 0.6,
-        hits: 1,
-        name: 'Mistfire',
-        actorType: ACTOR.EFFECT
-      },
+      { type: 'strike', coefficient: 0.6, hits: 1, name: 'Mistfire', actorType: ACTOR.EFFECT },
       {
         name: CONDITION.BURNING,
         type: 'condition',
@@ -211,41 +199,11 @@ const numinousGiftTrait = defineTrait({
     conditionDurationBonus: 0.05,
     effects: [
       { type: 'boon', boon: BOON.MIGHT, duration: 10, stacks: 5 },
-      {
-        type: 'boon',
-        boon: BOON.FURY,
-        duration: 10,
-        stacks: 1,
-        metadata: { legendId: LEGEND.ASSASSIN }
-      },
-      {
-        type: 'boon',
-        boon: BOON.RESISTANCE,
-        duration: 5,
-        stacks: 1,
-        metadata: { legendId: LEGEND.DEMON }
-      },
-      {
-        type: 'boon',
-        boon: BOON.STABILITY,
-        duration: 5,
-        stacks: 1,
-        metadata: { legendId: LEGEND.DWARF }
-      },
-      {
-        type: 'boon',
-        boon: BOON.PROTECTION,
-        duration: 5,
-        stacks: 1,
-        metadata: { legendId: LEGEND.CENTAUR }
-      },
-      {
-        type: 'boon',
-        boon: BOON.QUICKNESS,
-        duration: 5,
-        stacks: 1,
-        metadata: { legendId: LEGEND.ENTITY }
-      }
+      { type: 'boon', boon: BOON.FURY, duration: 10, stacks: 1, metadata: { legendId: LEGEND.ASSASSIN } },
+      { type: 'boon', boon: BOON.RESISTANCE, duration: 5, stacks: 1, metadata: { legendId: LEGEND.DEMON } },
+      { type: 'boon', boon: BOON.STABILITY, duration: 5, stacks: 1, metadata: { legendId: LEGEND.DWARF } },
+      { type: 'boon', boon: BOON.PROTECTION, duration: 5, stacks: 1, metadata: { legendId: LEGEND.CENTAUR } },
+      { type: 'boon', boon: BOON.QUICKNESS, duration: 5, stacks: 1, metadata: { legendId: LEGEND.ENTITY } }
     ]
   },
   attributes: (context) => (hasTrait(context, TRAIT.YEARNING_EMPOWERMENT) ? numinousDurations(context) : {}),
@@ -355,10 +313,7 @@ const sharedWisdom = defineTrait({
 });
 
 /** Enigmatic Connection owns the intrinsic Affinity capacity of every Conduit build. */
-const enigmaticConnection = defineTrait({
-  id: TRAIT.ENIGMATIC_CONNECTION,
-  balance: { maximumStacks: 5 }
-});
+const enigmaticConnection = defineTrait({ id: TRAIT.ENIGMATIC_CONNECTION, balance: { maximumStacks: 5 } });
 
 export const traitDefinitions = [
   enigmaticConnection,
@@ -498,10 +453,6 @@ function grantEntitySkillBoon(runtime: RevenantRuntime, cast: RuntimeCast<Revena
     effects: (effect) => effect.type === 'boon' && effect.name === trigger,
     // The profile's effect names are internal trigger keys, so the boon packet stays unlabelled.
     preserveName: true,
-    attribution: {
-      source: 'revenant',
-      sourceId: haze ? TRAIT.SHARED_WISDOM : cast.skill.id,
-      actorType: ACTOR.PLAYER
-    }
+    attribution: { source: 'revenant', sourceId: haze ? TRAIT.SHARED_WISDOM : cast.skill.id, actorType: ACTOR.PLAYER }
   });
 }

@@ -70,27 +70,9 @@ export const HERALD_BASE_SKILL_MECHANICS: Readonly<Record<number, SkillDefinitio
         // Herald mechanics/facets.ts ends the upkeep on accepted consume and applies recharge on completion.
         castTimeMs: 0,
         effects: [
-          {
-            type: 'condition',
-            condition: CONDITION.VULNERABILITY,
-            stacks: 10,
-            duration: 6,
-            actorType: ACTOR.PLAYER
-          },
-          {
-            type: 'condition',
-            condition: 'Revealed',
-            stacks: 1,
-            duration: 5,
-            actorType: ACTOR.PLAYER
-          },
-          {
-            type: 'condition',
-            condition: CONDITION.BLINDNESS,
-            stacks: 1,
-            duration: 5,
-            actorType: ACTOR.PLAYER
-          }
+          { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 10, duration: 6, actorType: ACTOR.PLAYER },
+          { type: 'condition', condition: 'Revealed', stacks: 1, duration: 5, actorType: ACTOR.PLAYER },
+          { type: 'condition', condition: CONDITION.BLINDNESS, stacks: 1, duration: 5, actorType: ACTOR.PLAYER }
         ],
         // The declaration owns this activation; shared mechanics retain its live state.
         sideEffects: [
@@ -124,45 +106,18 @@ export const HERALD_BASE_SKILL_MECHANICS: Readonly<Record<number, SkillDefinitio
             name: 'Elemental Blast',
             actorType: ACTOR.PLAYER,
             ticks: [
-              {
-                atMs: 280,
-                coefficient: 1.5,
-                name: 'Elemental Blast - Pulse 1'
-              },
-              {
-                atMs: 1280,
-                coefficient: 1.5,
-                name: 'Elemental Blast - Pulse 2'
-              },
-              {
-                atMs: 2280,
-                coefficient: 1.5,
-                name: 'Elemental Blast - Pulse 3'
-              }
+              { atMs: 280, coefficient: 1.5, name: 'Elemental Blast - Pulse 1' },
+              { atMs: 1280, coefficient: 1.5, name: 'Elemental Blast - Pulse 2' },
+              { atMs: 2280, coefficient: 1.5, name: 'Elemental Blast - Pulse 3' }
             ]
           },
           {
             type: 'condition',
             actorType: ACTOR.PLAYER,
             ticks: [
-              {
-                atMs: 280,
-                condition: CONDITION.WEAKNESS,
-                stacks: 1,
-                duration: 5
-              },
-              {
-                atMs: 1280,
-                condition: CONDITION.CHILLED,
-                stacks: 1,
-                duration: 3
-              },
-              {
-                atMs: 2280,
-                condition: CONDITION.BURNING,
-                stacks: 2,
-                duration: 4
-              }
+              { atMs: 280, condition: CONDITION.WEAKNESS, stacks: 1, duration: 5 },
+              { atMs: 1280, condition: CONDITION.CHILLED, stacks: 1, duration: 3 },
+              { atMs: 2280, condition: CONDITION.BURNING, stacks: 2, duration: 4 }
             ]
           }
         ]),
@@ -245,24 +200,9 @@ export const HERALD_BASE_SKILL_MECHANICS: Readonly<Record<number, SkillDefinitio
         castTimeMs: 600,
         // Share one impact timing while preserving independent payloads and declaration order.
         effects: impactEffects({ atMs: 560, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-          {
-            type: 'strike',
-            coefficient: 4,
-            hits: 1,
-            name: 'Chaotic Release',
-            actorType: ACTOR.PLAYER
-          },
-          {
-            type: 'control',
-            actorType: ACTOR.PLAYER,
-            controlKind: CONTROL.KNOCKBACK
-          },
-          {
-            type: 'buff',
-            kind: STATUS.SUPERSPEED,
-            duration: 5,
-            stacks: 1
-          }
+          { type: 'strike', coefficient: 4, hits: 1, name: 'Chaotic Release', actorType: ACTOR.PLAYER },
+          { type: 'control', actorType: ACTOR.PLAYER, controlKind: CONTROL.KNOCKBACK },
+          { type: 'buff', kind: STATUS.SUPERSPEED, duration: 5, stacks: 1 }
         ]),
         // The declaration owns this activation; shared mechanics retain its live state.
         sideEffects: [
@@ -317,13 +257,7 @@ export const HERALD_BASE_SKILL_MECHANICS: Readonly<Record<number, SkillDefinitio
             name: 'Burst of Strength',
             actorType: ACTOR.PLAYER
           },
-          {
-            type: 'buff',
-            kind: 'burst-of-strength',
-            duration: 10,
-            stacks: 1,
-            atMs: 360
-          }
+          { type: 'buff', kind: 'burst-of-strength', duration: 10, stacks: 1, atMs: 360 }
         ]),
         // The declaration owns this activation; shared mechanics retain its live state.
         sideEffects: [
@@ -377,27 +311,9 @@ export const HERALD_BASE_SKILL_MECHANICS: Readonly<Record<number, SkillDefinitio
         energyCost: 0,
         castTimeMs: 0,
         effects: [
-          {
-            type: 'strike',
-            coefficient: 0.75,
-            hits: 1,
-            name: 'Call of the Dragon',
-            actorType: ACTOR.PLAYER
-          },
-          {
-            type: 'condition',
-            condition: CONDITION.BURNING,
-            stacks: 2,
-            duration: 3,
-            actorType: ACTOR.PLAYER
-          },
-          {
-            type: 'condition',
-            condition: CONDITION.CHILLED,
-            stacks: 1,
-            duration: 3,
-            actorType: ACTOR.PLAYER
-          }
+          { type: 'strike', coefficient: 0.75, hits: 1, name: 'Call of the Dragon', actorType: ACTOR.PLAYER },
+          { type: 'condition', condition: CONDITION.BURNING, stacks: 2, duration: 3, actorType: ACTOR.PLAYER },
+          { type: 'condition', condition: CONDITION.CHILLED, stacks: 1, duration: 3, actorType: ACTOR.PLAYER }
         ]
       }
     }

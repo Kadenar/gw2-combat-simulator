@@ -37,14 +37,7 @@ export const RANGER_CORE_SPIDER_PET_SKILL_MECHANICS: Readonly<Record<number, Ski
         applications: 3,
         intervalMs: 1000,
         persistsAfterInterrupt: true,
-        comboFields: [
-          {
-            ownerId: 'ranger',
-            ownerActorType: ACTOR.SUMMON,
-            fieldType: COMBO_FIELD.POISON,
-            duration: 4
-          }
-        ],
+        comboFields: [{ ownerId: 'ranger', ownerActorType: ACTOR.SUMMON, fieldType: COMBO_FIELD.POISON, duration: 4 }],
         source: 'ranger-pet',
         actorType: ACTOR.SUMMON
       }
@@ -61,13 +54,7 @@ export const RANGER_CORE_SPIDER_PET_SKILL_MECHANICS: Readonly<Record<number, Ski
     castTimeMs: RANGER_PET_SKILL_TIMINGS[ID.SPIDER_ENTANGLING_WEB]!.castTimeMs,
     quicknessCastTimeMs: RANGER_PET_SKILL_TIMINGS[ID.SPIDER_ENTANGLING_WEB]!.quicknessCastTimeMs,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 0.5,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON,
-        projectile: true
-      },
+      { type: 'strike', coefficient: 0.5, source: 'ranger-pet', actorType: ACTOR.SUMMON, projectile: true },
       {
         type: 'condition',
         condition: CONDITION.IMMOBILIZED,
@@ -184,15 +171,7 @@ export const RANGER_CORE_SPIDER_PET_SKILL_MECHANICS: Readonly<Record<number, Ski
 
     cooldown: 0,
     quicknessCastTimeMs: RANGER_PET_SKILL_TIMINGS[ID.SPIT]!.quicknessCastTimeMs,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 0.57,
-        hits: 1,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 0.57, hits: 1, source: 'ranger-pet', actorType: ACTOR.SUMMON }]
   })
 };
 

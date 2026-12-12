@@ -131,13 +131,7 @@ export const HARBINGER_SHROUD_SKILL_MECHANICS: Readonly<Record<number, SkillDefi
     castTimeMs: 480,
     interruptCommitMs: 280,
     effects: [
-      {
-        weaponStrengthProfileId: 'transform.harbinger-shroud',
-        name: 'Strike',
-        type: 'strike',
-        coefficient: 1,
-        hits: 1
-      }
+      { weaponStrengthProfileId: 'transform.harbinger-shroud', name: 'Strike', type: 'strike', coefficient: 1, hits: 1 }
     ],
     effectVariants: [{ when: () => true, transform: () => [] }],
     // Sample empowerment at the authored launch boundary, not at cast acceptance.
@@ -230,13 +224,7 @@ export const HARBINGER_SHROUD_SKILL_MECHANICS: Readonly<Record<number, SkillDefi
         reactions: [lifeForceOnHit(3, 'each')],
         ticks: [760, 1760, 2760].map((atMs) => ({ atMs, coefficient: 0.4 }))
       },
-      {
-        type: 'control',
-        applications: 3,
-        atMs: 760,
-        intervalMs: 1000,
-        controlKind: CONTROL.FLOAT
-      }
+      { type: 'control', applications: 3, atMs: 760, intervalMs: 1000, controlKind: CONTROL.FLOAT }
     ])
   }
 };

@@ -29,36 +29,15 @@
   "utility": "Toxic Tuning Crystal",
   "jadeBotCore": true,
   "infusions": [
-    {
-      "stat": "Condition Damage",
-      "count": 15
-    },
-    {
-      "stat": "Expertise",
-      "count": 3
-    }
+    { "stat": "Condition Damage", "count": 15 },
+    { "stat": "Expertise", "count": 3 }
   ],
   "specializations": [
-    {
-      "name": "Strength",
-      "traits": "3-3-1"
-    },
-    {
-      "name": "Arms",
-      "traits": "2-3-3"
-    },
-    {
-      "name": "Paragon",
-      "traits": "1-1-2"
-    }
+    { "name": "Strength", "traits": "3-3-1" },
+    { "name": "Arms", "traits": "2-3-3" },
+    { "name": "Paragon", "traits": "1-1-2" }
   ],
-  "selectedSkillIds": {
-    "Heal": 14389,
-    "Utility1": 14479,
-    "Utility2": 14410,
-    "Utility3": 14404,
-    "Elite": 14355
-  },
+  "selectedSkillIds": { "Heal": 14389, "Utility1": 14479, "Utility2": 14410, "Utility3": 14404, "Elite": 14355 },
   "assumptions": {
     "simulationMode": "deterministic",
     "might": 25,

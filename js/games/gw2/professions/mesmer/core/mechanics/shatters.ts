@@ -31,23 +31,13 @@ export function resolveCloneShatter(
         context,
         skill,
         at + (packet.atMs ?? 0) / 1000,
-        {
-          ...packet,
-          atMs: 0,
-          source: 'Player',
-          weaponStrengthProfileId: 'nonweapon.profession-mechanic'
-        },
+        { ...packet, atMs: 0, source: 'Player', weaponStrengthProfileId: 'nonweapon.profession-mechanic' },
         { metadata: { shatterTraitEligible: strikeIndex === 0 } }
       ).forEach((packet) => {
         // The player's explosion precedes shatter rewards; clone explosions observe the newly granted buffs.
         // Keep this causal order without inventing travel distances for individual clones.
         const priority = packet.hitIndex === 1 ? Number(packet.priority ?? 0) : 6;
-        context.effects.emit({
-          ...delivery,
-          kind: 'packet',
-          event: packet,
-          priority
-        });
+        context.effects.emit({ ...delivery, kind: 'packet', event: packet, priority });
       });
     }
   };
@@ -60,19 +50,10 @@ export function resolveCloneShatter(
         context,
         skill,
         at,
-        {
-          ...strike,
-          atMs: 0,
-          source: 'Player',
-          weaponStrengthProfileId: 'nonweapon.profession-mechanic'
-        },
+        { ...strike, atMs: 0, source: 'Player', weaponStrengthProfileId: 'nonweapon.profession-mechanic' },
         { skillId: skill.id, metadata: { shatterTraitEligible: true } }
       ).forEach((packet) => {
-        context.effects.emit({
-          ...delivery,
-          kind: 'packet',
-          event: packet
-        });
+        context.effects.emit({ ...delivery, kind: 'packet', event: packet });
       });
 
     const baseConfusion = mesmerShatterConfusion(context.helpers, skill.id);
@@ -83,11 +64,7 @@ export function resolveCloneShatter(
         skillId: skill.id,
         metadata: { shatterTraitEligible: true }
       }).forEach((packet) => {
-        context.effects.emit({
-          ...delivery,
-          kind: 'packet',
-          event: packet
-        });
+        context.effects.emit({ ...delivery, kind: 'packet', event: packet });
       });
 
     context.fireTrigger(cloneShatterMaterialized, { skillName: skill.name, at, count: sources, delivery });
@@ -98,29 +75,17 @@ export function resolveCloneShatter(
         context,
         skill,
         at,
-        {
-          ...strike,
-          atMs: 0,
-          source: 'Player',
-          weaponStrengthProfileId: 'nonweapon.profession-mechanic'
-        },
+        { ...strike, atMs: 0, source: 'Player', weaponStrengthProfileId: 'nonweapon.profession-mechanic' },
         { metadata: { shatterTraitEligible: true } }
       ).forEach((packet) => {
-        context.effects.emit({
-          ...delivery,
-          kind: 'packet',
-          event: packet
-        });
+        context.effects.emit({ ...delivery, kind: 'packet', event: packet });
       });
   } else if (shatter.kind === 'control') {
     // The resolved spend supplies player plus clone applications; no cast-completion observation substitutes for them.
     context.effects.emit({
       ...delivery,
       kind: 'profile',
-      profile: {
-        ...skill,
-        effects: tier.effects
-      },
+      profile: { ...skill, effects: tier.effects },
       at: castStart,
       fullEnd: at,
       attribution: {

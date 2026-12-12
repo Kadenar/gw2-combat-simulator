@@ -17,17 +17,8 @@ export const SOULBEAST_RIVER_OTTER_BEAST_SKILL_MECHANICS: Readonly<Record<number
     beastmodeSkill: true,
     castTimeMs: 0,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1.3,
-        hits: 1
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.CRIPPLED,
-        stacks: 1,
-        duration: 3
-      }
+      { type: 'strike', coefficient: 1.3, hits: 1 },
+      { type: 'condition', condition: CONDITION.CRIPPLED, stacks: 1, duration: 3 }
     ]
   },
   [ID.JET]: {
@@ -38,12 +29,6 @@ export const SOULBEAST_RIVER_OTTER_BEAST_SKILL_MECHANICS: Readonly<Record<number
     cooldown: 24,
     beastmodeSkill: true,
     castTimeMs: 0,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 1,
-        hits: 1
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 1, hits: 1 }]
   }
 };

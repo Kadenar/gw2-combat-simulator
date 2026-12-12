@@ -411,10 +411,7 @@ test('provisional declarations validate profiles, selectors and patched defaults
 
   const patched = make(
     { ...parameter, minimum: 3, maximum: 3 },
-    {
-      ...source.balanceProfiles,
-      [parameter.profileId]: { effects: [{ ...parameter.effect, stacks: 3 }] }
-    }
+    { ...source.balanceProfiles, [parameter.profileId]: { effects: [{ ...parameter.effect, stacks: 3 }] } }
   );
   assert.doesNotThrow(() => withPatchPreview(guardianProfession, patched));
   assert.equal(profession.validatePatch(patched.professions.guardian), true);
@@ -422,9 +419,7 @@ test('provisional declarations validate profiles, selectors and patched defaults
     { ...parameter, effect: { type: 'buff' } },
     {
       ...source.balanceProfiles,
-      [parameter.profileId]: {
-        addEffects: [{ type: 'buff', name: 'second', kind: 'second', stacks: 1, duration: 1 }]
-      }
+      [parameter.profileId]: { addEffects: [{ type: 'buff', name: 'second', kind: 'second', stacks: 1, duration: 1 }] }
     }
   );
   assert.throws(() => withPatchPreview(guardianProfession, ambiguous), /select one effect/);

@@ -42,15 +42,7 @@ export const HOLOSMITH_SLOT_SKILL_MECHANICS: Readonly<Record<string, HolosmithSk
     slot: 'Heal',
     cooldown: 20,
     castTimeMs: 520,
-    effects: [
-      {
-        type: 'condition',
-        condition: CONDITION.CHILLED,
-        stacks: 1,
-        duration: 4,
-        actorType: ACTOR.PLAYER
-      }
-    ]
+    effects: [{ type: 'condition', condition: CONDITION.CHILLED, stacks: 1, duration: 4, actorType: ACTOR.PLAYER }]
   },
   [ID.LAUNCH_WALL]: {
     name: 'Launch Wall',
@@ -76,19 +68,8 @@ export const HOLOSMITH_SLOT_SKILL_MECHANICS: Readonly<Record<string, HolosmithSk
           type: 'engineer.launch-wall',
           id: 'heat-payload',
           effects: [
-            {
-              name: 'Launch Wall Heat Tier',
-              type: 'strike',
-              coefficient: 1.5,
-              hits: 1
-            },
-            {
-              name: 'Vulnerability',
-              type: 'condition',
-              condition: CONDITION.VULNERABILITY,
-              stacks: 3,
-              duration: 5
-            }
+            { name: 'Launch Wall Heat Tier', type: 'strike', coefficient: 1.5, hits: 1 },
+            { name: 'Vulnerability', type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 3, duration: 5 }
           ]
         }
       },
@@ -141,11 +122,7 @@ export const HOLOSMITH_SLOT_SKILL_MECHANICS: Readonly<Record<string, HolosmithSk
         event: { name: 'Prime Light Beam - field' },
         actorType: ACTOR.PLAYER
       },
-      {
-        type: 'control',
-        actorType: ACTOR.PLAYER,
-        controlKind: CONTROL.LAUNCH
-      }
+      { type: 'control', actorType: ACTOR.PLAYER, controlKind: CONTROL.LAUNCH }
     ],
     // The field resolver consumes these named templates; acceptance emits only the initial beam, marker, and control.
     effectVariants: [
@@ -177,19 +154,8 @@ export const HOLOSMITH_SLOT_SKILL_MECHANICS: Readonly<Record<string, HolosmithSk
           type: 'engineer.laser-disk',
           id: 'heat-payload',
           effects: [
-            {
-              name: 'Laser Disk Heat Tier',
-              type: 'strike',
-              coefficient: 0.5,
-              hits: 1
-            },
-            {
-              name: 'Bleeding',
-              type: 'condition',
-              condition: CONDITION.BLEEDING,
-              stacks: 1,
-              duration: 2
-            }
+            { name: 'Laser Disk Heat Tier', type: 'strike', coefficient: 0.5, hits: 1 },
+            { name: 'Bleeding', type: 'condition', condition: CONDITION.BLEEDING, stacks: 1, duration: 2 }
           ]
         }
       }
@@ -227,13 +193,7 @@ export const HOLOSMITH_SLOT_SKILL_MECHANICS: Readonly<Record<string, HolosmithSk
         weapon: 'Profession mechanic',
         actorType: ACTOR.PLAYER
       },
-      {
-        type: 'condition',
-        condition: CONDITION.BLEEDING,
-        stacks: 1,
-        duration: 6,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'condition', condition: CONDITION.BLEEDING, stacks: 1, duration: 6, actorType: ACTOR.PLAYER }
     ]
   },
   [ID.CAUTERIZE]: {
@@ -268,21 +228,10 @@ export const HOLOSMITH_SLOT_SKILL_MECHANICS: Readonly<Record<string, HolosmithSk
         name: 'Particle Accelerator',
         weapon: 'Profession mechanic',
         actorType: ACTOR.PLAYER,
-        comboFinishers: [
-          {
-            ownerId: 'engineer',
-            finisherType: COMBO_FINISHER.PROJECTILE
-          }
-        ],
+        comboFinishers: [{ ownerId: 'engineer', finisherType: COMBO_FINISHER.PROJECTILE }],
         projectile: true
       },
-      {
-        type: 'condition',
-        condition: CONDITION.CRIPPLED,
-        stacks: 1,
-        duration: 3,
-        actorType: ACTOR.PLAYER
-      },
+      { type: 'condition', condition: CONDITION.CRIPPLED, stacks: 1, duration: 3, actorType: ACTOR.PLAYER },
       {
         type: 'boon',
         audience: { recipients: RECIPIENT.PARTY, maximumRecipients: 5 },

@@ -148,20 +148,13 @@ test('ammo recharge reductions advance the queue without multiplying progress', 
   assert.equal(controller.readAmmo(skill.id).charges, 1);
   assert.equal(controller.readAmmo(skill.id).nextRechargeAt, 20);
   assert.equal(controller.reduceSkillRecharge(skill, 20, 15), 17);
-  assert.deepEqual(controller.readAmmo(skill.id), {
-    charges: 3,
-    maximum: 3,
-    recharges: [],
-    nextRechargeAt: null
-  });
+  assert.deepEqual(controller.readAmmo(skill.id), { charges: 3, maximum: 3, recharges: [], nextRechargeAt: null });
 });
 
 test('skill recharge reduction routes ordinary and ammo skills through one capped contract', () => {
   const ordinary = { id: 980010 };
   const ammo = { id: 980011, ammo: 2, cooldown: 12 };
-  const state = {
-    time: 0
-  };
+  const state = { time: 0 };
   const controller = createCooldownController({ clock: state, rechargeDuration: () => 12 });
 
   controller.setReadyAt(ordinary.id, 10);
@@ -197,24 +190,9 @@ test('skill recharge reduction accepts game-specific base-to-wall-time conversio
 function temporalCatalog() {
   return createCanonicalCatalog({
     skills: [
-      {
-        id: 980001,
-        name: 'Long Cast',
-        castTimeMs: 1000,
-        effects: []
-      },
-      {
-        id: 980002,
-        name: 'Instant Cast',
-        castTimeMs: 0,
-        effects: []
-      },
-      {
-        id: 980003,
-        name: 'Gated Cast',
-        castTimeMs: 0,
-        effects: []
-      }
+      { id: 980001, name: 'Long Cast', castTimeMs: 1000, effects: [] },
+      { id: 980002, name: 'Instant Cast', castTimeMs: 0, effects: [] },
+      { id: 980003, name: 'Gated Cast', castTimeMs: 0, effects: [] }
     ]
   });
 }
@@ -291,21 +269,14 @@ test('an intermediate task can make a waiting cast available', () => {
     id: 'temporal-readiness',
     name: 'Temporal Readiness',
     catalog: temporalCatalog(),
-    resources: {
-      createState: () => ({ ready: false })
-    },
+    resources: { createState: () => ({ ready: false }) },
     hooks: {
       availability(context, skill) {
         if (skill.name !== 'Gated Cast' || context.profession.ready) {
           return { ready: true };
         }
 
-        return {
-          ready: false,
-          retryAt: 10,
-          code: 'fixture.waiting',
-          reason: 'Waiting for the readiness task.'
-        };
+        return { ready: false, retryAt: 10, code: 'fixture.waiting', reason: 'Waiting for the readiness task.' };
       },
       initialize(context) {
         context.schedule('fixture.ready', 2, {});
@@ -361,33 +332,12 @@ test('skill-group lockouts block only skills in the same group', () => {
   const lockouts = [{ group: 'fixture.shatter', durationMs: 50 }];
   const catalog = createCanonicalCatalog({
     skills: [
-      {
-        id: 980010,
-        name: 'Shatter One',
-        castTimeMs: 0,
-        lockouts,
-        effects: []
-      },
-      {
-        id: 980011,
-        name: 'Unrelated Instant',
-        castTimeMs: 0,
-        effects: []
-      },
-      {
-        id: 980012,
-        name: 'Shatter Two',
-        castTimeMs: 0,
-        lockouts,
-        effects: []
-      }
+      { id: 980010, name: 'Shatter One', castTimeMs: 0, lockouts, effects: [] },
+      { id: 980011, name: 'Unrelated Instant', castTimeMs: 0, effects: [] },
+      { id: 980012, name: 'Shatter Two', castTimeMs: 0, lockouts, effects: [] }
     ]
   });
-  const profession = defineTestProfession({
-    id: 'temporal-group-lockout',
-    name: 'Temporal Group Lockout',
-    catalog
-  });
+  const profession = defineTestProfession({ id: 'temporal-group-lockout', name: 'Temporal Group Lockout', catalog });
 
   const scheduled = simulateGw2({ profession, rotation: ['Shatter One', 'Unrelated Instant', 'Shatter Two'] });
 
@@ -430,25 +380,9 @@ test('independent casts use a separate serial cast lane', () => {
     name: 'Independent Casts',
     catalog: createCanonicalCatalog({
       skills: [
-        {
-          id: 910001,
-          name: 'Player Cast One',
-          castTimeMs: 1000,
-          effects: []
-        },
-        {
-          id: 910002,
-          name: 'Companion Cast',
-          castTimeMs: 2000,
-          independentCast: true,
-          effects: []
-        },
-        {
-          id: 910003,
-          name: 'Player Cast Two',
-          castTimeMs: 500,
-          effects: []
-        }
+        { id: 910001, name: 'Player Cast One', castTimeMs: 1000, effects: [] },
+        { id: 910002, name: 'Companion Cast', castTimeMs: 2000, independentCast: true, effects: [] },
+        { id: 910003, name: 'Player Cast Two', castTimeMs: 500, effects: [] }
       ]
     })
   });

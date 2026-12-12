@@ -148,18 +148,8 @@ export const MECHANIST_SIGNET_SKILL_MECHANICS: Readonly<Record<string, SkillDefi
       }
     ],
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1,
-        hits: 1,
-        name: 'Force Signet',
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'control',
-        actorType: ACTOR.PLAYER,
-        controlKind: CONTROL.KNOCKBACK
-      }
+      { type: 'strike', coefficient: 1, hits: 1, name: 'Force Signet', actorType: ACTOR.PLAYER },
+      { type: 'control', actorType: ACTOR.PLAYER, controlKind: CONTROL.KNOCKBACK }
     ]
   },
   [ID.BARRIER_SIGNET]: {

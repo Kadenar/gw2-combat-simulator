@@ -95,10 +95,7 @@ test('manifest references require the same profession and selected skill set', (
 
   assert.equal(
     manifestRotationMatchesBuild(
-      {
-        ...current,
-        selectedSkillIds: { Elite: 10311, Heal: 10176, Utility1: 'Blink' }
-      },
+      { ...current, selectedSkillIds: { Elite: 10311, Heal: 10176, Utility1: 'Blink' } },
       current,
       catalog
     ),
@@ -106,10 +103,7 @@ test('manifest references require the same profession and selected skill set', (
   );
   assert.equal(
     manifestRotationMatchesBuild(
-      {
-        ...current,
-        selectedSkillIds: { Heal: 10176, Utility1: 10202, Elite: 10311 }
-      },
+      { ...current, selectedSkillIds: { Heal: 10176, Utility1: 10202, Elite: 10311 } },
       current,
       catalog
     ),
@@ -117,11 +111,7 @@ test('manifest references require the same profession and selected skill set', (
   );
   assert.equal(
     manifestRotationMatchesBuild(
-      {
-        ...current,
-        profession: 'necromancer',
-        selectedSkillIds: { Heal: 10176, Utility1: 'Blink', Elite: 10311 }
-      },
+      { ...current, profession: 'necromancer', selectedSkillIds: { Heal: 10176, Utility1: 'Blink', Elite: 10311 } },
       current,
       catalog
     ),

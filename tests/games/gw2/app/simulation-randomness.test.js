@@ -136,21 +136,12 @@ test('every native profession exposes persisted simulation randomness', () => {
   const necromancer = createNecromancerBuildDefaults();
   const migratedEngineer = migrateEngineerBuild({
     ...engineer,
-    assumptions: {
-      ...engineer.assumptions,
-      simulationMode: 'invalid'
-    }
+    assumptions: { ...engineer.assumptions, simulationMode: 'invalid' }
   });
 
   assert.equal(migratedEngineer.assumptions.simulationMode, 'deterministic');
   assert.equal(
-    validateEngineerBuild({
-      ...engineer,
-      assumptions: {
-        ...engineer.assumptions,
-        simulationMode: 'invalid'
-      }
-    }).valid,
+    validateEngineerBuild({ ...engineer, assumptions: { ...engineer.assumptions, simulationMode: 'invalid' } }).valid,
     false
   );
   assert.equal(migrateNecromancerBuild(necromancer).assumptions.simulationMode, 'deterministic');
@@ -162,10 +153,7 @@ test('shared UI assumptions map to the resolver randomness config', () => {
   build.assumptions.simulationMode = 'stochastic';
   const config = simulationConfig(engineerProfession, build, 'Holosmith');
 
-  assert.deepEqual(config.randomness, {
-    mode: 'stochastic',
-    seed: 1
-  });
+  assert.deepEqual(config.randomness, { mode: 'stochastic', seed: 1 });
   assert.equal(config.criticalDamageMode, 'rolled');
 });
 
@@ -229,11 +217,7 @@ test('RNG distributions report expected and percentile DPS without a UI seed', (
   const seenSeeds = [];
   const progressUpdates = [];
   const outcomes = calculateRandomDistributionOutcomes(
-    {
-      rotation: [],
-      baseConfig: {},
-      trials: 3
-    },
+    { rotation: [], baseConfig: {}, trials: 3 },
     (_rotation, config) => {
       seenSeeds.push(config.randomness.seed);
 
@@ -252,16 +236,8 @@ test('RNG distributions report expected and percentile DPS without a UI seed', (
     [100, 200, 300]
   );
   const distribution = summarizeRandomDistributionOutcomes(outcomes);
-  assert.deepEqual(progressUpdates[0], {
-    completed: 0,
-    total: 3,
-    percent: 0
-  });
-  assert.deepEqual(progressUpdates.at(-1), {
-    completed: 3,
-    total: 3,
-    percent: 100
-  });
+  assert.deepEqual(progressUpdates[0], { completed: 0, total: 3, percent: 0 });
+  assert.deepEqual(progressUpdates.at(-1), { completed: 3, total: 3, percent: 100 });
   assert.equal(distribution.trials, 3);
   assert.equal(distribution.mean, 200);
   assert.equal(distribution.p50, 200);
@@ -287,14 +263,7 @@ test('RNG explanations compare variable combat facts in low and high DPS cohorts
         unit: 'stacks',
         value: Math.floor(index / 2)
       },
-      {
-        id: 'proc:fixed',
-        group: 'effect:fixed',
-        label: 'Fixed activations',
-        category: 'proc',
-        unit: 'count',
-        value: 1
-      }
+      { id: 'proc:fixed', group: 'effect:fixed', label: 'Fixed activations', category: 'proc', unit: 'count', value: 1 }
     ]
   }));
   const distribution = summarizeRandomDistributionOutcomes(outcomes);
@@ -387,35 +356,19 @@ test('RNG trials scale worker count gradually from combined timeline workload', 
   assert.equal(randomDistributionWorkerCount(500, 0), 4);
   assert.equal(randomDistributionWorkerCount(0, 8), 0);
   assert.equal(
-    randomDistributionWorkerCount(500, 16, {
-      scheduledEvents: 1000,
-      resolvedEvents: 1000,
-      conditionTicks: 1999
-    }),
+    randomDistributionWorkerCount(500, 16, { scheduledEvents: 1000, resolvedEvents: 1000, conditionTicks: 1999 }),
     8
   );
   assert.equal(
-    randomDistributionWorkerCount(500, 16, {
-      scheduledEvents: 1000,
-      resolvedEvents: 1000,
-      conditionTicks: 2000
-    }),
+    randomDistributionWorkerCount(500, 16, { scheduledEvents: 1000, resolvedEvents: 1000, conditionTicks: 2000 }),
     4
   );
   assert.equal(
-    randomDistributionWorkerCount(500, 16, {
-      scheduledEvents: 3000,
-      resolvedEvents: 3000,
-      conditionTicks: 5999
-    }),
+    randomDistributionWorkerCount(500, 16, { scheduledEvents: 3000, resolvedEvents: 3000, conditionTicks: 5999 }),
     4
   );
   assert.equal(
-    randomDistributionWorkerCount(500, 16, {
-      scheduledEvents: 3000,
-      resolvedEvents: 3000,
-      conditionTicks: 6000
-    }),
+    randomDistributionWorkerCount(500, 16, { scheduledEvents: 3000, resolvedEvents: 3000, conditionTicks: 6000 }),
     2
   );
   assert.equal(randomDistributionWorkerCount(3, 16, { conditionTicks: 12_000 }), 2);
@@ -470,10 +423,7 @@ test('RNG analysis is available while detailed Engineer results stay determinist
   const request = captureAnalysisFixture(app, engineerAppAdapter).distribution();
 
   assert.equal(request.baseConfig.randomness.mode, 'stochastic');
-  const distribution = engineerAppAdapter.calculateRandomDistribution({
-    ...request,
-    trials: 10
-  });
+  const distribution = engineerAppAdapter.calculateRandomDistribution({ ...request, trials: 10 });
   // Omitting charts must preserve the seeded distribution and its event-derived explanations.
   const withCharts = calculateRandomDistribution({ ...request, trials: 10 }, (rotation, config) =>
     simulateGw2({ profession: engineerAppAdapter.profession, rotation, config })
@@ -514,12 +464,7 @@ test('Mesmer distributions explain illusion criticals and their bleeding damage'
       },
       trials: 32
     },
-    (trialRotation, config) =>
-      simulateGw2({
-        profession: mesmerProfession,
-        rotation: trialRotation,
-        config
-      })
+    (trialRotation, config) => simulateGw2({ profession: mesmerProfession, rotation: trialRotation, config })
   );
   const labels = distribution.explanation?.drivers.map((driver) => driver.label);
 
@@ -542,19 +487,13 @@ test('Engineer random trait procs repeat by seed and vary across seeds', () => {
       expertise: 0,
       vitality: 1000
     }),
-    target: {
-      armor: 2597,
-      conditions: { Vulnerability: 25 }
-    }
+    target: { armor: 2597, conditions: { Vulnerability: 25 } }
   };
   const run = (seed) =>
     runGw2Runtime({
       profession: engineerProfession.runtimeFor(config),
       rotation,
-      config: {
-        ...config,
-        randomness: { mode: 'stochastic', seed }
-      }
+      config: { ...config, randomness: { mode: 'stochastic', seed } }
     });
   const signature = (result) => [
     traitConditionCount(result, ENGINEER_TRAIT.SHRAPNEL),
@@ -577,10 +516,7 @@ test('Necromancer randomizes Barbed Precision and Chilling Nova by seed', () => 
       expertise: 0,
       vitality: 1000
     }),
-    target: {
-      armor: 2597,
-      conditions: { Chilled: true, Vulnerability: 25 }
-    }
+    target: { armor: 2597, conditions: { Chilled: true, Vulnerability: 25 } }
   };
   const barbed = (seed) =>
     simulateNecromancer({
@@ -628,12 +564,7 @@ test('Reaper rolls ice-field projectile finishers per bullet by seed', () => {
         specialization: 'Reaper',
         primaryWeapon: 'Pistol',
         professionAssumptions: { permanentComboField: 'Ice' },
-        attributeInputs: baseAttributeInputs({
-          power: 2000,
-          precision: 2000,
-          ferocity: 1000,
-          conditionDamage: 1000
-        }),
+        attributeInputs: baseAttributeInputs({ power: 2000, precision: 2000, ferocity: 1000, conditionDamage: 1000 }),
         target: { armor: 2597 },
         randomness: { mode, seed }
       }

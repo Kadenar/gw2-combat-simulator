@@ -92,12 +92,8 @@ test('re-entering Forge during the delay cancels pending cooling', () => {
 test('passive heat retains per-tick nine-decimal rounding with patched rates', () => {
   const result = runEngineer(
     [ID.ENGAGE_PHOTON_FORGE, { type: 'wait', durationMs: 400 }],
-    {
-      specialization: 'Holosmith'
-    },
-    {
-      catalog: (catalog) => withProfile(catalog, TRAIT.PHOTON_PROJECTOR, { energyRegenerationPerSecond: 1 / 3 })
-    }
+    { specialization: 'Holosmith' },
+    { catalog: (catalog) => withProfile(catalog, TRAIT.PHOTON_PROJECTOR, { energyRegenerationPerSecond: 1 / 3 }) }
   );
   assert.deepEqual(result.warnings, []);
   assert.equal(result.planningState.profession[STATE.HEAT].value, 0.133333332);
@@ -124,10 +120,7 @@ test('Vent Exhaust floors a small heat balance after emitting its packets', () =
 test('overheat penalty preserves a longer toolbelt cooldown', () => {
   const result = runEngineer(
     [ID.ENGAGE_PHOTON_FORGE, { type: 'wait', durationMs: 2000 }],
-    {
-      specialization: 'Holosmith',
-      initialHeat: 99.8
-    },
+    { specialization: 'Holosmith', initialHeat: 99.8 },
     {
       initialize(runtime) {
         runtime.cooldownController.setReadyAt(ID.GRENADE_BARRAGE, 100);

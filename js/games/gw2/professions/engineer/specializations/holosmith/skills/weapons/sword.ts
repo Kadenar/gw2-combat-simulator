@@ -51,20 +51,8 @@ export const HOLOSMITH_SWORD_SKILL_MECHANICS: Readonly<Record<string, HolosmithS
     castTimeMs: 440,
     // Share one impact timing while preserving independent payloads and declaration order.
     effects: impactEffects({ atMs: 360, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        coefficient: 0.88,
-        hits: 1,
-        name: 'Sun Edge',
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.VULNERABILITY,
-        stacks: 1,
-        duration: 10,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'strike', coefficient: 0.88, hits: 1, name: 'Sun Edge', actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 1, duration: 10, actorType: ACTOR.PLAYER }
     ])
   },
   [ID.SUN_RIPPER]: {
@@ -82,20 +70,8 @@ export const HOLOSMITH_SWORD_SKILL_MECHANICS: Readonly<Record<string, HolosmithS
     interruptCommitMs: 440,
     // Share one impact timing while preserving independent payloads and declaration order.
     effects: impactEffects({ atMs: 440, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        coefficient: 0.93,
-        hits: 1,
-        name: 'Sun Ripper',
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.VULNERABILITY,
-        stacks: 1,
-        duration: 10,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'strike', coefficient: 0.93, hits: 1, name: 'Sun Ripper', actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 1, duration: 10, actorType: ACTOR.PLAYER }
     ])
   },
   [ID.GLEAM_SABER]: {
@@ -142,21 +118,10 @@ export const HOLOSMITH_SWORD_SKILL_MECHANICS: Readonly<Record<string, HolosmithS
         name: 'Refraction Cutter Blade',
         damageBreakdownName: 'Refraction Cutter Blade',
         actorType: ACTOR.PLAYER,
-        comboFinishers: [
-          {
-            ownerId: 'engineer',
-            finisherType: COMBO_FINISHER.PROJECTILE
-          }
-        ],
+        comboFinishers: [{ ownerId: 'engineer', finisherType: COMBO_FINISHER.PROJECTILE }],
         projectile: true
       },
-      {
-        type: 'condition',
-        condition: CONDITION.BLEEDING,
-        stacks: 1,
-        duration: 4,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'condition', condition: CONDITION.BLEEDING, stacks: 1, duration: 4, actorType: ACTOR.PLAYER }
     ]
   },
   [ID.REFRACTION_CUTTER]: {
@@ -194,21 +159,10 @@ export const HOLOSMITH_SWORD_SKILL_MECHANICS: Readonly<Record<string, HolosmithS
           damageBreakdownName: 'Refraction Cutter Blade',
           sourceId: ID.REFRACTION_CUTTER_BLADE,
           actorType: ACTOR.PLAYER,
-          comboFinishers: [
-            {
-              ownerId: 'engineer',
-              finisherType: COMBO_FINISHER.PROJECTILE
-            }
-          ],
+          comboFinishers: [{ ownerId: 'engineer', finisherType: COMBO_FINISHER.PROJECTILE }],
           projectile: true
         },
-        {
-          type: 'condition',
-          condition: CONDITION.BLEEDING,
-          stacks: 1,
-          duration: 4,
-          actorType: ACTOR.PLAYER
-        }
+        { type: 'condition', condition: CONDITION.BLEEDING, stacks: 1, duration: 4, actorType: ACTOR.PLAYER }
       ])
     ],
     sideEffects: [
@@ -218,19 +172,8 @@ export const HOLOSMITH_SWORD_SKILL_MECHANICS: Readonly<Record<string, HolosmithS
           type: 'engineer.refraction-cutter-extra-blades',
           id: 'heat-payload',
           effects: [
-            {
-              name: 'Refraction Cutter Heat Tier',
-              type: 'strike',
-              coefficient: 0.4,
-              hits: 1
-            },
-            {
-              name: 'Bleeding',
-              type: 'condition',
-              condition: CONDITION.BLEEDING,
-              stacks: 1,
-              duration: 4
-            }
+            { name: 'Refraction Cutter Heat Tier', type: 'strike', coefficient: 0.4, hits: 1 },
+            { name: 'Bleeding', type: 'condition', condition: CONDITION.BLEEDING, stacks: 1, duration: 4 }
           ]
         }
       }
@@ -249,33 +192,14 @@ export const HOLOSMITH_SWORD_SKILL_MECHANICS: Readonly<Record<string, HolosmithS
     enhancedDuration: 6,
     cooldown: 12,
     castTimeMs: 840,
-    comboFinishers: [
-      {
-        ownerId: 'engineer',
-        finisherType: COMBO_FINISHER.LEAP
-      }
-    ],
+    comboFinishers: [{ ownerId: 'engineer', finisherType: COMBO_FINISHER.LEAP }],
     effects: [
-      {
-        type: 'strike',
-        coefficient: 2.5,
-        hits: 1,
-        name: 'Radiant Arc',
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.CRIPPLED,
-        stacks: 1,
-        duration: 4,
-        actorType: ACTOR.PLAYER
-      },
+      { type: 'strike', coefficient: 2.5, hits: 1, name: 'Radiant Arc', actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.CRIPPLED, stacks: 1, duration: 4, actorType: ACTOR.PLAYER },
       {
         type: 'custom',
         eventType: 'engineer.radiant-arc-quickness',
-        event: {
-          name: 'Radiant Arc - quickness'
-        },
+        event: { name: 'Radiant Arc - quickness' },
         actorType: ACTOR.PLAYER
       }
     ]
@@ -342,13 +266,7 @@ function handleRefractionCutterExtraBlades(context: EngineerResolverContext, eve
           skillId: event.skillId,
           skillWeapon: WEAPON.SWORD,
           projectile: true,
-          comboFinishers: [
-            {
-              ownerId: 'engineer',
-              finisherType: COMBO_FINISHER.PROJECTILE,
-              chance: 1
-            }
-          ]
+          comboFinishers: [{ ownerId: 'engineer', finisherType: COMBO_FINISHER.PROJECTILE, chance: 1 }]
         })
       });
     }

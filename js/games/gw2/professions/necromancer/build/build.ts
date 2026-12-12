@@ -50,11 +50,7 @@ export function createNecromancerBuildDefaults(): NecromancerCanonicalBuild {
       Utility3: SKILL.ELIXIR_OF_RISK,
       Elite: SKILL.ELIXIR_OF_AMBITION
     },
-    ...createCommonBuildDefaults({
-      assumptions: {
-        targetSkillActivationsPerSecond: 0
-      }
-    }),
+    ...createCommonBuildDefaults({ assumptions: { targetSkillActivationsPerSecond: 0 } }),
     initialResource: 100,
     initialBlight: 0,
     initialCascadingCorruptionStacks: 0
@@ -68,21 +64,9 @@ const necromancerBuildCodec = createProfessionBuildCodec<NecromancerCanonicalBui
   createDefaults: createNecromancerBuildDefaults,
   // Life force stays continuous; stack-like Harbinger resources are integers.
   extraFields: {
-    initialResource: {
-      type: 'number',
-      minimum: 0,
-      maximum: 100
-    },
-    initialBlight: {
-      type: 'integer',
-      minimum: 0,
-      maximum: 25
-    },
-    initialCascadingCorruptionStacks: {
-      type: 'integer',
-      minimum: 0,
-      maximum: 19
-    }
+    initialResource: { type: 'number', minimum: 0, maximum: 100 },
+    initialBlight: { type: 'integer', minimum: 0, maximum: 25 },
+    initialCascadingCorruptionStacks: { type: 'integer', minimum: 0, maximum: 19 }
   }
 });
 

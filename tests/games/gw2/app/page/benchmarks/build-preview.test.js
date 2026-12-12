@@ -8,12 +8,7 @@ import { revenantAppAdapter } from '#gw2/professions/revenant/app/app-definition
 import { createRevenantBuildDefaults } from '#gw2/professions/revenant/build/build.js';
 
 const build = 'data/gw2/builds/revenant/test-preview.json';
-const data = {
-  build,
-  equipment: [{ label: 'Weapons', value: 'Hammer' }],
-  specializations: [],
-  skills: []
-};
+const data = { build, equipment: [{ label: 'Weapons', value: 'Hammer' }], specializations: [], skills: [] };
 
 // Preview URLs stay relative for hosted subdirectories and cannot escape the generated asset directory.
 test('preview paths and validation reject mismatched or malformed assets', () => {
@@ -26,10 +21,7 @@ test('preview paths and validation reject mismatched or malformed assets', () =>
     {},
     { ...data, build: 'another.json' },
     { ...data, skills: [null] },
-    {
-      ...data,
-      specializations: [{ name: 'Core', majorTraits: [[{ name: 'Trait', selected: 'yes' }]] }]
-    }
+    { ...data, specializations: [{ name: 'Core', majorTraits: [[{ name: 'Trait', selected: 'yes' }]] }] }
   ])
     assert.throws(() => validateBenchmarkPreview(invalid, build), /Invalid benchmark preview/);
 });

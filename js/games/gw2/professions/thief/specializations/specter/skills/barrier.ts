@@ -15,12 +15,7 @@ export function grantBarrier(runtime: ThiefRuntime, cast: RuntimeCast<ThiefSkill
   runtime.effects.emit({
     kind: 'profile',
     profile,
-    effects: [
-      {
-        ...barrier,
-        audience: barrier.audience
-      }
-    ],
+    effects: [{ ...barrier, audience: barrier.audience }],
     at: runtime.time,
     attribution: {
       source: 'thief',

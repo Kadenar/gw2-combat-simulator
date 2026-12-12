@@ -55,10 +55,7 @@ test('profession normalization rejects unsupported modifier declarations', () =>
 
 // Empty declarations retain the query API without installing an imperative authoring path.
 test('profession contract supplies neutral calculation defaults', () => {
-  const profession = defineProfession({
-    id: 'ordered',
-    name: 'Ordered'
-  });
+  const profession = defineProfession({ id: 'ordered', name: 'Ordered' });
 
   assert.equal(Object.isFrozen(profession.calculations), true);
   // Evaluators have exactly one public owner; callers cannot find an obsolete flat alias.
@@ -197,9 +194,7 @@ test('module projections compose Core and only the selected specialization', () 
       data: {},
       state: {
         create: () => ({ [id]: { value: 1 }, [id + 'Private']: true }),
-        project: ({ profession }) => ({
-          [id]: (id === 'Core' ? profession.core : profession.specialization.state)[id]
-        })
+        project: ({ profession }) => ({ [id]: (id === 'Core' ? profession.core : profession.specialization.state)[id] })
       }
     })
   );

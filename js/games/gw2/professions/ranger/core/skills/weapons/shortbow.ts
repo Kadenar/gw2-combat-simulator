@@ -58,20 +58,9 @@ export const RANGER_CORE_SHORTBOW_SKILL_MECHANICS: Readonly<Record<number, Skill
           projectile: true,
           coefficient: 0.5,
           hits: 1,
-          comboFinishers: [
-            {
-              ownerId: 'ranger',
-              finisherType: COMBO_FINISHER.PROJECTILE,
-              chance: 0.2
-            }
-          ]
+          comboFinishers: [{ ownerId: 'ranger', finisherType: COMBO_FINISHER.PROJECTILE, chance: 0.2 }]
         },
-        {
-          type: 'condition',
-          condition: CONDITION.BLEEDING,
-          stacks: 1,
-          duration: 5
-        }
+        { type: 'condition', condition: CONDITION.BLEEDING, stacks: 1, duration: 5 }
       ]
     )
   },
@@ -103,13 +92,7 @@ export const RANGER_CORE_SHORTBOW_SKILL_MECHANICS: Readonly<Record<number, Skill
     effects: impactEffects(
       { atMs: 280, timingAnchor: 'castStart', timingScale: 'fixed', persistsAfterInterrupt: true },
       [
-        {
-          type: 'strike',
-          projectile: true,
-          coefficient: 1.5,
-          hits: 5,
-          atMs: 280
-        },
+        { type: 'strike', projectile: true, coefficient: 1.5, hits: 5, atMs: 280 },
         {
           type: 'condition',
           condition: CONDITION.POISONED,
@@ -141,12 +124,7 @@ export const RANGER_CORE_SHORTBOW_SKILL_MECHANICS: Readonly<Record<number, Skill
           projectile: true,
           coefficient: 0.5,
           hits: 1,
-          comboFinishers: [
-            {
-              ownerId: 'ranger',
-              finisherType: COMBO_FINISHER.PROJECTILE
-            }
-          ]
+          comboFinishers: [{ ownerId: 'ranger', finisherType: COMBO_FINISHER.PROJECTILE }]
         },
         {
           type: 'boon',
@@ -180,19 +158,9 @@ export const RANGER_CORE_SHORTBOW_SKILL_MECHANICS: Readonly<Record<number, Skill
           projectile: true,
           coefficient: 0.8,
           hits: 1,
-          comboFinishers: [
-            {
-              ownerId: 'ranger',
-              finisherType: COMBO_FINISHER.PROJECTILE
-            }
-          ]
+          comboFinishers: [{ ownerId: 'ranger', finisherType: COMBO_FINISHER.PROJECTILE }]
         },
-        {
-          type: 'condition',
-          condition: CONDITION.CRIPPLED,
-          stacks: 1,
-          duration: 4
-        },
+        { type: 'condition', condition: CONDITION.CRIPPLED, stacks: 1, duration: 4 },
         {
           type: 'condition',
           condition: CONDITION.IMMOBILIZED,
@@ -235,23 +203,10 @@ export const RANGER_CORE_SHORTBOW_SKILL_MECHANICS: Readonly<Record<number, Skill
           projectile: true,
           coefficient: 0.4,
           hits: 1,
-          comboFinishers: [
-            {
-              ownerId: 'ranger',
-              finisherType: COMBO_FINISHER.PROJECTILE
-            }
-          ]
+          comboFinishers: [{ ownerId: 'ranger', finisherType: COMBO_FINISHER.PROJECTILE }]
         },
-        {
-          type: 'control',
-          controlKind: CONTROL.DAZE,
-          when: (runtime) => !runtime.config.target?.defiant
-        },
-        {
-          type: 'control',
-          controlKind: CONTROL.STUN,
-          when: (runtime) => Boolean(runtime.config.target?.defiant)
-        }
+        { type: 'control', controlKind: CONTROL.DAZE, when: (runtime) => !runtime.config.target?.defiant },
+        { type: 'control', controlKind: CONTROL.STUN, when: (runtime) => Boolean(runtime.config.target?.defiant) }
       ]
     )
   }

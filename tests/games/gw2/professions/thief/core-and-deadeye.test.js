@@ -47,11 +47,7 @@ const baseConfig = Object.freeze({
     expertise: 0,
     vitality: 1000
   }),
-  target: {
-    armor: 2597,
-    defiant: true,
-    conditions: { Vulnerability: 25 }
-  }
+  target: { armor: 2597, defiant: true, conditions: { Vulnerability: 25 } }
 });
 
 const simulate = createObservedProfessionSimulator(thiefProfession, baseConfig);
@@ -158,22 +154,11 @@ test('Silent Scope and Guitar grant bonus stealth attacks with their selected st
     const patched = withPatchPreview(thiefProfession, {
       id: 'bonus-stealth-test',
       label: 'Bonus stealth test',
-      professions: {
-        thief: {
-          [deadeye ? 'balanceProfiles' : 'skills']: {
-            [profile]: { fields: { duration: 7 } }
-          }
-        }
-      }
+      professions: { thief: { [deadeye ? 'balanceProfiles' : 'skills']: { [profile]: { fields: { duration: 7 } } } } }
     });
     const result = runThief(
       [],
-      {
-        ...baseConfig,
-        specialization,
-        selectedTraitIds: [TRAIT.SILENT_SCOPE],
-        patchId: 'bonus-stealth-test'
-      },
+      { ...baseConfig, specialization, selectedTraitIds: [TRAIT.SILENT_SCOPE], patchId: 'bonus-stealth-test' },
       { profession: patched }
     );
     const runtime = observedRuntime(result);
@@ -219,14 +204,7 @@ test('Silent Scope and Guitar grant bonus stealth attacks with their selected st
       runtime.time = at;
       assert.equal(hooks.availability(context, skill, {}).ready, at <= 9);
       assert.equal(
-        thiefProfession.ui.paletteOverride(
-          {
-            specialization,
-            time: at,
-            professionState
-          },
-          skill
-        ).tileActive,
+        thiefProfession.ui.paletteOverride({ specialization, time: at, professionState }, skill).tileActive,
         at <= 9
       );
     }
@@ -308,9 +286,7 @@ test('Endurance Thief is Daredevil-owned and grants its patched endurance with C
           catalog: (catalog) =>
             active
               ? applyBalanceProfilePatch(catalog, {
-                  balanceProfiles: {
-                    [TRAIT.ENDURANCE_THIEF]: { fields: { resourceGain: { from: 50, to: 37 } } }
-                  }
+                  balanceProfiles: { [TRAIT.ENDURANCE_THIEF]: { fields: { resourceGain: { from: 50, to: 37 } } } }
                 })
               : catalog
         }
@@ -359,9 +335,7 @@ test('Thief resources use profession-specific initiative and malice pips', () =>
   assert.equal(coreInitiative.pipRows, 2);
   assert.equal(coreInitiative.maximum, 12);
 
-  const preparedInitiative = resourceViews('Core', {
-    selectedTraitIds: [TRAIT.PREPAREDNESS]
-  })[0];
+  const preparedInitiative = resourceViews('Core', { selectedTraitIds: [TRAIT.PREPAREDNESS] })[0];
 
   assert.equal(preparedInitiative.maximum, 15);
   assert.equal(preparedInitiative.pipRows, 2);
@@ -399,21 +373,15 @@ test('Thief resources use profession-specific initiative and malice pips', () =>
 
   const displayedInitiative = resourceDisplayViews(thiefProfession, {
     specialization: 'Core',
-    professionState: {
-      [STATE.INITIATIVE]: { value: 4.9, maximum: 12, updatedAt: 0, unitsPerSecond: 1 }
-    }
+    professionState: { [STATE.INITIATIVE]: { value: 4.9, maximum: 12, updatedAt: 0, unitsPerSecond: 1 } }
   })[0];
 
   assert.equal(displayedInitiative.value, 4);
 });
 
 test('Thief Dodge waits for endurance and Vigor accelerates the queue', () => {
-  const withoutVigor = simulate('Core', ['Dodge', 'Dodge', 'Dodge'], {
-    boons: { vigor: false }
-  });
-  const withVigor = simulate('Core', ['Dodge', 'Dodge', 'Dodge'], {
-    boons: { vigor: true }
-  });
+  const withoutVigor = simulate('Core', ['Dodge', 'Dodge', 'Dodge'], { boons: { vigor: false } });
+  const withVigor = simulate('Core', ['Dodge', 'Dodge', 'Dodge'], { boons: { vigor: true } });
 
   assert.deepEqual(withoutVigor.warnings, []);
   assert.deepEqual(
@@ -453,9 +421,7 @@ test('every legal one-hand combination resolves one exact opening slot 3', () =>
         skill.type === 'Weapon' &&
         skill.slot === 'Weapon_3' &&
         skill.flipParentId == null &&
-        thiefWeaponSkillMatchesSet(skill, pair, {
-          catalog: thiefCatalog
-        })
+        thiefWeaponSkillMatchesSet(skill, pair, { catalog: thiefCatalog })
     );
 
     assert.deepEqual(
@@ -470,19 +436,14 @@ test('every legal one-hand combination resolves one exact opening slot 3', () =>
       (skill) =>
         skill.type === 'Weapon' &&
         skill.slot === 'Weapon_3' &&
-        thiefWeaponSkillMatchesSet(skill, ['Sword', 'Sword'], {
-          catalog: thiefCatalog
-        })
+        thiefWeaponSkillMatchesSet(skill, ['Sword', 'Sword'], { catalog: thiefCatalog })
     ),
     false
   );
 });
 
 test('dual-wield follow-ups require and consume their opening skill', () => {
-  const denied = simulate('Core', ['Larcenous Strike'], {
-    primaryWeapon: 'Sword',
-    secondaryWeapon: 'Dagger'
-  });
+  const denied = simulate('Core', ['Larcenous Strike'], { primaryWeapon: 'Sword', secondaryWeapon: 'Dagger' });
 
   assert.match(denied.warnings[0].message, /opening dual-wield skill/);
   const result = simulate('Core', ['Flanking Strike', 'Larcenous Strike'], {
@@ -519,9 +480,7 @@ test('every terrestrial main hand exposes its normal stealth attack', () => {
 });
 
 test('initiative regenerates at exact boundaries and ignores Alacrity', () => {
-  const boundary = simulate('Core', ['Death Blossom'], {
-    initialInitiative: 3
-  });
+  const boundary = simulate('Core', ['Death Blossom'], { initialInitiative: 3 });
 
   assert.equal(boundary.warnings.length, 0);
   assert.equal(boundary.steps[0].start, 1000);
@@ -709,11 +668,7 @@ test('non-stealth strike skills remove stealth and restore the normal autoattack
 });
 
 test('delayed strikes break stealth on impact without blocking a same-time stealth attack', () => {
-  const config = {
-    primaryWeapon: 'Rifle',
-    secondaryWeapon: '',
-    selectedSkillIds: [45508, 41158]
-  };
+  const config = { primaryWeapon: 'Rifle', secondaryWeapon: '', selectedSkillIds: [45508, 41158] };
   const rotation = ['Kneel', 'Shadow Meld', 'Shadow Flare', { type: 'wait', durationMs: 1 }];
   const flareDamage = simulate('Deadeye', rotation, config).events.find(
     (event) => event.type === 'damage' && event.skillName === 'Shadow Flare'
@@ -777,14 +732,8 @@ test('stealth replaces weapon skill 1 without a separate palette group', () => {
     specialization: 'Core',
     time: 1,
     activeWeaponSet: 1,
-    build: {
-      weapons: ['Dagger', 'Dagger'],
-      alternateWeapons: ['Pistol', 'Pistol']
-    },
-    professionState: {
-      [STATE.STEALTH_UNTIL]: 4,
-      [STATE.REVEALED_UNTIL]: 0
-    }
+    build: { weapons: ['Dagger', 'Dagger'], alternateWeapons: ['Pistol', 'Pistol'] },
+    professionState: { [STATE.STEALTH_UNTIL]: 4, [STATE.REVEALED_UNTIL]: 0 }
   };
   const groups = thiefProfession.ui.paletteGroups(context);
 
@@ -920,10 +869,7 @@ test('Deadeye palette uses malicious stealth attacks and one stateful rifle bar'
     [STATE.STORED_STOLEN_SKILL_COUNT]: 1
   };
   const stolenGroup = thiefProfession.ui
-    .paletteGroups({
-      specialization: 'Deadeye',
-      professionState: storedStolenSkillState
-    })
+    .paletteGroups({ specialization: 'Deadeye', professionState: storedStolenSkillState })
     .find((group) => group.id === 'deadeye-stolen-skills');
 
   assert.deepEqual(stolenGroup.skillIds, deadeyeStolenSkillIds);
@@ -957,12 +903,7 @@ test('Thief weapon chains and follow-ups occupy one live palette tile', () => {
         weaponSet2Primary: '',
         weaponSet2Secondary: ''
       }).planningState,
-      build: {
-        ...defaults,
-        weapons,
-        alternateWeapons: ['', ''],
-        specializations
-      },
+      build: { ...defaults, weapons, alternateWeapons: ['', ''], specializations },
       specialization: thiefAppAdapter.eliteSpecialization({
         ...defaults,
         weapons,
@@ -1113,10 +1054,7 @@ test('Daredevil capacity and every dodge replacement resolve explicitly', () => 
 
   for (const [selectedDodge, eventType] of expectations) {
     const traitId = TRAIT[selectedDodge.toUpperCase().replace(/[^A-Z0-9]+/g, '_')];
-    const result = simulate('Daredevil', ['Dodge'], {
-      selectedDodge,
-      selectedTraitIds: [traitId]
-    });
+    const result = simulate('Daredevil', ['Dodge'], { selectedDodge, selectedTraitIds: [traitId] });
 
     assert.equal(result.planningState.profession[STATE.ENDURANCE].maximum, 150);
     assert.ok(result.events.some((event) => event.type === eventType));
@@ -1430,9 +1368,7 @@ test('Deadeye malice resolves on the first hit and malicious impact', () => {
   runThief(
     mercyRotation,
     { ...baseConfig, ...rifleConfig, specialization: 'Deadeye' },
-    {
-      probes: [[mercyEvent.at, (runtime) => afterImpact.push(runtime.profession.specialization.state.malice.value)]]
-    }
+    { probes: [[mercyEvent.at, (runtime) => afterImpact.push(runtime.profession.specialization.state.malice.value)]] }
   );
   assert.deepEqual(afterImpact, [2]);
 
@@ -1456,10 +1392,7 @@ test('Kneel replaces the rifle bar until Free Action or weapon swap', () => {
 });
 
 test('Deadeye rifle stance rejects every inactive replacement', () => {
-  const rifle = {
-    primaryWeapon: 'Rifle',
-    secondaryWeapon: ''
-  };
+  const rifle = { primaryWeapon: 'Rifle', secondaryWeapon: '' };
 
   for (const skill of ['Deadly Aim', 'Three Round Burst', "Spotter's Shot", 'Free Action']) {
     const result = simulate('Deadeye', [skill], rifle);
@@ -1498,12 +1431,7 @@ test('initiative uses shared warning codes and cost-gate priority', () => {
     const codes = [];
     const result = runThief(
       ["Sniper's Cover"],
-      {
-        specialization: 'Deadeye',
-        primaryWeapon: 'Rifle',
-        secondaryWeapon: '',
-        initialInitiative: 0
-      },
+      { specialization: 'Deadeye', primaryWeapon: 'Rifle', secondaryWeapon: '', initialInitiative: 0 },
       {
         catalog: (live) =>
           withSkill(live, ID.SNIPERS_COVER, { cost: { resource: 'initiative', amount: initiativeCost } }),
@@ -1528,9 +1456,7 @@ test('initiative availability includes signet grants alongside ordinary recovery
   const result = runThief(
     ['Double Strike'],
     { ...baseConfig, initialInitiative: 0, selectedSkillIds: [13064] },
-    {
-      catalog: (live) => withSkill(live, ID.DOUBLE_STRIKE, { cost: { resource: 'initiative', amount: 11 } })
-    }
+    { catalog: (live) => withSkill(live, ID.DOUBLE_STRIKE, { cost: { resource: 'initiative', amount: 11 } }) }
   );
   assert.deepEqual(result.warnings, []);
   assert.equal(result.steps[0].start, 10000);

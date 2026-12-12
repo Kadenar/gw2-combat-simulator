@@ -72,15 +72,7 @@ export const WEAVER_PISTOL_SKILL_MECHANICS: Readonly<Record<number, SkillDefinit
         do: {
           type: 'elementalist.weaver.pistol.frostfire-water',
           id: 'frostfire-water',
-          effects: [
-            {
-              type: 'condition',
-              name: 'Water',
-              condition: CONDITION.VULNERABILITY,
-              stacks: 4,
-              duration: 8
-            }
-          ]
+          effects: [{ type: 'condition', name: 'Water', condition: CONDITION.VULNERABILITY, stacks: 4, duration: 8 }]
         }
       },
       { on: 'castCommit', do: { type: 'elementalist.weaver.pistol.settle' } }
@@ -106,20 +98,10 @@ export const WEAVER_PISTOL_SKILL_MECHANICS: Readonly<Record<number, SkillDefinit
         type: 'strike',
         coefficient: 0.8,
         comboFinishers: [
-          {
-            attemptGroup: 'effect:1:tick:1',
-            ownerId: 'elementalist',
-            finisherType: COMBO_FINISHER.PROJECTILE
-          }
+          { attemptGroup: 'effect:1:tick:1', ownerId: 'elementalist', finisherType: COMBO_FINISHER.PROJECTILE }
         ]
       },
-      {
-        type: 'condition',
-        condition: CONDITION.BLINDNESS,
-        stacks: 1,
-        duration: 2,
-        applications: 1
-      },
+      { type: 'condition', condition: CONDITION.BLINDNESS, stacks: 1, duration: 2, applications: 1 },
       { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 5, duration: 5 }
     ]),
     // Read matching bullets at commitment before consuming them; with none loaded, stock the live primary.
@@ -160,15 +142,7 @@ export const WEAVER_PISTOL_SKILL_MECHANICS: Readonly<Record<number, SkillDefinit
         do: {
           type: 'elementalist.weaver.pistol.meteor-earth',
           id: 'meteor-earth',
-          effects: [
-            {
-              type: 'condition',
-              name: 'Earth',
-              condition: CONDITION.BLEEDING,
-              stacks: 3,
-              duration: 8
-            }
-          ]
+          effects: [{ type: 'condition', name: 'Earth', condition: CONDITION.BLEEDING, stacks: 3, duration: 8 }]
         }
       },
       { on: 'castCommit', do: { type: 'elementalist.weaver.pistol.settle' } }
@@ -256,11 +230,7 @@ export const WEAVER_PISTOL_SKILL_MECHANICS: Readonly<Record<number, SkillDefinit
         type: 'strike',
         coefficient: 0.7,
         comboFinishers: [
-          {
-            attemptGroup: 'effect:1:tick:1',
-            ownerId: 'elementalist',
-            finisherType: COMBO_FINISHER.PROJECTILE
-          }
+          { attemptGroup: 'effect:1:tick:1', ownerId: 'elementalist', finisherType: COMBO_FINISHER.PROJECTILE }
         ]
       },
       { type: 'condition', condition: CONDITION.WEAKNESS, stacks: 1, duration: 3 },
@@ -279,15 +249,7 @@ export const WEAVER_PISTOL_SKILL_MECHANICS: Readonly<Record<number, SkillDefinit
         do: {
           type: 'elementalist.weaver.pistol.enervating-earth',
           id: 'enervating-earth',
-          effects: [
-            {
-              type: 'condition',
-              name: 'Earth',
-              condition: CONDITION.BLEEDING,
-              stacks: 4,
-              duration: 8
-            }
-          ]
+          effects: [{ type: 'condition', name: 'Earth', condition: CONDITION.BLEEDING, stacks: 4, duration: 8 }]
         }
       },
       { on: 'castCommit', do: { type: 'elementalist.weaver.pistol.settle' } }
@@ -444,6 +406,7 @@ const weaverPistolSideEffects: RuntimeHooks<ElementalistRuntimeState, Elementali
 };
 
 /** Registers dual-attunement pistol bullet actions with the Weaver hook assembly. */
-export const weaverPistolLifecycle = {
-  sideEffectHandlers: weaverPistolSideEffects
-} satisfies RuntimeHooks<ElementalistRuntimeState, ElementalistSkill>;
+export const weaverPistolLifecycle = { sideEffectHandlers: weaverPistolSideEffects } satisfies RuntimeHooks<
+  ElementalistRuntimeState,
+  ElementalistSkill
+>;

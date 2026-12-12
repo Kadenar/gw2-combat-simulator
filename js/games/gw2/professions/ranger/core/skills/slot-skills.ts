@@ -69,17 +69,8 @@ export const RANGER_CORE_SLOT_SKILL_MECHANICS: Readonly<Record<number, SkillDefi
     cooldown: 25,
     castTimeMs: 333,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 0.2,
-        hits: 1
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.BLEEDING,
-        stacks: 6,
-        duration: 6
-      }
+      { type: 'strike', coefficient: 0.2, hits: 1 },
+      { type: 'condition', condition: CONDITION.BLEEDING, stacks: 6, duration: 6 }
     ]
   },
   [ID.TROLL_UNGUENT]: {
@@ -122,13 +113,7 @@ export const RANGER_CORE_SLOT_SKILL_MECHANICS: Readonly<Record<number, SkillDefi
     castTimeMs: 520,
     // Share timing defaults while preserving each packet, effect order, and local schedule.
     effects: impactEffects({ timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        ticks: [520, 1520, 2520, 3520].map((atMs) => ({
-          atMs,
-          coefficient: 0.2
-        }))
-      },
+      { type: 'strike', ticks: [520, 1520, 2520, 3520].map((atMs) => ({ atMs, coefficient: 0.2 })) },
       ...[520, 1520, 2520, 3520].map((atMs) => ({
         type: 'condition' as const,
         condition: CONDITION.IMMOBILIZED,
@@ -148,13 +133,7 @@ export const RANGER_CORE_SLOT_SKILL_MECHANICS: Readonly<Record<number, SkillDefi
     castTimeMs: 600,
     interruptCommitMs: 440,
     comboFields: [
-      {
-        ownerId: 'ranger',
-        fieldType: COMBO_FIELD.ICE,
-        duration: 5,
-        startMs: 880,
-        startAnchor: 'castStart'
-      }
+      { ownerId: 'ranger', fieldType: COMBO_FIELD.ICE, duration: 5, startMs: 880, startAnchor: 'castStart' }
     ],
     // Share timing defaults while preserving each packet, effect order, and local schedule.
     effects: impactEffects({ timingAnchor: 'castStart', timingScale: 'fixed', persistsAfterInterrupt: true }, [
@@ -167,13 +146,7 @@ export const RANGER_CORE_SLOT_SKILL_MECHANICS: Readonly<Record<number, SkillDefi
           duration: 2
         }))
       },
-      {
-        type: 'strike',
-        ticks: [880, 1880, 2880, 3880, 4880].map((atMs) => ({
-          atMs,
-          coefficient: 1
-        }))
-      }
+      { type: 'strike', ticks: [880, 1880, 2880, 3880, 4880].map((atMs) => ({ atMs, coefficient: 1 })) }
     ])
   },
   [ID.STORM_SPIRIT]: {
@@ -185,12 +158,7 @@ export const RANGER_CORE_SLOT_SKILL_MECHANICS: Readonly<Record<number, SkillDefi
     cooldown: 20,
     castTimeMs: 360,
     effects: [
-      {
-        type: 'condition',
-        condition: CONDITION.VULNERABILITY,
-        stacks: 10,
-        duration: 10
-      },
+      { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 10, duration: 10 },
       spiritShakes(BOON.FURY, 2)
     ],
     // A committed summon invokes Call Lightning; the parent owns only its summon reward and boon shakes.
@@ -236,31 +204,14 @@ export const RANGER_CORE_SLOT_SKILL_MECHANICS: Readonly<Record<number, SkillDefi
     castTimeMs: 600,
     interruptCommitMs: 440,
     comboFields: [
-      {
-        ownerId: 'ranger',
-        fieldType: COMBO_FIELD.POISON,
-        duration: 2,
-        startMs: 1400,
-        startAnchor: 'castStart'
-      }
+      { ownerId: 'ranger', fieldType: COMBO_FIELD.POISON, duration: 2, startMs: 1400, startAnchor: 'castStart' }
     ],
     // Share timing defaults while preserving each packet, effect order, and local schedule.
     effects: impactEffects({ timingAnchor: 'castStart', timingScale: 'fixed', persistsAfterInterrupt: true }, [
-      {
-        type: 'strike',
-        ticks: [1400, 2400, 3400].map((atMs) => ({
-          atMs,
-          coefficient: 0.3
-        }))
-      },
+      { type: 'strike', ticks: [1400, 2400, 3400].map((atMs) => ({ atMs, coefficient: 0.3 })) },
       {
         type: 'condition',
-        ticks: [1400, 2400, 3400].map((atMs) => ({
-          atMs,
-          condition: CONDITION.POISONED,
-          stacks: 2,
-          duration: 8
-        }))
+        ticks: [1400, 2400, 3400].map((atMs) => ({ atMs, condition: CONDITION.POISONED, stacks: 2, duration: 8 }))
       }
     ])
   },
@@ -303,12 +254,7 @@ export const RANGER_CORE_SLOT_SKILL_MECHANICS: Readonly<Record<number, SkillDefi
     castTimeMs: 360,
     effects: [
       spiritShakes(BOON.MIGHT, 15, 2),
-      {
-        type: 'condition',
-        condition: CONDITION.BLINDNESS,
-        stacks: 1,
-        duration: 5
-      }
+      { type: 'condition', condition: CONDITION.BLINDNESS, stacks: 1, duration: 5 }
     ],
     // A committed summon schedules Solar Flare alongside its first shake.
     sideEffects: [{ on: 'castCommit', do: { type: 'ranger.sun-spirit' } }]
@@ -354,18 +300,8 @@ export const RANGER_CORE_SLOT_SKILL_MECHANICS: Readonly<Record<number, SkillDefi
     cooldown: 20,
     castTimeMs: 500,
     effects: [
-      {
-        type: 'condition',
-        condition: CONDITION.CRIPPLED,
-        stacks: 1,
-        duration: 2
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.SLOW,
-        stacks: 1,
-        duration: 1
-      },
+      { type: 'condition', condition: CONDITION.CRIPPLED, stacks: 1, duration: 2 },
+      { type: 'condition', condition: CONDITION.SLOW, stacks: 1, duration: 1 },
       // Immobilize applies once when the area is created, independently of its pulses (wiki: Muddy_Terrain).
       { type: 'condition', condition: CONDITION.IMMOBILIZED, stacks: 1, duration: 3 }
     ]
@@ -488,13 +424,7 @@ export const RANGER_CORE_SLOT_SKILL_MECHANICS: Readonly<Record<number, SkillDefi
     castTimeMs: 680,
     // Share timing defaults while preserving each packet, effect order, and local schedule.
     effects: impactEffects({ timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        ticks: [1560, 3080, 4600, 6120, 7640].map((atMs) => ({
-          atMs,
-          coefficient: 0.16
-        }))
-      },
+      { type: 'strike', ticks: [1560, 3080, 4600, 6120, 7640].map((atMs) => ({ atMs, coefficient: 0.16 })) },
       {
         type: 'condition',
         ticks: [1560, 3080, 4600, 6120, 7640].map((atMs) => ({
@@ -523,14 +453,7 @@ export const RANGER_CORE_SLOT_SKILL_MECHANICS: Readonly<Record<number, SkillDefi
     slot: 'Utility',
     cooldown: 0,
     castTimeMs: 500,
-    effects: [
-      {
-        type: 'condition',
-        condition: CONDITION.BURNING,
-        stacks: 3,
-        duration: 6
-      }
-    ]
+    effects: [{ type: 'condition', condition: CONDITION.BURNING, stacks: 3, duration: 6 }]
   },
   [ID.CALL_LIGHTNING]: {
     name: 'Call Lightning',
@@ -543,12 +466,7 @@ export const RANGER_CORE_SLOT_SKILL_MECHANICS: Readonly<Record<number, SkillDefi
     // The spirit owns the slam formula; the Ranger supplies critical stats and outgoing modifiers.
     effects: [
       { type: 'control', controlKind: CONTROL.DAZE },
-      {
-        type: 'strike',
-        coefficient: 2,
-        weaponStrengthProfileId: 'summon.storm-spirit',
-        hits: 1
-      }
+      { type: 'strike', coefficient: 2, weaponStrengthProfileId: 'summon.storm-spirit', hits: 1 }
     ]
   },
   [ID.QUAKE]: {
@@ -559,18 +477,8 @@ export const RANGER_CORE_SLOT_SKILL_MECHANICS: Readonly<Record<number, SkillDefi
     cooldown: 0,
     castTimeMs: 500,
     effects: [
-      {
-        type: 'condition',
-        condition: CONDITION.CRIPPLED,
-        stacks: 1,
-        duration: 6
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.WEAKNESS,
-        stacks: 1,
-        duration: 6
-      }
+      { type: 'condition', condition: CONDITION.CRIPPLED, stacks: 1, duration: 6 },
+      { type: 'condition', condition: CONDITION.WEAKNESS, stacks: 1, duration: 6 }
     ]
   },
   [ID.COLD_SNAP]: {
@@ -599,14 +507,7 @@ export const RANGER_CORE_SLOT_SKILL_MECHANICS: Readonly<Record<number, SkillDefi
     cooldown: 24,
     skillFamily: 'Command',
     castTimeMs: 333,
-    effects: [
-      {
-        type: 'boon',
-        boon: BOON.PROTECTION,
-        duration: 4,
-        stacks: 1
-      }
-    ]
+    effects: [{ type: 'boon', boon: BOON.PROTECTION, duration: 4, stacks: 1 }]
   },
   [ID.GUARD]: {
     name: '"Guard!"',
@@ -616,14 +517,7 @@ export const RANGER_CORE_SLOT_SKILL_MECHANICS: Readonly<Record<number, SkillDefi
     cooldown: 24,
     skillFamily: 'Command',
     castTimeMs: 333,
-    effects: [
-      {
-        type: 'boon',
-        boon: BOON.MIGHT,
-        duration: 10,
-        stacks: 1
-      }
-    ]
+    effects: [{ type: 'boon', boon: BOON.MIGHT, duration: 10, stacks: 1 }]
   },
   [ID.SIC_EM]: {
     name: '"Sic \'Em!"',
@@ -939,12 +833,7 @@ export function triggerStrengthOfThePack(context: RangerResolverContext, event: 
       audience:
         merged || !pet
           ? { recipients: RECIPIENT.SELF }
-          : {
-              recipients: RECIPIENT.SUMMONS,
-              affectsSelf: true,
-              maximumRecipients: 2,
-              eligibleCompanionIds: [pet.id]
-            }
+          : { recipients: RECIPIENT.SUMMONS, affectsSelf: true, maximumRecipients: 2, eligibleCompanionIds: [pet.id] }
     },
     durationContext: event
   });

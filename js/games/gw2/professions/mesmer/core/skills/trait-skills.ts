@@ -25,12 +25,7 @@ export const MESMER_CORE_TRAIT_SKILLS: readonly MesmerSkill[] = [
         { name: 'Strike', weaponStrengthProfileId: 'nonweapon.unequipped' }
       ),
       conditionTimeline(
-        LESSER_CHAOS_STORM_PULSES_MS.map((atMs) => ({
-          atMs,
-          condition: CONDITION.POISONED,
-          duration: 2,
-          stacks: 1
-        })),
+        LESSER_CHAOS_STORM_PULSES_MS.map((atMs) => ({ atMs, condition: CONDITION.POISONED, duration: 2, stacks: 1 })),
         { name: 'Poison' }
       )
     ])

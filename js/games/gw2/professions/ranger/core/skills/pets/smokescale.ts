@@ -20,12 +20,7 @@ export const RANGER_CORE_SMOKESCALE_PET_SKILL_MECHANICS: Readonly<Record<number,
     castTimeMs: RANGER_PET_SKILL_TIMINGS[ID.SMOKESCALE_BITE]!.castTimeMs,
     quicknessCastTimeMs: RANGER_PET_SKILL_TIMINGS[ID.SMOKESCALE_BITE]!.quicknessCastTimeMs,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 0.56,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      },
+      { type: 'strike', coefficient: 0.56, source: 'ranger-pet', actorType: ACTOR.SUMMON },
       {
         type: 'condition',
         condition: CONDITION.BLEEDING,
@@ -47,12 +42,7 @@ export const RANGER_CORE_SMOKESCALE_PET_SKILL_MECHANICS: Readonly<Record<number,
     castTimeMs: RANGER_PET_SKILL_TIMINGS[ID.SMOKESCALE_TAKEDOWN]!.castTimeMs,
     quicknessCastTimeMs: RANGER_PET_SKILL_TIMINGS[ID.SMOKESCALE_TAKEDOWN]!.quicknessCastTimeMs,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 0.5,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      },
+      { type: 'strike', coefficient: 0.5, source: 'ranger-pet', actorType: ACTOR.SUMMON },
       {
         type: 'condition',
         condition: CONDITION.CRIPPLED,
@@ -74,22 +64,13 @@ export const RANGER_CORE_SMOKESCALE_PET_SKILL_MECHANICS: Readonly<Record<number,
     castTimeMs: RANGER_PET_SKILL_TIMINGS[ID.SMOKESCALE_SMOKE_ASSAULT]!.castTimeMs,
     quicknessCastTimeMs: RANGER_PET_SKILL_TIMINGS[ID.SMOKESCALE_SMOKE_ASSAULT]!.quicknessCastTimeMs,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1.25,
-        hits: 5,
-        atMs: 0,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      },
+      { type: 'strike', coefficient: 1.25, hits: 5, atMs: 0, source: 'ranger-pet', actorType: ACTOR.SUMMON },
       {
         type: 'boon',
         boon: BOON.MIGHT,
         duration: 8,
         stacks: 5,
-        audience: {
-          recipients: RECIPIENT.SELF
-        },
+        audience: { recipients: RECIPIENT.SELF },
         source: 'ranger-pet',
         actorType: ACTOR.SUMMON
       }

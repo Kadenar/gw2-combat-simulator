@@ -20,20 +20,8 @@ export const ENGINEER_WEAPONS_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Ski
     interruptCommitMs: 360,
     // Spear autoattacks land before recovery ends; strike and conditions share the measured impact.
     effects: impactEffects({ atMs: 360, timingAnchor: 'castStart', timingScale: 'cast' }, [
-      {
-        type: 'strike',
-        coefficient: 0.45,
-        hits: 1,
-        name: 'Puncturing Jab',
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.BLEEDING,
-        stacks: 1,
-        duration: 6,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'strike', coefficient: 0.45, hits: 1, name: 'Puncturing Jab', actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.BLEEDING, stacks: 1, duration: 6, actorType: ACTOR.PLAYER }
     ])
   },
   [ID.RENDING_STRIKE]: {
@@ -49,27 +37,9 @@ export const ENGINEER_WEAPONS_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Ski
     // The strike lands before recovery ends; cancelling recovery still advances the spear chain.
     interruptCommitMs: 400,
     effects: impactEffects({ atMs: 400, timingAnchor: 'castStart', timingScale: 'cast' }, [
-      {
-        type: 'strike',
-        coefficient: 0.65,
-        hits: 1,
-        name: 'Rending Strike',
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.BLEEDING,
-        stacks: 1,
-        duration: 6,
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.VULNERABILITY,
-        stacks: 1,
-        duration: 8,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'strike', coefficient: 0.65, hits: 1, name: 'Rending Strike', actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.BLEEDING, stacks: 1, duration: 6, actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 1, duration: 8, actorType: ACTOR.PLAYER }
     ])
   },
   [ID.AMPLIFYING_SLICE]: {
@@ -85,27 +55,9 @@ export const ENGINEER_WEAPONS_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Ski
     interruptCommitMs: 600,
     // The finishing sweep applies its damage and conditions before its final recovery.
     effects: impactEffects({ atMs: 600, timingAnchor: 'castStart', timingScale: 'cast' }, [
-      {
-        type: 'strike',
-        coefficient: 0.99,
-        hits: 1,
-        name: 'Amplifying Slice',
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.BLEEDING,
-        stacks: 2,
-        duration: 6,
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.VULNERABILITY,
-        stacks: 2,
-        duration: 6,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'strike', coefficient: 0.99, hits: 1, name: 'Amplifying Slice', actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.BLEEDING, stacks: 2, duration: 6, actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 2, duration: 6, actorType: ACTOR.PLAYER }
     ])
   },
   [ID.CONDUIT_SURGE]: {
@@ -129,19 +81,8 @@ export const ENGINEER_WEAPONS_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Ski
           type: 'engineer.conduit-surge',
           id: 'payload',
           effects: [
-            {
-              name: 'Conduit Surge',
-              type: 'strike',
-              coefficient: 1.2,
-              hits: 1
-            },
-            {
-              name: 'Burning',
-              type: 'condition',
-              condition: CONDITION.BURNING,
-              stacks: 1,
-              duration: 7
-            }
+            { name: 'Conduit Surge', type: 'strike', coefficient: 1.2, hits: 1 },
+            { name: 'Burning', type: 'condition', condition: CONDITION.BURNING, stacks: 1, duration: 7 }
           ]
         }
       }
@@ -165,25 +106,9 @@ export const ENGINEER_WEAPONS_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Ski
           type: 'engineer.lightning-rod',
           id: 'payload',
           effects: [
-            {
-              name: 'Lightning Rod Pulse',
-              type: 'strike',
-              coefficient: 0.17,
-              hits: 1
-            },
-            {
-              name: 'Vulnerability',
-              type: 'condition',
-              condition: CONDITION.VULNERABILITY,
-              stacks: 1,
-              duration: 8
-            },
-            {
-              name: 'Focused Lightning Rod Pulse',
-              type: 'strike',
-              coefficient: 0.3,
-              hits: 1
-            },
+            { name: 'Lightning Rod Pulse', type: 'strike', coefficient: 0.17, hits: 1 },
+            { name: 'Vulnerability', type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 1, duration: 8 },
+            { name: 'Focused Lightning Rod Pulse', type: 'strike', coefficient: 0.3, hits: 1 },
             {
               name: 'Focused Vulnerability',
               type: 'condition',
@@ -221,39 +146,11 @@ export const ENGINEER_WEAPONS_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Ski
           type: 'engineer.electric-artillery',
           id: 'payload',
           effects: [
-            {
-              name: 'Electric Artillery',
-              type: 'strike',
-              coefficient: 1,
-              hits: 1
-            },
-            {
-              name: 'Immobilized',
-              type: 'condition',
-              condition: CONDITION.IMMOBILIZED,
-              stacks: 1,
-              duration: 2
-            },
-            {
-              name: 'Vulnerability',
-              type: 'condition',
-              condition: CONDITION.VULNERABILITY,
-              stacks: 1,
-              duration: 8
-            },
-            {
-              name: 'Burning',
-              type: 'condition',
-              condition: CONDITION.BURNING,
-              stacks: 2,
-              duration: 3
-            },
-            {
-              name: 'Focused Electric Artillery',
-              type: 'strike',
-              coefficient: 1.5,
-              hits: 1
-            },
+            { name: 'Electric Artillery', type: 'strike', coefficient: 1, hits: 1 },
+            { name: 'Immobilized', type: 'condition', condition: CONDITION.IMMOBILIZED, stacks: 1, duration: 2 },
+            { name: 'Vulnerability', type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 1, duration: 8 },
+            { name: 'Burning', type: 'condition', condition: CONDITION.BURNING, stacks: 2, duration: 3 },
+            { name: 'Focused Electric Artillery', type: 'strike', coefficient: 1.5, hits: 1 },
             {
               name: 'Focused Immobilized',
               type: 'condition',
@@ -268,13 +165,7 @@ export const ENGINEER_WEAPONS_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Ski
               stacks: 1,
               duration: 8
             },
-            {
-              name: 'Focused Burning',
-              type: 'condition',
-              condition: CONDITION.BURNING,
-              stacks: 2,
-              duration: 3
-            }
+            { name: 'Focused Burning', type: 'condition', condition: CONDITION.BURNING, stacks: 2, duration: 3 }
           ]
         }
       }
@@ -289,20 +180,8 @@ export const ENGINEER_WEAPONS_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Ski
     cooldown: 15,
     castTimeMs: 680,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 2,
-        hits: 1,
-        name: 'Roiling Skies',
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.CRIPPLED,
-        stacks: 1,
-        duration: 5,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'strike', coefficient: 2, hits: 1, name: 'Roiling Skies', actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.CRIPPLED, stacks: 1, duration: 5, actorType: ACTOR.PLAYER }
     ],
     // Select launch or stun from the live Focused state when the cast commits.
     sideEffects: [{ on: 'castCommit', do: { type: 'engineer.roiling-skies' } }]
@@ -327,20 +206,9 @@ export const ENGINEER_WEAPONS_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Ski
         damageKind: 'explosion',
         actorType: ACTOR.PLAYER,
         // Only the primary impact is the blast; focused follow-up packets must not create extra combos.
-        comboFinishers: [
-          {
-            ownerId: 'engineer',
-            finisherType: COMBO_FINISHER.BLAST
-          }
-        ]
+        comboFinishers: [{ ownerId: 'engineer', finisherType: COMBO_FINISHER.BLAST }]
       },
-      {
-        type: 'condition',
-        condition: CONDITION.BURNING,
-        stacks: 3,
-        duration: 4,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'condition', condition: CONDITION.BURNING, stacks: 3, duration: 4, actorType: ACTOR.PLAYER }
     ]
   },
   [ID.FOCUSED_DEVASTATION]: {

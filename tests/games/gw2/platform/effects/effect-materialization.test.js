@@ -44,14 +44,7 @@ test('materialization retains base clone identity while effect and tick metadata
         ? {}
         : {
             ticks: [
-              {
-                atMs: 0,
-                coefficient: 1,
-                condition: 'Bleeding',
-                stacks: 1,
-                duration: 2,
-                metadata: { blade: false }
-              }
+              { atMs: 0, coefficient: 1, condition: 'Bleeding', stacks: 1, duration: 2, metadata: { blade: false } }
             ]
           })
     };
@@ -77,14 +70,7 @@ test('canonical strike timelines reject invalid or ambiguous hits', () => {
   const skillWithTicks = (ticks) => ({
     id: 930024,
     name: 'Invalid Tick Fixture',
-    effects: [
-      {
-        type: 'strike',
-        ticks,
-        timingAnchor: 'castStart',
-        timingScale: 'fixed'
-      }
-    ]
+    effects: [{ type: 'strike', ticks, timingAnchor: 'castStart', timingScale: 'fixed' }]
   });
 
   assert.throws(
@@ -100,10 +86,7 @@ test('canonical strike timelines reject invalid or ambiguous hits', () => {
     /chronological/
   );
   assert.throws(
-    () =>
-      createCanonicalCatalog({
-        skills: [skillWithTicks([{ atMs: 0, coefficient: -0.2 }])]
-      }),
+    () => createCanonicalCatalog({ skills: [skillWithTicks([{ atMs: 0, coefficient: -0.2 }])] }),
     /non-negative coefficient/
   );
   assert.throws(
@@ -165,13 +148,7 @@ test('canonical strikes divide aggregate coefficients without changing total dam
   assert.throws(
     () =>
       createCanonicalCatalog({
-        skills: [
-          {
-            id: 930028,
-            name: 'Untimed Aggregate',
-            effects: [{ type: 'strike', coefficient: 1.8, hits: 2 }]
-          }
-        ]
+        skills: [{ id: 930028, name: 'Untimed Aggregate', effects: [{ type: 'strike', coefficient: 1.8, hits: 2 }] }]
       }),
     /explicit atMs/
   );
@@ -234,14 +211,7 @@ test('strike ticks preserve independent summon formula fields at runtime', () =>
 });
 
 test('canonical effects allow negative offsets only from cast end', () => {
-  const effect = {
-    type: 'strike',
-    coefficient: 1,
-    hits: 1,
-    atMs: -40,
-    timingAnchor: 'castEnd',
-    timingScale: 'fixed'
-  };
+  const effect = { type: 'strike', coefficient: 1, hits: 1, atMs: -40, timingAnchor: 'castEnd', timingScale: 'fixed' };
   const catalog = createCanonicalCatalog({
     skills: [{ id: 930025, name: 'Cast-End Offset Fixture', effects: [effect] }]
   });
@@ -250,13 +220,7 @@ test('canonical effects allow negative offsets only from cast end', () => {
   assert.throws(
     () =>
       createCanonicalCatalog({
-        skills: [
-          {
-            id: 930025,
-            name: 'Cast-Start Offset Fixture',
-            effects: [{ ...effect, timingAnchor: 'castStart' }]
-          }
-        ]
+        skills: [{ id: 930025, name: 'Cast-Start Offset Fixture', effects: [{ ...effect, timingAnchor: 'castStart' }] }]
       }),
     /may only be negative when anchored to castEnd/
   );
@@ -321,30 +285,12 @@ test('canonical condition timelines reject invalid or ambiguous applications', (
   const skillWithTicks = (ticks) => ({
     id: 930026,
     name: 'Invalid Condition Timeline Fixture',
-    effects: [
-      {
-        type: 'condition',
-        ticks,
-        timingAnchor: 'castStart',
-        timingScale: 'fixed'
-      }
-    ]
+    effects: [{ type: 'condition', ticks, timingAnchor: 'castStart', timingScale: 'fixed' }]
   });
 
   assert.throws(
     () =>
-      createCanonicalCatalog({
-        skills: [
-          skillWithTicks([
-            {
-              atMs: 0,
-              condition: 'Burning',
-              stacks: 0,
-              duration: 2
-            }
-          ])
-        ]
-      }),
+      createCanonicalCatalog({ skills: [skillWithTicks([{ atMs: 0, condition: 'Burning', stacks: 0, duration: 2 }])] }),
     /positive stacks/
   );
   assert.throws(
@@ -352,26 +298,12 @@ test('canonical condition timelines reject invalid or ambiguous applications', (
       createCanonicalCatalog({
         skills: [
           {
-            ...skillWithTicks([
-              {
-                atMs: 0,
-                condition: 'Burning',
-                stacks: 1,
-                duration: 2
-              }
-            ]),
+            ...skillWithTicks([{ atMs: 0, condition: 'Burning', stacks: 1, duration: 2 }]),
             effects: [
               {
                 type: 'condition',
                 condition: 'Burning',
-                ticks: [
-                  {
-                    atMs: 0,
-                    condition: 'Burning',
-                    stacks: 1,
-                    duration: 2
-                  }
-                ],
+                ticks: [{ atMs: 0, condition: 'Burning', stacks: 1, duration: 2 }],
                 timingAnchor: 'castStart',
                 timingScale: 'fixed'
               }

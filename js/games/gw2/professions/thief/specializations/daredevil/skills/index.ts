@@ -29,11 +29,7 @@ const DAREDEVIL_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition>> = {
         timingAnchor: 'castEnd',
         timingScale: 'fixed'
       },
-      {
-        type: 'control',
-        actorType: ACTOR.PLAYER,
-        controlKind: CONTROL.DAZE
-      }
+      { type: 'control', actorType: ACTOR.PLAYER, controlKind: CONTROL.DAZE }
     ]
   },
   [ID.FINISHING_BLOW]: {
@@ -70,11 +66,7 @@ const DAREDEVIL_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition>> = {
         timingAnchor: 'castEnd',
         timingScale: 'fixed'
       },
-      {
-        type: 'control',
-        actorType: ACTOR.PLAYER,
-        controlKind: CONTROL.LAUNCH
-      }
+      { type: 'control', actorType: ACTOR.PLAYER, controlKind: CONTROL.LAUNCH }
     ]
   },
   [ID.IMPAIRING_DAGGERS]: {
@@ -150,11 +142,7 @@ const DAREDEVIL_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition>> = {
         timingAnchor: 'castEnd',
         timingScale: 'fixed'
       },
-      {
-        type: 'control',
-        actorType: ACTOR.PLAYER,
-        controlKind: CONTROL.KNOCKDOWN
-      }
+      { type: 'control', actorType: ACTOR.PLAYER, controlKind: CONTROL.KNOCKDOWN }
     ],
     sideEffects: PHYSICAL_ENDURANCE
   },
@@ -177,11 +165,7 @@ const DAREDEVIL_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition>> = {
         timingAnchor: 'castEnd',
         timingScale: 'fixed'
       },
-      {
-        type: 'control',
-        actorType: ACTOR.PLAYER,
-        controlKind: CONTROL.DAZE
-      }
+      { type: 'control', actorType: ACTOR.PLAYER, controlKind: CONTROL.DAZE }
     ],
     sideEffects: PHYSICAL_ENDURANCE
   },
@@ -224,11 +208,7 @@ const DAREDEVIL_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition>> = {
         timingAnchor: 'castEnd',
         timingScale: 'fixed'
       },
-      {
-        type: 'control',
-        actorType: ACTOR.PLAYER,
-        controlKind: CONTROL.STUN
-      }
+      { type: 'control', actorType: ACTOR.PLAYER, controlKind: CONTROL.STUN }
     ],
     // A committed follow-up consumes its window and restores the parent.
     sideEffects: [{ on: 'castCommit', do: { type: 'flipConsume', skillId: ID.PALM_STRIKE } }]
@@ -282,10 +262,7 @@ const DAREDEVIL_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition>> = {
       {
         on: 'castCommit',
         when: (_runtime, cast) => cast.command.offTarget !== true && !castWasInterrupted(cast),
-        do: {
-          type: 'flipArm',
-          skillId: ID.PALM_STRIKE
-        }
+        do: { type: 'flipArm', skillId: ID.PALM_STRIKE }
       }
     ]
   },
@@ -315,14 +292,7 @@ const DAREDEVIL_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition>> = {
     patchAuthoringExcluded: true,
     cooldown: 0,
     castTimeMs: 520,
-    effects: [
-      {
-        type: 'boon',
-        boon: BOON.SWIFTNESS,
-        duration: 10,
-        stacks: 1
-      }
-    ]
+    effects: [{ type: 'boon', boon: BOON.SWIFTNESS, duration: 10, stacks: 1 }]
   },
   [ID.IMPALING_LOTUS]: {
     name: 'Impaling Lotus',
@@ -331,12 +301,7 @@ const DAREDEVIL_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition>> = {
     slot: 'Action',
     cooldown: 0,
     castTimeMs: 0,
-    comboFinishers: [
-      {
-        ownerId: 'thief',
-        finisherType: COMBO_FINISHER.WHIRL
-      }
-    ],
+    comboFinishers: [{ ownerId: 'thief', finisherType: COMBO_FINISHER.WHIRL }],
     // Share timing defaults while preserving each packet, effect order, and local schedule.
     effects: impactEffects({ timingAnchor: 'castStart', timingScale: 'fixed' }, [
       {
@@ -348,24 +313,9 @@ const DAREDEVIL_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition>> = {
       {
         type: 'condition',
         ticks: [
-          {
-            atMs: 200,
-            condition: CONDITION.BLEEDING,
-            stacks: 2,
-            duration: 4
-          },
-          {
-            atMs: 360,
-            condition: CONDITION.TORMENT,
-            stacks: 2,
-            duration: 4
-          },
-          {
-            atMs: 520,
-            condition: CONDITION.CRIPPLED,
-            stacks: 1,
-            duration: 3
-          }
+          { atMs: 200, condition: CONDITION.BLEEDING, stacks: 2, duration: 4 },
+          { atMs: 360, condition: CONDITION.TORMENT, stacks: 2, duration: 4 },
+          { atMs: 520, condition: CONDITION.CRIPPLED, stacks: 1, duration: 3 }
         ],
         actorType: ACTOR.PLAYER
       }

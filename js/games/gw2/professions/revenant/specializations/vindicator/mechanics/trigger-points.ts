@@ -9,10 +9,10 @@ export const energyMeldCompleted = defineTriggerPoint<Record<string, never>>('re
 ]);
 
 /** The landing strike captures the old damage window before renewing Forerunner. */
-export const vindicatorLanded = defineTriggerPoint<{
-  readonly profile: RevenantSkill;
-  readonly activationId: string;
-}>('revenant.vindicator-landed', [TRAIT.FORERUNNER_OF_DEATH]);
+export const vindicatorLanded = defineTriggerPoint<{ readonly profile: RevenantSkill; readonly activationId: string }>(
+  'revenant.vindicator-landed',
+  [TRAIT.FORERUNNER_OF_DEATH]
+);
 
 /** The authored Energy Meld reward chooses its trait replacement before completion observers run. */
 export const energyMeldEnduranceGranted = defineTriggerPoint<Record<string, never>>(

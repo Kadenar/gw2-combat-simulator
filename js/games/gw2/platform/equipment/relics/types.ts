@@ -27,11 +27,7 @@ export interface Gw2RelicState {
   combatMarker?: SimulationEvent;
   windows?: { from: number; until: number }[];
   whirlReadyAt?: number;
-  activations?: {
-    readonly at: number;
-    readonly expiresAt: number;
-    readonly stacks: number;
-  }[];
+  activations?: { readonly at: number; readonly expiresAt: number; readonly stacks: number }[];
   readyAt?: number;
   stackReadyAt?: number;
   stacks?: number;

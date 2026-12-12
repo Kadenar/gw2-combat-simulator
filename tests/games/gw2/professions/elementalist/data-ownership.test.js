@@ -27,14 +27,7 @@ const slices = [
   ['specializations/tempest', tempestModule, TEMPEST_SKILL_MECHANICS],
   ['specializations/weaver', weaverModule, WEAVER_SKILL_MECHANICS],
   ['specializations/catalyst', catalystModule, CATALYST_SKILL_MECHANICS],
-  [
-    'specializations/evoker',
-    evokerModule,
-    {
-      ...EVOKER_FAMILIAR_SKILL_MECHANICS,
-      ...EVOKER_MEDITATION_SKILL_MECHANICS
-    }
-  ]
+  ['specializations/evoker', evokerModule, { ...EVOKER_FAMILIAR_SKILL_MECHANICS, ...EVOKER_MEDITATION_SKILL_MECHANICS }]
 ];
 
 const ELEMENTALIST_SKILL_MECHANICS = composeSkillDefinitions(...slices.map(([, , mechanics]) => mechanics));
@@ -75,12 +68,7 @@ function catalogModule(id, data = {}) {
 }
 
 test('Elementalist declaration order follows its module contributions', () => {
-  const declaration = {
-    name: 'Shared fixture',
-    icon: 'fixture.png',
-    type: 'Utility',
-    effects: []
-  };
+  const declaration = { name: 'Shared fixture', icon: 'fixture.png', type: 'Utility', effects: [] };
   const firstId = ELEMENTALIST_SKILL_IDS.FIRE_ATTUNEMENT;
   const secondId = ELEMENTALIST_SKILL_IDS.FIREBALL;
   const tempest = catalogModule(

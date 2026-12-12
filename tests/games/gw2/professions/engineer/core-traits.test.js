@@ -25,10 +25,7 @@ const baseConfig = Object.freeze({
     expertise: 0,
     vitality: 1000
   }),
-  target: {
-    armor: 2597,
-    conditions: { Vulnerability: 25 }
-  }
+  target: { armor: 2597, conditions: { Vulnerability: 25 } }
 });
 
 const simulate = createObservedProfessionSimulator(engineerProfession, baseConfig);
@@ -192,10 +189,7 @@ test('Aim-Assisted Rocket calls an orbital strike after four rockets', () => {
       'Grenade',
       { type: 'wait', durationMs: 3000 }
     ],
-    {
-      selectedTraitIds: [TRAIT.AIM_ASSISTED_ROCKET],
-      target: { conditions: {} }
-    }
+    { selectedTraitIds: [TRAIT.AIM_ASSISTED_ROCKET], target: { conditions: {} } }
   );
   const rockets = result.resolvedEvents.filter(
     (event) => event.type === 'damage' && event.name === 'Aim-Assisted Rocket'
@@ -215,10 +209,7 @@ test('Aim-Assisted Rocket calls an orbital strike after four rockets', () => {
     'Core',
     // Overcharged Shot replaces the next rifle attack with Rocket Burst.
     ['Overcharged Shot', { type: 'wait', durationMs: 2600 }, 'Rocket Burst', { type: 'wait', durationMs: 4000 }],
-    {
-      selectedTraitIds: [TRAIT.AIM_ASSISTED_ROCKET],
-      target: { conditions: {} }
-    }
+    { selectedTraitIds: [TRAIT.AIM_ASSISTED_ROCKET], target: { conditions: {} } }
   );
   const overcharged = rifleProjectiles.resolvedEvents.find(
     (event) => event.type === 'damage' && event.name === 'Overcharged Shot'
@@ -393,9 +384,7 @@ test('Mechanist assigns mech ownership only to mech trait conditions', () => {
 
 // Optimized Activation responds to skills that occupy a tool-belt slot.
 test('Optimized Activation distinguishes tool-belt replacements from Forge entry', () => {
-  const scrapperToolbelt = simulate('Scrapper', ['Function Gyro'], {
-    selectedTraitIds: [TRAIT.OPTIMIZED_ACTIVATION]
-  });
+  const scrapperToolbelt = simulate('Scrapper', ['Function Gyro'], { selectedTraitIds: [TRAIT.OPTIMIZED_ACTIVATION] });
   const forgeMechanic = simulate('Holosmith', ['Engage Photon Forge'], {
     selectedTraitIds: [TRAIT.OPTIMIZED_ACTIVATION]
   });
@@ -431,17 +420,9 @@ test('Takedown Round adds strike damage only after endurance is spent', () => {
 });
 
 test('Energy Amplifier adds Power and Healing Power during regeneration', () => {
-  const context = {
-    config: {
-      selectedTraitIds: [TRAIT.ENERGY_AMPLIFIER],
-      boons: { regeneration: true }
-    },
-    time: 0
-  };
+  const context = { config: { selectedTraitIds: [TRAIT.ENERGY_AMPLIFIER], boons: { regeneration: true } }, time: 0 };
   const attributes = engineerProfession
-    .resolveProfession({
-      specialization: 'Core'
-    })
+    .resolveProfession({ specialization: 'Core' })
     .calculations.modifyAttributes(
       { catalog: engineerCatalog, ...context },
       {
@@ -540,10 +521,7 @@ test('Optimized Activation materializes delayed repeated Vigor and respects effe
   ]) {
     const result = runEngineer(
       ['Regenerating Mist', { type: 'wait', durationMs: 1500 }],
-      {
-        ...baseConfig,
-        selectedTraitIds: [TRAIT.OPTIMIZED_ACTIVATION]
-      },
+      { ...baseConfig, selectedTraitIds: [TRAIT.OPTIMIZED_ACTIVATION] },
       {
         extend: (native) => ({
           catalog: effects.length

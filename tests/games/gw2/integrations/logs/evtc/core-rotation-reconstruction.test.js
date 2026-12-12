@@ -156,16 +156,7 @@ test('binary parsing retains canonical skill labels', () => {
 // Raw logs expose the training reset as a buff gain, so reconstruction must synthesize EI's cast before replay.
 test("EVTC Mushroom King's Blessing buff gains become cooldown resets", () => {
   const out = reconstructEvtcRotation(
-    log({
-      events: [
-        event({
-          time: 500,
-          stateChange: 69,
-          skillId: MUSHROOM_KINGS_BLESSING_BUFF_ID,
-          target: 0x1000n
-        })
-      ]
-    }),
+    log({ events: [event({ time: 500, stateChange: 69, skillId: MUSHROOM_KINGS_BLESSING_BUFF_ID, target: 0x1000n })] }),
     catalog
   );
 

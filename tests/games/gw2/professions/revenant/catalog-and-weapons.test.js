@@ -78,10 +78,7 @@ test('legend palette shows only the destination legend with the shared swap cool
     build: baseConfig,
     specialization: 'Core',
     professionState: {
-      ...{
-        [STATE.ACTIVE_LEGEND_ID]: LEGEND.ASSASSIN,
-        [STATE.ACTIVE_LOADOUT_ID]: LEGEND.ASSASSIN
-      },
+      ...{ [STATE.ACTIVE_LEGEND_ID]: LEGEND.ASSASSIN, [STATE.ACTIVE_LOADOUT_ID]: LEGEND.ASSASSIN },
       [STATE.AVAILABLE_FLIPS]: {}
     }
   };
@@ -227,10 +224,7 @@ test('Revenant utilities and Conduit resources render by their related skills', 
   const adapter = await loadProfessionAppAdapter('revenant');
   const canonicalBuild = createRevenantBuildDefaults();
 
-  canonicalBuild.specializations[2] = {
-    name: 'Conduit',
-    traits: '1-1-1'
-  };
+  canonicalBuild.specializations[2] = { name: 'Conduit', traits: '1-1-1' };
   canonicalBuild.selectedLegends = [LEGEND.ENTITY, LEGEND.ASSASSIN];
   canonicalBuild.startingLegend = LEGEND.ENTITY;
   const build = adapter.toApplicationBuild(canonicalBuild);
@@ -316,10 +310,7 @@ test('Revenant scepter follow-ups replace and restore weapon slots 2 and 3', () 
       .canSwapWeaponSetsInCombat
   });
   const paletteAfter = (rotation, names) => {
-    app.planning = simulate('Core', rotation, {
-      primaryWeapon: 'Scepter',
-      secondaryWeapon: 'Sword'
-    }).planningState;
+    app.planning = simulate('Core', rotation, { primaryWeapon: 'Scepter', secondaryWeapon: 'Sword' }).planningState;
 
     return displayedSkillTiles(
       app,
@@ -328,10 +319,7 @@ test('Revenant scepter follow-ups replace and restore weapon slots 2 and 3', () 
   };
 
   assert.match(
-    simulate('Core', ['Detonate Blossoming Aura'], {
-      primaryWeapon: 'Scepter',
-      secondaryWeapon: 'Sword'
-    })
+    simulate('Core', ['Detonate Blossoming Aura'], { primaryWeapon: 'Scepter', secondaryWeapon: 'Sword' })
       .warnings.map(({ message }) => message)
       .join(' '),
     /use Blossoming Aura first/
@@ -429,11 +417,7 @@ test('Bloodbane Path keeps Bleeding aligned with landed projectile packets', () 
   const result = simulate(
     'Renegade',
     [{ type: 'cast', skillId: SKILL.BLOODBANE_PATH, interruptAfterMs: 750 }],
-    {
-      primaryWeapon: 'Shortbow',
-      secondaryWeapon: '',
-      initialEnergy: 100
-    },
+    { primaryWeapon: 'Shortbow', secondaryWeapon: '', initialEnergy: 100 },
     observationTail(2000)
   );
   const packetTimes = (type) =>
@@ -466,10 +450,7 @@ test('Abyssal Strike repeats without exposing a separate second-swing palette ti
     canSwapWeaponSetsInCombat: revenantProfession.resolveProfession({ specialization: 'Core' })
       .canSwapWeaponSetsInCombat,
     catalog: revenantCatalog,
-    build: {
-      weapons: ['Spear', ''],
-      alternateWeapons: ['Sword', 'Sword']
-    },
+    build: { weapons: ['Spear', ''], alternateWeapons: ['Sword', 'Sword'] },
     specialization: 'Core',
     isSkillAvailable: (skill) => !skill.rotationInputExcluded
   });
@@ -625,11 +606,7 @@ test("Abyssal Strike reduces Raze's displayed cooldown with no charges", () => {
   const result = simulate(
     'Core',
     ['Abyssal Raze', 'Abyssal Raze', 'Abyssal Raze', { type: 'wait', durationMs: 7100 }, 'Abyssal Strike'],
-    {
-      primaryWeapon: 'Spear',
-      secondaryWeapon: '',
-      initialEnergy: 100
-    }
+    { primaryWeapon: 'Spear', secondaryWeapon: '', initialEnergy: 100 }
   );
 
   assert.equal(result.warnings.length, 0);

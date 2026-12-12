@@ -45,11 +45,7 @@ export function resolveBladesong(
           },
           { metadata: { shatterTraitEligible: true, blade: true } }
         ).map((packet) => {
-          context.effects.emit({
-            ...delivery,
-            kind: 'packet',
-            event: packet
-          });
+          context.effects.emit({ ...delivery, kind: 'packet', event: packet });
           return packet;
         })
       : [];
@@ -69,11 +65,7 @@ export function resolveBladesong(
     if (confusion)
       buildMesmerConditions(context, skill.name, at, confusion, 'Player', '', { skillId: skill.id }).forEach(
         (packet) => {
-          context.effects.emit({
-            ...delivery,
-            kind: 'packet',
-            event: packet
-          });
+          context.effects.emit({ ...delivery, kind: 'packet', event: packet });
         }
       );
 
@@ -89,18 +81,10 @@ export function resolveBladesong(
         context,
         skill,
         damageAt,
-        {
-          ...strike,
-          source: 'Player',
-          weaponStrengthProfileId: 'nonweapon.profession-mechanic'
-        },
+        { ...strike, source: 'Player', weaponStrengthProfileId: 'nonweapon.profession-mechanic' },
         { metadata: { shatterTraitEligible: true, blade: true } }
       ).forEach((packet) => {
-        context.effects.emit({
-          ...delivery,
-          kind: 'packet',
-          event: packet
-        });
+        context.effects.emit({ ...delivery, kind: 'packet', event: packet });
       });
 
     context.effects.emit({

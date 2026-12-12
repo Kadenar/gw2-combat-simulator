@@ -118,12 +118,7 @@ function rotationStateSnapshot(
 
     if (remaining <= 0) continue;
 
-    items.push({
-      id,
-      label,
-      value: `${remaining.toFixed(1)}s`,
-      title: `Time remaining in ${label}`
-    });
+    items.push({ id, label, value: `${remaining.toFixed(1)}s`, title: `Time remaining in ${label}` });
   }
 
   return items;
@@ -153,10 +148,7 @@ export function weaverWeaponPaletteLayout(skills: readonly Skill[]): WeaverWeapo
     skills: skills.filter((skill: ElementalistSkill) => skill.attunement === attunement)
   }));
   const slot = (skill: Skill): number => Number(String(skill.slot || '').match(/(\d+)$/)?.[1] || 0);
-  const primaryRows = elementalRows.map((row) => ({
-    ...row,
-    skills: row.skills.filter((skill) => slot(skill) <= 2)
-  }));
+  const primaryRows = elementalRows.map((row) => ({ ...row, skills: row.skills.filter((skill) => slot(skill) <= 2) }));
   const sameAttunementSkills = elementalRows.flatMap((row) => row.skills.filter((skill) => slot(skill) === 3));
   const dualSkills = skills.filter((skill) => slot(skill) === 3 && weaverDualAttunements(skill));
   const secondaryRows = elementalRows.map((row) => ({

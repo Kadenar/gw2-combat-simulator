@@ -135,13 +135,7 @@ test('no-op replacement retains continuous readiness detection and recovery ceil
 
 // Changed balances replace the owned deadline; no-op replacements and disabled pools cannot leave false wakes.
 test('replacement refreshes depletion once per changed balance and leaves disabled pools inert', () => {
-  const context = fixture(
-    'continuous',
-    { initial: 8, rate: -1 },
-    {
-      depletion: { task: 'depleted', priority: -300 }
-    }
-  );
+  const context = fixture('continuous', { initial: 8, rate: -1 }, { depletion: { task: 'depleted', priority: -300 } });
   const pool = context.profession.pool;
   const anchor = resourceAnchor(pool);
   const original = context.queue.peek();

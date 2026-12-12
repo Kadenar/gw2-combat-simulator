@@ -20,32 +20,14 @@ export const WARRIOR_WEAPONS_TORCH_SKILL_MECHANICS: Readonly<Record<number, Skil
     // Preserve committed blast effects and hold the cast lane through the remaining animation.
     interruptCommitMs: 440,
     retainsCastLockoutAfterInterrupt: true,
-    comboFinishers: [
-      {
-        ownerId: 'warrior',
-        finisherType: COMBO_FINISHER.BLAST
-      }
-    ],
+    comboFinishers: [{ ownerId: 'warrior', finisherType: COMBO_FINISHER.BLAST }],
     // Share impact timing while preserving independent payloads and declaration order.
     effects: impactEffects(
       { atMs: 400, timingAnchor: 'castStart', timingScale: 'fixed', persistsAfterInterrupt: true },
       [
-        {
-          type: 'strike',
-          coefficient: 0.4
-        },
-        {
-          type: 'condition',
-          condition: CONDITION.BURNING,
-          stacks: 1,
-          duration: 6
-        },
-        {
-          type: 'condition',
-          condition: CONDITION.CRIPPLED,
-          stacks: 1,
-          duration: 3
-        }
+        { type: 'strike', coefficient: 0.4 },
+        { type: 'condition', condition: CONDITION.BURNING, stacks: 1, duration: 6 },
+        { type: 'condition', condition: CONDITION.CRIPPLED, stacks: 1, duration: 3 }
       ]
     )
   },
@@ -58,36 +40,14 @@ export const WARRIOR_WEAPONS_TORCH_SKILL_MECHANICS: Readonly<Record<number, Skil
     cooldown: 20,
     castTimeMs: 520,
     interruptCommitMs: 480,
-    comboFields: [
-      {
-        ownerId: 'warrior',
-        fieldType: COMBO_FIELD.FIRE,
-        duration: 5,
-        startAnchor: 'castEnd'
-      }
-    ],
+    comboFields: [{ ownerId: 'warrior', fieldType: COMBO_FIELD.FIRE, duration: 5, startAnchor: 'castEnd' }],
     // Group identical Burning pulses separately from the explosion's stronger, longer Burning.
     effects: impactEffects({ timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        atMs: 5480,
-        coefficient: 1
-      },
+      { type: 'strike', atMs: 5480, coefficient: 1 },
       conditionTimeline(
-        [480, 1480, 2480, 3480, 4480].map((atMs) => ({
-          atMs,
-          condition: CONDITION.BURNING,
-          stacks: 1,
-          duration: 2
-        }))
+        [480, 1480, 2480, 3480, 4480].map((atMs) => ({ atMs, condition: CONDITION.BURNING, stacks: 1, duration: 2 }))
       ),
-      {
-        type: 'condition',
-        atMs: 5480,
-        condition: CONDITION.BURNING,
-        stacks: 2,
-        duration: 6
-      }
+      { type: 'condition', atMs: 5480, condition: CONDITION.BURNING, stacks: 2, duration: 6 }
     ])
   }
 };

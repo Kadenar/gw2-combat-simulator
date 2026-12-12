@@ -21,12 +21,7 @@ export const NECROMANCER_WEAPONS_SPEAR_SKILL_MECHANICS: Readonly<Record<number, 
     castTimeMs: 600,
     interruptCommitMs: 560,
     effects: [
-      {
-        type: 'strike',
-        ticks: [{ atMs: 480, coefficient: 1.2 }],
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      }
+      { type: 'strike', ticks: [{ atMs: 480, coefficient: 1.2 }], timingAnchor: 'castStart', timingScale: 'cast' }
     ]
   },
   [ID.DEADLY_SLICE]: {
@@ -163,9 +158,7 @@ export const NECROMANCER_WEAPONS_SPEAR_SKILL_MECHANICS: Readonly<Record<number, 
             // Unconditional hit rewards share one gate while retaining life-force-before-control ordering.
             do: [
               lifeForceGrant({ id: 'life-force', unit: 'hit', grant: { percent: 10 } }),
-              {
-                type: 'necromancer.addle-control'
-              }
+              { type: 'necromancer.addle-control' }
             ]
           },
           {
@@ -174,11 +167,7 @@ export const NECROMANCER_WEAPONS_SPEAR_SKILL_MECHANICS: Readonly<Record<number, 
             packets: 'first',
             when: (_runtime, { event }) =>
               Number(event.coefficient) > 0 && Boolean(event.metadata?.necromancerAddleImmobilize),
-            do: [
-              {
-                type: 'necromancer.addle-immobilize'
-              }
-            ]
+            do: [{ type: 'necromancer.addle-immobilize' }]
           },
           {
             on: 'damage.resolved',
@@ -298,13 +287,7 @@ export const NECROMANCER_WEAPONS_SPEAR_SKILL_MECHANICS: Readonly<Record<number, 
             }
           ],
           coefficient: 3.8,
-          comboFinishers: [
-            {
-              ownerId: 'necromancer',
-              finisherType: COMBO_FINISHER.WHIRL,
-              applications: 3
-            }
-          ]
+          comboFinishers: [{ ownerId: 'necromancer', finisherType: COMBO_FINISHER.WHIRL, applications: 3 }]
         },
         { type: 'boon', boon: BOON.MIGHT, duration: 8, stacks: 5 },
         { type: 'condition', condition: CONDITION.WEAKNESS, stacks: 1, duration: 3 },

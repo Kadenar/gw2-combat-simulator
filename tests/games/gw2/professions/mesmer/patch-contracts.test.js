@@ -25,13 +25,7 @@ test('live Disenchanter and Warden enforce their new weapon and utility placemen
     const run = (secondaryWeapon, selectedSkillIds) =>
       runMesmer(
         [skill.name],
-        {
-          ...createDefaultConfig(),
-          specialization: 'Core',
-          primaryWeapon: 'Sword',
-          secondaryWeapon,
-          selectedSkillIds
-        },
+        { ...createDefaultConfig(), specialization: 'Core', primaryWeapon: 'Sword', secondaryWeapon, selectedSkillIds },
         { profession }
       );
     assert.deepEqual(run('Focus', [ID.PHANTASMAL_WARDEN]).warnings, []);
@@ -53,9 +47,7 @@ test('Chronophantasma halves native conditions and player-owned Sharper Images o
           label: 'Repeat duration',
           professions: {
             mesmer: {
-              balanceProfiles: {
-                [TRAIT.CHRONOPHANTASMA]: { fields: { conditionDurationMultiplier: factor } }
-              }
+              balanceProfiles: { [TRAIT.CHRONOPHANTASMA]: { fields: { conditionDurationMultiplier: factor } } }
             }
           }
         });

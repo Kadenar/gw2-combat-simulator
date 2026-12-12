@@ -15,12 +15,6 @@ export const SOULBEAST_WINGED_BEAST_SKILL_MECHANICS: Readonly<Record<number, Ski
     cooldown: 25,
     beastmodeSkill: true,
     castTimeMs: 0,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 0.3,
-        hits: 1
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 0.3, hits: 1 }]
   }
 };

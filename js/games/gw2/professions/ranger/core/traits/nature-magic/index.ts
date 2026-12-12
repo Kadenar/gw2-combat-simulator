@@ -345,9 +345,7 @@ export const spiritedArrival = defineTrait({
 /** Owns Lingering Magic's live tuning and trait behavior. */
 export const lingeringMagic = defineTrait({
   id: TRAIT.LINGERING_MAGIC,
-  balance: {
-    attributeBonuses: { concentration: 240 }
-  },
+  balance: { attributeBonuses: { concentration: 240 } },
   attributes: traitAttributeEffects(TRAIT.LINGERING_MAGIC, [
     { kind: 'flat', to: 'Concentration', feedsConversions: 'none' }
   ])

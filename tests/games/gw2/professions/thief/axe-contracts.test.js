@@ -506,10 +506,7 @@ test('Salvo refunds on impact and its return applies bleeding without poisoning 
       initialize(runtime) {
         runtime.profession.core.spinningAxes = [{ skillId: ID.MALICIOUS_CUNNING_SALVO, expiresAt: 10 }];
         runtime.resourceController.replace('malice', 4);
-        Object.assign(runtime.profession.specialization.state, {
-          markedTargetId: 'primary-target',
-          markExpiresAt: 30
-        });
+        Object.assign(runtime.profession.specialization.state, { markedTargetId: 'primary-target', markExpiresAt: 30 });
       }
     }
   );

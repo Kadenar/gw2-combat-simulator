@@ -37,10 +37,7 @@ function tormentDamageAtMight(might) {
         conditionDamage: 1000,
         expertise: 0
       }),
-      boons: {
-        ...defaults.boons,
-        might
-      },
+      boons: { ...defaults.boons, might },
       target: {
         ...defaults.target,
         conditions: { ...defaults.target.conditions, Vulnerability: 0 },
@@ -84,9 +81,7 @@ test('condition applications shorter than one second deal fractional damage', ()
         sourceId: 'short-bleed'
       }
     ],
-    ...{
-      warnings: [{ message: 'resolver handoff warning' }]
-    },
+    ...{ warnings: [{ message: 'resolver handoff warning' }] },
     endTime: 2
   };
   const result = resolveTestGw2Events({
@@ -96,30 +91,17 @@ test('condition applications shorter than one second deal fractional damage', ()
       name: 'Condition fixture',
       catalog: createCanonicalCatalog({ metadataFields })
     }),
-    config: {
-      target: {},
-      sigilSets: [{ names: [] }]
-    },
+    config: { target: {}, sigilSets: [{ names: [] }] },
     traits: new Set(),
     query: {
-      statsAt: () => ({
-        power: 1000,
-        precision: 1000,
-        ferocity: 0,
-        conditionDamage: 1000,
-        expertise: 0
-      }),
+      statsAt: () => ({ power: 1000, precision: 1000, ferocity: 0, conditionDamage: 1000, expertise: 0 }),
       critical: () => ({ chance: 0.05, damage: 1.5 }),
       strikeMultiplier: () => 1,
       conditionMultiplier: () => 1,
       conditionDurationMultiplier: () => 1,
       activeWeaponSetAt: () => 1
     },
-    helpers: {
-      conditionName: (name) => name,
-      skills: [],
-      weaponStrength: () => 1000
-    }
+    helpers: { conditionName: (name) => name, skills: [], weaponStrength: () => 1000 }
   });
 
   assert.ok(result.conditionDamage > 0);
@@ -162,30 +144,17 @@ test('staggered condition applications preserve fractional stack-seconds', () =>
   };
   const result = resolveTestGw2Events({
     ...scenario,
-    config: {
-      target: {},
-      sigilSets: [{ names: [] }]
-    },
+    config: { target: {}, sigilSets: [{ names: [] }] },
     traits: new Set(),
     query: {
-      statsAt: () => ({
-        power: 1000,
-        precision: 1000,
-        ferocity: 0,
-        conditionDamage: 1000,
-        expertise: 0
-      }),
+      statsAt: () => ({ power: 1000, precision: 1000, ferocity: 0, conditionDamage: 1000, expertise: 0 }),
       critical: () => ({ chance: 0.05, damage: 1.5 }),
       strikeMultiplier: () => 1,
       conditionMultiplier: () => 1,
       conditionDurationMultiplier: () => 1,
       activeWeaponSetAt: () => 1
     },
-    helpers: {
-      conditionName: (name) => name,
-      skills: [],
-      weaponStrength: () => 1000
-    }
+    helpers: { conditionName: (name) => name, skills: [], weaponStrength: () => 1000 }
   });
 
   const applications = result.resolvedEvents.filter((event) => event.type === 'condition');
@@ -237,24 +206,14 @@ function resolveBleedThrough(
     },
     traits: new Set(),
     query: {
-      statsAt: () => ({
-        power: 1000,
-        precision: 1000,
-        ferocity: 0,
-        conditionDamage,
-        expertise: 0
-      }),
+      statsAt: () => ({ power: 1000, precision: 1000, ferocity: 0, conditionDamage, expertise: 0 }),
       critical: () => ({ chance: 0.05, damage: 1.5 }),
       strikeMultiplier: () => 1,
       conditionMultiplier: () => conditionMultiplier,
       conditionDurationMultiplier: () => 1,
       activeWeaponSetAt: () => 1
     },
-    helpers: {
-      conditionName: (name) => name,
-      skills: [],
-      weaponStrength: () => 1000
-    }
+    helpers: { conditionName: (name) => name, skills: [], weaponStrength: () => 1000 }
   });
 }
 
@@ -355,46 +314,24 @@ test('precombat target conditions are rejected rather than carried into combat',
         source: 'Player',
         sourceId: 'precombat-bleed'
       },
-      {
-        type: 'combat_start',
-        actorType: 'environment',
-        at: 1,
-        source: 'rotation',
-        sourceId: 'combat-start'
-      }
+      { type: 'combat_start', actorType: 'environment', at: 1, source: 'rotation', sourceId: 'combat-start' }
     ],
-    ...{
-      combatStartTime: 1,
-      warnings: []
-    },
+    ...{ combatStartTime: 1, warnings: [] },
     endTime: 3
   };
   const result = resolveTestGw2Events({
     ...scenario,
-    config: {
-      target: {},
-      sigilSets: [{ names: [] }]
-    },
+    config: { target: {}, sigilSets: [{ names: [] }] },
     traits: new Set(),
     query: {
-      statsAt: () => ({
-        power: 1000,
-        precision: 1000,
-        ferocity: 0,
-        conditionDamage: 1000,
-        expertise: 0
-      }),
+      statsAt: () => ({ power: 1000, precision: 1000, ferocity: 0, conditionDamage: 1000, expertise: 0 }),
       critical: () => ({ chance: 0.05, damage: 1.5 }),
       strikeMultiplier: () => 1,
       conditionMultiplier: () => 1,
       conditionDurationMultiplier: () => 1,
       activeWeaponSetAt: () => 1
     },
-    helpers: {
-      conditionName: (name) => name,
-      skills: [],
-      weaponStrength: () => 1000
-    }
+    helpers: { conditionName: (name) => name, skills: [], weaponStrength: () => 1000 }
   });
 
   const application = result.resolvedEvents.find(
@@ -415,15 +352,7 @@ function resolveEnvironmentConditions({
   professionReactions = {},
   strikeMultiplier = () => 1
 } = {}) {
-  const config = {
-    target: {
-      armor: 1000,
-      health: targetHealth,
-      conditions,
-      ...target
-    },
-    sigilSets: [{ names: [] }]
-  };
+  const config = { target: { armor: 1000, health: targetHealth, conditions, ...target }, sigilSets: [{ names: [] }] };
   const scenario = { events, endTime: rotationEndTime };
   return resolveTestGw2Events({
     ...scenario,
@@ -450,11 +379,7 @@ function resolveEnvironmentConditions({
       vulnerabilityStacksAt: () => Number(conditions.Vulnerability || 0),
       activeWeaponSetAt: () => 1
     },
-    helpers: {
-      conditionName: (name) => name,
-      skills: [],
-      weaponStrength: () => 1000
-    }
+    helpers: { conditionName: (name) => name, skills: [], weaponStrength: () => 1000 }
   });
 }
 
@@ -488,31 +413,15 @@ test('condition samples use shared Torment and Confusion coefficients', () => {
 
 test('permanent damaging target conditions use environment formulas and diagnostics', () => {
   const result = resolveEnvironmentConditions({
-    conditions: {
-      Bleeding: 1,
-      Burning: true,
-      Poisoned: true,
-      Torment: 1,
-      Confusion: 1,
-      Chilled: true
-    },
+    conditions: { Bleeding: 1, Burning: true, Poisoned: true, Torment: 1, Confusion: 1, Chilled: true },
     rotationEndTime: 1,
-    target: {
-      moving: true,
-      confusionActivationsPerSecond: 100
-    }
+    target: { moving: true, confusionActivationsPerSecond: 100 }
   });
   const damageByCondition = Object.fromEntries(
     result.environmentConditionBreakdown.map((entry) => [entry.name, entry.damage])
   );
 
-  assert.deepEqual(damageByCondition, {
-    Burning: 131,
-    Poisoned: 34,
-    Torment: 32,
-    Bleeding: 22,
-    Confusion: 18
-  });
+  assert.deepEqual(damageByCondition, { Burning: 131, Poisoned: 34, Torment: 32, Bleeding: 22, Confusion: 18 });
   assert.equal(result.environmentDamage, 237);
   assert.equal(result.environmentDps, result.environmentDamage);
   assert.equal(result.totalDamage, 0);
@@ -526,11 +435,7 @@ test('permanent damaging target conditions use environment formulas and diagnost
 });
 
 test('environment condition ticks reduce target health and can kill the target', () => {
-  const result = resolveEnvironmentConditions({
-    conditions: { Bleeding: 1 },
-    rotationEndTime: 5,
-    targetHealth: 30
-  });
+  const result = resolveEnvironmentConditions({ conditions: { Bleeding: 1 }, rotationEndTime: 5, targetHealth: 30 });
 
   assert.equal(result.deathTime, 2);
   assert.equal(result.environmentDamage, 44);
@@ -539,10 +444,7 @@ test('environment condition ticks reduce target health and can kill the target',
 });
 
 test('environment condition damage applies target Vulnerability without player attributes', () => {
-  const result = resolveEnvironmentConditions({
-    conditions: { Bleeding: 1, Vulnerability: 25 },
-    rotationEndTime: 1
-  });
+  const result = resolveEnvironmentConditions({ conditions: { Bleeding: 1, Vulnerability: 25 }, rotationEndTime: 1 });
 
   assert.equal(result.environmentDamage, 28);
 });
@@ -719,10 +621,7 @@ test('an explicit empty target condition map does not restore default conditions
       defaultSimulationConfig({
         // Compare the target modifier independently of critical outcomes.
         criticalDamageMode: 'averaged',
-        target: {
-          ...defaults.target,
-          conditions
-        }
+        target: { ...defaults.target, conditions }
       })
     ).resolvedEvents.filter((event) => event.type === 'damage');
 
@@ -743,14 +642,7 @@ test('profession condition-duration hooks remain under the GW2 cap', () => {
         id: 930013,
         name: 'Fixture Burn',
         castTimeMs: 0,
-        effects: [
-          {
-            type: 'condition',
-            condition: 'Burning',
-            stacks: 1,
-            duration: 1
-          }
-        ]
+        effects: [{ type: 'condition', condition: 'Burning', stacks: 1, duration: 1 }]
       }
     ]
   });
@@ -791,10 +683,7 @@ for (const [moving, expectedDamage] of [
           conditionDamage: 1000,
           expertise: 0
         }),
-        boons: {
-          ...defaults.boons,
-          might: 0
-        },
+        boons: { ...defaults.boons, might: 0 },
         target: {
           ...defaults.target,
           conditions: { ...defaults.target.conditions, Vulnerability: 0 },
@@ -845,10 +734,7 @@ test('target skill activations add the current PvE confusion activation damage',
       conditionDamage: 1000,
       expertise: 0
     }),
-    boons: {
-      ...defaults.boons,
-      might: 0
-    }
+    boons: { ...defaults.boons, might: 0 }
   };
   const resultAt = (confusionActivationsPerSecond) =>
     simulateMesmer(

@@ -390,10 +390,7 @@ function setEffectNumericEdit(
   let effect = effects.find((entry) => entry.effectIndex === input.effectIndex && entry.tickIndex === input.tickIndex);
 
   if (!effect && numericEdit) {
-    effect = {
-      effectIndex: input.effectIndex,
-      ...(input.tickIndex == null ? {} : { tickIndex: input.tickIndex })
-    };
+    effect = { effectIndex: input.effectIndex, ...(input.tickIndex == null ? {} : { tickIndex: input.tickIndex }) };
     effects.push(effect);
   }
 

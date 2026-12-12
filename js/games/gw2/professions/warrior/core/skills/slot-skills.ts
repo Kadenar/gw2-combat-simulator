@@ -54,25 +54,10 @@ export const WARRIOR_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, SkillD
 
     // Bolas immobilizes on impact and always finishes a projectile combo in an eligible field.
     castTimeMs: 520,
-    comboFinishers: [
-      {
-        ownerId: 'warrior',
-        finisherType: COMBO_FINISHER.PROJECTILE,
-        chance: 1
-      }
-    ],
+    comboFinishers: [{ ownerId: 'warrior', finisherType: COMBO_FINISHER.PROJECTILE, chance: 1 }],
     effects: [
-      {
-        type: 'strike',
-        coefficient: 0.25,
-        hits: 1
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.IMMOBILIZED,
-        stacks: 1,
-        duration: 4
-      }
+      { type: 'strike', coefficient: 0.25, hits: 1 },
+      { type: 'condition', condition: CONDITION.IMMOBILIZED, stacks: 1, duration: 4 }
     ]
   },
   [ID.SIGNET_OF_RAGE]: {
@@ -87,24 +72,9 @@ export const WARRIOR_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, SkillD
     castTimeMs: 200,
     dualWieldCastTimeMs: 160,
     effects: [
-      {
-        type: 'boon',
-        boon: BOON.FURY,
-        duration: 10,
-        stacks: 1
-      },
-      {
-        type: 'boon',
-        boon: BOON.MIGHT,
-        duration: 10,
-        stacks: 20
-      },
-      {
-        type: 'boon',
-        boon: BOON.SWIFTNESS,
-        duration: 10,
-        stacks: 1
-      }
+      { type: 'boon', boon: BOON.FURY, duration: 10, stacks: 1 },
+      { type: 'boon', boon: BOON.MIGHT, duration: 10, stacks: 20 },
+      { type: 'boon', boon: BOON.SWIFTNESS, duration: 10, stacks: 1 }
     ],
     sideEffects: [
       {
@@ -125,21 +95,9 @@ export const WARRIOR_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, SkillD
     movementSkill: true,
     castTimeMs: 500,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 0.75,
-        hits: 1
-      },
-      {
-        type: 'boon',
-        boon: BOON.STABILITY,
-        duration: 6,
-        stacks: 1
-      },
-      {
-        type: 'control',
-        controlKind: CONTROL.LAUNCH
-      }
+      { type: 'strike', coefficient: 0.75, hits: 1 },
+      { type: 'boon', boon: BOON.STABILITY, duration: 6, stacks: 1 },
+      { type: 'control', controlKind: CONTROL.LAUNCH }
     ]
   },
   [ID.HEALING_SIGNET]: {
@@ -151,14 +109,7 @@ export const WARRIOR_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, SkillD
     cooldown: 20,
     castTimeMs: 1080,
     dualWieldCastTimeMs: 840,
-    effects: [
-      {
-        type: 'boon',
-        boon: BOON.RESISTANCE,
-        duration: 6,
-        stacks: 1
-      }
-    ]
+    effects: [{ type: 'boon', boon: BOON.RESISTANCE, duration: 6, stacks: 1 }]
   },
   [ID.MENDING]: {
     name: 'Mending',
@@ -205,14 +156,7 @@ export const WARRIOR_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, SkillD
     cooldown: 20,
     // The instant activation grants might without occupying the cast timeline.
     castTimeMs: 0,
-    effects: [
-      {
-        type: 'boon',
-        boon: BOON.MIGHT,
-        duration: 6,
-        stacks: 10
-      }
-    ]
+    effects: [{ type: 'boon', boon: BOON.MIGHT, duration: 6, stacks: 10 }]
   },
   [ID.BANNER_OF_STRENGTH]: {
     name: 'Banner of Strength',
@@ -230,15 +174,8 @@ export const WARRIOR_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, SkillD
         duration: 10,
         stacks: 2
       },
-      {
-        type: 'strike',
-        coefficient: 2,
-        hits: 1
-      },
-      {
-        type: 'control',
-        controlKind: CONTROL.DAZE
-      }
+      { type: 'strike', coefficient: 2, hits: 1 },
+      { type: 'control', controlKind: CONTROL.DAZE }
     ]
   },
   [ID.BANNER_OF_DISCIPLINE]: {
@@ -257,23 +194,9 @@ export const WARRIOR_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, SkillD
         duration: 4,
         stacks: 1
       },
-      {
-        type: 'strike',
-        coefficient: 0.5,
-        hits: 1
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.BLEEDING,
-        stacks: 3,
-        duration: 8
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.CRIPPLED,
-        stacks: 1,
-        duration: 10
-      }
+      { type: 'strike', coefficient: 0.5, hits: 1 },
+      { type: 'condition', condition: CONDITION.BLEEDING, stacks: 3, duration: 8 },
+      { type: 'condition', condition: CONDITION.CRIPPLED, stacks: 1, duration: 10 }
     ]
   },
   [ID.SIGNET_OF_FURY]: {
@@ -311,11 +234,7 @@ export const WARRIOR_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, SkillD
     cooldown: 90,
     castTimeMs: 1333,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 4,
-        hits: 1
-      },
+      { type: 'strike', coefficient: 4, hits: 1 },
       {
         type: 'boon',
         audience: { recipients: RECIPIENT.PARTY, maximumRecipients: 5 },
@@ -348,18 +267,8 @@ export const WARRIOR_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, SkillD
     cooldown: 90,
     castTimeMs: 667,
     effects: [
-      {
-        type: 'boon',
-        boon: BOON.SWIFTNESS,
-        duration: 3,
-        stacks: 1
-      },
-      {
-        type: 'boon',
-        boon: BOON.STABILITY,
-        duration: 3,
-        stacks: 2
-      }
+      { type: 'boon', boon: BOON.SWIFTNESS, duration: 3, stacks: 1 },
+      { type: 'boon', boon: BOON.STABILITY, duration: 3, stacks: 2 }
     ]
   },
   [ID.KICK]: {
@@ -380,14 +289,8 @@ export const WARRIOR_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, SkillD
     retainsCastLockoutAfterInterrupt: true,
     // Share impact timing while preserving independent payloads and declaration order.
     effects: impactEffects({ atMs: 440, timingAnchor: 'castStart', timingScale: 'cast' }, [
-      {
-        type: 'strike',
-        coefficient: 1
-      },
-      {
-        type: 'control',
-        controlKind: CONTROL.KNOCKBACK
-      }
+      { type: 'strike', coefficient: 1 },
+      { type: 'control', controlKind: CONTROL.KNOCKBACK }
     ])
   },
   [ID.BULLS_CHARGE]: {
@@ -404,22 +307,10 @@ export const WARRIOR_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, SkillD
     interruptMode: 'commit',
     // Once the charge commits, its effects survive interruption.
     interruptCommitMs: 600,
-    comboFinishers: [
-      {
-        ownerId: 'warrior',
-        finisherType: COMBO_FINISHER.LEAP
-      }
-    ],
+    comboFinishers: [{ ownerId: 'warrior', finisherType: COMBO_FINISHER.LEAP }],
     effects: impactEffects({ persistsAfterInterrupt: true }, [
-      {
-        type: 'strike',
-        coefficient: 2,
-        hits: 1
-      },
-      {
-        type: 'control',
-        controlKind: CONTROL.KNOCKDOWN
-      }
+      { type: 'strike', coefficient: 2, hits: 1 },
+      { type: 'control', controlKind: CONTROL.KNOCKDOWN }
     ])
   },
   [ID.DEFIANT_STANCE]: {

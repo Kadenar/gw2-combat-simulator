@@ -119,6 +119,7 @@ const luminaryVirtueActions: RuntimeHooks<GuardianRuntimeState, GuardianSkill>['
 };
 
 /** Registers Luminary virtue actions with the Luminary hook assembly. */
-export const luminaryVirtueLifecycle = {
-  sideEffectHandlers: luminaryVirtueActions
-} satisfies RuntimeHooks<GuardianRuntimeState, GuardianSkill>;
+export const luminaryVirtueLifecycle = { sideEffectHandlers: luminaryVirtueActions } satisfies RuntimeHooks<
+  GuardianRuntimeState,
+  GuardianSkill
+>;

@@ -185,15 +185,7 @@ export function parseEvtc(input: ArrayBuffer | Uint8Array): ParsedEvtc {
   }
 
   return {
-    header: {
-      magic: 'EVTC',
-      arcdpsBuild,
-      revision,
-      encounterId,
-      agentCount,
-      skillCount,
-      eventCount
-    },
+    header: { magic: 'EVTC', arcdpsBuild, revision, encounterId, agentCount, skillCount, eventCount },
     agents,
     skills,
     events

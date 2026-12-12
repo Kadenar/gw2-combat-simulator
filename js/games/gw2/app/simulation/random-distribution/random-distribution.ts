@@ -136,15 +136,7 @@ export function summarizeRandomDistribution(values: unknown[] = []): RandomDistr
     .sort((left, right) => left - right);
 
   if (!sorted.length) {
-    return {
-      trials: 0,
-      mean: 0,
-      p01: 0,
-      p10: 0,
-      p50: 0,
-      p90: 0,
-      p99: 0
-    };
+    return { trials: 0, mean: 0, p01: 0, p10: 0, p50: 0, p90: 0, p99: 0 };
   }
 
   return {
@@ -196,10 +188,7 @@ function hasStrikePayload(event: Gw2ResolverEvent): boolean {
   );
 }
 
-function criticalMetric(event: Gw2ResolverEvent): Readonly<{
-  id: string;
-  label: string;
-}> {
+function criticalMetric(event: Gw2ResolverEvent): Readonly<{ id: string; label: string }> {
   // Critical cohorts use the same actor/subtype identity as combat formulas, independent of labels.
   if (isGw2IllusionEvent(event)) {
     return { id: 'illusion', label: 'Illusion critical hits' };
@@ -230,10 +219,7 @@ function addMetric(
   if (!Number.isFinite(numeric) || numeric === 0) return;
 
   const current = metrics.get(metric.id);
-  metrics.set(metric.id, {
-    ...metric,
-    value: Number(current?.value || 0) + numeric
-  });
+  metrics.set(metric.id, { ...metric, value: Number(current?.value || 0) + numeric });
 }
 
 /**
@@ -270,10 +256,7 @@ export function randomDistributionMetrics(result: DistributionSimulationResult):
 
         if (!seenWeaponActivations.has(activationKey)) {
           seenWeaponActivations.add(activationKey);
-          const current = weaponSamples.get(profileId) || {
-            total: 0,
-            count: 0
-          };
+          const current = weaponSamples.get(profileId) || { total: 0, count: 0 };
           current.total += Number(event.resolvedWeaponStrength);
           current.count += 1;
           weaponSamples.set(profileId, current);
@@ -373,13 +356,7 @@ export function randomDistributionMetrics(result: DistributionSimulationResult):
     const group = `effect:${metricSlug(name)}`;
     addMetric(
       metrics,
-      {
-        id: `proc:${metricSlug(name)}`,
-        group,
-        label: `${name} activations`,
-        category: 'proc',
-        unit: 'count'
-      },
+      { id: `proc:${metricSlug(name)}`, group, label: `${name} activations`, category: 'proc', unit: 'count' },
       1
     );
   };
@@ -565,11 +542,7 @@ export function calculateRandomDistributionOutcomes(
   const outcomes: RandomDistributionOutcome[] = [];
   const progressInterval = Math.max(1, Math.ceil(count / 50));
   const reportProgress = (completed: number): void =>
-    onProgress?.({
-      completed,
-      total: count,
-      percent: (completed / count) * 100
-    });
+    onProgress?.({ completed, total: count, percent: (completed / count) * 100 });
   reportProgress(0);
   for (let index = 0; index < count; index += 1) {
     const result = simulateBuild(rotation, {
@@ -581,10 +554,7 @@ export function calculateRandomDistributionOutcomes(
         seed: seedStart + index
       }
     });
-    outcomes.push({
-      dps: Number(result.dps || 0),
-      metrics: randomDistributionMetrics(result)
-    });
+    outcomes.push({ dps: Number(result.dps || 0), metrics: randomDistributionMetrics(result) });
     const completed = index + 1;
 
     if (completed === count || completed % progressInterval === 0) {

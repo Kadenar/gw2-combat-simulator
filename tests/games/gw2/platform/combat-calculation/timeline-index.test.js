@@ -147,14 +147,7 @@ test('new Compounding Power stacks do not refresh earlier stacks', () => {
 });
 
 function weaponSetEvent(at, causalOrder, weaponSet) {
-  return {
-    type: 'weapon_set',
-    at,
-    causalOrder,
-    source: 'fixture',
-    sourceId: `set-${weaponSet}`,
-    weaponSet
-  };
+  return { type: 'weapon_set', at, causalOrder, source: 'fixture', sourceId: `set-${weaponSet}`, weaponSet };
 }
 
 test('timeline indexing orders late events by timestamp and causal order', () => {

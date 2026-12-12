@@ -18,10 +18,7 @@ export const spellbreakerModule = defineNativeModule({
     traitLines: TRAIT_LINES,
     skills: SPELLBREAKER_SKILLS
   }),
-  state: {
-    create: spellbreakerState.create,
-    project: projectSpellbreakerPlanningState
-  },
+  state: { create: spellbreakerState.create, project: projectSpellbreakerPlanningState },
   traitDefinitions: warriorSpellbreakerTraits,
   hooks: spellbreakerHooks,
   presentation: spellbreakerUi

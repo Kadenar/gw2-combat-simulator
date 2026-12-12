@@ -72,14 +72,7 @@ const ambushCommander = defineTrait({
     maximumStacks: 5,
     lifeSiphonDamagePerStack: 0.02,
     effects: [
-      {
-        name: 'kallas-fervor',
-        type: 'buff',
-        kind: 'kallas-fervor',
-        duration: 8,
-        stacks: 1,
-        actorType: ACTOR.PLAYER
-      }
+      { name: 'kallas-fervor', type: 'buff', kind: 'kallas-fervor', duration: 8, stacks: 1, actorType: ACTOR.PLAYER }
     ]
   },
   triggers: [
@@ -276,14 +269,7 @@ const lastingLegacy = defineTrait({
     maximumStacks: 5,
     lifeSiphonDamagePerStack: 0.03,
     effects: [
-      {
-        name: 'kallas-fervor',
-        type: 'buff',
-        kind: 'kallas-fervor',
-        duration: 12,
-        stacks: 1,
-        actorType: ACTOR.PLAYER
-      }
+      { name: 'kallas-fervor', type: 'buff', kind: 'kallas-fervor', duration: 12, stacks: 1, actorType: ACTOR.PLAYER }
     ]
   },
   modifierRules: [
@@ -322,22 +308,13 @@ const lastingLegacy = defineTrait({
   ]
 });
 
-const righteousRebel = defineTrait({
-  id: TRAIT.RIGHTEOUS_REBEL
-});
+const righteousRebel = defineTrait({ id: TRAIT.RIGHTEOUS_REBEL });
 
 const vindication = defineTrait({
   id: TRAIT.VINDICATION,
   balance: {
     icon: 'https://render.guildwars2.com/file/3453B30240026E36661AACD3FA94FB0DBFC8246C/1769995.png',
-    effects: [
-      {
-        name: CONTROL.DAZE,
-        type: 'control',
-        actorType: ACTOR.PLAYER,
-        controlKind: CONTROL.DAZE
-      }
-    ]
+    effects: [{ name: CONTROL.DAZE, type: 'control', actorType: ACTOR.PLAYER, controlKind: CONTROL.DAZE }]
   },
   triggers: [
     {

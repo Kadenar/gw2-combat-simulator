@@ -41,9 +41,7 @@ import { daredevilState } from '#gw2/professions/thief/specializations/daredevil
 /** Owns Brawler's Tenacity tuning and behavior at the existing execution boundaries. */
 const brawlersTenacity = defineTrait({
   id: TRAIT.BRAWLERS_TENACITY,
-  balance: {
-    resourceGain: 15
-  },
+  balance: { resourceGain: 15 },
   triggers: [onTriggerPoint(physicalSkillStarted, { run: grantBrawlersTenacity })]
 });
 
@@ -106,17 +104,13 @@ const lotusTraining = defineTrait({
 /** Owns Unhindered Combatant tuning and behavior at the existing execution boundaries. */
 const unhinderedCombatant = defineTrait({
   id: TRAIT.UNHINDERED_COMBATANT,
-  balance: {
-    effects: [{ type: 'boon', name: BOON.SWIFTNESS, boon: BOON.SWIFTNESS, stacks: 1, duration: 8 }]
-  }
+  balance: { effects: [{ type: 'boon', name: BOON.SWIFTNESS, boon: BOON.SWIFTNESS, stacks: 1, duration: 8 }] }
 });
 
 /** Owns Endurance Thief tuning and behavior at the existing execution boundaries. */
 const enduranceThief = defineTrait({
   id: TRAIT.ENDURANCE_THIEF,
-  balance: {
-    resourceGain: 50
-  },
+  balance: { resourceGain: 50 },
   triggers: [
     onTriggerPoint(daredevilCastCompleted, {
       when: (_runtime, { cast }: DaredevilCast) => cast.skill.id === ID.STEAL,
@@ -169,11 +163,7 @@ const maraudersResilience = defineTrait({
 /** Owns Staff Master tuning and behavior at the existing execution boundaries. */
 const staffMaster = defineTrait({
   id: TRAIT.STAFF_MASTER,
-  balance: {
-    attributeBonuses: { power: 120 },
-    conditionalAttributeBonuses: { power: 240 },
-    resourceGain: 2
-  },
+  balance: { attributeBonuses: { power: 120 }, conditionalAttributeBonuses: { power: 240 }, resourceGain: 2 },
   attributes({ loadout, weaponSet, balanceContext }) {
     const weapons = weaponSet === 2 ? loadout.alternateWeapons : loadout.weapons;
     return {
@@ -225,10 +215,7 @@ const weakeningStrikes = defineTrait({
 
 /** Native trait owners, in stable authoring order. */
 // Intrinsic specialization policy is available without explicit minor selection.
-const physicalSupremacy = defineTrait({
-  id: TRAIT.PHYSICAL_SUPREMACY,
-  balance: { maximumStacks: 150 }
-});
+const physicalSupremacy = defineTrait({ id: TRAIT.PHYSICAL_SUPREMACY, balance: { maximumStacks: 150 } });
 
 export const daredevilTraits = Object.freeze([
   physicalSupremacy,

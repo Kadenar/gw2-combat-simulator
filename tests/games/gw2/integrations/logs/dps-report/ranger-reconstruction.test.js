@@ -150,11 +150,7 @@ test('Druid report import prefers owned F2 evidence without importing autonomous
   const report = reportFixture(
     'Druid',
     [{ id: 44980, skills: [{ castTime: 1500, duration: 0 }] }],
-    {
-      s44980: { name: "Jacaranda's Embrace" },
-      s40487: { name: 'Call Lightning' },
-      s45990: { name: 'Root Slap' }
-    },
+    { s44980: { name: "Jacaranda's Embrace" }, s40487: { name: 'Call Lightning' }, s45990: { name: 'Root Slap' } },
     {
       minions: [
         {
@@ -179,10 +175,7 @@ test('Untamed pet casts respect player selection and phase intersection', () => 
   const report = reportFixture(
     'Untamed',
     [{ id: 63147, skills: [{ castTime: 1000, duration: 0 }] }],
-    {
-      s63147: { name: 'Unleash Ranger' },
-      s12694: { name: 'Bite' }
-    },
+    { s63147: { name: 'Unleash Ranger' }, s12694: { name: 'Bite' } },
     {
       start: 1000,
       end: 2000,

@@ -33,9 +33,7 @@ export const DRAGONHUNTER_SKILL_MECHANICS: Readonly<Record<number, SkillDefiniti
         stacks: 1,
         duration: 2,
         actorType: ACTOR.PLAYER,
-        metadata: {
-          trigger: 'virtue'
-        }
+        metadata: { trigger: 'virtue' }
       },
       {
         type: 'condition',
@@ -45,9 +43,7 @@ export const DRAGONHUNTER_SKILL_MECHANICS: Readonly<Record<number, SkillDefiniti
         duration: 1.5,
         actorType: ACTOR.PLAYER,
         packetLabel: 'passive',
-        metadata: {
-          trigger: 'virtue'
-        }
+        metadata: { trigger: 'virtue' }
       },
       {
         type: 'strike',
@@ -87,12 +83,7 @@ export const DRAGONHUNTER_SKILL_MECHANICS: Readonly<Record<number, SkillDefiniti
         // Damage and blindness arrive after the trap's placement and trigger delay.
         coefficient: 0.1875
       },
-      {
-        type: 'condition',
-        condition: CONDITION.BLINDNESS,
-        stacks: 1,
-        duration: 6
-      }
+      { type: 'condition', condition: CONDITION.BLINDNESS, stacks: 1, duration: 6 }
     ])
   },
   [ID.SHIELD_OF_COURAGE]: {
@@ -106,16 +97,7 @@ export const DRAGONHUNTER_SKILL_MECHANICS: Readonly<Record<number, SkillDefiniti
     passiveInterval: 40,
     castTimeMs: 0,
     effects: [
-      {
-        type: 'boon',
-        name: 'aegis',
-        boon: BOON.AEGIS,
-        stacks: 1,
-        duration: 20,
-        metadata: {
-          trigger: 'virtue'
-        }
-      }
+      { type: 'boon', name: 'aegis', boon: BOON.AEGIS, stacks: 1, duration: 20, metadata: { trigger: 'virtue' } }
     ],
     effectVariants: [triggeredVirtueEffects]
   },
@@ -148,16 +130,8 @@ export const DRAGONHUNTER_SKILL_MECHANICS: Readonly<Record<number, SkillDefiniti
           // The closing maw deals damage and applies control after its initial trigger.
           coefficient: 3.6
         },
-        {
-          type: 'control',
-          controlKind: CONTROL.PULL
-        },
-        {
-          type: 'condition',
-          condition: CONDITION.SLOW,
-          stacks: 1,
-          duration: 4
-        }
+        { type: 'control', controlKind: CONTROL.PULL },
+        { type: 'condition', condition: CONDITION.SLOW, stacks: 1, duration: 4 }
       ]),
       {
         type: 'boon',
@@ -200,13 +174,7 @@ export const DRAGONHUNTER_SKILL_MECHANICS: Readonly<Record<number, SkillDefiniti
     skillFamily: 'Trap',
     cooldown: 25,
     castTimeMs: 200,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 1.5,
-        hits: 1
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 1.5, hits: 1 }]
   },
   [ID.HUNTERS_VERDICT]: {
     name: "Hunter's Verdict",
@@ -215,12 +183,7 @@ export const DRAGONHUNTER_SKILL_MECHANICS: Readonly<Record<number, SkillDefiniti
     slot: 'Profession_1',
     cooldown: 40,
     castTimeMs: 0,
-    effects: [
-      {
-        type: 'control',
-        controlKind: CONTROL.PULL
-      }
-    ],
+    effects: [{ type: 'control', controlKind: CONTROL.PULL }],
     // Only a committed verdict breaks the live tether.
     sideEffects: [{ on: 'castCommit', do: { type: 'guardian.break-tether' } }]
   }

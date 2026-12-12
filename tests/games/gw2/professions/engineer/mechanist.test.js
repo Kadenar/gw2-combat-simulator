@@ -28,10 +28,7 @@ const baseConfig = Object.freeze({
     expertise: 0,
     vitality: 1000
   }),
-  target: {
-    armor: 2597,
-    conditions: { Vulnerability: 25 }
-  }
+  target: { armor: 2597, conditions: { Vulnerability: 25 } }
 });
 
 const simulate = createObservedProfessionSimulator(engineerProfession, baseConfig);
@@ -451,9 +448,7 @@ describe('Mechanist grandmaster active effects', () => {
     assert.ok(missile.eventOrder < burning.eventOrder);
     assert.ok(landing.eventOrder < knockback.eventOrder);
 
-    const base = simulate('Mechanist', ['Puncturing Jab'], {
-      target: { conditions: {} }
-    });
+    const base = simulate('Mechanist', ['Puncturing Jab'], { target: { conditions: {} } });
     const standardSignetConfig = {
       selectedSkillIds: [63049, 5805, 63253, 63111, 63095],
       selectedTraitIds: [
@@ -496,17 +491,8 @@ describe('Mechanist grandmaster active effects', () => {
     assertFlooredDamageMultiplier(mechStrike(mechWithShift).damage, mechStrike(mechWithoutShift).damage, 1.375);
     assert.equal(
       engineerProfession
-        .resolveProfession({
-          specialization: 'Mechanist'
-        })
-        .calculations.modifyConditionDamage(
-          {
-            config: jDriveConfig,
-            catalog: engineerCatalog,
-            time: 0
-          },
-          1
-        ),
+        .resolveProfession({ specialization: 'Mechanist' })
+        .calculations.modifyConditionDamage({ config: jDriveConfig, catalog: engineerCatalog, time: 0 }, 1),
       1.12
     );
     const signetRecharge = simulate('Mechanist', ['Force Signet', 'Force Signet'], jDriveConfig);
@@ -526,10 +512,7 @@ test('Mechanist registered recharge owners read preview values and preserve Over
   const runtime = family.runtimeFor({ specialization: 'Mechanist', patchId: 's4-preview' });
   const context = {
     helpers: runtime.catalog,
-    config: {
-      selectedSkillIds: [63095],
-      selectedTraitIds: [TRAIT.MECH_CORE_JADE_DYNAMO, TRAIT.MECH_CORE_J_DRIVE]
-    },
+    config: { selectedSkillIds: [63095], selectedTraitIds: [TRAIT.MECH_CORE_JADE_DYNAMO, TRAIT.MECH_CORE_J_DRIVE] },
     cooldowns: new Map([[ID.OVERCLOCK_SIGNET, 90]]),
     cooldownController: { readyAt: (id) => context.cooldowns.get(id) },
     time: 1

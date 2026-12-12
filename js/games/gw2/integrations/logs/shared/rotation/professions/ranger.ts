@@ -40,22 +40,13 @@ function mergeSkillAnimations(actions: readonly RecordedLogAction[]): RecordedLo
         maximumGapMs: SIGNAL_WINDOW_MS,
         dropUnmatchedFinish: true
       },
-      {
-        startId: ID.OVERBEARING_SMASH,
-        finishId: ID.OVERBEARING_SMASH_SECOND_STRIKE,
-        maximumGapMs: SIGNAL_WINDOW_MS
-      },
+      { startId: ID.OVERBEARING_SMASH, finishId: ID.OVERBEARING_SMASH_SECOND_STRIKE, maximumGapMs: SIGNAL_WINDOW_MS },
       {
         startId: ID.UNLEASHED_OVERBEARING_SMASH,
         finishId: UNLEASHED_OVERBEARING_SMASH_FINISH_ID,
         maximumGapMs: SIGNAL_WINDOW_MS
       },
-      {
-        startId: ID.WOLFS_ONSLAUGHT,
-        finishId: 73043,
-        maximumGapMs: SIGNAL_WINDOW_MS,
-        dropUnmatchedFinish: true
-      }
+      { startId: ID.WOLFS_ONSLAUGHT, finishId: 73043, maximumGapMs: SIGNAL_WINDOW_MS, dropUnmatchedFinish: true }
     ],
     (action, finish) => mergeSequentialComposite(action, finish)
   );
@@ -80,11 +71,7 @@ function normalizeRangerSignals(
     })
     .map((action) =>
       action.rawSkillId === RANGER_PET_SPAWNED_ID
-        ? {
-            ...action,
-            canonicalSkillId: ID.PET_SWAP,
-            canonicalName: 'Swap Pets'
-          }
+        ? { ...action, canonicalSkillId: ID.PET_SWAP, canonicalName: 'Swap Pets' }
         : action
     );
   const barTransitions = normalized.filter((action) => WEAPON_BAR_TRANSITION_IDS.has(actionId(action)));

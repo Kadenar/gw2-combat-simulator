@@ -22,12 +22,7 @@ test('mech critical chance follows its own Fury grants', () => {
     { type: 'damage', actorType: 'summon', skillId: ID.HARD_STRIKE, coefficient: 1 }
   );
   const runtime = { liveEffects: createTestLiveEffects() };
-  grantTestEffect(runtime.liveEffects, {
-    kind: 'fury',
-    at: 0,
-    duration: 10,
-    resolvedAudience: { includesSelf: true }
-  });
+  grantTestEffect(runtime.liveEffects, { kind: 'fury', at: 0, duration: 10, resolvedAudience: { includesSelf: true } });
   grantTestEffect(runtime.liveEffects, {
     kind: 'fury',
     at: 1,

@@ -33,12 +33,7 @@ import type { MesmerRuntime, MesmerRuntimeState } from '#gw2/professions/mesmer/
 /** Own Compounding Power tuning alongside its runtime behavior. */
 export const compoundingPower = defineTrait<MesmerSkill>({
   id: TRAIT.COMPOUNDING_POWER,
-  balance: {
-    damageIncreasePerStack: 0.01,
-    conditionDamageIncreasePerStack: 0.01,
-    maximumStacks: 5,
-    duration: 8
-  },
+  balance: { damageIncreasePerStack: 0.01, conditionDamageIncreasePerStack: 0.01, maximumStacks: 5, duration: 8 },
   modifierRules: [
     {
       id: 'mesmer.compounding-power',
@@ -171,12 +166,7 @@ export const masterOfFragmentation = defineTrait<MesmerSkill>({
 });
 
 /** Own Shatter Storm tuning alongside its runtime behavior. */
-export const shatterStorm = defineTrait<MesmerSkill>({
-  id: TRAIT.SHATTER_STORM,
-  balance: {
-    maximumStacks: 2
-  }
-});
+export const shatterStorm = defineTrait<MesmerSkill>({ id: TRAIT.SHATTER_STORM, balance: { maximumStacks: 2 } });
 
 /** Own The Pledge tuning alongside its runtime behavior. */
 export const thePledge = defineTrait<MesmerSkill>({
@@ -307,13 +297,7 @@ function triggerCompoundingPower(
         kind: 'announcement',
         log: true,
         attribution: { ...traitSource, actorType: ACTOR.EFFECT },
-        announcement: {
-          type: 'trait',
-          name: traitProfile.name,
-          at: at,
-          sourceSkill: sourceSkill,
-          detail
-        }
+        announcement: { type: 'trait', name: traitProfile.name, at: at, sourceSkill: sourceSkill, detail }
       });
       for (const grant of grants)
         context.effects.emit({

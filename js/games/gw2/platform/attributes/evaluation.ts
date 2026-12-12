@@ -98,11 +98,7 @@ export function resolveAttributeContributions(
     }
   }
 
-  return {
-    ...resolveAttributeEffects(seed, effects),
-    durations,
-    criticalChance
-  };
+  return { ...resolveAttributeEffects(seed, effects), durations, criticalChance };
 }
 
 interface DirectConversionGroup {

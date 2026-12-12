@@ -47,9 +47,7 @@ test('simulation workers load current and preview patches without UI dependencie
     app.patch = app.profession.resolvePatch({ id: previewRequest.selectedPatchId });
     return new Promise((resolve, reject) => {
       let liveOutput;
-      const worker = new Worker('/js/games/gw2/app/simulation/baseline/worker.ts', {
-        type: 'module'
-      });
+      const worker = new Worker('/js/games/gw2/app/simulation/baseline/worker.ts', { type: 'module' });
       worker.addEventListener('error', (event) => reject(new Error(event.message)));
       worker.addEventListener('message', ({ data }) => {
         if (data.error) reject(new Error(data.error));
@@ -82,9 +80,7 @@ test('simulation workers load current and preview patches without UI dependencie
       .modifiers(baselineDps);
     const request = { gameId, contentId, rotation, comparisons };
     return new Promise((resolve, reject) => {
-      const worker = new Worker('/js/games/gw2/app/simulation/modifier-contributions/worker.ts', {
-        type: 'module'
-      });
+      const worker = new Worker('/js/games/gw2/app/simulation/modifier-contributions/worker.ts', { type: 'module' });
       worker.addEventListener('error', (event) => reject(new Error(event.message)));
       worker.addEventListener('message', ({ data }) => {
         if (data.error) reject(new Error(data.error));
@@ -113,9 +109,7 @@ test('simulation workers load current and preview patches without UI dependencie
       trials: 2
     };
     return new Promise((resolve, reject) => {
-      const worker = new Worker('/js/games/gw2/app/simulation/random-distribution/worker.ts', {
-        type: 'module'
-      });
+      const worker = new Worker('/js/games/gw2/app/simulation/random-distribution/worker.ts', { type: 'module' });
       const progress = [];
       worker.addEventListener('error', (event) => reject(new Error(event.message)));
       worker.addEventListener('message', ({ data }) => {

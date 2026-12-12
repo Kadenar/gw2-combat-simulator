@@ -74,9 +74,7 @@ function restrictedImports(...patterns) {
 export default [
   // ESLint owns source syntax coverage and already skips node_modules and .git; exclude generated artifacts and local
   // analysis/tool state.
-  {
-    ignores: ['**/dist/**', '.scratch/**', '.tmp/**', '**/.claude/**', '**/.lavish/**']
-  },
+  { ignores: ['**/dist/**', '.scratch/**', '.tmp/**', '**/.claude/**', '**/.lavish/**'] },
 
   // JavaScript and TypeScript share statement spacing.
   {
@@ -98,31 +96,22 @@ export default [
   },
 
   // Parse all owned JavaScript (including root config, scripts, and tests); TypeScript remains compiler-checked.
-  {
-    files: ['**/*.{js,mjs,cjs}'],
-    rules: js.configs.recommended.rules
-  },
+  { files: ['**/*.{js,mjs,cjs}'], rules: js.configs.recommended.rules },
 
   // Declare only the globals provided by each JavaScript file's runtime so no-undef remains useful.
   {
     files: ['playwright.config.js', 'vite.config.js', 'scripts/**/*.{js,mjs,cjs}', 'tests/**/*.{js,mjs,cjs}'],
-    languageOptions: {
-      globals: globals.nodeBuiltin
-    }
+    languageOptions: { globals: globals.nodeBuiltin }
   },
   {
     files: ['js/browser/page/github-pages-redirect.js', 'tests/browser/**/*.{js,mjs,cjs}'],
-    languageOptions: {
-      globals: globals.browser
-    }
+    languageOptions: { globals: globals.browser }
   },
 
   // TypeScript
   {
     files: ['**/*.ts'],
-    languageOptions: {
-      parser: tseslint.parser
-    },
+    languageOptions: { parser: tseslint.parser },
     rules: {
       // Reject redundant control flow left behind by removed branches.
       'no-lone-blocks': 'error',
@@ -199,16 +188,9 @@ export default [
   {
     files: ['js/browser/**/*.{js,mjs,cjs,ts}', 'js/games/gw2/**/*.{js,mjs,cjs,ts}'],
     ignores: ['js/games/gw2/professions/**'],
-    rules: {
-      'no-restricted-imports': restrictedImports(professionPublicEntryPattern)
-    }
+    rules: { 'no-restricted-imports': restrictedImports(professionPublicEntryPattern) }
   },
-  {
-    files: ['js/games/gw2/professions/**/*.{js,mjs,cjs,ts}'],
-    rules: {
-      'no-restricted-imports': restrictedImports()
-    }
-  },
+  { files: ['js/games/gw2/professions/**/*.{js,mjs,cjs,ts}'], rules: { 'no-restricted-imports': restrictedImports() } },
 
   // Neutral packages cannot acquire application or game dependencies.
   {
@@ -220,12 +202,7 @@ export default [
       })
     }
   },
-  {
-    files: ['js/ui/**/*.{js,mjs,cjs,ts}'],
-    rules: {
-      'no-restricted-imports': restrictedImports(neutralUiPattern)
-    }
-  },
+  { files: ['js/ui/**/*.{js,mjs,cjs,ts}'], rules: { 'no-restricted-imports': restrictedImports(neutralUiPattern) } },
   {
     files: ['js/ui/rotation/**/*.{js,mjs,cjs,ts}'],
     rules: {
@@ -237,9 +214,7 @@ export default [
   },
   {
     files: ['js/browser/shell/**/*.{js,mjs,cjs,ts}', 'js/browser/entry.ts', 'js/browser/bootstrap.ts'],
-    rules: {
-      'no-restricted-imports': restrictedImports(sharedShellPattern)
-    }
+    rules: { 'no-restricted-imports': restrictedImports(sharedShellPattern) }
   },
   {
     files: ['js/browser/page/**/*.{js,mjs,cjs,ts}'],
@@ -263,9 +238,7 @@ export default [
   // Simulation composes run implementations but, like every shared domain, cannot import concrete professions.
   {
     files: ['js/games/gw2/platform/simulation/**/*.ts'],
-    rules: {
-      'no-restricted-imports': restrictedImports(sharedPlatformBoundaryPattern)
-    }
+    rules: { 'no-restricted-imports': restrictedImports(sharedPlatformBoundaryPattern) }
   },
 
   // Domain implementations receive services; simulation and isolated measurement are the two run composition owners.
@@ -355,17 +328,13 @@ export default [
   {
     files: ['js/games/gw2/professions/**/*.ts'],
     ignores: ['js/games/gw2/professions/**/app/**/*.ts'],
-    rules: {
-      'no-restricted-imports': restrictedImports(professionBoundaryPattern)
-    }
+    rules: { 'no-restricted-imports': restrictedImports(professionBoundaryPattern) }
   },
 
   // Core contributes upward and never depends on elite specialization content.
   {
     files: ['js/games/gw2/professions/**/core/**/*.ts'],
-    rules: {
-      'no-restricted-imports': restrictedImports(professionBoundaryPattern, coreSpecializationPattern)
-    }
+    rules: { 'no-restricted-imports': restrictedImports(professionBoundaryPattern, coreSpecializationPattern) }
   },
 
   // Generated/static profession data contributes upward and cannot reach into behavior owners.
@@ -407,9 +376,7 @@ export default [
       'js/games/gw2/professions/**/{mechanics,skills,traits,state}.ts',
       'js/games/gw2/professions/**/{mechanics,skills,traits,state}/**/*.ts'
     ],
-    rules: {
-      'no-restricted-imports': restrictedImports(professionBoundaryPattern, conceptCompositionPattern)
-    }
+    rules: { 'no-restricted-imports': restrictedImports(professionBoundaryPattern, conceptCompositionPattern) }
   },
 
   // Core concept modules retain both ownership restrictions when the broader concept rule overlaps.
@@ -431,9 +398,7 @@ export default [
   // layout conformance test enforces that they declare nothing besides the module.
   {
     files: ['js/games/gw2/professions/*/specializations/*/module.ts'],
-    rules: {
-      'no-restricted-imports': restrictedImports(professionBoundaryPattern, moduleCompositionPattern)
-    }
+    rules: { 'no-restricted-imports': restrictedImports(professionBoundaryPattern, moduleCompositionPattern) }
   },
   {
     files: ['js/games/gw2/professions/*/core/module.ts'],

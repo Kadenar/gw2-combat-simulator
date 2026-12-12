@@ -38,10 +38,7 @@ export function updateFulgorSeethe(
   context.profession.core.fulgorSeethe =
     factor === undefined
       ? null
-      : {
-          expiresAt: gw2Time(context.time + sideEffectAmount(context, action.amount, trigger.skill)),
-          factor
-        };
+      : { expiresAt: gw2Time(context.time + sideEffectAmount(context, action.amount, trigger.skill)), factor };
 }
 
 function schedule(context: ElementalistRuntime, debuff: FulgorDebuff): void {

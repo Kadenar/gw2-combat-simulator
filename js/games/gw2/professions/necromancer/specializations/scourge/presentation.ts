@@ -57,9 +57,7 @@ export function bindScourgeUi(catalog: Readonly<CanonicalCatalog<NecromancerSkil
       return { tileActive: (skill.id === ID.SANDSTORM_SHROUD) === replaced };
     },
     paletteGroups: (context: NecromancerUiContext) =>
-      necromancerTransformPaletteGroups(catalog, context, {
-        professionSkillIds: SCOURGE_SKILLS
-      }),
+      necromancerTransformPaletteGroups(catalog, context, { professionSkillIds: SCOURGE_SKILLS }),
     resourceViews: (context: NecromancerUiContext): ProfessionResourceView[] => [
       ...necromancerSoulShardResourceViews(context),
       {

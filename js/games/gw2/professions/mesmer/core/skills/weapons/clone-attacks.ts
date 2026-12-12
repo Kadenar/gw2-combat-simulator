@@ -45,14 +45,7 @@ const scepterCloneAttack = {
   hits: 1,
   interval: 2,
   weaponStrength: 34,
-  conditions: [
-    {
-      type: 'condition',
-      condition: CONDITION.TORMENT,
-      duration: 4,
-      stacks: 1
-    }
-  ]
+  conditions: [{ type: 'condition', condition: CONDITION.TORMENT, duration: 4, stacks: 1 }]
 } satisfies MesmerCloneAttack;
 
 /** Spear clones retain their own attack strength, payloads, and cadence independently of player attacks. */
@@ -61,20 +54,8 @@ const spearCloneAttack = {
   // Clone startup and the pause before restarting the chain prevent excess Sharper Images procs.
   firstAttackDelay: 1.68,
   sequence: [
-    {
-      id: ID.PSYCUT,
-      name: 'Clone: Psycut',
-      coefficient: 1,
-      hits: 1,
-      interval: 1.64
-    },
-    {
-      id: ID.PSYSTRIKE,
-      name: 'Clone: Psystrike',
-      coefficient: 1,
-      hits: 1,
-      interval: 0.64
-    },
+    { id: ID.PSYCUT, name: 'Clone: Psycut', coefficient: 1, hits: 1, interval: 1.64 },
+    { id: ID.PSYSTRIKE, name: 'Clone: Psystrike', coefficient: 1, hits: 1, interval: 0.64 },
     {
       id: ID.MIND_PIERCE,
       name: 'Clone: Mind Pierce',
@@ -98,18 +79,8 @@ const staffCloneAttack = {
   interval: 2.24,
   weaponStrength: 26,
   conditions: [
-    {
-      type: 'condition',
-      condition: CONDITION.TORMENT,
-      duration: 2,
-      stacks: 1
-    },
-    {
-      type: 'condition',
-      condition: CONDITION.CONFUSION,
-      duration: 2,
-      stacks: 1
-    }
+    { type: 'condition', condition: CONDITION.TORMENT, duration: 2, stacks: 1 },
+    { type: 'condition', condition: CONDITION.CONFUSION, duration: 2, stacks: 1 }
   ]
 } satisfies MesmerCloneAttack;
 
@@ -118,27 +89,9 @@ const swordCloneAttack = {
   weaponStrength: 20.5,
   firstAttackDelay: 2.48,
   sequence: [
-    {
-      id: ID.MIND_SLASH,
-      name: 'Clone: Mind Slash',
-      coefficient: 0.75,
-      hits: 1,
-      interval: 0.8266666666666667
-    },
-    {
-      id: ID.MIND_GASH,
-      name: 'Clone: Mind Gash',
-      coefficient: 0.75,
-      hits: 1,
-      interval: 0.8266666666666667
-    },
-    {
-      id: ID.MIND_STAB,
-      name: 'Clone: Mind Stab',
-      coefficient: 0.12,
-      hits: 1,
-      interval: 0.8266666666666667
-    }
+    { id: ID.MIND_SLASH, name: 'Clone: Mind Slash', coefficient: 0.75, hits: 1, interval: 0.8266666666666667 },
+    { id: ID.MIND_GASH, name: 'Clone: Mind Gash', coefficient: 0.75, hits: 1, interval: 0.8266666666666667 },
+    { id: ID.MIND_STAB, name: 'Clone: Mind Stab', coefficient: 0.12, hits: 1, interval: 0.8266666666666667 }
   ]
 } satisfies MesmerCloneAttack;
 

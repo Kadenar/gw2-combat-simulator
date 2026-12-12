@@ -30,36 +30,15 @@
   "utility": "Superior Sharpening Stone",
   "jadeBotCore": true,
   "infusions": [
-    {
-      "stat": "Power",
-      "count": 18
-    },
-    {
-      "stat": "Precision",
-      "count": 0
-    }
+    { "stat": "Power", "count": 18 },
+    { "stat": "Precision", "count": 0 }
   ],
   "specializations": [
-    {
-      "name": "Explosives",
-      "traits": "3-2-3"
-    },
-    {
-      "name": "Firearms",
-      "traits": "3-3-2"
-    },
-    {
-      "name": "Amalgam",
-      "traits": "2-3-2"
-    }
+    { "name": "Explosives", "traits": "3-2-3" },
+    { "name": "Firearms", "traits": "3-3-2" },
+    { "name": "Amalgam", "traits": "2-3-2" }
   ],
-  "selectedSkillIds": {
-    "Heal": 21659,
-    "Utility1": 5805,
-    "Utility2": 5812,
-    "Utility3": 6161,
-    "Elite": 76993
-  },
+  "selectedSkillIds": { "Heal": 21659, "Utility1": 5805, "Utility2": 5812, "Utility3": 6161, "Elite": 76993 },
   "selectedMorphSkillIds": [76693, 76640, 76705],
   "assumptions": {
     "simulationMode": "deterministic",

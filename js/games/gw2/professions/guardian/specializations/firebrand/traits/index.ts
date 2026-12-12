@@ -208,12 +208,7 @@ const stoicDemeanor = defineTrait({
 });
 
 /** Tune each consumed Ashes charge before duration bonuses, preserving ownership for self and allied burns. */
-const righteousFlames = defineTrait({
-  id: TRAIT.RIGHTEOUS_FLAMES,
-  balance: {
-    durationMultiplier: 1.5
-  }
-});
+const righteousFlames = defineTrait({ id: TRAIT.RIGHTEOUS_FLAMES, balance: { durationMultiplier: 1.5 } });
 
 // Healing and incoming damage are outside simulation scope. Purity of Word owns all page tuning.
 export const firebrandTraits = [

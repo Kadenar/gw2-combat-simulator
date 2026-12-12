@@ -98,12 +98,9 @@ export const bladeswornFlowLifecycle = {
   resources: { flow: bladeswornFlowPolicy },
   initialize: scheduleFlowTick,
   onCombatStart(runtime) {
-    bladeswornState.from(runtime.profession).positiveFlow.push({
-      source: 'combat',
-      startedAt: runtime.time,
-      expiresAt: null,
-      stacks: 1
-    });
+    bladeswornState
+      .from(runtime.profession)
+      .positiveFlow.push({ source: 'combat', startedAt: runtime.time, expiresAt: null, stacks: 1 });
   },
   tasks: flowTasks
 } satisfies RuntimeHooks<WarriorRuntimeState, WarriorSkill>;

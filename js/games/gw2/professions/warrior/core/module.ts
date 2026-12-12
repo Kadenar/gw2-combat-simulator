@@ -51,10 +51,7 @@ export const warriorCoreModule = defineNativeModule({
     // Shared bundles retain Core ownership for catalog and runtime consumers.
     skills: [...WARRIOR_CORE_SKILLS, ...createFieryGreatswordSkills('warrior')]
   }),
-  state: {
-    create: createWarriorCoreState,
-    project: projectWarriorCorePlanningState
-  },
+  state: { create: createWarriorCoreState, project: projectWarriorCorePlanningState },
   traitDefinitions: warriorCoreTraits,
   attributes: (context) => [
     ...warriorPassiveAttributes(context),

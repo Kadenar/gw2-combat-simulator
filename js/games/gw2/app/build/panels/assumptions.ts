@@ -152,14 +152,7 @@ export function renderAssumptions(app: ProfessionAppState): void {
       key: BOON.MIGHT,
       stacks: clamp(Number(a.might) || 0, 0, 25)
     }),
-    ...PERMANENT_BOONS.map(([key, name]) =>
-      item({
-        name,
-        checked: !!a[key],
-        type: 'boon',
-        key
-      })
-    )
+    ...PERMANENT_BOONS.map(([key, name]) => item({ name, checked: !!a[key], type: 'boon', key }))
   ].join('');
   // Fixed simulation boons remain visibly checked but cannot be changed by the user.
   const fixedBoonItems = `<div class="perma-fixed-boons">
@@ -377,11 +370,7 @@ export function renderAssumptions(app: ProfessionAppState): void {
       const ar = clamp(Math.trunc(Number(agonyResistance.value) || 0), 0, Number.MAX_SAFE_INTEGER);
       agonyResistance.value = String(ar);
 
-      const buffs = {
-        enabled: enabled.checked,
-        agonyResistance: ar,
-        augmentation: augmentation.value
-      };
+      const buffs = { enabled: enabled.checked, agonyResistance: ar, augmentation: augmentation.value };
       validateFractalBuffs(buffs);
       app.build.assumptions.fractal = buffs;
       app.changed();

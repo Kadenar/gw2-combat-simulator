@@ -81,23 +81,9 @@ export const PARAGON_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition<Wa
     skillFamily: 'Command',
     castTimeMs: 333,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 2,
-        hits: 1
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.VULNERABILITY,
-        stacks: 10,
-        duration: 10
-      },
-      {
-        type: 'boon',
-        boon: BOON.MIGHT,
-        duration: 10,
-        stacks: 7
-      }
+      { type: 'strike', coefficient: 2, hits: 1 },
+      { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 10, duration: 10 },
+      { type: 'boon', boon: BOON.MIGHT, duration: 10, stacks: 7 }
     ],
     // Echo identity belongs to the command; empty defensive echoes retain their lifetime.
 
@@ -135,23 +121,9 @@ export const PARAGON_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition<Wa
     skillFamily: 'Command',
     castTimeMs: 167,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1.5,
-        hits: 1
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.CRIPPLED,
-        stacks: 1,
-        duration: 6
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.WEAKNESS,
-        stacks: 1,
-        duration: 6
-      }
+      { type: 'strike', coefficient: 1.5, hits: 1 },
+      { type: 'condition', condition: CONDITION.CRIPPLED, stacks: 1, duration: 6 },
+      { type: 'condition', condition: CONDITION.WEAKNESS, stacks: 1, duration: 6 }
     ],
     // Echo identity belongs to the command; empty defensive echoes retain their lifetime.
     sideEffects: [

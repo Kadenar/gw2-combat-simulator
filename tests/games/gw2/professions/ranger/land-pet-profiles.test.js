@@ -91,12 +91,7 @@ test('Bristleback bleed charges expire, are spent, and cannot migrate through a 
     let charges;
     const result = runRanger(
       ['__combat_start', wait(15000)],
-      {
-        specialization: 'Untamed',
-        initialUntamedState: 'Ranger',
-        selectedPet: 'Bristleback',
-        selectedPet2: 'Wolf'
-      },
+      { specialization: 'Untamed', initialUntamedState: 'Ranger', selectedPet: 'Bristleback', selectedPet2: 'Wolf' },
       {
         initialize(runtime) {
           runtime.profession.core.pet.sharpenSpines = createChargeGrant(1, expiresAt);

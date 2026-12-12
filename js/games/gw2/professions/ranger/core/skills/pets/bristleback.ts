@@ -27,15 +27,7 @@ export const RANGER_CORE_BRISTLEBACK_PET_SKILL_MECHANICS: Readonly<Record<number
     cooldown: 0,
     castTimeMs: RANGER_PET_SKILL_TIMINGS[ID.BRISTLEBACK_SPIKE_SHOOT]!.castTimeMs,
     quicknessCastTimeMs: RANGER_PET_SKILL_TIMINGS[ID.BRISTLEBACK_SPIKE_SHOOT]!.quicknessCastTimeMs,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 0.31,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON,
-        projectile: true
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 0.31, source: 'ranger-pet', actorType: ACTOR.SUMMON, projectile: true }]
   }),
   // Natural Sharpen Spines uses wiki PvE effects; the selected pet profile supplies its measured action cadence.
   [ID.BRISTLEBACK_SHARPEN_SPINES]: definePetSkill({
@@ -70,9 +62,7 @@ export const RANGER_CORE_BRISTLEBACK_PET_SKILL_MECHANICS: Readonly<Record<number
         ],
         duration: 30,
         stacks: 5,
-        audience: {
-          recipients: RECIPIENT.SELF
-        },
+        audience: { recipients: RECIPIENT.SELF },
         source: 'ranger-pet',
         actorType: ACTOR.SUMMON
       }
@@ -89,13 +79,7 @@ export const RANGER_CORE_BRISTLEBACK_PET_SKILL_MECHANICS: Readonly<Record<number
     castTimeMs: RANGER_PET_SKILL_TIMINGS[ID.BRISTLEBACK_RAIN_OF_SPIKES]!.castTimeMs,
     quicknessCastTimeMs: RANGER_PET_SKILL_TIMINGS[ID.BRISTLEBACK_RAIN_OF_SPIKES]!.quicknessCastTimeMs,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 0.5,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON,
-        projectile: true
-      },
+      { type: 'strike', coefficient: 0.5, source: 'ranger-pet', actorType: ACTOR.SUMMON, projectile: true },
       {
         type: 'condition',
         condition: CONDITION.BLEEDING,
@@ -115,14 +99,7 @@ export const RANGER_CORE_BRISTLEBACK_PET_SKILL_MECHANICS: Readonly<Record<number
     cooldown: 20,
     quicknessCastTimeMs: 1333,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 2.2,
-        hits: 10,
-        atMs: 0,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      },
+      { type: 'strike', coefficient: 2.2, hits: 10, atMs: 0, source: 'ranger-pet', actorType: ACTOR.SUMMON },
       {
         type: 'condition',
         condition: CONDITION.BLEEDING,

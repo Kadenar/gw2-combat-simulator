@@ -92,12 +92,7 @@ export const symbolicExposure = defineTrait({
 /** Owns Symbolic Avenger's live tuning and trait behavior. */
 export const symbolicAvenger = defineTrait({
   id: TRAIT.SYMBOLIC_AVENGER,
-  balance: {
-    maximumDamageStacks: 5,
-    damageIncreasePerStack: 0.01,
-    maximumStacks: 5,
-    pulseInterval: 15
-  },
+  balance: { maximumDamageStacks: 5, damageIncreasePerStack: 0.01, maximumStacks: 5, pulseInterval: 15 },
   modifierRules: [
     {
       order: -5,
@@ -136,11 +131,7 @@ export const zealotsResolution = defineTrait({
 /** Owns Zealous Blade's live tuning and trait behavior. */
 export const zealousBlade = defineTrait({
   id: TRAIT.ZEALOUS_BLADE,
-  balance: {
-    conditionalAttributeBonuses: { power: 240 },
-    attributeBonuses: { power: 120 },
-    rechargeMultiplier: 0.8
-  },
+  balance: { conditionalAttributeBonuses: { power: 240 }, attributeBonuses: { power: 120 }, rechargeMultiplier: 0.8 },
   attributes: ({ balanceContext: profileContext, loadout, weaponSet }) => {
     const zealousBladeProfile = requireBalanceProfile(profileContext.catalog, TRAIT.ZEALOUS_BLADE);
     const weapons = weaponSet === 2 ? loadout.alternateWeapons : loadout.weapons;
@@ -193,9 +184,7 @@ export const kindledZeal = defineTrait({
 /** Owns Eternal Armory's live tuning and trait behavior. */
 export const eternalArmory = defineTrait({
   id: TRAIT.ETERNAL_ARMORY,
-  balance: {
-    resourceGain: 1
-  },
+  balance: { resourceGain: 1 },
   hooks: { maximumAmmo: eternalArmoryMaximumAmmo }
 });
 

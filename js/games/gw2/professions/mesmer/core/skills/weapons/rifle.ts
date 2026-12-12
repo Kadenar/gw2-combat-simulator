@@ -34,10 +34,7 @@ export const MESMER_WEAPONS_RIFLE_SKILL_MECHANICS: Readonly<Record<number, Skill
     slot: 'Weapon_2',
 
     cooldown: 5,
-    resource: {
-      mode: 'add',
-      count: 1
-    },
+    resource: { mode: 'add', count: 1 },
     castTimeMs: 333.333333333,
     effects: [
       {
@@ -122,10 +119,7 @@ export const MESMER_WEAPONS_RIFLE_SKILL_MECHANICS: Readonly<Record<number, Skill
       spawnAtMs: 1560
     },
     phantasm: true,
-    resource: {
-      mode: 'phantasm',
-      count: 1
-    },
+    resource: { mode: 'phantasm', count: 1 },
     castTimeMs: 500,
     effects: [
       // The phantasm's shot supplies the stun, at its own impact rather than the player's cast completion.

@@ -74,10 +74,7 @@ export const antiquaryArtifactActions: NonNullable<RuntimeHooks<ThiefRuntimeStat
         state.chakInitiativeRefunds,
         createChargeGrant(Math.max(0, skillNumber(context.skill, 'refundCharges')), at + duration),
         at,
-        {
-          order: 'earliest-expiry',
-          maximum: skillNumber(context.skill, 'maximumStacks')
-        }
+        { order: 'earliest-expiry', maximum: skillNumber(context.skill, 'maximumStacks') }
       );
     },
     'thief.holo'(runtime, context) {

@@ -143,11 +143,7 @@ export function resolvedWeaponStrength(
       );
     }
 
-    return {
-      activationId,
-      ...existing,
-      sampled: true
-    };
+    return { activationId, ...existing, sampled: true };
   }
 
   const result = {
@@ -155,9 +151,5 @@ export function resolvedWeaponStrength(
     value: sampleWeaponStrength(profile, context.random.next(`weapon-strength:${streamActor(event)}`))
   };
   context.weaponStrengthRolls.set(activationId, result);
-  return {
-    activationId,
-    ...result,
-    sampled: true
-  };
+  return { activationId, ...result, sampled: true };
 }

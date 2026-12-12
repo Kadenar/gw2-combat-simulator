@@ -75,10 +75,7 @@ test('accepted controls grant Insight once and each group expires at its own dea
 });
 
 test('No Escape retains effect ownership and boon-removal-only attacks cannot manufacture Insight', () => {
-  const config = {
-    selectedTraitIds: [TRAIT.NO_ESCAPE, TRAIT.ATTACKERS_INSIGHT],
-    selectedSkillIds: [43123]
-  };
+  const config = { selectedTraitIds: [TRAIT.NO_ESCAPE, TRAIT.ATTACKERS_INSIGHT], selectedSkillIds: [43123] };
   const control = run(['Disrupting Stab'], config);
   assert.deepEqual(control.warnings, []);
   assert.equal(control.planningState.profession[STATE.ATTACKER_INSIGHT_EXPIRIES].length, 1);
@@ -168,10 +165,7 @@ test('removed Insight and Tether packets cannot create their state or proc windo
   });
   const result = run(
     ['Disrupting Stab', 'Breaching Strike'],
-    {
-      patchId: 'spellbreaker-removed',
-      selectedTraitIds: [TRAIT.ATTACKERS_INSIGHT, TRAIT.MAGEBANE_TETHER]
-    },
+    { patchId: 'spellbreaker-removed', selectedTraitIds: [TRAIT.ATTACKERS_INSIGHT, TRAIT.MAGEBANE_TETHER] },
     patched
   );
   assert.deepEqual(result.warnings, []);

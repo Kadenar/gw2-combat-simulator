@@ -30,7 +30,5 @@ export const berserkerState = defineProfessionSpecializationState('Berserker', c
 /** Select public fields without mutating their owner; the planning observer detaches the result. */
 export function projectBerserkerPlanningState(input: Gw2PlanningStateInput<SpecializationRuntimeState>) {
   const state = berserkerState.from(input.profession);
-  return {
-    [STATE.BERSERK_UNTIL]: state.berserkUntil
-  };
+  return { [STATE.BERSERK_UNTIL]: state.berserkUntil };
 }

@@ -54,13 +54,7 @@ function reportFixture(profession, rotation, skillMap, extras = {}) {
   return parseDpsReport({
     durationMS: end,
     players: [
-      {
-        name: `Fixture ${profession}`,
-        account: 'Fixture.1234',
-        profession,
-        rotation,
-        ...(extras.player || {})
-      }
+      { name: `Fixture ${profession}`, account: 'Fixture.1234', profession, rotation, ...(extras.player || {}) }
     ],
     targets: extras.targets || [],
     phases: [{ start: 0, end, name: 'Full Fight', phaseType: 'Encounter' }],
@@ -89,21 +83,9 @@ test('tracks Elementalist attunements when resolving EI-only skill names', () =>
     }
   );
   const catalog = rotationCatalog([
-    skill(ID.GLYPH_OF_STORMS_AIR, 'Glyph of Storms (Air)', {
-      type: 'Utility',
-      attunement: 'Air',
-      castTimeMs: 600
-    }),
-    skill(ID.PRIMORDIAL_STANCE, 'Primordial Stance', {
-      type: 'Utility',
-      castTimeMs: 0,
-      independentCast: true
-    }),
-    skill(ID.EARTH_ATTUNEMENT, 'Earth Attunement', {
-      type: 'Profession',
-      castTimeMs: 0,
-      independentCast: true
-    })
+    skill(ID.GLYPH_OF_STORMS_AIR, 'Glyph of Storms (Air)', { type: 'Utility', attunement: 'Air', castTimeMs: 600 }),
+    skill(ID.PRIMORDIAL_STANCE, 'Primordial Stance', { type: 'Utility', castTimeMs: 0, independentCast: true }),
+    skill(ID.EARTH_ATTUNEMENT, 'Earth Attunement', { type: 'Profession', castTimeMs: 0, independentCast: true })
   ]);
 
   const result = reconstructDpsReportRotation(report, catalog);
@@ -126,10 +108,7 @@ test('Aerial Agility keeps recorded IDs and leaves invalid chain steps to the si
         { id: ID.AERIAL_AGILITY, skills: [{ castTime: 0, duration: 520, timeGained: 0 }] },
         { id: nextId, skills: [{ castTime: 520, duration: 520, timeGained: 0 }] }
       ],
-      {
-        [`s${ID.AERIAL_AGILITY}`]: { name: 'Aerial Agility' },
-        [`s${nextId}`]: { name: 'Aerial Agility' }
-      }
+      { [`s${ID.AERIAL_AGILITY}`]: { name: 'Aerial Agility' }, [`s${nextId}`]: { name: 'Aerial Agility' } }
     );
     const imported = reconstructDpsReportRotation(report, elementalistCatalog);
     const simulation = simulateGw2({

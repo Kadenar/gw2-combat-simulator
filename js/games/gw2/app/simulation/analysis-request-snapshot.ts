@@ -130,14 +130,7 @@ export function captureAnalysisRequestSnapshot(
           ...(intent.referenceRotation
             ? { referenceRotation: intent.referenceRotation.map((command) => ({ ...command })) }
             : {}),
-          ...(opposite
-            ? {
-                comparisonConfig: {
-                  ...deterministicConfig(undefined, opposite),
-                  patchId: opposite
-                }
-              }
-            : {})
+          ...(opposite ? { comparisonConfig: { ...deterministicConfig(undefined, opposite), patchId: opposite } } : {})
         };
       },
       modifiers: (baselineDps: number) =>

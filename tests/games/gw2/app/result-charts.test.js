@@ -260,12 +260,7 @@ test('chart canvases stay fluid when their initial container width is unavailabl
     stroke() {}
   };
   const parentElement = { clientWidth: 0 };
-  const canvas = () => ({
-    closest: () => null,
-    getContext: () => context,
-    parentElement,
-    style: {}
-  });
+  const canvas = () => ({ closest: () => null, getContext: () => context, parentElement, style: {} });
   const dpsCanvas = canvas();
   const effectsCanvas = canvas();
   const canvases = new Map([

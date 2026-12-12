@@ -174,13 +174,7 @@ test('patch selection refreshes skill lists and ID lookups from the new catalog'
       ['preview', preview]
     ].map(([id, source]) => {
       const skills = source.skills.map((skill) => ({ ...skill, name: `Skill ${skill.id}` }));
-      return [
-        id,
-        {
-          skills,
-          skillsById: new Map(skills.map((skill) => [skill.id, skill]))
-        }
-      ];
+      return [id, { skills, skillsById: new Map(skills.map((skill) => [skill.id, skill])) }];
     })
   );
   const refreshed = [];

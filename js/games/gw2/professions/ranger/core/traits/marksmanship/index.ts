@@ -60,13 +60,7 @@ export const wolfsong = defineTrait({
   balance: {
     damageMultiplier: 1.1,
     effects: [
-      {
-        name: CONDITION.VULNERABILITY,
-        type: 'condition',
-        condition: CONDITION.VULNERABILITY,
-        duration: 6,
-        stacks: 6
-      }
+      { name: CONDITION.VULNERABILITY, type: 'condition', condition: CONDITION.VULNERABILITY, duration: 6, stacks: 6 }
     ]
   },
   modifierRules: [
@@ -102,13 +96,7 @@ export const openingStrike = defineTrait({
   id: TRAIT.OPENING_STRIKE,
   balance: {
     effects: [
-      {
-        name: CONDITION.VULNERABILITY,
-        type: 'condition',
-        condition: CONDITION.VULNERABILITY,
-        duration: 5,
-        stacks: 5
-      }
+      { name: CONDITION.VULNERABILITY, type: 'condition', condition: CONDITION.VULNERABILITY, duration: 5, stacks: 5 }
     ]
   },
   triggers: [
@@ -201,9 +189,7 @@ export const leadTheWind = defineTrait({
 /** Owns Precise Strike's live tuning and trait behavior. */
 export const preciseStrike = defineTrait({
   id: TRAIT.PRECISE_STRIKE,
-  balance: {
-    criticalChance: 1
-  },
+  balance: { criticalChance: 1 },
   modifierRules: [
     {
       order: 10,

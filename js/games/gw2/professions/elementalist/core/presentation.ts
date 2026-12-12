@@ -68,26 +68,10 @@ const ATTRIBUTE_PREVIEW_CONJURES = new Map([
 
 const PISTOL_BULLET_CONTROL_PREFIX = 'elementalist-pistol-bullet:';
 const PISTOL_BULLETS = Object.freeze([
-  {
-    element: 'Fire',
-    label: 'Fire Bullet',
-    skillId: ID.SCORCHING_SHOT
-  },
-  {
-    element: 'Water',
-    label: 'Ice Bullet',
-    skillId: ID.SOOTHING_SPLASH
-  },
-  {
-    element: 'Air',
-    label: 'Air Bullet',
-    skillId: ID.ELECTRIC_EXPOSURE
-  },
-  {
-    element: 'Earth',
-    label: 'Earth Bullet',
-    skillId: ID.PIERCING_PEBBLE
-  }
+  { element: 'Fire', label: 'Fire Bullet', skillId: ID.SCORCHING_SHOT },
+  { element: 'Water', label: 'Ice Bullet', skillId: ID.SOOTHING_SPLASH },
+  { element: 'Air', label: 'Air Bullet', skillId: ID.ELECTRIC_EXPOSURE },
+  { element: 'Earth', label: 'Earth Bullet', skillId: ID.PIERCING_PEBBLE }
 ] as const);
 
 // Palettes read the flat projection for either the insertion point or the completed run.
@@ -395,12 +379,7 @@ function rotationStateSnapshot(
     .join('/');
   return [
     ...(freshAir ? [{ id: 'fresh-air', label: 'Fresh Air', value: `${freshAir.remaining.toFixed(1)}s` }] : []),
-    {
-      id: 'elementalist-hammer-orbs',
-      label: 'Orbs',
-      value: orbs || 'None',
-      active: Boolean(orbs)
-    }
+    { id: 'elementalist-hammer-orbs', label: 'Orbs', value: orbs || 'None', active: Boolean(orbs) }
   ];
 }
 

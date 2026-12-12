@@ -12,12 +12,7 @@ export const WARRIOR_WEAPONS_WARHORN_SKILL_MECHANICS: Readonly<Record<number, Sk
     slot: 'Weapon_4',
     cooldown: 20,
     castTimeMs: 333,
-    comboFinishers: [
-      {
-        ownerId: 'warrior',
-        finisherType: COMBO_FINISHER.BLAST
-      }
-    ],
+    comboFinishers: [{ ownerId: 'warrior', finisherType: COMBO_FINISHER.BLAST }],
     effects: [
       {
         type: 'boon',
@@ -43,12 +38,7 @@ export const WARRIOR_WEAPONS_WARHORN_SKILL_MECHANICS: Readonly<Record<number, Sk
     slot: 'Weapon_5',
     cooldown: 20,
     castTimeMs: 333,
-    comboFinishers: [
-      {
-        ownerId: 'warrior',
-        finisherType: COMBO_FINISHER.BLAST
-      }
-    ],
+    comboFinishers: [{ ownerId: 'warrior', finisherType: COMBO_FINISHER.BLAST }],
     effects: [
       {
         type: 'boon',

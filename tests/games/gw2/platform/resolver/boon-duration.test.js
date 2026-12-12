@@ -102,13 +102,7 @@ test('resolver boon grants and extensions retain rounded expiry in detailed and 
             });
             ctx.effects.emit({
               kind: 'packet',
-              event: {
-                ...owner,
-                type: 'boon_extension',
-                at: 0.875,
-                duration: 0.0105,
-                extensionAudience: 'self'
-              }
+              event: { ...owner, type: 'boon_extension', at: 0.875, duration: 0.0105, extensionAudience: 'self' }
             });
           } else {
             seen.push([
@@ -140,11 +134,7 @@ test('resolver boon grants and extensions retain rounded expiry in detailed and 
 });
 
 test('the shared boon multiplier combines concentration, global, named, and sigil bonuses', () => {
-  const stats = {
-    concentration: 300,
-    boonDurationBonus: 10,
-    boonDurationBonuses: { might: 15 }
-  };
+  const stats = { concentration: 300, boonDurationBonus: 10, boonDurationBonuses: { might: 15 } };
 
   assert.equal(gw2BoonDurationMultiplier('might', stats, { boonDurationBonus: 5 }), 1.5);
   assert.equal(gw2BoonDurationMultiplier('might', { concentration: 3000 }), 2);
@@ -169,17 +159,11 @@ test('resolver-owned boons sample timestamp stats and the currently active sigil
   const observations = [];
   const context = {
     activeWeaponSet: 2,
-    config: {
-      sigilSets: [{ boonDurationBonus: 0 }, { boonDurationBonus: 5 }]
-    },
+    config: { sigilSets: [{ boonDurationBonus: 0 }, { boonDurationBonus: 5 }] },
     query: {
       statsAt(at, event, runtime) {
         observations.push({ at, event, runtime });
-        return {
-          concentration: 300,
-          boonDurationBonus: 10,
-          boonDurationBonuses: { might: 15 }
-        };
+        return { concentration: 300, boonDurationBonus: 10, boonDurationBonuses: { might: 15 } };
       }
     }
   };
@@ -260,14 +244,7 @@ test('declarative boons can gate dynamic skill availability', () => {
         id: 920001,
         name: 'Grant Aegis',
         castTimeMs: 0,
-        effects: [
-          {
-            type: 'boon',
-            boon: 'aegis',
-            duration: 2,
-            stacks: 1
-          }
-        ]
+        effects: [{ type: 'boon', boon: 'aegis', duration: 2, stacks: 1 }]
       },
       {
         id: 920002,
@@ -294,10 +271,7 @@ test('declarative boons can gate dynamic skill availability', () => {
             }
     }
   });
-  const available = simulateGw2({
-    profession,
-    rotation: ['Grant Aegis', 'Aegis Strike']
-  });
+  const available = simulateGw2({ profession, rotation: ['Grant Aegis', 'Aegis Strike'] });
   const expired = simulateGw2({
     profession,
     rotation: ['Grant Aegis', { type: 'wait', durationMs: 2100 }, 'Aegis Strike']
@@ -324,12 +298,7 @@ test('declarative generic buffs use shared timed state without boon-duration sca
         castTimeMs: 0,
         effects: [{ type: 'buff', kind: 'trait-charge', duration: 10, stacks: 3 }]
       },
-      {
-        id: 920012,
-        name: 'Inspect Trait Buff',
-        castTimeMs: 0,
-        effects: []
-      }
+      { id: 920012, name: 'Inspect Trait Buff', castTimeMs: 0, effects: [] }
     ]
   });
   const profession = defineTestProfession({
@@ -365,13 +334,7 @@ test('repeated Alacrity grants do not change permanent recharge', () => {
         castTimeMs: 0,
         effects: [{ type: 'boon', boon: 'alacrity', duration: 2, stacks: 1 }]
       },
-      {
-        id: 930027,
-        name: 'Stacked Alacrity Cooldown',
-        castTimeMs: 0,
-        cooldown: 10,
-        effects: []
-      }
+      { id: 930027, name: 'Stacked Alacrity Cooldown', castTimeMs: 0, cooldown: 10, effects: [] }
     ]
   });
   const profession = defineTestProfession({

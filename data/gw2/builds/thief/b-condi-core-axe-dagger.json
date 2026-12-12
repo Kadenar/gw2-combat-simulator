@@ -30,36 +30,15 @@
   "utility": "Toxic Tuning Crystal",
   "jadeBotCore": true,
   "infusions": [
-    {
-      "stat": "Condition Damage",
-      "count": 18
-    },
-    {
-      "stat": "Power",
-      "count": 0
-    }
+    { "stat": "Condition Damage", "count": 18 },
+    { "stat": "Power", "count": 0 }
   ],
   "specializations": [
-    {
-      "name": "Deadly Arts",
-      "traits": "3-2-1"
-    },
-    {
-      "name": "Trickery",
-      "traits": "2-3-3"
-    },
-    {
-      "name": "Shadow Arts",
-      "traits": "1-2-2"
-    }
+    { "name": "Deadly Arts", "traits": "3-2-1" },
+    { "name": "Trickery", "traits": "2-3-3" },
+    { "name": "Shadow Arts", "traits": "1-2-2" }
   ],
-  "selectedSkillIds": {
-    "Heal": 13027,
-    "Utility1": 13037,
-    "Utility2": 13026,
-    "Utility3": 13028,
-    "Elite": 13082
-  },
+  "selectedSkillIds": { "Heal": 13027, "Utility1": 13037, "Utility2": 13026, "Utility3": 13028, "Elite": 13082 },
   "selectedDodge": "Dodge",
   "assumptions": {
     "simulationMode": "deterministic",

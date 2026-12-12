@@ -76,9 +76,7 @@ for (const [name, simulate] of [
           {
             at: 0,
             run: (runtime) =>
-              emitStealth(runtime, externalSource, 5, {
-                audience: { recipients: RECIPIENT.PARTY, affectsSelf: false }
-              })
+              emitStealth(runtime, externalSource, 5, { audience: { recipients: RECIPIENT.PARTY, affectsSelf: false } })
           }
         ]
       }
@@ -110,9 +108,7 @@ for (const [name, simulate] of [
     const result = simulate(
       [{ type: 'wait', durationMs: 3040 }],
       {},
-      {
-        timeline: [{ at: 0, run: (runtime) => emitStealth(runtime, externalSource, 3) }]
-      }
+      { timeline: [{ at: 0, run: (runtime) => emitStealth(runtime, externalSource, 3) }] }
     );
     assert.deepEqual(result.warnings, []);
     const runtime = observedRuntime(result);
@@ -146,9 +142,7 @@ test('Thief: smoke leap stealth enables Backstab through the ordinary packet lif
   const result = runThief(
     ['Heartseeker', { type: 'wait', durationMs: 100 }, 'Backstab'],
     {},
-    {
-      initialize: smokeField
-    }
+    { initialize: smokeField }
   );
   assert.deepEqual(result.warnings, []);
   assert.ok(result.steps.some((step) => step.skillName === 'Backstab'));
@@ -198,9 +192,7 @@ test('Thief: an external source triggers entry traits without catalog membership
   const simulate = (extend) =>
     runThief(
       [{ type: 'wait', durationMs: 2000 }],
-      {
-        selectedTraitIds: [TRAIT.LEECHING_VENOMS]
-      },
+      { selectedTraitIds: [TRAIT.LEECHING_VENOMS] },
       {
         timeline: [
           { at: 0, run: (runtime) => emitStealth(runtime, externalSource, 3) },

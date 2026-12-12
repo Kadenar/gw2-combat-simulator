@@ -125,6 +125,4 @@ export function triggerRitualistWeaponSpell(
 }
 
 /** Exposes Ritualist's hit-triggered weapon-spell reaction. */
-export const ritualistResolverEventReactions = Object.freeze({
-  damage: reactToDamage
-});
+export const ritualistResolverEventReactions = Object.freeze({ damage: reactToDamage });

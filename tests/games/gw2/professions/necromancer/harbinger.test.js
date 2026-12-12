@@ -177,10 +177,9 @@ test('Meltdown follows delayed acceptance and patched duration without adding a 
     ...native,
     // Timing is authored through the canonical fixture; balance patches edit payload values only.
     catalog: withProfile(catalog, TRAIT.CASCADING_CORRUPTION, {
-      effects: catalog.balanceProfilesById.get(TRAIT.CASCADING_CORRUPTION).effects.map((effect) => ({
-        ...effect,
-        atMs: 1000
-      }))
+      effects: catalog.balanceProfilesById
+        .get(TRAIT.CASCADING_CORRUPTION)
+        .effects.map((effect) => ({ ...effect, atMs: 1000 }))
     })
   };
   const simulate = (delay) => run([cast(ID.ELIXIR_OF_RISK), wait(delay)], config, { profession, combatStartTime: 0 });

@@ -63,10 +63,7 @@ test('palette projection reuses one context for every tile and returns it for in
         castEditor: () => ({ prepare: () => ({}) }),
         projectWeaponPalette: () =>
           customLayout
-            ? {
-                skills: [{ skill: weapon }, { skill: weapon, referenceOnly: true }],
-                render: () => ''
-              }
+            ? { skills: [{ skill: weapon }, { skill: weapon, referenceOnly: true }], render: () => '' }
             : null
       })
     });
@@ -157,10 +154,7 @@ test('a used 20-second skill displays 16 seconds under Alacrity', () => {
 
 // Small catalogs make family expectations independent of the production grouping algorithm.
 function catalogInput(skills, { professionState = {}, flips = {} } = {}) {
-  const catalog = {
-    skills,
-    skillsById: new Map(skills.map((skill) => [skill.id, skill]))
-  };
+  const catalog = { skills, skillsById: new Map(skills.map((skill) => [skill.id, skill])) };
   return projectionInput({ catalog }, { professionState, flips, useProfessionUi: false });
 }
 
@@ -197,12 +191,7 @@ test('palette distinguishes startup, missing verdicts, and runtime retry boundar
   });
   input.planning = observation;
   assert.equal(paletteAvailability(input, context, skill).available, false);
-  input.planning.availability[skill.id] = {
-    ready: false,
-    code: 'fixture.wait',
-    reason: 'Await a tick.',
-    retryAt: 2
-  };
+  input.planning.availability[skill.id] = { ready: false, code: 'fixture.wait', reason: 'Await a tick.', retryAt: 2 };
   const availability = paletteAvailability(input, context, skill);
   const view = paletteSkillView(input, skill, {
     contextAvailable: availability.available,
@@ -825,9 +814,7 @@ test('Rock Barrier tile shows the root cooldown after Hurl consumes the flip', a
     professionState: {},
     flips: {},
     time: 1,
-    cooldownsBySkillId: {
-      [profession.catalog.skillsById.get(5695).id]: { remainingMs: 8000, readyAtMs: 9000 }
-    }
+    cooldownsBySkillId: { [profession.catalog.skillsById.get(5695).id]: { remainingMs: 8000, readyAtMs: 9000 } }
   });
   const [skill] = displayedSkillTiles(input, [profession.catalog.skillsById.get(5695)]);
   const view = paletteSkillView(input, skill, { contextAvailable: true });
@@ -843,9 +830,7 @@ test('cooldown tooltip reports availability relative to combat start', async () 
   const skill = profession.catalog.skillsById.get(76961);
   const input = projectionInput(profession, {
     time: 14.84,
-    cooldownsBySkillId: {
-      [skill.id]: { remainingMs: 8160, readyAtMs: 23000 }
-    }
+    cooldownsBySkillId: { [skill.id]: { remainingMs: 8160, readyAtMs: 23000 } }
   });
   input.combatReferenceMs = 10000;
 
@@ -890,21 +875,10 @@ test('Holosmith Forge tiles follow weapon slots for normal and Storm autos', asy
 test('Herald legend-dependent True Nature variants use one shared Facet tile', async () => {
   const profession = await loadProfession('revenant');
   const project = (availableFlips) => {
-    const professionState = {
-      [STATE.ACTIVE_LEGEND_ID]: 'LegendaryAssassin'
-    };
-    const input = projectionInput(profession, {
-      specialization: 'Herald',
-      flips: availableFlips,
-      professionState
-    });
+    const professionState = { [STATE.ACTIVE_LEGEND_ID]: 'LegendaryAssassin' };
+    const input = projectionInput(profession, { specialization: 'Herald', flips: availableFlips, professionState });
     const group = profession.ui
-      .paletteGroups({
-        specialization: 'Herald',
-        professionState,
-        build: input.build,
-        catalog: profession.catalog
-      })
+      .paletteGroups({ specialization: 'Herald', professionState, build: input.build, catalog: profession.catalog })
       .find((candidate) => candidate.id === 'revenant-profession');
 
     return displayedSkillTiles(
@@ -927,11 +901,7 @@ test('undeclared reciprocal links never become palette flips', () => {
   });
   const input = projectionInput(
     { catalog },
-    {
-      useProfessionUi: false,
-      professionState: {},
-      flips: { 990202: armSkillFlip({}, 0, 0) }
-    }
+    { useProfessionUi: false, professionState: {}, flips: { 990202: armSkillFlip({}, 0, 0) } }
   );
   assert.deepEqual(
     displayedSkillTiles(input, catalog.skills).map((skill) => skill.id),

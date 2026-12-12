@@ -29,36 +29,15 @@
   "utility": "Superior Sharpening Stone",
   "jadeBotCore": true,
   "infusions": [
-    {
-      "stat": "Precision",
-      "count": 0
-    },
-    {
-      "stat": "Power",
-      "count": 18
-    }
+    { "stat": "Precision", "count": 0 },
+    { "stat": "Power", "count": 18 }
   ],
   "specializations": [
-    {
-      "name": "Strength",
-      "traits": "3-3-1"
-    },
-    {
-      "name": "Defense",
-      "traits": "3-3-3"
-    },
-    {
-      "name": "Berserker",
-      "traits": "1-1-1"
-    }
+    { "name": "Strength", "traits": "3-3-1" },
+    { "name": "Defense", "traits": "3-3-3" },
+    { "name": "Berserker", "traits": "1-1-1" }
   ],
-  "selectedSkillIds": {
-    "Heal": 30189,
-    "Utility1": 29941,
-    "Utility2": 14404,
-    "Utility3": 30258,
-    "Elite": 30343
-  },
+  "selectedSkillIds": { "Heal": 30189, "Utility1": 29941, "Utility2": 14404, "Utility3": 30258, "Elite": 30343 },
   "assumptions": {
     "simulationMode": "deterministic",
     "might": 25,

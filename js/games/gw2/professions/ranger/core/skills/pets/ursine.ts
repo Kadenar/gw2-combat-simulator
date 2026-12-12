@@ -19,14 +19,7 @@ export const RANGER_CORE_URSINE_PET_SKILL_MECHANICS: Readonly<Record<number, Ski
     cooldown: 0,
     castTimeMs: RANGER_PET_SKILL_TIMINGS[ID.URSINE_SLASH]!.castTimeMs,
     quicknessCastTimeMs: RANGER_PET_SKILL_TIMINGS[ID.URSINE_SLASH]!.quicknessCastTimeMs,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 0.51,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 0.51, source: 'ranger-pet', actorType: ACTOR.SUMMON }]
   }),
   [ID.SHAKE_IT_OFF]: definePetSkill({
     name: 'Shake It Off',
@@ -47,13 +40,7 @@ export const RANGER_CORE_URSINE_PET_SKILL_MECHANICS: Readonly<Record<number, Ski
     cooldown: 25,
     quicknessCastTimeMs: 333,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 0.1,
-        hits: 1,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      },
+      { type: 'strike', coefficient: 0.1, hits: 1, source: 'ranger-pet', actorType: ACTOR.SUMMON },
       {
         type: 'condition',
         condition: CONDITION.POISONED,
@@ -73,13 +60,7 @@ export const RANGER_CORE_URSINE_PET_SKILL_MECHANICS: Readonly<Record<number, Ski
     cooldown: 25,
     quicknessCastTimeMs: 833,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 0.5,
-        hits: 1,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      },
+      { type: 'strike', coefficient: 0.5, hits: 1, source: 'ranger-pet', actorType: ACTOR.SUMMON },
       {
         type: 'condition',
         condition: CONDITION.WEAKNESS,
@@ -99,13 +80,7 @@ export const RANGER_CORE_URSINE_PET_SKILL_MECHANICS: Readonly<Record<number, Ski
     cooldown: 30,
     quicknessCastTimeMs: 833,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 0.5,
-        hits: 1,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      },
+      { type: 'strike', coefficient: 0.5, hits: 1, source: 'ranger-pet', actorType: ACTOR.SUMMON },
       {
         type: 'condition',
         condition: CONDITION.CHILLED,
@@ -125,14 +100,7 @@ export const RANGER_CORE_URSINE_PET_SKILL_MECHANICS: Readonly<Record<number, Ski
     cooldown: 15,
     quicknessCastTimeMs: 1167,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1.34,
-        hits: 2,
-        atMs: 0,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      },
+      { type: 'strike', coefficient: 1.34, hits: 2, atMs: 0, source: 'ranger-pet', actorType: ACTOR.SUMMON },
       {
         type: 'condition',
         condition: CONDITION.BLEEDING,

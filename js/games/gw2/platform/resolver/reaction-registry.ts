@@ -140,11 +140,7 @@ export function createGw2ResolverReactionRegistry({
       const profession = professionReactions[stage];
 
       if (profession) {
-        hooks.push({
-          id: `profession.${stage}`,
-          order: 0,
-          handler: profession
-        });
+        hooks.push({ id: `profession.${stage}`, order: 0, handler: profession });
       }
 
       const ids = new Set<string>();

@@ -38,11 +38,7 @@ export function renderOptimizerPreview(
     activeCatalog: patch.catalog,
     attributeWeaponSet: weaponSet,
     attributeData: app.adapter
-      .createBuildContext({
-        build,
-        patch,
-        ...normalizeSimulationSettings(app.simulationSettings)
-      })
+      .createBuildContext({ build, patch, ...normalizeSimulationSettings(app.simulationSettings) })
       .attributes(weaponSet === 2 ? 2 : 1)
   };
   const specialization = app.adapter.eliteSpecialization(build);

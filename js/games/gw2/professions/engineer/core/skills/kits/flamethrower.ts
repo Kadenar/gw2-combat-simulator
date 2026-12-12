@@ -73,13 +73,7 @@ export const ENGINEER_FLAMETHROWER_SKILL_MECHANICS: Readonly<Record<string, Skil
         name: 'Flame Jet',
         actorType: ACTOR.PLAYER
       },
-      {
-        type: 'condition',
-        condition: CONDITION.BURNING,
-        stacks: 1,
-        duration: 4,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'condition', condition: CONDITION.BURNING, stacks: 1, duration: 4, actorType: ACTOR.PLAYER }
     ]
   },
   [ID.FLAME_BLAST]: {
@@ -105,12 +99,7 @@ export const ENGINEER_FLAMETHROWER_SKILL_MECHANICS: Readonly<Record<string, Skil
           name: 'Flame Blast',
           interruptCommitMs: 400,
           actorType: ACTOR.PLAYER,
-          comboFinishers: [
-            {
-              ownerId: 'engineer',
-              finisherType: COMBO_FINISHER.BLAST
-            }
-          ],
+          comboFinishers: [{ ownerId: 'engineer', finisherType: COMBO_FINISHER.BLAST }],
           damageKind: 'explosion'
         },
         {
@@ -141,11 +130,7 @@ export const ENGINEER_FLAMETHROWER_SKILL_MECHANICS: Readonly<Record<string, Skil
         event: { condition: CONDITION.BURNING, stacks: 1, duration: 5, projectile: true },
         actorType: ACTOR.PLAYER
       },
-      {
-        type: 'control',
-        actorType: ACTOR.PLAYER,
-        controlKind: CONTROL.KNOCKBACK
-      }
+      { type: 'control', actorType: ACTOR.PLAYER, controlKind: CONTROL.KNOCKBACK }
     ]
   },
   [ID.STOKE_THE_FLAMES]: {
@@ -185,18 +170,8 @@ export const ENGINEER_FLAMETHROWER_SKILL_MECHANICS: Readonly<Record<string, Skil
         duration: 6,
         actorType: ACTOR.PLAYER
       },
-      {
-        type: 'boon',
-        boon: BOON.QUICKNESS,
-        duration: 5,
-        stacks: 1
-      },
-      {
-        type: 'boon',
-        boon: BOON.MIGHT,
-        duration: 8,
-        stacks: 8
-      }
+      { type: 'boon', boon: BOON.QUICKNESS, duration: 5, stacks: 1 },
+      { type: 'boon', boon: BOON.MIGHT, duration: 8, stacks: 8 }
     ])
   },
   [ID.STOW_FLAMETHROWER]: {
@@ -225,15 +200,7 @@ export const ENGINEER_FLAMETHROWER_SKILL_MECHANICS: Readonly<Record<string, Skil
     cooldown: 15,
     toolbeltParentId: ID.FLAMETHROWER,
     castTimeMs: 0,
-    effects: [
-      {
-        type: 'condition',
-        condition: CONDITION.BLINDNESS,
-        stacks: 1,
-        duration: 5,
-        actorType: ACTOR.PLAYER
-      }
-    ]
+    effects: [{ type: 'condition', condition: CONDITION.BLINDNESS, stacks: 1, duration: 5, actorType: ACTOR.PLAYER }]
   },
   [ID.NAPALM]: {
     name: 'Napalm',

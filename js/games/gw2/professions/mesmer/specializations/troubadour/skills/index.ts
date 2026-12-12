@@ -367,18 +367,9 @@ const MESMER_TROUBADOUR_SKILL_MECHANICS: Readonly<
         type: 'condition',
         ticks: [360, 1360, 2360, 3360].map((atMs) => ({ atMs, condition: CONDITION.TORMENT, duration: 8, stacks: 1 }))
       },
-      {
-        type: 'condition',
-        ticks: [{ atMs: 360, condition: CONDITION.WEAKNESS, stacks: 1, duration: 5 }]
-      },
-      {
-        type: 'condition',
-        ticks: [{ atMs: 1360, condition: CONDITION.VULNERABILITY, stacks: 10, duration: 4 }]
-      },
-      {
-        type: 'control',
-        atMs: 3360
-      }
+      { type: 'condition', ticks: [{ atMs: 360, condition: CONDITION.WEAKNESS, stacks: 1, duration: 5 }] },
+      { type: 'condition', ticks: [{ atMs: 1360, condition: CONDITION.VULNERABILITY, stacks: 10, duration: 4 }] },
+      { type: 'control', atMs: 3360 }
     ]),
     sideEffects: [
       { on: 'castStart', do: { type: 'mesmer.troubadour.prepare-tale' } },
@@ -400,13 +391,7 @@ const MESMER_TROUBADOUR_SKILL_MECHANICS: Readonly<
     slot: 'Profession_3',
     cooldown: 25,
     ...instrumentSkill({
-      instrument: {
-        slot: 3,
-        instrument: 'Drum',
-        coefficient: 2,
-        hits: 1,
-        damageAtMs: 520
-      },
+      instrument: { slot: 3, instrument: 'Drum', coefficient: 2, hits: 1, damageAtMs: 520 },
       castTimeMs: 680,
       interruptCommitMs: 560,
       effects: [
@@ -478,11 +463,6 @@ export const MESMER_TROUBADOUR_SKILLS: readonly MesmerSkill[] = Object.freeze([
   createDodgeSkill({
     castTimeMs: 0,
     cost: { resource: 'endurance', amount: ENDURANCE.dodgeCost, spendOn: 'castCommit' },
-    tasks: [
-      {
-        type: 'mesmer.troubadour.dodge',
-        timingAnchor: 'castEnd'
-      }
-    ]
+    tasks: [{ type: 'mesmer.troubadour.dodge', timingAnchor: 'castEnd' }]
   })
 ] satisfies readonly MesmerSkill[]);

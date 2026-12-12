@@ -97,9 +97,7 @@ export function bindHolosmithUi(catalog: Readonly<CanonicalCatalog<HolosmithSkil
     /** Declare damage inputs without constructing prerequisite actions. */
     skillDamageState(context: SkillDamagePreviewPreparation): SkillDamageState | null {
       // Direct evaluation supplies damage state without prerequisite actions.
-      return {
-        assumptions: [`Solar Focusing Lens: ${Number(context.values.lensCharges ?? 0)} starting charges`]
-      };
+      return { assumptions: [`Solar Focusing Lens: ${Number(context.values.lensCharges ?? 0)} starting charges`] };
     },
 
     // Tile identity follows the active bar even when the visible skill cannot currently be cast.

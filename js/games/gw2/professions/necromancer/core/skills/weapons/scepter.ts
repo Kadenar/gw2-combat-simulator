@@ -114,12 +114,7 @@ export const NECROMANCER_WEAPONS_SCEPTER_SKILL_MECHANICS: Readonly<Record<number
           coefficient: 0.8,
           hits: 1
         },
-        {
-          type: 'condition',
-          condition: CONDITION.TORMENT,
-          stacks: 1,
-          duration: 4
-        }
+        { type: 'condition', condition: CONDITION.TORMENT, stacks: 1, duration: 4 }
       ]
     },
     [ID.DEVOURING_DARKNESS]: {

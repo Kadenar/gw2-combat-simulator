@@ -55,11 +55,7 @@ test('removing the landed Stealth grant also removes its strike protection', () 
         catalog: (catalog) =>
           removed
             ? applySkillPatch(catalog, {
-                skills: {
-                  [ID.CLOAK_AND_DAGGER]: {
-                    sideEffects: { stealth: { removeEffects: [{ type: 'buff' }] } }
-                  }
-                }
+                skills: { [ID.CLOAK_AND_DAGGER]: { sideEffects: { stealth: { removeEffects: [{ type: 'buff' }] } } } }
               })
             : catalog
       }

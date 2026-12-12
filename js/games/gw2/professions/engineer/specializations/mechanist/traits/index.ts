@@ -143,10 +143,7 @@ const jDrive = defineTrait({
   ],
   balance: { rechargeMultiplier: 0.76, damageIncrease: 0.18, conditionDamageIncrease: 0.12, effects: [] },
   rechargeRules: [
-    {
-      when: overclockPassive,
-      multiplier: { profile: TRAIT.MECH_CORE_J_DRIVE, field: 'rechargeMultiplier' }
-    }
+    { when: overclockPassive, multiplier: { profile: TRAIT.MECH_CORE_J_DRIVE, field: 'rechargeMultiplier' } }
   ]
 });
 

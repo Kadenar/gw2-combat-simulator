@@ -71,9 +71,7 @@ export interface EngineerSkill extends Skill, NumericSkillFields<typeof ENGINEER
 export type EngineerRuntime<TSkill extends EngineerSkill = EngineerSkill> = MechanicContext<
   EngineerRuntimeState,
   TSkill
-> & {
-  readonly config: EngineerConfig;
-};
+> & { readonly config: EngineerConfig };
 
 export type EngineerSimulationEvent = SimulationEvent & {
   readonly application?: EngineerSimulationEvent;

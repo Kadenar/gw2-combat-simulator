@@ -17,14 +17,7 @@ export function defaultSimulationConfig(overrides = {}) {
       expertise: 500,
       vitality: 1000
     }),
-    boons: {
-      might: 25,
-      fury: true,
-      quickness: true,
-      alacrity: true,
-      regeneration: true,
-      vigor: true
-    },
+    boons: { might: 25, fury: true, quickness: true, alacrity: true, regeneration: true, vigor: true },
     target: {
       armor: 2597,
       health: 4000000,

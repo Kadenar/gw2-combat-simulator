@@ -154,11 +154,7 @@ test('Weaver runtime and palette share hand eligibility through Unravel and full
 
 // Isolate the buff and recharge contracts using the same controller as native execution.
 function arcaneEchoContext(rate = 1) {
-  const context = {
-    time: 0,
-    profession: { core: createElementalistCoreState() },
-    helpers: elementalistCatalog
-  };
+  const context = { time: 0, profession: { core: createElementalistCoreState() }, helpers: elementalistCatalog };
   context.cooldownController = createCooldownController({
     clock: context,
     rechargeDuration: (skill) => gw2BaseRecharge(skill) / rate,
@@ -457,18 +453,12 @@ test('conjure pickup availability and consumption require a finite, unexpired gr
 });
 
 test('native rotations reject nonexistent pickups and consume summoned ground copies once', () => {
-  const options = {
-    lines: [['Fire'], ['Air'], ['Arcane']],
-    selectedSkillIds: { Utility1: 5567 }
-  };
+  const options = { lines: [['Fire'], ['Air'], ['Arcane']], selectedSkillIds: { Utility1: 5567 } };
   const missing = runNative({ ...options, rotation: ['__pickup_Frost Bow'] });
   assert.match(missing.warnings[0].message, /pickup is unavailable or expired/);
   assert.equal(missing.planningState.profession[STATE.CONJURE_EQUIPPED], null);
 
-  const pickedUp = runNative({
-    ...options,
-    rotation: ['Conjure Frost Bow', '__drop_bundle', '__pickup_Frost Bow']
-  });
+  const pickedUp = runNative({ ...options, rotation: ['Conjure Frost Bow', '__drop_bundle', '__pickup_Frost Bow'] });
   assert.deepEqual(pickedUp.warnings, []);
   assert.equal(pickedUp.planningState.profession[STATE.CONJURE_EQUIPPED], 'Frost Bow');
   assert.equal(Object.hasOwn(pickedUp.planningState.profession[STATE.CONJURE_PICKUPS], 'Frost Bow'), false);

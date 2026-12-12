@@ -38,11 +38,7 @@ export const mechanistAttributes: Gw2AttributeContributionCalculator = (context)
         {
           kind: 'project',
           replace: true,
-          attributes: {
-            ...base,
-            power: base.power + might,
-            conditionDamage: base.conditionDamage + might
-          }
+          attributes: { ...base, power: base.power + might, conditionDamage: base.conditionDamage + might }
         }
       ]
     }

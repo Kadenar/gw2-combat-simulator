@@ -17,17 +17,8 @@ export const SOULBEAST_WARCLAW_BEAST_SKILL_MECHANICS: Readonly<Record<number, Sk
     beastmodeSkill: true,
     castTimeMs: 0,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1.75,
-        hits: 1
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.CRIPPLED,
-        stacks: 1,
-        duration: 4
-      }
+      { type: 'strike', coefficient: 1.75, hits: 1 },
+      { type: 'condition', condition: CONDITION.CRIPPLED, stacks: 1, duration: 4 }
     ]
   },
   [ID.BOP]: {
@@ -38,12 +29,6 @@ export const SOULBEAST_WARCLAW_BEAST_SKILL_MECHANICS: Readonly<Record<number, Sk
     cooldown: 14,
     beastmodeSkill: true,
     castTimeMs: 0,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 1.5,
-        hits: 1
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 1.5, hits: 1 }]
   }
 };

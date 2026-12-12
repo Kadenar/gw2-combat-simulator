@@ -166,12 +166,7 @@ export const carnivore = defineTrait({
 });
 
 /** Owns Natural Vigor's live tuning and trait behavior. */
-export const naturalVigor = defineTrait({
-  id: TRAIT.NATURAL_VIGOR,
-  balance: {
-    vigorRegenerationMultiplier: 0.25
-  }
-});
+export const naturalVigor = defineTrait({ id: TRAIT.NATURAL_VIGOR, balance: { vigorRegenerationMultiplier: 0.25 } });
 
 /** Owns Ambidexterity's live tuning and trait behavior. */
 export const ambidexterity = defineTrait({

@@ -98,11 +98,7 @@ test('skill-owned periodic work extends isolated previews only when it is not ba
 test('Function Gyro retains Mass Momentum rewards after its last damage in an isolated preview', () => {
   const preview = executeDamageOccurrence(
     engineerProfession,
-    {
-      specialization: 'Scrapper',
-      selectedTraitIds: [TRAIT.MASS_MOMENTUM],
-      selectedSkillIds: [SKILL.FUNCTION_GYRO]
-    },
+    { specialization: 'Scrapper', selectedTraitIds: [TRAIT.MASS_MOMENTUM], selectedSkillIds: [SKILL.FUNCTION_GYRO] },
     occurrence(SKILL.FUNCTION_GYRO),
     { includeTraitProcs: true }
   );

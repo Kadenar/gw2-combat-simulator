@@ -107,34 +107,22 @@ export function validateActivationInterruptMs(
   const parsed = Number(rawValue);
 
   if (!Number.isFinite(parsed) || parsed < GW2_TICK_MS) {
-    return {
-      valid: false,
-      error: `Enter an interruption time of at least ${GW2_TICK_MS} ms.`
-    };
+    return { valid: false, error: `Enter an interruption time of at least ${GW2_TICK_MS} ms.` };
   }
 
   if (!Number.isInteger(parsed)) {
-    return {
-      valid: false,
-      error: 'Enter a whole-millisecond interruption time.'
-    };
+    return { valid: false, error: 'Enter a whole-millisecond interruption time.' };
   }
 
   const value = parsed;
   const fullDuration = Math.round(Number(fullCastMs) || 0);
 
   if (value % GW2_TICK_MS !== 0) {
-    return {
-      valid: false,
-      error: `Enter an interruption time divisible by ${GW2_TICK_MS} ms.`
-    };
+    return { valid: false, error: `Enter an interruption time divisible by ${GW2_TICK_MS} ms.` };
   }
 
   if (fullDuration > 0 && value > fullDuration) {
-    return {
-      valid: false,
-      error: `Enter a value no greater than the full cast time of ${fullDuration} ms.`
-    };
+    return { valid: false, error: `Enter a value no greater than the full cast time of ${fullDuration} ms.` };
   }
 
   return { valid: true, value };
@@ -163,10 +151,7 @@ export function validateActivationConcurrentOffsetMs(
   }
 
   if (!Number.isInteger(parsed) || parsed % GW2_TICK_MS !== 0) {
-    return {
-      valid: false,
-      error: `Enter an offset divisible by ${GW2_TICK_MS} ms.`
-    };
+    return { valid: false, error: `Enter an offset divisible by ${GW2_TICK_MS} ms.` };
   }
 
   return { valid: true, value: parsed };

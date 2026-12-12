@@ -197,10 +197,7 @@ test('One Wolf Pack echoes eligible Frost Trap hits using its own weapon strengt
 
 test('Leader of the Pack shares half the base stance window with independent allied triggers', () => {
   // An idle caster isolates allied triggers, duration boundaries, and each recipient's cooldown.
-  const config = {
-    selectedTraitIds: [TRAIT.LEADER_OF_THE_PACK],
-    allies: { count: 2, strikesPerSecond: 4 }
-  };
+  const config = { selectedTraitIds: [TRAIT.LEADER_OF_THE_PACK], allies: { count: 2, strikesPerSecond: 4 } };
   for (const skillId of [ID.ONE_WOLF_PACK, ID.VULTURE_STANCE]) {
     const result = simulate('Soulbeast', [skillId, wait(8000)], config);
     assert.deepEqual(result.warnings, []);

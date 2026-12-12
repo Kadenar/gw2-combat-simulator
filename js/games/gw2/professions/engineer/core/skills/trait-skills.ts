@@ -44,30 +44,10 @@ export const ENGINEER_TRAIT_SKILL_MECHANICS: Readonly<Record<number, SkillDefini
     cooldown: 24,
     castTimeMs: 0,
     effects: [
-      {
-        type: 'boon',
-        boon: BOON.FURY,
-        duration: 8,
-        stacks: 1
-      },
-      {
-        type: 'boon',
-        boon: BOON.MIGHT,
-        duration: 8,
-        stacks: 5
-      },
-      {
-        type: 'boon',
-        boon: BOON.RESOLUTION,
-        duration: 8,
-        stacks: 1
-      },
-      {
-        type: 'boon',
-        boon: BOON.SWIFTNESS,
-        duration: 8,
-        stacks: 1
-      }
+      { type: 'boon', boon: BOON.FURY, duration: 8, stacks: 1 },
+      { type: 'boon', boon: BOON.MIGHT, duration: 8, stacks: 5 },
+      { type: 'boon', boon: BOON.RESOLUTION, duration: 8, stacks: 1 },
+      { type: 'boon', boon: BOON.SWIFTNESS, duration: 8, stacks: 1 }
     ]
   },
   [ID.STATIC_DISCHARGE_TRAIT_SKILL]: {
@@ -110,15 +90,7 @@ export const ENGINEER_TRAIT_SKILL_MECHANICS: Readonly<Record<number, SkillDefini
     slot: 'Action',
     cooldown: 0,
     castTimeMs: 0,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 1.75,
-        hits: 1,
-        name: 'Drop Mine',
-        actorType: ACTOR.PLAYER
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 1.75, hits: 1, name: 'Drop Mine', actorType: ACTOR.PLAYER }]
   },
 
   [ID.MAGNETIC_AURA_TRAIT_SKILL]: {
@@ -140,20 +112,8 @@ export const ENGINEER_TRAIT_SKILL_MECHANICS: Readonly<Record<number, SkillDefini
     cooldown: 1,
     castTimeMs: 0,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 0.95,
-        hits: 1,
-        name: 'Bunker Down (trait skill)',
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.VULNERABILITY,
-        stacks: 6,
-        duration: 8,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'strike', coefficient: 0.95, hits: 1, name: 'Bunker Down (trait skill)', actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 6, duration: 8, actorType: ACTOR.PLAYER }
     ]
   },
 
@@ -183,14 +143,7 @@ export const ENGINEER_TRAIT_SKILL_MECHANICS: Readonly<Record<number, SkillDefini
     skillFamily: 'Gadget',
     cooldown: 0,
     castTimeMs: 0,
-    effects: [
-      {
-        type: 'boon',
-        boon: BOON.RESISTANCE,
-        duration: 3,
-        stacks: 1
-      }
-    ]
+    effects: [{ type: 'boon', boon: BOON.RESISTANCE, duration: 3, stacks: 1 }]
   },
   [ID.AIM_ASSISTED_ROCKET_TRAIT_SKILL]: {
     name: 'Aim-Assisted Rocket',
@@ -224,14 +177,7 @@ export const ENGINEER_TRAIT_SKILL_MECHANICS: Readonly<Record<number, SkillDefini
     patchAuthoringExcluded: true,
     cooldown: 1,
     castTimeMs: 0,
-    effects: [
-      {
-        type: 'boon',
-        boon: BOON.REGENERATION,
-        duration: 3,
-        stacks: 1
-      }
-    ]
+    effects: [{ type: 'boon', boon: BOON.REGENERATION, duration: 3, stacks: 1 }]
   },
   [ID.ORBITAL_COMMAND_STRIKE]: {
     name: 'Orbital Command Strike',
@@ -266,19 +212,8 @@ export const ENGINEER_TRAIT_SKILL_MECHANICS: Readonly<Record<number, SkillDefini
     cooldown: 25,
     castTimeMs: 0,
     effects: [
-      {
-        type: 'condition',
-        condition: CONDITION.VULNERABILITY,
-        stacks: 10,
-        duration: 8,
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'boon',
-        boon: BOON.FURY,
-        duration: 5,
-        stacks: 1
-      }
+      { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 10, duration: 8, actorType: ACTOR.PLAYER },
+      { type: 'boon', boon: BOON.FURY, duration: 5, stacks: 1 }
     ]
   },
   [ID.EXPLOSIVE_ENTRANCE_TRAIT_SKILL]: {

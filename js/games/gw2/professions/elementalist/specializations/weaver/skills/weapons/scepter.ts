@@ -47,61 +47,11 @@ export const WEAVER_SCEPTER_SKILL_MECHANICS: Readonly<Record<number, SkillDefini
     skillFamily: 'Weapon skill',
     castTimeMs: 920,
     effects: [
-      {
-        type: 'strike',
-        ticks: [
-          {
-            atMs: 240,
-            coefficient: 0.55
-          }
-        ],
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      },
-      {
-        type: 'strike',
-        ticks: [
-          {
-            atMs: 360,
-            coefficient: 0.55
-          }
-        ],
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      },
-      {
-        type: 'strike',
-        ticks: [
-          {
-            atMs: 520,
-            coefficient: 0.55
-          }
-        ],
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      },
-      {
-        type: 'strike',
-        ticks: [
-          {
-            atMs: 640,
-            coefficient: 0.55
-          }
-        ],
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      },
-      {
-        type: 'strike',
-        ticks: [
-          {
-            atMs: 760,
-            coefficient: 0.55
-          }
-        ],
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      }
+      { type: 'strike', ticks: [{ atMs: 240, coefficient: 0.55 }], timingAnchor: 'castStart', timingScale: 'cast' },
+      { type: 'strike', ticks: [{ atMs: 360, coefficient: 0.55 }], timingAnchor: 'castStart', timingScale: 'cast' },
+      { type: 'strike', ticks: [{ atMs: 520, coefficient: 0.55 }], timingAnchor: 'castStart', timingScale: 'cast' },
+      { type: 'strike', ticks: [{ atMs: 640, coefficient: 0.55 }], timingAnchor: 'castStart', timingScale: 'cast' },
+      { type: 'strike', ticks: [{ atMs: 760, coefficient: 0.55 }], timingAnchor: 'castStart', timingScale: 'cast' }
     ]
   },
   // Fire+Earth. Two identical hits at 240 and 840 ms, each repeating the same
@@ -190,17 +140,7 @@ export const WEAVER_SCEPTER_SKILL_MECHANICS: Readonly<Record<number, SkillDefini
     skillFamily: 'Weapon skill',
     castTimeMs: 560,
     effects: [
-      {
-        type: 'strike',
-        ticks: [
-          {
-            atMs: 440,
-            coefficient: 1.4
-          }
-        ],
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      },
+      { type: 'strike', ticks: [{ atMs: 440, coefficient: 1.4 }], timingAnchor: 'castStart', timingScale: 'cast' },
       ...impactEffects({ atMs: 720, timingAnchor: 'castStart', timingScale: 'cast' }, [
         { type: 'strike', coefficient: 1, canCrit: true },
         { type: 'control', applications: 1, controlKind: CONTROL.STUN }

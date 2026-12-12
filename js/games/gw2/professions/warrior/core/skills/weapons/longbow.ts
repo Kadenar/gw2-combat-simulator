@@ -19,13 +19,7 @@ export const WARRIOR_WEAPONS_LONGBOW_SKILL_MECHANICS: Readonly<Record<number, Sk
     // Preserve committed arrows and hold the cast lane through the remaining animation.
     interruptCommitMs: 720,
     retainsCastLockoutAfterInterrupt: true,
-    comboFinishers: [
-      {
-        ownerId: 'warrior',
-        finisherType: COMBO_FINISHER.PROJECTILE,
-        chance: 0.2
-      }
-    ],
+    comboFinishers: [{ ownerId: 'warrior', finisherType: COMBO_FINISHER.PROJECTILE, chance: 0.2 }],
     effects: [
       {
         type: 'strike',
@@ -53,31 +47,10 @@ export const WARRIOR_WEAPONS_LONGBOW_SKILL_MECHANICS: Readonly<Record<number, Sk
     retainsCastLockoutAfterInterrupt: true,
     // The first arrow carries the stronger payload; both additional arrows hit the same simulated target.
     effects: impactEffects({ atMs: 240, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        name: 'First hit',
-        coefficient: 0.88
-      },
-      {
-        type: 'strike',
-        name: 'Additional hits',
-        coefficient: 0.44,
-        hits: 2
-      },
-      {
-        type: 'condition',
-        name: 'First hit burning',
-        condition: CONDITION.BURNING,
-        stacks: 1,
-        duration: 5
-      },
-      {
-        type: 'condition',
-        name: 'Additional hit burning',
-        condition: CONDITION.BURNING,
-        stacks: 2,
-        duration: 2
-      }
+      { type: 'strike', name: 'First hit', coefficient: 0.88 },
+      { type: 'strike', name: 'Additional hits', coefficient: 0.44, hits: 2 },
+      { type: 'condition', name: 'First hit burning', condition: CONDITION.BURNING, stacks: 1, duration: 5 },
+      { type: 'condition', name: 'Additional hit burning', condition: CONDITION.BURNING, stacks: 2, duration: 2 }
     ])
   },
   [ID.ARCING_ARROW]: {
@@ -91,12 +64,7 @@ export const WARRIOR_WEAPONS_LONGBOW_SKILL_MECHANICS: Readonly<Record<number, Sk
     ammo: 2,
 
     castTimeMs: 560,
-    comboFinishers: [
-      {
-        ownerId: 'warrior',
-        finisherType: COMBO_FINISHER.BLAST
-      }
-    ],
+    comboFinishers: [{ ownerId: 'warrior', finisherType: COMBO_FINISHER.BLAST }],
     // Share impact timing while preserving independent payloads and declaration order.
     effects: impactEffects({ atMs: 600, timingAnchor: 'castStart', timingScale: 'fixed' }, [
       {
@@ -105,12 +73,7 @@ export const WARRIOR_WEAPONS_LONGBOW_SKILL_MECHANICS: Readonly<Record<number, Sk
         // The impact is an explosion so explosion-triggered Bladesworn effects can observe it.
         damageKind: 'explosion'
       },
-      {
-        type: 'condition',
-        condition: CONDITION.BURNING,
-        stacks: 1,
-        duration: 5
-      }
+      { type: 'condition', condition: CONDITION.BURNING, stacks: 1, duration: 5 }
     ])
   },
   [ID.SMOLDERING_ARROW]: {
@@ -125,12 +88,7 @@ export const WARRIOR_WEAPONS_LONGBOW_SKILL_MECHANICS: Readonly<Record<number, Sk
     castTimeMs: 640,
     // The arrow hits during the animation and survives a cancel at 320 ms.
     interruptCommitMs: 320,
-    comboFinishers: [
-      {
-        ownerId: 'warrior',
-        finisherType: COMBO_FINISHER.PROJECTILE
-      }
-    ],
+    comboFinishers: [{ ownerId: 'warrior', finisherType: COMBO_FINISHER.PROJECTILE }],
     effects: impactEffects({ atMs: 240, timingAnchor: 'castStart', timingScale: 'fixed' }, [
       {
         type: 'strike',
@@ -146,16 +104,8 @@ export const WARRIOR_WEAPONS_LONGBOW_SKILL_MECHANICS: Readonly<Record<number, Sk
         stacks: 1,
         duration: 3
       },
-      {
-        type: 'condition',
-        condition: CONDITION.BLINDNESS,
-        stacks: 1,
-        duration: 5
-      },
-      {
-        type: 'control',
-        controlKind: CONTROL.DAZE
-      }
+      { type: 'condition', condition: CONDITION.BLINDNESS, stacks: 1, duration: 5 },
+      { type: 'control', controlKind: CONTROL.DAZE }
     ])
   },
   [ID.PIN_DOWN]: {
@@ -166,12 +116,7 @@ export const WARRIOR_WEAPONS_LONGBOW_SKILL_MECHANICS: Readonly<Record<number, Sk
     slot: 'Weapon_5',
     cooldown: 20,
     castTimeMs: 680,
-    comboFinishers: [
-      {
-        ownerId: 'warrior',
-        finisherType: COMBO_FINISHER.PROJECTILE
-      }
-    ],
+    comboFinishers: [{ ownerId: 'warrior', finisherType: COMBO_FINISHER.PROJECTILE }],
     // Share impact timing while preserving independent payloads and declaration order.
     effects: impactEffects({ atMs: 560, timingAnchor: 'castStart', timingScale: 'fixed' }, [
       {
@@ -187,18 +132,8 @@ export const WARRIOR_WEAPONS_LONGBOW_SKILL_MECHANICS: Readonly<Record<number, Sk
           }
         ]
       },
-      {
-        type: 'condition',
-        condition: CONDITION.BLEEDING,
-        stacks: 6,
-        duration: 12
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.IMMOBILIZED,
-        stacks: 1,
-        duration: 3
-      }
+      { type: 'condition', condition: CONDITION.BLEEDING, stacks: 6, duration: 12 },
+      { type: 'condition', condition: CONDITION.IMMOBILIZED, stacks: 1, duration: 3 }
     ])
   }
 };

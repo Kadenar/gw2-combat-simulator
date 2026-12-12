@@ -120,10 +120,7 @@ export const sinisterShroud = defineTrait<NecromancerSkill>({
 /** Owns Death Perception tuning and behavior at its existing execution boundaries. */
 export const deathPerception = defineTrait({
   id: TRAIT.DEATH_PERCEPTION,
-  balance: {
-    criticalDamage: 1.1,
-    criticalChance: 0.15
-  },
+  balance: { criticalDamage: 1.1, criticalChance: 0.15 },
   attributes: ({ balanceContext: profileContext }) => ({
     traitCriticalChance: balanceNumber(profileContext.catalog, TRAIT.DEATH_PERCEPTION, 'criticalChance') * 100
   }),
@@ -142,11 +139,7 @@ export const deathPerception = defineTrait({
 /** Owns Soul Barbs tuning and behavior at its existing execution boundaries. */
 export const soulBarbs = defineTrait({
   id: TRAIT.SOUL_BARBS,
-  balance: {
-    damageIncrease: 0.1,
-    conditionDamageIncrease: 0.1,
-    duration: 15
-  },
+  balance: { damageIncrease: 0.1, conditionDamageIncrease: 0.1, duration: 15 },
   lifetime: {
     reactions: {
       // Life steal bypasses strike modifiers, so apply the live player bonus once at damage resolution.
@@ -293,16 +286,10 @@ export const soulMarks = defineTrait({
 });
 
 /** Owns Soul Battery tuning and behavior at its existing execution boundaries. */
-export const soulBattery = defineTrait({
-  id: TRAIT.SOUL_BATTERY,
-  balance: { lifeForceCapacityMultiplier: 1.2 }
-});
+export const soulBattery = defineTrait({ id: TRAIT.SOUL_BATTERY, balance: { lifeForceCapacityMultiplier: 1.2 } });
 
 /** Owns Gluttony tuning and behavior at its existing execution boundaries. */
-export const gluttony = defineTrait({
-  id: TRAIT.GLUTTONY,
-  balance: { lifeForceGainMultiplier: 1.1 }
-});
+export const gluttony = defineTrait({ id: TRAIT.GLUTTONY, balance: { lifeForceGainMultiplier: 1.1 } });
 
 const SHADE_SKILLS = new Set<number>([
   ID.NEFARIOUS_FAVOR,
@@ -362,11 +349,7 @@ function applyDhuumfire(
       at: event.at,
       effect: { type: 'condition', name: CONDITION.BURNING },
       settlement: 'reaction',
-      attribution: {
-        skillName: 'Dhuumfire',
-        triggeredBy: event.skillName,
-        ownerActorType: ACTOR.PLAYER
-      },
+      attribution: { skillName: 'Dhuumfire', triggeredBy: event.skillName, ownerActorType: ACTOR.PLAYER },
       // Shroud skills may supply a duration variant; all remaining fields stay authored.
       transform: (packet) => ({ ...packet, name: 'Dhuumfire - ' + packet.condition, duration: effect.duration })
     }

@@ -35,13 +35,7 @@ const cause = (at, fields = {}) => ({
   actorType: 'player',
   ...fields
 });
-const strike = (at, fields = {}) =>
-  cause(at, {
-    type: 'damage',
-    coefficient: 1,
-    skillWeapon: 'Unequipped',
-    ...fields
-  });
+const strike = (at, fields = {}) => cause(at, { type: 'damage', coefficient: 1, skillWeapon: 'Unequipped', ...fields });
 const packet = (event) => ({ at: event.at, run: (runtime) => runtime.effects.emit({ kind: 'packet', event }) });
 const rewards = (result, id) => result.resolvedEvents.filter((event) => event.sourceId === id);
 
@@ -106,14 +100,7 @@ test('Evoker familiar entry shares the real-entry claim and isolation cannot spe
               claims.push(runtime.procs.deadline(String(ET.EARTHEN_BLAST)));
               reenterEvokerAttunement(
                 runtime.mechanics,
-                {
-                  id: 'familiar-entry',
-                  skill,
-                  command: {},
-                  start: 1,
-                  effectiveEnd: 1,
-                  fullEnd: 1
-                },
+                { id: 'familiar-entry', skill, command: {}, start: 1, effectiveEnd: 1, fullEnd: 1 },
                 skill,
                 'Earth'
               );
@@ -144,11 +131,7 @@ test('Evoker admitted enchantments retain independent charge expiry under isolat
   const { result, runtime } = run(
     elementalistProfession,
     undefined,
-    {
-      specialization: 'Evoker',
-      evokerElement: 'Air',
-      traitTriggers: false
-    },
+    { specialization: 'Evoker', evokerElement: 'Air', traitTriggers: false },
     {
       timeline: [
         {
@@ -200,10 +183,7 @@ test('Dark Defense still claims Carapace when its independent Protection packet 
   const { result, runtime } = run(
     necromancerProfession,
     [combat, N.CONSUME_CONDITIONS],
-    {
-      selectedSkillIds: [N.CONSUME_CONDITIONS],
-      selectedTraitIds: [NT.DARK_DEFENSE]
-    },
+    { selectedSkillIds: [N.CONSUME_CONDITIONS], selectedTraitIds: [NT.DARK_DEFENSE] },
     {
       catalog: (catalog) =>
         withProfile(catalog, NT.DARK_DEFENSE, {
@@ -240,9 +220,7 @@ test('Necromancer hit resource admission preserves actor, mark and target-health
     necromancerProfession,
     undefined,
     { selectedTraitIds: [NT.SOUL_MARKS] },
-    {
-      timeline: [packet(strike(1, { skillId: N.MARK_OF_BLOOD, hitIndex: 2 }))]
-    }
+    { timeline: [packet(strike(1, { skillId: N.MARK_OF_BLOOD, hitIndex: 2 }))] }
   );
   assert.equal(lifeForcePercent(later.runtime.profession.core.lifeForce), 0);
 });
@@ -271,11 +249,7 @@ test('Eternal Life retained tasks deliver admitted work and keep the threshold c
   const { runtime } = run(
     necromancerProfession,
     [combat, wait(1500)],
-    {
-      traitTriggers: false,
-      selectedTraitIds: [NT.ETERNAL_LIFE],
-      initialResource: 65
-    },
+    { traitTriggers: false, selectedTraitIds: [NT.ETERNAL_LIFE], initialResource: 65 },
     {
       timeline: [
         {
@@ -296,11 +270,7 @@ test('Taste for Blood retains finite independent self and ally charges under iso
   const { result, runtime } = run(
     necromancerProfession,
     [combat, wait(4000)],
-    {
-      traitTriggers: false,
-      selectedTraitIds: [NT.OVERFLOWING_THIRST],
-      allies: { count: 1, strikesPerSecond: 1 }
-    },
+    { traitTriggers: false, selectedTraitIds: [NT.OVERFLOWING_THIRST], allies: { count: 1, strikesPerSecond: 1 } },
     {
       timeline: [
         packet(

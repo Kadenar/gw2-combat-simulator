@@ -159,127 +159,37 @@ export const GEAR_STATS = {
   },
   "Viper's": {
     Helm: { Power: 54, Precision: 30, 'Condition Damage': 54, Expertise: 30 },
-    Shoulders: {
-      Power: 40,
-      Precision: 22,
-      'Condition Damage': 40,
-      Expertise: 22
-    },
-    Chest: {
-      Power: 121,
-      Precision: 67,
-      'Condition Damage': 121,
-      Expertise: 67
-    },
+    Shoulders: { Power: 40, Precision: 22, 'Condition Damage': 40, Expertise: 22 },
+    Chest: { Power: 121, Precision: 67, 'Condition Damage': 121, Expertise: 67 },
     Gloves: { Power: 40, Precision: 22, 'Condition Damage': 40, Expertise: 22 },
-    Leggins: {
-      Power: 81,
-      Precision: 44,
-      'Condition Damage': 81,
-      Expertise: 44
-    },
+    Leggins: { Power: 81, Precision: 44, 'Condition Damage': 81, Expertise: 44 },
     Boots: { Power: 40, Precision: 22, 'Condition Damage': 40, Expertise: 22 },
-    Amulet: {
-      Power: 133,
-      Precision: 71,
-      'Condition Damage': 133,
-      Expertise: 71
-    },
-    Ring1: {
-      Power: 106,
-      Precision: 56,
-      'Condition Damage': 106,
-      Expertise: 56
-    },
-    Ring2: {
-      Power: 106,
-      Precision: 56,
-      'Condition Damage': 106,
-      Expertise: 56
-    },
-    Accessory1: {
-      Power: 92,
-      Precision: 49,
-      'Condition Damage': 92,
-      Expertise: 49
-    },
-    Accessory2: {
-      Power: 92,
-      Precision: 49,
-      'Condition Damage': 92,
-      Expertise: 49
-    },
+    Amulet: { Power: 133, Precision: 71, 'Condition Damage': 133, Expertise: 71 },
+    Ring1: { Power: 106, Precision: 56, 'Condition Damage': 106, Expertise: 56 },
+    Ring2: { Power: 106, Precision: 56, 'Condition Damage': 106, Expertise: 56 },
+    Accessory1: { Power: 92, Precision: 49, 'Condition Damage': 92, Expertise: 49 },
+    Accessory2: { Power: 92, Precision: 49, 'Condition Damage': 92, Expertise: 49 },
     Back: { Power: 52, Precision: 27, 'Condition Damage': 52, Expertise: 27 },
-    Weapon1: {
-      Power: 108,
-      Precision: 59,
-      'Condition Damage': 108,
-      Expertise: 59
-    },
-    Weapon2: {
-      Power: 108,
-      Precision: 59,
-      'Condition Damage': 108,
-      Expertise: 59
-    },
-    Weapon2H: {
-      Power: 215,
-      Precision: 118,
-      'Condition Damage': 215,
-      Expertise: 118
-    }
+    Weapon1: { Power: 108, Precision: 59, 'Condition Damage': 108, Expertise: 59 },
+    Weapon2: { Power: 108, Precision: 59, 'Condition Damage': 108, Expertise: 59 },
+    Weapon2H: { Power: 215, Precision: 118, 'Condition Damage': 215, Expertise: 118 }
   },
   Grieving: {
     Helm: { Power: 54, Precision: 30, Ferocity: 30, 'Condition Damage': 54 },
-    Shoulders: {
-      Power: 40,
-      Precision: 22,
-      Ferocity: 22,
-      'Condition Damage': 40
-    },
+    Shoulders: { Power: 40, Precision: 22, Ferocity: 22, 'Condition Damage': 40 },
     Chest: { Power: 121, Precision: 67, Ferocity: 67, 'Condition Damage': 121 },
     Gloves: { Power: 40, Precision: 22, Ferocity: 22, 'Condition Damage': 40 },
     Leggins: { Power: 81, Precision: 44, Ferocity: 44, 'Condition Damage': 81 },
     Boots: { Power: 40, Precision: 22, Ferocity: 22, 'Condition Damage': 40 },
-    Amulet: {
-      Power: 133,
-      Precision: 71,
-      Ferocity: 71,
-      'Condition Damage': 133
-    },
+    Amulet: { Power: 133, Precision: 71, Ferocity: 71, 'Condition Damage': 133 },
     Ring1: { Power: 106, Precision: 56, Ferocity: 56, 'Condition Damage': 106 },
     Ring2: { Power: 106, Precision: 56, Ferocity: 56, 'Condition Damage': 106 },
-    Accessory1: {
-      Power: 92,
-      Precision: 49,
-      Ferocity: 49,
-      'Condition Damage': 92
-    },
-    Accessory2: {
-      Power: 92,
-      Precision: 49,
-      Ferocity: 49,
-      'Condition Damage': 92
-    },
+    Accessory1: { Power: 92, Precision: 49, Ferocity: 49, 'Condition Damage': 92 },
+    Accessory2: { Power: 92, Precision: 49, Ferocity: 49, 'Condition Damage': 92 },
     Back: { Power: 52, Precision: 27, Ferocity: 27, 'Condition Damage': 52 },
-    Weapon1: {
-      Power: 108,
-      Precision: 59,
-      Ferocity: 59,
-      'Condition Damage': 108
-    },
-    Weapon2: {
-      Power: 108,
-      Precision: 59,
-      Ferocity: 59,
-      'Condition Damage': 108
-    },
-    Weapon2H: {
-      Power: 215,
-      Precision: 118,
-      Ferocity: 118,
-      'Condition Damage': 215
-    }
+    Weapon1: { Power: 108, Precision: 59, Ferocity: 59, 'Condition Damage': 108 },
+    Weapon2: { Power: 108, Precision: 59, Ferocity: 59, 'Condition Damage': 108 },
+    Weapon2H: { Power: 215, Precision: 118, Ferocity: 118, 'Condition Damage': 215 }
   },
   "Rampager's": {
     Helm: { Precision: 63, Power: 45, 'Condition Damage': 45 },
@@ -535,279 +445,54 @@ export const GEAR_STATS = {
     Weapon2H: { Power: 215, Precision: 118, Ferocity: 215, Vitality: 118 }
   },
   "Ritualist's": {
-    Helm: {
-      Vitality: 54,
-      Concentration: 30,
-      'Condition Damage': 54,
-      Expertise: 30
-    },
-    Shoulders: {
-      Vitality: 40,
-      Concentration: 22,
-      'Condition Damage': 40,
-      Expertise: 22
-    },
-    Chest: {
-      Vitality: 121,
-      Concentration: 67,
-      'Condition Damage': 121,
-      Expertise: 67
-    },
-    Gloves: {
-      Vitality: 40,
-      Concentration: 22,
-      'Condition Damage': 40,
-      Expertise: 22
-    },
-    Leggins: {
-      Vitality: 81,
-      Concentration: 44,
-      'Condition Damage': 81,
-      Expertise: 44
-    },
-    Boots: {
-      Vitality: 40,
-      Concentration: 22,
-      'Condition Damage': 40,
-      Expertise: 22
-    },
-    Amulet: {
-      Vitality: 133,
-      Concentration: 71,
-      'Condition Damage': 133,
-      Expertise: 71
-    },
-    Ring1: {
-      Vitality: 106,
-      Concentration: 56,
-      'Condition Damage': 106,
-      Expertise: 56
-    },
-    Ring2: {
-      Vitality: 106,
-      Concentration: 56,
-      'Condition Damage': 106,
-      Expertise: 56
-    },
-    Accessory1: {
-      Vitality: 92,
-      Concentration: 49,
-      'Condition Damage': 92,
-      Expertise: 49
-    },
-    Accessory2: {
-      Vitality: 92,
-      Concentration: 49,
-      'Condition Damage': 92,
-      Expertise: 49
-    },
-    Back: {
-      Vitality: 52,
-      Concentration: 27,
-      'Condition Damage': 52,
-      Expertise: 27
-    },
-    Weapon1: {
-      Vitality: 108,
-      Concentration: 59,
-      'Condition Damage': 108,
-      Expertise: 59
-    },
-    Weapon2: {
-      Vitality: 108,
-      Concentration: 59,
-      'Condition Damage': 108,
-      Expertise: 59
-    },
-    Weapon2H: {
-      Vitality: 215,
-      Concentration: 118,
-      'Condition Damage': 215,
-      Expertise: 118
-    }
+    Helm: { Vitality: 54, Concentration: 30, 'Condition Damage': 54, Expertise: 30 },
+    Shoulders: { Vitality: 40, Concentration: 22, 'Condition Damage': 40, Expertise: 22 },
+    Chest: { Vitality: 121, Concentration: 67, 'Condition Damage': 121, Expertise: 67 },
+    Gloves: { Vitality: 40, Concentration: 22, 'Condition Damage': 40, Expertise: 22 },
+    Leggins: { Vitality: 81, Concentration: 44, 'Condition Damage': 81, Expertise: 44 },
+    Boots: { Vitality: 40, Concentration: 22, 'Condition Damage': 40, Expertise: 22 },
+    Amulet: { Vitality: 133, Concentration: 71, 'Condition Damage': 133, Expertise: 71 },
+    Ring1: { Vitality: 106, Concentration: 56, 'Condition Damage': 106, Expertise: 56 },
+    Ring2: { Vitality: 106, Concentration: 56, 'Condition Damage': 106, Expertise: 56 },
+    Accessory1: { Vitality: 92, Concentration: 49, 'Condition Damage': 92, Expertise: 49 },
+    Accessory2: { Vitality: 92, Concentration: 49, 'Condition Damage': 92, Expertise: 49 },
+    Back: { Vitality: 52, Concentration: 27, 'Condition Damage': 52, Expertise: 27 },
+    Weapon1: { Vitality: 108, Concentration: 59, 'Condition Damage': 108, Expertise: 59 },
+    Weapon2: { Vitality: 108, Concentration: 59, 'Condition Damage': 108, Expertise: 59 },
+    Weapon2H: { Vitality: 215, Concentration: 118, 'Condition Damage': 215, Expertise: 118 }
   },
   "Plaguedoctor's": {
-    Helm: {
-      'Condition Damage': 54,
-      Vitality: 54,
-      'Healing Power': 30,
-      Concentration: 30
-    },
-    Shoulders: {
-      'Condition Damage': 40,
-      Vitality: 40,
-      'Healing Power': 22,
-      Concentration: 22
-    },
-    Chest: {
-      'Condition Damage': 121,
-      Vitality: 121,
-      'Healing Power': 67,
-      Concentration: 67
-    },
-    Gloves: {
-      'Condition Damage': 40,
-      Vitality: 40,
-      'Healing Power': 22,
-      Concentration: 22
-    },
-    Leggins: {
-      'Condition Damage': 81,
-      Vitality: 81,
-      'Healing Power': 44,
-      Concentration: 44
-    },
-    Boots: {
-      'Condition Damage': 40,
-      Vitality: 40,
-      'Healing Power': 22,
-      Concentration: 22
-    },
-    Amulet: {
-      'Condition Damage': 133,
-      Vitality: 133,
-      'Healing Power': 71,
-      Concentration: 71
-    },
-    Ring1: {
-      'Condition Damage': 106,
-      Vitality: 106,
-      'Healing Power': 56,
-      Concentration: 56
-    },
-    Ring2: {
-      'Condition Damage': 106,
-      Vitality: 106,
-      'Healing Power': 56,
-      Concentration: 56
-    },
-    Accessory1: {
-      'Condition Damage': 92,
-      Vitality: 92,
-      'Healing Power': 49,
-      Concentration: 49
-    },
-    Accessory2: {
-      'Condition Damage': 92,
-      Vitality: 92,
-      'Healing Power': 49,
-      Concentration: 49
-    },
-    Back: {
-      'Condition Damage': 52,
-      Vitality: 52,
-      'Healing Power': 27,
-      Concentration: 27
-    },
-    Weapon1: {
-      'Condition Damage': 108,
-      Vitality: 108,
-      'Healing Power': 59,
-      Concentration: 59
-    },
-    Weapon2: {
-      'Condition Damage': 108,
-      Vitality: 108,
-      'Healing Power': 59,
-      Concentration: 59
-    },
-    Weapon2H: {
-      'Condition Damage': 215,
-      Vitality: 215,
-      'Healing Power': 118,
-      Concentration: 118
-    }
+    Helm: { 'Condition Damage': 54, Vitality: 54, 'Healing Power': 30, Concentration: 30 },
+    Shoulders: { 'Condition Damage': 40, Vitality: 40, 'Healing Power': 22, Concentration: 22 },
+    Chest: { 'Condition Damage': 121, Vitality: 121, 'Healing Power': 67, Concentration: 67 },
+    Gloves: { 'Condition Damage': 40, Vitality: 40, 'Healing Power': 22, Concentration: 22 },
+    Leggins: { 'Condition Damage': 81, Vitality: 81, 'Healing Power': 44, Concentration: 44 },
+    Boots: { 'Condition Damage': 40, Vitality: 40, 'Healing Power': 22, Concentration: 22 },
+    Amulet: { 'Condition Damage': 133, Vitality: 133, 'Healing Power': 71, Concentration: 71 },
+    Ring1: { 'Condition Damage': 106, Vitality: 106, 'Healing Power': 56, Concentration: 56 },
+    Ring2: { 'Condition Damage': 106, Vitality: 106, 'Healing Power': 56, Concentration: 56 },
+    Accessory1: { 'Condition Damage': 92, Vitality: 92, 'Healing Power': 49, Concentration: 49 },
+    Accessory2: { 'Condition Damage': 92, Vitality: 92, 'Healing Power': 49, Concentration: 49 },
+    Back: { 'Condition Damage': 52, Vitality: 52, 'Healing Power': 27, Concentration: 27 },
+    Weapon1: { 'Condition Damage': 108, Vitality: 108, 'Healing Power': 59, Concentration: 59 },
+    Weapon2: { 'Condition Damage': 108, Vitality: 108, 'Healing Power': 59, Concentration: 59 },
+    Weapon2H: { 'Condition Damage': 215, Vitality: 215, 'Healing Power': 118, Concentration: 118 }
   },
   "Trailblazer's": {
-    Helm: {
-      Toughness: 54,
-      Expertise: 30,
-      'Condition Damage': 54,
-      Vitality: 30
-    },
-    Shoulders: {
-      Toughness: 40,
-      Expertise: 22,
-      'Condition Damage': 40,
-      Vitality: 22
-    },
-    Chest: {
-      Toughness: 121,
-      Expertise: 67,
-      'Condition Damage': 121,
-      Vitality: 67
-    },
-    Gloves: {
-      Toughness: 40,
-      Expertise: 22,
-      'Condition Damage': 40,
-      Vitality: 22
-    },
-    Leggins: {
-      Toughness: 81,
-      Expertise: 44,
-      'Condition Damage': 81,
-      Vitality: 44
-    },
-    Boots: {
-      Toughness: 40,
-      Expertise: 22,
-      'Condition Damage': 40,
-      Vitality: 22
-    },
-    Amulet: {
-      Toughness: 133,
-      Expertise: 71,
-      'Condition Damage': 133,
-      Vitality: 71
-    },
-    Ring1: {
-      Toughness: 106,
-      Expertise: 56,
-      'Condition Damage': 106,
-      Vitality: 56
-    },
-    Ring2: {
-      Toughness: 106,
-      Expertise: 56,
-      'Condition Damage': 106,
-      Vitality: 56
-    },
-    Accessory1: {
-      Toughness: 92,
-      Expertise: 49,
-      'Condition Damage': 92,
-      Vitality: 49
-    },
-    Accessory2: {
-      Toughness: 92,
-      Expertise: 49,
-      'Condition Damage': 92,
-      Vitality: 49
-    },
-    Back: {
-      Toughness: 52,
-      Expertise: 27,
-      'Condition Damage': 52,
-      Vitality: 27
-    },
-    Weapon1: {
-      Toughness: 108,
-      Expertise: 59,
-      'Condition Damage': 108,
-      Vitality: 59
-    },
-    Weapon2: {
-      Toughness: 108,
-      Expertise: 59,
-      'Condition Damage': 108,
-      Vitality: 59
-    },
-    Weapon2H: {
-      Toughness: 215,
-      Expertise: 118,
-      'Condition Damage': 215,
-      Vitality: 118
-    }
+    Helm: { Toughness: 54, Expertise: 30, 'Condition Damage': 54, Vitality: 30 },
+    Shoulders: { Toughness: 40, Expertise: 22, 'Condition Damage': 40, Vitality: 22 },
+    Chest: { Toughness: 121, Expertise: 67, 'Condition Damage': 121, Vitality: 67 },
+    Gloves: { Toughness: 40, Expertise: 22, 'Condition Damage': 40, Vitality: 22 },
+    Leggins: { Toughness: 81, Expertise: 44, 'Condition Damage': 81, Vitality: 44 },
+    Boots: { Toughness: 40, Expertise: 22, 'Condition Damage': 40, Vitality: 22 },
+    Amulet: { Toughness: 133, Expertise: 71, 'Condition Damage': 133, Vitality: 71 },
+    Ring1: { Toughness: 106, Expertise: 56, 'Condition Damage': 106, Vitality: 56 },
+    Ring2: { Toughness: 106, Expertise: 56, 'Condition Damage': 106, Vitality: 56 },
+    Accessory1: { Toughness: 92, Expertise: 49, 'Condition Damage': 92, Vitality: 49 },
+    Accessory2: { Toughness: 92, Expertise: 49, 'Condition Damage': 92, Vitality: 49 },
+    Back: { Toughness: 52, Expertise: 27, 'Condition Damage': 52, Vitality: 27 },
+    Weapon1: { Toughness: 108, Expertise: 59, 'Condition Damage': 108, Vitality: 59 },
+    Weapon2: { Toughness: 108, Expertise: 59, 'Condition Damage': 108, Vitality: 59 },
+    Weapon2H: { Toughness: 215, Expertise: 118, 'Condition Damage': 215, Vitality: 118 }
   }
 };

@@ -29,40 +29,16 @@
   "utility": "Toxic Tuning Crystal",
   "jadeBotCore": true,
   "infusions": [
-    {
-      "stat": "Power",
-      "count": 0
-    },
-    {
-      "stat": "Precision",
-      "count": 0
-    },
-    {
-      "stat": "Condition Damage",
-      "count": 18
-    }
+    { "stat": "Power", "count": 0 },
+    { "stat": "Precision", "count": 0 },
+    { "stat": "Condition Damage", "count": 18 }
   ],
   "specializations": [
-    {
-      "name": "Tools",
-      "traits": "3-3-2"
-    },
-    {
-      "name": "Firearms",
-      "traits": "1-2-3"
-    },
-    {
-      "name": "Amalgam",
-      "traits": "2-1-2"
-    }
+    { "name": "Tools", "traits": "3-3-2" },
+    { "name": "Firearms", "traits": "1-2-3" },
+    { "name": "Amalgam", "traits": "2-1-2" }
   ],
-  "selectedSkillIds": {
-    "Heal": 5857,
-    "Utility1": 5812,
-    "Utility2": 5927,
-    "Utility3": 77209,
-    "Elite": 76993
-  },
+  "selectedSkillIds": { "Heal": 5857, "Utility1": 5812, "Utility2": 5927, "Utility3": 77209, "Elite": 76993 },
   "selectedMorphSkillIds": [76640, 76705, 76568],
   "assumptions": {
     "might": 25,

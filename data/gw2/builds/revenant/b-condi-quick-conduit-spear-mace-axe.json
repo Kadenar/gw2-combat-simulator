@@ -30,28 +30,13 @@
   "utility": "Magnanimous Tuning Crystal",
   "jadeBotCore": true,
   "infusions": [
-    {
-      "stat": "Condition Damage",
-      "count": 15
-    },
-    {
-      "stat": "Expertise",
-      "count": 3
-    }
+    { "stat": "Condition Damage", "count": 15 },
+    { "stat": "Expertise", "count": 3 }
   ],
   "specializations": [
-    {
-      "name": "Corruption",
-      "traits": "1-1-1"
-    },
-    {
-      "name": "Invocation",
-      "traits": "2-1-2"
-    },
-    {
-      "name": "Conduit",
-      "traits": "2-2-3"
-    }
+    { "name": "Corruption", "traits": "1-1-1" },
+    { "name": "Invocation", "traits": "2-1-2" },
+    { "name": "Conduit", "traits": "2-2-3" }
   ],
   "selectedSkillIds": {},
   "selectedLegends": ["LegendaryDemon", "LegendaryEntity"],
@@ -61,11 +46,7 @@
     "simulationSeed": 1,
     "criticalDamageMode": "rolled",
     "permanentComboField": "none",
-    "fractal": {
-      "enabled": false,
-      "agonyResistance": 150,
-      "augmentation": "none"
-    },
+    "fractal": { "enabled": false, "agonyResistance": 150, "augmentation": "none" },
     "might": 25,
     "fury": true,
     "quickness": true,

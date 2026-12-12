@@ -20,6 +20,4 @@ function reactToAmalgamDamage(context: EngineerRuntime, event: EngineerResolverE
 }
 
 /** Exposes Amalgam's resolver reactions keyed by the canonical event hook name. */
-export const amalgamResolverEventReactions = Object.freeze({
-  damage: reactToAmalgamDamage
-});
+export const amalgamResolverEventReactions = Object.freeze({ damage: reactToAmalgamDamage });

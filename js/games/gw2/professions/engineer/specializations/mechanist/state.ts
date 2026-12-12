@@ -37,11 +37,7 @@ function createMechanistState(config: EngineerConfig = {}): MechanistState {
   const traits = selectedEngineerTraits(config);
   return {
     barrierEngine: createPeriodicTaskState(),
-    mech: {
-      commandSkillIds: selectedMechCommands(traits),
-      attackLoopStarted: false,
-      busyUntil: 0
-    }
+    mech: { commandSkillIds: selectedMechCommands(traits), attackLoopStarted: false, busyUntil: 0 }
   };
 }
 
@@ -50,7 +46,5 @@ export const mechanistState = defineProfessionSpecializationState('Mechanist', c
 /** Select public fields without mutating their owner; the planning observer detaches the result. */
 export function projectMechanistPlanningState(input: Gw2PlanningStateInput<SpecializationRuntimeState>) {
   const state = mechanistState.from(input.profession);
-  return {
-    [STATE.MECH]: state.mech
-  };
+  return { [STATE.MECH]: state.mech };
 }

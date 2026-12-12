@@ -21,10 +21,7 @@ export const SOULBEAST_PORCINE_BEAST_SKILL_MECHANICS: Readonly<Record<number, Sk
     interruptCommitMs: 400,
     // Share timing defaults while preserving each packet, effect order, and local schedule.
     effects: impactEffects({ timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        ticks: [400, 440].map((atMs) => ({ atMs, coefficient: 1.1 }))
-      },
+      { type: 'strike', ticks: [400, 440].map((atMs) => ({ atMs, coefficient: 1.1 })) },
       {
         type: 'condition',
         // Each impact applies one stack, keeping partial casts consistent with their landed hits.
@@ -68,15 +65,8 @@ export const SOULBEAST_PORCINE_BEAST_SKILL_MECHANICS: Readonly<Record<number, Sk
     // The merged charge occupies the cast lane through travel and recovery; Claw activates on contact.
     castTimeMs: 800,
     effects: impactEffects({ atMs: 680, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        coefficient: 0.67,
-        hits: 1
-      },
-      {
-        type: 'control',
-        controlKind: CONTROL.KNOCKDOWN
-      }
+      { type: 'strike', coefficient: 0.67, hits: 1 },
+      { type: 'control', controlKind: CONTROL.KNOCKDOWN }
     ])
   }
 };

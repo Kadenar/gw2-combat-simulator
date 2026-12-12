@@ -19,13 +19,7 @@ import { cast, wait } from '#tests/helpers/commands.js';
 const catalog = createCanonicalCatalog({
   skills: [
     { id: 991001, name: 'Trigger', castTimeMs: 0, effects: [] },
-    {
-      id: 991002,
-      name: 'Paid On Start',
-      castTimeMs: 1000,
-      cost: { resource: 'energy', amount: 3 },
-      effects: []
-    },
+    { id: 991002, name: 'Paid On Start', castTimeMs: 1000, cost: { resource: 'energy', amount: 3 }, effects: [] },
     {
       id: 991003,
       name: 'Paid On Commit',
@@ -128,10 +122,7 @@ function fixture(hooks = {}) {
     catalog,
     skillSelectionCatalog: catalog,
     triggerListeners: new Map(),
-    createState: () => ({
-      energy: { value: 0, maximum: 10, updatedAt: 0, unitsPerSecond: 0 },
-      log: []
-    }),
+    createState: () => ({ energy: { value: 0, maximum: 10, updatedAt: 0, unitsPerSecond: 0 }, log: [] }),
     // Resource contracts observe a detached energy clock after execution settles.
     projectPlanningState: ({ profession }) => ({ energy: profession.energy }),
     resources: {
@@ -372,9 +363,7 @@ test('automatic payments share the declared amount with affordability and pay on
             observed.push(skillCostAvailability(runtime, activation.skill));
           }
         }),
-        catalog: withSkill(catalog, 991003, {
-          cost: { resource: 'energy', amount: 3, spendOn }
-        })
+        catalog: withSkill(catalog, 991003, { cost: { resource: 'energy', amount: 3, spendOn } })
       },
       config,
       rotation: [cast(991003)]
@@ -577,13 +566,7 @@ test('effect variants can transform their own selected effects and retain remova
   });
   for (const removed of [false, true]) {
     const selected = removed
-      ? applySkillPatch(own, {
-          skills: {
-            991008: {
-              removeEffects: [{ type: 'boon', effectIndex: 0 }]
-            }
-          }
-        })
+      ? applySkillPatch(own, { skills: { 991008: { removeEffects: [{ type: 'boon', effectIndex: 0 }] } } })
       : own;
     const result = run({ catalog: selected }, [cast(991008)]);
     assert.deepEqual(result.warnings, []);
@@ -604,11 +587,7 @@ test('effect variants can transform their own selected effects and retain remova
 test('declared recharge progress scales the accepted anchor and validates its range', () => {
   for (const duration of [1000, 2000]) {
     const seen = [];
-    const selected = withSkill(catalog, 991009, {
-      castTimeMs: duration,
-      rechargeProgress: 0.5,
-      rechargeOffsetMs: 100
-    });
+    const selected = withSkill(catalog, 991009, { castTimeMs: duration, rechargeProgress: 0.5, rechargeOffsetMs: 100 });
     run(
       {
         catalog: selected,
@@ -965,10 +944,7 @@ test('declared flip consumption respects cast phase and safely consumes an absen
           sideEffects: [{ on: 'castCommit', do: { type: 'flipArm', skillId: 'flip', durationSec: null } }]
         }),
         'flip',
-        {
-          castTimeMs: 1000,
-          sideEffects: [{ on, do: { type: 'flipConsume', skillId: 'flip' } }]
-        }
+        { castTimeMs: 1000, sideEffects: [{ on, do: { type: 'flipConsume', skillId: 'flip' } }] }
       );
       const result = runGw2Runtime({
         profession,
@@ -1001,15 +977,10 @@ test('consumed flip expiry cannot clear a later declarative rearm', () => {
         sideEffects: [{ on: 'castCommit', do: { type: 'flipArm', skillId: 'flip', durationSec: 1 } }]
       }),
       'flip',
-      {
-        castTimeMs: 0,
-        sideEffects: [{ on: 'castCommit', do: { type: 'flipConsume', skillId: 'flip' } }]
-      }
+      { castTimeMs: 0, sideEffects: [{ on: 'castCommit', do: { type: 'flipConsume', skillId: 'flip' } }] }
     ),
     991006,
-    {
-      sideEffects: [{ on: 'castCommit', do: { type: 'flipArm', skillId: 'flip', durationSec: null } }]
-    }
+    { sideEffects: [{ on: 'castCommit', do: { type: 'flipArm', skillId: 'flip', durationSec: null } }] }
   );
   const result = runGw2Runtime({
     profession,

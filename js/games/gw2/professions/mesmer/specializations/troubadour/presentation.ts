@@ -24,12 +24,7 @@ const TROUBADOUR_MECHANIC_SKILLS = Object.freeze([
   ID.CRESCENDO
 ]);
 const TROUBADOUR_EFFECT_PRESENTATIONS: readonly ProfessionEffectPresentation[] = Object.freeze([
-  {
-    id: 'mesmer-altered-chord',
-    kind: 'altered-chord',
-    name: 'Altered Chord',
-    color: '#80bce8'
-  }
+  { id: 'mesmer-altered-chord', kind: 'altered-chord', name: 'Altered Chord', color: '#80bce8' }
 ]);
 
 function troubadourEventLogRow(
@@ -73,12 +68,7 @@ export const troubadourUi: MesmerUiSlice = Object.freeze({
   resourceViews: (context: MesmerUiContext) => {
     const activeInstruments = context.professionState?.[STATE.ACTIVE_INSTRUMENTS] || [];
     const resources = [
-      ...mesmerResourceViews(context, {
-        id: 'notes',
-        singular: 'note',
-        plural: 'notes',
-        pipStyle: 'mesmer-notes'
-      }),
+      ...mesmerResourceViews(context, { id: 'notes', singular: 'note', plural: 'notes', pipStyle: 'mesmer-notes' }),
       // Display the live continuous pool beside Dodge, independently of the instrument notes.
       {
         id: 'endurance',

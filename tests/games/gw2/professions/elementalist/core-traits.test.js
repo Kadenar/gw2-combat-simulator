@@ -81,12 +81,7 @@ const criticalStats = { precision: 10_000 };
 test('Bolt to the Heart uses the configured percentage on an unbounded target', () => {
   for (const percent of [0, 40, 50, 100]) {
     const run = (traits) =>
-      simulate(['Fireball'], {
-        traits,
-        weapons: ['Staff', ''],
-        targetHealth: 0,
-        targetStartingHealthPercent: percent
-      });
+      simulate(['Fireball'], { traits, weapons: ['Staff', ''], targetHealth: 0, targetStartingHealthPercent: percent });
     const baseline = run([]);
     const modified = run([TRAIT.BOLT_TO_THE_HEART]);
     assert.deepEqual(baseline.warnings, []);
@@ -399,9 +394,7 @@ test('Electric Discharge keeps its packet-owned critical modifier after selectio
 test('Persisting Flames patches transform packets before emission and cap the damage bonus', () => {
   const family = patchTraitProfession(elementalistProfession, {
     balanceProfiles: {
-      [TRAIT.PERSISTING_FLAMES]: {
-        fields: { durationPerTier: 3, maximumStacks: 2, damageIncreasePerStack: 0.1 }
-      }
+      [TRAIT.PERSISTING_FLAMES]: { fields: { durationPerTier: 3, maximumStacks: 2, damageIncreasePerStack: 0.1 } }
     }
   });
   const effects = [

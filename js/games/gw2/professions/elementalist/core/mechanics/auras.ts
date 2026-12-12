@@ -31,22 +31,14 @@ export type ElementalistAuraApplier = (context: ElementalistRuntime, application
 export function applyElementalistAura(context: MechanicCombatContext, application: ElementalistAuraApplication): void {
   context.effects.emit({
     kind: 'packet',
-    event: {
-      ...application,
-      type: 'aura',
-      source: application.skillName,
-      actorType: ACTOR.PLAYER
-    }
+    event: { ...application, type: 'aura', source: application.skillName, actorType: ACTOR.PLAYER }
   });
 }
 
 /** Aura state and cleanup use the shared action-tick expiry, including applications before combat. */
 function insertAura(context: ElementalistRuntime, event: Gw2ResolverEvent): void {
   const expiresAt = gw2EffectExpiresAt(event.at, event.duration || 0);
-  context.profession.core.activeAuras.push({
-    type: String(event.aura || ''),
-    expiresAt
-  });
+  context.profession.core.activeAuras.push({ type: String(event.aura || ''), expiresAt });
   context.scheduleExpiry('elementalist.aura-expire', expiresAt);
 }
 

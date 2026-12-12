@@ -254,11 +254,7 @@ function alignTimelineCombatTime(source: HTMLElement, target: HTMLElement): void
 function createComparisonView(
   app: ProfessionAppState,
   currentTimeline: HTMLElement
-): {
-  summary: HTMLElement;
-  referenceSection: HTMLElement;
-  referenceTimeline: HTMLElement;
-} {
+): { summary: HTMLElement; referenceSection: HTMLElement; referenceTimeline: HTMLElement } {
   // Native disclosure makes the skills themselves collapsible and preserves their state across palette refreshes.
   const palette = document.getElementById('rotation-palette');
 

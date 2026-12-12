@@ -59,23 +59,14 @@ export function createElementalistBuildDefaults(): ElementalistCanonicalBuild {
       Utility3: SKILL.ARCANE_WAVE,
       Elite: SKILL.GLYPH_OF_ELEMENTALS
     },
-    ...createCommonBuildDefaults({
-      assumptions: {
-        hitboxSize: 'small'
-      }
-    }),
+    ...createCommonBuildDefaults({ assumptions: { hitboxSize: 'small' } }),
     startAttunement: 'Fire',
     secondaryAttunement: 'Air',
     initialCatalystEnergy: 30,
     evokerElement: 'Fire',
     initialEvokerCharges: 6,
     initialEvokerEmpowered: 0,
-    pistolBullets: {
-      Fire: false,
-      Water: false,
-      Air: false,
-      Earth: false
-    }
+    pistolBullets: { Fire: false, Water: false, Air: false, Earth: false }
   };
 }
 
@@ -112,33 +103,18 @@ const elementalistBuildCodec = createProfessionBuildCodec<ElementalistCanonicalB
       values: ELEMENTALIST_ATTUNEMENTS,
       validationMessage: 'secondaryAttunement must be Fire, Water, Air, or Earth.'
     },
-    initialCatalystEnergy: {
-      type: 'number',
-      minimum: 0,
-      maximum: 30
-    },
+    initialCatalystEnergy: { type: 'number', minimum: 0, maximum: 30 },
     evokerElement: {
       type: 'enum',
       values: ELEMENTALIST_ATTUNEMENTS,
       validationMessage: 'evokerElement must be Fire, Water, Air, or Earth.'
     },
-    initialEvokerCharges: {
-      type: 'number',
-      minimum: 0,
-      maximum: 6
-    },
-    initialEvokerEmpowered: {
-      type: 'number',
-      minimum: 0,
-      maximum: 3
-    }
+    initialEvokerCharges: { type: 'number', minimum: 0, maximum: 6 },
+    initialEvokerEmpowered: { type: 'number', minimum: 0, maximum: 3 }
   },
   // Preserve the inactive equipment set for persistent sigils without adding a combat swap action.
   normalizeExtra(build, { saved }) {
-    const normalized = {
-      ...build,
-      pistolBullets: pistolBullets(saved.pistolBullets)
-    };
+    const normalized = { ...build, pistolBullets: pistolBullets(saved.pistolBullets) };
     return normalized;
   },
   // Rejects saves that violate the rules normalizeExtra enforces, so a hand-edited or

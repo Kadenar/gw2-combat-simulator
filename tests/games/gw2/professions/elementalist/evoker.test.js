@@ -87,12 +87,7 @@ test('Altruistic Aspect grants its meditation boon only when selected and the ca
           ...(interrupted ? { interruptAfterMs: 0 } : {})
         }
       ],
-      {
-        specialization: 'Evoker',
-        evokerElement: 'Fire',
-        selectedTraitIds: traits,
-        selectedSkillIds: [76711]
-      }
+      { specialization: 'Evoker', evokerElement: 'Fire', selectedTraitIds: traits, selectedSkillIds: [76711] }
     ).resolvedEvents.filter((event) => event.type === 'buff' && event.kind === 'might');
   const base = run([]);
   const boon = run([TRAIT.ALTRUISTIC_ASPECT]);
@@ -313,11 +308,7 @@ test('Elemental Balance reports the same patched duration used for its active wi
   const events = [];
   const context = {
     helpers: applyBalanceProfilePatch(elementalistCatalog, {
-      balanceProfiles: {
-        [TRAIT.ELEMENTAL_BALANCE]: {
-          fields: { duration: { from: 5, to: 8 } }
-        }
-      }
+      balanceProfiles: { [TRAIT.ELEMENTAL_BALANCE]: { fields: { duration: { from: 5, to: 8 } } } }
     }),
     traits: new Set([TRAIT.ELEMENTAL_BALANCE]),
     profession: { specialization: { kind: 'Evoker', state } },
@@ -574,14 +565,7 @@ test('Evoker concurrent actions wait for an active familiar cast', () => {
   const earthAttunement = elementalistCatalog.skillsById.get(5495);
   const result = runNative({
     lines: [['Fire'], ['Air'], ['Evoker']],
-    rotation: [
-      'Lightning Blitz',
-      {
-        type: 'cast',
-        skillId: earthAttunement.id,
-        concurrentOffsetMs: 100
-      }
-    ],
+    rotation: ['Lightning Blitz', { type: 'cast', skillId: earthAttunement.id, concurrentOffsetMs: 100 }],
     startAttunement: 'Air',
     evokerElement: 'Air',
     initialEvokerEmpowered: 3
@@ -597,14 +581,7 @@ test('Evoker does not award a completed parent charge grant twice', () => {
   const calcify = elementalistCatalog.skillsById.get(77226);
   const result = runNative({
     lines: [['Fire'], ['Air'], ['Evoker']],
-    rotation: [
-      'Shatterstone',
-      {
-        type: 'cast',
-        skillId: calcify.id,
-        concurrentOffsetMs: 560
-      }
-    ],
+    rotation: ['Shatterstone', { type: 'cast', skillId: calcify.id, concurrentOffsetMs: 560 }],
     startAttunement: 'Water',
     weapons: ['Scepter', 'Dagger'],
     evokerElement: 'Earth',
@@ -620,14 +597,7 @@ test('Evoker spends a completed Rejuvenate refill only once', () => {
   const calcify = elementalistCatalog.skillsById.get(77226);
   const result = runNative({
     lines: [['Fire'], ['Air'], ['Evoker']],
-    rotation: [
-      'Rejuvenate',
-      {
-        type: 'cast',
-        skillId: calcify.id,
-        concurrentOffsetMs: 800
-      }
-    ],
+    rotation: ['Rejuvenate', { type: 'cast', skillId: calcify.id, concurrentOffsetMs: 800 }],
     evokerElement: 'Earth',
     initialEvokerCharges: 0,
     selectedSkillIds: { Heal: 76634, Utility1: 76711, Utility2: 5542, Utility3: 5638, Elite: 76841 }
@@ -815,12 +785,8 @@ test('Familiar Focus replaces the shared Prowess bonus only while selected and t
   ]) {
     const family = patchTraitProfession(elementalistProfession, {
       balanceProfiles: {
-        [TRAIT.FAMILIARS_PROWESS]: {
-          fields: { damageIncrease: prowess, conditionDamageIncrease: prowess }
-        },
-        [TRAIT.FAMILIARS_FOCUS]: {
-          fields: { damageIncrease: focusStrike, conditionDamageIncrease: focusCondition }
-        }
+        [TRAIT.FAMILIARS_PROWESS]: { fields: { damageIncrease: prowess, conditionDamageIncrease: prowess } },
+        [TRAIT.FAMILIARS_FOCUS]: { fields: { damageIncrease: focusStrike, conditionDamageIncrease: focusCondition } }
       }
     });
     const runtime = family.runtimeFor({ specialization: 'Evoker', patchId: 's4-preview' });

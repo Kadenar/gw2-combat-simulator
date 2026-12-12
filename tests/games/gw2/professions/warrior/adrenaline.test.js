@@ -27,11 +27,7 @@ test('weapon bursts require their equipped weapon set before spending adrenaline
 test('burst log aliases use the canonical input and cooldown', () => {
   const config = { specialization: 'Core', initialResource: 30, primaryWeapon: 'Spear' };
   const profession = warriorProfession.runtimeFor(config);
-  const result = observeGw2Runtime({
-    profession,
-    config,
-    rotation: normalizeRotation([73006])
-  });
+  const result = observeGw2Runtime({ profession, config, rotation: normalizeRotation([73006]) });
   assert.deepEqual(result.warnings, []);
   assert.equal(result.steps[0].skillId, ID.HARRIERS_TOSS);
   assert.ok(result.planningState.cooldownsBySkillId[ID.HARRIERS_TOSS].remainingMs > 0);

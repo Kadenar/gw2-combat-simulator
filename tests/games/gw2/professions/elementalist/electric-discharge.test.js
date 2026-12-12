@@ -203,11 +203,7 @@ test('Electric Discharge admission remains selected and combat-only', () => {
 test('Electric Discharge retains the same weapon strength on attunement entry and overload invocation', () => {
   const result = runElementalist(
     [{ type: 'combat-start' }, 'Air Attunement', { type: 'wait', durationMs: 6000 }, 'Overload Air'],
-    {
-      specialization: 'Tempest',
-      startAttunement: 'Fire',
-      selectedTraitIds: [TRAIT.ELECTRIC_DISCHARGE]
-    }
+    { specialization: 'Tempest', startAttunement: 'Fire', selectedTraitIds: [TRAIT.ELECTRIC_DISCHARGE] }
   );
   assert.deepEqual(result.warnings, []);
   const discharges = result.resolvedEvents.filter(

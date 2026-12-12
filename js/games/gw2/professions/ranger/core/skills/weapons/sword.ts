@@ -46,12 +46,7 @@ export const RANGER_CORE_SWORD_SKILL_MECHANICS: Readonly<Record<number, SkillDef
         coefficient: 0.9,
         hits: 1
       },
-      {
-        type: 'condition',
-        condition: CONDITION.CRIPPLED,
-        stacks: 1,
-        duration: 2
-      }
+      { type: 'condition', condition: CONDITION.CRIPPLED, stacks: 1, duration: 2 }
     ])
   },
   [ID.PRECISION_SWIPE]: {
@@ -67,11 +62,7 @@ export const RANGER_CORE_SWORD_SKILL_MECHANICS: Readonly<Record<number, SkillDef
     interruptCommitMs: 520,
     retainsCastLockoutAfterInterrupt: true,
     effects: impactEffects({ atMs: 520, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        coefficient: 1.4,
-        hits: 1
-      },
+      { type: 'strike', coefficient: 1.4, hits: 1 },
       {
         type: 'boon',
         boon: BOON.MIGHT,
@@ -107,19 +98,9 @@ export const RANGER_CORE_SWORD_SKILL_MECHANICS: Readonly<Record<number, SkillDef
         type: 'strike',
         coefficient: 2,
         hits: 1,
-        comboFinishers: [
-          {
-            ownerId: 'ranger',
-            finisherType: COMBO_FINISHER.LEAP
-          }
-        ]
+        comboFinishers: [{ ownerId: 'ranger', finisherType: COMBO_FINISHER.LEAP }]
       },
-      {
-        type: 'boon',
-        boon: BOON.VIGOR,
-        duration: 3,
-        stacks: 1
-      }
+      { type: 'boon', boon: BOON.VIGOR, duration: 3, stacks: 1 }
     ])
   },
   [ID.SERPENTS_STRIKE]: {
@@ -138,31 +119,11 @@ export const RANGER_CORE_SWORD_SKILL_MECHANICS: Readonly<Record<number, SkillDef
         type: 'strike',
         coefficient: 3,
         hits: 1,
-        comboFinishers: [
-          {
-            ownerId: 'ranger',
-            finisherType: COMBO_FINISHER.LEAP
-          }
-        ]
+        comboFinishers: [{ ownerId: 'ranger', finisherType: COMBO_FINISHER.LEAP }]
       },
-      {
-        type: 'condition',
-        condition: CONDITION.CRIPPLED,
-        stacks: 1,
-        duration: 3
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.POISONED,
-        stacks: 1,
-        duration: 6
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.IMMOBILIZED,
-        stacks: 1,
-        duration: 3
-      }
+      { type: 'condition', condition: CONDITION.CRIPPLED, stacks: 1, duration: 3 },
+      { type: 'condition', condition: CONDITION.POISONED, stacks: 1, duration: 6 },
+      { type: 'condition', condition: CONDITION.IMMOBILIZED, stacks: 1, duration: 3 }
     ])
   }
 };

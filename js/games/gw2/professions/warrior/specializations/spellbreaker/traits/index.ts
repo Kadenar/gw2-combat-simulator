@@ -151,10 +151,7 @@ const sunAndMoonStyle = defineTrait({
 });
 
 /** Native specialization prerequisite; intrinsic resource state remains shared with the mode owner. */
-const spellbreakersConviction = defineTrait({
-  id: TRAIT.SPELLBREAKERS_CONVICTION,
-  balance: { maximumStacks: 20 }
-});
+const spellbreakersConviction = defineTrait({ id: TRAIT.SPELLBREAKERS_CONVICTION, balance: { maximumStacks: 20 } });
 
 /** Register native owners once in declaration order. */
 export const warriorSpellbreakerTraits = [
@@ -259,9 +256,7 @@ function insightStacks(context: Gw2ModifierContext): number {
   return activeStackCount(state?.attackerInsightExpiries || [], context.time);
 }
 
-function spellbreakerStateAt(context: Gw2ModifierContext): {
-  magebaneTetherUntil?: number;
-} {
+function spellbreakerStateAt(context: Gw2ModifierContext): { magebaneTetherUntil?: number } {
   return (
     readProfessionSpecializationState<{ magebaneTetherUntil?: number }>(context.runtime?.profession, 'Spellbreaker') ||
     {}

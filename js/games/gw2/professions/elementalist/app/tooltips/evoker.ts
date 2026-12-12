@@ -83,13 +83,7 @@ export const evokerTooltips = {
       const boons = simulationEffectFacts(
         [...(combined ? [combined] : [might, bonus]), fury].flatMap((effect): SkillEffect[] =>
           effect
-            ? [
-                {
-                  ...effect,
-                  name: undefined,
-                  audience: { recipients: RECIPIENT.PARTY, maximumRecipients: 5 }
-                }
-              ]
+            ? [{ ...effect, name: undefined, audience: { recipients: RECIPIENT.PARTY, maximumRecipients: 5 } }]
             : []
         )
       );

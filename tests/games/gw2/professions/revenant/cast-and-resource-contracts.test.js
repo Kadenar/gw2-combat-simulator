@@ -70,18 +70,13 @@ test('Expanded Consciousness distinguishes cap crossings from virtual affinity, 
   const readings = [];
   const result = runRevenant(
     ['__combat_start', wait(100)],
-    {
-      specialization: 'Conduit',
-      selectedTraitIds: [TRAIT.EXPANDED_CONSCIOUSNESS, TRAIT.KINETIC_INSIGHT]
-    },
+    { specialization: 'Conduit', selectedTraitIds: [TRAIT.EXPANDED_CONSCIOUSNESS, TRAIT.KINETIC_INSIGHT] },
     {
       catalog: (base) =>
         withProfile(
           withProfile(base, TRAIT.ENIGMATIC_CONNECTION, { maximumStacks: 2.5 }),
           TRAIT.EXPANDED_CONSCIOUSNESS,
-          {
-            resourceGain: 7
-          }
+          { resourceGain: 7 }
         ),
       timeline: [
         {
@@ -132,19 +127,14 @@ test('legend swap clears affinity before trait gains and permits a fresh cap-cro
   let afterSwap;
   const result = runRevenant(
     ['__combat_start', 'Swap Legends', wait(100)],
-    {
-      specialization: 'Conduit',
-      selectedTraitIds: [TRAIT.LINGERING_DETERMINATION, TRAIT.EXPANDED_CONSCIOUSNESS]
-    },
+    { specialization: 'Conduit', selectedTraitIds: [TRAIT.LINGERING_DETERMINATION, TRAIT.EXPANDED_CONSCIOUSNESS] },
     {
       catalog: (base) =>
         withProfile(
           withProfile(
             withProfile(base, TRAIT.ENIGMATIC_CONNECTION, { maximumStacks: 2 }),
             TRAIT.LINGERING_DETERMINATION,
-            {
-              resourceGain: 1
-            }
+            { resourceGain: 1 }
           ),
           TRAIT.EXPANDED_CONSCIOUSNESS,
           { resourceGain: 7 }
@@ -515,9 +505,7 @@ test('Thrill of Combat catches up on its original cadence while capped grants re
         skills: { [skillId]: { removeEffects: [{ type: 'strike', name: 'Battle Scars - Life Siphon' }] } }
       }),
       {
-        balanceProfiles: {
-          [TRAIT.THRILL_OF_COMBAT]: { effects: [{ type: 'buff', name: 'battle-scars', stacks: 2 }] }
-        }
+        balanceProfiles: { [TRAIT.THRILL_OF_COMBAT]: { effects: [{ type: 'buff', name: 'battle-scars', stacks: 2 }] } }
       }
     );
   const run = (untilMs) => {
@@ -613,12 +601,7 @@ test('upkeep manual release cooldowns scale with Alacrity', () => {
         [parentName, releaseName, parentName]
           .map((name) => revenantCatalog.skills.find((skill) => skill.name === name).id)
           .flatMap((id, index) => (index === 1 ? [wait(1000), id] : [id])),
-        {
-          selectedLegends: [legend, LEGEND.DEMON],
-          startingLegend: legend,
-          initialEnergy: 100,
-          boons: { alacrity }
-        }
+        { selectedLegends: [legend, LEGEND.DEMON], startingLegend: legend, initialEnergy: 100, boons: { alacrity } }
       );
       const release = result.steps.find((step) => step.skillName === releaseName);
       assert.deepEqual(result.warnings, []);

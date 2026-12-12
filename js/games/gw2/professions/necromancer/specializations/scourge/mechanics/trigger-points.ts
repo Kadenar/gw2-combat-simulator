@@ -5,14 +5,16 @@ import { NECROMANCER_TRAIT_IDS as TRAIT } from '#gw2/professions/necromancer/dat
 import type { NecromancerSkill } from '#gw2/professions/necromancer/types.js';
 
 /** Preserve the accepted shade-manifested boundary and its original reward order. */
-export const scourgeShadeManifested = defineTriggerPoint<{
-  readonly cast: RuntimeCast<NecromancerSkill>;
-}>('necromancer.shade-manifested', [TRAIT.DESERT_EMPOWERMENT]);
+export const scourgeShadeManifested = defineTriggerPoint<{ readonly cast: RuntimeCast<NecromancerSkill> }>(
+  'necromancer.shade-manifested',
+  [TRAIT.DESERT_EMPOWERMENT]
+);
 
 /** Preserve the accepted shade-committed boundary and its original reward order. */
-export const scourgeShadeCommitted = defineTriggerPoint<{
-  readonly cast: RuntimeCast<NecromancerSkill>;
-}>('necromancer.shade-committed', [TRAIT.SADISTIC_SEARING]);
+export const scourgeShadeCommitted = defineTriggerPoint<{ readonly cast: RuntimeCast<NecromancerSkill> }>(
+  'necromancer.shade-committed',
+  [TRAIT.SADISTIC_SEARING]
+);
 
 /** Preserve the accepted scourge-condition-applied boundary and its original reward order. */
 export const scourgeConditionApplied = defineTriggerPoint<{ readonly event: Gw2ResolverEvent }>(

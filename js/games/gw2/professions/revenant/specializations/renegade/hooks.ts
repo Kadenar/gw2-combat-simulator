@@ -84,10 +84,7 @@ export const renegadeHooks: RuntimeHooks<RevenantRuntimeState, RevenantSkill> = 
     'damage.resolved'(runtime, event, details) {
       if (event.actorType !== ACTOR.PLAYER || !(Number(event.coefficient) > 0)) return;
 
-      runtime.fireTrigger(renegadeStruck, {
-        cause: event,
-        hit: details.hitContext
-      });
+      runtime.fireTrigger(renegadeStruck, { cause: event, hit: details.hitContext });
       razorclawProc(runtime, event);
       soulcleavePlayer(runtime, event);
     },

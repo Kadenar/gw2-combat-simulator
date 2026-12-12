@@ -68,16 +68,8 @@ function willbenderEffectPresentations(): ProfessionEffectPresentation[] {
       ['justice', 'Rushing Justice'],
       ['resolve', 'Flowing Resolve'],
       ['courage', 'Crashing Courage']
-    ].map(([virtue, name]) => ({
-      id: `guardian-willbender-${virtue}`,
-      kind: `willbender-${virtue}`,
-      name
-    })),
-    {
-      id: 'guardian-lethal-tempo',
-      kind: 'lethal-tempo',
-      name: 'Lethal Tempo'
-    }
+    ].map(([virtue, name]) => ({ id: `guardian-willbender-${virtue}`, kind: `willbender-${virtue}`, name })),
+    { id: 'guardian-lethal-tempo', kind: 'lethal-tempo', name: 'Lethal Tempo' }
   ];
 }
 

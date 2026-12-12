@@ -10,10 +10,9 @@ test('gear artwork follows the active specialization', async ({ page }) => {
     await page.evaluate((name) => {
       const app = window.professionApp;
       const core = app.activeCatalog.specializations.filter((spec) => !spec.elite);
-      app.build.specializations = core.slice(0, 3).map((spec, index) => ({
-        name: index === 2 && name ? name : spec.name,
-        traits: '1-1-1'
-      }));
+      app.build.specializations = core
+        .slice(0, 3)
+        .map((spec, index) => ({ name: index === 2 && name ? name : spec.name, traits: '1-1-1' }));
       app.changed();
     }, specialization);
     const artwork = await page.locator('.gear-loadout').evaluate(async (panel) => {
@@ -148,12 +147,11 @@ test('workspace places trinkets above infusions and keeps build import available
   const infusions = await page.locator('#infusion-info').boundingBox();
   expect(infusions.y).toBeGreaterThanOrEqual(trinkets.y + trinkets.height);
   expect(consumables.y).toBeGreaterThanOrEqual(infusions.y + infusions.height);
-  const trinketRows = await page.locator('.trinket-grid .gear-icon-row').evaluateAll((rows) =>
-    rows.map((row) => ({
-      slot: row.querySelector('select').dataset.slot,
-      top: row.getBoundingClientRect().top
-    }))
-  );
+  const trinketRows = await page
+    .locator('.trinket-grid .gear-icon-row')
+    .evaluateAll((rows) =>
+      rows.map((row) => ({ slot: row.querySelector('select').dataset.slot, top: row.getBoundingClientRect().top }))
+    );
   expect(trinketRows.map((row) => row.slot)).toEqual(['Back', 'Accessory1', 'Accessory2', 'Amulet', 'Ring1', 'Ring2']);
   expect(trinketRows.slice(0, 3).every((row) => row.top === trinketRows[0].top)).toBe(true);
   expect(trinketRows.slice(3).every((row) => row.top === trinketRows[3].top)).toBe(true);

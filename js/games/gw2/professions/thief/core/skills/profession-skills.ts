@@ -146,20 +146,13 @@ export const THIEF_PROFESSION_SKILLS_SKILL_MECHANICS: Readonly<Record<number, Sk
     effects: [
       {
         type: 'strike',
-        ticks: [160, 360, 520].map((atMs) => ({
-          atMs,
-          coefficient: 6.3 / 3
-        })),
+        ticks: [160, 360, 520].map((atMs) => ({ atMs, coefficient: 6.3 / 3 })),
         name: 'Throw Magnetic Bomb',
         actorType: ACTOR.PLAYER,
         timingAnchor: 'castStart',
         timingScale: 'cast'
       },
-      {
-        type: 'control',
-        actorType: ACTOR.PLAYER,
-        controlKind: CONTROL.PULL
-      }
+      { type: 'control', actorType: ACTOR.PLAYER, controlKind: CONTROL.PULL }
     ],
     // The skill owns this transition at successful commitment.
     sideEffects: [{ on: 'castCommit', do: { type: 'thief.consume-stolen' } }]

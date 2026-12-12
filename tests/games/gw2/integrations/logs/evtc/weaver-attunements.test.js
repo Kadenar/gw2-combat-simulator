@@ -15,11 +15,7 @@ import { defaultSimulationConfig } from '#tests/helpers/fixture-harness-core.js'
 
 // Minimal raw component buffs exercise EI preprocessing independently of saved rotations and catalog skill names.
 function context(modern, events) {
-  const fixture = log({
-    agents: [{ ...log().agents[0], profession: 6, elite: 56 }],
-    skills: [],
-    events
-  });
+  const fixture = log({ agents: [{ ...log().agents[0], profession: 6, elite: 56 }], skills: [], events });
   fixture.header.arcdpsBuild = modern ? '20260815' : '20260429';
   return evtcReconstructionContext({
     log: fixture,
@@ -31,15 +27,7 @@ function context(modern, events) {
 }
 
 const apply = (modern, skillId, time = 100, extras = {}) =>
-  event({
-    time,
-    skillId,
-    target: PLAYER,
-    stateChange: modern ? 69 : 0,
-    buff: 1,
-    value: 10000,
-    ...extras
-  });
+  event({ time, skillId, target: PLAYER, stateChange: modern ? 69 : 0, buff: 1, value: 10000, ...extras });
 
 test('Weaver composes attunement evidence within a strict, anchored 10 ms window', () => {
   for (const modern of [false, true]) {

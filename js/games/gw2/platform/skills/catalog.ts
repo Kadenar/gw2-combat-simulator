@@ -67,10 +67,7 @@ function normalizeAutoattackChains(
     }
   }
 
-  return {
-    chains,
-    positions: indexAutoattackChains(chains)
-  };
+  return { chains, positions: indexAutoattackChains(chains) };
 }
 
 /**
@@ -114,22 +111,14 @@ export function createCanonicalCatalog<TSkill extends Skill = Skill>({
       // Explicit declarations supply the runtime flip identities.
       flipSkillId: normalizedFlips.defaults.get(Number(skill.id)) ?? null,
       flipParentId: normalizedFlips.parents.get(Number(skill.id)) ?? null,
-      ...(position
-        ? {
-            autoattack: skill.autoattack ?? true,
-            nextChainId: position.nextSkillId
-          }
-        : {}),
+      ...(position ? { autoattack: skill.autoattack ?? true, nextChainId: position.nextSkillId } : {}),
       chainRoot: position?.rootSkillId ?? null,
       // Public chain steps are one-based; the chain index owns the underlying position.
       chainStep: position ? position.index + 1 : null
     });
   });
   const profiles: readonly BalanceProfile[] = balanceProfiles.map((profile) =>
-    Object.freeze({
-      ...profile,
-      effects: normalizeSkillEffects(profile.effects || [], `profile=${profile.id}`)
-    })
+    Object.freeze({ ...profile, effects: normalizeSkillEffects(profile.effects || [], `profile=${profile.id}`) })
   );
   // Arrays and ID indexes share the same entities; display labels are never stored as identity indexes.
   const catalog: CanonicalCatalog<TSkill> = {

@@ -24,9 +24,7 @@ const baseConfig = Object.freeze({
   selectedPet: 'Lynx',
   selectedPet2: 'Fanged Iboga',
   selectedHammerSkillIds: [ID.WILD_SWING, ID.OVERBEARING_SMASH, ID.SAVAGE_SHOCK_WAVE, ID.THUMP],
-  professionAssumptions: {
-    targetDefiant: true
-  },
+  professionAssumptions: { targetDefiant: true },
   attributeInputs: baseAttributeInputs({
     power: 2000,
     precision: 1500,
@@ -35,11 +33,7 @@ const baseConfig = Object.freeze({
     expertise: 0,
     vitality: 1000
   }),
-  target: {
-    armor: 2597,
-    defiant: true,
-    conditions: { Vulnerability: 25 }
-  }
+  target: { armor: 2597, defiant: true, conditions: { Vulnerability: 25 } }
 });
 
 // Keep scenario defaults local while sharing simulation setup and nested config merging.
@@ -248,10 +242,7 @@ describe('Ranger skill-bar selections', () => {
       const context = {
         build,
         specialization,
-        config: {
-          specialization,
-          selectedHammerSkillIds: build.selectedHammerSkillIds
-        },
+        config: { specialization, selectedHammerSkillIds: build.selectedHammerSkillIds },
         catalog: rangerCatalog,
         professionState: runtime.projectPlanningState({
           profession: runtime.createState({ specialization }),
@@ -280,11 +271,7 @@ describe('Ranger skill-bar selections', () => {
       rangerProfession.ui
         .skillBarGroups({
           ...untamedContext,
-          build: {
-            ...build,
-            weapons: ['Axe', 'Axe'],
-            alternateWeapons: ['Longbow', '']
-          }
+          build: { ...build, weapons: ['Axe', 'Axe'], alternateWeapons: ['Longbow', ''] }
         })
         .some((group) => group.id === 'ranger-hammer-selection'),
       false
@@ -329,9 +316,7 @@ describe('Galeshot Cyclone Bow', () => {
         'Hawkeye',
         { type: 'wait', durationMs: 1000 }
       ],
-      {
-        selectedTraitIds: [TRAIT.PERILOUS_SKIES]
-      }
+      { selectedTraitIds: [TRAIT.PERILOUS_SKIES] }
     );
 
     assert.deepEqual(result.warnings, []);
@@ -410,10 +395,7 @@ describe('Galeshot Cyclone Bow', () => {
     );
     const galeshotBuild = createRangerBuildDefaults();
 
-    galeshotBuild.specializations[2] = {
-      name: 'Galeshot',
-      traits: '3-3-2'
-    };
+    galeshotBuild.specializations[2] = { name: 'Galeshot', traits: '3-3-2' };
     const galeshotApp = {
       analysis: { needsPatchComparison: () => false, state: { results: charged } },
       patch: rangerAppAdapter.profession.resolvePatch(),
@@ -477,9 +459,7 @@ describe('Galeshot Cyclone Bow', () => {
       shrike.resolvedEvents.filter((event) => event.type === 'damage' && event.sourceId === TRAIT.SHRIKE).length > 0
     );
 
-    const barrage = simulate('Galeshot', ['Mistral', 'Barrage'], {
-      primaryWeapon: 'Longbow'
-    });
+    const barrage = simulate('Galeshot', ['Mistral', 'Barrage'], { primaryWeapon: 'Longbow' });
 
     assert.equal(
       barrage.resolvedEvents.some((event) => event.type === 'damage' && event.skillId === ID.MISTRAL),
@@ -490,9 +470,7 @@ describe('Galeshot Cyclone Bow', () => {
 
 test('Cyclone Bow strikes use its normalized weapon strength', () => {
   for (const primaryWeapon of ['Axe', 'Longbow', 'Hammer']) {
-    const result = simulate('Galeshot', ['Summon Cyclone Bow', 'Keen Shot'], {
-      primaryWeapon
-    });
+    const result = simulate('Galeshot', ['Summon Cyclone Bow', 'Keen Shot'], { primaryWeapon });
     const hit = result.resolvedEvents.find((event) => event.type === 'damage' && event.skillId === ID.KEEN_SHOT);
 
     assert.equal(hit.weaponStrengthProfileId, 'transform.cyclone-bow');
@@ -541,9 +519,7 @@ test('Cyclone Bow transitions trigger swap sigils and dedicated weapon lines', (
 
 // Farsighted applies to longbow attacks and skips Cyclone Bow replacements.
 test('Farsighted distinguishes longbow skills from Cyclone Bow skills', () => {
-  const baseline = simulate('Core', ['Rapid Fire'], {
-    primaryWeapon: 'Longbow'
-  });
+  const baseline = simulate('Core', ['Rapid Fire'], { primaryWeapon: 'Longbow' });
   const farsighted = simulate('Core', ['Rapid Fire'], {
     primaryWeapon: 'Longbow',
     selectedTraitIds: [TRAIT.FARSIGHTED]
@@ -553,17 +529,13 @@ test('Farsighted distinguishes longbow skills from Cyclone Bow skills', () => {
 
   const cycloneRotation = ['Summon Cyclone Bow', 'Bluster', 'Fleeting Zephyr', "Quarry's Peril", 'Pelt'];
   const cyclone = simulate('Galeshot', cycloneRotation);
-  const farsightedCyclone = simulate('Galeshot', cycloneRotation, {
-    selectedTraitIds: [TRAIT.FARSIGHTED]
-  });
+  const farsightedCyclone = simulate('Galeshot', cycloneRotation, { selectedTraitIds: [TRAIT.FARSIGHTED] });
 
   assert.equal(farsightedCyclone.totalDamage, cyclone.totalDamage);
 });
 
 test('Ambidexterity cuts dagger recharge', () => {
-  const daggerBaseline = simulate('Core', ['Double Arc'], {
-    primaryWeapon: 'Dagger'
-  });
+  const daggerBaseline = simulate('Core', ['Double Arc'], { primaryWeapon: 'Dagger' });
   const ambidexterity = simulate('Core', ['Double Arc'], {
     primaryWeapon: 'Dagger',
     selectedTraitIds: [TRAIT.AMBIDEXTERITY]
@@ -816,9 +788,7 @@ test('Ranger pet-swap and Marksmanship traits resolve at their combat timings', 
 
 test('Ranger Wilderness Survival traits cover endurance, poison, and disables', () => {
   const baseDodge = simulate('Core', ['Dodge', 'Dodge', 'Dodge']);
-  const naturalVigor = simulate('Core', ['Dodge', 'Dodge', 'Dodge'], {
-    selectedTraitIds: [TRAIT.NATURAL_VIGOR]
-  });
+  const naturalVigor = simulate('Core', ['Dodge', 'Dodge', 'Dodge'], { selectedTraitIds: [TRAIT.NATURAL_VIGOR] });
 
   assert.equal(naturalVigor.steps[2].start < baseDodge.steps[2].start, true);
 
@@ -895,10 +865,7 @@ test('Ranger Wilderness Survival traits cover endurance, poison, and disables', 
   const poisonMaster = simulate(
     'Core',
     ['__combat_start', 'Intimidating Howl', { type: 'wait', durationMs: 20500 }, 'Intimidating Howl'],
-    {
-      selectedPet: 'Krytan Drakehound',
-      selectedTraitIds: [TRAIT.POISON_MASTER]
-    }
+    { selectedPet: 'Krytan Drakehound', selectedTraitIds: [TRAIT.POISON_MASTER] }
   );
 
   // Every eligible pet activation applies the trait's two-stack package, independent of the observation length.

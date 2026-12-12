@@ -31,14 +31,7 @@ const JADE_SPHERE_TICKS = Object.freeze([0, 1000, 2000, 3000, 4000, 5000]);
 // start and scaled with cast time so the pulses stay aligned; keep their separate packet indices.
 function jadeSphereEffects(boon: BoonId, duration: number): readonly SkillEffect[] {
   return impactEffects({ timingAnchor: 'castStart', timingScale: 'cast' }, [
-    {
-      type: 'strike',
-      ticks: JADE_SPHERE_TICKS.map((atMs) => ({
-        atMs,
-        coefficient: 0.25,
-        damageKind: 'field-tick'
-      }))
-    },
+    { type: 'strike', ticks: JADE_SPHERE_TICKS.map((atMs) => ({ atMs, coefficient: 0.25, damageKind: 'field-tick' })) },
     ...JADE_SPHERE_TICKS.map((atMs) => ({
       type: 'boon' as const,
       boon,
@@ -71,14 +64,7 @@ export const CATALYST_JADE_SPHERE_SKILLS: Readonly<Record<number, SkillDefinitio
     cooldown: 15,
     skillFamily: 'Jade Sphere',
     castTimeMs: 0,
-    comboFields: [
-      {
-        ownerId: 'elementalist',
-        fieldType: COMBO_FIELD.FIRE,
-        duration: 5,
-        startAnchor: 'castEnd'
-      }
-    ],
+    comboFields: [{ ownerId: 'elementalist', fieldType: COMBO_FIELD.FIRE, duration: 5, startAnchor: 'castEnd' }],
     effects: CATALYST_JADE_SPHERE_EFFECTS[ID.DEPLOY_JADE_SPHERE_FIRE],
     // Spend energy once and record this field's live window before deployment traits and pulses.
     sideEffects: [{ on: 'castStart', do: { type: 'elementalist.catalyst.deploy-sphere' } }]
@@ -93,14 +79,7 @@ export const CATALYST_JADE_SPHERE_SKILLS: Readonly<Record<number, SkillDefinitio
     cooldown: 15,
     skillFamily: 'Jade Sphere',
     castTimeMs: 0,
-    comboFields: [
-      {
-        ownerId: 'elementalist',
-        fieldType: COMBO_FIELD.WATER,
-        duration: 5,
-        startAnchor: 'castEnd'
-      }
-    ],
+    comboFields: [{ ownerId: 'elementalist', fieldType: COMBO_FIELD.WATER, duration: 5, startAnchor: 'castEnd' }],
     effects: CATALYST_JADE_SPHERE_EFFECTS[ID.DEPLOY_JADE_SPHERE_WATER],
     // Spend energy once and record this field's live window before deployment traits and pulses.
     sideEffects: [{ on: 'castStart', do: { type: 'elementalist.catalyst.deploy-sphere' } }]
@@ -115,14 +94,7 @@ export const CATALYST_JADE_SPHERE_SKILLS: Readonly<Record<number, SkillDefinitio
     cooldown: 15,
     skillFamily: 'Jade Sphere',
     castTimeMs: 0,
-    comboFields: [
-      {
-        ownerId: 'elementalist',
-        fieldType: COMBO_FIELD.LIGHTNING,
-        duration: 5,
-        startAnchor: 'castEnd'
-      }
-    ],
+    comboFields: [{ ownerId: 'elementalist', fieldType: COMBO_FIELD.LIGHTNING, duration: 5, startAnchor: 'castEnd' }],
     effects: CATALYST_JADE_SPHERE_EFFECTS[ID.DEPLOY_JADE_SPHERE_AIR],
     // Spend energy once and record this field's live window before deployment traits and pulses.
     sideEffects: [{ on: 'castStart', do: { type: 'elementalist.catalyst.deploy-sphere' } }]
@@ -137,14 +109,7 @@ export const CATALYST_JADE_SPHERE_SKILLS: Readonly<Record<number, SkillDefinitio
     cooldown: 15,
     skillFamily: 'Jade Sphere',
     castTimeMs: 0,
-    comboFields: [
-      {
-        ownerId: 'elementalist',
-        fieldType: COMBO_FIELD.POISON,
-        duration: 5,
-        startAnchor: 'castEnd'
-      }
-    ],
+    comboFields: [{ ownerId: 'elementalist', fieldType: COMBO_FIELD.POISON, duration: 5, startAnchor: 'castEnd' }],
     effects: CATALYST_JADE_SPHERE_EFFECTS[ID.DEPLOY_JADE_SPHERE_EARTH],
     // Spend energy once and record this field's live window before deployment traits and pulses.
     sideEffects: [{ on: 'castStart', do: { type: 'elementalist.catalyst.deploy-sphere' } }]

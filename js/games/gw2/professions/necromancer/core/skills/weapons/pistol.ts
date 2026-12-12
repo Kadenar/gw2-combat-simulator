@@ -16,13 +16,7 @@ export const NECROMANCER_WEAPONS_PISTOL_SKILL_MECHANICS: Readonly<Record<number,
     autoattack: true,
     castTimeMs: 600,
     interruptCommitMs: 440,
-    comboFinishers: [
-      {
-        ownerId: 'necromancer',
-        finisherType: COMBO_FINISHER.PROJECTILE,
-        chance: 0.2
-      }
-    ],
+    comboFinishers: [{ ownerId: 'necromancer', finisherType: COMBO_FINISHER.PROJECTILE, chance: 0.2 }],
     // Share this impact's timing while preserving independent payloads and declaration order.
     effects: impactEffects({ atMs: 360, timingAnchor: 'castStart', timingScale: 'cast' }, [
       { type: 'strike', coefficient: 0.65 },
@@ -39,13 +33,7 @@ export const NECROMANCER_WEAPONS_PISTOL_SKILL_MECHANICS: Readonly<Record<number,
     castTimeMs: 840,
     // Interruption preserves landed packets and cancels the remaining shots.
     interruptMode: 'per-packet',
-    comboFinishers: [
-      {
-        ownerId: 'necromancer',
-        finisherType: COMBO_FINISHER.PROJECTILE,
-        chance: 0.2
-      }
-    ],
+    comboFinishers: [{ ownerId: 'necromancer', finisherType: COMBO_FINISHER.PROJECTILE, chance: 0.2 }],
     // Both conditions follow each bullet so partial casts and condition-triggered rewards use landed shots.
     effects: impactEffects({ timingAnchor: 'castStart', timingScale: 'fixed' }, [
       {

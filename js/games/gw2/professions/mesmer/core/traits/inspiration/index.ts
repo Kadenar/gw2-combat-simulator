@@ -30,12 +30,7 @@ export const egoRestoration = defineTrait<MesmerSkill>({
           1,
           mesmerActivePrimaryWeapon(runtime),
           cast.skill.name,
-          {
-            kind: 'trait',
-            sourceSkillId: cast.skill.id,
-            traitId: TRAIT.EGO_RESTORATION,
-            traitName: 'Ego Restoration'
-          }
+          { kind: 'trait', sourceSkillId: cast.skill.id, traitId: TRAIT.EGO_RESTORATION, traitName: 'Ego Restoration' }
         );
       }
     }

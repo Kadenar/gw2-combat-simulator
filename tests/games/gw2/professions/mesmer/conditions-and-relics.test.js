@@ -41,12 +41,7 @@ test('condition-bearing clone autoattacks apply their damaging conditions', () =
 
   const staff = simulateMesmer(
     ['Phase Retreat', { name: '__wait', waitMs: 2500 }],
-    defaultSimulationConfig({
-      specialization: 'Core',
-      primaryWeapon: 'Staff',
-      secondaryWeapon: '',
-      initialResource: 0
-    })
+    defaultSimulationConfig({ specialization: 'Core', primaryWeapon: 'Staff', secondaryWeapon: '', initialResource: 0 })
   );
   const staffConditions = staff.resolvedEvents.filter(
     (event) => event.type === 'condition' && event.skillName === 'Clone: Winds of Chaos'
@@ -161,12 +156,7 @@ test('Axes of Symmetry registers clone packets before a later overlapping action
 test('destroyed clones do not apply prescheduled autoattack conditions', () => {
   const result = simulateMesmer(
     ['Phase Retreat', 'Mind Wrack', { name: '__wait', waitMs: 2500 }],
-    defaultSimulationConfig({
-      specialization: 'Core',
-      primaryWeapon: 'Staff',
-      secondaryWeapon: '',
-      initialResource: 0
-    })
+    defaultSimulationConfig({ specialization: 'Core', primaryWeapon: 'Staff', secondaryWeapon: '', initialResource: 0 })
   );
 
   assert.equal(
@@ -215,10 +205,7 @@ test('Ineptitude direct blinds ignore the defiant-target interval', () => {
       primaryWeapon: 'Staff',
       secondaryWeapon: '',
       initialResource: 0,
-      target: {
-        ...defaults.target,
-        defiant: true
-      }
+      target: { ...defaults.target, defiant: true }
     })
   );
   const ineptitude = result.resolvedEvents.filter(
@@ -242,11 +229,7 @@ test('Ineptitude intervals only interrupt-generated blinds on defiant targets', 
       primaryWeapon: 'Scepter',
       secondaryWeapon: 'Pistol',
       initialResource: 0,
-      target: {
-        ...defaults.target,
-        defiant: true,
-        activatingSkills: true
-      }
+      target: { ...defaults.target, defiant: true, activatingSkills: true }
     })
   );
   const ineptitude = result.resolvedEvents.filter(
@@ -268,15 +251,8 @@ test('Signet of Midnight expertise is inactive while recharging', () => {
       selectedSkillIds: [10234],
       primaryWeapon: 'Scepter',
       secondaryWeapon: '',
-      attributeInputs: baseAttributeInputs({
-        ...defaults.attributeInputs.weaponSets[0].commonTotals,
-        expertise: 0
-      }),
-      boons: {
-        ...defaults.boons,
-        quickness: false,
-        alacrity: false
-      }
+      attributeInputs: baseAttributeInputs({ ...defaults.attributeInputs.weaponSets[0].commonTotals, expertise: 0 }),
+      boons: { ...defaults.boons, quickness: false, alacrity: false }
     })
   );
   const applications = result.resolvedEvents.filter(
@@ -300,15 +276,8 @@ test('Continuum Shift restores Signet of Midnight passive expertise', () => {
       primaryWeapon: 'Scepter',
       secondaryWeapon: '',
       initialResource: 3,
-      attributeInputs: baseAttributeInputs({
-        ...defaults.attributeInputs.weaponSets[0].commonTotals,
-        expertise: 0
-      }),
-      boons: {
-        ...defaults.boons,
-        quickness: false,
-        alacrity: false
-      }
+      attributeInputs: baseAttributeInputs({ ...defaults.attributeInputs.weaponSets[0].commonTotals, expertise: 0 }),
+      boons: { ...defaults.boons, quickness: false, alacrity: false }
     })
   );
   const application = result.resolvedEvents.find(
@@ -331,22 +300,14 @@ test('Ineptitude treats control as an interrupt only for an activating target', 
     ['Magic Bullet', { name: '__wait', waitMs: 100 }],
     defaultSimulationConfig({
       ...config,
-      target: {
-        ...defaults.target,
-        activatingSkills: false,
-        confusionActivationsPerSecond: 0
-      }
+      target: { ...defaults.target, activatingSkills: false, confusionActivationsPerSecond: 0 }
     })
   );
   const active = simulateMesmer(
     ['Magic Bullet', { name: '__wait', waitMs: 100 }],
     defaultSimulationConfig({
       ...config,
-      target: {
-        ...defaults.target,
-        activatingSkills: true,
-        confusionActivationsPerSecond: 1
-      }
+      target: { ...defaults.target, activatingSkills: true, confusionActivationsPerSecond: 1 }
     })
   );
   const ineptitudeEvents = (result) =>
@@ -388,30 +349,19 @@ test('player control skills retain ownership and trigger Relic of the Claw', () 
       skillName: 'Time Sink',
       skillId: ID.TIME_SINK,
       rotation: ['Time Sink'],
-      config: {
-        specialization: 'Chronomancer',
-        initialResource: 3
-      }
+      config: { specialization: 'Chronomancer', initialResource: 3 }
     },
     {
       skillName: 'Illusionary Wave',
       skillId: ID.ILLUSIONARY_WAVE,
       rotation: ['Illusionary Wave'],
-      config: {
-        specialization: 'Core',
-        primaryWeapon: 'Greatsword',
-        secondaryWeapon: ''
-      }
+      config: { specialization: 'Core', primaryWeapon: 'Greatsword', secondaryWeapon: '' }
     },
     {
       skillName: 'Counter Blade',
       skillId: ID.COUNTER_BLADE,
       rotation: ['Illusionary Riposte', 'Counter Blade'],
-      config: {
-        specialization: 'Core',
-        primaryWeapon: 'Sword',
-        secondaryWeapon: 'Sword'
-      }
+      config: { specialization: 'Core', primaryWeapon: 'Sword', secondaryWeapon: 'Sword' }
     }
   ];
 
@@ -427,16 +377,8 @@ test('player control skills retain ownership and trigger Relic of the Claw', () 
     const control = result.events.find((event) => event.type === 'control' && event.skillId === testCase.skillId);
 
     assert.deepEqual(
-      {
-        source: control?.source,
-        sourceId: control?.sourceId,
-        actorType: control?.actorType
-      },
-      {
-        source: 'Player',
-        sourceId: testCase.skillId,
-        actorType: 'player'
-      },
+      { source: control?.source, sourceId: control?.sourceId, actorType: control?.actorType },
+      { source: 'Player', sourceId: testCase.skillId, actorType: 'player' },
       testCase.skillName
     );
     assert.equal(
@@ -459,14 +401,8 @@ test('Danger Time buffs phantasms while Claw and Time Bomb remain player-only', 
     modifiers: { strike: 1, condition: 1 }
   });
   const base = simulateMesmer(rotation, config);
-  const dangerTime = simulateMesmer(rotation, {
-    ...config,
-    selectedTraitIds: [TRAIT.DANGER_TIME]
-  });
-  const timeBomb = simulateMesmer(rotation, {
-    ...config,
-    selectedTraitIds: [TRAIT.TIME_BOMB]
-  });
+  const dangerTime = simulateMesmer(rotation, { ...config, selectedTraitIds: [TRAIT.DANGER_TIME] });
+  const timeBomb = simulateMesmer(rotation, { ...config, selectedTraitIds: [TRAIT.TIME_BOMB] });
   const claw = simulateMesmer(rotation, { ...config, relic: 'Claw' });
   const strikeDamage = (result, actorType, summonKind = '') =>
     result.resolvedEvents
@@ -506,11 +442,7 @@ test('Danger Time buffs phantasms while Claw and Time Bomb remain player-only', 
 test('Relic of Fireworks triggers on Virtuoso bladesongs', () => {
   const fireworks = simulateMesmer(
     ['Bladesong Sorrow', { name: '__wait', waitMs: 12000 }],
-    defaultSimulationConfig({
-      specialization: 'Virtuoso',
-      relic: 'Fireworks',
-      initialResource: 5
-    })
+    defaultSimulationConfig({ specialization: 'Virtuoso', relic: 'Fireworks', initialResource: 5 })
   );
   const procs = fireworks.procSteps.filter((proc) => proc.skill === 'Relic of Fireworks');
 
@@ -521,11 +453,7 @@ test('Relic of Fireworks triggers on Virtuoso bladesongs', () => {
 test("Relic of Fireworks triggers on Distortion's 0-damage shatter", () => {
   const fireworks = simulateMesmer(
     ['Distortion', { name: '__wait', waitMs: 12000 }],
-    defaultSimulationConfig({
-      specialization: 'Core',
-      relic: 'Fireworks',
-      initialResource: 3
-    })
+    defaultSimulationConfig({ specialization: 'Core', relic: 'Fireworks', initialResource: 3 })
   );
   const procs = fireworks.procSteps.filter((proc) => proc.skill === 'Relic of Fireworks');
 
@@ -545,10 +473,7 @@ test('Virtuoso Deadly Blades vulnerability triggers Relic of Aristocracy', () =>
       selectedTraitIds: [TRAIT.DEADLY_BLADES],
       relic: 'Aristocracy',
       initialResource: 0,
-      attributeInputs: baseAttributeInputs({
-        ...defaults.attributeInputs.weaponSets[0].commonTotals,
-        precision: 4000
-      })
+      attributeInputs: baseAttributeInputs({ ...defaults.attributeInputs.weaponSets[0].commonTotals, precision: 4000 })
     })
   );
   const vulnerability = result.events.filter(
@@ -563,10 +488,7 @@ test('Virtuoso Deadly Blades vulnerability triggers Relic of Aristocracy', () =>
     true
   );
   assert.deepEqual(
-    aristocracy.map((proc) => ({
-      sourceSkill: proc.sourceSkill,
-      detail: proc.detail
-    })),
+    aristocracy.map((proc) => ({ sourceSkill: proc.sourceSkill, detail: proc.detail })),
     [{ sourceSkill: 'Bladecall', detail: '1/5 stacks' }]
   );
 });

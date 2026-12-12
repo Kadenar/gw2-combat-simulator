@@ -112,10 +112,7 @@ test('cancelled swaps retain the active set and form legality blocks ordinary sw
   const native = necromancerProfession.runtimeFor(equipped);
   const skillsById = new Map(native.catalog.skillsById);
   skillsById.set(SHARED_SKILL_IDS.SWAP_WEAPONS, { ...skillsById.get(SHARED_SKILL_IDS.SWAP_WEAPONS), castTimeMs: 1000 });
-  const profession = {
-    ...native,
-    catalog: { ...native.catalog, skillsById }
-  };
+  const profession = { ...native, catalog: { ...native.catalog, skillsById } };
   const cancelled = simulate([{ ...cast(SHARED_SKILL_IDS.SWAP_WEAPONS), interruptAfterMs: 100 }], equipped, {
     profession
   });
@@ -294,10 +291,7 @@ test('Soul Grasp makes life force spendable after its accepted hit returns', () 
   const removed = simulate([cast(ID.SOUL_GRASP), wait(1000)], base, { profession: withoutStrike });
   assert.equal(lifeForcePercent(removed.planningState.profession[STATE.LIFE_FORCE]), 0);
 
-  const entry = simulate([cast(ID.SOUL_GRASP), wait(200), cast(ID.REAPERS_SHROUD)], {
-    ...base,
-    initialResource: 2
-  });
+  const entry = simulate([cast(ID.SOUL_GRASP), wait(200), cast(ID.REAPERS_SHROUD)], { ...base, initialResource: 2 });
   assert.equal(entry.planningState.profession[STATE.ACTIVE_SHROUD], 'reaper');
   assert.deepEqual(entry.warnings, []);
 });
@@ -630,11 +624,7 @@ test('cooldown reset clears self-conditions while an empty strike preserves Plag
 
 // The trait's entry reward counts removed applications; another application of the same type can still arm a transfer.
 test('Shrouded Removal rewards one application before Plague Sending checks what remains', () => {
-  const config = {
-    ...base,
-    initialResource: 100,
-    selectedTraitIds: [TRAIT.SHROUDED_REMOVAL, TRAIT.PLAGUE_SENDING]
-  };
+  const config = { ...base, initialResource: 100, selectedTraitIds: [TRAIT.SHROUDED_REMOVAL, TRAIT.PLAGUE_SENDING] };
   for (const count of [1, 2]) {
     const result = simulate([cast(ID.REAPERS_SHROUD)], config, {
       profession: withSelfConditions(
@@ -1502,12 +1492,7 @@ test('Eternal Life keeps its cadence through overflow and caps its grants at the
 
 test('signet passives sample current recharge and only real shrouds enable Signets of Suffering', () => {
   const run = (rotation, traits = [], initialResource = 50) => {
-    const config = {
-      ...base,
-      initialResource,
-      selectedSkillIds: [10611, 10550],
-      selectedTraitIds: traits
-    };
+    const config = { ...base, initialResource, selectedSkillIds: [10611, 10550], selectedTraitIds: traits };
     const native = necromancerProfession.runtimeFor(config);
     const profession = {
       ...native,
@@ -1598,11 +1583,7 @@ test('zero passive grants cannot advertise an endless affordability retry', () =
       applyBalanceProfilePatch(native.catalog, {
         balanceProfiles: { [TRAIT.ETERNAL_LIFE]: { fields: { lifeForceGain: 0 } } }
       }),
-      {
-        skills: {
-          [ID.SIGNET_OF_UNDEATH]: { fields: { lifeForceGain: 0 } }
-        }
-      }
+      { skills: { [ID.SIGNET_OF_UNDEATH]: { fields: { lifeForceGain: 0 } } } }
     )
   };
   const result = simulate([cast(ID.REAPERS_SHROUD)], config, { profession });
@@ -1694,9 +1675,7 @@ test('Transfusion keeps surviving conditions when its strike is removed and acce
   const profession = {
     ...native,
     catalog: applySkillPatch(native.catalog, {
-      skills: {
-        [ID.LESSER_CHILBLAINS]: { removeEffects: [{ type: 'strike', name: 'Strike' }] }
-      }
+      skills: { [ID.LESSER_CHILBLAINS]: { removeEffects: [{ type: 'strike', name: 'Strike' }] } }
     })
   };
   const rotation = [cast(ID.REAPERS_SHROUD), cast(ID.SOUL_SPIRAL)];

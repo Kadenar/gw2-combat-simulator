@@ -56,10 +56,7 @@ async function saveAuthoring(): Promise<void> {
   }
 }
 
-bindPatchAuthoringView(app, {
-  onSave: () => void saveAuthoring(),
-  onReset: () => void loadAuthoring()
-});
+bindPatchAuthoringView(app, { onSave: () => void saveAuthoring(), onReset: () => void loadAuthoring() });
 
 window.addEventListener('beforeunload', (event) => {
   if (!editorState.dirty) return;

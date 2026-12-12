@@ -27,10 +27,7 @@ import { GUARDIAN_TRAIT_IDS, GUARDIAN_SKILL_IDS as ID } from '#gw2/professions/g
 import type { GuardianRuntime, GuardianSkill } from '#gw2/professions/guardian/types.js';
 
 /** Owns Permeating Wrath tuning and behavior at its existing mechanic boundaries. */
-export const permeatingWrath = defineTrait({
-  id: GUARDIAN_TRAIT_IDS.PERMEATING_WRATH,
-  balance: { threshold: 3 }
-});
+export const permeatingWrath = defineTrait({ id: GUARDIAN_TRAIT_IDS.PERMEATING_WRATH, balance: { threshold: 3 } });
 
 /** Owns Inspired Virtue tuning and behavior at its existing mechanic boundaries. */
 export const inspiredVirtue = defineTrait({
@@ -97,13 +94,7 @@ export const inspiringVirtue = defineTrait({
   balance: {
     damageIncrease: 0.1,
     effects: [
-      {
-        type: 'buff',
-        name: 'guardian-inspiring-virtue',
-        kind: 'guardian-inspiring-virtue',
-        stacks: 1,
-        duration: 6
-      }
+      { type: 'buff', name: 'guardian-inspiring-virtue', kind: 'guardian-inspiring-virtue', stacks: 1, duration: 6 }
     ]
   },
   modifierRules: [
@@ -161,10 +152,7 @@ export const masterOfConsecrations = defineTrait({
 /** Owns Power of the Virtuous tuning and behavior at its existing mechanic boundaries. */
 export const powerOfTheVirtuous = defineTrait<GuardianSkill>({
   id: GUARDIAN_TRAIT_IDS.POWER_OF_THE_VIRTUOUS,
-  balance: {
-    attributeConversion: 0.07,
-    rechargeMultiplier: 0.85
-  },
+  balance: { attributeConversion: 0.07, rechargeMultiplier: 0.85 },
   attributes: traitAttributeEffects(GUARDIAN_TRAIT_IDS.POWER_OF_THE_VIRTUOUS, [
     {
       kind: 'conversion',
@@ -206,9 +194,7 @@ export const unscathedContender = defineTrait({
 export const glacialHeart = defineTrait({
   id: GUARDIAN_TRAIT_IDS.GLACIAL_HEART,
   // Hammer 2 resolves to the selected variant, so saved rotations survive trait edits.
-  hooks: {
-    modifySkillId: traitSkillReplacement(GUARDIAN_TRAIT_IDS.GLACIAL_HEART, [[ID.MIGHTY_BLOW, ID.GLACIAL_BLOW]])
-  }
+  hooks: { modifySkillId: traitSkillReplacement(GUARDIAN_TRAIT_IDS.GLACIAL_HEART, [[ID.MIGHTY_BLOW, ID.GLACIAL_BLOW]]) }
 });
 
 export const battlePresence = defineTrait({ id: GUARDIAN_TRAIT_IDS.BATTLE_PRESENCE });

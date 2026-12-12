@@ -17,9 +17,7 @@ const owners = [
 
 /** Short authored recharge windows expose dormancy transitions without depending on benchmark rotations. */
 function fixture(owner, { cooldown = 5.3, interval = 2, removed = false, selectedTraitIds = [] } = {}) {
-  const balanceProfiles = {
-    [TRAIT.INDOMITABLE_COURAGE]: { fields: { pulseInterval: 4 } }
-  };
+  const balanceProfiles = { [TRAIT.INDOMITABLE_COURAGE]: { fields: { pulseInterval: 4 } } };
   const cooldownField = owner.specialization === 'Firebrand' ? 'dormantCooldown' : 'cooldown';
   const skills = {
     [owner.skillId]: {

@@ -31,13 +31,9 @@ import { openDurationEditor } from '#ui/rotation/editing/duration-editor.js';
 import { normalizeRotationInsertionIndex } from '#ui/rotation/insertion-cursor.js';
 import { suppressRepeatedButtonActivation } from '#ui/shared/dom.js';
 
-type PaletteActivationEvent = (MouseEvent | KeyboardEvent) & {
-  readonly currentTarget: HTMLElement;
-};
+type PaletteActivationEvent = (MouseEvent | KeyboardEvent) & { readonly currentTarget: HTMLElement };
 
-type PaletteDragEvent = DragEvent & {
-  readonly currentTarget: HTMLElement;
-};
+type PaletteDragEvent = DragEvent & { readonly currentTarget: HTMLElement };
 
 interface PaletteInteractionHandlers {
   readonly onActivate?: (name: string, event: PaletteActivationEvent) => unknown;
@@ -387,11 +383,7 @@ export function bindAppPaletteInteractions(
       if (!cursorPreviewReady(app.analysis.state)) return false;
 
       const skillId = paletteSkillId(event.currentTarget.dataset.skillId);
-      app.dragState = {
-        source: 'palette',
-        name,
-        ...(skillId == null ? {} : { skillId })
-      };
+      app.dragState = { source: 'palette', name, ...(skillId == null ? {} : { skillId }) };
     },
     onDragEnd() {
       app.dragState = null;

@@ -53,12 +53,7 @@ test('Warrior Fury modifiers and boon counts survive individual packet expiry', 
 
 // Sample the real boon pool before the cast emits its own Fury application.
 function stabilizedFlow(at, applications) {
-  const config = {
-    specialization: 'Bladesworn',
-    initialResource: 0,
-    selectedTraitIds: [],
-    selectedSkillIds: [62967]
-  };
+  const config = { specialization: 'Bladesworn', initialResource: 0, selectedTraitIds: [], selectedSkillIds: [62967] };
   const profession = warriorProfession.runtimeFor(config);
   const result = observeGw2Runtime({
     profession: {

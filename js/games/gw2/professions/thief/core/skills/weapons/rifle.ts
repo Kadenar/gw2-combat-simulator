@@ -33,28 +33,10 @@ export const THIEF_WEAPONS_RIFLE_SKILL_MECHANICS: Readonly<Record<number, SkillD
           hits: 1,
           name: 'Deadly Aim',
           actorType: ACTOR.PLAYER,
-          comboFinishers: [
-            {
-              ownerId: 'thief',
-              finisherType: COMBO_FINISHER.PROJECTILE,
-              chance: 0.2
-            }
-          ]
+          comboFinishers: [{ ownerId: 'thief', finisherType: COMBO_FINISHER.PROJECTILE, chance: 0.2 }]
         },
-        {
-          type: 'condition',
-          condition: CONDITION.VULNERABILITY,
-          stacks: 2,
-          duration: 6,
-          actorType: ACTOR.PLAYER
-        },
-        {
-          type: 'condition',
-          condition: CONDITION.VULNERABILITY,
-          stacks: 1,
-          duration: 6,
-          actorType: ACTOR.PLAYER
-        }
+        { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 2, duration: 6, actorType: ACTOR.PLAYER },
+        { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 1, duration: 6, actorType: ACTOR.PLAYER }
       ]
     )
   },
@@ -76,28 +58,10 @@ export const THIEF_WEAPONS_RIFLE_SKILL_MECHANICS: Readonly<Record<number, SkillD
         hits: 1,
         name: 'Brutal Aim',
         actorType: ACTOR.PLAYER,
-        comboFinishers: [
-          {
-            ownerId: 'thief',
-            finisherType: COMBO_FINISHER.PROJECTILE,
-            chance: 0.2
-          }
-        ]
+        comboFinishers: [{ ownerId: 'thief', finisherType: COMBO_FINISHER.PROJECTILE, chance: 0.2 }]
       },
-      {
-        type: 'condition',
-        condition: CONDITION.VULNERABILITY,
-        stacks: 1,
-        duration: 6,
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.VULNERABILITY,
-        stacks: 1,
-        duration: 6,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 1, duration: 6, actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 1, duration: 6, actorType: ACTOR.PLAYER }
     ])
   },
   [ID.DEATHS_JUDGMENT]: {
@@ -121,12 +85,7 @@ export const THIEF_WEAPONS_RIFLE_SKILL_MECHANICS: Readonly<Record<number, SkillD
         timingAnchor: 'castStart',
         timingScale: 'fixed',
         persistsAfterInterrupt: true,
-        comboFinishers: [
-          {
-            ownerId: 'thief',
-            finisherType: COMBO_FINISHER.PROJECTILE
-          }
-        ]
+        comboFinishers: [{ ownerId: 'thief', finisherType: COMBO_FINISHER.PROJECTILE }]
       }
     ]
   },
@@ -148,27 +107,11 @@ export const THIEF_WEAPONS_RIFLE_SKILL_MECHANICS: Readonly<Record<number, SkillD
           hits: 1,
           name: "Skirmisher's Shot",
           actorType: ACTOR.PLAYER,
-          comboFinishers: [
-            {
-              ownerId: 'thief',
-              finisherType: COMBO_FINISHER.PROJECTILE
-            }
-          ]
+          comboFinishers: [{ ownerId: 'thief', finisherType: COMBO_FINISHER.PROJECTILE }]
         },
-        {
-          type: 'condition',
-          condition: CONDITION.CRIPPLED,
-          stacks: 1,
-          duration: 4,
-          actorType: ACTOR.PLAYER
-        }
+        { type: 'condition', condition: CONDITION.CRIPPLED, stacks: 1, duration: 4, actorType: ACTOR.PLAYER }
       ]),
-      {
-        type: 'boon',
-        boon: BOON.SWIFTNESS,
-        duration: 6,
-        stacks: 1
-      }
+      { type: 'boon', boon: BOON.SWIFTNESS, duration: 6, stacks: 1 }
     ]
   },
   [ID.SPOTTERS_SHOT]: {
@@ -190,34 +133,13 @@ export const THIEF_WEAPONS_RIFLE_SKILL_MECHANICS: Readonly<Record<number, SkillD
           hits: 1,
           name: "Spotter's Shot",
           actorType: ACTOR.PLAYER,
-          comboFinishers: [
-            {
-              ownerId: 'thief',
-              finisherType: COMBO_FINISHER.PROJECTILE
-            }
-          ]
+          comboFinishers: [{ ownerId: 'thief', finisherType: COMBO_FINISHER.PROJECTILE }]
         },
-        {
-          type: 'condition',
-          condition: CONDITION.CRIPPLED,
-          stacks: 1,
-          duration: 4,
-          actorType: ACTOR.PLAYER
-        },
+        { type: 'condition', condition: CONDITION.CRIPPLED, stacks: 1, duration: 4, actorType: ACTOR.PLAYER },
         { type: 'condition', condition: CONDITION.IMMOBILIZED, stacks: 1, duration: 1, actorType: ACTOR.PLAYER }
       ]),
-      {
-        type: 'boon',
-        boon: BOON.FURY,
-        duration: 3,
-        stacks: 1
-      },
-      {
-        type: 'boon',
-        boon: BOON.VIGOR,
-        duration: 3,
-        stacks: 1
-      }
+      { type: 'boon', boon: BOON.FURY, duration: 3, stacks: 1 },
+      { type: 'boon', boon: BOON.VIGOR, duration: 3, stacks: 1 }
     ]
   },
   [ID.DOUBLE_TAP]: {
@@ -238,20 +160,9 @@ export const THIEF_WEAPONS_RIFLE_SKILL_MECHANICS: Readonly<Record<number, SkillD
         actorType: ACTOR.PLAYER,
         timingAnchor: 'castStart',
         timingScale: 'cast',
-        comboFinishers: [
-          {
-            ownerId: 'thief',
-            finisherType: COMBO_FINISHER.PROJECTILE,
-            chance: 0.2
-          }
-        ]
+        comboFinishers: [{ ownerId: 'thief', finisherType: COMBO_FINISHER.PROJECTILE, chance: 0.2 }]
       },
-      {
-        type: 'boon',
-        boon: BOON.MIGHT,
-        duration: 6,
-        stacks: 3
-      }
+      { type: 'boon', boon: BOON.MIGHT, duration: 6, stacks: 3 }
     ]
   },
   [ID.THREE_ROUND_BURST]: {
@@ -274,21 +185,9 @@ export const THIEF_WEAPONS_RIFLE_SKILL_MECHANICS: Readonly<Record<number, SkillD
         actorType: ACTOR.PLAYER,
         timingAnchor: 'castStart',
         timingScale: 'cast',
-        comboFinishers: [
-          {
-            ownerId: 'thief',
-            finisherType: COMBO_FINISHER.PROJECTILE,
-            chance: 0.2
-          }
-        ]
+        comboFinishers: [{ ownerId: 'thief', finisherType: COMBO_FINISHER.PROJECTILE, chance: 0.2 }]
       },
-      {
-        type: 'boon',
-        boon: BOON.MIGHT,
-        duration: 6,
-        stacks: 3,
-        persistsAfterInterrupt: true
-      }
+      { type: 'boon', boon: BOON.MIGHT, duration: 6, stacks: 3, persistsAfterInterrupt: true }
     ]
   },
   [ID.DEATHS_RETREAT]: {
@@ -312,21 +211,9 @@ export const THIEF_WEAPONS_RIFLE_SKILL_MECHANICS: Readonly<Record<number, SkillD
         name: "Death's Retreat",
         actorType: ACTOR.PLAYER,
         // Retain a field crossed during the leap even when it expires before landing.
-        comboFinishers: [
-          {
-            ownerId: 'thief',
-            finisherType: COMBO_FINISHER.LEAP,
-            fieldSelectionAnchor: 'castStart'
-          }
-        ]
+        comboFinishers: [{ ownerId: 'thief', finisherType: COMBO_FINISHER.LEAP, fieldSelectionAnchor: 'castStart' }]
       },
-      {
-        type: 'condition',
-        condition: CONDITION.POISONED,
-        stacks: 1,
-        duration: 8,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'condition', condition: CONDITION.POISONED, stacks: 1, duration: 8, actorType: ACTOR.PLAYER }
     ])
   },
   [ID.SNIPERS_COVER]: {
@@ -394,14 +281,7 @@ export const THIEF_WEAPONS_RIFLE_SKILL_MECHANICS: Readonly<Record<number, SkillD
     cooldown: 0,
     kneelSkill: true,
     castTimeMs: 200,
-    effects: [
-      {
-        type: 'boon',
-        boon: BOON.SWIFTNESS,
-        duration: 6,
-        stacks: 1
-      }
-    ],
+    effects: [{ type: 'boon', boon: BOON.SWIFTNESS, duration: 6, stacks: 1 }],
     // The skill owns this transition at successful commitment.
     sideEffects: [{ on: 'castCommit', do: { type: 'thief.stand' } }]
   }

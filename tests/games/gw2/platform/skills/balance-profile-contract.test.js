@@ -20,13 +20,7 @@ import { withProfile, withSkill } from '#tests/helpers/catalog-overrides.js';
 
 const first = { type: 'condition', name: 'First', condition: 'Burning', stacks: 1, duration: 2 };
 const second = { type: 'condition', name: 'Second', condition: 'Bleeding', stacks: 2, duration: 3 };
-const profile = {
-  id: 1,
-  name: 'Profile',
-  procChance: 0,
-  pulseInterval: 0,
-  effects: [first, second]
-};
+const profile = { id: 1, name: 'Profile', procChance: 0, pulseInterval: 0, effects: [first, second] };
 const skill = { id: 1, name: 'Skill', effects: [first, second] };
 const fixture = () => createCanonicalCatalog({ skills: [skill], balanceProfiles: [profile] });
 
@@ -133,9 +127,7 @@ for (const [kind, section, apply, index] of [
 
     const replace = kind === 'skill' ? withSkill : withProfile;
     const replaced = ownerOf(
-      replace(fixture(), 1, {
-        effects: [{ type: 'boon', name: 'Status', boon: 'might', duration: 2 }]
-      }),
+      replace(fixture(), 1, { effects: [{ type: 'boon', name: 'Status', boon: 'might', duration: 2 }] }),
       kind
     );
     assert.equal(requireEffect(replaced, 'boon', 'Status').stacks, 1);

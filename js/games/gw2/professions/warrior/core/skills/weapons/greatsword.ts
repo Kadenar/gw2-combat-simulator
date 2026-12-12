@@ -18,16 +18,8 @@ export const WARRIOR_WEAPONS_GREATSWORD_SKILL_MECHANICS: Readonly<Record<number,
     castTimeMs: 400,
     // Share impact timing while preserving independent payloads and declaration order.
     effects: impactEffects({ atMs: 400, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        coefficient: 0.8
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.VULNERABILITY,
-        stacks: 1,
-        duration: 8
-      }
+      { type: 'strike', coefficient: 0.8 },
+      { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 1, duration: 8 }
     ])
   },
   [ID.GREATSWORD_SLICE]: {
@@ -42,16 +34,8 @@ export const WARRIOR_WEAPONS_GREATSWORD_SKILL_MECHANICS: Readonly<Record<number,
     castTimeMs: 600,
     // Share impact timing while preserving independent payloads and declaration order.
     effects: impactEffects({ atMs: 400, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        coefficient: 1.05
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.VULNERABILITY,
-        stacks: 1,
-        duration: 8
-      }
+      { type: 'strike', coefficient: 1.05 },
+      { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 1, duration: 8 }
     ])
   },
   [ID.BRUTAL_STRIKE]: {
@@ -65,12 +49,7 @@ export const WARRIOR_WEAPONS_GREATSWORD_SKILL_MECHANICS: Readonly<Record<number,
     // Ordinary repeatable attack; excluded from player-input metrics.
     castTimeMs: 680,
     effects: [
-      {
-        type: 'strike',
-        ticks: [{ atMs: 440, coefficient: 1.5 }],
-        timingAnchor: 'castStart',
-        timingScale: 'fixed'
-      }
+      { type: 'strike', ticks: [{ atMs: 440, coefficient: 1.5 }], timingAnchor: 'castStart', timingScale: 'fixed' }
     ]
   },
   [ID.HUNDRED_BLADES]: {
@@ -94,11 +73,7 @@ export const WARRIOR_WEAPONS_GREATSWORD_SKILL_MECHANICS: Readonly<Record<number,
           { atMs: 1320, coefficient: 0.775 },
           { atMs: 1560, coefficient: 0.775 },
           { atMs: 1800, coefficient: 0.775 },
-          {
-            atMs: 2280,
-            coefficient: 1.5,
-            name: 'Hundred Blades - Final Strike Damage'
-          }
+          { atMs: 2280, coefficient: 1.5, name: 'Hundred Blades - Final Strike Damage' }
         ],
         timingAnchor: 'castStart',
         timingScale: 'cast'
@@ -146,13 +121,7 @@ export const WARRIOR_WEAPONS_GREATSWORD_SKILL_MECHANICS: Readonly<Record<number,
         ],
         timingAnchor: 'castStart',
         timingScale: 'fixed',
-        comboFinishers: [
-          {
-            ownerId: 'warrior',
-            finisherType: COMBO_FINISHER.PROJECTILE,
-            chance: 1
-          }
-        ]
+        comboFinishers: [{ ownerId: 'warrior', finisherType: COMBO_FINISHER.PROJECTILE, chance: 1 }]
       },
       {
         // Both outgoing and returning impacts apply their own one-second immobilize.

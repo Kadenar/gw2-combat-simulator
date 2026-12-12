@@ -77,12 +77,7 @@ test('a trace analysis error is not reported as a profile validation failure', (
         return null;
       }
     },
-    {
-      version: 1,
-      start: 0,
-      end: 1,
-      actions: null
-    }
+    { version: 1, start: 0, end: 1, actions: null }
   );
   assert.match(markup, /analysis unavailable/);
   assert.doesNotMatch(markup, /profile unavailable|Reset keybind profile/);

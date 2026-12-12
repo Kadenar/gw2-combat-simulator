@@ -88,11 +88,7 @@ test('zero-duration splits remain ordered and defeat appears only after the obse
 });
 
 test('encounter phases render as separate full-width rows while keeping their commands editable', () => {
-  const result = {
-    ...fixture(),
-    rotationEndTime: 9,
-    resolvedEvents: [{ type: 'damage', at: 3, damage: 800 }]
-  };
+  const result = { ...fixture(), rotationEndTime: 9, resolvedEvents: [{ type: 'damage', at: 3, damage: 800 }] };
   const build = {
     rotation: result.steps.map((step) => ({ type: 'wait', durationMs: step.end - step.start })),
     startingWeaponSet: 1,

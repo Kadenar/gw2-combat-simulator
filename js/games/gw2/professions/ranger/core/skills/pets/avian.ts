@@ -87,16 +87,7 @@ export const RANGER_CORE_AVIAN_PET_SKILL_MECHANICS: Readonly<Record<number, Skil
 
     cooldown: 18,
     quicknessCastTimeMs: 333,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 2,
-        hits: 2,
-        atMs: 0,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 2, hits: 2, atMs: 0, source: 'ranger-pet', actorType: ACTOR.SUMMON }]
   }),
   [ID.CHILLING_SLASH]: definePetSkill({
     name: 'Chilling Slash',
@@ -107,14 +98,7 @@ export const RANGER_CORE_AVIAN_PET_SKILL_MECHANICS: Readonly<Record<number, Skil
     cooldown: 20,
     quicknessCastTimeMs: 333,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 2,
-        hits: 2,
-        atMs: 0,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      },
+      { type: 'strike', coefficient: 2, hits: 2, atMs: 0, source: 'ranger-pet', actorType: ACTOR.SUMMON },
       {
         type: 'condition',
         condition: CONDITION.CHILLED,
@@ -134,14 +118,7 @@ export const RANGER_CORE_AVIAN_PET_SKILL_MECHANICS: Readonly<Record<number, Skil
     cooldown: 20,
     quicknessCastTimeMs: 333,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 2,
-        hits: 2,
-        atMs: 0,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      },
+      { type: 'strike', coefficient: 2, hits: 2, atMs: 0, source: 'ranger-pet', actorType: ACTOR.SUMMON },
       {
         type: 'condition',
         condition: CONDITION.WEAKNESS,

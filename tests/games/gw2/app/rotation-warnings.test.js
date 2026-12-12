@@ -41,10 +41,7 @@ test('rejection diagnostics carry their time and authored input onto the combat-
 
 // The result deduplicates identical equal-time diagnostics; their link should reveal the first affected input.
 test('deduplicated simultaneous rejections navigate to the first affected step', () => {
-  const result = runThief(['Triple Bolt', 'Triple Bolt'], {
-    primaryWeapon: 'Scepter',
-    secondaryWeapon: 'Dagger'
-  });
+  const result = runThief(['Triple Bolt', 'Triple Bolt'], { primaryWeapon: 'Scepter', secondaryWeapon: 'Dagger' });
   assert.deepEqual(
     rotationWarningItems(structuredClone(result)).map((item) => item.rotationIndex),
     [0]

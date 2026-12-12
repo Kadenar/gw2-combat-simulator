@@ -71,9 +71,7 @@ test("Hunter's Tactics ignores pet hits and non-flanking player hits", () => {
     const result = runRanger(
       [wait(2000)],
       { ...config, specialization: 'Core', target: { ...config.target, defiant } },
-      {
-        timeline: [{ at: 1, run: (runtime) => hit(runtime, 1, actorType) }]
-      }
+      { timeline: [{ at: 1, run: (runtime) => hit(runtime, 1, actorType) }] }
     );
     assert.deepEqual(result.warnings, []);
     assert.equal(

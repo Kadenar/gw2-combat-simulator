@@ -31,12 +31,14 @@ test('weapon-swap line breaks survive settings that end combat before the remain
       () => window.professionApp.analysis.state.buildRevision === window.professionApp.analysis.state.resultRevision
     );
     await expect(page.locator('#rotation-timeline > .rot-row')).toHaveCount(3);
-    const positions = await page.locator('#rotation-timeline > .rot-row').evaluateAll((rows) =>
-      rows.map((row) => ({
-        top: row.getBoundingClientRect().top,
-        indexes: [...row.querySelectorAll('.rot-skill[data-idx]')].map((skill) => Number(skill.dataset.idx))
-      }))
-    );
+    const positions = await page
+      .locator('#rotation-timeline > .rot-row')
+      .evaluateAll((rows) =>
+        rows.map((row) => ({
+          top: row.getBoundingClientRect().top,
+          indexes: [...row.querySelectorAll('.rot-skill[data-idx]')].map((skill) => Number(skill.dataset.idx))
+        }))
+      );
     expect(positions.map(({ indexes }) => indexes)).toEqual([[0, 1, 2, 3], [4, 5], [6]]);
     expect(positions[1].top).toBeGreaterThan(positions[0].top);
     expect(positions[2].top).toBeGreaterThan(positions[1].top);

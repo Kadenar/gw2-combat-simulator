@@ -52,13 +52,7 @@ function installLibraryBuild(
     action,
     selection,
     settingsChanged = false
-  }: {
-    name: string;
-    message: string;
-    action: TemplateLoadAction;
-    selection: string | null;
-    settingsChanged?: boolean;
-  }
+  }: { name: string; message: string; action: TemplateLoadAction; selection: string | null; settingsChanged?: boolean }
 ): void {
   // Apply the selected patch's slot rules before capturing the reset target or selection signature.
   replacement.infusions = normalizeInfusions(replacement.infusions, []);

@@ -9,12 +9,7 @@ interface ProfessionWeaponData {
 export function defineProfessionWeapons(
   weaponHands: Readonly<Record<string, ProfessionWeaponHand>>
 ): ProfessionWeaponData {
-  const frozenWeaponHands = Object.freeze({
-    ...weaponHands
-  });
+  const frozenWeaponHands = Object.freeze({ ...weaponHands });
 
-  return Object.freeze({
-    weapons: Object.freeze(Object.keys(frozenWeaponHands)),
-    weaponHands: frozenWeaponHands
-  });
+  return Object.freeze({ weapons: Object.freeze(Object.keys(frozenWeaponHands)), weaponHands: frozenWeaponHands });
 }

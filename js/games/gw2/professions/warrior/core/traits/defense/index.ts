@@ -16,10 +16,7 @@ import type { WarriorRuntime } from '#gw2/professions/warrior/types.js';
 /** Owns this trait's tuning and selected contributions. */
 export const mercilessHammer = defineTrait({
   id: TRAIT.MERCILESS_HAMMER,
-  balance: {
-    damageMultiplier: 1.25,
-    resourceGain: 7
-  },
+  balance: { damageMultiplier: 1.25, resourceGain: 7 },
   modifierRules: [
     {
       id: 'warrior.merciless-hammer',
@@ -102,9 +99,7 @@ export const cullTheWeak = defineTrait({
 /** Owns this trait's tuning and selected contributions. */
 export const thickSkin = defineTrait({
   id: TRAIT.THICK_SKIN,
-  balance: {
-    effects: [{ name: BOON.PROTECTION, type: 'boon', boon: BOON.PROTECTION, stacks: 1, duration: 3 }]
-  },
+  balance: { effects: [{ name: BOON.PROTECTION, type: 'boon', boon: BOON.PROTECTION, stacks: 1, duration: 3 }] },
   triggers: [
     {
       order: 6,

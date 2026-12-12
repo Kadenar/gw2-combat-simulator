@@ -88,12 +88,7 @@ test('environment damage advances health while only player strikes and condition
     environmentConditionBreakdown: [{ damageTicks: [{ at: 2, damage: 100 }] }]
   };
   assert.deepEqual(phases(targetHealthBandDps(result, 1000)), { ...empty, '100-80': 50, '80-60': 100 });
-  assert.deepEqual(cumulative(targetHealthBandDps(result, 1000)), {
-    ...empty,
-    '100-80': 50,
-    '80-60': 75,
-    '20-0': 75
-  });
+  assert.deepEqual(cumulative(targetHealthBandDps(result, 1000)), { ...empty, '100-80': 50, '80-60': 75, '20-0': 75 });
 });
 
 test('unreached, skipped-start, and zero-duration bands remain unavailable', () => {

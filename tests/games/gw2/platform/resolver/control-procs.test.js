@@ -86,11 +86,7 @@ for (const [skill, startAttunement, controlKind] of [
           },
           wait
         ],
-        {
-          primaryWeapon: WEAPON.STAFF,
-          startAttunement,
-          target: { ...config.target, defiant, moving: true }
-        }
+        { primaryWeapon: WEAPON.STAFF, startAttunement, target: { ...config.target, defiant, moving: true } }
       );
       assert.deepEqual(result.warnings, []);
       assert.equal(clawProcs(result).length, offTarget ? 0 : 1);
@@ -134,12 +130,7 @@ test('Enervating Earth requires and consumes an air bullet for its daze', () => 
   for (const loaded of [true, false]) {
     const result = runElementalist(
       ['Enervating Earth', wait],
-      {
-        specialization: 'Weaver',
-        primaryWeapon: WEAPON.PISTOL,
-        startAttunement: 'Air',
-        secondaryAttunement: 'Earth'
-      },
+      { specialization: 'Weaver', primaryWeapon: WEAPON.PISTOL, startAttunement: 'Air', secondaryAttunement: 'Earth' },
       {
         initialize(runtime) {
           runtime.profession.core.pistolBullets.Air = loaded;

@@ -62,14 +62,7 @@ test('proc duration inference uses base stats with per-weapon-set overrides', ()
     [6600]
   );
   assert.deepEqual(
-    expectedConditionDurationsMs(
-      6,
-      'Bleeding',
-      {
-        ...config
-      },
-      [{ expertise: 0 }, { expertise: 300 }]
-    ),
+    expectedConditionDurationsMs(6, 'Bleeding', { ...config }, [{ expertise: 0 }, { expertise: 300 }]),
     [6000, 7200]
   );
 });
@@ -105,15 +98,7 @@ function event(overrides = {}) {
 }
 
 function condition(time, skillId, duration, overrides = {}) {
-  return event({
-    time,
-    value: duration,
-    skillId,
-    buff: 1,
-    result: 0,
-    stateChange: 69,
-    ...overrides
-  });
+  return event({ time, value: duration, skillId, buff: 1, result: 0, stateChange: 69, ...overrides });
 }
 
 function fixture(
@@ -143,11 +128,7 @@ function fixture(
 function catalog(profiles, additionalSkills = []) {
   const skills = [
     ...additionalSkills,
-    {
-      id: EXPLOSION_SKILL_ID,
-      name: 'Test Explosion',
-      effects: [{ type: 'strike', damageKind: 'explosion' }]
-    },
+    { id: EXPLOSION_SKILL_ID, name: 'Test Explosion', effects: [{ type: 'strike', damageKind: 'explosion' }] },
     { id: STRIKE_SKILL_ID, name: 'Test Strike', effects: [{ type: 'strike' }] }
   ];
   return {
@@ -302,10 +283,7 @@ test('counts raw EVTC names for explosions whose catalog effects receive their f
     ),
     PLAYER,
     catalog([shrapnelProfile]),
-    {
-      selectedTraitIds: [ENGINEER_TRAIT.SHRAPNEL],
-      attributeInputs: baseAttributeInputs({ expertise: 0 })
-    }
+    { selectedTraitIds: [ENGINEER_TRAIT.SHRAPNEL], attributeInputs: baseAttributeInputs({ expertise: 0 }) }
   );
 
   assert.equal(result?.explosionHits, 1);
@@ -341,12 +319,7 @@ test('matches profile-owned Serrated Steel duration against critical hits', () =
       condition(1_300, 736, 10_640)
     ]),
     PLAYER,
-    catalog([
-      {
-        ...serratedSteelProfile,
-        effects: [{ type: 'condition', condition: 'Bleeding', duration: 4 }]
-      }
-    ]),
+    catalog([{ ...serratedSteelProfile, effects: [{ type: 'condition', condition: 'Bleeding', duration: 4 }] }]),
     {
       selectedTraitIds: [ENGINEER_TRAIT.SERRATED_STEEL],
       attributeInputs: baseAttributeInputs({ expertise: 0 }),
@@ -534,20 +507,8 @@ test('matches Sharpened Edges with separate player and equipped-pet expertise', 
     expectedApplications: 1.32,
     playerMatchedDurationsMs: [4_500],
     pets: [
-      {
-        address: TIGER,
-        name: 'Tiger',
-        criticalHits: 1,
-        matchedApplications: 1,
-        matchedDurationMs: 3_300
-      },
-      {
-        address: SPIDER,
-        name: 'Forest Spider',
-        criticalHits: 1,
-        matchedApplications: 1,
-        matchedDurationMs: 3_750
-      }
+      { address: TIGER, name: 'Tiger', criticalHits: 1, matchedApplications: 1, matchedDurationMs: 3_300 },
+      { address: SPIDER, name: 'Forest Spider', criticalHits: 1, matchedApplications: 1, matchedDurationMs: 3_750 }
     ]
   });
 });

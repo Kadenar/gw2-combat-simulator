@@ -57,9 +57,7 @@ type AssembledSkillField =
 
 /** Keyed owner entries carry presentation and behavior, without authoring fields supplied by assembly. */
 export type SkillDefinition<TSkill extends Skill = Skill> = Partial<TSkill> &
-  Required<Pick<TSkill, 'name' | 'icon'>> & {
-    readonly [TField in AssembledSkillField]?: never;
-  };
+  Required<Pick<TSkill, 'name' | 'icon'>> & { readonly [TField in AssembledSkillField]?: never };
 
 type SkillInterruptMode = 'commit' | 'per-packet';
 

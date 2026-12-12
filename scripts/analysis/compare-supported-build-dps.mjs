@@ -34,21 +34,12 @@ export function findDpsMismatches(metrics, maximumAbsoluteDpsError = null) {
 
     if (isWithinTolerance) return [];
 
-    return [
-      {
-        ...metric,
-        difference,
-        relativeDifference
-      }
-    ];
+    return [{ ...metric, difference, relativeDifference }];
   });
 }
 
 function formatDps(value) {
-  return value.toLocaleString('en-US', {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2
-  });
+  return value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
 function formatSignedDps(value) {
@@ -303,10 +294,7 @@ export async function updateManifestBenchmarks(
             throw new Error(metric.id + ' has no matching preview result.');
 
           // Persist only preview measurements; pending reworks are declared by the active patch.
-          const nextPreview = {
-            patchId: preview.id,
-            ...benchmarkDamage(previewMetric, true)
-          };
+          const nextPreview = { patchId: preview.id, ...benchmarkDamage(previewMetric, true) };
 
           if (JSON.stringify(preset.patchPreview) !== JSON.stringify(nextPreview)) previewUpdatedEntries += 1;
 

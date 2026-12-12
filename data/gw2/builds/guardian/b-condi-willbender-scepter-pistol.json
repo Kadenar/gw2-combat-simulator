@@ -29,40 +29,16 @@
   "utility": "Toxic Tuning Crystal",
   "jadeBotCore": true,
   "infusions": [
-    {
-      "stat": "Power",
-      "count": 0
-    },
-    {
-      "stat": "Precision",
-      "count": 0
-    },
-    {
-      "stat": "Condition Damage",
-      "count": 18
-    }
+    { "stat": "Power", "count": 0 },
+    { "stat": "Precision", "count": 0 },
+    { "stat": "Condition Damage", "count": 18 }
   ],
   "specializations": [
-    {
-      "name": "Radiance",
-      "traits": "2-2-1"
-    },
-    {
-      "name": "Virtues",
-      "traits": "3-1-1"
-    },
-    {
-      "name": "Willbender",
-      "traits": "1-1-2"
-    }
+    { "name": "Radiance", "traits": "2-2-1" },
+    { "name": "Virtues", "traits": "3-1-1" },
+    { "name": "Willbender", "traits": "1-1-2" }
   ],
-  "selectedSkillIds": {
-    "Heal": 21664,
-    "Utility1": 9187,
-    "Utility2": 62565,
-    "Utility3": 9151,
-    "Elite": 62561
-  },
+  "selectedSkillIds": { "Heal": 21664, "Utility1": 9187, "Utility2": 62565, "Utility3": 9151, "Elite": 62561 },
   "assumptions": {
     "simulationMode": "deterministic",
     "might": 25,

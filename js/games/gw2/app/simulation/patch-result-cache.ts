@@ -16,10 +16,7 @@ export interface PatchResultIdentity {
 export class PatchResultCache<T extends BaselineSimulationResult> {
   private readonly visited = new WeakMap<
     object,
-    {
-      environment: string;
-      results: Map<string, { result: T; values: string; build: string }>;
-    }
+    { environment: string; results: Map<string, { result: T; values: string; build: string }> }
   >();
 
   invalidate(build: object): void {

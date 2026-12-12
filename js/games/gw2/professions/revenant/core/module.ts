@@ -46,10 +46,7 @@ export const revenantCoreModule = defineNativeModule({
     // Shared bundles retain Core ownership for catalog and runtime consumers.
     skills: [...REVENANT_CORE_SKILLS, ...createFieryGreatswordSkills('revenant')]
   }),
-  state: {
-    create: createRevenantCoreState,
-    project: projectRevenantPlanningState
-  },
+  state: { create: createRevenantCoreState, project: projectRevenantPlanningState },
   traitDefinitions,
   hooks: revenantCoreHooks,
   presentation: revenantCoreUi

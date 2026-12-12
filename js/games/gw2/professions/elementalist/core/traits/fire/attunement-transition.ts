@@ -37,13 +37,7 @@ export function emitSunspot(
   const sunspotAura = requireEffect(sunspotProfile, 'aura', 'Sunspot Aura');
 
   if (sunspotAura) {
-    applyAura(context, {
-      at,
-      aura: sunspotAura.aura,
-      duration: sunspotAura.duration,
-      skillName: 'Sunspot',
-      sourceId
-    });
+    applyAura(context, { at, aura: sunspotAura.aura, duration: sunspotAura.duration, skillName: 'Sunspot', sourceId });
   }
 
   const sunspotStrike = requireEffect(sunspotProfile, 'strike', 'Sunspot');
@@ -88,14 +82,7 @@ export function emitSunspot(
 
   if (sunspotAura || sunspotStrike || burningEmitted)
     context.effects.emit(
-      elementalistAnnouncement({
-        at,
-        name: 'Sunspot',
-        procType: 'trait',
-        sourceId,
-        sourceSkill,
-        icon: SUNSPOT_ICON
-      })
+      elementalistAnnouncement({ at, name: 'Sunspot', procType: 'trait', sourceId, sourceSkill, icon: SUNSPOT_ICON })
     );
 }
 

@@ -30,8 +30,5 @@ export function createWarriorCoreState(): WarriorCoreState {
 /** Select public fields without mutating their owner; the planning observer detaches the result. */
 export function projectWarriorCorePlanningState(input: Gw2PlanningStateInput) {
   const state = (input.profession as { core: ReturnType<typeof createWarriorCoreState> }).core;
-  return {
-    [STATE.ADRENALINE]: state.adrenaline,
-    [STATE.ENDURANCE]: state.endurance
-  };
+  return { [STATE.ADRENALINE]: state.adrenaline, [STATE.ENDURANCE]: state.endurance };
 }

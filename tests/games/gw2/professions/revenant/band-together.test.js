@@ -39,10 +39,7 @@ function fixture(traits = []) {
   });
   const acceptBuff = (event) => {
     if (event.type === 'buff')
-      grantTestEffect(runtime.liveEffects, {
-        ...event,
-        resolvedAudience: gw2BuffApplicationRecipients(config, event)
-      });
+      grantTestEffect(runtime.liveEffects, { ...event, resolvedAudience: gw2BuffApplicationRecipients(config, event) });
 
     return event;
   };

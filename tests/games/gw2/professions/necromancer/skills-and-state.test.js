@@ -31,13 +31,7 @@ const baseConfig = Object.freeze({
     expertise: 0,
     vitality: 1000
   }),
-  target: {
-    armor: 2597,
-    conditions: {
-      Chilled: true,
-      Vulnerability: 25
-    }
-  }
+  target: { armor: 2597, conditions: { Chilled: true, Vulnerability: 25 } }
 });
 
 const simulate = createObservedProfessionSimulator(necromancerProfession, baseConfig);
@@ -48,12 +42,7 @@ test('Rending Claws reduces other axe recharges per hit below half target health
     const result = simulate(
       'Core',
       ['Wail of Doom', 'Ghastly Claws', 'Unholy Feast', { name: 'Rending Claws', offTarget }],
-      {
-        primaryWeapon: 'Axe',
-        secondaryWeapon: 'Warhorn',
-        selectedTraitIds: [],
-        target: { fixedHealthFraction }
-      }
+      { primaryWeapon: 'Axe', secondaryWeapon: 'Warhorn', selectedTraitIds: [], target: { fixedHealthFraction } }
     );
     assert.deepEqual(result.warnings, []);
     return observedRuntime(result).cooldownController;
@@ -300,9 +289,7 @@ test('Reaper Shroud enforces its chain and four-percent drain', () => {
     ],
     { initialResource: 100 }
   );
-  const skipped = simulate('Reaper', ["Reaper's Shroud", 'Life Reap'], {
-    initialResource: 100
-  });
+  const skipped = simulate('Reaper', ["Reaper's Shroud", 'Life Reap'], { initialResource: 100 });
 
   assert.deepEqual(result.warnings, []);
   assert.ok(lifeForcePercent(result.planningState.profession[STATE.LIFE_FORCE]) < 93);
@@ -403,20 +390,13 @@ test('Reaper greatsword chain is ordered and Chilling Scythe recharges Gravedigg
         alternateWeapons: ['Axe', 'Focus'],
         specializations: [{ name: 'Reaper', traits: '1-1-1' }]
       },
-      weaponData: {
-        Greatsword: { wielding: '2h' },
-        Axe: { wielding: '1h' },
-        Focus: { wielding: '1h' }
-      }
+      weaponData: { Greatsword: { wielding: '2h' }, Axe: { wielding: '1h' }, Focus: { wielding: '1h' } }
     })
   );
   const result = simulate(
     'Reaper',
     ['Gravedigger', 'Dusk Strike', 'Fading Twilight', 'Chilling Scythe', 'Gravedigger'],
-    {
-      primaryWeapon: 'Greatsword',
-      target: { conditions: {} }
-    }
+    { primaryWeapon: 'Greatsword', target: { conditions: {} } }
   );
 
   assert.deepEqual(
@@ -438,11 +418,7 @@ test('Reaper greatsword chain is ordered and Chilling Scythe recharges Gravedigg
 });
 
 test("delayed interrupted weapon damage preserves Reaper's chain while shroud entry resets it", () => {
-  const config = {
-    initialResource: 100,
-    primaryWeapon: 'Greatsword',
-    target: { conditions: {} }
-  };
+  const config = { initialResource: 100, primaryWeapon: 'Greatsword', target: { conditions: {} } };
   const interrupted = simulate(
     'Reaper',
     ['Dusk Strike', { name: 'Grasping Darkness', interruptMs: 120 }, 'Fading Twilight'],
@@ -496,11 +472,7 @@ test('non-chain skills reset greatsword and spear autoattacks', () => {
 });
 
 test('sword autoattack advances through Deathly Enervation before returning to Enervation Blade', () => {
-  const config = {
-    primaryWeapon: 'Sword',
-    secondaryWeapon: 'Sword',
-    target: { conditions: {} }
-  };
+  const config = { primaryWeapon: 'Sword', secondaryWeapon: 'Sword', target: { conditions: {} } };
   const afterBlade = simulate('Core', ['Enervation Blade'], config);
   const afterEcho = simulate('Core', ['Enervation Blade', 'Enervation Echo'], config);
   const completed = simulate(
@@ -584,10 +556,7 @@ test('Gravedigger fully recharges when it hits below 50% target health', () => {
   });
   const result = simulate('Reaper', ['Dusk Strike', 'Gravedigger', 'Gravedigger'], {
     primaryWeapon: 'Greatsword',
-    target: {
-      health: setup.totalDamage * 1.5,
-      conditions: {}
-    }
+    target: { health: setup.totalDamage * 1.5, conditions: {} }
   });
   const gravediggers = result.steps.filter((step) => step.skillName === 'Gravedigger');
 
@@ -649,9 +618,7 @@ test('Scourge barrier, shroud, and greater-shade traits trigger precisely', () =
   const greaterShade = simulate(
     'Scourge',
     ['Manifest Sand Shade', 'Manifest Sand Shade', { type: 'wait', durationMs: 8100 }],
-    {
-      selectedTraitIds: [TRAIT.SAND_SAVANT]
-    }
+    { selectedTraitIds: [TRAIT.SAND_SAVANT] }
   );
   const sandstorm = simulate('Scourge', ['Sandstorm Shroud', { type: 'wait', durationMs: 4100 }], {
     initialResource: 100,
@@ -693,10 +660,7 @@ test('Scourge barrier, shroud, and greater-shade traits trigger precisely', () =
 
 test('Sand Sage extends boons only while a Scourge shade is active', () => {
   const run = (selectedTraitIds) =>
-    simulate('Scourge', ['Manifest Sand Shade', 'Blood Is Power'], {
-      selectedSkillIds: [10544],
-      selectedTraitIds
-    });
+    simulate('Scourge', ['Manifest Sand Shade', 'Blood Is Power'], { selectedSkillIds: [10544], selectedTraitIds });
   const mightDuration = (result) =>
     result.events.find((event) => event.type === 'buff' && event.kind === 'might')?.duration;
 
@@ -705,15 +669,9 @@ test('Sand Sage extends boons only while a Scourge shade is active', () => {
 });
 
 test('Lingering Curse increases scepter base duration beyond the stat cap', () => {
-  const config = {
-    primaryWeapon: 'Scepter',
-    attributeInputs: baseAttributeInputs({ expertise: 1500 })
-  };
+  const config = { primaryWeapon: 'Scepter', attributeInputs: baseAttributeInputs({ expertise: 1500 }) };
   const base = simulate('Core', ['Blood Curse'], config);
-  const lingering = simulate('Core', ['Blood Curse'], {
-    ...config,
-    selectedTraitIds: [TRAIT.LINGERING_CURSE]
-  });
+  const lingering = simulate('Core', ['Blood Curse'], { ...config, selectedTraitIds: [TRAIT.LINGERING_CURSE] });
   const bleedingDuration = (result) =>
     result.resolvedEvents.find(
       (event) => event.type === 'condition' && event.skillId === ID.BLOOD_CURSE && event.condition === 'Bleeding'
@@ -732,10 +690,7 @@ test('Harbinger Shroud generates and consumes expiring blight', () => {
   const consumed = simulate(
     'Harbinger',
     ['Harbinger Shroud', 'Devouring Cut', 'Exit Harbinger Shroud', { type: 'wait', durationMs: 1000 }],
-    {
-      initialResource: 100,
-      initialBlight: 5
-    }
+    { initialResource: 100, initialBlight: 5 }
   );
   const expired = simulate('Harbinger', [{ type: 'wait', durationMs: 25_100 }], { initialBlight: 10 });
   const lateExit = simulate(
@@ -758,10 +713,7 @@ test('Harbinger Shroud generates and consumes expiring blight', () => {
 });
 
 test('shroud strikes use their fixed or equipped weapon strengths', () => {
-  const core = simulate('Core', ['Death Shroud', 'Life Blast'], {
-    initialResource: 100,
-    primaryWeapon: 'Pistol'
-  });
+  const core = simulate('Core', ['Death Shroud', 'Life Blast'], { initialResource: 100, primaryWeapon: 'Pistol' });
   const reaper = simulate('Reaper', ["Reaper's Shroud", 'Life Rend'], {
     initialResource: 100,
     primaryWeapon: 'Pistol'
@@ -770,10 +722,7 @@ test('shroud strikes use their fixed or equipped weapon strengths', () => {
     initialResource: 100,
     primaryWeapon: 'Pistol'
   });
-  const scourge = simulate('Scourge', ['Manifest Sand Shade'], {
-    initialResource: 100,
-    primaryWeapon: 'Pistol'
-  });
+  const scourge = simulate('Scourge', ['Manifest Sand Shade'], { initialResource: 100, primaryWeapon: 'Pistol' });
   const ritualist = simulate(
     'Ritualist',
     [
@@ -786,12 +735,7 @@ test('shroud strikes use their fixed or equipped weapon strengths', () => {
       'Summon Spirits',
       { type: 'wait', durationMs: 3000 }
     ],
-    {
-      initialResource: 100,
-      primaryWeapon: 'Pistol',
-      weaponSet2Primary: 'Scepter',
-      startingWeaponSet: 2
-    }
+    { initialResource: 100, primaryWeapon: 'Pistol', weaponSet2Primary: 'Scepter', startingWeaponSet: 2 }
   );
   const damage = (result, name) =>
     result.resolvedEvents.find((event) => event.type === 'damage' && event.name === name);
@@ -833,11 +777,7 @@ test('Wicked Corruption observes Blight spending and elixir impact grants', () =
       selectedSkillIds: [62530],
       selectedTraitIds,
       attributeInputs: baseAttributeInputs({ precision: 4000 }),
-      target: {
-        ...baseConfig.target,
-        health: 1_000_000_000,
-        conditions: { Vulnerability: 25 }
-      }
+      target: { ...baseConfig.target, health: 1_000_000_000, conditions: { Vulnerability: 25 } }
     });
 
   for (const [skill, skillId] of [
@@ -874,18 +814,12 @@ test('Spear skills generate, refresh, consume, and damage with Soul Shards', () 
   const utility = simulate('Harbinger', ['Extirpate', 'Addle', 'Perforate'], {
     initialResource: 0,
     primaryWeapon: 'Spear',
-    target: {
-      ...baseConfig.target,
-      health: 1_000_000_000
-    }
+    target: { ...baseConfig.target, health: 1_000_000_000 }
   });
   const belowHalf = simulate('Harbinger', ['Extirpate', 'Addle', 'Perforate'], {
     initialResource: 0,
     primaryWeapon: 'Spear',
-    target: {
-      ...baseConfig.target,
-      health: 20_000
-    }
+    target: { ...baseConfig.target, health: 20_000 }
   });
   const expired = simulate('Harbinger', ['Dark Slash', 'Deadly Slice', { type: 'wait', durationMs: 10_100 }], {
     primaryWeapon: 'Spear'
@@ -1069,10 +1003,7 @@ test('Perforate consumes one shard per strike after concurrent Distress', () => 
   const result = simulate(
     'Harbinger',
     ['Isolate', 'Perforate', { type: 'cast', skillId: ID.DISTRESS, concurrentOffsetMs: 80 }],
-    {
-      initialResource: 0,
-      primaryWeapon: 'Spear'
-    }
+    { initialResource: 0, primaryWeapon: 'Spear' }
   );
   const perforate = result.steps.find((step) => step.skillId === ID.PERFORATE);
   const distress = result.steps.find((step) => step.skillId === ID.DISTRESS);
@@ -1084,18 +1015,11 @@ test('Perforate consumes one shard per strike after concurrent Distress', () => 
 });
 
 test('Addle grants four shards to defiant foes and checks activation shards', () => {
-  const normal = simulate('Harbinger', ['Addle'], {
-    initialResource: 0,
-    primaryWeapon: 'Spear'
-  });
+  const normal = simulate('Harbinger', ['Addle'], { initialResource: 0, primaryWeapon: 'Spear' });
   const defiant = simulate('Harbinger', ['Addle'], {
     initialResource: 0,
     primaryWeapon: 'Spear',
-    target: {
-      ...baseConfig.target,
-      defiant: true,
-      activatingSkills: false
-    }
+    target: { ...baseConfig.target, defiant: true, activatingSkills: false }
   });
   const threshold = simulate('Harbinger', ['Dark Slash', 'Deadly Slice', 'Extirpate', 'Addle'], {
     initialResource: 0,

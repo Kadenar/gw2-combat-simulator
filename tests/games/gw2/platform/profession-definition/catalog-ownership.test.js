@@ -13,19 +13,9 @@ import { criticalProcHandler } from '#gw2/platform/profession-definition/critica
 import { defineNativeModule, defineNativeProfession } from '#gw2/platform/profession-definition/profession.js';
 import { composeSkillDefinitions, materializeSkillDefinitions } from '#gw2/platform/skills/compose-definitions.js';
 
-const replaceHandler = Object.freeze({
-  mode: 'replace',
-  beforeEffects: () => undefined
-});
+const replaceHandler = Object.freeze({ mode: 'replace', beforeEffects: () => undefined });
 const skill = (id, name, extra = {}) =>
-  Object.freeze({
-    id,
-    name,
-    icon: 'fixture.png',
-    castTimeMs: 0,
-    effects: [],
-    ...extra
-  });
+  Object.freeze({ id, name, icon: 'fixture.png', castTimeMs: 0, effects: [], ...extra });
 const coreModule = () =>
   defineNativeModule({
     id: 'Core',
@@ -43,12 +33,7 @@ const eliteModule = () =>
   defineNativeModule({
     id: 'Elite',
     data: {
-      skills: [
-        skill(2, 'Elite Skill'),
-        skill(3, 'Elite Mechanic Weapon', {
-          type: 'Weapon'
-        })
-      ],
+      skills: [skill(2, 'Elite Skill'), skill(3, 'Elite Mechanic Weapon', { type: 'Weapon' })],
       traits: [{ id: 11, name: 'Elite Trait', specialization: 'Elite' }],
       traitLines: [{ id: 21, name: 'Elite', elite: true }]
     },
@@ -69,12 +54,7 @@ test('native module data rejects missing owner presentation', () => {
 });
 
 test('native module data materializes only complete owner declarations', () => {
-  const declaration = Object.freeze({
-    name: 'Authored',
-    icon: 'fixture.png',
-    cooldown: 0,
-    effects: []
-  });
+  const declaration = Object.freeze({ name: 'Authored', icon: 'fixture.png', cooldown: 0, effects: [] });
   const data = createNativeModuleData({
     id: 'Core',
     skills: [...materializeSkillDefinitions({ 1: declaration }), skill(5, 'Explicit action')]
@@ -91,10 +71,7 @@ test('native module data materializes only complete owner declarations', () => {
 test('assembly rejects authored specialization labels on every contribution path', () => {
   for (const id of ['Core', 'Elite']) {
     for (const type of ['Weapon', 'Action']) {
-      const data = createNativeModuleData({
-        id,
-        skills: [skill(7, 'Mislabeled', { type, specialization: 'Elite' })]
-      });
+      const data = createNativeModuleData({ id, skills: [skill(7, 'Mislabeled', { type, specialization: 'Elite' })] });
       const module = defineNativeModule({ id, data, state: { create: () => ({}) } });
       assert.throws(
         () => assembleNativeApplicationCatalog(id === 'Core' ? [module] : [coreModule(), module]),
@@ -188,11 +165,7 @@ test('module-first assembly derives application and active runtime catalogs', ()
       fragment.skills.map((skill) => [skill.id, owner])
     )
   );
-  const family = defineNativeProfession({
-    id: 'fixture',
-    name: 'Fixture',
-    modules
-  });
+  const family = defineNativeProfession({ id: 'fixture', name: 'Fixture', modules });
 
   assert.equal(family.catalog, catalog);
   assert.deepEqual(catalog.skills.map(({ id }) => id).sort(), [1, 2, 3]);
@@ -221,10 +194,7 @@ test('runtime chain fragments detach authored arrays and preserve canonical IDs'
   const chain = [1, 2];
   const module = defineNativeModule({
     id: 'Core',
-    data: {
-      skills: [skill(1, 'First'), skill(2, 'Second')],
-      autoattackChains: [chain]
-    },
+    data: { skills: [skill(1, 'First'), skill(2, 'Second')], autoattackChains: [chain] },
     state: { create: () => ({}) }
   });
   const assembly = getNativeCatalogAssembly([module]);
@@ -298,10 +268,7 @@ test('resolved critical-hit helper shares sampled outcomes and strict ICDs acros
     id: 'fixture.critical',
     chanceOnCriticalHit: 0.5,
     when: (_context, event) => event.sourceId === 7,
-    internalCooldown: {
-      duration: 1,
-      key: 'fixture.cooldown'
-    },
+    internalCooldown: { duration: 1, key: 'fixture.cooldown' },
     handler: (_context, event, _details, application) => {
       // Claim the cooldown before emitting effects that could reenter this handler.
       assert.equal(context.procs.deadline('fixture.cooldown'), gw2Time(event.at + 1));
@@ -320,37 +287,17 @@ test('resolved critical-hit helper shares sampled outcomes and strict ICDs acros
   assert.equal(state.rolls, 2);
 
   context.random.mode = 'stochastic';
-  reaction(
-    context,
-    { ...event, at: 3 },
-    {
-      hitContext: { critical: { chance: 0.5, didCrit: false } }
-    }
-  );
-  reaction(
-    context,
-    { ...event, at: 3 },
-    {
-      hitContext: { critical: { chance: 0.5, didCrit: true } }
-    }
-  );
+  reaction(context, { ...event, at: 3 }, { hitContext: { critical: { chance: 0.5, didCrit: false } } });
+  reaction(context, { ...event, at: 3 }, { hitContext: { critical: { chance: 0.5, didCrit: true } } });
   assert.equal(state.procs, 3);
   assert.equal(state.rolls, 3);
 
   reaction(
     context,
     { ...event, at: 3, actorType: 'summon' },
-    {
-      hitContext: { critical: { chance: 1, didCrit: true } }
-    }
+    { hitContext: { critical: { chance: 1, didCrit: true } } }
   );
-  reaction(
-    context,
-    { ...event, at: 3, sourceId: 8 },
-    {
-      hitContext: { critical: { chance: 1, didCrit: true } }
-    }
-  );
+  reaction(context, { ...event, at: 3, sourceId: 8 }, { hitContext: { critical: { chance: 1, didCrit: true } } });
   assert.equal(state.procs, 3);
 });
 

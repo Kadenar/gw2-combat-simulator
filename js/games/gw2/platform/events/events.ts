@@ -227,10 +227,7 @@ type CustomSimulationEventType = `${string}.${string}`;
 
 export interface SimulationEventBase<TType extends string = string> {
   /** Runtime-owned emission identity and weight, shared by sibling effects and split condition stacks. */
-  readonly procActivation?: {
-    readonly id: string;
-    readonly count: number;
-  };
+  readonly procActivation?: { readonly id: string; readonly count: number };
   /** Reporting lineage groups a finite yield without changing combat activation ownership. */
   readonly boonGeneration?: {
     readonly activationId: string;
@@ -306,21 +303,10 @@ export type MutablePacket<T> = { -readonly [Key in keyof T]: T[Key] };
 export type DamageEvent = SimulationEventBase<'damage'> &
   StrikePayloadFields &
   (
-    | {
-        readonly coefficient: number;
-      }
-    | {
-        readonly coefficient?: number;
-        readonly flatDamage: number;
-      }
-    | {
-        readonly coefficient?: number;
-        readonly flatStrikeBase: number;
-      }
-    | {
-        readonly coefficient?: number;
-        readonly flatStrikePowerCoeff: number;
-      }
+    | { readonly coefficient: number }
+    | { readonly coefficient?: number; readonly flatDamage: number }
+    | { readonly coefficient?: number; readonly flatStrikeBase: number }
+    | { readonly coefficient?: number; readonly flatStrikePowerCoeff: number }
   ) & {
     readonly hits?: number;
     readonly canTriggerCriticalSigils?: boolean;

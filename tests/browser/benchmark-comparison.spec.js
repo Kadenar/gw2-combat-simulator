@@ -109,12 +109,14 @@ test('same-profession comparisons retain distinct colors and line patterns while
   await page.locator('[data-bc-run]').click();
   await expect(page.locator('[data-bc-run]')).toHaveText('Run again', { timeout: 90_000 });
   const styles = () =>
-    page.locator('[data-bc-legend] button').evaluateAll((buttons) =>
-      buttons.map((button) => ({
-        color: button.style.getPropertyValue('--bc-color'),
-        dash: button.querySelector('path').getAttribute('stroke-dasharray')
-      }))
-    );
+    page
+      .locator('[data-bc-legend] button')
+      .evaluateAll((buttons) =>
+        buttons.map((button) => ({
+          color: button.style.getPropertyValue('--bc-color'),
+          dash: button.querySelector('path').getAttribute('stroke-dasharray')
+        }))
+      );
   const initial = await styles();
   expect(new Set(initial.map(({ color }) => color)).size).toBe(3);
   expect(new Set(initial.map(({ dash }) => dash)).size).toBe(3);

@@ -88,9 +88,7 @@ test('Fulgor action patches reach procedural damage without changing ordinary at
   const profession = preview({
     [ID.FULGOR]: {
       sideEffects: {
-        debuff: {
-          effects: [{ type: 'strike', name: 'Fulgor', flatStrikeBase: 321, flatStrikePowerCoeff: 0.2 }]
-        }
+        debuff: { effects: [{ type: 'strike', name: 'Fulgor', flatStrikeBase: 321, flatStrikePowerCoeff: 0.2 }] }
       }
     }
   });
@@ -425,9 +423,7 @@ test('Plasma patches preserve conditional Air-bullet recharge independently of F
   const profession = preview({
     [id]: {
       fields: { airBulletRechargeMultiplier: 0.25 },
-      sideEffects: {
-        'plasma-fire': { removeEffects: [{ type: 'condition', name: 'Fire' }] }
-      }
+      sideEffects: { 'plasma-fire': { removeEffects: [{ type: 'condition', name: 'Fire' }] } }
     }
   });
   for (const flowState of [false, true])

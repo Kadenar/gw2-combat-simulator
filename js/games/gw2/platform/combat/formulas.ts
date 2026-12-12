@@ -43,19 +43,9 @@ export function criticalDamageMultiplier(ferocity: number): number {
 export const CONDITION_FORMULAS = Object.freeze({
   Bleeding: Object.freeze({ base: 22, scaling: 0.06 }),
   Burning: Object.freeze({ base: 131, scaling: 0.155 }),
-  Confusion: Object.freeze({
-    base: 18.25,
-    scaling: 0.05,
-    activationBase: 16.24,
-    activationScaling: 0.0325
-  }),
+  Confusion: Object.freeze({ base: 18.25, scaling: 0.05, activationBase: 16.24, activationScaling: 0.0325 }),
   Poisoned: Object.freeze({ base: 33.5, scaling: 0.06 }),
-  Torment: Object.freeze({
-    base: 22,
-    scaling: 0.06,
-    stationaryBase: 31.8,
-    stationaryScaling: 0.09
-  })
+  Torment: Object.freeze({ base: 22, scaling: 0.06, stationaryBase: 31.8, stationaryScaling: 0.09 })
 });
 
 const CONDITION_FORMULA_LOOKUP: Readonly<Record<string, ConditionFormula>> = CONDITION_FORMULAS;

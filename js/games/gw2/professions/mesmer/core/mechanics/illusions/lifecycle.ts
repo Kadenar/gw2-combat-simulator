@@ -38,10 +38,7 @@ export const mesmerIllusionHooks = {
           reason: 'initial',
           created: []
         });
-        runtime.effects.emit({
-          kind: 'packet',
-          event: packet
-        });
+        runtime.effects.emit({ kind: 'packet', event: packet });
       }
 
       return;

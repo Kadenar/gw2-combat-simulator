@@ -45,10 +45,7 @@ test('Adrenal Implant owns its patchable bonus alongside shared base endurance r
   for (const bonus of [0, 0.5]) {
     const result = runEngineer(
       [{ type: 'wait', durationMs: 4000 }],
-      {
-        selectedTraitIds: [TRAIT.ADRENAL_IMPLANT],
-        boons: { vigor: true }
-      },
+      { selectedTraitIds: [TRAIT.ADRENAL_IMPLANT], boons: { vigor: true } },
       {
         extend: (native) => ({
           catalog: withProfile(native.catalog, TRAIT.ADRENAL_IMPLANT, { enduranceRegenerationBonus: bonus })

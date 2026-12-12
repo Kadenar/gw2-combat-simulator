@@ -155,9 +155,7 @@ export const heightenedFocus = defineTrait({
     effects: [{ name: BOON.QUICKNESS, type: 'boon', boon: BOON.QUICKNESS, stacks: 1, duration: 5 }]
   },
   triggers: [{ on: 'damage.resolved', run: triggerHeightenedFocus }],
-  lifetime: {
-    onCastCommit: readyHeightenedFocusBurst
-  }
+  lifetime: { onCastCommit: readyHeightenedFocusBurst }
 });
 
 /** Owns this trait's tuning and selected contributions. */

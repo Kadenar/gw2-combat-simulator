@@ -83,10 +83,7 @@ export function createIllusionRewardController({
         reason,
         created: createdClones.map(({ id, weapon }) => ({ id, weapon }))
       });
-      state.effects.emit({
-        kind: 'packet',
-        event: packet
-      });
+      state.effects.emit({ kind: 'packet', event: packet });
     }
 
     if (cause.kind !== 'initial') {
@@ -130,10 +127,7 @@ export function createIllusionRewardController({
     scheduleResourceTask({ at, count, weapon, reason, cause }, delivery);
   };
 
-  return {
-    gainResources,
-    queueResources
-  };
+  return { gainResources, queueResources };
 }
 
 /** Only actual capped resource gains and committed phantasm summons grant Compounding Power stacks. */

@@ -27,9 +27,7 @@ function run({ grants = [], end = 2, combatStartTime = 0, rate = 2, health = 0, 
       ...native,
       catalog: removed
         ? applyBalanceProfilePatch(native.catalog, {
-            balanceProfiles: {
-              [TRAIT.OVERFLOWING_THIRST]: { removeEffects: [{ type: 'strike', name: 'Strike' }] }
-            }
+            balanceProfiles: { [TRAIT.OVERFLOWING_THIRST]: { removeEffects: [{ type: 'strike', name: 'Strike' }] } }
           })
         : native.catalog,
       initialize(runtime) {

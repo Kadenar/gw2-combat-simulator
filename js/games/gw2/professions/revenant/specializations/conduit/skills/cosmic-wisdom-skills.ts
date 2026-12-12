@@ -16,13 +16,7 @@ export const CONDUIT_COSMIC_WISDOM_SKILL_MECHANICS: Readonly<Record<number, Skil
     energyCost: 0,
     castTimeMs: 0,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 0.8,
-        hits: 1,
-        name: 'Form of the Dervish (Attack)',
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'strike', coefficient: 0.8, hits: 1, name: 'Form of the Dervish (Attack)', actorType: ACTOR.PLAYER }
     ]
   },
   [ID.SHIELDING_HANDS]: {
@@ -67,14 +61,7 @@ export const CONDUIT_COSMIC_WISDOM_SKILL_MECHANICS: Readonly<Record<number, Skil
     // Custom: Activates the Cosmic Wisdom affinity window; see `conduit/hooks.ts`.
     castTimeMs: 0,
     effects: [
-      {
-        name: 'cosmic-wisdom',
-        type: 'buff',
-        kind: 'cosmic-wisdom',
-        duration: 7,
-        stacks: 1,
-        actorType: ACTOR.PLAYER
-      }
+      { name: 'cosmic-wisdom', type: 'buff', kind: 'cosmic-wisdom', duration: 7, stacks: 1, actorType: ACTOR.PLAYER }
     ],
     // Complete pre-form trait rewards before opening the form and publishing its gift.
     sideEffects: [{ on: 'castCommit', do: { type: 'revenant.cosmic-wisdom' } }]

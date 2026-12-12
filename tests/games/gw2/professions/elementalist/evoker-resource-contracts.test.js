@@ -29,9 +29,7 @@ test('Evoker waits for a future charge grant even one microsecond before deliver
   const { runtime, catalog } = run(
     [],
     { initialEvokerCharges: 2 },
-    {
-      [TRAIT.EVOCATION]: { maximumStacks: 3, playerStacks: 1 }
-    }
+    { [TRAIT.EVOCATION]: { maximumStacks: 3, playerStacks: 1 } }
   );
   const pendingAt = runtime.time + 0.000001;
   evokerFamiliarLifecycle.onCastStart(runtime.mechanics, {
@@ -57,9 +55,7 @@ test('Evoker policies seed both clocks from isolated caps and project detached v
     const { result, runtime, catalog } = run(
       [],
       { initialEvokerCharges: 99, initialEvokerEmpowered: 99 },
-      {
-        [TRAIT.EVOCATION]: { maximumStacks, minimumStacks }
-      }
+      { [TRAIT.EVOCATION]: { maximumStacks, minimumStacks } }
     );
     assert.deepEqual(result.warnings, []);
     const state = result.planningState.profession;
@@ -90,11 +86,7 @@ test('Evoker policies seed both clocks from isolated caps and project detached v
 test('Specialized Elements selects the charge policy before locking attunement', () => {
   const { result, runtime } = run(
     [],
-    {
-      evokerElement: 'Earth',
-      startAttunement: 'Fire',
-      selectedTraitIds: [TRAIT.SPECIALIZED_ELEMENTS]
-    },
+    { evokerElement: 'Earth', startAttunement: 'Fire', selectedTraitIds: [TRAIT.SPECIALIZED_ELEMENTS] },
     { [TRAIT.EVOCATION]: { maximumStacks: 7 }, [TRAIT.SPECIALIZED_ELEMENTS]: { maximumStacks: 9.5 } }
   );
   assert.deepEqual(result.warnings, []);
@@ -149,9 +141,7 @@ test('overlapping weapon completion flushes its fractional reward after the fami
   const { result, runtime } = run(
     [ID.SAND_SQUALL, { skillId: ID.CALCIFY, concurrentOffsetMs: 100 }],
     { evokerElement: 'Earth', startAttunement: 'Earth', primaryWeapon: 'Pistol', secondaryWeapon: 'Warhorn' },
-    {
-      [TRAIT.EVOCATION]: { maximumStacks: 7.5, playerStacks: 2.75 }
-    },
+    { [TRAIT.EVOCATION]: { maximumStacks: 7.5, playerStacks: 2.75 } },
     { [ID.CALCIFY]: { castTimeMs: 1000 } }
   );
   assert.deepEqual(result.warnings, []);
@@ -185,10 +175,7 @@ test('Elemental Dynamo grants at attunement and caps the reported pool without a
       initialEvokerCharges: 5,
       selectedTraitIds: [TRAIT.ELEMENTAL_DYNAMO]
     },
-    {
-      [TRAIT.EVOCATION]: { maximumStacks: 5.5 },
-      [TRAIT.ELEMENTAL_DYNAMO]: { resourceGain: 1.25 }
-    }
+    { [TRAIT.EVOCATION]: { maximumStacks: 5.5 }, [TRAIT.ELEMENTAL_DYNAMO]: { resourceGain: 1.25 } }
   );
   assert.deepEqual(result.warnings, []);
   assert.equal(result.planningState.profession[STATE.FAMILIAR_CHARGES].value, 5.5);

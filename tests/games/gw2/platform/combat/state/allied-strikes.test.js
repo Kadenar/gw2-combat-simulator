@@ -9,11 +9,7 @@ import { defineTestProfession } from '#tests/helpers/profession.js';
 
 // A controllable clock isolates grant consumption and cadence from damage formulas and reporting.
 function fixture({ explicit = true, rate = 2 } = {}) {
-  const runtime = {
-    config: { allies: { count: 2, strikesPerSecond: rate } },
-    time: 0,
-    deathTime: null
-  };
+  const runtime = { config: { allies: { count: 2, strikesPerSecond: rate } }, time: 0, deathTime: null };
   const engagement = createCombatEngagement({ authoredMarkers: explicit ? 1 : 0 }, () => runtime.time);
   runtime.engagement = engagement.query;
   const queue = [];

@@ -53,14 +53,7 @@ const cascadingCorruption = defineTrait({
     conditionDamageIncrease: 0.07,
     maximumStacks: 20,
     effects: [
-      {
-        name: 'meltdown',
-        type: 'buff',
-        kind: 'meltdown',
-        stacks: 1,
-        duration: 10,
-        actorType: ACTOR.PLAYER
-      },
+      { name: 'meltdown', type: 'buff', kind: 'meltdown', stacks: 1, duration: 10, actorType: ACTOR.PLAYER },
       {
         name: 'Strike',
         type: 'strike',
@@ -206,9 +199,7 @@ const deathlyHaste = defineTrait({
 /** Owns Corrupted Talent tuning and behavior at its existing execution boundaries. */
 const corruptedTalent = defineTrait({
   id: TRAIT.CORRUPTED_TALENT,
-  balance: {
-    lifeForceGain: 15
-  },
+  balance: { lifeForceGain: 15 },
   triggers: [onTriggerPoint(harbingerShroudEntered, { run: grantCorruptedTalent })]
 });
 
@@ -218,22 +209,8 @@ const implacableFoe = defineTrait({
   balance: {
     attributeConversion: 0.13,
     effects: [
-      {
-        name: BOON.STABILITY,
-        type: 'boon',
-        boon: BOON.STABILITY,
-        stacks: 3,
-        duration: 5,
-        actorType: ACTOR.PLAYER
-      },
-      {
-        name: 'implacable-foe',
-        type: 'buff',
-        kind: 'implacable-foe',
-        stacks: 1,
-        duration: 2,
-        actorType: ACTOR.PLAYER
-      }
+      { name: BOON.STABILITY, type: 'boon', boon: BOON.STABILITY, stacks: 3, duration: 5, actorType: ACTOR.PLAYER },
+      { name: 'implacable-foe', type: 'buff', kind: 'implacable-foe', stacks: 1, duration: 2, actorType: ACTOR.PLAYER }
     ]
   },
   attributes: traitAttributeEffects(TRAIT.IMPLACABLE_FOE, [
@@ -259,14 +236,7 @@ const bolsteringBrew = defineTrait({
   id: TRAIT.BOLSTERING_BREW,
   balance: {
     effects: [
-      {
-        name: BOON.PROTECTION,
-        type: 'boon',
-        boon: BOON.PROTECTION,
-        stacks: 1,
-        duration: 3,
-        actorType: ACTOR.PLAYER
-      }
+      { name: BOON.PROTECTION, type: 'boon', boon: BOON.PROTECTION, stacks: 1, duration: 3, actorType: ACTOR.PLAYER }
     ]
   },
   triggers: [
@@ -280,18 +250,14 @@ const bolsteringBrew = defineTrait({
 /** Owns Alchemic Vigor tuning and behavior at its existing execution boundaries. */
 const alchemicVigor = defineTrait({
   id: TRAIT.ALCHEMIC_VIGOR,
-  balance: {
-    attributeBonuses: { vitality: 240 }
-  },
+  balance: { attributeBonuses: { vitality: 240 } },
   attributes: traitAttributeEffects(TRAIT.ALCHEMIC_VIGOR, [{ kind: 'flat', to: 'Vitality', feedsConversions: 'all' }])
 });
 
 /** Owns Twisted Medicine tuning and behavior at its existing execution boundaries. */
 const twistedMedicine = defineTrait({
   id: TRAIT.TWISTED_MEDICINE,
-  balance: {
-    attributeConversion: 0.13
-  },
+  balance: { attributeConversion: 0.13 },
   attributes: traitAttributeEffects(TRAIT.TWISTED_MEDICINE, [
     {
       kind: 'conversion',
@@ -307,10 +273,7 @@ const twistedMedicine = defineTrait({
 /** Owns Wicked Corruption tuning and behavior at its existing execution boundaries. */
 const wickedCorruption = defineTrait({
   id: TRAIT.WICKED_CORRUPTION,
-  balance: {
-    damageIncreasePerStack: 0.01,
-    criticalDamage: 1.1
-  },
+  balance: { damageIncreasePerStack: 0.01, criticalDamage: 1.1 },
   modifierRules: [
     {
       order: 0,
@@ -335,10 +298,7 @@ const wickedCorruption = defineTrait({
 /** Owns Dark Gunslinger tuning and behavior at its existing execution boundaries. */
 const darkGunslinger = defineTrait({
   id: TRAIT.DARK_GUNSLINGER,
-  balance: {
-    attributeConversion: 0.1,
-    rechargeMultiplier: 0.8
-  },
+  balance: { attributeConversion: 0.1, rechargeMultiplier: 0.8 },
   attributes: traitAttributeEffects(TRAIT.DARK_GUNSLINGER, [
     {
       kind: 'conversion',

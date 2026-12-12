@@ -88,18 +88,10 @@ export function createGw2BuildCodec<TBuild extends Gw2CanonicalBuild>({
 
   validateExtraFieldDescriptors(extraFields);
 
-  const options: Gw2BuildValidationOptions = {
-    professionId,
-    schemaVersion,
-    catalog,
-    slotLoadout
-  };
+  const options: Gw2BuildValidationOptions = { professionId, schemaVersion, catalog, slotLoadout };
 
   function migrateBuild(candidate: unknown): TBuild {
-    const saved = migrateVersionedBuild(candidate, {
-      professionId,
-      schemaVersion
-    });
+    const saved = migrateVersionedBuild(candidate, { professionId, schemaVersion });
     const defaults = createDefaults();
     migrateLegacySelectedSkills(saved, catalog);
     validateSelectedSkillIds(saved.selectedSkillIds, catalog);
@@ -137,16 +129,9 @@ export function createGw2BuildCodec<TBuild extends Gw2CanonicalBuild>({
       // Slot-loadout professions manage their own skill-slot logic; bypass
       // catalog validation and just merge saved values over defaults.
       selectedSkillIds: slotLoadout
-        ? {
-            ...plainObject(defaults.selectedSkillIds),
-            ...plainObject(saved.selectedSkillIds)
-          }
+        ? { ...plainObject(defaults.selectedSkillIds), ...plainObject(saved.selectedSkillIds) }
         : normalizeSelectedSkills(saved, defaults, catalog, specializations),
-      assumptions: {
-        ...defaults.assumptions,
-        ...assumptions,
-        targetConditions: { ...targetConditions }
-      },
+      assumptions: { ...defaults.assumptions, ...assumptions, targetConditions: { ...targetConditions } },
       infusions: normalizeInfusions(saved.infusions, defaults.infusions),
       includeInfusions:
         typeof saved.includeInfusions === 'boolean' ? saved.includeInfusions : defaults.includeInfusions,
@@ -199,13 +184,7 @@ export function createGw2BuildCodec<TBuild extends Gw2CanonicalBuild>({
       );
       const specialization =
         migrated.specializations.find((selection) => eliteNames.has(selection.name))?.name || 'Core';
-      Object.assign(
-        migrated,
-        slotLoadout.normalizeBuild(migrated, {
-          build: migrated,
-          specialization
-        })
-      );
+      Object.assign(migrated, slotLoadout.normalizeBuild(migrated, { build: migrated, specialization }));
     }
 
     return migrated;
@@ -231,11 +210,7 @@ export function createGw2BuildCodec<TBuild extends Gw2CanonicalBuild>({
     return migrated;
   }
 
-  return Object.freeze({
-    migrateBuild,
-    validateBuild,
-    toApplicationBuild
-  });
+  return Object.freeze({ migrateBuild, validateBuild, toApplicationBuild });
 }
 
 /**
@@ -632,13 +607,7 @@ export function normalizeInfusions(value: unknown, fallback: readonly Gw2BuildIn
  */
 function migrateVersionedBuild(
   candidate: unknown,
-  {
-    professionId,
-    schemaVersion
-  }: {
-    readonly professionId: string;
-    readonly schemaVersion: number;
-  }
+  { professionId, schemaVersion }: { readonly professionId: string; readonly schemaVersion: number }
 ): UnvalidatedBuildRecord {
   if (!candidate || typeof candidate !== 'object' || Array.isArray(candidate)) {
     return {};
@@ -818,14 +787,7 @@ function validateCommonBuild(
         .map((specialization) => specialization.name)
     );
     const specialization = specializations.find((selection) => eliteNames.has(selection?.name))?.name || 'Core';
-    errors.push(
-      ...slotLoadout
-        .validateBuild(candidate, {
-          build: candidate,
-          specialization
-        })
-        .map(String)
-    );
+    errors.push(...slotLoadout.validateBuild(candidate, { build: candidate, specialization }).map(String));
   } else if (!isPlainObject(candidate.selectedSkillIds)) {
     errors.push('selectedSkillIds must be an object.');
   } else {

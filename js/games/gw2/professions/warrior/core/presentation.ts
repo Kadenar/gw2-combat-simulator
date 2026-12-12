@@ -210,13 +210,7 @@ function warriorCoreStateSnapshot(
 
 /** Stack displays read the same profile cap as the damage formula. */
 function warriorCoreEffectPresentations(): ProfessionEffectPresentation[] {
-  return [
-    {
-      id: 'warrior-berserkers-power',
-      kind: 'berserkers-power',
-      name: "Berserker's Power"
-    }
-  ];
+  return [{ id: 'warrior-berserkers-power', kind: 'berserkers-power', name: "Berserker's Power" }];
 }
 
 export const warriorCoreUi: WarriorUiSlice = Object.freeze({
@@ -333,10 +327,7 @@ export function warriorBurstPaletteOverride(context: WarriorUiContext, skill: Wa
 
   if (weaponSetBurstIds.includes(Number(skill.id)) && activeBurstSkillId !== Number(skill.id)) {
     const requiredWeaponSet = weaponSetBurstIds.indexOf(Number(skill.id)) + 1;
-    return {
-      available: false,
-      message: `Switch to weapon set ${requiredWeaponSet}`
-    };
+    return { available: false, message: `Switch to weapon set ${requiredWeaponSet}` };
   }
 
   return {};

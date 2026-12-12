@@ -131,11 +131,7 @@ const CORE_VIRTUE_IDS = Object.freeze([
   GUARDIAN_SKILL_IDS.COURAGE
 ]);
 const GUARDIAN_CORE_EFFECT_PRESENTATIONS: readonly ProfessionEffectPresentation[] = Object.freeze([
-  {
-    id: 'guardian-inspiring-virtue',
-    kind: 'guardian-inspiring-virtue',
-    name: 'Inspiring Virtue'
-  }
+  { id: 'guardian-inspiring-virtue', kind: 'guardian-inspiring-virtue', name: 'Inspiring Virtue' }
 ]);
 
 /** Captures this UI's catalog so other profession instances cannot change its projections. */

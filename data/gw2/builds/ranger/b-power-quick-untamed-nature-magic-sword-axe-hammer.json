@@ -30,36 +30,15 @@
   "utility": "Superior Sharpening Stone",
   "jadeBotCore": true,
   "infusions": [
-    {
-      "stat": "Power",
-      "count": 18
-    },
-    {
-      "stat": "Precision",
-      "count": 0
-    }
+    { "stat": "Power", "count": 18 },
+    { "stat": "Precision", "count": 0 }
   ],
   "specializations": [
-    {
-      "name": "Nature Magic",
-      "traits": "1-2-1"
-    },
-    {
-      "name": "Skirmishing",
-      "traits": "1-2-3"
-    },
-    {
-      "name": "Untamed",
-      "traits": "3-3-1"
-    }
+    { "name": "Nature Magic", "traits": "1-2-1" },
+    { "name": "Skirmishing", "traits": "1-2-3" },
+    { "name": "Untamed", "traits": "3-3-1" }
   ],
-  "selectedSkillIds": {
-    "Heal": 31914,
-    "Utility1": 12493,
-    "Utility2": 12633,
-    "Utility3": 12491,
-    "Elite": 63163
-  },
+  "selectedSkillIds": { "Heal": 31914, "Utility1": 12493, "Utility2": 12633, "Utility3": 12491, "Elite": 63163 },
   "selectedPet": "Tiger",
   "selectedPet2": "Electric Wyvern",
   "selectedHammerSkillIds": [63335, 63197, 63131, 63208],

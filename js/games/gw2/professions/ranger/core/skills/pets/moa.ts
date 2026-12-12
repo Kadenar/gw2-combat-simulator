@@ -19,14 +19,7 @@ export const RANGER_CORE_MOA_PET_SKILL_MECHANICS: Readonly<Record<number, SkillD
     cooldown: 0,
     castTimeMs: RANGER_PET_SKILL_TIMINGS[ID.MOA_PECK]!.castTimeMs,
     quicknessCastTimeMs: RANGER_PET_SKILL_TIMINGS[ID.MOA_PECK]!.quicknessCastTimeMs,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 0.315,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 0.315, source: 'ranger-pet', actorType: ACTOR.SUMMON }]
   }),
   // Natural Frenzied Attack uses wiki PvE effects; the selected pet profile supplies its measured action cadence.
   [ID.MOA_FRENZIED_ATTACK]: definePetSkill({
@@ -39,14 +32,7 @@ export const RANGER_CORE_MOA_PET_SKILL_MECHANICS: Readonly<Record<number, SkillD
     castTimeMs: RANGER_PET_SKILL_TIMINGS[ID.MOA_FRENZIED_ATTACK]!.castTimeMs,
     quicknessCastTimeMs: RANGER_PET_SKILL_TIMINGS[ID.MOA_FRENZIED_ATTACK]!.quicknessCastTimeMs,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1.6,
-        hits: 4,
-        atMs: 0,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      },
+      { type: 'strike', coefficient: 1.6, hits: 4, atMs: 0, source: 'ranger-pet', actorType: ACTOR.SUMMON },
       {
         type: 'condition',
         condition: CONDITION.VULNERABILITY,
@@ -85,15 +71,7 @@ export const RANGER_CORE_MOA_PET_SKILL_MECHANICS: Readonly<Record<number, SkillD
 
     cooldown: 25,
     quicknessCastTimeMs: 333,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 0.5,
-        hits: 1,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 0.5, hits: 1, source: 'ranger-pet', actorType: ACTOR.SUMMON }]
   }),
   [ID.DAZING_SCREECH_ID_12709]: definePetSkill({
     name: 'Dazing Screech',
@@ -103,15 +81,7 @@ export const RANGER_CORE_MOA_PET_SKILL_MECHANICS: Readonly<Record<number, SkillD
 
     cooldown: 25,
     quicknessCastTimeMs: 333,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 0.5,
-        hits: 1,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 0.5, hits: 1, source: 'ranger-pet', actorType: ACTOR.SUMMON }]
   }),
   [ID.FURIOUS_SCREECH]: definePetSkill({
     name: 'Furious Screech',

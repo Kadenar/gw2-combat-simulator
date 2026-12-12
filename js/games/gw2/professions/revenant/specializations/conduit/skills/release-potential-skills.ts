@@ -103,13 +103,7 @@ export const CONDUIT_RELEASE_POTENTIAL_SKILL_MECHANICS: Readonly<Record<number, 
     ],
     // Share one impact timing while preserving independent payloads and declaration order.
     effects: impactEffects({ atMs: 280, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        coefficient: 1.98,
-        hits: 1,
-        name: 'Release Potential: Mesmer',
-        actorType: ACTOR.PLAYER
-      },
+      { type: 'strike', coefficient: 1.98, hits: 1, name: 'Release Potential: Mesmer', actorType: ACTOR.PLAYER },
       {
         type: 'condition',
         condition: CONDITION.TORMENT,
@@ -127,11 +121,7 @@ export const CONDUIT_RELEASE_POTENTIAL_SKILL_MECHANICS: Readonly<Record<number, 
         actorType: ACTOR.PLAYER,
         target: RECIPIENT.SELF
       },
-      {
-        type: 'control',
-        actorType: ACTOR.PLAYER,
-        controlKind: CONTROL.DAZE
-      }
+      { type: 'control', actorType: ACTOR.PLAYER, controlKind: CONTROL.DAZE }
     ]),
     effectVariants: [{ when: () => true, transform: releaseEffects }],
     sideEffects: [
@@ -248,10 +238,7 @@ export const CONDUIT_RELEASE_POTENTIAL_SKILL_MECHANICS: Readonly<Record<number, 
         actorType: ACTOR.PLAYER,
         persistsAfterInterrupt: true,
         weaponStrengthProfileId: 'nonweapon.profession-mechanic',
-        ticks: [160, 480, 800].map((atMs) => ({
-          atMs,
-          coefficient: 0.9
-        })),
+        ticks: [160, 480, 800].map((atMs) => ({ atMs, coefficient: 0.9 })),
         timingAnchor: 'castStart',
         timingScale: 'fixed'
       },
@@ -299,13 +286,7 @@ export const CONDUIT_RELEASE_POTENTIAL_SKILL_MECHANICS: Readonly<Record<number, 
     // The shared scheduler materializes these packets; conditional legend components declare their own gates.
     castTimeMs: 520,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1.649,
-        hits: 1,
-        name: 'Release Potential: Warrior',
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'strike', coefficient: 1.649, hits: 1, name: 'Release Potential: Warrior', actorType: ACTOR.PLAYER }
     ],
     effectVariants: [{ when: () => true, transform: releaseEffects }]
   }

@@ -96,11 +96,7 @@ const lastBlaze = defineTrait({
 /** Owns this trait's tuning and selected contributions. */
 const smashBrawler = defineTrait({
   id: TRAIT.SMASH_BRAWLER,
-  balance: {
-    criticalChance: 0.15,
-    resourceGain: 2,
-    minimumStacks: 1
-  },
+  balance: { criticalChance: 0.15, resourceGain: 2, minimumStacks: 1 },
   modifierRules: [
     {
       order: 8,
@@ -232,10 +228,7 @@ const kingOfFires = defineTrait({
 /** Owns this trait's tuning and selected contributions. */
 export const bloodReaction = defineTrait({
   id: TRAIT.BLOOD_REACTION,
-  balance: {
-    attributeConversion: 0.12,
-    coefficientMultiplier: 0.24
-  },
+  balance: { attributeConversion: 0.12, coefficientMultiplier: 0.24 },
   // Ordinary eligible conversions exclude signets, utility conversions, Might, and Berserk's flat grants.
   attributes(context) {
     const factor = balanceNumber(
@@ -323,11 +316,7 @@ function heatTheSoulCompletion(runtime: WarriorRuntime, cast: RuntimeCast<Warrio
         skillId: cast.skill.id,
         skillName: cast.skill.name
       },
-      transform: (event) => ({
-        ...event,
-        name: profile.name,
-        audience: { recipients: RECIPIENT.PARTY }
-      }),
+      transform: (event) => ({ ...event, name: profile.name, audience: { recipients: RECIPIENT.PARTY } }),
       // Select exactly one Quickness variant before materialization so live boon duration applies once.
       effects: (effect) =>
         effect.type === 'boon' &&

@@ -59,12 +59,7 @@ export const REVENANT_DEMON_SKILL_MECHANICS: Readonly<Record<number, SkillDefini
         duration: 3,
         stacks: 1
       },
-      {
-        type: 'boon',
-        boon: BOON.RESOLUTION,
-        duration: 5,
-        stacks: 1
-      }
+      { type: 'boon', boon: BOON.RESOLUTION, duration: 5, stacks: 1 }
     ]
   },
   [ID.BANISH_ENCHANTMENT]: {
@@ -132,25 +127,9 @@ export const REVENANT_DEMON_SKILL_MECHANICS: Readonly<Record<number, SkillDefini
     effects: impactEffects(
       { atMs: 800, timingAnchor: 'castStart', timingScale: 'fixed', persistsAfterInterrupt: true },
       [
-        {
-          type: 'strike',
-          coefficient: 1.2,
-          hits: 1,
-          name: 'Call to Anguish',
-          actorType: ACTOR.PLAYER
-        },
-        {
-          type: 'condition',
-          condition: CONDITION.CHILLED,
-          stacks: 1,
-          duration: 2,
-          actorType: ACTOR.PLAYER
-        },
-        {
-          type: 'control',
-          actorType: ACTOR.PLAYER,
-          controlKind: CONTROL.PULL
-        }
+        { type: 'strike', coefficient: 1.2, hits: 1, name: 'Call to Anguish', actorType: ACTOR.PLAYER },
+        { type: 'condition', condition: CONDITION.CHILLED, stacks: 1, duration: 2, actorType: ACTOR.PLAYER },
+        { type: 'control', actorType: ACTOR.PLAYER, controlKind: CONTROL.PULL }
       ]
     ),
     // Expose the follow-up on commitment; its declaration owns the window.
@@ -168,14 +147,7 @@ export const REVENANT_DEMON_SKILL_MECHANICS: Readonly<Record<number, SkillDefini
     energyCost: 5,
     legendId: 'LegendaryDemon',
     castTimeMs: 520,
-    effects: [
-      {
-        type: 'boon',
-        boon: BOON.MIGHT,
-        duration: 8,
-        stacks: 1
-      }
-    ]
+    effects: [{ type: 'boon', boon: BOON.MIGHT, duration: 8, stacks: 1 }]
   },
   [ID.EMBRACE_THE_DARKNESS]: {
     name: 'Embrace the Darkness',
@@ -242,20 +214,8 @@ export const REVENANT_DEMON_SKILL_MECHANICS: Readonly<Record<number, SkillDefini
     energyCost: 0,
     castTimeMs: 0,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1,
-        hits: 1,
-        name: 'Invoke Torment',
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.TORMENT,
-        stacks: 1,
-        duration: 10,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'strike', coefficient: 1, hits: 1, name: 'Invoke Torment', actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.TORMENT, stacks: 1, duration: 10, actorType: ACTOR.PLAYER }
     ]
   },
   [ID.UNYIELDING_IMPACT]: {
@@ -274,34 +234,10 @@ export const REVENANT_DEMON_SKILL_MECHANICS: Readonly<Record<number, SkillDefini
     retainsCastLockoutAfterInterrupt: true,
     // Share one impact timing while preserving independent payloads and declaration order.
     effects: impactEffects({ atMs: 560, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        coefficient: 1,
-        hits: 1,
-        name: 'Unyielding Impact',
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.BURNING,
-        stacks: 1,
-        duration: 3,
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.TORMENT,
-        stacks: 4,
-        duration: 3,
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.POISONED,
-        stacks: 1,
-        duration: 3,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'strike', coefficient: 1, hits: 1, name: 'Unyielding Impact', actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.BURNING, stacks: 1, duration: 3, actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.TORMENT, stacks: 4, duration: 3, actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.POISONED, stacks: 1, duration: 3, actorType: ACTOR.PLAYER }
     ]),
     // A committed follow-up consumes its window and restores the parent.
     sideEffects: [{ on: 'castCommit', do: { type: 'flipConsume', skillId: ID.UNYIELDING_IMPACT } }]

@@ -22,11 +22,7 @@ test('Catalyst snapshots use the active balance catalog before and after simulat
   const patched = withPatchPreview(elementalistProfession, {
     id: 'snapshot-test',
     label: 'Snapshot test',
-    professions: {
-      elementalist: {
-        balanceProfiles: { [TRAIT.EMPOWERING_AURAS]: { fields: { maximumStacks: 2 } } }
-      }
-    }
+    professions: { elementalist: { balanceProfiles: { [TRAIT.EMPOWERING_AURAS]: { fields: { maximumStacks: 2 } } } } }
   });
   const app = {
     build: { rotation: [] },
@@ -88,16 +84,8 @@ test('critical chance tooltips list contributors and cap behavior', () => {
     criticalChanceContributors: [
       { id: 'precision', label: 'Precision', amount: 0.4371 },
       { id: 'fury', label: 'Fury', amount: 0.25 },
-      {
-        id: 'necromancer.death-perception-critical-chance',
-        label: 'Death Perception',
-        amount: 0.15
-      },
-      {
-        id: 'necromancer.target-the-weak-critical-chance',
-        label: 'Target the Weak',
-        amount: 0.2
-      }
+      { id: 'necromancer.death-perception-critical-chance', label: 'Death Perception', amount: 0.15 },
+      { id: 'necromancer.target-the-weak-critical-chance', label: 'Target the Weak', amount: 0.2 }
     ]
   };
 
@@ -152,9 +140,7 @@ test('active state shows one countdown per active relic and ignores future, expi
       eliteSpecialization: () => 'Core',
       calculateCursorPreview: () => ({ ...app.analysis.state.results, planningState: { effects: [], atSeconds: 3 } })
     },
-    profession: {
-      ui: { rotationStateSnapshot: () => [] }
-    },
+    profession: { ui: { rotationStateSnapshot: () => [] } },
     rotationInsertionIndex: 1
   };
   const snapshot = rotationStateSnapshot(app);
@@ -299,9 +285,7 @@ test('Aristocracy shows current stacks with the remaining duration in its toolti
         }
       }
     },
-    profession: {
-      ui: { rotationStateSnapshot: () => [] }
-    },
+    profession: { ui: { rotationStateSnapshot: () => [] } },
     adapter: {
       eliteSpecialization: () => 'Core',
       calculateCursorPreview: () => ({ ...app.analysis.state.results, planningState: { effects: [], atSeconds: 1.5 } })
@@ -411,10 +395,7 @@ test('Amalgam shows only strains granted through the selected rotation step', ()
   const result = simulate(rotation);
   assert.deepEqual(result.warnings, []);
   const app = {
-    analysis: {
-      state: { results: result },
-      capture: cursorPreviewCapture(rotation, config)
-    },
+    analysis: { state: { results: result }, capture: cursorPreviewCapture(rotation, config) },
     patch: withPatchPreview(engineerProfession).resolvePatch(),
     build: { rotation },
     profession: engineerProfession,

@@ -38,13 +38,7 @@ test('Wanderlust omits minion knockdown while its player controls still apply', 
       controlKind: event.controlKind,
       spiritAttackType: event.metadata?.spiritAttackType
     })),
-    [
-      {
-        skillId: ID.SUMMON_SPIRITS,
-        controlKind: 'daze',
-        spiritAttackType: 'summon-spirits'
-      }
-    ]
+    [{ skillId: ID.SUMMON_SPIRITS, controlKind: 'daze', spiritAttackType: 'summon-spirits' }]
   );
   assert.deepEqual(
     innervated.events
@@ -55,14 +49,7 @@ test('Wanderlust omits minion knockdown while its player controls still apply', 
         actorType: event.actorType,
         spiritAttackType: event.metadata?.spiritAttackType
       })),
-    [
-      {
-        skillId: ID.INNERVATE_WANDERLUST,
-        condition: 'Fear',
-        actorType: 'player',
-        spiritAttackType: 'innervate'
-      }
-    ]
+    [{ skillId: ID.INNERVATE_WANDERLUST, condition: 'Fear', actorType: 'player', spiritAttackType: 'innervate' }]
   );
   assert.equal(
     innervated.procSteps.some((step) => step.skill === 'Relic of the Claw'),

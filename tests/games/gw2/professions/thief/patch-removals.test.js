@@ -48,10 +48,7 @@ test('Shade Step retains skill identities and surviving edits after removing its
     },
     'Specter',
     ['Enter Shadow Shroud', 'Grasping Shadows', "Dawn's Repose", 'Mind Shock'],
-    {
-      initialShadowForce: 100,
-      selectedTraitIds: [TRAIT.SHADESTEP]
-    }
+    { initialShadowForce: 100, selectedTraitIds: [TRAIT.SHADESTEP] }
   );
   const boons = packet(result, 'buff', TRAIT.SHADESTEP);
   assert.equal(
@@ -72,11 +69,7 @@ for (const id of [ID.ENTER_SHADOW_SHROUD, ID.DAWNS_REPOSE]) {
       },
       'Specter',
       ['Enter Shadow Shroud', ...(id === ID.DAWNS_REPOSE ? ["Dawn's Repose"] : [])],
-      {
-        initialShadowForce: 100,
-        allies: { count: 4, strikesPerSecond: 2 },
-        selectedTraitIds: [TRAIT.SHADESTEP]
-      }
+      { initialShadowForce: 100, allies: { count: 4, strikesPerSecond: 2 }, selectedTraitIds: [TRAIT.SHADESTEP] }
     );
     assert.equal(
       result.events.some((event) => event.kind === 'barrier'),
@@ -119,11 +112,7 @@ test('removed Larcenous Torment strike preserves its independent shadow-force ga
     { [TRAIT.LARCENOUS_TORMENT]: remove('strike', 'Larcenous Torment') },
     'Specter',
     ['Twilight Combo'],
-    {
-      primaryWeapon: 'Scepter',
-      selectedTraitIds: [TRAIT.LARCENOUS_TORMENT],
-      initialShadowForce: 0
-    }
+    { primaryWeapon: 'Scepter', selectedTraitIds: [TRAIT.LARCENOUS_TORMENT], initialShadowForce: 0 }
   );
   assert.equal(
     result.resolvedEvents.some((event) => event.type === 'damage' && event.sourceId === TRAIT.LARCENOUS_TORMENT),
@@ -190,12 +179,7 @@ test('Malicious Sneak Attack removal preserves Bleeding and malice spending', ()
     { [ID.MALICIOUS_SNEAK_ATTACK]: { sideEffects: { malice: remove('condition', 'Torment') } } },
     'Deadeye',
     ["Deadeye's Mark", 'Hide in Shadows', 'Malicious Sneak Attack'],
-    {
-      primaryWeapon: 'Pistol',
-      secondaryWeapon: 'Pistol',
-      selectedSkillIds: [13027],
-      initialMalice: 5
-    }
+    { primaryWeapon: 'Pistol', secondaryWeapon: 'Pistol', selectedSkillIds: [13027], initialMalice: 5 }
   );
   const conditions = result.events.filter(
     (event) => event.type === 'condition' && event.skillId === ID.MALICIOUS_SNEAK_ATTACK
@@ -226,9 +210,7 @@ for (const enhanced of [false, true]) {
       },
       'Antiquary',
       ['Skritt Swipe', 'Forged Surfer Dash', { type: 'wait', durationMs: 5000 }],
-      {
-        selectedTraitIds: !enhanced ? [] : [TRAIT.METICULOUS_CUSTODIAN]
-      }
+      { selectedTraitIds: !enhanced ? [] : [TRAIT.METICULOUS_CUSTODIAN] }
     );
     const strikes = result.events.filter((event) => event.type === 'damage' && event.skillId === ID.FORGED_SURFER_DASH);
     assert.ok(strikes.length);
@@ -244,9 +226,7 @@ for (const type of ['strike', 'condition']) {
       { [ID.STONE_SUMMIT_CANNON]: remove(type, type === 'strike' ? 'Stone Summit Cannon - Success' : 'Burning') },
       'Antiquary',
       [{ type: 'cast', skillId: 76725 }],
-      {
-        selectedSkillIds: [76725]
-      }
+      { selectedSkillIds: [76725] }
     );
     const events = result.events.filter((event) => event.skillId === ID.STONE_SUMMIT_CANNON);
     assert.equal(
@@ -265,9 +245,7 @@ test('Possessive Hoarder removal preserves Alacrity without substituting Protect
     { [TRAIT.POSSESSIVE_HOARDER]: remove('boon', 'might') },
     'Antiquary',
     ['Skritt Swipe', 'Mistburn Mortar'],
-    {
-      selectedTraitIds: [TRAIT.POSSESSIVE_HOARDER]
-    }
+    { selectedTraitIds: [TRAIT.POSSESSIVE_HOARDER] }
   );
   const boons = packet(result, 'buff', 'Possessive Hoarder');
   assert.ok(boons.some((event) => event.kind === 'alacrity'));

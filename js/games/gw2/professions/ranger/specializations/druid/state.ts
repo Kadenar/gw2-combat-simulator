@@ -38,8 +38,5 @@ export const druidState = defineProfessionSpecializationState('Druid', createDru
 /** Select public fields without mutating their owner; the planning observer detaches the result. */
 export function projectDruidPlanningState(input: Gw2PlanningStateInput<SpecializationRuntimeState>) {
   const state = druidState.from(input.profession);
-  return {
-    [STATE.ASTRAL_CLOCK]: state.astralClock,
-    [STATE.CELESTIAL_AVATAR_ENDS_AT]: state.celestialAvatarEndsAt
-  };
+  return { [STATE.ASTRAL_CLOCK]: state.astralClock, [STATE.CELESTIAL_AVATAR_ENDS_AT]: state.celestialAvatarEndsAt };
 }

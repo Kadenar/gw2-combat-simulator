@@ -123,9 +123,7 @@ const gyroscopicAcceleration = defineTrait<EngineerSkill>({
 /** Owns System Shocker tuning and its existing gameplay boundaries. */
 const systemShocker = defineTrait<EngineerSkill>({
   id: TRAIT.SYSTEM_SHOCKER,
-  balance: {
-    effects: [{ name: 'System Shocker', type: 'control', controlKind: CONTROL.DAZE }]
-  },
+  balance: { effects: [{ name: 'System Shocker', type: 'control', controlKind: CONTROL.DAZE }] },
   triggers: [
     {
       emit: TRAIT.SYSTEM_SHOCKER,

@@ -155,13 +155,7 @@ export function simulationEventLogRows(
   const pushProfessionRow = (event: SimulationEvent, fallback?: () => void): void => {
     const normalized = normalizeProfessionEventLogDescriptor(
       presentation?.profession.ui.eventLogRow?.(
-        {
-          result,
-          catalog: presentation.catalog,
-          build,
-          profession,
-          specialization
-        },
+        { result, catalog: presentation.catalog, build, profession, specialization },
         event
       )
     );
@@ -431,11 +425,7 @@ export function renderEventLog(app: ProfessionAppState): void {
   mountEventLog(
     element,
     simulationEventLogRows(result, app.build, { profession: app.profession, catalog: app.activeCatalog }),
-    {
-      title: 'Event Log',
-      filename: app.adapter?.filenames?.eventLog || 'event-log.csv',
-      metricUnit: ['hit', 'hits']
-    }
+    { title: 'Event Log', filename: app.adapter?.filenames?.eventLog || 'event-log.csv', metricUnit: ['hit', 'hits'] }
   );
   // Keep GW2 debug controls beside the log while the shared renderer remains game-independent.
   const controls = element.querySelector('.log-controls');

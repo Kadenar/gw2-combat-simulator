@@ -7,10 +7,7 @@ import { baseAttributeInputs } from '#gw2/platform/attributes/inputs.js';
 import { REVENANT_LEGEND_IDS as LEGEND, REVENANT_SKILL_IDS as SKILL } from '#gw2/professions/revenant/data/ids.js';
 import { runRevenant } from '#tests/helpers/revenant-simulation.js';
 
-const conduit = {
-  specialization: 'Conduit',
-  startingLegend: LEGEND.ENTITY
-};
+const conduit = { specialization: 'Conduit', startingLegend: LEGEND.ENTITY };
 const aegisGrants = (result) =>
   result.resolvedEvents.filter((event) => event.skillId === SKILL.GLADIATORS_DEFENSE && event.kind === 'aegis');
 
@@ -55,9 +52,7 @@ test('Gladiator Aegis uses its selected duration and ordinary boon duration bonu
     {
       catalog: (catalog) =>
         applySkillPatch(catalog, {
-          skills: {
-            [SKILL.GLADIATORS_DEFENSE]: { effects: [{ type: 'boon', boon: 'aegis', duration: 8 }] }
-          }
+          skills: { [SKILL.GLADIATORS_DEFENSE]: { effects: [{ type: 'boon', boon: 'aegis', duration: 8 }] } }
         })
     }
   );

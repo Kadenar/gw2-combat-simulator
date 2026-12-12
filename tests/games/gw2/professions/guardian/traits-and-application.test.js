@@ -250,13 +250,7 @@ test("Zealot's Resolution uses the struck encounter target's pre-hit health", ()
     groupDps: 0,
     entryHealthLossPercent: 0
   });
-  const phase = (id, targets, playerTargetId) => ({
-    id,
-    kind: 'boss',
-    targets,
-    playerTargetId,
-    durationSeconds: null
-  });
+  const phase = (id, targets, playerTargetId) => ({ id, kind: 'boss', targets, playerTargetId, durationSeconds: null });
   const run = (phases, rotation) =>
     createObservedProfessionSimulator(guardianProfession, {
       ...config,
@@ -675,9 +669,7 @@ test('Luminary UI excludes virtue aliases and lists the forge exit once', () => 
 test('elite specializations expose their profession mechanics', () => {
   const spear = guardianCatalog.skillsById.get(29887);
   const verdict = guardianCatalog.skillsById.get(33134);
-  const dragonhunter = guardianProfession.ui.paletteGroups({
-    specialization: 'Dragonhunter'
-  })[0].skillIds;
+  const dragonhunter = guardianProfession.ui.paletteGroups({ specialization: 'Dragonhunter' })[0].skillIds;
   const firebrand = guardianProfession.ui
     .paletteGroups({
       specialization: 'Firebrand',

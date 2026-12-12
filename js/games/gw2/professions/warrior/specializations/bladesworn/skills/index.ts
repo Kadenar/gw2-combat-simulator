@@ -101,27 +101,9 @@ const BLADESWORN_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition<Warrio
     interruptCommitMs: 640,
     // Dragonspike Mine refreshes Dragon Trigger when its cast completes.
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1.5,
-        hits: 1,
-        damageKind: 'explosion',
-        persistsAfterInterrupt: true
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.CRIPPLED,
-        stacks: 1,
-        duration: 5,
-        persistsAfterInterrupt: true
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.BLEEDING,
-        stacks: 3,
-        duration: 6,
-        persistsAfterInterrupt: true
-      }
+      { type: 'strike', coefficient: 1.5, hits: 1, damageKind: 'explosion', persistsAfterInterrupt: true },
+      { type: 'condition', condition: CONDITION.CRIPPLED, stacks: 1, duration: 5, persistsAfterInterrupt: true },
+      { type: 'condition', condition: CONDITION.BLEEDING, stacks: 3, duration: 6, persistsAfterInterrupt: true }
     ],
     // The completed activation refreshes its paired skill through the shared recharge owner.
     sideEffects: [{ on: 'castCommit', do: { type: 'rechargeReset', skillIds: [ID.DRAGON_TRIGGER] } }]
@@ -138,19 +120,8 @@ const BLADESWORN_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition<Warrio
     castTimeMs: 0,
     // Flow Stabilizer opens its passive-flow window and grants its conditional flow on completion.
     effects: [
-      {
-        type: 'boon',
-        boon: BOON.FURY,
-        duration: 8,
-        stacks: 1
-      },
-      {
-        type: 'buff',
-        name: 'Positive Flow',
-        kind: 'positive-flow',
-        duration: 8,
-        stacks: 2
-      }
+      { type: 'boon', boon: BOON.FURY, duration: 8, stacks: 1 },
+      { type: 'buff', name: 'Positive Flow', kind: 'positive-flow', duration: 8, stacks: 2 }
     ],
     // Capture preexisting Fury before this skill applies its own boon.
     sideEffects: [
@@ -169,24 +140,9 @@ const BLADESWORN_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition<Warrio
 
     castTimeMs: 500,
     effects: [
-      {
-        type: 'boon',
-        boon: BOON.QUICKNESS,
-        duration: 5,
-        stacks: 1
-      },
-      {
-        type: 'boon',
-        boon: BOON.FURY,
-        duration: 10,
-        stacks: 1
-      },
-      {
-        type: 'boon',
-        boon: BOON.VIGOR,
-        duration: 10,
-        stacks: 1
-      }
+      { type: 'boon', boon: BOON.QUICKNESS, duration: 5, stacks: 1 },
+      { type: 'boon', boon: BOON.FURY, duration: 10, stacks: 1 },
+      { type: 'boon', boon: BOON.VIGOR, duration: 10, stacks: 1 }
     ]
   },
   [ID.OVERCHARGED_CARTRIDGES]: {
@@ -385,12 +341,7 @@ const BLADESWORN_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition<Warrio
       { name: 'Two rounds', type: 'strike', coefficient: 3, hits: 1 },
       { name: 'Control', type: 'control', controlKind: CONTROL.DAZE }
     ],
-    effectVariants: [
-      {
-        when: () => true,
-        transform: (_runtime, cast) => artilleryEffects(cast, false)
-      }
-    ],
+    effectVariants: [{ when: () => true, transform: (_runtime, cast) => artilleryEffects(cast, false) }],
     // Capture every round before shared commitment spends the last reserved round.
     sideEffects: [{ on: 'castStart', do: { type: 'warrior.spend-magazine' } }]
   },
@@ -416,13 +367,7 @@ const BLADESWORN_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition<Warrio
         hits: 1,
         persistsAfterInterrupt: true
       },
-      {
-        type: 'boon',
-        boon: BOON.AEGIS,
-        duration: 3,
-        stacks: 1,
-        persistsAfterInterrupt: true
-      }
+      { type: 'boon', boon: BOON.AEGIS, duration: 3, stacks: 1, persistsAfterInterrupt: true }
     ]
   },
   [ID.BREAK_STEP]: {
@@ -449,13 +394,7 @@ const BLADESWORN_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition<Warrio
         damageKind: 'explosion',
         persistsAfterInterrupt: true
       },
-      {
-        type: 'boon',
-        boon: BOON.FURY,
-        duration: 5,
-        stacks: 1,
-        persistsAfterInterrupt: true
-      }
+      { type: 'boon', boon: BOON.FURY, duration: 5, stacks: 1, persistsAfterInterrupt: true }
     ]
   },
   [ID.DRAGON_SLASH_FORCE]: {
@@ -548,14 +487,7 @@ const BLADESWORN_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition<Warrio
     dragonTriggerSkill: true,
     skillWeapon: 'Gunsaber',
     castTimeMs: 0,
-    effects: [
-      {
-        type: 'boon',
-        boon: BOON.AEGIS,
-        duration: 2,
-        stacks: 1
-      }
-    ]
+    effects: [{ type: 'boon', boon: BOON.AEGIS, duration: 2, stacks: 1 }]
   }
 };
 
@@ -568,14 +500,7 @@ function sharpAsTheWindVariant(
 ): WarriorSkill {
   const parent = BLADESWORN_SKILL_MECHANICS[parentId];
 
-  return Object.freeze({
-    ...parent,
-    ...overrides,
-    id,
-    name,
-    slotSelectable: false,
-    sharpAsTheWindParentId: parentId
-  });
+  return Object.freeze({ ...parent, ...overrides, id, name, slotSelectable: false, sharpAsTheWindParentId: parentId });
 }
 
 /** One complete module collection includes authored skills, generated attacks, and simulator actions. */
@@ -652,10 +577,7 @@ export const BLADESWORN_SKILLS: readonly WarriorSkill[] = Object.freeze([
         atMs: 0,
         damageKind: 'explosion'
       },
-      {
-        type: 'condition',
-        ticks: [{ atMs: 0, condition: CONDITION.BURNING, stacks: 3, duration: 3 }]
-      }
+      { type: 'condition', ticks: [{ atMs: 0, condition: CONDITION.BURNING, stacks: 3, duration: 3 }] }
     ])
   }),
   sharpAsTheWindVariant(ID.SHARP_ARTILLERY_SLASH, ID.ARTILLERY_SLASH, 'Artillery Slash', {
@@ -680,12 +602,7 @@ export const BLADESWORN_SKILLS: readonly WarriorSkill[] = Object.freeze([
       },
       { name: 'Control', type: 'control', controlKind: CONTROL.DAZE }
     ],
-    effectVariants: [
-      {
-        when: () => true,
-        transform: (_runtime, cast) => artilleryEffects(cast, true)
-      }
-    ]
+    effectVariants: [{ when: () => true, transform: (_runtime, cast) => artilleryEffects(cast, true) }]
   }),
   sharpAsTheWindVariant(ID.SHARP_CYCLONE_TRIGGER, ID.CYCLONE_TRIGGER, 'Cyclone Trigger', {
     effects: [
@@ -697,13 +614,7 @@ export const BLADESWORN_SKILLS: readonly WarriorSkill[] = Object.freeze([
         persistsAfterInterrupt: true
       },
       { type: 'boon', boon: BOON.AEGIS, duration: 5, stacks: 1, persistsAfterInterrupt: true },
-      {
-        type: 'condition',
-        condition: CONDITION.BURNING,
-        stacks: 2,
-        duration: 5,
-        persistsAfterInterrupt: true
-      }
+      { type: 'condition', condition: CONDITION.BURNING, stacks: 2, duration: 5, persistsAfterInterrupt: true }
     ]
   }),
   sharpAsTheWindVariant(ID.SHARP_BREAK_STEP, ID.BREAK_STEP, 'Break Step', {
@@ -715,22 +626,10 @@ export const BLADESWORN_SKILLS: readonly WarriorSkill[] = Object.freeze([
         hits: 1,
         damageKind: 'explosion',
         persistsAfterInterrupt: true,
-        comboFinishers: [
-          {
-            ownerId: 'warrior',
-            finisherType: COMBO_FINISHER.LEAP,
-            fieldSelectionAnchor: 'castStart'
-          }
-        ]
+        comboFinishers: [{ ownerId: 'warrior', finisherType: COMBO_FINISHER.LEAP, fieldSelectionAnchor: 'castStart' }]
       },
       { type: 'boon', boon: BOON.FURY, duration: 5, stacks: 1, persistsAfterInterrupt: true },
-      {
-        type: 'condition',
-        condition: CONDITION.BURNING,
-        stacks: 1,
-        duration: 8,
-        persistsAfterInterrupt: true
-      }
+      { type: 'condition', condition: CONDITION.BURNING, stacks: 1, duration: 8, persistsAfterInterrupt: true }
     ]
   }),
   sharpAsTheWindVariant(ID.SHARP_DRAGON_SLASH_FORCE, ID.DRAGON_SLASH_FORCE, 'Dragon Slash-Force', {
@@ -771,11 +670,7 @@ function artilleryEffects(cast: RuntimeCast<WarriorSkill>, sharp: boolean): read
       weapon: 'Gunsaber',
       damageKind: 'explosion',
       projectile: sharp,
-      ...(sharp
-        ? {
-            comboFinishers: [{ ownerId: 'warrior', finisherType: COMBO_FINISHER.PROJECTILE }]
-          }
-        : {})
+      ...(sharp ? { comboFinishers: [{ ownerId: 'warrior', finisherType: COMBO_FINISHER.PROJECTILE }] } : {})
     });
 
   const bleeding = sharp ? requireEffect(profile, 'condition', rounds >= 2 ? 'Two rounds' : 'One round') : undefined;

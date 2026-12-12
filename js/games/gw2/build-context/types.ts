@@ -18,10 +18,7 @@ export type WeaponSetNumber = 1 | 2;
 
 export type ProfessionModifierType = 'Boon' | 'Target' | 'Sigil' | 'Relic' | 'Food' | 'Utility' | 'Trait' | 'Skill';
 
-export type ProfessionModifier = {
-  readonly id: string;
-  readonly label: string;
-} & (
+export type ProfessionModifier = { readonly id: string; readonly label: string } & (
   | { readonly type: 'Boon'; readonly boonId: BoonId }
   | { readonly type: 'Skill'; readonly name: string; readonly skillId: SkillId }
   | { readonly type: Exclude<ProfessionModifierType, 'Skill' | 'Boon'>; readonly name: string }

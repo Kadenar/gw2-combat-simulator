@@ -28,10 +28,7 @@ const config = {
 
 // Neutralize only stance damage bonuses through normal profession composition for controlled comparisons.
 const stanceControlProfession = patchTraitProfession(guardianProfession, {
-  modifierRules: {
-    'guardian.piercing-stance': { amount: 0 },
-    'guardian.daring-advance': { factor: 1 }
-  }
+  modifierRules: { 'guardian.piercing-stance': { amount: 0 }, 'guardian.daring-advance': { factor: 1 } }
 });
 
 const PLAYER_AUDIENCE = Object.freeze({
@@ -545,9 +542,7 @@ test('Guardian weapon and Radiant Forge flips occupy one live palette tile', () 
     GUARDIAN_SKILL_IDS.RADIANT_BULWARK
   );
   assert.equal(
-    displayedIdsAfter(['Enter Radiant Forge', 'Radiant Bulwark'], forgeSkillIds, {
-      specialization: 'Luminary'
-    }).at(-1),
+    displayedIdsAfter(['Enter Radiant Forge', 'Radiant Bulwark'], forgeSkillIds, { specialization: 'Luminary' }).at(-1),
     GUARDIAN_SKILL_IDS.BRILLIANT_SLAM
   );
 });
@@ -1306,10 +1301,7 @@ test('Sovereign of Light consumes combo and trait-granted light auras', () => {
 
   assert.equal(observedRuntime(sovereignJustice).profession.core.justiceHitCount, 2);
   assert.deepEqual(
-    {
-      actorType: clawSovereign.actorType,
-      ownerActorType: clawSovereign.ownerActorType
-    },
+    { actorType: clawSovereign.actorType, ownerActorType: clawSovereign.ownerActorType },
     { actorType: 'effect', ownerActorType: 'player' }
   );
   assertFlooredDamageMultiplier(clawSovereign.damage, justiceSovereign.damage, 1.07);

@@ -120,11 +120,7 @@ const pistolSideEffectHandlers: RuntimeHooks<ElementalistRuntimeState, Elemental
         'Water Bullet',
         skill.name,
         skill.id,
-        {
-          activationId: cast.id,
-          skillId: cast.skill.id,
-          offTarget: cast.command.offTarget
-        }
+        { activationId: cast.id, skillId: cast.skill.id, offTarget: cast.command.offTarget }
       )
     );
   },

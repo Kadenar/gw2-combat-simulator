@@ -122,10 +122,7 @@ export const RANGER_CORE_JACARANDA_PET_SKILL_MECHANICS: Readonly<Record<number, 
     effects: impactEffects({ timingAnchor: 'castStart', timingScale: 'fixed', persistsAfterInterrupt: true }, [
       {
         type: 'strike',
-        ticks: CALL_LIGHTNING_PULSE_TIMES_MS.map((atMs) => ({
-          atMs,
-          coefficient: 0.5
-        })),
+        ticks: CALL_LIGHTNING_PULSE_TIMES_MS.map((atMs) => ({ atMs, coefficient: 0.5 })),
         source: 'ranger-pet',
         actorType: ACTOR.SUMMON
       },

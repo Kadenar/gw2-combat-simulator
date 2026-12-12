@@ -30,10 +30,7 @@ export const bladeswornModule = defineNativeModule({
 
     autoattackChains: WARRIOR_BLADESWORN_AUTOATTACK_CHAINS
   }),
-  state: {
-    create: bladeswornState.create,
-    project: projectBladeswornPlanningState
-  },
+  state: { create: bladeswornState.create, project: projectBladeswornPlanningState },
   traitDefinitions: warriorBladeswornTraits,
   hooks: bladeswornHooks,
   presentation: bladeswornUi

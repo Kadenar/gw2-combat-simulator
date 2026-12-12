@@ -30,44 +30,17 @@
   "utility": "Toxic Tuning Crystal",
   "jadeBotCore": true,
   "infusions": [
-    {
-      "stat": "Expertise",
-      "count": 18
-    },
-    {
-      "stat": "Precision",
-      "count": 0
-    },
-    {
-      "stat": "Power",
-      "count": 0
-    },
-    {
-      "stat": "Condition Damage",
-      "count": 0
-    }
+    { "stat": "Expertise", "count": 18 },
+    { "stat": "Precision", "count": 0 },
+    { "stat": "Power", "count": 0 },
+    { "stat": "Condition Damage", "count": 0 }
   ],
   "specializations": [
-    {
-      "name": "Fire",
-      "traits": "1-1-1"
-    },
-    {
-      "name": "Water",
-      "traits": "2-3-2"
-    },
-    {
-      "name": "Tempest",
-      "traits": "3-1-3"
-    }
+    { "name": "Fire", "traits": "1-1-1" },
+    { "name": "Water", "traits": "2-3-2" },
+    { "name": "Tempest", "traits": "3-1-3" }
   ],
-  "selectedSkillIds": {
-    "Heal": 5503,
-    "Utility1": 5734,
-    "Utility2": 5542,
-    "Utility3": 30662,
-    "Elite": 25488
-  },
+  "selectedSkillIds": { "Heal": 5503, "Utility1": 5734, "Utility2": 5542, "Utility3": 30662, "Elite": 25488 },
   "assumptions": {
     "simulationMode": "deterministic",
     "hitboxSize": "small",
@@ -105,10 +78,5 @@
   "evokerElement": "Fire",
   "initialEvokerCharges": 6,
   "initialEvokerEmpowered": 0,
-  "pistolBullets": {
-    "Fire": true,
-    "Water": true,
-    "Air": true,
-    "Earth": true
-  }
+  "pistolBullets": { "Fire": true, "Water": true, "Air": true, "Earth": true }
 }

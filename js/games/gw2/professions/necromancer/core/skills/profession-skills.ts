@@ -21,14 +21,7 @@ export const NECROMANCER_PROFESSION_SKILLS_SKILL_MECHANICS: Readonly<
     shroud: 'death',
     shroudSlot: 1,
     castTimeMs: 920,
-    effects: [
-      {
-        weaponStrengthProfileId: 'transform.death-shroud',
-        type: 'strike',
-        coefficient: 1.4,
-        hits: 1
-      }
-    ]
+    effects: [{ weaponStrengthProfileId: 'transform.death-shroud', type: 'strike', coefficient: 1.4, hits: 1 }]
   },
   [ID.DEATH_SHROUD]: {
     name: 'Death Shroud',
@@ -75,18 +68,8 @@ export const NECROMANCER_PROFESSION_SKILLS_SKILL_MECHANICS: Readonly<
     rotationInputExcluded: true,
     castTimeMs: 920,
     effects: [
-      {
-        weaponStrengthProfileId: 'transform.death-shroud',
-        type: 'strike',
-        coefficient: 1.4,
-        hits: 1
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.BURNING,
-        stacks: 1,
-        duration: 3
-      }
+      { weaponStrengthProfileId: 'transform.death-shroud', type: 'strike', coefficient: 1.4, hits: 1 },
+      { type: 'condition', condition: CONDITION.BURNING, stacks: 1, duration: 3 }
     ]
   },
   [ID.DARK_PATH]: {
@@ -102,24 +85,9 @@ export const NECROMANCER_PROFESSION_SKILLS_SKILL_MECHANICS: Readonly<
     shroudSlot: 2,
     castTimeMs: 880,
     effects: [
-      {
-        weaponStrengthProfileId: 'transform.death-shroud',
-        type: 'strike',
-        coefficient: 0.25,
-        hits: 1
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.BLEEDING,
-        stacks: 2,
-        duration: 8
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.CHILLED,
-        stacks: 1,
-        duration: 3
-      }
+      { weaponStrengthProfileId: 'transform.death-shroud', type: 'strike', coefficient: 0.25, hits: 1 },
+      { type: 'condition', condition: CONDITION.BLEEDING, stacks: 2, duration: 8 },
+      { type: 'condition', condition: CONDITION.CHILLED, stacks: 1, duration: 3 }
     ],
     // A completed cast arms the authored follow-up duration through the common flip owner.
     sideEffects: [{ on: 'castCommit', do: { type: 'flipArm', skillId: ID.DARK_PURSUIT } }]
@@ -149,18 +117,8 @@ export const NECROMANCER_PROFESSION_SKILLS_SKILL_MECHANICS: Readonly<
     shroudSlot: 3,
     castTimeMs: 600,
     effects: [
-      {
-        weaponStrengthProfileId: 'transform.death-shroud',
-        type: 'strike',
-        coefficient: 0.1,
-        hits: 1
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.FEAR,
-        stacks: 1,
-        duration: 2
-      }
+      { weaponStrengthProfileId: 'transform.death-shroud', type: 'strike', coefficient: 0.1, hits: 1 },
+      { type: 'condition', condition: CONDITION.FEAR, stacks: 1, duration: 2 }
     ]
   },
   [ID.LIFE_TRANSFER]: {
@@ -210,23 +168,10 @@ export const NECROMANCER_PROFESSION_SKILLS_SKILL_MECHANICS: Readonly<
         ticks: [{ atMs: 200, condition: CONDITION.TORMENT, stacks: 2, duration: 12 }],
         timingScale: 'cast'
       },
-      {
-        type: 'condition',
-        ticks: [{ atMs: 1240, condition: CONDITION.TORMENT, stacks: 2, duration: 12 }]
-      },
-      {
-        type: 'condition',
-        ticks: [{ atMs: 2240, condition: CONDITION.TORMENT, stacks: 2, duration: 12 }]
-      },
-      {
-        type: 'condition',
-        ticks: [{ atMs: 3240, condition: CONDITION.TORMENT, stacks: 2, duration: 12 }]
-      },
-      {
-        weaponStrengthProfileId: 'transform.death-shroud',
-        type: 'strike',
-        ticks: [{ atMs: 4240, coefficient: 1.25 }]
-      },
+      { type: 'condition', ticks: [{ atMs: 1240, condition: CONDITION.TORMENT, stacks: 2, duration: 12 }] },
+      { type: 'condition', ticks: [{ atMs: 2240, condition: CONDITION.TORMENT, stacks: 2, duration: 12 }] },
+      { type: 'condition', ticks: [{ atMs: 3240, condition: CONDITION.TORMENT, stacks: 2, duration: 12 }] },
+      { weaponStrengthProfileId: 'transform.death-shroud', type: 'strike', ticks: [{ atMs: 4240, coefficient: 1.25 }] },
       {
         // Binding immobilizes only with the final impact, after the four-second tether (wiki: Tainted_Shackles).
         type: 'condition',
@@ -245,17 +190,8 @@ export const NECROMANCER_PROFESSION_SKILLS_SKILL_MECHANICS: Readonly<
     // Ordinary repeatable attack; excluded from player-input metrics.
     castTimeMs: 760,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 2.34,
-        hits: 1
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.BLEEDING,
-        stacks: 3,
-        duration: 3
-      }
+      { type: 'strike', coefficient: 2.34, hits: 1 },
+      { type: 'condition', condition: CONDITION.BLEEDING, stacks: 3, duration: 3 }
     ]
   },
   [ID.LICHS_GAZE]: {
@@ -267,17 +203,8 @@ export const NECROMANCER_PROFESSION_SKILLS_SKILL_MECHANICS: Readonly<
     cooldown: 8,
     castTimeMs: 0,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1,
-        hits: 1
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.CHILLED,
-        stacks: 1,
-        duration: 4
-      }
+      { type: 'strike', coefficient: 1, hits: 1 },
+      { type: 'condition', condition: CONDITION.CHILLED, stacks: 1, duration: 4 }
     ]
   },
   [ID.RIPPLE_OF_HORROR]: {
@@ -290,17 +217,8 @@ export const NECROMANCER_PROFESSION_SKILLS_SKILL_MECHANICS: Readonly<
     flipDuration: 12,
     castTimeMs: 360,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1,
-        hits: 1
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.FEAR,
-        stacks: 1,
-        duration: 2
-      }
+      { type: 'strike', coefficient: 1, hits: 1 },
+      { type: 'condition', condition: CONDITION.FEAR, stacks: 1, duration: 2 }
     ],
     // A completed cast arms the authored follow-up duration through the common flip owner.
     sideEffects: [{ on: 'castCommit', do: { type: 'flipArm', skillId: ID.MARCH_OF_UNDEATH } }]

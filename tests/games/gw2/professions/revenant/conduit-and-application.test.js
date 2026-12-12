@@ -178,10 +178,7 @@ test('large Revenant hitboxes add every Eternity Requiem impact', () => {
       })
     );
 
-  assert.deepEqual(hitCounts('Vindicator', "Eternity's Requiem", greatswordConfig, 2500), {
-    small: 8,
-    large: 14
-  });
+  assert.deepEqual(hitCounts('Vindicator', "Eternity's Requiem", greatswordConfig, 2500), { small: 8, large: 14 });
 
   const largeRequiem = simulate(
     'Vindicator',
@@ -246,11 +243,7 @@ test('Conduit affinity scales Release Potential and Cosmic Wisdom state', () => 
     const variant = simulate(
       'Conduit',
       [revenantCatalog.skills.find((skill) => skill.name === generator).id, release],
-      {
-        selectedLegends: [legend, LEGEND.ENTITY],
-        startingLegend: legend,
-        initialEnergy: 100
-      }
+      { selectedLegends: [legend, LEGEND.ENTITY], startingLegend: legend, initialEnergy: 100 }
     );
 
     assert.equal(variant.warnings.length, 0, release);
@@ -541,11 +534,7 @@ test('Form of the Dervish follows every Entity skill and doubles Twin Moon', () 
   const result = simulate(
     'Conduit',
     ['Cosmic Wisdom', 'Shielding Hands', 'Hex-Eater Vortex', { type: 'cast', skillId: 76968 }],
-    {
-      selectedLegends: [LEGEND.ENTITY, LEGEND.ASSASSIN],
-      startingLegend: LEGEND.ENTITY,
-      initialEnergy: 100
-    }
+    { selectedLegends: [LEGEND.ENTITY, LEGEND.ASSASSIN], startingLegend: LEGEND.ENTITY, initialEnergy: 100 }
   );
 
   assert.equal(result.warnings.length, 0);
@@ -583,11 +572,7 @@ test('Dervish casts retain their scythes through form expiry and concurrent lege
     const result = simulate(
       'Conduit',
       ['Cosmic Wisdom', { type: 'wait', durationMs }, { type: 'cast', skillId: 76968 }],
-      {
-        selectedLegends: [LEGEND.ENTITY, LEGEND.ASSASSIN],
-        startingLegend: LEGEND.ENTITY,
-        initialEnergy: 100
-      }
+      { selectedLegends: [LEGEND.ENTITY, LEGEND.ASSASSIN], startingLegend: LEGEND.ENTITY, initialEnergy: 100 }
     );
     assert.deepEqual(result.warnings, []);
     assert.equal(
@@ -710,11 +695,7 @@ test('Conduit entity skills apply follow-ups and Shared Wisdom effects', () => {
       { type: 'cast', skillId: 77141 },
       { type: 'wait', durationMs: 20000 }
     ],
-    {
-      selectedLegends: [LEGEND.ENTITY, LEGEND.ASSASSIN],
-      startingLegend: LEGEND.ENTITY,
-      initialEnergy: 100
-    }
+    { selectedLegends: [LEGEND.ENTITY, LEGEND.ASSASSIN], startingLegend: LEGEND.ENTITY, initialEnergy: 100 }
   );
   const rechargedAmmo = observedRuntime(recharged).cooldownController.readAmmo(
     revenantCatalog.skillsById.get(77141).id
@@ -791,11 +772,7 @@ test('Twin Moon Sweep resolves both attackers and legend resonance', () => {
   const demon = simulate(
     'Conduit',
     [{ type: 'cast', skillId: 76968 }],
-    {
-      selectedLegends: [LEGEND.ENTITY, LEGEND.DEMON],
-      startingLegend: LEGEND.ENTITY,
-      initialEnergy: 100
-    },
+    { selectedLegends: [LEGEND.ENTITY, LEGEND.DEMON], startingLegend: LEGEND.ENTITY, initialEnergy: 100 },
     observationTail(1000)
   );
   assert.equal(
@@ -897,11 +874,7 @@ test('Release Potential variants use affinity and equipped-legend effects', () =
   const dervishAllEffects = simulate(
     'Conduit',
     [{ type: 'cast', skillId: 76968 }, "Gladiator's Defense", 'Release Potential: Dervish'],
-    {
-      selectedLegends: [LEGEND.ENTITY, LEGEND.ASSASSIN],
-      startingLegend: LEGEND.ENTITY,
-      initialEnergy: 100
-    }
+    { selectedLegends: [LEGEND.ENTITY, LEGEND.ASSASSIN], startingLegend: LEGEND.ENTITY, initialEnergy: 100 }
   );
 
   assert.equal(dervishAllEffects.planningState.profession[STATE.AFFINITY].value, 3);
@@ -1170,14 +1143,8 @@ test("Conduit runtime rejects Vindicator's Alliance legend", () => {
 
 test('console Alacrity settings never change passive energy regeneration', () => {
   const rotation = ['__combat_start', { type: 'wait', durationMs: 5000 }];
-  const without = simulate('Core', rotation, {
-    initialEnergy: 0,
-    boons: { alacrity: false }
-  });
-  const withAlacrity = simulate('Core', rotation, {
-    initialEnergy: 0,
-    boons: { alacrity: true }
-  });
+  const without = simulate('Core', rotation, { initialEnergy: 0, boons: { alacrity: false } });
+  const withAlacrity = simulate('Core', rotation, { initialEnergy: 0, boons: { alacrity: true } });
 
   assert.equal(without.planningState.profession[STATE.ENERGY].value, 25);
   assert.equal(withAlacrity.planningState.profession[STATE.ENERGY].value, 25);

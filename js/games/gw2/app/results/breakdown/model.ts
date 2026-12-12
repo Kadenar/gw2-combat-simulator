@@ -115,10 +115,7 @@ export function nextResultSortState(
 
   const direction: ResultSortDirection =
     currentDirection === 'desc' ? 'asc' : currentDirection === 'asc' ? null : 'desc';
-  return {
-    column: direction ? column : null,
-    direction
-  };
+  return { column: direction ? column : null, direction };
 }
 
 export function sortResultRows(

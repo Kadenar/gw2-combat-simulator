@@ -27,14 +27,7 @@ export const UNTAMED_BASE_SKILL_MECHANICS: Readonly<Record<number, SkillDefiniti
       independentCast: true,
       unleashedPetSkill: true,
       castTimeMs: 0,
-      comboFields: [
-        {
-          ownerId: 'ranger',
-          fieldType: COMBO_FIELD.POISON,
-          duration: 5,
-          startAnchor: 'castEnd'
-        }
-      ],
+      comboFields: [{ ownerId: 'ranger', fieldType: COMBO_FIELD.POISON, duration: 5, startAnchor: 'castEnd' }],
       // Share timing defaults while preserving each packet, effect order, and local schedule.
       effects: impactEffects({ timingAnchor: 'castStart', timingScale: 'fixed' }, [
         {
@@ -42,10 +35,7 @@ export const UNTAMED_BASE_SKILL_MECHANICS: Readonly<Record<number, SkillDefiniti
           // Pet-side damage uses 0.25 per pulse; the command tooltip's aggregate is not this packet's coefficient.
           // ponytail: use the unleashed-pet profile; tracking the pet's current AI weapon would cover inherited Haze rolls.
           weaponStrengthProfileId: 'summon.weapon-type-1',
-          ticks: [0, 1000, 2000, 3000, 4000, 5000].map((atMs) => ({
-            atMs,
-            coefficient: 0.25
-          })),
+          ticks: [0, 1000, 2000, 3000, 4000, 5000].map((atMs) => ({ atMs, coefficient: 0.25 })),
           source: 'ranger-pet',
           actorType: ACTOR.SUMMON
         },
@@ -97,12 +87,7 @@ export const UNTAMED_BASE_SKILL_MECHANICS: Readonly<Record<number, SkillDefiniti
       castTimeMs: 480,
       // Share timing defaults while preserving each packet, effect order, and local schedule.
       effects: impactEffects({ timingAnchor: 'castStart', timingScale: 'fixed' }, [
-        {
-          type: 'strike',
-          coefficient: 0.583 * 6,
-          hits: 6,
-          atMs: 1640
-        },
+        { type: 'strike', coefficient: 0.583 * 6, hits: 6, atMs: 1640 },
         {
           type: 'condition',
           ticks: Array.from({ length: 6 }, () => ({
@@ -133,11 +118,7 @@ export const UNTAMED_BASE_SKILL_MECHANICS: Readonly<Record<number, SkillDefiniti
           atMs: 0,
           when: (runtime) => !untamedState.from(runtime.profession).rangerUnleashed
         },
-        {
-          type: 'control',
-          atMs: 1640,
-          controlKind: CONTROL.KNOCKDOWN
-        }
+        { type: 'control', atMs: 1640, controlKind: CONTROL.KNOCKDOWN }
       ])
     },
     [ID.FORESTS_FORTIFICATION]: {
@@ -150,24 +131,9 @@ export const UNTAMED_BASE_SKILL_MECHANICS: Readonly<Record<number, SkillDefiniti
       // Use the effective cast duration so defensive boons begin at the corrected completion time.
       castTimeMs: 840,
       effects: [
-        {
-          type: 'boon',
-          boon: BOON.STABILITY,
-          duration: 6,
-          stacks: 10
-        },
-        {
-          type: 'boon',
-          boon: BOON.RESISTANCE,
-          duration: 6,
-          stacks: 1
-        },
-        {
-          type: 'boon',
-          boon: BOON.RESOLUTION,
-          duration: 6,
-          stacks: 1
-        }
+        { type: 'boon', boon: BOON.STABILITY, duration: 6, stacks: 10 },
+        { type: 'boon', boon: BOON.RESISTANCE, duration: 6, stacks: 1 },
+        { type: 'boon', boon: BOON.RESOLUTION, duration: 6, stacks: 1 }
       ]
     },
     [ID.VENOMOUS_OUTBURST]: {
@@ -227,12 +193,7 @@ export const UNTAMED_BASE_SKILL_MECHANICS: Readonly<Record<number, SkillDefiniti
           hits: 1,
           source: 'ranger-pet',
           actorType: ACTOR.SUMMON,
-          comboFinishers: [
-            {
-              ownerId: 'ranger',
-              finisherType: COMBO_FINISHER.BLAST
-            }
-          ]
+          comboFinishers: [{ ownerId: 'ranger', finisherType: COMBO_FINISHER.BLAST }]
         },
         {
           type: 'condition',
@@ -282,10 +243,7 @@ export const UNTAMED_BASE_SKILL_MECHANICS: Readonly<Record<number, SkillDefiniti
       effects: [
         {
           type: 'strike',
-          ticks: [360, 640, 920, 1200, 1480].map((atMs) => ({
-            atMs,
-            coefficient: 1
-          })),
+          ticks: [360, 640, 920, 1200, 1480].map((atMs) => ({ atMs, coefficient: 1 })),
           timingAnchor: 'castStart',
           timingScale: 'cast'
         },
@@ -340,14 +298,8 @@ export const UNTAMED_BASE_SKILL_MECHANICS: Readonly<Record<number, SkillDefiniti
       castTimeMs: 960,
       effects: [
         ...impactEffects({ atMs: 800, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-          {
-            type: 'strike',
-            coefficient: 3
-          },
-          {
-            type: 'control',
-            controlKind: CONTROL.DAZE
-          }
+          { type: 'strike', coefficient: 3 },
+          { type: 'control', controlKind: CONTROL.DAZE }
         ]),
         ...impactEffects({ atMs: 2160, timingAnchor: 'castStart', timingScale: 'fixed' }, [
           {

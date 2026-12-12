@@ -59,7 +59,7 @@ export const eliteLegendInvoked = defineTriggerPoint<Record<string, never>>('rev
 ]);
 
 /** Song grants the accepted invocation's Fervor through the specialization's intrinsic stack delivery. */
-export const invocationFervorGranted = defineTriggerPoint<{
-  readonly sourceId: SkillId;
-  readonly sourceName: string;
-}>('revenant.invocation-fervor-granted', [TRAIT.AMBUSH_COMMANDER]);
+export const invocationFervorGranted = defineTriggerPoint<{ readonly sourceId: SkillId; readonly sourceName: string }>(
+  'revenant.invocation-fervor-granted',
+  [TRAIT.AMBUSH_COMMANDER]
+);

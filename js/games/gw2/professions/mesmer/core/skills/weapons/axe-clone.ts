@@ -13,17 +13,7 @@ export const axeCloneAttack = {
   damageAtMs: 520,
   interval: 1.56,
   conditions: [
-    {
-      type: 'condition',
-      condition: CONDITION.BLEEDING,
-      duration: 1,
-      stacks: 1
-    },
-    {
-      type: 'condition',
-      condition: CONDITION.TORMENT,
-      duration: 1,
-      stacks: 1
-    }
+    { type: 'condition', condition: CONDITION.BLEEDING, duration: 1, stacks: 1 },
+    { type: 'condition', condition: CONDITION.TORMENT, duration: 1, stacks: 1 }
   ]
 } satisfies MesmerCloneAttack;

@@ -120,12 +120,7 @@ test('detailed projection requires its recorder while numeric output never proje
       runtime,
       profession,
       {},
-      {
-        output: 'damage',
-        executed: [],
-        projectDamageReport,
-        damageCompletionTime: () => runtime.time
-      }
+      { output: 'damage', executed: [], projectDamageReport, damageCompletionTime: () => runtime.time }
     ).complete,
     true
   );

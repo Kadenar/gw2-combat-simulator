@@ -27,16 +27,10 @@ function planningState(overrides = {}) {
 }
 
 test('palette state uses and caches the selected insertion checkpoint', () => {
-  const finalState = planningState({
-    atSeconds: 9,
-    activeWeaponSet: 2,
-    profession: { [STATE.RESOURCE]: 5 }
-  });
+  const finalState = planningState({ atSeconds: 9, activeWeaponSet: 2, profession: { [STATE.RESOURCE]: 5 } });
   const checkpoint = planningState({
     atSeconds: 1.2,
-    cooldownsBySkillId: {
-      1: { remainingMs: 3800, readyAtMs: 5000 }
-    },
+    cooldownsBySkillId: { 1: { remainingMs: 3800, readyAtMs: 5000 } },
     profession: { [STATE.RESOURCE]: 2 }
   });
   let previewCount = 0;
@@ -380,10 +374,7 @@ test('native insertion previews project weapon set and cooldown state', async ()
   app.analysis.state.results = simulateGw2({
     profession: adapter.profession,
     rotation: build.rotation,
-    config: {
-      ...config,
-      target: { ...config.target, health: 1 }
-    }
+    config: { ...config, target: { ...config.target, health: 1 } }
   });
   assert.ok(app.analysis.state.results.combatEndTime < app.analysis.state.results.rotationEndTime);
   assert.equal(app.analysis.state.results.planningState.atSeconds, app.analysis.state.results.rotationEndTime);

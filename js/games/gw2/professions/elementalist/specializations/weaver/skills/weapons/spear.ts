@@ -101,13 +101,7 @@ export const WEAVER_SPEAR_SKILL_MECHANICS: Readonly<Record<number, SkillDefiniti
           type: 'elementalist.weaver.arm-spear-followup',
           id: 'additional-strike',
           effects: [
-            {
-              type: 'buff',
-              kind: WEAVER_SPEAR_BUFFS[ID.GALVANIZE],
-              name: 'Galvanize',
-              stacks: 1,
-              duration: 5
-            },
+            { type: 'buff', kind: WEAVER_SPEAR_BUFFS[ID.GALVANIZE], name: 'Galvanize', stacks: 1, duration: 5 },
             ...impactEffects({ atMs: 0, timingAnchor: 'castStart', timingScale: 'cast' }, [
               { type: 'strike', name: 'Galvanize - Additional Strike', coefficient: 3.1 }
             ])
@@ -139,13 +133,7 @@ export const WEAVER_SPEAR_SKILL_MECHANICS: Readonly<Record<number, SkillDefiniti
           type: 'elementalist.weaver.arm-spear-followup',
           id: 'additional-strike',
           effects: [
-            {
-              type: 'buff',
-              kind: WEAVER_SPEAR_BUFFS[ID.FIERY_IMPACT],
-              name: 'Fiery Impact',
-              stacks: 1,
-              duration: 5
-            },
+            { type: 'buff', kind: WEAVER_SPEAR_BUFFS[ID.FIERY_IMPACT], name: 'Fiery Impact', stacks: 1, duration: 5 },
             ...impactEffects({ atMs: 0, timingAnchor: 'castStart', timingScale: 'cast' }, [
               {
                 type: 'strike',
@@ -196,13 +184,7 @@ export const WEAVER_SPEAR_SKILL_MECHANICS: Readonly<Record<number, SkillDefiniti
           type: 'elementalist.weaver.arm-spear-followup',
           id: 'additional-strike',
           effects: [
-            {
-              type: 'buff',
-              kind: WEAVER_SPEAR_BUFFS[ID.ELUTRIATE],
-              name: 'Elutriate',
-              stacks: 1,
-              duration: 5
-            },
+            { type: 'buff', kind: WEAVER_SPEAR_BUFFS[ID.ELUTRIATE], name: 'Elutriate', stacks: 1, duration: 5 },
             ...impactEffects({ atMs: 0, timingAnchor: 'castStart', timingScale: 'cast' }, [
               { type: 'strike', name: 'Elutriate - Additional Strike', coefficient: 1.25 },
               {
@@ -294,13 +276,7 @@ export const WEAVER_SPEAR_SKILL_MECHANICS: Readonly<Record<number, SkillDefiniti
           type: 'elementalist.weaver.arm-spear-followup',
           id: 'additional-strike',
           effects: [
-            {
-              type: 'buff',
-              kind: WEAVER_SPEAR_BUFFS[ID.SHALE_STORM],
-              name: 'Shale Storm',
-              stacks: 1,
-              duration: 5
-            },
+            { type: 'buff', kind: WEAVER_SPEAR_BUFFS[ID.SHALE_STORM], name: 'Shale Storm', stacks: 1, duration: 5 },
             ...impactEffects({ atMs: 0, timingAnchor: 'castStart', timingScale: 'cast' }, [
               { type: 'strike', name: 'Shale Storm - Additional Strike', coefficient: 2 },
               {

@@ -194,11 +194,7 @@ test('Stoic Demeanor reduces only Unbroken Lines on eligible controls using sele
   const tuned = withPatchPreview(guardianProfession, {
     id: 'stoic-preview',
     label: 'Stoic experiment',
-    professions: {
-      guardian: {
-        balanceProfiles: { [TRAIT.STOIC_DEMEANOR]: { fields: { rechargeReduction: 3 } } }
-      }
-    }
+    professions: { guardian: { balanceProfiles: { [TRAIT.STOIC_DEMEANOR]: { fields: { rechargeReduction: 3 } } } } }
   });
   const reductions = [];
   const result = runGuardian(
@@ -295,11 +291,7 @@ test('experimental values select independent catalogs, attributes and worker-saf
 test('Ashes rejects malformed references and missing selected data while intentional removal retains its contract', () => {
   const selected = profession.resolvePatch({ id: patchId }).catalog;
   const mechanic = selected.skillsById.get(ashesBurningSkill.id);
-  const select = (catalog) =>
-    resolveAshes({
-      catalog,
-      traits: new Set([REWORK.RIGHTEOUS_FLAMES])
-    });
+  const select = (catalog) => resolveAshes({ catalog, traits: new Set([REWORK.RIGHTEOUS_FLAMES]) });
   for (const reference of [null, {}, '', NaN]) {
     const skills = new Map(selected.skillsById);
     skills.set(mechanic.id, { ...mechanic, burningOverrideTrait: reference });
@@ -314,11 +306,7 @@ test('Ashes rejects malformed references and missing selected data while intenti
       id: 'ashes-removal',
       label: 'Ashes removal',
       professions: {
-        guardian: {
-          skills: {
-            [removedId]: { removeEffects: [{ type: 'condition', name: 'Burning' }] }
-          }
-        }
+        guardian: { skills: { [removedId]: { removeEffects: [{ type: 'condition', name: 'Burning' }] } } }
       }
     });
     const catalog = patched.resolvePatch({ id: 'ashes-removal' }).catalog;
@@ -329,10 +317,7 @@ test('Ashes rejects malformed references and missing selected data while intenti
 });
 
 test('Ashes inspection retains passive payload tuning with trait producers disabled and leaves charges untouched', () => {
-  const overrides = {
-    selectedTraitIds: [REWORK.RIGHTEOUS_FLAMES],
-    previewValues: { ashesMultiplier: 2 }
-  };
+  const overrides = { selectedTraitIds: [REWORK.RIGHTEOUS_FLAMES], previewValues: { ashesMultiplier: 2 } };
   let before;
   let after;
   const result = run([wait(100)], overrides, {
@@ -376,10 +361,7 @@ test('one eligible personal hit spends one charge for the selected Burning paylo
   const isolated = { runtimeFor: (config) => profession.runtimeFor(config, { traitTriggers: false }) };
   const result = run(
     [SKILL.TOME_OF_JUSTICE, SKILL.ASHES_OF_THE_JUST, wait(1000)],
-    {
-      selectedTraitIds: [REWORK.RIGHTEOUS_FLAMES],
-      previewValues: { ashesMultiplier: 2 }
-    },
+    { selectedTraitIds: [REWORK.RIGHTEOUS_FLAMES], previewValues: { ashesMultiplier: 2 } },
     {
       profession: isolated,
       initialize(runtime) {

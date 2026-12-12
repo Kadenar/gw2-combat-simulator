@@ -81,12 +81,7 @@ test('all migrated profession families share one conformance harness', () => {
     {
       family: elementalistProfession,
       core: elementalistCoreModule,
-      specializations: {
-        Tempest: tempestModule,
-        Weaver: weaverModule,
-        Catalyst: catalystModule,
-        Evoker: evokerModule
-      }
+      specializations: { Tempest: tempestModule, Weaver: weaverModule, Catalyst: catalystModule, Evoker: evokerModule }
     },
     {
       family: engineerProfession,
@@ -156,26 +151,8 @@ test('all migrated profession families share one conformance harness', () => {
 test('elite event presentation is owned by the active specialization', () => {
   const cases = [
     [engineerProfession, 'Holosmith', { type: 'engineer.prime-light-beam-field', at: 0 }],
-    [
-      engineerProfession,
-      'Holosmith',
-      {
-        type: 'engineer.heat',
-        at: 0,
-        reason: 'heat',
-        heat: 25
-      }
-    ],
-    [
-      mesmerProfession,
-      'Chronomancer',
-      {
-        type: 'mesmer.phantasm-resummoned',
-        at: 0,
-        name: 'Phantasm',
-        count: 1
-      }
-    ],
+    [engineerProfession, 'Holosmith', { type: 'engineer.heat', at: 0, reason: 'heat', heat: 25 }],
+    [mesmerProfession, 'Chronomancer', { type: 'mesmer.phantasm-resummoned', at: 0, name: 'Phantasm', count: 1 }],
     [mesmerProfession, 'Troubadour', { type: 'mesmer.instrument', at: 0, instrument: 'Lute' }],
     [necromancerProfession, 'Ritualist', { type: 'necromancer.painful-bond', at: 0 }]
   ];
@@ -257,11 +234,7 @@ test('native module contributions assemble disjoint application and runtime cata
 
   for (const { name, family, catalog, modules } of fixtures) {
     assert.equal(family.catalog, catalog, `${name}:application-catalog`);
-    const contributed = {
-      skills: new Map(),
-      traits: new Map(),
-      specializations: new Map()
-    };
+    const contributed = { skills: new Map(), traits: new Map(), specializations: new Map() };
 
     for (const module of modules) {
       assert.equal(module.kind, 'native-profession-module', `${name}:${module.id}`);
@@ -313,18 +286,8 @@ test('native module contributions assemble disjoint application and runtime cata
   }
 });
 
-const coreSkill = Object.freeze({
-  id: 1,
-  name: 'Core Skill',
-  castTimeMs: 0,
-  effects: []
-});
-const eliteSkill = Object.freeze({
-  id: 2,
-  name: 'Elite Skill',
-  castTimeMs: 0,
-  effects: []
-});
+const coreSkill = Object.freeze({ id: 1, name: 'Core Skill', castTimeMs: 0, effects: [] });
+const eliteSkill = Object.freeze({ id: 2, name: 'Elite Skill', castTimeMs: 0, effects: [] });
 // Synthetic families use the same native authoring boundary as shipped professions.
 function testModule(id, options = {}) {
   return defineNativeModule({
@@ -335,9 +298,7 @@ function testModule(id, options = {}) {
         id === 'Core' ? [{ id: 1, name: 'Core Line', elite: false }] : [{ id: 2, name: 'Elite', elite: true }],
       ...options.data
     },
-    state: options.state || {
-      create: () => (id === 'Core' ? { coreReady: true } : { eliteReady: true })
-    },
+    state: options.state || { create: () => (id === 'Core' ? { coreReady: true } : { eliteReady: true }) },
     modifiers: options.modifiers,
     attributes: options.attributes,
     presentation: options.presentation
@@ -345,12 +306,7 @@ function testModule(id, options = {}) {
 }
 
 function testFamily(core = testModule('Core'), elite = testModule('Elite'), presentation = undefined) {
-  return defineNativeProfession({
-    id: 'family-test',
-    name: 'Family Test',
-    modules: [core, elite],
-    presentation
-  });
+  return defineNativeProfession({ id: 'family-test', name: 'Family Test', modules: [core, elite], presentation });
 }
 
 test('family UI uses active slices, Core-first event precedence, and family vetoes', () => {
@@ -376,12 +332,7 @@ test('family UI uses active slices, Core-first event precedence, and family veto
         event.type === 'shared' || event.type === 'elite-only' ? descriptor('elite') : undefined
     }
   });
-  const family = testFamily(core, elite, {
-    paletteOverride: () => ({
-      available: false,
-      message: 'family veto'
-    })
-  });
+  const family = testFamily(core, elite, { paletteOverride: () => ({ available: false, message: 'family veto' }) });
   const shared = { type: 'shared', at: 0 };
   const eliteOnly = { type: 'elite-only', at: 0 };
 
@@ -420,10 +371,7 @@ test('profession families resolve Core or one known elite and cache contracts', 
     elite.catalog.skills.map((skill) => skill.id),
     [1, 2]
   );
-  assert.deepEqual(core.createState({}), {
-    core: { coreReady: true },
-    specialization: { kind: 'Core', state: {} }
-  });
+  assert.deepEqual(core.createState({}), { core: { coreReady: true }, specialization: { kind: 'Core', state: {} } });
   assert.deepEqual(elite.createState({ specialization: 'Elite' }), {
     core: { coreReady: true },
     specialization: { kind: 'Elite', state: { eliteReady: true } }
@@ -461,22 +409,13 @@ test('family attribute phases preserve rule order and reject duplicate rule iden
   assert.deepEqual(attributes, { power: 100 });
   assert.equal(family.runtimeFor(config).calculations.modifyAttributes, query.calculations.modifyAttributes);
 
-  const duplicate = {
-    id: 'same.power',
-    target: 'attributePower',
-    operation: 'add',
-    amount: 1
-  };
+  const duplicate = { id: 'same.power', target: 'attributePower', operation: 'add', amount: 1 };
 
   assert.throws(
     () =>
       testFamily(
-        testModule('Core', {
-          modifiers: { modifierRules: [duplicate] }
-        }),
-        testModule('Elite', {
-          modifiers: { modifierRules: [duplicate] }
-        })
+        testModule('Core', { modifiers: { modifierRules: [duplicate] } }),
+        testModule('Elite', { modifiers: { modifierRules: [duplicate] } })
       ).resolveProfession({ specialization: 'Elite' }),
     /Duplicate modifier rule same\.power/
   );
@@ -586,12 +525,9 @@ test('native composition preserves fresh state and rejects conflicting state fra
 test('family composition rejects duplicate registries and catalog ids', () => {
   assert.throws(
     () =>
-      testFamily(
-        testModule('Core'),
-        testModule('Elite', {
-          data: { skills: [coreSkill] }
-        })
-      ).resolveProfession({ specialization: 'Elite' }),
+      testFamily(testModule('Core'), testModule('Elite', { data: { skills: [coreSkill] } })).resolveProfession({
+        specialization: 'Elite'
+      }),
     /Duplicate skill id 1/
   );
 });
@@ -841,11 +777,7 @@ test('Guardian presentation and public projection preserve their contracts', () 
     assert.equal(paletteIds.includes('tome-justice'), active === 'Firebrand');
   }
 
-  const result = simulateGw2({
-    profession: guardianProfession,
-    rotation: [],
-    config: { specialization: 'Core' }
-  });
+  const result = simulateGw2({ profession: guardianProfession, rotation: [], config: { specialization: 'Core' } });
 
   // Core publishes no fields owned by inactive specialization modules.
   for (const key of [STATE.ACTIVE_TOME, STATE.TOME_PAGES, STATE.RADIANT_FORGE, STATE.RADIANT_WEAPONS_USED])
@@ -1031,11 +963,7 @@ test('Revenant presentation and public projection preserve their contracts', () 
     assert.equal(resourceIds.includes('affinity'), active === 'Conduit', active);
   }
 
-  const result = simulateGw2({
-    profession: revenantProfession,
-    rotation: [],
-    config: { specialization: 'Core' }
-  });
+  const result = simulateGw2({ profession: revenantProfession, rotation: [], config: { specialization: 'Core' } });
 
   // Core publishes no fields owned by inactive specialization modules.
   for (const key of [STATE.AFFINITY, STATE.KALLAS_FERVOR])

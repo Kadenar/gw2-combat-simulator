@@ -6,9 +6,7 @@ export interface ScrapperState {
 
 /** Creates Scrapper's pending Mass Momentum pulse state. */
 export function createScrapperState(): ScrapperState {
-  return {
-    massMomentumAt: Infinity
-  };
+  return { massMomentumAt: Infinity };
 }
 
 export const scrapperState = defineProfessionSpecializationState('Scrapper', createScrapperState);

@@ -581,11 +581,7 @@ test('first damage anchors combat across empty condition windows', () => {
         condition(0.375, { duration: 1.01 }),
         condition(3.375, { duration: 1, actorType: 'summon', independentConditionOwner: true, summonOwner: 'pet' })
       ],
-      {
-        output,
-        end: 5,
-        target: { conditions: { Bleeding: 1 } }
-      }
+      { output, end: 5, target: { conditions: { Bleeding: 1 } } }
     );
     assert.equal(result.firstHitTime, 0.4);
     assert.ok(result.conditionDamage > 0);
@@ -633,11 +629,7 @@ test('delayed first damage establishes the combat and DPS origins in both output
         condition(8.72, { duration: 2.2 }),
         condition(9.22, { condition: 'Burning', duration: 0.2 })
       ],
-      {
-        output,
-        combatStartTime: 7.88,
-        end: 11.72
-      }
+      { output, combatStartTime: 7.88, end: 11.72 }
     );
     assert.equal(result.firstHitTime, 8.72);
     assert.equal(result.dpsStartTime, 8.72);
@@ -728,10 +720,7 @@ test('buffered decimal rates preserve half-even rounding across shared applicati
             output,
             end: 1,
             target: { health, conditions: {} },
-            query: {
-              statsAt: () => ({ conditionDamage }),
-              conditionMultiplier: () => 1.1
-            }
+            query: { statsAt: () => ({ conditionDamage }), conditionMultiplier: () => 1.1 }
           }
         );
         assert.equal(result.conditionDamage, damage);
@@ -893,9 +882,7 @@ test('ordinary priorities cannot outrank condition settlement', () => {
           priority
         }
       ],
-      {
-        reactions: { 'buff.applied': () => order.push('buff'), 'condition-tick.resolved': () => order.push('tick') }
-      }
+      { reactions: { 'buff.applied': () => order.push('buff'), 'condition-tick.resolved': () => order.push('tick') } }
     );
     assert.deepEqual(order, ['tick', 'buff']);
   }

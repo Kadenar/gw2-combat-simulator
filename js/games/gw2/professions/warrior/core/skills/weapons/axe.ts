@@ -106,22 +106,9 @@ export const WARRIOR_WEAPONS_AXE_SKILL_MECHANICS: Readonly<Record<number, SkillD
       {
         type: 'strike',
         ticks: [200, 360].map((atMs) => ({ atMs, coefficient: 0.88 })),
-        comboFinishers: [
-          {
-            ownerId: 'warrior',
-            finisherType: COMBO_FINISHER.WHIRL
-          }
-        ]
+        comboFinishers: [{ ownerId: 'warrior', finisherType: COMBO_FINISHER.WHIRL }]
       },
-      {
-        type: 'boon',
-        boon: BOON.FURY,
-        duration: 2,
-        stacks: 1,
-        applications: 2,
-        intervalMs: 160,
-        atMs: 200
-      },
+      { type: 'boon', boon: BOON.FURY, duration: 2, stacks: 1, applications: 2, intervalMs: 160, atMs: 200 },
       {
         type: 'condition',
         condition: CONDITION.VULNERABILITY,
@@ -145,13 +132,7 @@ export const WARRIOR_WEAPONS_AXE_SKILL_MECHANICS: Readonly<Record<number, SkillD
     ammoCastLockout: 1,
     castTimeMs: 360,
     dualWieldCastTimeMs: 240,
-    comboFinishers: [
-      {
-        ownerId: 'warrior',
-        finisherType: COMBO_FINISHER.PROJECTILE,
-        chance: 1
-      }
-    ],
+    comboFinishers: [{ ownerId: 'warrior', finisherType: COMBO_FINISHER.PROJECTILE, chance: 1 }],
     // Share impact timing while preserving independent payloads and declaration order.
     effects: impactEffects({ atMs: 280, timingAnchor: 'castStart', timingScale: 'cast' }, [
       {
@@ -171,12 +152,7 @@ export const WARRIOR_WEAPONS_AXE_SKILL_MECHANICS: Readonly<Record<number, SkillD
           }
         ]
       },
-      {
-        type: 'condition',
-        condition: CONDITION.CRIPPLED,
-        stacks: 1,
-        duration: 4
-      }
+      { type: 'condition', condition: CONDITION.CRIPPLED, stacks: 1, duration: 4 }
     ])
   },
   [ID.DUAL_STRIKE]: {
@@ -195,19 +171,8 @@ export const WARRIOR_WEAPONS_AXE_SKILL_MECHANICS: Readonly<Record<number, SkillD
     dualWieldInterruptCommitMs: 280,
     // Share impact timing while preserving independent payloads and declaration order.
     effects: impactEffects({ atMs: 400, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        coefficient: 2.35,
-        hits: 2
-      },
-      {
-        type: 'boon',
-        boon: BOON.QUICKNESS,
-        duration: 2,
-        stacks: 1,
-        applications: 2,
-        intervalMs: 0
-      }
+      { type: 'strike', coefficient: 2.35, hits: 2 },
+      { type: 'boon', boon: BOON.QUICKNESS, duration: 2, stacks: 1, applications: 2, intervalMs: 0 }
     ])
   },
   [ID.WHIRLING_AXE]: {
@@ -223,18 +188,10 @@ export const WARRIOR_WEAPONS_AXE_SKILL_MECHANICS: Readonly<Record<number, SkillD
     effects: [
       {
         type: 'strike',
-        ticks: Array.from({ length: 15 }, (_, index) => ({
-          atMs: 320 + index * 160,
-          coefficient: 0.5592
-        })),
+        ticks: Array.from({ length: 15 }, (_, index) => ({ atMs: 320 + index * 160, coefficient: 0.5592 })),
         timingAnchor: 'castStart',
         timingScale: 'cast',
-        comboFinishers: [
-          {
-            ownerId: 'warrior',
-            finisherType: COMBO_FINISHER.WHIRL
-          }
-        ]
+        comboFinishers: [{ ownerId: 'warrior', finisherType: COMBO_FINISHER.WHIRL }]
       }
     ]
   }

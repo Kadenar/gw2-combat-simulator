@@ -77,10 +77,7 @@ export function createProfessionWeaponData(
           const shared = WEAPON_DATA[name];
           return [
             name,
-            Object.freeze({
-              ...shared,
-              wielding: derivedProfessionWielding(catalog, name, shared.wielding)
-            })
+            Object.freeze({ ...shared, wielding: derivedProfessionWielding(catalog, name, shared.wielding) })
           ];
         })
     )

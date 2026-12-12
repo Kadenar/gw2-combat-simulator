@@ -66,11 +66,7 @@ export function createGuardianBuildDefaults(): GuardianCanonicalBuild {
       Utility3: SKILL.BANE_SIGNET,
       Elite: SKILL.DRAGONS_MAW
     },
-    ...createCommonBuildDefaults({
-      assumptions: {
-        targetSkillActivationsPerSecond: 0
-      }
-    }),
+    ...createCommonBuildDefaults({ assumptions: { targetSkillActivationsPerSecond: 0 } }),
     initialTomePages: 5
   };
 }
@@ -81,13 +77,7 @@ const guardianBuildCodec = createProfessionBuildCodec<GuardianCanonicalBuild>({
   catalog: guardianCatalog,
   createDefaults: createGuardianBuildDefaults,
   // Tome pages are integer-valued; migration truncates before applying bounds.
-  extraFields: {
-    initialTomePages: {
-      type: 'integer',
-      minimum: 0,
-      maximum: 8
-    }
-  },
+  extraFields: { initialTomePages: { type: 'integer', minimum: 0, maximum: 8 } },
   normalizeExtra(build) {
     const { initialResource: _discardedInitialResource, ...current } = build;
     return current;

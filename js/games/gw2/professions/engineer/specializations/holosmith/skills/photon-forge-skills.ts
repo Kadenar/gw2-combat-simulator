@@ -39,13 +39,7 @@ export const HOLOSMITH_PHOTON_FORGE_SKILL_MECHANICS: Readonly<Record<string, Hol
     // Custom: Adds skill heat and handles overheat transitions; see `holosmith/mechanics/photon-forge.ts`.
 
     castTimeMs: 360,
-    comboFinishers: [
-      {
-        ownerId: 'engineer',
-        finisherType: COMBO_FINISHER.PROJECTILE,
-        chance: 0.2
-      }
-    ],
+    comboFinishers: [{ ownerId: 'engineer', finisherType: COMBO_FINISHER.PROJECTILE, chance: 0.2 }],
     effects: [
       {
         weaponStrengthProfileId: 'transform.photon-forge',
@@ -76,13 +70,7 @@ export const HOLOSMITH_PHOTON_FORGE_SKILL_MECHANICS: Readonly<Record<string, Hol
 
     castTimeMs: 520,
     interruptCommitMs: 280,
-    comboFinishers: [
-      {
-        ownerId: 'engineer',
-        finisherType: COMBO_FINISHER.PROJECTILE,
-        chance: 0.2
-      }
-    ],
+    comboFinishers: [{ ownerId: 'engineer', finisherType: COMBO_FINISHER.PROJECTILE, chance: 0.2 }],
     effects: [
       {
         weaponStrengthProfileId: 'transform.photon-forge',
@@ -114,13 +102,7 @@ export const HOLOSMITH_PHOTON_FORGE_SKILL_MECHANICS: Readonly<Record<string, Hol
     // Custom: Adds skill heat and handles overheat transitions; see `holosmith/mechanics/photon-forge.ts`.
 
     castTimeMs: 560,
-    comboFinishers: [
-      {
-        ownerId: 'engineer',
-        finisherType: COMBO_FINISHER.PROJECTILE,
-        chance: 0.2
-      }
-    ],
+    comboFinishers: [{ ownerId: 'engineer', finisherType: COMBO_FINISHER.PROJECTILE, chance: 0.2 }],
     effects: [
       {
         weaponStrengthProfileId: 'transform.photon-forge',
@@ -196,21 +178,8 @@ export const HOLOSMITH_PHOTON_FORGE_SKILL_MECHANICS: Readonly<Record<string, Hol
     heatLoss: 15,
     castTimeMs: 0,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1.1,
-        hits: 1,
-        name: 'Vent Exhaust',
-        actorType: ACTOR.PLAYER,
-        canCrit: false
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.BURNING,
-        stacks: 2,
-        duration: 6,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'strike', coefficient: 1.1, hits: 1, name: 'Vent Exhaust', actorType: ACTOR.PLAYER, canCrit: false },
+      { type: 'condition', condition: CONDITION.BURNING, stacks: 2, duration: 6, actorType: ACTOR.PLAYER }
     ]
   },
   [ID.OVERHEAT]: {
@@ -389,41 +358,11 @@ export const HOLOSMITH_PHOTON_FORGE_SKILL_MECHANICS: Readonly<Record<string, Hol
           ticks: [400, 1800].map((atMs) => ({ atMs, condition: CONDITION.BURNING, stacks: 2, duration: 5 })),
           actorType: ACTOR.PLAYER
         },
-        {
-          type: 'boon',
-          boon: BOON.MIGHT,
-          duration: 8,
-          stacks: 1,
-          atMs: 400
-        },
-        {
-          type: 'boon',
-          boon: BOON.MIGHT,
-          duration: 8,
-          stacks: 1,
-          atMs: 760
-        },
-        {
-          type: 'boon',
-          boon: BOON.MIGHT,
-          duration: 8,
-          stacks: 1,
-          atMs: 1120
-        },
-        {
-          type: 'boon',
-          boon: BOON.MIGHT,
-          duration: 8,
-          stacks: 1,
-          atMs: 1480
-        },
-        {
-          type: 'boon',
-          boon: BOON.MIGHT,
-          duration: 8,
-          stacks: 1,
-          atMs: 1800
-        }
+        { type: 'boon', boon: BOON.MIGHT, duration: 8, stacks: 1, atMs: 400 },
+        { type: 'boon', boon: BOON.MIGHT, duration: 8, stacks: 1, atMs: 760 },
+        { type: 'boon', boon: BOON.MIGHT, duration: 8, stacks: 1, atMs: 1120 },
+        { type: 'boon', boon: BOON.MIGHT, duration: 8, stacks: 1, atMs: 1480 },
+        { type: 'boon', boon: BOON.MIGHT, duration: 8, stacks: 1, atMs: 1800 }
       ])
     ],
     // A released Corona owns its complete heat pulse sequence, including after Forge exit.
@@ -443,13 +382,7 @@ export const HOLOSMITH_PHOTON_FORGE_SKILL_MECHANICS: Readonly<Record<string, Hol
     castTimeMs: 1320,
     // Each launched projectile and matching burn survive independently when the channel ends early.
     interruptMode: 'per-packet',
-    comboFinishers: [
-      {
-        ownerId: 'engineer',
-        finisherType: COMBO_FINISHER.PROJECTILE,
-        chance: 0.2
-      }
-    ],
+    comboFinishers: [{ ownerId: 'engineer', finisherType: COMBO_FINISHER.PROJECTILE, chance: 0.2 }],
     // Share timing defaults while preserving each packet, effect order, and local schedule.
     effects: impactEffects({ timingAnchor: 'castStart', timingScale: 'fixed' }, [
       {
@@ -498,11 +431,7 @@ export const HOLOSMITH_PHOTON_FORGE_SKILL_MECHANICS: Readonly<Record<string, Hol
         forceCrit: true,
         actorType: ACTOR.PLAYER
       },
-      {
-        type: 'control',
-        actorType: ACTOR.PLAYER,
-        controlKind: CONTROL.LAUNCH
-      }
+      { type: 'control', actorType: ACTOR.PLAYER, controlKind: CONTROL.LAUNCH }
     ],
     // Schedule the authored heat at semantic completion through the shared overheat-aware owner.
     sideEffects: [{ on: 'castStart', do: { type: 'engineer.forge-heat' } }]

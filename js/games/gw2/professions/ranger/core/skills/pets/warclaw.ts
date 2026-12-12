@@ -19,14 +19,7 @@ export const RANGER_CORE_WARCLAW_PET_SKILL_MECHANICS: Readonly<Record<number, Sk
     cooldown: 0,
     castTimeMs: RANGER_PET_SKILL_TIMINGS[ID.WARCLAW_SLASH]!.castTimeMs,
     quicknessCastTimeMs: RANGER_PET_SKILL_TIMINGS[ID.WARCLAW_SLASH]!.quicknessCastTimeMs,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 0.35,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 0.35, source: 'ranger-pet', actorType: ACTOR.SUMMON }]
   }),
   // Natural Battle Maul uses wiki PvE effects; the selected pet profile supplies its measured action cadence.
   [ID.WARCLAW_BATTLE_MAUL]: definePetSkill({
@@ -39,12 +32,7 @@ export const RANGER_CORE_WARCLAW_PET_SKILL_MECHANICS: Readonly<Record<number, Sk
     castTimeMs: RANGER_PET_SKILL_TIMINGS[ID.WARCLAW_BATTLE_MAUL]!.castTimeMs,
     quicknessCastTimeMs: RANGER_PET_SKILL_TIMINGS[ID.WARCLAW_BATTLE_MAUL]!.quicknessCastTimeMs,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1.1,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      },
+      { type: 'strike', coefficient: 1.1, source: 'ranger-pet', actorType: ACTOR.SUMMON },
       {
         type: 'condition',
         condition: CONDITION.CRIPPLED,
@@ -66,18 +54,8 @@ export const RANGER_CORE_WARCLAW_PET_SKILL_MECHANICS: Readonly<Record<number, Sk
     castTimeMs: RANGER_PET_SKILL_TIMINGS[ID.WARCLAW_BOP]!.castTimeMs,
     quicknessCastTimeMs: RANGER_PET_SKILL_TIMINGS[ID.WARCLAW_BOP]!.quicknessCastTimeMs,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      },
-      {
-        type: 'control',
-        controlKind: CONTROL.KNOCKDOWN,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      }
+      { type: 'strike', coefficient: 1, source: 'ranger-pet', actorType: ACTOR.SUMMON },
+      { type: 'control', controlKind: CONTROL.KNOCKDOWN, source: 'ranger-pet', actorType: ACTOR.SUMMON }
     ]
   }),
   [ID.RALLYING_ROAR]: definePetSkill({

@@ -20,12 +20,7 @@ export const RANGER_CORE_PHOENIX_PET_SKILL_MECHANICS: Readonly<Record<number, Sk
     castTimeMs: RANGER_PET_SKILL_TIMINGS[ID.PHOENIX_WICKED_BITE]!.castTimeMs,
     quicknessCastTimeMs: RANGER_PET_SKILL_TIMINGS[ID.PHOENIX_WICKED_BITE]!.quicknessCastTimeMs,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 0.43,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      },
+      { type: 'strike', coefficient: 0.43, source: 'ranger-pet', actorType: ACTOR.SUMMON },
       {
         type: 'condition',
         condition: CONDITION.VULNERABILITY,
@@ -46,14 +41,7 @@ export const RANGER_CORE_PHOENIX_PET_SKILL_MECHANICS: Readonly<Record<number, Sk
     cooldown: 20,
     castTimeMs: RANGER_PET_SKILL_TIMINGS[ID.PHOENIX_DASH]!.castTimeMs,
     quicknessCastTimeMs: RANGER_PET_SKILL_TIMINGS[ID.PHOENIX_DASH]!.quicknessCastTimeMs,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 1,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 1, source: 'ranger-pet', actorType: ACTOR.SUMMON }]
   }),
   // Natural Wing Buffet uses wiki PvE effects; the selected pet profile supplies its measured action cadence.
   [ID.PHOENIX_WING_BUFFET]: definePetSkill({
@@ -66,18 +54,8 @@ export const RANGER_CORE_PHOENIX_PET_SKILL_MECHANICS: Readonly<Record<number, Sk
     castTimeMs: RANGER_PET_SKILL_TIMINGS[ID.PHOENIX_WING_BUFFET]!.castTimeMs,
     quicknessCastTimeMs: RANGER_PET_SKILL_TIMINGS[ID.PHOENIX_WING_BUFFET]!.quicknessCastTimeMs,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 0.8,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      },
-      {
-        type: 'control',
-        controlKind: CONTROL.LAUNCH,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      }
+      { type: 'strike', coefficient: 0.8, source: 'ranger-pet', actorType: ACTOR.SUMMON },
+      { type: 'control', controlKind: CONTROL.LAUNCH, source: 'ranger-pet', actorType: ACTOR.SUMMON }
     ]
   }),
   [ID.GALE_BREATH]: definePetSkill({
@@ -88,14 +66,6 @@ export const RANGER_CORE_PHOENIX_PET_SKILL_MECHANICS: Readonly<Record<number, Sk
 
     cooldown: 20,
     quicknessCastTimeMs: 667,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 0.8,
-        hits: 1,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 0.8, hits: 1, source: 'ranger-pet', actorType: ACTOR.SUMMON }]
   })
 };

@@ -122,11 +122,7 @@ export function normalizeWarriorLogActions(context: LogActionNormalizationContex
       (action) => action.canonicalSkillId !== ID.LESSER_SIGNET_OF_MIGHT
     ),
     [
-      {
-        startId: REND_ANIMATION_ID,
-        finishId: REND_FOLLOW_UP_ANIMATION_ID,
-        maximumGapMs: COMPOSITE_SIGNAL_WINDOW_MS
-      },
+      { startId: REND_ANIMATION_ID, finishId: REND_FOLLOW_UP_ANIMATION_ID, maximumGapMs: COMPOSITE_SIGNAL_WINDOW_MS },
       { startId: 14446, finishId: 14493, maximumGapMs: COMPOSITE_SIGNAL_WINDOW_MS }
     ],
     (action, followUp) =>

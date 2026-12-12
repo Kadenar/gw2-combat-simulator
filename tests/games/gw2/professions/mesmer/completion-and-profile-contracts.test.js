@@ -171,9 +171,7 @@ test('core control events are owned by skill definitions across ordinary and rep
         const runtime = mesmerProfession.runtimeFor(runtimeConfig);
         return {
           ...runtime,
-          catalog: applySkillPatch(runtime.catalog, {
-            skills: { [skillId]: { removeEffects: [{ type: 'control' }] } }
-          })
+          catalog: applySkillPatch(runtime.catalog, { skills: { [skillId]: { removeEffects: [{ type: 'control' }] } } })
         };
       }
     };

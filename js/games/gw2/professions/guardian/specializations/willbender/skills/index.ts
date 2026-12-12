@@ -40,25 +40,11 @@ export const WILLBENDER_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition
     cooldown: 15,
     castTimeMs: 200,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 0.33,
-        hits: 1
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.BLINDNESS,
-        stacks: 1,
-        duration: 5
-      }
+      { type: 'strike', coefficient: 0.33, hits: 1 },
+      { type: 'condition', condition: CONDITION.BLINDNESS, stacks: 1, duration: 5 }
     ],
     // Expose the follow-up on commitment; its declaration owns the window.
-    sideEffects: [
-      {
-        on: 'castCommit',
-        do: { type: 'flipArm', skillId: ID.QUICK_RETRIBUTION, durationSec: 15 }
-      }
-    ]
+    sideEffects: [{ on: 'castCommit', do: { type: 'flipArm', skillId: ID.QUICK_RETRIBUTION, durationSec: 15 } }]
   },
   [ID.WILLBENDER_FLAMES]: {
     name: 'Willbender Flames',
@@ -87,18 +73,8 @@ export const WILLBENDER_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition
         weapon: 'Profession Mechanic',
         name: 'Crashing Courage - Initial Damage'
       },
-      {
-        type: 'boon',
-        boon: BOON.AEGIS,
-        stacks: 1,
-        duration: 4
-      },
-      {
-        type: 'boon',
-        boon: BOON.STABILITY,
-        stacks: 1,
-        duration: 4
-      }
+      { type: 'boon', boon: BOON.AEGIS, stacks: 1, duration: 4 },
+      { type: 'boon', boon: BOON.STABILITY, stacks: 1, duration: 4 }
     ]),
     // Accepted activations launch the self window and autonomous flame group.
     sideEffects: [
@@ -109,27 +85,9 @@ export const WILLBENDER_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition
           type: 'guardian.start-courage',
           id: 'virtue',
           effects: [
-            {
-              type: 'buff',
-              name: 'courage',
-              kind: 'courage',
-              stacks: 1,
-              duration: 6
-            },
-            {
-              type: 'boon',
-              name: 'aegis',
-              boon: 'aegis',
-              stacks: 1,
-              duration: 4
-            },
-            {
-              type: 'boon',
-              name: 'stability',
-              boon: 'stability',
-              stacks: 1,
-              duration: 4
-            }
+            { type: 'buff', name: 'courage', kind: 'courage', stacks: 1, duration: 6 },
+            { type: 'boon', name: 'aegis', boon: 'aegis', stacks: 1, duration: 4 },
+            { type: 'boon', name: 'stability', boon: 'stability', stacks: 1, duration: 4 }
           ]
         }
       }
@@ -145,15 +103,8 @@ export const WILLBENDER_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition
 
     castTimeMs: 200,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 0.75,
-        hits: 1
-      },
-      {
-        type: 'control',
-        controlKind: CONTROL.STUN
-      }
+      { type: 'strike', coefficient: 0.75, hits: 1 },
+      { type: 'control', controlKind: CONTROL.STUN }
     ]
   },
   [ID.HEAVENS_PALM]: {
@@ -166,15 +117,8 @@ export const WILLBENDER_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition
     cooldown: 20,
     castTimeMs: 960,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 3,
-        hits: 1
-      },
-      {
-        type: 'control',
-        controlKind: CONTROL.KNOCKBACK
-      }
+      { type: 'strike', coefficient: 3, hits: 1 },
+      { type: 'control', controlKind: CONTROL.KNOCKBACK }
     ]
   },
   [ID.WHIRLING_LIGHT]: {
@@ -206,21 +150,11 @@ export const WILLBENDER_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition
       },
       {
         type: 'condition',
-        ticks: [280, 480, 680, 880].map((atMs) => ({
-          atMs,
-          condition: CONDITION.WEAKNESS,
-          stacks: 1,
-          duration: 3
-        }))
+        ticks: [280, 480, 680, 880].map((atMs) => ({ atMs, condition: CONDITION.WEAKNESS, stacks: 1, duration: 3 }))
       },
       {
         type: 'condition',
-        ticks: [280, 480, 680, 880].map((atMs) => ({
-          atMs,
-          condition: CONDITION.BURNING,
-          stacks: 1,
-          duration: 3
-        }))
+        ticks: [280, 480, 680, 880].map((atMs) => ({ atMs, condition: CONDITION.BURNING, stacks: 1, duration: 3 }))
       }
     ])
   },
@@ -244,15 +178,7 @@ export const WILLBENDER_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition
         do: {
           type: 'guardian.start-resolve',
           id: 'virtue',
-          effects: [
-            {
-              type: 'buff',
-              name: 'resolve',
-              kind: 'resolve',
-              stacks: 1,
-              duration: 6
-            }
-          ]
+          effects: [{ type: 'buff', name: 'resolve', kind: 'resolve', stacks: 1, duration: 6 }]
         }
       }
     ]
@@ -335,15 +261,7 @@ export const WILLBENDER_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition
         do: {
           type: 'guardian.start-justice',
           id: 'virtue',
-          effects: [
-            {
-              type: 'buff',
-              name: 'justice',
-              kind: 'justice',
-              stacks: 1,
-              duration: 8
-            }
-          ]
+          effects: [{ type: 'buff', name: 'justice', kind: 'justice', stacks: 1, duration: 8 }]
         }
       }
     ]
@@ -369,15 +287,8 @@ export const WILLBENDER_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition
     cooldown: 0,
     castTimeMs: 200,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1,
-        hits: 1
-      },
-      {
-        type: 'control',
-        controlKind: CONTROL.DAZE
-      }
+      { type: 'strike', coefficient: 1, hits: 1 },
+      { type: 'control', controlKind: CONTROL.DAZE }
     ],
     // The follow-up owns the outgoing daze; Roiling Light only breaks the player's stun and opens this window.
     sideEffects: [{ on: 'castCommit', do: { type: 'flipConsume', skillId: ID.QUICK_RETRIBUTION } }]

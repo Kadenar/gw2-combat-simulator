@@ -40,13 +40,7 @@ export const TARGET_HEALTH_BANDS = [
 export type TargetHealthBandId = (typeof TARGET_HEALTH_BANDS)[number]['id'];
 
 export type TargetHealthBandDps = Readonly<
-  Record<
-    TargetHealthBandId,
-    {
-      readonly cumulative: number | null;
-      readonly phase: number | null;
-    }
-  >
+  Record<TargetHealthBandId, { readonly cumulative: number | null; readonly phase: number | null }>
 >;
 
 /** Combines combat-clock metrics with observed idle time and rotation input activity. */
@@ -121,29 +115,13 @@ export function baseResultSummaryMetrics(result: Gw2ResolverResult): ResultSumma
   const deathTime = result.deathTime == null ? null : Number(result.deathTime);
   const metrics: ResultSummaryMetric[] =
     deathTime == null
-      ? [
-          {
-            label: 'Duration',
-            value: `${duration.toFixed(3)}s`,
-            className: ''
-          }
-        ]
-      : [
-          {
-            label: 'Kill Time',
-            value: `${deathTime.toFixed(3)}s`,
-            className: 'kill-time'
-          }
-        ];
+      ? [{ label: 'Duration', value: `${duration.toFixed(3)}s`, className: '' }]
+      : [{ label: 'Kill Time', value: `${deathTime.toFixed(3)}s`, className: 'kill-time' }];
   metrics.push(
     { label: 'Player Damage', value: format(result.totalDamage), className: '', group: ACTOR.PLAYER },
     { label: 'Player DPS', value: format(result.dps), className: 'dps', group: ACTOR.PLAYER },
     { label: 'Strike', value: format(result.strikeDamage), className: '' },
-    {
-      label: 'Condition',
-      value: format(result.conditionDamage),
-      className: 'condi'
-    }
+    { label: 'Condition', value: format(result.conditionDamage), className: 'condi' }
   );
 
   if (Number(result.environmentDamage || 0) > 0) {

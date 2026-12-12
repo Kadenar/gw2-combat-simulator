@@ -81,10 +81,7 @@ export function razorclawsRage(
   const duration = Math.max(0, effectNumber(profile, buff, 'duration'));
   const charges = Math.max(0, Math.trunc(effectNumber(profile, buff, 'stacks')));
   // Every recipient's grant is blocked at its arming instant, so no strike at that timestamp can spend it.
-  const arm = (): ChargeGrant => ({
-    ...createChargeGrant(charges, runtime.time + duration),
-    readyAt: runtime.time
-  });
+  const arm = (): ChargeGrant => ({ ...createChargeGrant(charges, runtime.time + duration), readyAt: runtime.time });
   const state = renegadeState.from(runtime.profession);
   state.razorclawsRage = arm();
   // The controller only offers strikes; each ally's charges, expiry, and cooldown follow the player's policy.

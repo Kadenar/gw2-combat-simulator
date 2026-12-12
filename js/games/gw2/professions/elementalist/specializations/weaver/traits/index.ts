@@ -49,9 +49,7 @@ const elementalRefreshment = defineTrait({
 
 const elementalPolyphony = defineTrait({
   id: TRAIT.ELEMENTAL_POLYPHONY,
-  balance: {
-    attributeBonuses: { power: 200, ferocity: 200, healingPower: 200, conditionDamage: 200 }
-  },
+  balance: { attributeBonuses: { power: 200, ferocity: 200, healingPower: 200, conditionDamage: 200 } },
   // Each distinct active attunement contributes once, including configured hands before runtime exists.
   attributes(context) {
     const config: ElementalistConfig | undefined = context.config;
@@ -104,15 +102,7 @@ const superiorElements = defineTrait({
   balance: {
     criticalChance: 0.2,
     internalCooldown: 4,
-    effects: [
-      {
-        type: 'condition',
-        name: CONDITION.WEAKNESS,
-        condition: CONDITION.WEAKNESS,
-        stacks: 1,
-        duration: 5
-      }
-    ]
+    effects: [{ type: 'condition', name: CONDITION.WEAKNESS, condition: CONDITION.WEAKNESS, stacks: 1, duration: 5 }]
   },
   modifierRules: [
     {
@@ -129,9 +119,7 @@ const superiorElements = defineTrait({
 
 const elementalPursuit = defineTrait({
   id: TRAIT.ELEMENTAL_PURSUIT,
-  balance: {
-    effects: [{ type: 'boon', name: BOON.SWIFTNESS, boon: BOON.SWIFTNESS, stacks: 1, duration: 3 }]
-  },
+  balance: { effects: [{ type: 'boon', name: BOON.SWIFTNESS, boon: BOON.SWIFTNESS, stacks: 1, duration: 3 }] },
   triggers: [
     {
       emit: TRAIT.ELEMENTAL_PURSUIT,
@@ -153,9 +141,7 @@ const elementalPursuit = defineTrait({
 
 const weaversProwess = defineTrait({
   id: TRAIT.WEAVERS_PROWESS,
-  balance: {
-    effects: [{ type: 'boon', name: BOON.RESISTANCE, boon: BOON.RESISTANCE, stacks: 1, duration: 3 }]
-  },
+  balance: { effects: [{ type: 'boon', name: BOON.RESISTANCE, boon: BOON.RESISTANCE, stacks: 1, duration: 3 }] },
   triggers: [
     onTriggerPoint(weaverAttunementCompleted, {
       run: (runtime: ElementalistRuntime, input: WeaverTransition) => applyWeaversProwess(runtime, input)
@@ -177,9 +163,7 @@ const swiftRevenge = defineTrait({
 
 const bolsteredElements = defineTrait({
   id: TRAIT.BOLSTERED_ELEMENTS,
-  balance: {
-    effects: [{ type: 'boon', name: BOON.PROTECTION, boon: BOON.PROTECTION, stacks: 1, duration: 3 }]
-  },
+  balance: { effects: [{ type: 'boon', name: BOON.PROTECTION, boon: BOON.PROTECTION, stacks: 1, duration: 3 }] },
   triggers: [onTriggerPoint(weaverCastCompleted, { run: applyBolsteredElements })]
 });
 

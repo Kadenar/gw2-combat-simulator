@@ -79,20 +79,8 @@ export const THIEF_WEAPONS_SPEAR_SKILL_MECHANICS: Readonly<Record<number, SkillD
     // Preserve the measured repeat cadence for the spear autoattack.
     castTimeMs: 560,
     effects: impactEffects({ atMs: 0, timingAnchor: 'castEnd', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        coefficient: 0.375,
-        hits: 1,
-        name: 'Barbed Spear',
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.BLEEDING,
-        stacks: 1,
-        duration: 2.25,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'strike', coefficient: 0.375, hits: 1, name: 'Barbed Spear', actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.BLEEDING, stacks: 1, duration: 2.25, actorType: ACTOR.PLAYER }
     ])
   },
   [ID.MANTIS_STING]: {
@@ -109,27 +97,9 @@ export const THIEF_WEAPONS_SPEAR_SKILL_MECHANICS: Readonly<Record<number, SkillD
     castTimeMs: 400,
     // The impact precedes recovery, so its conditions and on-hit effects can affect the next proc window.
     effects: impactEffects({ atMs: 320, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        coefficient: 1,
-        hits: 1,
-        name: 'Mantis Sting',
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.CRIPPLED,
-        stacks: 1,
-        duration: 3,
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.BLEEDING,
-        stacks: 1,
-        duration: 4,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'strike', coefficient: 1, hits: 1, name: 'Mantis Sting', actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.CRIPPLED, stacks: 1, duration: 3, actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.BLEEDING, stacks: 1, duration: 4, actorType: ACTOR.PLAYER }
     ]),
     // The skill owns this transition at successful commitment.
     sideEffects: [{ on: 'castCommit', do: { type: 'thief.spear-chain' } }]
@@ -151,27 +121,9 @@ export const THIEF_WEAPONS_SPEAR_SKILL_MECHANICS: Readonly<Record<number, SkillD
     effects: impactEffects(
       { atMs: 480, timingAnchor: 'castStart', timingScale: 'fixed', persistsAfterInterrupt: true },
       [
-        {
-          type: 'strike',
-          coefficient: 1.2,
-          hits: 1,
-          name: 'Entangling Asp',
-          actorType: ACTOR.PLAYER
-        },
-        {
-          type: 'condition',
-          condition: CONDITION.POISONED,
-          stacks: 1,
-          duration: 2,
-          actorType: ACTOR.PLAYER
-        },
-        {
-          type: 'condition',
-          condition: CONDITION.IMMOBILIZED,
-          stacks: 1,
-          duration: 2,
-          actorType: ACTOR.PLAYER
-        }
+        { type: 'strike', coefficient: 1.2, hits: 1, name: 'Entangling Asp', actorType: ACTOR.PLAYER },
+        { type: 'condition', condition: CONDITION.POISONED, stacks: 1, duration: 2, actorType: ACTOR.PLAYER },
+        { type: 'condition', condition: CONDITION.IMMOBILIZED, stacks: 1, duration: 2, actorType: ACTOR.PLAYER }
       ]
     ),
     // The skill owns this transition at successful commitment.
@@ -204,34 +156,10 @@ export const THIEF_WEAPONS_SPEAR_SKILL_MECHANICS: Readonly<Record<number, SkillD
       }
     ],
     effects: impactEffects({ atMs: 560, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        coefficient: 1.8,
-        hits: 1,
-        name: 'Falling Spider',
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.BLEEDING,
-        stacks: 1,
-        duration: 3.5,
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.POISONED,
-        stacks: 1,
-        duration: 3.5,
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.VULNERABILITY,
-        stacks: 4,
-        duration: 8,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'strike', coefficient: 1.8, hits: 1, name: 'Falling Spider', actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.BLEEDING, stacks: 1, duration: 3.5, actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.POISONED, stacks: 1, duration: 3.5, actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 4, duration: 8, actorType: ACTOR.PLAYER }
     ]),
     // The skill owns this transition at successful commitment.
     sideEffects: [{ on: 'castCommit', do: { type: 'thief.spear-chain' } }]
@@ -249,20 +177,8 @@ export const THIEF_WEAPONS_SPEAR_SKILL_MECHANICS: Readonly<Record<number, SkillD
     cooldown: 0,
     castTimeMs: 680,
     effects: impactEffects({ atMs: 0, timingAnchor: 'castEnd', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        coefficient: 0.8,
-        hits: 1,
-        name: 'Unsuspecting Strike',
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.VULNERABILITY,
-        stacks: 1,
-        duration: 6,
-        actorType: ACTOR.PLAYER
-      },
+      { type: 'strike', coefficient: 0.8, hits: 1, name: 'Unsuspecting Strike', actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 1, duration: 6, actorType: ACTOR.PLAYER },
       {
         type: 'condition',
         condition: CONDITION.BLEEDING,
@@ -325,13 +241,7 @@ export const THIEF_WEAPONS_SPEAR_SKILL_MECHANICS: Readonly<Record<number, SkillD
           actorType: ACTOR.PLAYER,
           canCrit: false
         },
-        {
-          type: 'condition',
-          condition: CONDITION.WEAKNESS,
-          stacks: 1,
-          duration: 3,
-          actorType: ACTOR.PLAYER
-        }
+        { type: 'condition', condition: CONDITION.WEAKNESS, stacks: 1, duration: 3, actorType: ACTOR.PLAYER }
       ])
     ],
     // The skill owns this transition at successful commitment.
@@ -401,27 +311,9 @@ export const THIEF_WEAPONS_SPEAR_SKILL_MECHANICS: Readonly<Record<number, SkillD
     effects: [
       // The landed throw starts hit-triggered cooldowns before its recovery ends.
       ...impactEffects({ atMs: 280, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-        {
-          type: 'strike',
-          coefficient: 0.5,
-          hits: 1,
-          name: 'Distracting Throw',
-          actorType: ACTOR.PLAYER
-        },
-        {
-          type: 'condition',
-          condition: CONDITION.CRIPPLED,
-          stacks: 1,
-          duration: 3,
-          actorType: ACTOR.PLAYER
-        },
-        {
-          type: 'condition',
-          condition: CONDITION.VULNERABILITY,
-          stacks: 3,
-          duration: 6,
-          actorType: ACTOR.PLAYER
-        }
+        { type: 'strike', coefficient: 0.5, hits: 1, name: 'Distracting Throw', actorType: ACTOR.PLAYER },
+        { type: 'condition', condition: CONDITION.CRIPPLED, stacks: 1, duration: 3, actorType: ACTOR.PLAYER },
+        { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 3, duration: 6, actorType: ACTOR.PLAYER }
       ]),
       {
         type: 'control',

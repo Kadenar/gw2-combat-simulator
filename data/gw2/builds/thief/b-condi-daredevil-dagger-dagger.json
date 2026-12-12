@@ -29,40 +29,16 @@
   "utility": "Toxic Tuning Crystal",
   "jadeBotCore": true,
   "infusions": [
-    {
-      "stat": "Condition Damage",
-      "count": 18
-    },
-    {
-      "stat": "Power",
-      "count": 0
-    },
-    {
-      "stat": "Precision",
-      "count": 0
-    }
+    { "stat": "Condition Damage", "count": 18 },
+    { "stat": "Power", "count": 0 },
+    { "stat": "Precision", "count": 0 }
   ],
   "specializations": [
-    {
-      "name": "Deadly Arts",
-      "traits": "3-2-1"
-    },
-    {
-      "name": "Trickery",
-      "traits": "1-1-3"
-    },
-    {
-      "name": "Daredevil",
-      "traits": "1-2-1"
-    }
+    { "name": "Deadly Arts", "traits": "3-2-1" },
+    { "name": "Trickery", "traits": "1-1-3" },
+    { "name": "Daredevil", "traits": "1-2-1" }
   ],
-  "selectedSkillIds": {
-    "Heal": 30400,
-    "Utility1": 13028,
-    "Utility2": 13037,
-    "Utility3": 13026,
-    "Elite": 13082
-  },
+  "selectedSkillIds": { "Heal": 30400, "Utility1": 13028, "Utility2": 13037, "Utility3": 13026, "Elite": 13082 },
   "selectedDodge": "Lotus Training",
   "assumptions": {
     "might": 25,

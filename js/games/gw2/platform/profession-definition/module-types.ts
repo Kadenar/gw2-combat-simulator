@@ -112,9 +112,7 @@ export type AnyNativeModule<TId extends string = string, TSkill extends Skill = 
 >;
 
 type NativeModuleState<TModule> = TModule extends {
-  readonly state: {
-    readonly create: (...args: never[]) => infer TState;
-  };
+  readonly state: { readonly create: (...args: never[]) => infer TState };
 }
   ? TState
   : never;
@@ -126,10 +124,7 @@ type NativeCoreState<TModules extends readonly AnyNativeModule[]> = NativeModule
 type NativeSpecializationState<TModules extends readonly AnyNativeModule[]> =
   Exclude<TModules[number], { readonly id: 'Core' }> extends infer TModule
     ? TModule extends AnyNativeModule
-      ? {
-          readonly kind: TModule['id'];
-          readonly state: NativeModuleState<TModule>;
-        }
+      ? { readonly kind: TModule['id']; readonly state: NativeModuleState<TModule> }
       : never
     : never;
 

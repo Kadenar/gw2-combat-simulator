@@ -59,11 +59,7 @@ test('Fresh Air candidates wait for the actual critical fact', () => {
   const air = ELEMENTALIST_ATTUNEMENT_SKILL_IDS.Air;
   const result = runElementalist(
     ['__combat_start', { type: 'wait', durationMs: 4000 }],
-    {
-      specialization: 'Core',
-      startAttunement: 'Water',
-      selectedTraitIds: [ELEMENTALIST_TRAIT_IDS.FRESH_AIR]
-    },
+    { specialization: 'Core', startAttunement: 'Water', selectedTraitIds: [ELEMENTALIST_TRAIT_IDS.FRESH_AIR] },
     {
       initialize: (r) => {
         r.cooldownController.setReadyAt(air, 10);

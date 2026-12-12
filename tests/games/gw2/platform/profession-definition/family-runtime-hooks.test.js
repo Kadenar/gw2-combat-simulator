@@ -44,19 +44,11 @@ test('family bindings compose before selected modules and stay isolated across c
 test('family bindings retain duplicate-owner and unsupported-hook validation', () => {
   const definition = { id: 'fixture', name: 'Fixture', modules: [module('Core', { tasks: { owned() {} } })] };
   assert.throws(
-    () =>
-      defineNativeProfession({
-        ...definition,
-        runtimeHooks: () => ({ tasks: { owned() {} } })
-      }).runtimeFor({}),
+    () => defineNativeProfession({ ...definition, runtimeHooks: () => ({ tasks: { owned() {} } }) }).runtimeFor({}),
     /Duplicate hook tasks owner/
   );
   assert.throws(
-    () =>
-      defineNativeProfession({
-        ...definition,
-        runtimeHooks: () => ({ unsupported() {} })
-      }).runtimeFor({}),
+    () => defineNativeProfession({ ...definition, runtimeHooks: () => ({ unsupported() {} }) }).runtimeFor({}),
     /Unsupported runtime hook unsupported/
   );
 });

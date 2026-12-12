@@ -70,15 +70,7 @@ const shrike = defineTrait({
   balance: {
     threshold: 12,
     resourceGain: 1,
-    effects: [
-      {
-        name: 'Strike',
-        type: 'strike',
-        coefficient: 0.8,
-        hits: 3,
-        atMs: 0
-      }
-    ]
+    effects: [{ name: 'Strike', type: 'strike', coefficient: 0.8, hits: 3, atMs: 0 }]
   },
   triggers: [
     onTriggerPoint(missileResolved, {
@@ -90,9 +82,7 @@ const shrike = defineTrait({
 /** Owns Wuthering Wind's live tuning and trait behavior. */
 const wutheringWind = defineTrait({
   id: TRAIT.WUTHERING_WIND,
-  balance: {
-    effects: [{ name: 'Strike', type: 'strike', coefficient: 2, hits: 1 }]
-  },
+  balance: { effects: [{ name: 'Strike', type: 'strike', coefficient: 2, hits: 1 }] },
   triggers: [
     onTriggerPoint(cycloneBowCompleted, {
       when: (_runtime, input: TriggerPointInput<typeof cycloneBowCompleted>) => input.skill.id === ID.BLUSTER,
@@ -107,10 +97,7 @@ const wutheringWind = defineTrait({
 /** Owns Thrill of the Catch's live tuning and trait behavior. */
 const thrillOfTheCatch = defineTrait({
   id: TRAIT.THRILL_OF_THE_CATCH,
-  balance: {
-    internalCooldown: 0.25,
-    resourceGain: 1
-  },
+  balance: { internalCooldown: 0.25, resourceGain: 1 },
   triggers: [
     onTriggerPoint(galeshotControlAccepted, {
       run: (runtime, input: TriggerPointInput<typeof galeshotControlAccepted>) =>

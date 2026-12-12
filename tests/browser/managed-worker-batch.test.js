@@ -30,11 +30,7 @@ test('managed worker batches terminate completed and failed workers and reject s
       this.listeners.get('message')?.({ data: message });
     }
   }
-  Object.defineProperty(globalThis, 'Worker', {
-    configurable: true,
-    writable: true,
-    value: ControlledWorker
-  });
+  Object.defineProperty(globalThis, 'Worker', { configurable: true, writable: true, value: ControlledWorker });
 
   const failures = [];
   const handled = [];

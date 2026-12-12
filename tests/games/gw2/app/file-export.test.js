@@ -31,11 +31,7 @@ test('build import and export leave rotation state separate', async () => {
   const current = createDefaultBuild(adapter);
 
   current.rotation = ['Keep this rotation'];
-  const imported = {
-    ...createDefaultBuild(adapter),
-    rune: 'Krait',
-    rotation: ['Do not import this rotation']
-  };
+  const imported = { ...createDefaultBuild(adapter), rune: 'Krait', rotation: ['Do not import this rotation'] };
 
   const loaded = replaceBuildConfiguration(imported, current, adapter);
   const exported = getBuildExportPayload(loaded);

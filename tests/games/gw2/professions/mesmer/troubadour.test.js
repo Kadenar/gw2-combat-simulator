@@ -320,11 +320,7 @@ test('Cry of Pain upgrades only the player Flustering Flute confusion', () => {
 
 test('Shatter Storm gives Lively Lute a second charge without a full cooldown', () => {
   const config = (selectedTraitIds) =>
-    defaultSimulationConfig({
-      specialization: 'Troubadour',
-      initialResource: 3,
-      selectedTraitIds
-    });
+    defaultSimulationConfig({ specialization: 'Troubadour', initialResource: 3, selectedTraitIds });
   const ordinary = simulateMesmer(
     [
       { type: 'cast', skillId: 76552 },
@@ -551,11 +547,7 @@ test('Tortured Mastermind and Soulkeeper require their matching instrument for n
         tale,
         { type: 'wait', durationMs: 100 }
       ],
-      {
-        specialization: 'Troubadour',
-        initialResource: 0,
-        selectedTraitIds: []
-      }
+      { specialization: 'Troubadour', initialResource: 0, selectedTraitIds: [] }
     );
     assert.deepEqual(result.warnings, []);
     assert.equal(result.planningState.profession[STATE.NOTES].value, 0);
@@ -735,10 +727,7 @@ test('Troubadour uses initial endurance and Energy grants through the shared poo
 test('Troubadour instrument note spends retain rotation timeline metadata', () => {
   const result = simulateMesmer(
     [{ type: 'cast', skillId: 76552 }, 'Tale of the Soulkeeper', 'Flustering Flute'],
-    defaultSimulationConfig({
-      specialization: 'Troubadour',
-      initialResource: 3
-    })
+    defaultSimulationConfig({ specialization: 'Troubadour', initialResource: 3 })
   );
   const spends = mechanicResourceSpends(result);
 
@@ -824,10 +813,7 @@ test('Troubadour instrument note spends retain rotation timeline metadata', () =
 
   const empty = simulateMesmer(
     ['Deafening Drum'],
-    defaultSimulationConfig({
-      specialization: 'Troubadour',
-      initialResource: 0
-    })
+    defaultSimulationConfig({ specialization: 'Troubadour', initialResource: 0 })
   );
 
   assert.deepEqual(mechanicResourceSpends(empty).get(0), {
@@ -845,10 +831,7 @@ test('Troubadour instrument note spends retain rotation timeline metadata', () =
 test('Troubadour adept and support traits emit their modeled effects', () => {
   const resonance = simulateMesmer(
     ['Flustering Flute', 'Dodge', 'Dodge', 'Dodge'],
-    defaultSimulationConfig({
-      specialization: 'Troubadour',
-      initialResource: 3
-    })
+    defaultSimulationConfig({ specialization: 'Troubadour', initialResource: 3 })
   );
 
   // Flute and Vigor add to 8.75 endurance/sec; availability is detected on the next server tick.
@@ -857,11 +840,7 @@ test('Troubadour adept and support traits emit their modeled effects', () => {
 
   const mayhem = simulateMesmer(
     ['Flustering Flute', 'Dodge', 'Flustering Flute'],
-    defaultSimulationConfig({
-      specialization: 'Troubadour',
-      initialResource: 0,
-      selectedTraitIds: [TRAIT.MAYHEM]
-    })
+    defaultSimulationConfig({ specialization: 'Troubadour', initialResource: 0, selectedTraitIds: [TRAIT.MAYHEM] })
   );
   const torment = mayhem.resolvedEvents.filter(
     (event) => event.type === 'condition' && event.condition === 'Torment' && event.name.includes('Mayhem')
@@ -876,10 +855,7 @@ test('Troubadour adept and support traits emit their modeled effects', () => {
 
   const rogueEndurance = simulateMesmer(
     ['Dodge', 'Dodge', 'Tale of the Honorable Rogue', 'Dodge'],
-    defaultSimulationConfig({
-      specialization: 'Troubadour',
-      initialResource: 0
-    })
+    defaultSimulationConfig({ specialization: 'Troubadour', initialResource: 0 })
   );
 
   assert.equal(rogueEndurance.steps[3].start, 0);
@@ -937,10 +913,7 @@ test('Troubadour adept and support traits emit their modeled effects', () => {
 test('Harmonize, Call and Response, Fortissimo, and Altered Chord execute', () => {
   const harmonize = simulateMesmer(
     ['Phantasmal Swordsman', { name: '__wait', waitMs: 4000 }],
-    defaultSimulationConfig({
-      specialization: 'Troubadour',
-      initialResource: 0
-    })
+    defaultSimulationConfig({ specialization: 'Troubadour', initialResource: 0 })
   );
 
   assert.deepEqual(

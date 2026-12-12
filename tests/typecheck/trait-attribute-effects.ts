@@ -8,14 +8,7 @@ export const attributeTrait = defineTrait<ElementalistSkill>({
   balance: { attributeBonuses: { power: 20 }, conversion: 0.1 },
   attributes: traitAttributeEffects(1, [
     { kind: 'flat', to: 'Power', feedsConversions: 'all' },
-    {
-      kind: 'conversion',
-      from: 'Power',
-      to: 'Ferocity',
-      field: 'conversion',
-      rounding: 'round',
-      input: 'eligible'
-    }
+    { kind: 'conversion', from: 'Power', to: 'Ferocity', field: 'conversion', rounding: 'round', input: 'eligible' }
   ])
 });
 

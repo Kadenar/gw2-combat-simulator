@@ -15,13 +15,7 @@ export const WARRIOR_WEAPONS_STAFF_SKILL_MECHANICS: Readonly<Record<number, Skil
     autoattack: true,
     // Ordinary repeatable attack; excluded from player-input metrics.
     castTimeMs: 333,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 0.7,
-        hits: 1
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 0.7, hits: 1 }]
   },
   [ID.REVERSE_STRIKE]: {
     name: 'Reverse Strike',
@@ -33,13 +27,7 @@ export const WARRIOR_WEAPONS_STAFF_SKILL_MECHANICS: Readonly<Record<number, Skil
     autoattack: true,
     // Ordinary repeatable attack; excluded from player-input metrics.
     castTimeMs: 333,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 0.8,
-        hits: 1
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 0.8, hits: 1 }]
   },
   [ID.INSPIRING_WHIRL]: {
     name: 'Inspiring Whirl',
@@ -51,13 +39,7 @@ export const WARRIOR_WEAPONS_STAFF_SKILL_MECHANICS: Readonly<Record<number, Skil
     autoattack: true,
     // Ordinary repeatable attack; excluded from player-input metrics.
     castTimeMs: 500,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 1,
-        hits: 1
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 1, hits: 1 }]
   },
   [ID.VALIANT_LEAP]: {
     name: 'Valiant Leap',
@@ -70,11 +52,7 @@ export const WARRIOR_WEAPONS_STAFF_SKILL_MECHANICS: Readonly<Record<number, Skil
     movementSkill: true,
     castTimeMs: 500,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1.25,
-        hits: 1
-      },
+      { type: 'strike', coefficient: 1.25, hits: 1 },
       {
         type: 'boon',
         audience: { recipients: RECIPIENT.PARTY, maximumRecipients: 5 },
@@ -117,12 +95,7 @@ export const WARRIOR_WEAPONS_STAFF_SKILL_MECHANICS: Readonly<Record<number, Skil
         duration: 4,
         stacks: 1
       },
-      {
-        type: 'condition',
-        condition: CONDITION.WEAKNESS,
-        stacks: 1,
-        duration: 5
-      }
+      { type: 'condition', condition: CONDITION.WEAKNESS, stacks: 1, duration: 5 }
     ]
   },
   [ID.SNAP_PULL]: {
@@ -134,21 +107,9 @@ export const WARRIOR_WEAPONS_STAFF_SKILL_MECHANICS: Readonly<Record<number, Skil
     cooldown: 12,
     castTimeMs: 500,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1.5,
-        hits: 1
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.VULNERABILITY,
-        stacks: 6,
-        duration: 6
-      },
-      {
-        type: 'control',
-        controlKind: CONTROL.PULL
-      }
+      { type: 'strike', coefficient: 1.5, hits: 1 },
+      { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 6, duration: 6 },
+      { type: 'control', controlKind: CONTROL.PULL }
     ]
   },
   [ID.DEFIANT_ROAR]: {

@@ -63,11 +63,7 @@ test('profession weapon eligibility is shared with headless simulation', () => {
 });
 
 test('configured weapon accessors read the caller-selected set without fallback', () => {
-  const config = {
-    primaryWeapon: 'Sword',
-    secondaryWeapon: 'Focus',
-    weaponSet2Primary: 'Longbow'
-  };
+  const config = { primaryWeapon: 'Sword', secondaryWeapon: 'Focus', weaponSet2Primary: 'Longbow' };
 
   assert.deepEqual(gw2ConfiguredWeaponSet(config, 1), ['Sword', 'Focus']);
   assert.deepEqual(gw2ConfiguredWeaponSet(config, 2), ['Longbow', undefined]);
@@ -112,24 +108,10 @@ test('GW2 declarative policy enforces active weapons and skill weapon strength',
     weapons: ['Greatsword', 'Sword'],
     weaponHands: { Greatsword: '2h', Sword: 'mh' }
   });
-  const profession = defineTestProfession({
-    id: 'weapon-policy-fixture',
-    name: 'Weapon Policy Fixture',
-    catalog
-  });
-  const greatsword = simulateGw2({
-    profession,
-    rotation: ['Fixture Greatsword']
-  });
-  const sword = simulateGw2({
-    profession,
-    rotation: ['Fixture Sword']
-  });
-  const unavailable = simulateGw2({
-    profession,
-    rotation: ['Fixture Greatsword'],
-    config: { primaryWeapon: 'Sword' }
-  });
+  const profession = defineTestProfession({ id: 'weapon-policy-fixture', name: 'Weapon Policy Fixture', catalog });
+  const greatsword = simulateGw2({ profession, rotation: ['Fixture Greatsword'] });
+  const sword = simulateGw2({ profession, rotation: ['Fixture Sword'] });
+  const unavailable = simulateGw2({ profession, rotation: ['Fixture Greatsword'], config: { primaryWeapon: 'Sword' } });
 
   assertFlooredDamageMultiplier(greatsword.strikeDamage, sword.strikeDamage, 1.1);
   assert.equal(unavailable.totalDamage, 0);

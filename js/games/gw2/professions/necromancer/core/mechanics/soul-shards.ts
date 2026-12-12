@@ -74,6 +74,7 @@ const soulShardTasks = {
 };
 
 /** Registers soul shard tasks with the Core hook assembly. */
-export const soulShardLifecycle = {
-  tasks: soulShardTasks
-} satisfies RuntimeHooks<NecromancerRuntimeState, NecromancerSkill>;
+export const soulShardLifecycle = { tasks: soulShardTasks } satisfies RuntimeHooks<
+  NecromancerRuntimeState,
+  NecromancerSkill
+>;

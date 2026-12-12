@@ -101,9 +101,7 @@ test('malformed declared endurance fails rather than silently dropping grants', 
   const profession = defineTestProfession({
     id: 'bad-pool',
     name: 'Bad pool',
-    resources: {
-      createState: () => ({ endurance: { value: 0, maximum: 100, updatedAt: 0, unitsPerSecond: 0 } })
-    },
+    resources: { createState: () => ({ endurance: { value: 0, maximum: 100, updatedAt: 0, unitsPerSecond: 0 } }) },
     hooks: {
       endurance: { state: (context) => context.profession.endurance, maximum: () => NaN, regenerationRate: () => 5 }
     }

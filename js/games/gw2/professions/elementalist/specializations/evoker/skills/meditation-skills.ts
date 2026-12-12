@@ -58,11 +58,7 @@ export const EVOKER_MEDITATION_SKILL_MECHANICS: Readonly<Record<number, SkillDef
           return effects
             .filter((effect) => effect.name === (effect.type === 'strike' ? strikeTier : `Tier ${tier}`))
             .flatMap((effect): SkillEffect[] => {
-              const timing = {
-                persistsAfterInterrupt: true,
-                source: cast.skill.name,
-                actorType: ACTOR.PLAYER
-              };
+              const timing = { persistsAfterInterrupt: true, source: cast.skill.name, actorType: ACTOR.PLAYER };
 
               if (effect.type === 'strike')
                 return [{ ...effect, ...timing, name: cast.skill.name, weapon: 'Unequipped' }];

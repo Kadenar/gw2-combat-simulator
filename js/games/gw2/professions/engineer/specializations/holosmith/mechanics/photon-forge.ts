@@ -71,11 +71,9 @@ const PHOTON_FORGE_OVERHEAT_PENALTY_TASK = 'engineer.photon-forge-overheat-penal
 /** Heat observations describe an executed transition; consuming them never restores or mutates profession state. */
 function reportPhotonForgeHeat(context: EngineerRuntime<HolosmithSkill>, reason: string): void {
   const state = holosmithState.from(context.profession);
-  buildEngineerPackets('engineer.heat', {
-    at: context.time,
-    reason,
-    heat: state.heat.value
-  }).forEach((packet) => context.effects.emit({ kind: 'packet', event: packet }));
+  buildEngineerPackets('engineer.heat', { at: context.time, reason, heat: state.heat.value }).forEach((packet) =>
+    context.effects.emit({ kind: 'packet', event: packet })
+  );
 }
 
 /** Converts the profiled passive heat rate, including Light Density Amplifier, to one cadence tick. */
@@ -270,11 +268,7 @@ function scheduleHeatPulse(
   amount: number,
   persistsOutsideForge = false
 ): void {
-  for (const at of times)
-    context.schedule('engineer.photon-forge-heat', at, {
-      amount,
-      persistsOutsideForge
-    });
+  for (const at of times) context.schedule('engineer.photon-forge-heat', at, { amount, persistsOutsideForge });
 }
 
 /** Allows skill heat only while Photon Forge is active and below Overheat. */

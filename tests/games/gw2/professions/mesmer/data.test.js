@@ -37,10 +37,7 @@ const MECHANIC_SKILLS = Object.freeze({
 });
 
 test('Chronomancer owns its Continuum Shift palette projection', () => {
-  const group = mesmerProfession.ui.paletteGroups({
-    specialization: 'Chronomancer',
-    catalog: mesmerCatalog
-  })[0];
+  const group = mesmerProfession.ui.paletteGroups({ specialization: 'Chronomancer', catalog: mesmerCatalog })[0];
 
   assert.deepEqual(group.skillIds, [...MECHANIC_SKILLS.Chronomancer, ID.CONTINUUM_SHIFT]);
   assert.equal(group.includeActionSkills, true);

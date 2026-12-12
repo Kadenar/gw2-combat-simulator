@@ -26,12 +26,7 @@ import type { WarriorRuntime, WarriorSkill } from '#gw2/professions/warrior/type
 /** Owns this trait's tuning and selected contributions. */
 const inspiringImplements = defineTrait({
   id: TRAIT.INSPIRING_IMPLEMENTS,
-  balance: {
-    attributeBonuses: { concentration: 180 },
-    internalCooldown: 4,
-    resourceGain: 5,
-    minimumStacks: 2
-  },
+  balance: { attributeBonuses: { concentration: 180 }, internalCooldown: 4, resourceGain: 5, minimumStacks: 2 },
   attributes(context) {
     return {
       attributeEffects: [
@@ -56,9 +51,7 @@ const inspiringImplements = defineTrait({
 /** Owns this trait's tuning and selected contributions. */
 const invigoratingTempo = defineTrait({
   id: TRAIT.INVIGORATING_TEMPO,
-  balance: {
-    resourceGain: 1
-  },
+  balance: { resourceGain: 1 },
   triggers: [
     onTriggerPoint(motivationSpent, {
       run: (runtime, input: TriggerPointInput<typeof motivationSpent>) => applyInvigoratingTempo(runtime, input.spent)
@@ -67,13 +60,7 @@ const invigoratingTempo = defineTrait({
 });
 
 /** Owns this trait's tuning and selected contributions. */
-const enduringRefrain = defineTrait({
-  id: TRAIT.ENDURING_REFRAIN,
-  balance: {
-    stackMultiplier: 2,
-    resourceGain: 1
-  }
-});
+const enduringRefrain = defineTrait({ id: TRAIT.ENDURING_REFRAIN, balance: { stackMultiplier: 2, resourceGain: 1 } });
 
 /** Owns this trait's tuning and selected contributions. */
 const feverishPulse = defineTrait({
@@ -107,9 +94,7 @@ const feverishPulse = defineTrait({
 /** Owns this trait's tuning and selected contributions. */
 const callToAction = defineTrait({
   id: TRAIT.CALL_TO_ACTION,
-  balance: {
-    resourceGain: 4
-  },
+  balance: { resourceGain: 4 },
   triggers: [
     onTriggerPoint(paragonCombatStarted, {
       run(runtime) {
@@ -159,12 +144,7 @@ const rallyTheValiant = defineTrait<WarriorSkill>({
 });
 
 /** Owns this trait's tuning and selected contributions. */
-const reverberation = defineTrait({
-  id: TRAIT.REVERBERATION,
-  balance: {
-    maximumStacks: 2
-  }
-});
+const reverberation = defineTrait({ id: TRAIT.REVERBERATION, balance: { maximumStacks: 2 } });
 
 /** Owns this trait's tuning and selected contributions. */
 const strengtheningStanzas = defineTrait({

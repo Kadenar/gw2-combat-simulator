@@ -83,11 +83,7 @@ export function elementalistBuffEffectRequest(
       skillId: skill.id,
       skillName: source
     },
-    transform: (event) => ({
-      ...event,
-      name: source,
-      priority: 0
-    })
+    transform: (event) => ({ ...event, name: source, priority: 0 })
   };
 }
 

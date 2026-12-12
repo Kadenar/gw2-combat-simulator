@@ -121,9 +121,7 @@ const maleficentSeven = defineTrait({
 /** Owns Malicious Intent tuning and behavior at the existing execution boundaries. */
 const maliciousIntent = defineTrait({
   id: TRAIT.MALICIOUS_INTENT,
-  balance: {
-    resourceGain: 2
-  },
+  balance: { resourceGain: 2 },
   triggers: [onTriggerPoint(markedStealthAttackResolved, { run: restoreMaliciousIntent })]
 });
 
@@ -155,11 +153,7 @@ const oneInTheChamber = defineTrait({
 /** Owns Premeditation tuning and behavior at the existing execution boundaries. */
 const premeditation = defineTrait({
   id: TRAIT.PREMEDITATION,
-  balance: {
-    damagePerBoon: 0.02,
-    maximumBoons: 5,
-    attributeBonuses: { concentration: 180 }
-  },
+  balance: { damagePerBoon: 0.02, maximumBoons: 5, attributeBonuses: { concentration: 180 } },
   attributes({ balanceContext }) {
     return {
       attributeEffects: [
@@ -192,11 +186,7 @@ const premeditation = defineTrait({
 /** Owns Silent Scope tuning and behavior at the existing execution boundaries. */
 const silentScope = defineTrait({
   id: TRAIT.SILENT_SCOPE,
-  balance: {
-    threshold: 3,
-    duration: 3,
-    attributeBonuses: { precision: 120 }
-  },
+  balance: { threshold: 3, duration: 3, attributeBonuses: { precision: 120 } },
   attributes({ balanceContext }) {
     return {
       attributeEffects: [

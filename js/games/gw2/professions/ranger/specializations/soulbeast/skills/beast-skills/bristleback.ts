@@ -17,17 +17,8 @@ export const SOULBEAST_BRISTLEBACK_BEAST_SKILL_MECHANICS: Readonly<Record<number
     beastmodeSkill: true,
     castTimeMs: 0,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1,
-        hits: 1
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.BLEEDING,
-        stacks: 2,
-        duration: 5
-      }
+      { type: 'strike', coefficient: 1, hits: 1 },
+      { type: 'condition', condition: CONDITION.BLEEDING, stacks: 2, duration: 5 }
     ]
   },
   [ID.SHARPEN_SPINES]: {
@@ -38,13 +29,6 @@ export const SOULBEAST_BRISTLEBACK_BEAST_SKILL_MECHANICS: Readonly<Record<number
     cooldown: 30,
     beastmodeSkill: true,
     castTimeMs: 0,
-    effects: [
-      {
-        type: 'condition',
-        condition: CONDITION.BLEEDING,
-        stacks: 1,
-        duration: 5
-      }
-    ]
+    effects: [{ type: 'condition', condition: CONDITION.BLEEDING, stacks: 1, duration: 5 }]
   }
 };

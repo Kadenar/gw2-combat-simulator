@@ -102,13 +102,7 @@ export function comparisonResult(
     else damage.push(point);
   }
 
-  return {
-    durationMs,
-    damage,
-    dps: result.dps,
-    targetDied: result.deathTime !== null,
-    warnings: result.warnings
-  };
+  return { durationMs, damage, dps: result.dps, targetDied: result.deathTime !== null, warnings: result.warnings };
 }
 
 /** Damage is a step function: include all packets at the cursor and never interpolate damage between hits. */

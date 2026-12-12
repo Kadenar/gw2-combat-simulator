@@ -97,11 +97,7 @@ export const elementalistFireTooltips = {
                 ...fact,
                 detail: `${fact.detail} · maximum ${tooltipDecimal(tooltipNumber(effect, 'coefficient') + perMight * maximumMight)}`
               },
-              {
-                name: 'Bonus per Might stack',
-                detail: `+${tooltipDecimal(perMight)} coefficient`,
-                icon: fact.icon
-              }
+              { name: 'Bonus per Might stack', detail: `+${tooltipDecimal(perMight)} coefficient`, icon: fact.icon }
             ];
           }
 
@@ -112,11 +108,7 @@ export const elementalistFireTooltips = {
                 ...fact,
                 detail: `${fact.detail} · maximum ${tooltipSeconds(tooltipNumber(effect, 'duration') + perMight * maximumMight)}`
               },
-              {
-                name: 'Duration per Might stack',
-                detail: `+${tooltipSeconds(perMight)}`,
-                icon: fact.icon
-              }
+              { name: 'Duration per Might stack', detail: `+${tooltipSeconds(perMight)}`, icon: fact.icon }
             ];
           }
 

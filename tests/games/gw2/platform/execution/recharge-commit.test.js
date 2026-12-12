@@ -151,10 +151,7 @@ test('rejected and cancelled Elementalist casts preserve empowerments for the ne
 });
 
 test('Holo-Dancer charges survive healing, unavailable utilities, and cancellation, then expire independently', () => {
-  const config = {
-    specialization: 'Antiquary',
-    selectedSkillIds: [13027, 13026, 13057]
-  };
+  const config = { specialization: 'Antiquary', selectedSkillIds: [13027, 13026, 13057] };
   const needles = thiefProfession.catalog.skillsById.get(13026);
   const holo = (runtime) => [...runtime.profession.specialization.state.holoUtilityCooldownReductionExpirations];
   const projected = (runtime, time = runtime.time) =>

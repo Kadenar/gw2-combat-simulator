@@ -59,16 +59,7 @@ export const assassinsPresence = defineTrait({
   id: TRAIT.ASSASSINS_PRESENCE,
   balance: {
     cooldown: 10,
-    effects: [
-      {
-        name: BOON.FURY,
-        type: 'boon',
-        boon: BOON.FURY,
-        duration: 3,
-        stacks: 1,
-        actorType: ACTOR.PLAYER
-      }
-    ]
+    effects: [{ name: BOON.FURY, type: 'boon', boon: BOON.FURY, duration: 3, stacks: 1, actorType: ACTOR.PLAYER }]
   },
   triggers: [onTriggerPoint(revenantLifecycleAnchored, { run: startRevenantAssassinsPresence })],
   lifetime: assassinsPresencePassive.hooks
@@ -78,14 +69,7 @@ export const battleScarred = defineTrait({
   id: TRAIT.BATTLE_SCARRED,
   balance: {
     effects: [
-      {
-        name: 'battle-scars',
-        type: 'buff',
-        kind: 'battle-scars',
-        duration: 10,
-        stacks: 5,
-        actorType: ACTOR.PLAYER
-      }
+      { name: 'battle-scars', type: 'buff', kind: 'battle-scars', duration: 10, stacks: 5, actorType: ACTOR.PLAYER }
     ]
   },
   triggers: [onTriggerPoint(revenantCastCompleted, { run: completeBattleScarred })]
@@ -96,14 +80,7 @@ export const brutality = defineTrait({
   balance: {
     cooldown: 9,
     effects: [
-      {
-        name: BOON.QUICKNESS,
-        type: 'boon',
-        boon: BOON.QUICKNESS,
-        duration: 3,
-        stacks: 1,
-        actorType: ACTOR.PLAYER
-      }
+      { name: BOON.QUICKNESS, type: 'boon', boon: BOON.QUICKNESS, duration: 3, stacks: 1, actorType: ACTOR.PLAYER }
     ]
   },
   triggers: [onTriggerPoint(revenantWeaponSwapped, { run: completeRevenantBrutality })]
@@ -174,16 +151,7 @@ export const notoriety = defineTrait({
   id: TRAIT.NOTORIETY,
   balance: {
     attributePerStack: 10,
-    effects: [
-      {
-        name: BOON.MIGHT,
-        type: 'boon',
-        boon: BOON.MIGHT,
-        duration: 10,
-        stacks: 2,
-        actorType: ACTOR.PLAYER
-      }
-    ]
+    effects: [{ name: BOON.MIGHT, type: 'boon', boon: BOON.MIGHT, duration: 10, stacks: 2, actorType: ACTOR.PLAYER }]
   },
   // Adjust baseline Might atomically so an unbuffed build never receives a negative standalone grant.
   attributes(context) {
@@ -234,14 +202,7 @@ export const thrillOfCombatTrait = defineTrait({
   balance: {
     cooldown: 1,
     effects: [
-      {
-        name: 'battle-scars',
-        type: 'buff',
-        kind: 'battle-scars',
-        duration: 10,
-        stacks: 1,
-        actorType: ACTOR.PLAYER
-      }
+      { name: 'battle-scars', type: 'buff', kind: 'battle-scars', duration: 10, stacks: 1, actorType: ACTOR.PLAYER }
     ]
   },
   triggers: [onTriggerPoint(revenantStruck, { run: thrillOfCombat })]

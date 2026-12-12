@@ -43,10 +43,6 @@ export const gw2Plugin: GamePlugin = Object.freeze({
 
     if (!entry) return null;
 
-    return Object.freeze({
-      gameId: 'gw2',
-      id: entry.id,
-      mount: (root: Document) => mountProfession(entry.id, root)
-    });
+    return Object.freeze({ gameId: 'gw2', id: entry.id, mount: (root: Document) => mountProfession(entry.id, root) });
   }
 });

@@ -109,11 +109,7 @@ const enterprisingAristocrat = defineTrait({
 /** Owns Exhilarating Ephemera tuning and behavior at the existing execution boundaries. */
 const exhilaratingEphemera = defineTrait({
   id: TRAIT.EXHILARATING_EPHEMERA,
-  balance: {
-    damageIncrease: 0.1,
-    durationExtension: 10,
-    maximumStacks: 20
-  },
+  balance: { damageIncrease: 0.1, durationExtension: 10, maximumStacks: 20 },
   modifierRules: [
     {
       order: 400,
@@ -232,35 +228,22 @@ const possessiveHoarder = defineTrait({
 });
 
 /** Owns Prodigious Pincher tuning and behavior at the existing execution boundaries. */
-const prodigiousPincher = defineTrait({
-  id: TRAIT.PRODIGIOUS_PINCHER,
-  balance: {
-    threshold: 15
-  }
-});
+const prodigiousPincher = defineTrait({ id: TRAIT.PRODIGIOUS_PINCHER, balance: { threshold: 15 } });
 
 /** Owns Prolific Plunderer tuning and behavior at the existing execution boundaries. */
-const prolificPlunderer = defineTrait({
-  id: TRAIT.PROLIFIC_PLUNDERER,
-  balance: { resourceGain: 1 }
-});
+const prolificPlunderer = defineTrait({ id: TRAIT.PROLIFIC_PLUNDERER, balance: { resourceGain: 1 } });
 
 /** Owns Repeat Ransacker tuning and behavior at the existing execution boundaries. */
 const repeatRansacker = defineTrait({
   id: TRAIT.REPEAT_RANSACKER,
-  balance: {
-    rechargeReduction: 2
-  },
+  balance: { rechargeReduction: 2 },
   triggers: [onTriggerPoint(artifactCompleted, { run: applyRepeatRansacker })]
 });
 
 /** Owns Scoundrel's Luck tuning and behavior at the existing execution boundaries. */
 const scoundrelsLuck = defineTrait({
   id: TRAIT.SCOUNDRELS_LUCK,
-  balance: {
-    maximumStacks: 1,
-    internalCooldown: 20
-  },
+  balance: { maximumStacks: 1, internalCooldown: 20 },
   triggers: [
     onTriggerPoint(artifactsPilfered, {
       when: (_runtime, { source }: ArtifactPilfer) => source === 'swipe',
@@ -271,10 +254,7 @@ const scoundrelsLuck = defineTrait({
 
 /** Native trait owners, in stable authoring order. */
 // Intrinsic specialization policy is available without explicit minor selection.
-const trinketCollector = defineTrait({
-  id: TRAIT.TRINKET_COLLECTOR,
-  balance: { maximumStacks: 1 }
-});
+const trinketCollector = defineTrait({ id: TRAIT.TRINKET_COLLECTOR, balance: { maximumStacks: 1 } });
 
 export const antiquaryTraits = Object.freeze([
   trinketCollector,

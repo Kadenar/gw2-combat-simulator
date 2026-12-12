@@ -24,12 +24,7 @@ export const AMALGAM_PROTOCOL_SKILL_MECHANICS: Readonly<Record<string, SkillDefi
     countsAsToolbeltSkill: true,
     cooldown: 20,
     castTimeMs: 760,
-    comboFinishers: [
-      {
-        ownerId: 'engineer',
-        finisherType: COMBO_FINISHER.PROJECTILE
-      }
-    ],
+    comboFinishers: [{ ownerId: 'engineer', finisherType: COMBO_FINISHER.PROJECTILE }],
     morphKind: 'shred',
     effects: [
       {
@@ -46,13 +41,7 @@ export const AMALGAM_PROTOCOL_SKILL_MECHANICS: Readonly<Record<string, SkillDefi
         projectile: true,
         actorType: ACTOR.PLAYER
       },
-      {
-        type: 'condition',
-        condition: CONDITION.IMMOBILIZED,
-        stacks: 1,
-        duration: 3,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'condition', condition: CONDITION.IMMOBILIZED, stacks: 1, duration: 3, actorType: ACTOR.PLAYER }
     ],
     // This protocol's strain is consumed by Evolve or Silver Lining, never emitted unconditionally.
     sideEffects: [
@@ -96,15 +85,7 @@ export const AMALGAM_PROTOCOL_SKILL_MECHANICS: Readonly<Record<string, SkillDefi
     morphKind: 'thorns',
     rapaciousDuration: 8,
     rapaciousInternalCooldown: 0.52,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 1,
-        hits: 1,
-        name: 'Initial Damage',
-        actorType: ACTOR.PLAYER
-      }
-    ],
+    effects: [{ type: 'strike', coefficient: 1, hits: 1, name: 'Initial Damage', actorType: ACTOR.PLAYER }],
     // Retaliation and strain grants are independent components of the accepted Thorns protocol.
     sideEffects: [
       {
@@ -146,12 +127,7 @@ export const AMALGAM_PROTOCOL_SKILL_MECHANICS: Readonly<Record<string, SkillDefi
         timingScale: 'fixed',
         name: 'Offensive Protocol: Demolish - Packet 1',
         actorType: ACTOR.PLAYER,
-        comboFinishers: [
-          {
-            ownerId: 'engineer',
-            finisherType: COMBO_FINISHER.WHIRL
-          }
-        ]
+        comboFinishers: [{ ownerId: 'engineer', finisherType: COMBO_FINISHER.WHIRL }]
       },
       {
         type: 'strike',
@@ -160,12 +136,7 @@ export const AMALGAM_PROTOCOL_SKILL_MECHANICS: Readonly<Record<string, SkillDefi
         timingScale: 'fixed',
         name: 'Smash Damage',
         actorType: ACTOR.PLAYER,
-        comboFinishers: [
-          {
-            ownerId: 'engineer',
-            finisherType: COMBO_FINISHER.BLAST
-          }
-        ]
+        comboFinishers: [{ ownerId: 'engineer', finisherType: COMBO_FINISHER.BLAST }]
       }
     ],
     // This protocol's strain is consumed by Evolve or Silver Lining, never emitted unconditionally.
@@ -203,20 +174,8 @@ export const AMALGAM_PROTOCOL_SKILL_MECHANICS: Readonly<Record<string, SkillDefi
     morphKind: 'obliterate',
     titanicAttributePerStack: 5,
     effects: impactEffects({ atMs: 640, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        coefficient: 2.88,
-        hits: 1,
-        name: 'Offensive Protocol: Obliterate',
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.BLEEDING,
-        stacks: 8,
-        duration: 6,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'strike', coefficient: 2.88, hits: 1, name: 'Offensive Protocol: Obliterate', actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.BLEEDING, stacks: 8, duration: 6, actorType: ACTOR.PLAYER }
     ]),
     // This protocol's strain is consumed by Evolve or Silver Lining, never emitted unconditionally.
     sideEffects: [
@@ -247,14 +206,7 @@ export const AMALGAM_PROTOCOL_SKILL_MECHANICS: Readonly<Record<string, SkillDefi
     cooldown: 20,
     castTimeMs: 0,
     morphKind: 'cleanse',
-    effects: [
-      {
-        type: 'boon',
-        boon: BOON.PROTECTION,
-        duration: 3,
-        stacks: 1
-      }
-    ],
+    effects: [{ type: 'boon', boon: BOON.PROTECTION, duration: 3, stacks: 1 }],
     // This protocol's strain is consumed by Evolve or Silver Lining, never emitted unconditionally.
     sideEffects: [
       {
@@ -284,25 +236,9 @@ export const AMALGAM_PROTOCOL_SKILL_MECHANICS: Readonly<Record<string, SkillDefi
     castTimeMs: 680,
     morphKind: 'pierce',
     effects: [
-      {
-        type: 'strike',
-        coefficient: 2.88,
-        hits: 1,
-        name: 'Offensive Protocol: Pierce',
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.VULNERABILITY,
-        stacks: 8,
-        duration: 8,
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'control',
-        actorType: ACTOR.PLAYER,
-        controlKind: CONTROL.STUN
-      }
+      { type: 'strike', coefficient: 2.88, hits: 1, name: 'Offensive Protocol: Pierce', actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 8, duration: 8, actorType: ACTOR.PLAYER },
+      { type: 'control', actorType: ACTOR.PLAYER, controlKind: CONTROL.STUN }
     ],
     // This protocol's strain is consumed by Evolve or Silver Lining, never emitted unconditionally.
     sideEffects: [

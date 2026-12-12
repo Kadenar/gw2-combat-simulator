@@ -72,27 +72,9 @@ export const THIEF_WEAPONS_SWORD_SKILL_MECHANICS: Readonly<Record<number, SkillD
     effects: impactEffects(
       { atMs: 400, timingAnchor: 'castStart', timingScale: 'fixed', persistsAfterInterrupt: true },
       [
-        {
-          type: 'strike',
-          coefficient: 1.55,
-          hits: 1,
-          name: 'Crippling Strike',
-          actorType: ACTOR.PLAYER
-        },
-        {
-          type: 'condition',
-          condition: CONDITION.CRIPPLED,
-          stacks: 1,
-          duration: 2,
-          actorType: ACTOR.PLAYER
-        },
-        {
-          type: 'condition',
-          condition: CONDITION.WEAKNESS,
-          stacks: 1,
-          duration: 2,
-          actorType: ACTOR.PLAYER
-        }
+        { type: 'strike', coefficient: 1.55, hits: 1, name: 'Crippling Strike', actorType: ACTOR.PLAYER },
+        { type: 'condition', condition: CONDITION.CRIPPLED, stacks: 1, duration: 2, actorType: ACTOR.PLAYER },
+        { type: 'condition', condition: CONDITION.WEAKNESS, stacks: 1, duration: 2, actorType: ACTOR.PLAYER }
       ]
     )
   },
@@ -135,26 +117,9 @@ export const THIEF_WEAPONS_SWORD_SKILL_MECHANICS: Readonly<Record<number, SkillD
     effects: impactEffects(
       { atMs: 320, timingAnchor: 'castStart', timingScale: 'fixed', persistsAfterInterrupt: true },
       [
-        {
-          type: 'strike',
-          coefficient: 1.8,
-          hits: 1,
-          name: "Infiltrator's Strike",
-          actorType: ACTOR.PLAYER
-        },
-        {
-          type: 'condition',
-          condition: CONDITION.IMMOBILIZED,
-          stacks: 1,
-          duration: 2,
-          actorType: ACTOR.PLAYER
-        },
-        {
-          type: 'boon',
-          boon: BOON.SWIFTNESS,
-          duration: 3,
-          stacks: 1
-        }
+        { type: 'strike', coefficient: 1.8, hits: 1, name: "Infiltrator's Strike", actorType: ACTOR.PLAYER },
+        { type: 'condition', condition: CONDITION.IMMOBILIZED, stacks: 1, duration: 2, actorType: ACTOR.PLAYER },
+        { type: 'boon', boon: BOON.SWIFTNESS, duration: 3, stacks: 1 }
       ]
     ),
     // Expose the follow-up on commitment; its declaration owns the window.

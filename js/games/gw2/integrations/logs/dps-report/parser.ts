@@ -30,10 +30,7 @@ function parseRotationGroup(value: unknown): DpsReportRotationGroup {
     );
   }
 
-  return {
-    id: value.id,
-    skills: value.skills.map(parseCast)
-  };
+  return { id: value.id, skills: value.skills.map(parseCast) };
 }
 
 /** Pet casts cross the same validation boundary as player casts before replay. */

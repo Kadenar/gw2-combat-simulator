@@ -29,9 +29,6 @@ export function spiritFields(key: string, attackType: string, metadata?: EffectM
   return {
     summonKind: 'spirit',
     summonOwner: `spirit:${key}`,
-    metadata: {
-      ...metadata,
-      spiritAttackType: attackType
-    }
+    metadata: { ...metadata, spiritAttackType: attackType }
   };
 }

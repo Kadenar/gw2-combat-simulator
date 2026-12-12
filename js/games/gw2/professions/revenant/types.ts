@@ -37,11 +37,7 @@ export interface RevenantSkill
   readonly paletteLegendId?: string;
   /** Consume skill selected by the active legend. */
   readonly upkeepConsumeByLegendId?: Readonly<Record<string, SkillId>>;
-  readonly upkeepPulse?: {
-    readonly kind: BoonId;
-    readonly duration: number;
-    readonly stacks: number;
-  };
+  readonly upkeepPulse?: { readonly kind: BoonId; readonly duration: number; readonly stacks: number };
 }
 
 export interface RevenantBuild extends Gw2Build {

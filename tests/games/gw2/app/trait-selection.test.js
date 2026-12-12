@@ -14,11 +14,7 @@ test('explicit preview traits resolve and edit independently on unchanged layout
   const adapter = withTestPreviewAdapter(await loadProfessionAppAdapter('guardian'));
   const live = adapter.profession.resolvePatch({ id: 'current' }).catalog;
   const preview = adapter.profession.resolvePatch({ id: testPatchPreview.id }).catalog;
-  const selection = {
-    name: 'Virtues',
-    traits: '3-1-2',
-    patchTraits: { [testPatchPreview.id]: '3-1-1' }
-  };
+  const selection = { name: 'Virtues', traits: '3-1-2', patchTraits: { [testPatchPreview.id]: '3-1-1' } };
   assert.equal(traitPositions(live, selection), '3-1-2');
   assert.equal(traitPositions(preview, selection), '3-1-1');
   assert.deepEqual(missingPatchTraits(preview, [selection]), []);

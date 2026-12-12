@@ -46,15 +46,7 @@ export const DEADEYE_SLOT_SKILLS: Readonly<Record<number, SkillDefinition<ThiefS
       }
     ],
     // A committed Flare opens the follow-up through the shared flip lifecycle.
-    sideEffects: [
-      {
-        on: 'castCommit',
-        do: {
-          type: 'flipArm',
-          skillId: ID.SHADOW_SWAP
-        }
-      }
-    ]
+    sideEffects: [{ on: 'castCommit', do: { type: 'flipArm', skillId: ID.SHADOW_SWAP } }]
   },
   [ID.BINDING_SHADOW]: {
     name: 'Binding Shadow',
@@ -65,34 +57,10 @@ export const DEADEYE_SLOT_SKILLS: Readonly<Record<number, SkillDefinition<ThiefS
     cooldown: 20,
     castTimeMs: 520,
     effects: impactEffects({ atMs: 0, timingAnchor: 'castEnd', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        coefficient: 1,
-        hits: 1,
-        name: 'Binding Shadow',
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.IMMOBILIZED,
-        stacks: 1,
-        duration: 2,
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.POISONED,
-        stacks: 2,
-        duration: 10,
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.VULNERABILITY,
-        stacks: 15,
-        duration: 10,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'strike', coefficient: 1, hits: 1, name: 'Binding Shadow', actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.IMMOBILIZED, stacks: 1, duration: 2, actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.POISONED, stacks: 2, duration: 10, actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 15, duration: 10, actorType: ACTOR.PLAYER }
     ])
   },
   [ID.MERCY]: {
@@ -191,11 +159,7 @@ export const DEADEYE_SLOT_SKILLS: Readonly<Record<number, SkillDefinition<ThiefS
         timingAnchor: 'castEnd',
         timingScale: 'fixed'
       },
-      {
-        type: 'control',
-        actorType: ACTOR.PLAYER,
-        controlKind: CONTROL.KNOCKBACK
-      }
+      { type: 'control', actorType: ACTOR.PLAYER, controlKind: CONTROL.KNOCKBACK }
     ],
     // The skill owns this transition at successful commitment.
     sideEffects: [{ on: 'castCommit', do: thiefStealthGrant(3) }]
@@ -219,6 +183,7 @@ const deadeyeSlotActions: NonNullable<RuntimeHooks<ThiefRuntimeState, ThiefSkill
 };
 
 /** Registers Deadeye slot skill actions with the Deadeye hook assembly. */
-export const deadeyeSlotLifecycle = {
-  sideEffectHandlers: deadeyeSlotActions
-} satisfies RuntimeHooks<ThiefRuntimeState, ThiefSkill>;
+export const deadeyeSlotLifecycle = { sideEffectHandlers: deadeyeSlotActions } satisfies RuntimeHooks<
+  ThiefRuntimeState,
+  ThiefSkill
+>;

@@ -416,9 +416,10 @@ export const ritualistSpiritHooks: RuntimeHooks<NecromancerRuntimeState, Necroma
 };
 
 /** Preserve the accepted spirit-committed boundary and its original reward order. */
-export const ritualistSpiritCommitted = defineTriggerPoint<{
-  readonly cast: RuntimeCast<NecromancerSkill>;
-}>('necromancer.spirit-committed', [TRAIT.SOUL_TWISTING]);
+export const ritualistSpiritCommitted = defineTriggerPoint<{ readonly cast: RuntimeCast<NecromancerSkill> }>(
+  'necromancer.spirit-committed',
+  [TRAIT.SOUL_TWISTING]
+);
 
 /** Preserve the accepted spirit-summoned boundary and its original reward order. */
 export const ritualistSpiritSummoned = defineTriggerPoint<{

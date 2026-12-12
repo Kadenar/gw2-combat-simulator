@@ -8,10 +8,7 @@ import { createTestLiveEffects, grantTestEffect } from '#tests/helpers/live-effe
 
 // Record only executed grants so each query observes its exact position in same-time event ordering.
 function fixture(boons = {}) {
-  const runtime = {
-    config: { boons },
-    liveEffects: createTestLiveEffects([], { boons })
-  };
+  const runtime = { config: { boons }, liveEffects: createTestLiveEffects([], { boons }) };
   return {
     combat: createMechanicCombatServices(runtime, createTestConditionResolution(), {
       liveEffects: runtime.liveEffects,

@@ -76,12 +76,11 @@ test('APM bars sit below DPS and open their own inspector without reserving spac
   const dps = page.locator('[data-bar-metric="dps"]');
   const apm = page.locator('[data-bar-metric="apm"]');
   const identities = (chart) =>
-    chart.locator('[data-bar-point]').evaluateAll((bars) =>
-      bars.map((bar) => ({
-        id: bar.dataset.barPoint,
-        color: bar.style.getPropertyValue('--benchmark-color')
-      }))
-    );
+    chart
+      .locator('[data-bar-point]')
+      .evaluateAll((bars) =>
+        bars.map((bar) => ({ id: bar.dataset.barPoint, color: bar.style.getPropertyValue('--benchmark-color') }))
+      );
   expect(await identities(apm)).toEqual(await identities(dps));
   const dpsBounds = await dps.boundingBox();
   expect((await apm.boundingBox()).y).toBeGreaterThan(dpsBounds.y + dpsBounds.height);

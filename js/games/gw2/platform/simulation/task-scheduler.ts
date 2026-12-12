@@ -79,11 +79,7 @@ export function createRuntimeTaskScheduler<T extends object, TSkill extends Skil
       // The real cast wins over authored data, and nested scopes restore their caller even on failure.
       withCause(
         castAction(cast.id) ?? null,
-        () =>
-          tasks![name](context(), {
-            ...data,
-            cast: { ...cast, skill: skillsById.get(skillId)! }
-          }),
+        () => tasks![name](context(), { ...data, cast: { ...cast, skill: skillsById.get(skillId)! } }),
         true
       );
     }

@@ -105,11 +105,7 @@ test('Reaper damage producers gate cooldown claims, life force and shroud rechar
       const startingDeadlines = new Map();
       const { result, runtime } = run(
         [strike()],
-        {
-          traitTriggers,
-          selectedTraitIds: selected ? damageTraits : [],
-          target: { conditions: { Chilled: true } }
-        },
+        { traitTriggers, selectedTraitIds: selected ? damageTraits : [], target: { conditions: { Chilled: true } } },
         {
           initialize(runtime) {
             for (const id of [ID.DEATHS_CHARGE, ID.WELL_OF_SUFFERING]) {
@@ -176,10 +172,7 @@ test('Nova uses the resolved critical outcome in both damage modes and only elig
 test('Nova and Chilling Victory retain patched cooldowns with an exclusive deadline', () => {
   const { result, runtime } = run(
     [strike(1), strike(3), strike(3.25)],
-    {
-      selectedTraitIds: [TRAIT.CHILLING_NOVA, TRAIT.CHILLING_VICTORY],
-      target: { conditions: { Chilled: true } }
-    },
+    { selectedTraitIds: [TRAIT.CHILLING_NOVA, TRAIT.CHILLING_VICTORY], target: { conditions: { Chilled: true } } },
     {
       balanceProfiles: {
         [TRAIT.CHILLING_NOVA]: { fields: { cooldown: 2 } },
@@ -242,10 +235,7 @@ test('Nova effect removal preserves its remaining payload and admitted cooldown'
   for (const removed of [[], ['strike'], ['condition'], ['strike', 'condition']]) {
     const { result, runtime } = run(
       [strike()],
-      {
-        selectedTraitIds: [TRAIT.CHILLING_NOVA],
-        target: { conditions: { Chilled: true } }
-      },
+      { selectedTraitIds: [TRAIT.CHILLING_NOVA], target: { conditions: { Chilled: true } } },
       {
         balanceProfiles: {
           [TRAIT.CHILLING_NOVA]: {
@@ -317,12 +307,7 @@ test("Reaper's Onslaught passive ferocity survives trigger isolation and still r
         concentration: 0
       };
       const attributes = native.calculations.modifyAttributes(
-        {
-          catalog: native.catalog,
-          config,
-          time: 0,
-          runtime: { profession: { core: { activeShroud } } }
-        },
+        { catalog: native.catalog, config, time: 0, runtime: { profession: { core: { activeShroud } } } },
         seed
       );
       assert.equal(attributes.ferocity, selected && activeShroud === 'reaper' ? 400 : 100);

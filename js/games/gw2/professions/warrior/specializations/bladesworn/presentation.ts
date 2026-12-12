@@ -79,10 +79,7 @@ function bladeswornSkillDamageOccurrence(context: SkillDamagePreviewContext, ski
   const includes = (ids: readonly number[]): boolean => ids.includes(id);
   const chainIndex = (GUNSABER_CHAIN as readonly number[]).indexOf(id);
 
-  if (chainIndex >= 0)
-    return {
-      context: `Gunsaber 1 · chain ${chainIndex + 1} of ${GUNSABER_CHAIN.length}`
-    };
+  if (chainIndex >= 0) return { context: `Gunsaber 1 · chain ${chainIndex + 1} of ${GUNSABER_CHAIN.length}` };
 
   if (includes(GUNSABER_SKILLS)) return {};
 
@@ -165,16 +162,8 @@ export const bladeswornUi: WarriorUiSlice = Object.freeze({
   skillDamageState: bladeswornSkillDamageOccurrence,
   // Reports share combat's trait caps; Glory events already contain the complete refreshed window.
   effectPresentations: () => [
-    {
-      id: 'bladesworn-fierce-as-fire',
-      kind: 'fierce-as-fire',
-      name: 'Fierce as Fire'
-    },
-    {
-      id: 'bladesworn-guns-and-glory',
-      kind: 'guns-and-glory',
-      name: 'Guns and Glory'
-    }
+    { id: 'bladesworn-fierce-as-fire', kind: 'fierce-as-fire', name: 'Fierce as Fire' },
+    { id: 'bladesworn-guns-and-glory', kind: 'guns-and-glory', name: 'Guns and Glory' }
   ],
   // Tile identity follows the active bar even when the visible skill cannot currently be cast.
   paletteOverride: (context, skill) => {
@@ -193,13 +182,7 @@ export const bladeswornUi: WarriorUiSlice = Object.freeze({
   timelineOccupiedInterval: dragonSlashOccupiedInterval,
   paletteGroups: (context: WarriorUiContext) => [
     ...warriorPaletteGroups(context, PROFESSION_SKILLS).map((group) =>
-      group.id === 'profession'
-        ? {
-            ...group,
-            className: 'bladesworn-f-skills',
-            stackId: PALETTE_STACK_ID
-          }
-        : group
+      group.id === 'profession' ? { ...group, className: 'bladesworn-f-skills', stackId: PALETTE_STACK_ID } : group
     ),
     {
       id: 'dragon-slash',

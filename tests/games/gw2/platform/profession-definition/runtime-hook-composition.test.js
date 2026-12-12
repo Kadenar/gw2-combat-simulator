@@ -15,18 +15,13 @@ test('ammunition profile lookup never borrows content from another context', () 
   const live = createMaximumAmmoContext(
     () => ({}),
     new Set([1]),
-    {
-      balanceProfilesById: new Map([['capacity', profile]])
-    },
+    { balanceProfilesById: new Map([['capacity', profile]]) },
     {}
   );
   const preview = createMaximumAmmoContext(
     () => ({}),
     new Set(),
-    {
-      balanceProfilesById: new Map(),
-      balanceDataContext: { professionId: 'fixture', patchId: 'preview' }
-    },
+    { balanceProfilesById: new Map(), balanceDataContext: { professionId: 'fixture', patchId: 'preview' } },
     {}
   );
   assert.equal(live.hasTrait('1'), true);

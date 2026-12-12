@@ -105,10 +105,7 @@ export const deadlyAim = defineTrait({
 /** Owns Ferocious Strikes tuning and behavior at the existing execution boundaries. */
 export const ferociousStrikes = defineTrait({
   id: TRAIT.FEROCIOUS_STRIKES,
-  balance: {
-    threshold: 0.5,
-    criticalDamage: 1.1
-  },
+  balance: { threshold: 0.5, criticalDamage: 1.1 },
   modifierRules: [
     {
       order: 3,
@@ -126,10 +123,7 @@ export const ferociousStrikes = defineTrait({
 /** Owns Hidden Killer tuning and behavior at the existing execution boundaries. */
 export const hiddenKiller = defineTrait({
   id: TRAIT.HIDDEN_KILLER,
-  balance: {
-    criticalChance: 1,
-    duration: 4
-  },
+  balance: { criticalChance: 1, duration: 4 },
   modifierRules: [
     {
       order: 14,
@@ -153,11 +147,7 @@ export const hiddenKiller = defineTrait({
 /** Owns Keen Observer tuning and behavior at the existing execution boundaries. */
 export const keenObserver = defineTrait({
   id: TRAIT.KEEN_OBSERVER,
-  balance: {
-    threshold: 0.5,
-    lowHealthCriticalChance: 0.1,
-    criticalChance: 0.15
-  },
+  balance: { threshold: 0.5, lowHealthCriticalChance: 0.1, criticalChance: 0.15 },
   modifierRules: [
     {
       order: 13,
@@ -228,9 +218,7 @@ export const practicedTolerance = defineTrait({
 /** Owns Signets of Power tuning and behavior at the existing execution boundaries. */
 export const signetsOfPower = defineTrait({
   id: TRAIT.SIGNETS_OF_POWER,
-  balance: {
-    resourceGain: 3
-  },
+  balance: { resourceGain: 3 },
   // The grant follows a completed signet cast at cast end; an interrupted activation restores no initiative.
   triggers: [
     onTriggerPoint(signetCompleted, {
@@ -248,13 +236,7 @@ export const sunderingShade = defineTrait({
   id: TRAIT.SUNDERING_SHADE,
   balance: {
     effects: [
-      {
-        type: 'condition',
-        name: CONDITION.VULNERABILITY,
-        condition: CONDITION.VULNERABILITY,
-        stacks: 10,
-        duration: 5
-      }
+      { type: 'condition', name: CONDITION.VULNERABILITY, condition: CONDITION.VULNERABILITY, stacks: 10, duration: 5 }
     ]
   },
   triggers: [
@@ -267,13 +249,7 @@ export const sunderingShade = defineTrait({
 /** Critical damage is passive; qualifying hits grant the timed critical-chance bonus. */
 export const twinFangs = defineTrait({
   id: TRAIT.TWIN_FANGS,
-  balance: {
-    duration: 8,
-    threshold: 0.5,
-    criticalDamage: 1.05,
-    highHealthCriticalDamage: 0.02,
-    criticalChance: 0.07
-  },
+  balance: { duration: 8, threshold: 0.5, criticalDamage: 1.05, highHealthCriticalDamage: 0.02, criticalChance: 0.07 },
   modifierRules: [
     {
       order: 4,

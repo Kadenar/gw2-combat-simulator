@@ -40,10 +40,7 @@ test('activation editor suggests and validates manual interruption times', () =>
   assert.equal(suggestedActivationInterruptMs(920, 1200), 880);
   assert.equal(suggestedActivationInterruptMs(null, 500), 480);
   assert.equal(suggestedActivationInterruptMs(0, 0), 40);
-  assert.deepEqual(validateActivationInterruptMs('640', 920), {
-    valid: true,
-    value: 640
-  });
+  assert.deepEqual(validateActivationInterruptMs('640', 920), { valid: true, value: 640 });
   assert.match(validateActivationInterruptMs('640.4', 920).error, /whole-millisecond/);
   assert.match(validateActivationInterruptMs('620', 920).error, /divisible by 40 ms/);
   assert.match(validateActivationInterruptMs('630', 920).error, /divisible by 40 ms/);
@@ -153,13 +150,7 @@ test('timeline dead time includes explicit waits and excludes concurrent casts a
       end: 2400,
       partialFill: { startMs: 1800, durationMs: 150 }
     },
-    {
-      rotationCommandIndex: 5,
-      skillName: 'Invalid Cast',
-      start: 3000,
-      end: 3200,
-      invalid: true
-    }
+    { rotationCommandIndex: 5, skillName: 'Invalid Cast', start: 3000, end: 3200, invalid: true }
   ]);
 
   assert.deepEqual(markers, [
@@ -258,13 +249,7 @@ test('timeline skill tooltips include matching and global cast ordinals', () => 
     { rotationCommandIndex: 2, skillName: 'Nightfall', start: 2000, end: 2750 },
     { rotationCommandIndex: 3, skillName: 'Well of Darkness', start: 3000, end: 3481 },
     { rotationCommandIndex: 4, skillName: 'Well of Darkness', start: 2500, end: 2981 },
-    {
-      rotationCommandIndex: 5,
-      skillName: 'Well of Darkness',
-      start: 4000,
-      end: 4481,
-      invalid: true
-    }
+    { rotationCommandIndex: 5, skillName: 'Well of Darkness', start: 4000, end: 4481, invalid: true }
   ];
   const ordinals = timelineSkillCastOrdinals(steps);
 
@@ -311,12 +296,7 @@ test('palette primitives escape values and render state, ammo, cooldowns, and gr
     draggable: true,
     cooldownLabel: '<5s',
     ammo: { current: 1, maximum: 2, pips: [true, false] },
-    resource: {
-      id: 'endurance',
-      label: 'Current endurance: 50/100',
-      value: 50,
-      maximum: 100
-    }
+    resource: { id: 'endurance', label: 'Current endurance: 50/100', value: 50, maximum: 100 }
   });
 
   assert.match(html, /pal-disabled/);
@@ -338,19 +318,11 @@ test('palette primitives escape values and render state, ammo, cooldowns, and gr
   assert.doesNotMatch(html, /<bad>/);
   assert.doesNotMatch(html, /onerror="bad"/);
 
-  const virtualView = {
-    name: 'Wait',
-    title: 'Wait',
-    icon: 'wait.png'
-  };
+  const virtualView = { name: 'Wait', title: 'Wait', icon: 'wait.png' };
   assert.match(
     paletteGroupHtml({
       label: '<Group>',
-      statusIcon: {
-        icon: 'pet.png',
-        label: 'Fanged Iboga',
-        title: 'Active pet: Fanged Iboga'
-      },
+      statusIcon: { icon: 'pet.png', label: 'Fanged Iboga', title: 'Active pet: Fanged Iboga' },
       skills: [virtualView]
     }),
     /&lt;Group&gt;/
@@ -358,11 +330,7 @@ test('palette primitives escape values and render state, ammo, cooldowns, and gr
   assert.match(
     paletteGroupHtml({
       label: 'Pet',
-      statusIcon: {
-        icon: 'pet.png',
-        label: 'Fanged Iboga',
-        title: 'Active pet: Fanged Iboga'
-      },
+      statusIcon: { icon: 'pet.png', label: 'Fanged Iboga', title: 'Active pet: Fanged Iboga' },
       skills: [virtualView]
     }),
     /Active pet: Fanged Iboga/
@@ -390,10 +358,7 @@ test('palette primitives escape values and render state, ammo, cooldowns, and gr
 });
 
 test('palette controls delegate neutral control identities', () => {
-  const control = {
-    dataset: { paletteControlId: 'profession-resource:one' },
-    onclick: null
-  };
+  const control = { dataset: { paletteControlId: 'profession-resource:one' }, onclick: null };
   let activated = '';
 
   bindPaletteInteractions(
@@ -423,9 +388,7 @@ test('palette activation distinguishes context restrictions and pointer focus', 
     blur: () => calls.push('blur')
   };
   bindPaletteInteractions(
-    {
-      querySelectorAll: (selector) => (selector === '.pal-skill[data-skill]' ? [icon] : [])
-    },
+    { querySelectorAll: (selector) => (selector === '.pal-skill[data-skill]' ? [icon] : []) },
     { onActivate: (name) => calls.push(name) }
   );
   icon.onclick({ detail: 1 });
@@ -465,16 +428,8 @@ test('palette and timeline removal suppress repeated native activation keys', ()
   const remove = { setAttribute() {} };
   const item = { dataset: { idx: '0' }, querySelector: (selector) => (selector === '.rot-x' ? remove : null) };
   bindTimelineInteractions(
-    {
-      querySelectorAll: (selector) => (selector === '.rot-skill[data-idx]:not(.rot-injected)' ? [item] : [])
-    },
-    {
-      rotation: [],
-      getDragState: () => null,
-      setDragState() {},
-      moveEntry: () => false,
-      onPaletteDrop() {}
-    }
+    { querySelectorAll: (selector) => (selector === '.rot-skill[data-idx]:not(.rot-injected)' ? [item] : []) },
+    { rotation: [], getDragState: () => null, setDragState() {}, moveEntry: () => false, onPaletteDrop() {} }
   );
   for (const [handler, target] of [
     [icon.onkeydown, icon],
@@ -500,20 +455,11 @@ test('palette and timeline removal suppress repeated native activation keys', ()
 
 test('palette disclosures restore and persist their visibility', () => {
   const writes = [];
-  const disclosure = {
-    dataset: { paletteStorageKey: 'palette-panel-open' },
-    open: true,
-    ontoggle: null
-  };
+  const disclosure = { dataset: { paletteStorageKey: 'palette-panel-open' }, open: true, ontoggle: null };
 
   bindPaletteInteractions({
     ownerDocument: {
-      defaultView: {
-        localStorage: {
-          getItem: () => 'false',
-          setItem: (key, value) => writes.push([key, value])
-        }
-      }
+      defaultView: { localStorage: { getItem: () => 'false', setItem: (key, value) => writes.push([key, value]) } }
     },
     querySelectorAll(selector) {
       return selector === 'details[data-palette-storage-key]' ? [disclosure] : [];
@@ -549,10 +495,7 @@ test('timeline binding forwards palette drops and drop positions use tile halves
   let dragState = dragged;
   let current = true;
   const drops = [];
-  const root = {
-    classList: { add() {}, remove() {} },
-    querySelectorAll: () => []
-  };
+  const root = { classList: { add() {}, remove() {} }, querySelectorAll: () => [] };
   bindTimelineInteractions(root, {
     rotation: [{ type: 'cast', skillId: 'A' }],
     canInteract: () => current,
@@ -574,10 +517,7 @@ test('timeline binding forwards palette drops and drop positions use tile halves
   assert.equal(drops.length, 1);
   assert.equal(dragState, null);
 
-  const tile = {
-    dataset: { idx: '3' },
-    getBoundingClientRect: () => ({ left: 10, width: 40 })
-  };
+  const tile = { dataset: { idx: '3' }, getBoundingClientRect: () => ({ left: 10, width: 40 }) };
 
   assert.equal(getSkillDropInsertionIndex(tile, 20), 3);
   assert.equal(getSkillDropInsertionIndex(tile, 31), 4);
@@ -619,10 +559,7 @@ test('timeline binding routes the wait pencil to duration editing', () => {
 
 test('weapon swaps start new weapon-set rows in the rotation timeline', () => {
   const rows = timelineWeaponRows(
-    ['Bladecall', 'Swap Weapons', 'Psycut', 'Swap Weapons', 'Bladecall'].map((skillId) => ({
-      type: 'cast',
-      skillId
-    }))
+    ['Bladecall', 'Swap Weapons', 'Psycut', 'Swap Weapons', 'Bladecall'].map((skillId) => ({ type: 'cast', skillId }))
   );
 
   assert.deepEqual(
@@ -765,12 +702,7 @@ test('Engineer kits register distinct weapon lines in the timeline', async () =>
     weaponLineTransition(entry, current) {
       const skill = adapter.profession.catalog.skillsById.get(entry.skillId);
 
-      return adapter.profession.ui.timelineWeaponLineTransition({
-        entry,
-        skill,
-        build,
-        ...current
-      });
+      return adapter.profession.ui.timelineWeaponLineTransition({ entry, skill, build, ...current });
     }
   });
 

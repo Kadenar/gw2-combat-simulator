@@ -17,17 +17,8 @@ export const SOULBEAST_WYVERN_BEAST_SKILL_MECHANICS: Readonly<Record<number, Ski
     beastmodeSkill: true,
     castTimeMs: 0,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1.2,
-        hits: 1
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.CRIPPLED,
-        stacks: 1,
-        duration: 4
-      }
+      { type: 'strike', coefficient: 1.2, hits: 1 },
+      { type: 'condition', condition: CONDITION.CRIPPLED, stacks: 1, duration: 4 }
     ]
   }
 };

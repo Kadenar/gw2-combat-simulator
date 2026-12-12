@@ -268,11 +268,7 @@ const listener = (id, calls, point = struck) =>
 test('point listeners run in the declared order across Core and elite, checking selection before when', () => {
   const calls = [];
   const profession = family([listener(101, calls), listener(102, calls)], [listener(103, calls)]);
-  simulateGw2({
-    profession,
-    rotation: [1],
-    config: { specialization: 'Elite', selectedTraitIds: [101, 103] }
-  });
+  simulateGw2({ profession, rotation: [1], config: { specialization: 'Elite', selectedTraitIds: [101, 103] } });
   assert.deepEqual(calls, ['when 103', 'run 103 1', 'when 101', 'run 101 1']);
 });
 
@@ -375,9 +371,7 @@ test('isolated registration preserves selected value policies and admitted lifet
       onTriggerPoint(point, { requiresSelection: false, run: () => calls.push('new point activation') }),
       { on: 'castCommit', requiresSelection: false, run: () => calls.push('new stage activation') }
     ],
-    hooks: {
-      boonDuration: (_runtime, _event, _base, scaled) => scaled + 2
-    },
+    hooks: { boonDuration: (_runtime, _event, _base, scaled) => scaled + 2 },
     lifetime: {
       tasks: {
         'fixture.admitted-task'(_runtime, payload) {

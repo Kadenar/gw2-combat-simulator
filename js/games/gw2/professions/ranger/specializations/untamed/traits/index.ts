@@ -174,12 +174,7 @@ const blindingOutburst = defineTrait({
 /** Owns Ferocious Symbiosis's live tuning and trait behavior. */
 const ferociousSymbiosis = defineTrait({
   id: TRAIT.FEROCIOUS_SYMBIOSIS,
-  balance: {
-    damageIncreasePerStack: 0.05,
-    maximumStacks: 5,
-    duration: 5,
-    internalCooldown: 0.5
-  },
+  balance: { damageIncreasePerStack: 0.05, maximumStacks: 5, duration: 5, internalCooldown: 0.5 },
   modifierRules: [
     {
       order: 102,
@@ -415,10 +410,7 @@ const BLINDING_OUTBURST_SKILL_IDS = new Set<number>([ID.VENOMOUS_OUTBURST, ...UN
 
 /** Register authored owners in a fixed order; runtime boundaries stay explicit. */
 /** The unlocking minor owns baseline specialization policy even when omitted from explicit selections. */
-const intrinsicPolicy = defineTrait({
-  id: TRAIT.UNLEASHED_POWER,
-  balance: { duration: 4, internalCooldown: 9 }
-});
+const intrinsicPolicy = defineTrait({ id: TRAIT.UNLEASHED_POWER, balance: { duration: 4, internalCooldown: 9 } });
 
 export const untamedTraits = [
   intrinsicPolicy,

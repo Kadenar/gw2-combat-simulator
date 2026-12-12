@@ -16,14 +16,8 @@ test('GW2 render icons map to the backup host by file id', () => {
 });
 
 test('failed GW2 icons try the backup and then the placeholder', () => {
-  assert.deepEqual(nextGw2IconFallback(RENDER_ICON), {
-    source: BACKUP_ICON,
-    stage: 'backup'
-  });
-  assert.deepEqual(nextGw2IconFallback(BACKUP_ICON, 'backup'), {
-    source: PLACEHOLDER_ICON,
-    stage: 'placeholder'
-  });
+  assert.deepEqual(nextGw2IconFallback(RENDER_ICON), { source: BACKUP_ICON, stage: 'backup' });
+  assert.deepEqual(nextGw2IconFallback(BACKUP_ICON, 'backup'), { source: PLACEHOLDER_ICON, stage: 'placeholder' });
   assert.equal(nextGw2IconFallback(PLACEHOLDER_ICON, 'placeholder'), null);
 });
 

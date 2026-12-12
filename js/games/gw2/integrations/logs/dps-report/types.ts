@@ -92,10 +92,5 @@ export interface DpsReportRotationReconstruction extends RotationReconstructionB
   DpsReportRotationPlayer,
   DpsReportRotationAction
 > {
-  readonly phase: {
-    readonly index: number;
-    readonly name: string;
-    readonly start: number;
-    readonly end: number;
-  };
+  readonly phase: { readonly index: number; readonly name: string; readonly start: number; readonly end: number };
 }

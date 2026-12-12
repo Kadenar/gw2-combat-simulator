@@ -11,9 +11,6 @@ export { toApplicationBuild } from '#gw2/professions/engineer/build/build.js';
 export const profession: BoundProfession = withActivePatchPreview(engineerProfession);
 
 export const createBuildContext = bindBuildContext<EngineerCanonicalBuild, EngineerConfig>(profession)(
-  (build) => ({
-    initialHeat: build.initialHeat,
-    selectedMorphSkillIds: build.selectedMorphSkillIds
-  }),
+  (build) => ({ initialHeat: build.initialHeat, selectedMorphSkillIds: build.selectedMorphSkillIds }),
   { assumptionControls: [], resolveSkillLoadout: resolveSelectedSkillLoadout }
 );

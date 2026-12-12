@@ -95,22 +95,8 @@ export const HARBINGER_ELIXIR_SKILL_MECHANICS: Readonly<Record<number, SkillDefi
               duration: 10,
               actorType: ACTOR.PLAYER
             },
-            {
-              name: BOON.MIGHT,
-              type: 'boon',
-              boon: BOON.MIGHT,
-              stacks: 10,
-              duration: 10,
-              actorType: ACTOR.PLAYER
-            },
-            {
-              name: BOON.FURY,
-              type: 'boon',
-              boon: BOON.FURY,
-              stacks: 1,
-              duration: 10,
-              actorType: ACTOR.PLAYER
-            }
+            { name: BOON.MIGHT, type: 'boon', boon: BOON.MIGHT, stacks: 10, duration: 10, actorType: ACTOR.PLAYER },
+            { name: BOON.FURY, type: 'boon', boon: BOON.FURY, stacks: 1, duration: 10, actorType: ACTOR.PLAYER }
           ]
         }
       }
@@ -133,12 +119,7 @@ export const HARBINGER_ELIXIR_SKILL_MECHANICS: Readonly<Record<number, SkillDefi
       { atMs: 400, timingAnchor: 'castStart', timingScale: 'cast', persistsAfterInterrupt: true },
       [
         { type: 'strike', coefficient: 0.8, hits: 1 },
-        {
-          type: 'condition',
-          condition: CONDITION.BLINDNESS,
-          stacks: 1,
-          duration: 2
-        }
+        { type: 'condition', condition: CONDITION.BLINDNESS, stacks: 1, duration: 2 }
       ]
     ),
     effectVariants: [{ when: () => true, transform: () => [] }],
@@ -205,22 +186,8 @@ export const HARBINGER_ELIXIR_SKILL_MECHANICS: Readonly<Record<number, SkillDefi
               duration: 10,
               actorType: ACTOR.PLAYER
             })),
-            {
-              name: BOON.MIGHT,
-              type: 'boon',
-              boon: BOON.MIGHT,
-              stacks: 25,
-              duration: 5,
-              actorType: ACTOR.PLAYER
-            },
-            {
-              name: BOON.FURY,
-              type: 'boon',
-              boon: BOON.FURY,
-              stacks: 1,
-              duration: 5,
-              actorType: ACTOR.PLAYER
-            },
+            { name: BOON.MIGHT, type: 'boon', boon: BOON.MIGHT, stacks: 25, duration: 5, actorType: ACTOR.PLAYER },
+            { name: BOON.FURY, type: 'boon', boon: BOON.FURY, stacks: 1, duration: 5, actorType: ACTOR.PLAYER },
             {
               name: BOON.QUICKNESS,
               type: 'boon',
@@ -229,14 +196,7 @@ export const HARBINGER_ELIXIR_SKILL_MECHANICS: Readonly<Record<number, SkillDefi
               duration: 5,
               actorType: ACTOR.PLAYER
             },
-            {
-              name: BOON.ALACRITY,
-              type: 'boon',
-              boon: BOON.ALACRITY,
-              stacks: 1,
-              duration: 5,
-              actorType: ACTOR.PLAYER
-            }
+            { name: BOON.ALACRITY, type: 'boon', boon: BOON.ALACRITY, stacks: 1, duration: 5, actorType: ACTOR.PLAYER }
           ]
         }
       }

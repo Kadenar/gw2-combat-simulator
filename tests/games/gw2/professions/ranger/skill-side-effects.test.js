@@ -65,9 +65,7 @@ test('Galeshot declared arrow grants preserve cancellation and recovery', () => 
           { type: 'cast', skillId: id, ...(interrupted ? { interruptMs: 1 } : {}) }
         ],
         { specialization: 'Galeshot', initialArrows: 0 },
-        {
-          extend: (native) => ({ catalog: withSkill(native.catalog, id, { arrowsRestored: amount }) })
-        }
+        { extend: (native) => ({ catalog: withSkill(native.catalog, id, { arrowsRestored: amount }) }) }
       );
       assert.deepEqual(result.warnings, []);
       const arrows = observedRuntime(result).profession.specialization.state.arrows;

@@ -717,11 +717,7 @@ test('empty rotations finalize at zero and environment damage respects the obser
   // Queue bounds are covered by condition-resolution; this boundary owns the observed damage window.
   const ambient = { ...config, target: { ...config.target, conditions: { Bleeding: 2 } } };
   const empty = run([], { config: ambient, profession });
-  const tail = run([], {
-    config: ambient,
-    profession,
-    observation: { kind: 'tail', durationMs: 3000 }
-  });
+  const tail = run([], { config: ambient, profession, observation: { kind: 'tail', durationMs: 3000 } });
   assert.equal(empty.observationEndTime, 0);
   assert.equal(empty.environmentDamage, 0);
   assert.equal(tail.rotationEndTime, 0);

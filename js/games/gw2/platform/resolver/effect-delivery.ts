@@ -130,9 +130,7 @@ export function createEffectDelivery<T extends object>(
       createGw2ResolverEventHandlers({
         liveEffects: host.liveEffects,
         combo: host.combo,
-        hitResolution: createGw2HitResolution({
-          activeBuffs: () => snapshotActivePlayerBuffs(runtime, profession)
-        }),
+        hitResolution: createGw2HitResolution({ activeBuffs: () => snapshotActivePlayerBuffs(runtime, profession) }),
         conditions: { ...conditions, applyCondition: (_context, event) => applyConditionNow(event) },
         reactions
       })

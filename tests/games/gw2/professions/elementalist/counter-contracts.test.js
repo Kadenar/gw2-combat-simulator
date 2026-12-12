@@ -154,12 +154,7 @@ test('Elemental Balance resets after one reward for zero patched thresholds', ()
 test('etching counters retain independent crossing values and reset only with their owned lifecycle', () => {
   // Real root/release identities protect independent progress and the fixed three-credit requirement.
   const core = createElementalistCoreState();
-  const context = {
-    helpers: elementalistCatalog,
-    time: 0,
-    profession: { core },
-    schedule() {}
-  };
+  const context = { helpers: elementalistCatalog, time: 0, profession: { core }, schedule() {} };
   const fire = elementalistCatalog.skillsById.get(ID.ETCHING_VOLCANO);
   const air = elementalistCatalog.skillsById.get(ID.ETCHING_DERECHO);
   const release = elementalistCatalog.skillsById.get(ID.VOLCANO);

@@ -29,9 +29,7 @@ const actions: readonly Skill[] = [
     sideEffects: [{ on: 'castCommit', do: { type: 'revenant.swap-legends' } }]
   },
   // Core owns the input and its cost; active specialization hooks supply any dodge replacement.
-  createDodgeSkill({
-    castTimeMs: 0
-  })
+  createDodgeSkill({ castTimeMs: 0 })
 ];
 
 export const REVENANT_CORE_EXTRA_SKILLS: readonly Skill[] = Object.freeze(actions.map((skill) => Object.freeze(skill)));

@@ -1,13 +1,9 @@
 /** Owns the simulator page's rotation workspace layout, focus mode, and live DPS strip. */
 import { trackEmbeddedViewport } from '#browser/page/embed.js';
 
-export type RotationWorkspaceState = Readonly<{
-  focus: boolean;
-}>;
+export type RotationWorkspaceState = Readonly<{ focus: boolean }>;
 
-export const DEFAULT_ROTATION_WORKSPACE_STATE: RotationWorkspaceState = Object.freeze({
-  focus: false
-});
+export const DEFAULT_ROTATION_WORKSPACE_STATE: RotationWorkspaceState = Object.freeze({ focus: false });
 
 type RotationWorkspaceController = {
   document: Document;

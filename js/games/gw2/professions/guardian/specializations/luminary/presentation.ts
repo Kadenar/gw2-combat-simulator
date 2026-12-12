@@ -152,21 +152,9 @@ function luminaryStateSnapshot(
 /** Give Luminary effects readable labels without exposing internal profession prefixes. */
 function luminaryEffectPresentations(): ProfessionEffectPresentation[] {
   return [
-    {
-      id: 'guardian-daring-advance',
-      kind: 'guardian-daring-advance',
-      name: 'Daring Advance'
-    },
-    {
-      id: 'guardian-piercing-stance',
-      kind: 'guardian-piercing-stance',
-      name: 'Piercing Stance'
-    },
-    {
-      id: 'guardian-empowered-armaments',
-      kind: 'guardian-empowered-armaments',
-      name: 'Empowered Armaments'
-    },
+    { id: 'guardian-daring-advance', kind: 'guardian-daring-advance', name: 'Daring Advance' },
+    { id: 'guardian-piercing-stance', kind: 'guardian-piercing-stance', name: 'Piercing Stance' },
+    { id: 'guardian-empowered-armaments', kind: 'guardian-empowered-armaments', name: 'Empowered Armaments' },
     {
       id: 'guardian-radiant-armaments',
       kind: 'guardian-radiant-armaments',

@@ -16,16 +16,7 @@ export const GUARDIAN_WEAPONS_SWORD_SKILL_MECHANICS: Readonly<Record<number, Ski
     castTimeMs: 360,
     // Sword chain hits land before their recovery animations, allowing committed cancels to advance the chain.
     interruptCommitMs: 200,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 0.75,
-        hits: 1,
-        atMs: 200,
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 0.75, hits: 1, atMs: 200, timingAnchor: 'castStart', timingScale: 'cast' }]
   },
   [ID.SWORD_ARC]: {
     name: 'Sword Arc',
@@ -38,16 +29,7 @@ export const GUARDIAN_WEAPONS_SWORD_SKILL_MECHANICS: Readonly<Record<number, Ski
     // Ordinary repeatable attack; excluded from player-input metrics.
     castTimeMs: 520,
     interruptCommitMs: 280,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 0.8,
-        hits: 1,
-        atMs: 280,
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 0.8, hits: 1, atMs: 280, timingAnchor: 'castStart', timingScale: 'cast' }]
   },
   [ID.SWORD_WAVE]: {
     name: 'Sword Wave',
@@ -60,16 +42,7 @@ export const GUARDIAN_WEAPONS_SWORD_SKILL_MECHANICS: Readonly<Record<number, Ski
     // Ordinary repeatable attack; excluded from player-input metrics.
     castTimeMs: 680,
     interruptCommitMs: 480,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 1.65,
-        hits: 3,
-        atMs: 480,
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 1.65, hits: 3, atMs: 480, timingAnchor: 'castStart', timingScale: 'cast' }]
   },
   [ID.SYMBOL_OF_BLADES]: {
     name: 'Symbol of Blades',
@@ -101,19 +74,8 @@ export const GUARDIAN_WEAPONS_SWORD_SKILL_MECHANICS: Readonly<Record<number, Ski
         timingAnchor: 'castStart',
         timingScale: 'fixed'
       },
-      {
-        type: 'condition',
-        condition: CONDITION.BLINDNESS,
-        stacks: 1,
-        duration: 3
-      },
-      {
-        type: 'boon',
-        boon: BOON.FURY,
-        duration: 2,
-        stacks: 1,
-        audience: { recipients: RECIPIENT.PARTY }
-      }
+      { type: 'condition', condition: CONDITION.BLINDNESS, stacks: 1, duration: 3 },
+      { type: 'boon', boon: BOON.FURY, duration: 2, stacks: 1, audience: { recipients: RECIPIENT.PARTY } }
     ]
   },
   [ID.ZEALOTS_DEFENSE]: {
@@ -146,14 +108,7 @@ export const GUARDIAN_WEAPONS_SWORD_SKILL_MECHANICS: Readonly<Record<number, Ski
     castTimeMs: 1040,
     interruptMode: 'per-packet',
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1.25,
-        hits: 1,
-        atMs: 440,
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      },
+      { type: 'strike', coefficient: 1.25, hits: 1, atMs: 440, timingAnchor: 'castStart', timingScale: 'cast' },
       {
         type: 'strike',
         // The initial strike marks the same target, increasing the four follow-up hits by 20%.

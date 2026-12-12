@@ -76,9 +76,7 @@ export type GuardianVirtueContext = GuardianResolverContext & Pick<GuardianRunti
 export type GuardianVirtue = 'justice' | 'resolve' | 'courage';
 
 /** Guardian-specific annotations on executed combat and weapon-bar facts. */
-export type GuardianResolverEvent = Gw2ResolverEvent & {
-  readonly applicationIndex?: number;
-};
+export type GuardianResolverEvent = Gw2ResolverEvent & { readonly applicationIndex?: number };
 
 /** Numeric tuning fields are typed from the modules' skill-field declarations, which also validate and patch them. */
 export interface GuardianSkill

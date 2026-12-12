@@ -180,11 +180,7 @@ export function advanceElementalistEtchings(
 
     // Full etchings stop earning credit; retain the crossing count rather than consuming or clamping it.
     const counter = advanceCounter(progress.otherCasts, credits, ELEMENTALIST_ETCHING_CHARGES, 'retain');
-    state.etchings[root.name] = {
-      ...progress,
-      stage: counter.reached ? 'full' : 'lesser',
-      otherCasts: counter.value
-    };
+    state.etchings[root.name] = { ...progress, stage: counter.reached ? 'full' : 'lesser', otherCasts: counter.value };
   }
 }
 

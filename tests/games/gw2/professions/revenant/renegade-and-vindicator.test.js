@@ -41,49 +41,32 @@ import { assertFlooredDamageMultiplier } from '#tests/helpers/rounded-damage.js'
 
 const revenantModifiers = Object.freeze({
   modifyAttributes(context, value) {
-    return revenantProfession.resolveProfession(context?.config || {}).calculations.modifyAttributes(
-      {
-        ...context,
-        catalog: revenantProfession.resolveProfession(context?.config || {}).catalog
-      },
-      value
-    );
+    return revenantProfession
+      .resolveProfession(context?.config || {})
+      .calculations.modifyAttributes(
+        { ...context, catalog: revenantProfession.resolveProfession(context?.config || {}).catalog },
+        value
+      );
   },
   modifyCriticalChance(context, value) {
-    return revenantProfession.resolveProfession(context?.config || {}).calculations.modifyCriticalChance(
-      {
-        catalog: revenantCatalog,
-        ...context
-      },
-      value
-    );
+    return revenantProfession
+      .resolveProfession(context?.config || {})
+      .calculations.modifyCriticalChance({ catalog: revenantCatalog, ...context }, value);
   },
   modifyStrikeDamage(context, value) {
-    return revenantProfession.resolveProfession(context?.config || {}).calculations.modifyStrikeDamage(
-      {
-        catalog: revenantCatalog,
-        ...context
-      },
-      value
-    );
+    return revenantProfession
+      .resolveProfession(context?.config || {})
+      .calculations.modifyStrikeDamage({ catalog: revenantCatalog, ...context }, value);
   },
   modifyConditionDamage(context, value) {
-    return revenantProfession.resolveProfession(context?.config || {}).calculations.modifyConditionDamage(
-      {
-        catalog: revenantCatalog,
-        ...context
-      },
-      value
-    );
+    return revenantProfession
+      .resolveProfession(context?.config || {})
+      .calculations.modifyConditionDamage({ catalog: revenantCatalog, ...context }, value);
   },
   modifyConditionDuration(context, value) {
-    return revenantProfession.resolveProfession(context?.config || {}).calculations.modifyConditionDuration(
-      {
-        catalog: revenantCatalog,
-        ...context
-      },
-      value
-    );
+    return revenantProfession
+      .resolveProfession(context?.config || {})
+      .calculations.modifyConditionDuration({ catalog: revenantCatalog, ...context }, value);
   }
 });
 
@@ -169,11 +152,7 @@ test('Embrace the Darkness empowers only the next pulse and releases', () => {
   const baseline = simulate(
     'Core',
     ['Embrace the Darkness', { type: 'wait', durationMs: 1100 }, 'Resist the Darkness'],
-    {
-      selectedLegends: [LEGEND.DEMON, LEGEND.ASSASSIN],
-      startingLegend: LEGEND.DEMON,
-      initialEnergy: 100
-    }
+    { selectedLegends: [LEGEND.DEMON, LEGEND.ASSASSIN], startingLegend: LEGEND.DEMON, initialEnergy: 100 }
   );
   const baselinePulse = baseline.events.find(
     (event) => event.type === 'condition' && event.skillName === 'Embrace the Darkness' && event.condition === 'Torment'
@@ -191,11 +170,7 @@ test('Embrace the Darkness empowers only the next pulse and releases', () => {
       { type: 'wait', durationMs: 700 },
       'Resist the Darkness'
     ],
-    {
-      selectedLegends: [LEGEND.DEMON, LEGEND.ASSASSIN],
-      startingLegend: LEGEND.DEMON,
-      initialEnergy: 100
-    }
+    { selectedLegends: [LEGEND.DEMON, LEGEND.ASSASSIN], startingLegend: LEGEND.DEMON, initialEnergy: 100 }
   );
   const empoweredPulses = empowered.events.filter(
     (event) => event.type === 'condition' && event.skillName === 'Embrace the Darkness' && event.condition === 'Torment'
@@ -249,11 +224,7 @@ test('Dwarf upkeep stops dealing damage when released', () => {
       'Release Hammers',
       { type: 'wait', durationMs: 1000 }
     ],
-    {
-      selectedLegends: [LEGEND.DWARF, LEGEND.ASSASSIN],
-      startingLegend: LEGEND.DWARF,
-      initialEnergy: 100
-    }
+    { selectedLegends: [LEGEND.DWARF, LEGEND.ASSASSIN], startingLegend: LEGEND.DWARF, initialEnergy: 100 }
   );
   const hits = result.events.filter((event) => event.type === 'damage' && event.skillName === 'Vengeful Hammers');
   const release = result.steps.find((step) => step.skillName === 'Release Hammers');
@@ -384,10 +355,7 @@ test('Citadel Bombardment burns on each hit and Vindication triggers once per ca
   const result = simulate(
     'Renegade',
     ['Citadel Bombardment'],
-    {
-      selectedTraitIds: [TRAIT.VINDICATION],
-      initialEnergy: 100
-    },
+    { selectedTraitIds: [TRAIT.VINDICATION], initialEnergy: 100 },
     observationTail(3000)
   );
   const hits = result.events.filter((event) => event.type === 'damage' && event.skillId === SKILL.CITADEL_BOMBARDMENT);
@@ -604,10 +572,7 @@ test("Kalla's Fervor stacks, refreshes, and improves with Lasting Legacy", () =>
   const siphon = simulate(
     'Renegade',
     ['Citadel Bombardment', { type: 'wait', durationMs: 2100 }, "Soulcleave's Summit", 'Shattershot'],
-    {
-      ...config,
-      selectedTraitIds: [TRAIT.AMBUSH_COMMANDER, TRAIT.LASTING_LEGACY]
-    }
+    { ...config, selectedTraitIds: [TRAIT.AMBUSH_COMMANDER, TRAIT.LASTING_LEGACY] }
   ).resolvedEvents.find((event) => event.skillName === "Soulcleave's Summit" && /Life Siphon/.test(event.name));
 
   assert.equal(siphon.flatStrikeMultiplier, 1.15);
@@ -632,25 +597,15 @@ test("Kalla's Fervor stacks, refreshes, and improves with Lasting Legacy", () =>
     time: 1,
     runtime: {
       profession: {
-        core: {
-          endurance: { value: 100, maximum: 100, updatedAt: 0, unitsPerSecond: 0 }
-        },
+        core: { endurance: { value: 100, maximum: 100, updatedAt: 0, unitsPerSecond: 0 } },
         specialization: {
           kind: 'Renegade',
-          state: {
-            kallasFervor: Array.from({ length: 6 }, () => ({
-              at: 0,
-              expiresAt: 10
-            }))
-          }
+          state: { kallasFervor: Array.from({ length: 6 }, () => ({ at: 0, expiresAt: 10 })) }
         }
       },
       liveEffects: createTestLiveEffects()
     },
-    query: {
-      targetHasCondition: () => false,
-      targetConditionStacks: () => 0
-    }
+    query: { targetHasCondition: () => false, targetConditionStacks: () => 0 }
   });
 
   assert.equal(revenantModifiers.modifyStrikeDamage(modifierContext([]), 1), 1.1);
@@ -744,11 +699,7 @@ describe('Band Together summon enhancement', () => {
     const result = simulate(
       'Renegade',
       [41220],
-      {
-        selectedLegends: [LEGEND.RENEGADE, LEGEND.ASSASSIN],
-        startingLegend: LEGEND.RENEGADE,
-        initialEnergy: 100
-      },
+      { selectedLegends: [LEGEND.RENEGADE, LEGEND.ASSASSIN], startingLegend: LEGEND.RENEGADE, initialEnergy: 100 },
       observationTail(2000)
     );
     const effects = result.events.filter((event) => event.skillName === "Darkrazor's Daring");
@@ -772,11 +723,7 @@ describe('Band Together summon enhancement', () => {
         { type: 'cast', skillId: 42949 },
         { type: 'wait', durationMs: 1000 }
       ],
-      {
-        selectedLegends: [LEGEND.RENEGADE, LEGEND.ASSASSIN],
-        startingLegend: LEGEND.RENEGADE,
-        initialEnergy: 100
-      }
+      { selectedLegends: [LEGEND.RENEGADE, LEGEND.ASSASSIN], startingLegend: LEGEND.RENEGADE, initialEnergy: 100 }
     );
 
     assert.equal(
@@ -791,11 +738,7 @@ describe('Band Together summon enhancement', () => {
     const enhanced = simulate(
       'Renegade',
       [{ type: 'cast', skillId: 42949 }, { type: 'cast', skillId: 40485 }, 41220, { type: 'wait', durationMs: 1100 }],
-      {
-        selectedLegends: [LEGEND.RENEGADE, LEGEND.ASSASSIN],
-        startingLegend: LEGEND.RENEGADE,
-        initialEnergy: 100
-      }
+      { selectedLegends: [LEGEND.RENEGADE, LEGEND.ASSASSIN], startingLegend: LEGEND.RENEGADE, initialEnergy: 100 }
     );
     assert.ok(
       enhanced.events.some(
@@ -851,11 +794,7 @@ describe('Band Together summon enhancement', () => {
     const enhancedDarkrazor = simulate(
       'Renegade',
       [{ type: 'cast', skillId: 40485 }, 41220, { type: 'wait', durationMs: 1100 }],
-      {
-        selectedLegends: [LEGEND.RENEGADE, LEGEND.ASSASSIN],
-        startingLegend: LEGEND.RENEGADE,
-        initialEnergy: 100
-      }
+      { selectedLegends: [LEGEND.RENEGADE, LEGEND.ASSASSIN], startingLegend: LEGEND.RENEGADE, initialEnergy: 100 }
     );
 
     assert.ok(
@@ -883,11 +822,7 @@ describe('Band Together summon enhancement', () => {
         { type: 'cast', skillId: 40485 },
         { skillId: 42949, offset: 100 }
       ],
-      {
-        selectedLegends: [LEGEND.RENEGADE, LEGEND.ASSASSIN],
-        startingLegend: LEGEND.RENEGADE,
-        initialEnergy: 100
-      },
+      { selectedLegends: [LEGEND.RENEGADE, LEGEND.ASSASSIN], startingLegend: LEGEND.RENEGADE, initialEnergy: 100 },
       observationTail(2000)
     );
 
@@ -1036,11 +971,7 @@ test('Assassin buffs trigger on hit and upkeep releases own their cooldowns', ()
   const odds = simulate(
     'Core',
     ['Impossible Odds', 'Phase Traversal', wait(200), 'Relinquish Power', 'Impossible Odds'],
-    {
-      selectedLegends: [LEGEND.ASSASSIN, LEGEND.DEMON],
-      startingLegend: LEGEND.ASSASSIN,
-      initialEnergy: 100
-    }
+    { selectedLegends: [LEGEND.ASSASSIN, LEGEND.DEMON], startingLegend: LEGEND.ASSASSIN, initialEnergy: 100 }
   );
 
   const release = odds.steps.find((step) => step.skillName === 'Relinquish Power');
@@ -1058,10 +989,7 @@ test('Assassin buffs trigger on hit and upkeep releases own their cooldowns', ()
     selectedLegends: [LEGEND.ASSASSIN, LEGEND.DEMON],
     startingLegend: LEGEND.ASSASSIN,
     initialEnergy: 100,
-    attributeInputs: baseAttributeInputs({
-      precision: 1000,
-      criticalChanceBonus: 45
-    }),
+    attributeInputs: baseAttributeInputs({ precision: 1000, criticalChanceBonus: 45 }),
     sigilSets: [
       { names: ['Air'], strikeAdd: 0, conditionAdd: 0 },
       { names: [], strikeAdd: 0, conditionAdd: 0 }
@@ -1100,11 +1028,7 @@ test('Spear of Archemorus applies torment with its delayed impact', () => {
   const result = simulate(
     'Vindicator',
     ['Spear of Archemorus'],
-    {
-      selectedLegends: [LEGEND.ALLIANCE, LEGEND.ASSASSIN],
-      startingLegend: LEGEND.ALLIANCE,
-      initialEnergy: 100
-    },
+    { selectedLegends: [LEGEND.ALLIANCE, LEGEND.ASSASSIN], startingLegend: LEGEND.ALLIANCE, initialEnergy: 100 },
     observationTail(4000)
   );
   const hit = result.events.find((event) => event.type === 'damage' && event.skillName === 'Spear of Archemorus');
@@ -1347,12 +1271,7 @@ test('Vindicator Dodge + Auto palette action uses the current chain step', () =>
     // Palette-only actions still resolve their tooltip through the application's selected balance patch.
     patch: revenantAppAdapter.profession.resolvePatch({ id: 'current' }),
 
-    build: {
-      weapons: ['Sword', 'Sword'],
-      alternateWeapons: ['Greatsword', ''],
-      startingWeaponSet: 1,
-      rotation: []
-    },
+    build: { weapons: ['Sword', 'Sword'], alternateWeapons: ['Greatsword', ''], startingWeaponSet: 1, rotation: [] },
     adapter: {
       skillTooltip: revenantAppAdapter.skillTooltip,
       eliteSpecialization: () => 'Vindicator',
@@ -1377,33 +1296,14 @@ test('Vindicator Dodge + Auto palette action uses the current chain step', () =>
       activeAutoattack: queryPaletteContext(capturePaletteInput(app)).activeAutoattack
     }),
     [
-      {
-        type: 'cast',
-        skillId: SHARED_SKILL_IDS.DODGE
-      },
-      {
-        type: 'cast',
-        skillId: SKILL.PREPARATION_THRUST,
-        concurrentOffsetMs: 0
-      }
+      { type: 'cast', skillId: SHARED_SKILL_IDS.DODGE },
+      { type: 'cast', skillId: SKILL.PREPARATION_THRUST, concurrentOffsetMs: 0 }
     ]
   );
-  dispatchPaletteAction(app, {
-    type: 'activate',
-    name: VINDICATOR_DODGE_AUTO_ACTION,
-    skillId: null,
-    anchor: null
-  });
+  dispatchPaletteAction(app, { type: 'activate', name: VINDICATOR_DODGE_AUTO_ACTION, skillId: null, anchor: null });
   assert.deepEqual(app.build.rotation, [
-    {
-      type: 'cast',
-      skillId: SHARED_SKILL_IDS.DODGE
-    },
-    {
-      type: 'cast',
-      skillId: SKILL.PREPARATION_THRUST,
-      concurrentOffsetMs: 0
-    }
+    { type: 'cast', skillId: SHARED_SKILL_IDS.DODGE },
+    { type: 'cast', skillId: SKILL.PREPARATION_THRUST, concurrentOffsetMs: 0 }
   ]);
   assert.equal(changeCount, 1);
 
@@ -1496,10 +1396,7 @@ test('Imperial Guard exposes True Strike after cancellation or completion', () =
     canSwapWeaponSetsInCombat: revenantProfession.resolveProfession({ specialization: 'Vindicator' })
       .canSwapWeaponSetsInCombat,
     catalog: revenantCatalog,
-    build: {
-      weapons: ['Greatsword', ''],
-      alternateWeapons: ['Sword', 'Sword']
-    },
+    build: { weapons: ['Greatsword', ''], alternateWeapons: ['Sword', 'Sword'] },
     specialization: 'Vindicator',
     isSkillAvailable: () => true
   });
@@ -1550,19 +1447,14 @@ test('Deathstrike weapon palette keeps the primary skill identity on cooldown', 
     planning: {
       atSeconds: 0.72,
       ammoBySkillId: {},
-      cooldownsBySkillId: {
-        [SKILL.DEATHSTRIKE]: { readyAtMs: 12420, remainingMs: 11700 }
-      }
+      cooldownsBySkillId: { [SKILL.DEATHSTRIKE]: { readyAtMs: 12420, remainingMs: 11700 } }
     },
     ui: revenantProfession.ui,
     projectActions: revenantProfession.ui.paletteActionSkills,
     canSwapWeaponSetsInCombat: revenantProfession.resolveProfession({ specialization: 'Conduit' })
       .canSwapWeaponSetsInCombat,
     catalog: revenantCatalog,
-    build: {
-      weapons: ['Sword', 'Sword'],
-      alternateWeapons: ['', '']
-    },
+    build: { weapons: ['Sword', 'Sword'], alternateWeapons: ['', ''] },
     specialization: 'Conduit',
     tooltip: revenantAppAdapter.skillTooltip,
     isSkillAvailable: () => true

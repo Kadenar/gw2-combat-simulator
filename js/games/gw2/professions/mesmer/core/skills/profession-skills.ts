@@ -23,12 +23,7 @@ export const MESMER_PROFESSION_SKILLS_SKILL_MECHANICS: Readonly<Record<number, S
         { name: CONDITION.CONFUSION, type: 'condition', condition: CONDITION.CONFUSION, duration: 3, stacks: 1 }
       ]
     }),
-    lockouts: [
-      {
-        group: 'mesmer.shatter',
-        durationMs: 50
-      }
-    ],
+    lockouts: [{ group: 'mesmer.shatter', durationMs: 50 }],
     castTimeMs: 0,
     effects: []
   },
@@ -45,12 +40,7 @@ export const MESMER_PROFESSION_SKILLS_SKILL_MECHANICS: Readonly<Record<number, S
       resolver: 'mesmer.core.clone-shatter',
       coefficients: [0.81, 1.61, 2.42, 3.22]
     }),
-    lockouts: [
-      {
-        group: 'mesmer.shatter',
-        durationMs: 50
-      }
-    ],
+    lockouts: [{ group: 'mesmer.shatter', durationMs: 50 }],
     castTimeMs: 0,
     effects: []
   },
@@ -61,18 +51,8 @@ export const MESMER_PROFESSION_SKILLS_SKILL_MECHANICS: Readonly<Record<number, S
     slot: 'Profession_4',
     cooldown: 50,
     // Skill-owned resource policy and patchable packet tiers feed the shared transaction.
-    ...shatterSkill({
-      slot: 4,
-      kind: 'defense',
-      resolver: 'mesmer.core.clone-shatter',
-      coefficients: [0, 0, 0, 0]
-    }),
-    lockouts: [
-      {
-        group: 'mesmer.shatter',
-        durationMs: 50
-      }
-    ],
+    ...shatterSkill({ slot: 4, kind: 'defense', resolver: 'mesmer.core.clone-shatter', coefficients: [0, 0, 0, 0] }),
+    lockouts: [{ group: 'mesmer.shatter', durationMs: 50 }],
     castTimeMs: 0,
     effects: []
   },
@@ -83,18 +63,8 @@ export const MESMER_PROFESSION_SKILLS_SKILL_MECHANICS: Readonly<Record<number, S
     slot: 'Profession_3',
     cooldown: 38,
     // Skill-owned resource policy and patchable packet tiers feed the shared transaction.
-    ...shatterSkill({
-      slot: 3,
-      kind: 'control',
-      resolver: 'mesmer.core.clone-shatter',
-      coefficients: [0, 0, 0, 0]
-    }),
-    lockouts: [
-      {
-        group: 'mesmer.shatter',
-        durationMs: 50
-      }
-    ],
+    ...shatterSkill({ slot: 3, kind: 'control', resolver: 'mesmer.core.clone-shatter', coefficients: [0, 0, 0, 0] }),
+    lockouts: [{ group: 'mesmer.shatter', durationMs: 50 }],
     castTimeMs: 0,
     // The shatter owns its control effect rather than relying on the core CC skill list.
     effects: [

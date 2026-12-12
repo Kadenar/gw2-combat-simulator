@@ -46,10 +46,7 @@ export function recordMesmerTrackedHit(state: MesmerRuntime, skill: MesmerSkill,
         skillId: tracking.skillId ?? skill.id
       }
     ).forEach((packet) => {
-      state.effects.emit({
-        kind: 'packet',
-        event: packet
-      });
+      state.effects.emit({ kind: 'packet', event: packet });
     });
   }
 

@@ -51,9 +51,7 @@ test('Ineptitude preserves batched trigger counts independently of Confusion sta
     mesmerProfession,
     M.INEPTITUDE,
     { effects: [{ type: 'condition', name: 'Confusion', stacks: 1 }] },
-    {
-      event: { ...conditionTrigger('Blindness'), count: 3 }
-    }
+    { event: { ...conditionTrigger('Blindness'), count: 3 } }
   );
   const applications = result.resolvedEvents.filter(
     (event) => event.type === 'condition' && event.traitId === M.INEPTITUDE && event.condition === 'Confusion'
@@ -174,10 +172,7 @@ for (const [name, trait, attunement] of [
           }
         ]
       },
-      {
-        rotation: [combat, attunement, wait],
-        config: { startAttunement: 'Water' }
-      }
+      { rotation: [combat, attunement, wait], config: { startAttunement: 'Water' } }
     );
     const packet = result.resolvedEvents.find((event) => event.type === 'damage' && event.skillName === name);
     assert.equal(packet.coefficient, 0.75);
@@ -236,10 +231,7 @@ test('Mug follows the strike profile while preserving the accepted steal activat
       removed
         ? { removeEffects: [effect] }
         : { effects: [{ ...effect, coefficient: 0.8, canCrit: true, weaponStrength: 1234 }] },
-      {
-        rotation: [combat, TS.STEAL, wait],
-        config: { primaryWeapon: 'Dagger', secondaryWeapon: 'Dagger' }
-      }
+      { rotation: [combat, TS.STEAL, wait], config: { primaryWeapon: 'Dagger', secondaryWeapon: 'Dagger' } }
     );
     const packets = result.resolvedEvents.filter((event) => event.type === 'damage' && event.sourceId === T.MUG);
     assert.equal(packets.length, removed ? 0 : 1);

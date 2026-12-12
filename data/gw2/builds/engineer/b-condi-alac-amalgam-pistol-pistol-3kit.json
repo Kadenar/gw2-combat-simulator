@@ -30,36 +30,15 @@
   "utility": "Toxic Tuning Crystal",
   "jadeBotCore": true,
   "infusions": [
-    {
-      "stat": "Condition Damage",
-      "count": 18
-    },
-    {
-      "stat": "Power",
-      "count": 0
-    }
+    { "stat": "Condition Damage", "count": 18 },
+    { "stat": "Power", "count": 0 }
   ],
   "specializations": [
-    {
-      "name": "Explosives",
-      "traits": "3-1-2"
-    },
-    {
-      "name": "Firearms",
-      "traits": "1-2-3"
-    },
-    {
-      "name": "Amalgam",
-      "traits": "3-1-2"
-    }
+    { "name": "Explosives", "traits": "3-1-2" },
+    { "name": "Firearms", "traits": "1-2-3" },
+    { "name": "Amalgam", "traits": "3-1-2" }
   ],
-  "selectedSkillIds": {
-    "Heal": 5857,
-    "Utility1": 5805,
-    "Utility2": 5927,
-    "Utility3": 5812,
-    "Elite": 76993
-  },
+  "selectedSkillIds": { "Heal": 5857, "Utility1": 5805, "Utility2": 5927, "Utility3": 5812, "Elite": 76993 },
   "selectedMorphSkillIds": [76568, 76640, 76705],
   "assumptions": {
     "simulationMode": "deterministic",
@@ -98,11 +77,5 @@
   "rotation": [],
   "initialHeat": 0,
   "initialThornsStacks": 0,
-  "transitionDelays": {
-    "weaponSwapMs": 0,
-    "forgeEntryMs": 0,
-    "forgeExitMs": 0,
-    "shroudEntryMs": 0,
-    "shroudExitMs": 0
-  }
+  "transitionDelays": { "weaponSwapMs": 0, "forgeEntryMs": 0, "forgeExitMs": 0, "shroudEntryMs": 0, "shroudExitMs": 0 }
 }

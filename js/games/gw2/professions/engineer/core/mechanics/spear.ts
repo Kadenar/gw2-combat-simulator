@@ -101,13 +101,7 @@ const engineerSpearTasks: RuntimeHooks<EngineerRuntimeState, EngineerSkill>['tas
     const { cast, index } = data as { cast: RuntimeCast<EngineerSkill>; index: number };
     buildEngineerPackets(
       'engineer.lightning-rod-pulse',
-      {
-        at: runtime.time,
-        activationId: cast.id,
-        offTarget: cast.command.offTarget,
-        hitIndex: index + 1,
-        totalHits: 8
-      },
+      { at: runtime.time, activationId: cast.id, offTarget: cast.command.offTarget, hitIndex: index + 1, totalHits: 8 },
       cast.skill
     ).forEach((packet) => runtime.effects.emit({ kind: 'packet', event: packet }));
   },
@@ -238,11 +232,7 @@ function handleConduitSurge(context: EngineerResolverContext, event: EngineerRes
         name: 'Conduit Surge',
         coefficient: Number(strike.coefficient),
         // Resolve at impact while retaining fields crossed during the leap, even if they have expired.
-        comboFinisher: {
-          ownerId: 'engineer',
-          finisherType: COMBO_FINISHER.LEAP,
-          fieldSelectionAnchor: 'castStart'
-        }
+        comboFinisher: { ownerId: 'engineer', finisherType: COMBO_FINISHER.LEAP, fieldSelectionAnchor: 'castStart' }
       })
     });
 

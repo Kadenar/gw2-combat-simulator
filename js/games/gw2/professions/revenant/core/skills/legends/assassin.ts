@@ -121,19 +121,8 @@ export const REVENANT_ASSASSIN_SKILL_MECHANICS: Readonly<Record<number, SkillDef
     peithaImpactAnchor: 'castEnd',
     peithaImpactDelayMs: 520,
     effects: impactEffects({ atMs: 80, timingAnchor: 'castEnd', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        coefficient: 2,
-        hits: 1,
-        name: 'Phase Traversal',
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'boon',
-        boon: BOON.QUICKNESS,
-        duration: 3,
-        stacks: 1
-      }
+      { type: 'strike', coefficient: 2, hits: 1, name: 'Phase Traversal', actorType: ACTOR.PLAYER },
+      { type: 'boon', boon: BOON.QUICKNESS, duration: 3, stacks: 1 }
     ])
   },
   [ID.JADE_WINDS]: {
@@ -148,20 +137,8 @@ export const REVENANT_ASSASSIN_SKILL_MECHANICS: Readonly<Record<number, SkillDef
     castTimeMs: 680,
     energyPaidAt: 'castCommit',
     effects: [
-      {
-        type: 'strike',
-        coefficient: 3,
-        hits: 1,
-        name: 'Jade Winds',
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.VULNERABILITY,
-        stacks: 6,
-        duration: 6,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'strike', coefficient: 3, hits: 1, name: 'Jade Winds', actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 6, duration: 6, actorType: ACTOR.PLAYER }
     ]
   },
   [ID.RIPOSTING_SHADOWS]: {
@@ -174,14 +151,7 @@ export const REVENANT_ASSASSIN_SKILL_MECHANICS: Readonly<Record<number, SkillDef
     energyCost: 30,
     legendId: 'LegendaryAssassin',
     castTimeMs: 840,
-    effects: [
-      {
-        type: 'boon',
-        boon: BOON.FURY,
-        duration: 6,
-        stacks: 1
-      }
-    ]
+    effects: [{ type: 'boon', boon: BOON.FURY, duration: 6, stacks: 1 }]
   }
 };
 

@@ -34,48 +34,28 @@ export const FIERY_GREATSWORD_DEFINITIONS: Readonly<Record<number, Omit<SkillDef
       {
         type: 'strike',
         weaponStrengthSource: 'equipped',
-        ticks: [
-          {
-            atMs: 360,
-            coefficient: 0.65
-          }
-        ],
+        ticks: [{ atMs: 360, coefficient: 0.65 }],
         timingAnchor: 'castStart',
         timingScale: 'cast'
       },
       {
         type: 'strike',
         weaponStrengthSource: 'equipped',
-        ticks: [
-          {
-            atMs: 800,
-            coefficient: 0.65
-          }
-        ],
+        ticks: [{ atMs: 800, coefficient: 0.65 }],
         timingAnchor: 'castStart',
         timingScale: 'cast'
       },
       {
         type: 'strike',
         weaponStrengthSource: 'equipped',
-        ticks: [
-          {
-            atMs: 1240,
-            coefficient: 0.65
-          }
-        ],
+        ticks: [{ atMs: 1240, coefficient: 0.65 }],
         timingAnchor: 'castStart',
         timingScale: 'cast'
       },
       {
         type: 'strike',
         weaponStrengthSource: 'equipped',
-        ticks: [
-          {
-            atMs: 1680,
-            coefficient: 0.65
-          }
-        ],
+        ticks: [{ atMs: 1680, coefficient: 0.65 }],
         timingAnchor: 'castStart',
         timingScale: 'cast'
       }
@@ -97,42 +77,12 @@ export const FIERY_GREATSWORD_DEFINITIONS: Readonly<Record<number, Omit<SkillDef
       {
         type: 'condition',
         ticks: [
-          {
-            atMs: 720,
-            condition: CONDITION.BURNING,
-            stacks: 1,
-            duration: 3
-          },
-          {
-            atMs: 1720,
-            condition: CONDITION.BURNING,
-            stacks: 1,
-            duration: 3
-          },
-          {
-            atMs: 2720,
-            condition: CONDITION.BURNING,
-            stacks: 1,
-            duration: 3
-          },
-          {
-            atMs: 3720,
-            condition: CONDITION.BURNING,
-            stacks: 1,
-            duration: 3
-          },
-          {
-            atMs: 4720,
-            condition: CONDITION.BURNING,
-            stacks: 1,
-            duration: 3
-          },
-          {
-            atMs: 5720,
-            condition: CONDITION.BURNING,
-            stacks: 1,
-            duration: 3
-          }
+          { atMs: 720, condition: CONDITION.BURNING, stacks: 1, duration: 3 },
+          { atMs: 1720, condition: CONDITION.BURNING, stacks: 1, duration: 3 },
+          { atMs: 2720, condition: CONDITION.BURNING, stacks: 1, duration: 3 },
+          { atMs: 3720, condition: CONDITION.BURNING, stacks: 1, duration: 3 },
+          { atMs: 4720, condition: CONDITION.BURNING, stacks: 1, duration: 3 },
+          { atMs: 5720, condition: CONDITION.BURNING, stacks: 1, duration: 3 }
         ],
         timingAnchor: 'castStart',
         timingScale: 'cast'
@@ -157,21 +107,11 @@ export const FIERY_GREATSWORD_DEFINITIONS: Readonly<Record<number, Omit<SkillDef
         FIERY_WHIRL_HIT_OFFSETS_MS.map((atMs) => ({ atMs, coefficient: 0.688 })),
         {
           weaponStrengthSource: 'equipped',
-          comboFinishers: [
-            {
-              ownerId: 'elementalist',
-              finisherType: COMBO_FINISHER.WHIRL
-            }
-          ]
+          comboFinishers: [{ ownerId: 'elementalist', finisherType: COMBO_FINISHER.WHIRL }]
         }
       ),
       conditionTimeline(
-        FIERY_WHIRL_HIT_OFFSETS_MS.map((atMs) => ({
-          atMs,
-          condition: CONDITION.CRIPPLED,
-          stacks: 1,
-          duration: 3
-        }))
+        FIERY_WHIRL_HIT_OFFSETS_MS.map((atMs) => ({ atMs, condition: CONDITION.CRIPPLED, stacks: 1, duration: 3 }))
       )
     ]),
     effectVariants: [
@@ -202,12 +142,7 @@ export const FIERY_GREATSWORD_DEFINITIONS: Readonly<Record<number, Omit<SkillDef
       {
         type: 'strike',
         weaponStrengthSource: 'equipped',
-        ticks: [
-          {
-            atMs: 1080,
-            coefficient: 2
-          }
-        ],
+        ticks: [{ atMs: 1080, coefficient: 2 }],
         timingAnchor: 'castStart',
         timingScale: 'cast'
       }
@@ -228,10 +163,7 @@ export const FIERY_GREATSWORD_DEFINITIONS: Readonly<Record<number, Omit<SkillDef
       {
         type: 'strike',
         weaponStrengthSource: 'equipped',
-        ticks: [520, 1520, 2520, 3520, 4520, 5520, 6520, 7520, 8520].map((atMs) => ({
-          atMs,
-          coefficient: 0.65
-        })),
+        ticks: [520, 1520, 2520, 3520, 4520, 5520, 6520, 7520, 8520].map((atMs) => ({ atMs, coefficient: 0.65 })),
         timingAnchor: 'castStart',
         timingScale: 'cast'
       }

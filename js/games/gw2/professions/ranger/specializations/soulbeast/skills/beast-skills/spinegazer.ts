@@ -17,24 +17,9 @@ export const SOULBEAST_SPINEGAZER_BEAST_SKILL_MECHANICS: Readonly<Record<number,
     beastmodeSkill: true,
     castTimeMs: 0,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 0.8,
-        hits: 4,
-        atMs: 0
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.TORMENT,
-        stacks: 8,
-        duration: 6
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.TORMENT,
-        stacks: 4,
-        duration: 6
-      }
+      { type: 'strike', coefficient: 0.8, hits: 4, atMs: 0 },
+      { type: 'condition', condition: CONDITION.TORMENT, stacks: 8, duration: 6 },
+      { type: 'condition', condition: CONDITION.TORMENT, stacks: 4, duration: 6 }
     ]
   },
   [ID.STARING_VOID]: {
@@ -46,17 +31,8 @@ export const SOULBEAST_SPINEGAZER_BEAST_SKILL_MECHANICS: Readonly<Record<number,
     beastmodeSkill: true,
     castTimeMs: 0,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1,
-        hits: 1
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.CONFUSION,
-        stacks: 6,
-        duration: 6
-      }
+      { type: 'strike', coefficient: 1, hits: 1 },
+      { type: 'condition', condition: CONDITION.CONFUSION, stacks: 6, duration: 6 }
     ]
   }
 };

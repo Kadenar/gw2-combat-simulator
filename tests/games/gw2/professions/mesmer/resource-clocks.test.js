@@ -128,12 +128,7 @@ test('cast-start resources before completion are available to concurrent actions
   const skill = {
     id: 'resource-boundary',
     name: 'Resource boundary',
-    resource: {
-      mode: 'add',
-      timingAnchor: 'castStart',
-      atMs: 960,
-      count: 1
-    }
+    resource: { mode: 'add', timingAnchor: 'castStart', atMs: 960, count: 1 }
   };
   const cast = { id: 'resource-cast', start: 0, fullEnd: 1, effectiveEnd: 1, skill, command: {} };
   startMesmerCast(context, cast, skill);
@@ -156,12 +151,7 @@ test('resource gain at completion belongs to completion rather than a second tas
   const skill = {
     id: 'resource-boundary',
     name: 'Resource boundary',
-    resource: {
-      mode: 'add',
-      timingAnchor: 'castStart',
-      atMs: 200,
-      count: 1
-    }
+    resource: { mode: 'add', timingAnchor: 'castStart', atMs: 200, count: 1 }
   };
   const cast = { id: 'resource-cast', start: 0.12, fullEnd: 0.32, effectiveEnd: 0.32, skill, command: {} };
   startMesmerCast(context, cast, skill);
@@ -183,12 +173,7 @@ test('resource gain at an interrupted endpoint survives roundoff but a later gai
     const skill = {
       id: 'resource-boundary',
       name: 'Resource boundary',
-      resource: {
-        mode: 'add',
-        timingAnchor: 'castStart',
-        atMs: 200,
-        count: 1
-      }
+      resource: { mode: 'add', timingAnchor: 'castStart', atMs: 200, count: 1 }
     };
     const cast = {
       id: 'resource-cast',

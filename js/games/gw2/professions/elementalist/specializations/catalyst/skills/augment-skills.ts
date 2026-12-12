@@ -213,6 +213,7 @@ const catalystAugmentActions = {
 } satisfies NonNullable<RuntimeHooks<ElementalistRuntimeState, ElementalistSkill>['sideEffectHandlers']>;
 
 /** Registers augment windows and recharge resets with the Catalyst hook assembly. */
-export const catalystAugmentLifecycle = {
-  sideEffectHandlers: catalystAugmentActions
-} satisfies RuntimeHooks<ElementalistRuntimeState, ElementalistSkill>;
+export const catalystAugmentLifecycle = { sideEffectHandlers: catalystAugmentActions } satisfies RuntimeHooks<
+  ElementalistRuntimeState,
+  ElementalistSkill
+>;

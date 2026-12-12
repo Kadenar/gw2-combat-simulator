@@ -79,8 +79,6 @@ export const engineerCoreHooks = composeRuntimeHooks<EngineerRuntimeState, Engin
       // Independent commands notify at acceptance; ordinary toolbelt casts notify only on completion.
       if (!cast.skill.independentCast) notifyToolbeltActivation(runtime, cast.skill);
     },
-    eventHandlers: {
-      'engineer.air-blast': handleAirBlast
-    }
+    eventHandlers: { 'engineer.air-blast': handleAirBlast }
   }
 ]);

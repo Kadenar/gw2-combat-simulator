@@ -126,10 +126,7 @@ export function createFastOptimizer(request: GearOptimizerRequest, adapter: Opti
     return scoreRange(
       start,
       end,
-      (ordinal) => ({
-        equipment: candidates[Number(ordinal)],
-        representedCombinationCount: 1n
-      }),
+      (ordinal) => ({ equipment: candidates[Number(ordinal)], representedCombinationCount: 1n }),
       onProgress
     );
   };

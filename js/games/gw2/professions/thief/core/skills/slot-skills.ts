@@ -54,14 +54,7 @@ export const THIEF_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, SkillDef
     cooldown: 25,
     // The heal occupies its full recorded animation before granting stealth.
     castTimeMs: 920,
-    effects: [
-      {
-        type: 'boon',
-        boon: BOON.REGENERATION,
-        duration: 6,
-        stacks: 1
-      }
-    ],
+    effects: [{ type: 'boon', boon: BOON.REGENERATION, duration: 6, stacks: 1 }],
     // The skill owns this transition at successful commitment.
     sideEffects: [{ on: 'castCommit', do: thiefStealthGrant(3) }]
   },
@@ -136,15 +129,7 @@ export const THIEF_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, SkillDef
     skillFamily: 'Deception',
     cooldown: 20,
     castTimeMs: 0,
-    effects: [
-      {
-        type: 'condition',
-        condition: CONDITION.BLINDNESS,
-        stacks: 1,
-        duration: 5,
-        actorType: ACTOR.PLAYER
-      }
-    ],
+    effects: [{ type: 'condition', condition: CONDITION.BLINDNESS, stacks: 1, duration: 5, actorType: ACTOR.PLAYER }],
     // The skill owns this transition at successful commitment.
     sideEffects: [{ on: 'castCommit', do: thiefStealthGrant(3) }]
   },
@@ -243,11 +228,7 @@ export const THIEF_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, SkillDef
       ...SIGNET_COMPLETED,
       {
         on: 'castCommit',
-        do: {
-          type: 'resourceGrant',
-          resource: 'endurance',
-          amount: { skillField: 'enduranceGain' }
-        }
+        do: { type: 'resourceGrant', resource: 'endurance', amount: { skillField: 'enduranceGain' } }
       }
     ]
   },
@@ -274,24 +255,9 @@ export const THIEF_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, SkillDef
     cooldown: 20,
     castTimeMs: 0,
     effects: [
-      {
-        type: 'boon',
-        boon: BOON.QUICKNESS,
-        duration: 6,
-        stacks: 1
-      },
-      {
-        type: 'boon',
-        boon: BOON.FURY,
-        duration: 6,
-        stacks: 1
-      },
-      {
-        type: 'boon',
-        boon: BOON.SWIFTNESS,
-        duration: 6,
-        stacks: 1
-      }
+      { type: 'boon', boon: BOON.QUICKNESS, duration: 6, stacks: 1 },
+      { type: 'boon', boon: BOON.FURY, duration: 6, stacks: 1 },
+      { type: 'boon', boon: BOON.SWIFTNESS, duration: 6, stacks: 1 }
     ]
   },
   [ID.THIEVES_GUILD]: {
@@ -314,14 +280,8 @@ export const THIEF_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, SkillDef
           weapon: 'Pistol',
           weaponStrengthProfileId: 'weapon.pistol',
           attacks: [
-            {
-              skillId: 3669,
-              initialDelay: 1.44
-            },
-            {
-              skillId: 3666,
-              initialDelay: 3.56
-            }
+            { skillId: 3669, initialDelay: 1.44 },
+            { skillId: 3666, initialDelay: 3.56 }
           ]
         },
         {
@@ -330,22 +290,10 @@ export const THIEF_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, SkillDef
           weapon: 'Dagger',
           weaponStrengthProfileId: 'weapon.dagger',
           attacks: [
-            {
-              skillId: 3665,
-              initialDelay: 1.72
-            },
-            {
-              skillId: 3661,
-              initialDelay: 2.52
-            },
-            {
-              skillId: 3662,
-              initialDelay: 3.08
-            },
-            {
-              skillId: 3663,
-              initialDelay: 3.72
-            }
+            { skillId: 3665, initialDelay: 1.72 },
+            { skillId: 3661, initialDelay: 2.52 },
+            { skillId: 3662, initialDelay: 3.08 },
+            { skillId: 3663, initialDelay: 3.72 }
           ]
         },
         {
@@ -354,12 +302,7 @@ export const THIEF_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, SkillDef
           variant: 'Core Thief',
           weapon: 'Sword',
           weaponStrengthProfileId: 'weapon.sword',
-          attacks: [
-            {
-              skillId: 'thief.guild.core.basic',
-              initialDelay: 1
-            }
-          ]
+          attacks: [{ skillId: 'thief.guild.core.basic', initialDelay: 1 }]
         }
       ]
     },
@@ -376,27 +319,9 @@ export const THIEF_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, SkillDef
     cooldown: 60,
     castTimeMs: 1840,
     effects: impactEffects({ atMs: 0, timingAnchor: 'castEnd', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        coefficient: 1.33,
-        hits: 1,
-        name: 'Dagger Storm',
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.BLEEDING,
-        stacks: 2,
-        duration: 7,
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.CRIPPLED,
-        stacks: 1,
-        duration: 2,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'strike', coefficient: 1.33, hits: 1, name: 'Dagger Storm', actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.BLEEDING, stacks: 2, duration: 7, actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.CRIPPLED, stacks: 1, duration: 2, actorType: ACTOR.PLAYER }
     ])
   },
   [ID.DEVOURER_VENOM]: {
@@ -484,12 +409,7 @@ export const THIEF_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, SkillDef
           })),
           actorType: ACTOR.PLAYER
         },
-        {
-          type: 'control',
-          atMs: 0,
-          actorType: ACTOR.PLAYER,
-          controlKind: CONTROL.KNOCKDOWN
-        }
+        { type: 'control', atMs: 0, actorType: ACTOR.PLAYER, controlKind: CONTROL.KNOCKDOWN }
       ])
     ],
     // The skill owns this transition at successful commitment.

@@ -47,11 +47,7 @@ test('each elemental glyph owns configured and explicit summon lifetime, startup
     for (const explicit of [false, true]) {
       const result = runElementalist(
         [explicit ? cast(id) : { type: 'combat-start' }, wait(5000)],
-        {
-          patchId: 'mechanic-ownership',
-          selectedSkillIds: [id],
-          selectedTraitIds: []
-        },
+        { patchId: 'mechanic-ownership', selectedSkillIds: [id], selectedTraitIds: [] },
         { profession }
       );
       assert.deepEqual(result.warnings, []);
@@ -138,10 +134,7 @@ test('selected spear bonuses preserve one-shot acceptance while etchings always 
 test('Singularity owns baseline dwell and Transcendent Tempest independently overrides it', () => {
   const profession = preview(
     {},
-    {
-      [TRAIT.SINGULARITY]: { fields: { duration: 9 } },
-      [TRAIT.TRANSCENDENT_TEMPEST]: { fields: { duration: 5 } }
-    }
+    { [TRAIT.SINGULARITY]: { fields: { duration: 9 } }, [TRAIT.TRANSCENDENT_TEMPEST]: { fields: { duration: 5 } } }
   );
   for (const patchId of ['current', 'mechanic-ownership', 'current']) {
     const balance = profession.resolvePatch({ id: patchId }).balanceContext;

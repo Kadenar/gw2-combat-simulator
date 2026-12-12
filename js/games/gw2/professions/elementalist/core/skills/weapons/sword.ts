@@ -60,17 +60,7 @@ export const ELEMENTALIST_CORE_SWORD_SKILL_MECHANICS: Readonly<Record<number, Sk
     // The attack commits at the observed 400ms animation threshold.
     interruptCommitMs: 400,
     effects: [
-      {
-        type: 'strike',
-        ticks: [
-          {
-            atMs: 280,
-            coefficient: 1
-          }
-        ],
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      }
+      { type: 'strike', ticks: [{ atMs: 280, coefficient: 1 }], timingAnchor: 'castStart', timingScale: 'cast' }
     ]
   },
   [ID.FIRE_SWIPE]: {
@@ -88,17 +78,7 @@ export const ELEMENTALIST_CORE_SWORD_SKILL_MECHANICS: Readonly<Record<number, Sk
     castTimeMs: 440,
     interruptMode: 'per-packet',
     effects: [
-      {
-        type: 'strike',
-        ticks: [
-          {
-            atMs: 360,
-            coefficient: 1.1
-          }
-        ],
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      }
+      { type: 'strike', ticks: [{ atMs: 360, coefficient: 1.1 }], timingAnchor: 'castStart', timingScale: 'cast' }
     ]
   },
   [ID.SEARING_SLASH]: {
@@ -134,25 +114,14 @@ export const ELEMENTALIST_CORE_SWORD_SKILL_MECHANICS: Readonly<Record<number, Sk
     cooldown: 8,
     skillFamily: 'Weapon skill',
     castTimeMs: 720,
-    comboFields: [
-      {
-        ownerId: 'elementalist',
-        fieldType: COMBO_FIELD.FIRE,
-        duration: 2,
-        startAnchor: 'castEnd'
-      }
-    ],
+    comboFields: [{ ownerId: 'elementalist', fieldType: COMBO_FIELD.FIRE, duration: 2, startAnchor: 'castEnd' }],
     effects: [
       ...impactEffects({ atMs: 600, timingAnchor: 'castStart', timingScale: 'cast' }, [
         {
           type: 'strike',
           coefficient: 2,
           comboFinishers: [
-            {
-              attemptGroup: 'effect:1:tick:1',
-              ownerId: 'elementalist',
-              finisherType: COMBO_FINISHER.LEAP
-            }
+            { attemptGroup: 'effect:1:tick:1', ownerId: 'elementalist', finisherType: COMBO_FINISHER.LEAP }
           ]
         },
         { type: 'condition', condition: CONDITION.BURNING, stacks: 1, duration: 4 }
@@ -199,17 +168,7 @@ export const ELEMENTALIST_CORE_SWORD_SKILL_MECHANICS: Readonly<Record<number, Sk
     skillFamily: 'Weapon skill',
     castTimeMs: 440,
     effects: [
-      {
-        type: 'strike',
-        ticks: [
-          {
-            atMs: 280,
-            coefficient: 0.8
-          }
-        ],
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      }
+      { type: 'strike', ticks: [{ atMs: 280, coefficient: 0.8 }], timingAnchor: 'castStart', timingScale: 'cast' }
     ]
   },
   [ID.CLAPOTIS]: {
@@ -226,17 +185,7 @@ export const ELEMENTALIST_CORE_SWORD_SKILL_MECHANICS: Readonly<Record<number, Sk
     skillFamily: 'Weapon skill',
     castTimeMs: 440,
     effects: [
-      {
-        type: 'strike',
-        ticks: [
-          {
-            atMs: 360,
-            coefficient: 0.9
-          }
-        ],
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      }
+      { type: 'strike', ticks: [{ atMs: 360, coefficient: 0.9 }], timingAnchor: 'castStart', timingScale: 'cast' }
     ]
   },
   [ID.BREAKING_WAVE]: {
@@ -253,17 +202,7 @@ export const ELEMENTALIST_CORE_SWORD_SKILL_MECHANICS: Readonly<Record<number, Sk
     skillFamily: 'Weapon skill',
     castTimeMs: 680,
     effects: [
-      {
-        type: 'strike',
-        ticks: [
-          {
-            atMs: 480,
-            coefficient: 1.1
-          }
-        ],
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      }
+      { type: 'strike', ticks: [{ atMs: 480, coefficient: 1.1 }], timingAnchor: 'castStart', timingScale: 'cast' }
     ]
   },
   // Front-loaded strike at 40ms plus Regeneration, leaving a 4s water field behind the cast.
@@ -278,14 +217,7 @@ export const ELEMENTALIST_CORE_SWORD_SKILL_MECHANICS: Readonly<Record<number, Sk
     cooldown: 12,
     skillFamily: 'Weapon skill',
     castTimeMs: 1080,
-    comboFields: [
-      {
-        ownerId: 'elementalist',
-        fieldType: COMBO_FIELD.WATER,
-        duration: 4,
-        startAnchor: 'castEnd'
-      }
-    ],
+    comboFields: [{ ownerId: 'elementalist', fieldType: COMBO_FIELD.WATER, duration: 4, startAnchor: 'castEnd' }],
     effects: impactEffects({ atMs: 40, timingAnchor: 'castStart', timingScale: 'cast' }, [
       { type: 'strike', coefficient: 0.33 },
       { type: 'boon', boon: BOON.REGENERATION, stacks: 1, duration: 5 }
@@ -330,17 +262,7 @@ export const ELEMENTALIST_CORE_SWORD_SKILL_MECHANICS: Readonly<Record<number, Sk
     // The attack commits at the observed 400ms animation threshold.
     interruptCommitMs: 400,
     effects: [
-      {
-        type: 'strike',
-        ticks: [
-          {
-            atMs: 280,
-            coefficient: 0.9
-          }
-        ],
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      }
+      { type: 'strike', ticks: [{ atMs: 280, coefficient: 0.9 }], timingAnchor: 'castStart', timingScale: 'cast' }
     ]
   },
   [ID.POLARIC_SLASH]: {
@@ -406,11 +328,7 @@ export const ELEMENTALIST_CORE_SWORD_SKILL_MECHANICS: Readonly<Record<number, Sk
         type: 'strike',
         coefficient: 0.66,
         comboFinishers: [
-          {
-            attemptGroup: 'effect:1:tick:1',
-            ownerId: 'elementalist',
-            finisherType: COMBO_FINISHER.LEAP
-          }
+          { attemptGroup: 'effect:1:tick:1', ownerId: 'elementalist', finisherType: COMBO_FINISHER.LEAP }
         ],
 
         canCrit: true
@@ -436,12 +354,7 @@ export const ELEMENTALIST_CORE_SWORD_SKILL_MECHANICS: Readonly<Record<number, Sk
     effects: impactEffects({ timingAnchor: 'castStart', timingScale: 'cast' }, [
       strikeTimeline(QUANTUM_STRIKE_TICKS),
       conditionTimeline(
-        QUANTUM_STRIKE_TICKS.map(({ atMs }) => ({
-          atMs,
-          condition: CONDITION.VULNERABILITY,
-          stacks: 1,
-          duration: 8
-        }))
+        QUANTUM_STRIKE_TICKS.map(({ atMs }) => ({ atMs, condition: CONDITION.VULNERABILITY, stacks: 1, duration: 8 }))
       )
     ])
   },
@@ -516,11 +429,7 @@ export const ELEMENTALIST_CORE_SWORD_SKILL_MECHANICS: Readonly<Record<number, Sk
         type: 'strike',
         coefficient: 1.8,
         comboFinishers: [
-          {
-            attemptGroup: 'effect:1:tick:1',
-            ownerId: 'elementalist',
-            finisherType: COMBO_FINISHER.BLAST
-          }
+          { attemptGroup: 'effect:1:tick:1', ownerId: 'elementalist', finisherType: COMBO_FINISHER.BLAST }
         ]
       },
       { type: 'condition', condition: CONDITION.BLEEDING, stacks: 2, duration: 8 },
@@ -543,12 +452,7 @@ export const ELEMENTALIST_CORE_SWORD_SKILL_MECHANICS: Readonly<Record<number, Sk
     effects: impactEffects({ timingAnchor: 'castStart', timingScale: 'cast' }, [
       strikeTimeline(RUST_FRENZY_TICKS.map((atMs) => ({ atMs, coefficient: 0.33 }))),
       conditionTimeline(
-        RUST_FRENZY_TICKS.map((atMs) => ({
-          atMs,
-          condition: CONDITION.BLEEDING,
-          stacks: 1,
-          duration: 6
-        }))
+        RUST_FRENZY_TICKS.map((atMs) => ({ atMs, condition: CONDITION.BLEEDING, stacks: 1, duration: 6 }))
       )
     ])
   }

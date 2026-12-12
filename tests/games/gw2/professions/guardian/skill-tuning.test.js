@@ -155,10 +155,7 @@ test('each Willbender flame identity consumes its own selected payload', () => {
   ]) {
     const result = runGuardian(
       [virtue, { type: 'wait', durationMs: 2000 }],
-      {
-        specialization: 'Willbender',
-        patchId: 'guardian-ownership'
-      },
+      { specialization: 'Willbender', patchId: 'guardian-ownership' },
       { profession }
     );
     assert.deepEqual(result.warnings, []);
@@ -175,11 +172,7 @@ test('Justice has no damaging cast occurrence', () => {
   const occurrence = executeDamageOccurrence(
     family,
     { specialization: 'Core', selectedTraitIds: [] },
-    {
-      id: 'justice',
-      name: 'Justice',
-      effect: { kind: 'skill', id: ID.JUSTICE }
-    }
+    { id: 'justice', name: 'Justice', effect: { kind: 'skill', id: ID.JUSTICE } }
   );
   assert.equal(occurrence.damaging, false);
 });

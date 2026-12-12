@@ -17,11 +17,7 @@ const CONJURE_ACTION_ICONS = Object.freeze({
 export const ELEMENTALIST_CORE_ACTION_EXTRA_SKILLS: readonly ElementalistSkill[] = [
   // Complete shared actions carry their own IDs and contribute through the array boundary.
   createDodgeSkill({
-    cost: {
-      resource: 'endurance',
-      amount: ENDURANCE.dodgeCost,
-      spendOn: 'castCommit'
-    },
+    cost: { resource: 'endurance', amount: ENDURANCE.dodgeCost, spendOn: 'castCommit' },
     skillFamily: 'Dodge'
   }),
   createWeaponSwapSkill(),

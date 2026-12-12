@@ -56,10 +56,7 @@ export const elementalistCoreModule = defineNativeModule({
     metadataFields: ELEMENTALIST_METADATA_FIELDS,
     skills: ELEMENTALIST_CORE_SKILLS
   }),
-  state: {
-    create: createElementalistCoreState,
-    project: projectElementalistCorePlanningState
-  },
+  state: { create: createElementalistCoreState, project: projectElementalistCorePlanningState },
   traitDefinitions: elementalistCoreTraits,
   /** Conjure grants use the currently held weapon so dropping it also updates lingering attacks. */
   attributes: (context) => {

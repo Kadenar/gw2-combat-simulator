@@ -29,13 +29,7 @@ export const WEAVER_STAFF_SKILL_MECHANICS: Readonly<Record<number, SkillDefiniti
     castTimeMs: 650,
     effects: impactEffects({ atMs: 600, timingAnchor: 'castStart', timingScale: 'cast' }, [
       { type: 'strike', coefficient: 2 },
-      {
-        type: 'condition',
-        condition: CONDITION.BLINDNESS,
-        stacks: 1,
-        duration: 4,
-        applications: 1
-      },
+      { type: 'condition', condition: CONDITION.BLINDNESS, stacks: 1, duration: 4, applications: 1 },
       { type: 'boon', boon: BOON.REGENERATION, stacks: 1, duration: 4 }
     ])
   },
@@ -51,17 +45,7 @@ export const WEAVER_STAFF_SKILL_MECHANICS: Readonly<Record<number, SkillDefiniti
     skillFamily: 'Weapon skill',
     castTimeMs: 480,
     effects: [
-      {
-        type: 'strike',
-        ticks: [
-          {
-            atMs: 320,
-            coefficient: 1.66
-          }
-        ],
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      }
+      { type: 'strike', ticks: [{ atMs: 320, coefficient: 1.66 }], timingAnchor: 'castStart', timingScale: 'cast' }
     ]
   },
   // Fire+Earth. Impact opens the field; Persisting Flames extends it and its periodic damage.
@@ -78,13 +62,7 @@ export const WEAVER_STAFF_SKILL_MECHANICS: Readonly<Record<number, SkillDefiniti
     skillFamily: 'Weapon skill',
     castTimeMs: 680,
     comboFields: [
-      {
-        ownerId: 'elementalist',
-        fieldType: COMBO_FIELD.FIRE,
-        duration: 4,
-        startAnchor: 'castStart',
-        startMs: 920
-      }
+      { ownerId: 'elementalist', fieldType: COMBO_FIELD.FIRE, duration: 4, startAnchor: 'castStart', startMs: 920 }
     ],
     effects: [
       ...impactEffects({ atMs: 920, timingAnchor: 'castStart', timingScale: 'cast' }, [
@@ -137,28 +115,8 @@ export const WEAVER_STAFF_SKILL_MECHANICS: Readonly<Record<number, SkillDefiniti
         { type: 'condition', condition: CONDITION.CHILLED, stacks: 1, duration: 4 },
         { type: 'control', applications: 1, controlKind: CONTROL.KNOCKBACK }
       ]),
-      {
-        type: 'strike',
-        ticks: [
-          {
-            atMs: 640,
-            coefficient: 0.25
-          }
-        ],
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      },
-      {
-        type: 'strike',
-        ticks: [
-          {
-            atMs: 1000,
-            coefficient: 0.25
-          }
-        ],
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      }
+      { type: 'strike', ticks: [{ atMs: 640, coefficient: 0.25 }], timingAnchor: 'castStart', timingScale: 'cast' },
+      { type: 'strike', ticks: [{ atMs: 1000, coefficient: 0.25 }], timingAnchor: 'castStart', timingScale: 'cast' }
     ]
   },
   // Water and Earth. Stability protects the cast; only the first pulse immobilizes.
@@ -176,10 +134,7 @@ export const WEAVER_STAFF_SKILL_MECHANICS: Readonly<Record<number, SkillDefiniti
     // Share timing defaults while preserving each packet, effect order, and local schedule.
     effects: impactEffects({ timingAnchor: 'castStart', timingScale: 'cast' }, [
       { type: 'boon', boon: BOON.STABILITY, stacks: 1, duration: 5, atMs: 0 },
-      {
-        type: 'strike',
-        ticks: [1280, 2280, 3280, 4280, 5280].map((atMs) => ({ atMs, coefficient: 0.25 }))
-      },
+      { type: 'strike', ticks: [1280, 2280, 3280, 4280, 5280].map((atMs) => ({ atMs, coefficient: 0.25 })) },
       {
         type: 'condition',
         ticks: [1280, 2280, 3280, 4280, 5280].map((atMs) => ({
@@ -189,13 +144,7 @@ export const WEAVER_STAFF_SKILL_MECHANICS: Readonly<Record<number, SkillDefiniti
           duration: 2
         }))
       },
-      {
-        type: 'condition',
-        atMs: 1280,
-        condition: CONDITION.IMMOBILIZED,
-        stacks: 1,
-        duration: 2
-      }
+      { type: 'condition', atMs: 1280, condition: CONDITION.IMMOBILIZED, stacks: 1, duration: 2 }
     ])
   },
   [ID.PILE_DRIVER]: {
@@ -214,11 +163,7 @@ export const WEAVER_STAFF_SKILL_MECHANICS: Readonly<Record<number, SkillDefiniti
         type: 'strike',
         coefficient: 2.1,
         comboFinishers: [
-          {
-            attemptGroup: 'effect:1:tick:1',
-            ownerId: 'elementalist',
-            finisherType: COMBO_FINISHER.PROJECTILE
-          }
+          { attemptGroup: 'effect:1:tick:1', ownerId: 'elementalist', finisherType: COMBO_FINISHER.PROJECTILE }
         ],
 
         canCrit: true

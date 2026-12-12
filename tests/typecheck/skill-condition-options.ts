@@ -6,19 +6,9 @@ function condition(fields: ConditionEventFields & { metadata?: EffectMetadata })
 }
 
 export function checkConditionOptions(): void {
-  const options: ConditionEventFields = {
-    at: 0,
-    condition: 'Burning',
-    stacks: 1,
-    duration: 2,
-    fixedDuration: true
-  };
+  const options: ConditionEventFields = { at: 0, condition: 'Burning', stacks: 1, duration: 2, fixedDuration: true };
   condition(options);
-  condition({
-    ...options,
-    summonOwner: 'mesmer.clone:1',
-    metadata: { cloneId: 1, blade: false, triggeredByAlly: 0 }
-  });
+  condition({ ...options, summonOwner: 'mesmer.clone:1', metadata: { cloneId: 1, blade: false, triggeredByAlly: 0 } });
   // @ts-expect-error Migrated annotations belong to validated metadata, not shared controls.
   condition({ ...options, cloneId: 1 });
   // @ts-expect-error Blade annotations must be nested.

@@ -18,23 +18,9 @@ export const RANGER_CORE_TORCH_SKILL_MECHANICS: Readonly<Record<number, SkillDef
     castTimeMs: 440,
     interruptCommitMs: 400,
     effects: impactEffects({ atMs: 400, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        coefficient: 0.666,
-        hits: 1
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.BURNING,
-        stacks: 1,
-        duration: 10
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.BLINDNESS,
-        stacks: 1,
-        duration: 3
-      }
+      { type: 'strike', coefficient: 0.666, hits: 1 },
+      { type: 'condition', condition: CONDITION.BURNING, stacks: 1, duration: 10 },
+      { type: 'condition', condition: CONDITION.BLINDNESS, stacks: 1, duration: 3 }
     ])
   },
   [ID.BONFIRE]: {
@@ -48,23 +34,10 @@ export const RANGER_CORE_TORCH_SKILL_MECHANICS: Readonly<Record<number, SkillDef
     castTimeMs: 560,
     // Once placed, Bonfire keeps its pulses and combo field when the remaining animation is interrupted.
     interruptCommitMs: 520,
-    comboFields: [
-      {
-        ownerId: 'ranger',
-        fieldType: COMBO_FIELD.FIRE,
-        duration: 8,
-        startAnchor: 'castEnd'
-      }
-    ],
+    comboFields: [{ ownerId: 'ranger', fieldType: COMBO_FIELD.FIRE, duration: 8, startAnchor: 'castEnd' }],
     // Share timing defaults while preserving each packet, effect order, and local schedule.
     effects: impactEffects({ timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        ticks: Array.from({ length: 9 }, (_, index) => ({
-          atMs: index * 1000,
-          coefficient: 0.1
-        }))
-      },
+      { type: 'strike', ticks: Array.from({ length: 9 }, (_, index) => ({ atMs: index * 1000, coefficient: 0.1 })) },
       {
         type: 'condition',
         ticks: [

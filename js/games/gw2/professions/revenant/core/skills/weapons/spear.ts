@@ -55,20 +55,8 @@ export const REVENANT_WEAPONS_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Ski
           name: 'Abyssal Strike',
           actorType: ACTOR.PLAYER
         },
-        {
-          type: 'condition',
-          condition: CONDITION.TORMENT,
-          stacks: 1,
-          duration: 3,
-          actorType: ACTOR.PLAYER
-        },
-        {
-          type: 'condition',
-          condition: CONDITION.VULNERABILITY,
-          stacks: 1,
-          duration: 6,
-          actorType: ACTOR.PLAYER
-        }
+        { type: 'condition', condition: CONDITION.TORMENT, stacks: 1, duration: 3, actorType: ACTOR.PLAYER },
+        { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 1, duration: 6, actorType: ACTOR.PLAYER }
       ]
     )
   },
@@ -100,20 +88,8 @@ export const REVENANT_WEAPONS_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Ski
           name: 'Abyssal Force',
           actorType: ACTOR.PLAYER
         },
-        {
-          type: 'condition',
-          condition: CONDITION.BURNING,
-          stacks: 1,
-          duration: 8,
-          actorType: ACTOR.PLAYER
-        },
-        {
-          type: 'condition',
-          condition: CONDITION.CHILLED,
-          stacks: 1,
-          duration: 2,
-          actorType: ACTOR.PLAYER
-        }
+        { type: 'condition', condition: CONDITION.BURNING, stacks: 1, duration: 8, actorType: ACTOR.PLAYER },
+        { type: 'condition', condition: CONDITION.CHILLED, stacks: 1, duration: 2, actorType: ACTOR.PLAYER }
       ]
     )
   },
@@ -170,27 +146,9 @@ export const REVENANT_WEAPONS_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Ski
     energyCost: 0,
     castTimeMs: 0,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 0.5,
-        hits: 1,
-        name: 'Blitz Mines',
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.SLOW,
-        stacks: 1,
-        duration: 3,
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.WEAKNESS,
-        stacks: 1,
-        duration: 3,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'strike', coefficient: 0.5, hits: 1, name: 'Blitz Mines', actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.SLOW, stacks: 1, duration: 3, actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.WEAKNESS, stacks: 1, duration: 3, actorType: ACTOR.PLAYER }
     ]
   },
   [ID.ABYSSAL_BLOT]: {
@@ -254,18 +212,8 @@ export const REVENANT_WEAPONS_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Ski
       },
       // Share one impact timing while preserving independent payloads and declaration order.
       ...impactEffects({ atMs: 960, timingAnchor: 'castStart', timingScale: 'fixed', persistsAfterInterrupt: true }, [
-        {
-          type: 'condition',
-          condition: CONDITION.CHILLED,
-          stacks: 1,
-          duration: 2,
-          actorType: ACTOR.PLAYER
-        },
-        {
-          type: 'control',
-          actorType: ACTOR.PLAYER,
-          controlKind: CONTROL.PULL
-        }
+        { type: 'condition', condition: CONDITION.CHILLED, stacks: 1, duration: 2, actorType: ACTOR.PLAYER },
+        { type: 'control', actorType: ACTOR.PLAYER, controlKind: CONTROL.PULL }
       ])
     ]
   },
@@ -285,12 +233,7 @@ export const REVENANT_WEAPONS_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Ski
     // Impact reads live Crushing Abyss stacks, emits scaled damage, then grants one stack.
     // A qualifying weapon swap consumes the pool.
     castTimeMs: 600,
-    comboFinishers: [
-      {
-        ownerId: 'revenant',
-        finisherType: COMBO_FINISHER.BLAST
-      }
-    ],
+    comboFinishers: [{ ownerId: 'revenant', finisherType: COMBO_FINISHER.BLAST }],
     // The impact captures this packet's stack bonus without rewriting its authored coefficient.
     modifiers: [
       {
@@ -313,13 +256,7 @@ export const REVENANT_WEAPONS_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Ski
         name: 'Abyssal Raze',
         actorType: ACTOR.PLAYER
       },
-      {
-        type: 'condition',
-        condition: CONDITION.TORMENT,
-        stacks: 1,
-        duration: 5,
-        actorType: ACTOR.PLAYER
-      },
+      { type: 'condition', condition: CONDITION.TORMENT, stacks: 1, duration: 5, actorType: ACTOR.PLAYER },
       {
         type: 'condition',
         condition: CONDITION.TORMENT,

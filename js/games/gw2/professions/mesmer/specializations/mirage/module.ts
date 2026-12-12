@@ -10,15 +10,8 @@ import { mirageTraits } from '#gw2/professions/mesmer/specializations/mirage/tra
 
 export const mirageModule = defineNativeModule({
   id: 'Mirage',
-  data: createNativeModuleData<MesmerSkill>({
-    id: 'Mirage',
-    traitLines: TRAIT_LINES,
-    skills: MESMER_MIRAGE_SKILLS
-  }),
-  state: {
-    create: mirageState.create,
-    project: projectMiragePlanningState
-  },
+  data: createNativeModuleData<MesmerSkill>({ id: 'Mirage', traitLines: TRAIT_LINES, skills: MESMER_MIRAGE_SKILLS }),
+  state: { create: mirageState.create, project: projectMiragePlanningState },
   traitDefinitions: mirageTraits,
   hooks: mirageHooks,
   presentation: mirageUi

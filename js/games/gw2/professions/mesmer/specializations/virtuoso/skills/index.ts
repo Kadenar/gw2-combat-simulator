@@ -31,12 +31,7 @@ export const MESMER_VIRTUOSO_SKILL_MECHANICS: Readonly<Record<SkillId, SkillDefi
     slot: 'Weapon_2',
     cooldown: 5,
     weaponVariantRootId: 62560,
-    resource: {
-      mode: 'add',
-      count: 1,
-      timingAnchor: 'castStart',
-      atMs: 200
-    },
+    resource: { mode: 'add', count: 1, timingAnchor: 'castStart', atMs: 200 },
     blade: true,
     castTimeMs: 440,
     // Commit when the daggers launch so their persistent packets and blade gain share the same successful cast.
@@ -55,13 +50,7 @@ export const MESMER_VIRTUOSO_SKILL_MECHANICS: Readonly<Record<SkillId, SkillDefi
     // The portal delivers ten equal impacts at a fixed cadence after its startup delay.
     effects: Array.from({ length: 10 }, (_, index) => 560 + index * 520).flatMap((atMs) =>
       impactEffects({ atMs, timingAnchor: 'castEnd', timingScale: 'fixed' }, [
-        {
-          type: 'strike',
-          coefficient: 0.5,
-          hits: 1,
-          actorType: ACTOR.PLAYER,
-          weapon: 'unequipped'
-        }
+        { type: 'strike', coefficient: 0.5, hits: 1, actorType: ACTOR.PLAYER, weapon: 'unequipped' }
       ])
     )
   },
@@ -75,14 +64,7 @@ export const MESMER_VIRTUOSO_SKILL_MECHANICS: Readonly<Record<SkillId, SkillDefi
     // Resolve the strike after the reviewed activation duration.
     castTimeMs: 720,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1.5,
-        hits: 1,
-        name: 'Damage',
-        actorType: ACTOR.PLAYER,
-        weapon: 'utility'
-      },
+      { type: 'strike', coefficient: 1.5, hits: 1, name: 'Damage', actorType: ACTOR.PLAYER, weapon: 'utility' },
       // The falling blade immobilizes at the same impact as its strike (wiki: Sword_of_Decimation, PvE).
       { type: 'condition', condition: CONDITION.IMMOBILIZED, stacks: 1, duration: 4 }
     ]
@@ -93,10 +75,7 @@ export const MESMER_VIRTUOSO_SKILL_MECHANICS: Readonly<Record<SkillId, SkillDefi
     type: 'Utility',
     slot: 'Utility',
     cooldown: 35,
-    resource: {
-      mode: 'fill',
-      count: 5
-    },
+    resource: { mode: 'fill', count: 5 },
     blade: true,
     // Fill stored blades only after the reviewed channel completes.
     castTimeMs: 2040,
@@ -113,13 +92,7 @@ export const MESMER_VIRTUOSO_SKILL_MECHANICS: Readonly<Record<SkillId, SkillDefi
     // Each delayed pulse owns its strike and vulnerability together so they share the same impact timing.
     effects: Array.from({ length: 5 }, (_, index) => 840 + index * 1000).flatMap((atMs) =>
       impactEffects({ atMs, timingAnchor: 'castEnd', timingScale: 'fixed' }, [
-        {
-          type: 'strike',
-          coefficient: 1.2,
-          hits: 1,
-          actorType: ACTOR.PLAYER,
-          weapon: 'utility'
-        },
+        { type: 'strike', coefficient: 1.2, hits: 1, actorType: ACTOR.PLAYER, weapon: 'utility' },
         { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 3, duration: 10 }
       ])
     )
@@ -160,12 +133,7 @@ export const MESMER_VIRTUOSO_SKILL_MECHANICS: Readonly<Record<SkillId, SkillDefi
       resourceSpendProgress: 1,
       ticks: bladePacketTiers([0, 0.5, 1, 1.5, 2, 2.5], [1000, 2000, 3000, 4000, 5000])
     }),
-    lockouts: [
-      {
-        group: 'mesmer.shatter',
-        durationMs: 50
-      }
-    ],
+    lockouts: [{ group: 'mesmer.shatter', durationMs: 50 }],
     blade: true,
     castTimeMs: 0,
     effects: []
@@ -186,12 +154,7 @@ export const MESMER_VIRTUOSO_SKILL_MECHANICS: Readonly<Record<SkillId, SkillDefi
       resourceSpendProgress: 1,
       damageAtMs: 400
     }),
-    lockouts: [
-      {
-        group: 'mesmer.shatter',
-        durationMs: 50
-      }
-    ],
+    lockouts: [{ group: 'mesmer.shatter', durationMs: 50 }],
     blade: true,
     castTimeMs: 480,
     effects: [
@@ -225,12 +188,7 @@ export const MESMER_VIRTUOSO_SKILL_MECHANICS: Readonly<Record<SkillId, SkillDefi
         { name: CONDITION.CONFUSION, type: 'condition', condition: CONDITION.CONFUSION, duration: 3, stacks: 1 }
       ]
     }),
-    lockouts: [
-      {
-        group: 'mesmer.shatter',
-        durationMs: 50
-      }
-    ],
+    lockouts: [{ group: 'mesmer.shatter', durationMs: 50 }],
     blade: true,
     castTimeMs: 480,
     // Commit Sorrow before the cast ends so later interrupts preserve its effects.
@@ -253,12 +211,7 @@ export const MESMER_VIRTUOSO_SKILL_MECHANICS: Readonly<Record<SkillId, SkillDefi
       resourceSpendProgress: 1,
       ticks: bladePacketTiers([0, 0.7, 1.4, 2.1, 2.8, 3.5], [40, 200, 360, 520, 680])
     }),
-    lockouts: [
-      {
-        group: 'mesmer.shatter',
-        durationMs: 50
-      }
-    ],
+    lockouts: [{ group: 'mesmer.shatter', durationMs: 50 }],
     blade: true,
     castTimeMs: 640,
     interruptCommitMs: 560,
@@ -279,12 +232,7 @@ export const MESMER_VIRTUOSO_SKILL_MECHANICS: Readonly<Record<SkillId, SkillDefi
       minimumResource: 1,
       coefficients: [0, 0, 0, 0, 0, 0]
     }),
-    lockouts: [
-      {
-        group: 'mesmer.shatter',
-        durationMs: 50
-      }
-    ],
+    lockouts: [{ group: 'mesmer.shatter', durationMs: 50 }],
     blade: true,
     castTimeMs: 0,
     effects: []

@@ -7,10 +7,7 @@ import type { SkillDefinition } from '#gw2/platform/skills/types.js';
 import type { ElementalistSkill } from '#gw2/professions/elementalist/types.js';
 
 function hitboxMetadata(hitIndex: number, smallHitboxCap: number) {
-  return {
-    hitboxIndex: hitIndex,
-    smallHitboxCap
-  };
+  return { hitboxIndex: hitIndex, smallHitboxCap };
 }
 
 /**
@@ -106,10 +103,7 @@ export function withSmallHitboxCap(
       }
 
       if (effect.type === 'condition' && Array.isArray(effect.ticks)) {
-        return {
-          ...effect,
-          ticks: effect.ticks.map((tick) => pairPacket(tick, tick.condition))
-        };
+        return { ...effect, ticks: effect.ticks.map((tick) => pairPacket(tick, tick.condition)) };
       }
 
       return pairPacket(effect, effect.type === 'condition' ? String(effect.condition) : effect.type);

@@ -20,13 +20,7 @@ const baseConfig = Object.freeze({
     expertise: 0,
     vitality: 1000
   }),
-  target: {
-    armor: 2597,
-    conditions: {
-      Chilled: true,
-      Vulnerability: 25
-    }
-  }
+  target: { armor: 2597, conditions: { Chilled: true, Vulnerability: 25 } }
 });
 
 const simulate = createObservedProfessionSimulator(necromancerProfession, baseConfig);
@@ -37,9 +31,7 @@ test('Dark Pact inflicts conditions without gaining life force against the boonl
   const boonless = simulate('Core', ['Dark Pact'], {
     initialResource: 0,
     primaryWeapon: 'Dagger',
-    target: {
-      ...baseConfig.target
-    }
+    target: { ...baseConfig.target }
   });
   const targetCondition = (condition) =>
     boonless.events.find(
@@ -63,10 +55,7 @@ test('Taste for Blood consumes one stack per direct hit and uses its power-only 
   const lifeSiphon = simulate(
     'Core',
     ['Life Siphon'],
-    {
-      primaryWeapon: 'Dagger',
-      selectedTraitIds: [TRAIT.OVERFLOWING_THIRST]
-    },
+    { primaryWeapon: 'Dagger', selectedTraitIds: [TRAIT.OVERFLOWING_THIRST] },
     observationTail(3000)
   );
   const chain = simulate('Core', ['Necrotic Slash', 'Necrotic Stab', 'Necrotic Bite', 'Necrotic Slash'], {
@@ -147,11 +136,7 @@ test('allied players consume independent Taste for Blood stack pools', () => {
     return counts;
   }, {});
 
-  assert.deepEqual(triggerCounts, {
-    'Allied Player 1 Attack': 3,
-    'Allied Player 2 Attack': 3,
-    'Life Siphon': 3
-  });
+  assert.deepEqual(triggerCounts, { 'Allied Player 1 Attack': 3, 'Allied Player 2 Attack': 3, 'Life Siphon': 3 });
 });
 
 test('Taste for Blood buff state gives minions independent pools regardless of boon sharing', () => {
@@ -220,12 +205,7 @@ test('Taste for Blood excludes active Ritualist spirits from its shared stack po
 });
 
 test('Satiate expires after three seconds and base sword cooldowns continue during follow-ups', () => {
-  const config = {
-    boons: { quickness: true },
-    initialResource: 0,
-    primaryWeapon: 'Sword',
-    secondaryWeapon: 'Sword'
-  };
+  const config = { boons: { quickness: true }, initialResource: 0, primaryWeapon: 'Sword', secondaryWeapon: 'Sword' };
   const withinWindow = simulate('Core', ['Ravenous Wave', { type: 'wait', durationMs: 2900 }, 'Satiate'], config);
   const expired = simulate('Core', ['Ravenous Wave', { type: 'wait', durationMs: 3100 }, 'Satiate'], config);
   const immediatePairs = [
@@ -255,11 +235,7 @@ test('off-hand sword follow-ups expire after three seconds and rearm after their
     ['Hungering Maelstrom', 'Gormandize'],
     ['Devouring Visage', 'Consume']
   ]) {
-    const config = {
-      boons: { quickness: true },
-      primaryWeapon: 'Dagger',
-      secondaryWeapon: 'Sword'
-    };
+    const config = { boons: { quickness: true }, primaryWeapon: 'Dagger', secondaryWeapon: 'Sword' };
     const withinWindow = simulate('Core', [parent, { type: 'wait', durationMs: 2900 }, followUp], config);
     const expired = simulate('Core', [parent, { type: 'wait', durationMs: 3100 }, followUp], config);
     const rearmed = simulate('Core', [parent, { type: 'wait', durationMs: 3100 }, followUp, parent, followUp], config);
@@ -291,10 +267,7 @@ test('Plaguelands, chill fields, and cooldown reset retain live behavior', () =>
       attributeInputs: baseAttributeInputs({ expertise: 1500 }),
       selectedSkillIds: [10549],
       selectedTraitIds: [TRAIT.MASTER_OF_CORRUPTION],
-      target: {
-        ...baseConfig.target,
-        health: 1_000_000_000
-      }
+      target: { ...baseConfig.target, health: 1_000_000_000 }
     },
     observationTail(20_000)
   );
@@ -304,10 +277,7 @@ test('Plaguelands, chill fields, and cooldown reset retain live behavior', () =>
     {
       initialResource: 100,
       selectedTraitIds: [TRAIT.DEATHLY_CHILL],
-      target: {
-        ...baseConfig.target,
-        health: 1_000_000_000
-      }
+      target: { ...baseConfig.target, health: 1_000_000_000 }
     },
     observationTail(3000)
   );
@@ -344,9 +314,7 @@ test('Plaguelands, chill fields, and cooldown reset retain live behavior', () =>
 });
 
 test('Death Spiral includes its life-siphon damage packet', () => {
-  const result = simulate('Reaper', ['Death Spiral'], {
-    primaryWeapon: 'Greatsword'
-  });
+  const result = simulate('Reaper', ['Death Spiral'], { primaryWeapon: 'Greatsword' });
   const packets = result.events.filter((event) => event.type === 'damage' && event.skillId === ID.DEATH_SPIRAL);
   const siphon = packets.find((event) => event.damageKind === 'life-steal');
   const resolvedSiphon = result.resolvedEvents.find(
@@ -386,10 +354,7 @@ test('Necromancer dark-field life steals inherit finisher attribution', () => {
     },
     {
       rotation: ['Well of Darkness', 'Extirpate'],
-      config: {
-        primaryWeapon: 'Spear',
-        selectedSkillIds: [10607]
-      },
+      config: { primaryWeapon: 'Spear', selectedSkillIds: [10607] },
       parentSkill: 'Extirpate',
       hits: 3
     }
@@ -428,9 +393,7 @@ test('Necromancer dark-field life steals inherit finisher attribution', () => {
     assert.equal(boltRow?.casts, 0);
   }
 
-  const withoutField = simulate('Ritualist', ['Death Spiral'], {
-    primaryWeapon: 'Greatsword'
-  });
+  const withoutField = simulate('Ritualist', ['Death Spiral'], { primaryWeapon: 'Greatsword' });
 
   assert.equal(
     withoutField.resolvedEvents.some((event) => event.type === 'combo' && event.fieldType === 'Dark'),
@@ -454,12 +417,7 @@ test('Reaper prioritizes assumed Ice and otherwise uses standard field resolutio
   const standardExtirpate = simulate(
     'Reaper',
     ["Reaper's Shroud", "Executioner's Scythe", "Exit Reaper's Shroud", 'Well of Darkness', 'Extirpate'],
-    {
-      initialResource: 100,
-      primaryWeapon: 'Spear',
-      selectedSkillIds: [10607],
-      boons: { quickness: true }
-    }
+    { initialResource: 100, primaryWeapon: 'Spear', selectedSkillIds: [10607], boons: { quickness: true } }
   );
   const extirpate = simulate('Reaper', ['Well of Darkness', 'Extirpate'], {
     primaryWeapon: 'Spear',
@@ -537,10 +495,7 @@ test('Greatsword control and Nightfall pulses use their live mechanics', () => {
 
 test('Lich Form swaps its bar and grants life force on exit', () => {
   const result = simulate('Core', ['Lich Form', 'Deathly Claws', 'Exit Lich Form'], { initialResource: 0 });
-  const invalid = simulate('Core', ['Lich Form', 'Rending Claws'], {
-    initialResource: 0,
-    primaryWeapon: 'Axe'
-  });
+  const invalid = simulate('Core', ['Lich Form', 'Rending Claws'], { initialResource: 0, primaryWeapon: 'Axe' });
 
   assert.deepEqual(result.warnings, []);
   assert.equal(result.planningState.profession[STATE.ACTIVE_SHROUD], '');
@@ -897,11 +852,7 @@ test('Bone Fiend projectile finishers create Chilling Bolts, not Frost Aura', ()
       "Exit Reaper's Shroud",
       { type: 'wait', durationMs: 4000 }
     ],
-    {
-      initialResource: 100,
-      selectedSkillIds: [10533],
-      selectedTraitIds: [TRAIT.DEATHLY_CHILL]
-    }
+    { initialResource: 100, selectedSkillIds: [10533], selectedTraitIds: [TRAIT.DEATHLY_CHILL] }
   );
   const result = simulate(
     'Reaper',
@@ -953,18 +904,9 @@ test('Bone Fiend projectile finishers create Chilling Bolts, not Frost Aura', ()
 
 test('player boon sharing can be disabled for Necromancer minions', () => {
   const rotation = ['Summon Bone Fiend', 'Blood Is Power', { type: 'wait', durationMs: 4000 }];
-  const config = {
-    selectedSkillIds: [10533, 10544],
-    boons: { might: 0, fury: false }
-  };
-  const shared = simulate('Core', rotation, {
-    ...config,
-    sharePlayerBoonsWithSummons: true
-  });
-  const isolated = simulate('Core', rotation, {
-    ...config,
-    sharePlayerBoonsWithSummons: false
-  });
+  const config = { selectedSkillIds: [10533, 10544], boons: { might: 0, fury: false } };
+  const shared = simulate('Core', rotation, { ...config, sharePlayerBoonsWithSummons: true });
+  const isolated = simulate('Core', rotation, { ...config, sharePlayerBoonsWithSummons: false });
   const capped = simulate('Core', rotation, {
     ...config,
     allies: { count: 4, strikesPerSecond: 1 },
@@ -1019,12 +961,8 @@ test('player boon sharing can be disabled for Necromancer minions', () => {
 });
 
 test('unequipped Necromancer slot skills cannot execute', () => {
-  const denied = simulate('Core', ['Summon Bone Minions'], {
-    selectedSkillIds: [10622]
-  });
-  const equipped = simulate('Core', ['Summon Bone Minions'], {
-    selectedSkillIds: [10541]
-  });
+  const denied = simulate('Core', ['Summon Bone Minions'], { selectedSkillIds: [10622] });
+  const equipped = simulate('Core', ['Summon Bone Minions'], { selectedSkillIds: [10541] });
 
   assert.match(denied.warnings.map(({ message }) => message).join(' '), /skill is not equipped/);
   assert.equal(
@@ -1063,9 +1001,7 @@ test('bone minion recharge starts after both minions are destroyed', () => {
   const result = simulate(
     'Core',
     ['Summon Bone Minions', 'Putrid Explosion', 'Putrid Explosion', 'Summon Bone Minions'],
-    {
-      selectedSkillIds: [10541]
-    }
+    { selectedSkillIds: [10541] }
   );
   const summons = result.steps.filter((step) => step.skillName === 'Summon Bone Minions' && !step.invalid);
   const explosions = result.steps.filter((step) => step.skillName === 'Putrid Explosion' && !step.invalid);
@@ -1107,9 +1043,7 @@ test('calibrated minion strikes ignore player Power and Signet of Spite', () => 
     result.resolvedEvents
       .filter((event) => event.type === 'damage' && event.source === 'Minion')
       .reduce((sum, event) => sum + event.damage, 0);
-  const base = simulate('Core', rotation, {
-    selectedSkillIds: [10547]
-  });
+  const base = simulate('Core', rotation, { selectedSkillIds: [10547] });
   const corruption = simulate('Core', rotation, {
     selectedSkillIds: [10547],
     selectedTraitIds: [TRAIT.NECROMANTIC_CORRUPTION]
@@ -1181,10 +1115,7 @@ test('independent minions inherit dynamically shared Fury', () => {
     result.resolvedEvents.find(
       (event) => event.type === 'damage' && event.source === 'Minion' && event.skillId === ID.SUMMON_BLOOD_FIEND
     );
-  const base = simulate('Ritualist', rotation, {
-    initialResource: 100,
-    selectedSkillIds: [10547]
-  });
+  const base = simulate('Ritualist', rotation, { initialResource: 100, selectedSkillIds: [10547] });
   const empowered = simulate('Ritualist', rotation, {
     initialResource: 100,
     selectedSkillIds: [10547],
@@ -1198,9 +1129,7 @@ test('independent minions inherit dynamically shared Fury', () => {
     sharePlayerBoonsWithSummons: true
   });
   const spiritRotation = ["Ritualist's Shroud", 'Wanderlust', { type: 'wait', durationMs: 6500 }];
-  const spiritBase = simulate('Ritualist', spiritRotation, {
-    initialResource: 100
-  });
+  const spiritBase = simulate('Ritualist', spiritRotation, { initialResource: 100 });
   const spiritEmpowered = simulate('Ritualist', spiritRotation, {
     initialResource: 100,
     selectedTraitIds: [TRAIT.EMPOWERING_SPIRITS],
@@ -1228,10 +1157,7 @@ test('independent minions inherit dynamically shared Fury', () => {
 });
 
 test("Shadow Fiend reports Slash and Haunt's full command effects", () => {
-  const summonOnly = simulate('Core', ['Summon Shadow Fiend'], {
-    initialResource: 0,
-    selectedSkillIds: [10589]
-  });
+  const summonOnly = simulate('Core', ['Summon Shadow Fiend'], { initialResource: 0, selectedSkillIds: [10589] });
   const result = simulate('Core', ['Summon Shadow Fiend', 'Haunt', { type: 'wait', durationMs: 4500 }], {
     initialResource: 0,
     selectedSkillIds: [10589]
@@ -1290,11 +1216,7 @@ test('Reaper traits reduce shroud cooldowns and ignore minion critical hits', ()
   const nova = simulate(
     'Reaper',
     ['Summon Flesh Golem', "Reaper's Shroud", 'Soul Spiral', { type: 'wait', durationMs: 20_000 }],
-    {
-      boons: { quickness: true },
-      selectedSkillIds: [10646],
-      selectedTraitIds: [TRAIT.CHILLING_NOVA]
-    }
+    { boons: { quickness: true }, selectedSkillIds: [10646], selectedTraitIds: [TRAIT.CHILLING_NOVA] }
   );
   const novaProcs = nova.procSteps.filter((step) => step.skill === 'Chilling Nova');
 

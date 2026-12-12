@@ -150,27 +150,24 @@ export const shroudEntering = defineTriggerPoint<Record<string, never>>('necroma
 ]);
 
 /** Keep the original reward order at the shroud-entered boundary. */
-export const shroudEntered = defineTriggerPoint<{
-  readonly cast: RuntimeCast<NecromancerSkill>;
-}>('necromancer.shroud-entered', [
-  TRAIT.SOUL_BARBS,
-  TRAIT.AWAKEN_THE_PAIN,
-  TRAIT.FURIOUS_DEMISE,
-  TRAIT.SPEED_OF_SHADOWS,
-  TRAIT.ETERNAL_LIFE,
-  TRAIT.WEAKENING_SHROUD,
-  TRAIT.SPITEFUL_SPIRIT
-]);
+export const shroudEntered = defineTriggerPoint<{ readonly cast: RuntimeCast<NecromancerSkill> }>(
+  'necromancer.shroud-entered',
+  [
+    TRAIT.SOUL_BARBS,
+    TRAIT.AWAKEN_THE_PAIN,
+    TRAIT.FURIOUS_DEMISE,
+    TRAIT.SPEED_OF_SHADOWS,
+    TRAIT.ETERNAL_LIFE,
+    TRAIT.WEAKENING_SHROUD,
+    TRAIT.SPITEFUL_SPIRIT
+  ]
+);
 
 /** Keep the original reward order at the shroud-exited boundary. */
 export const shroudExited = defineTriggerPoint<Record<string, never>>('necromancer.shroud-exited', [TRAIT.SOUL_BARBS]);
 
 /** Scourge activations include Armored Shroud's entry stacks in the Carapace-based life-force reward. */
-export const shroudInvoked = defineTriggerPoint<{
-  readonly cast: RuntimeCast<NecromancerSkill>;
-}>('necromancer.shroud-invoked', [
-  TRAIT.ARMORED_SHROUD,
-  TRAIT.SOUL_COMPREHENSION,
-  TRAIT.PLAGUE_SENDING,
-  TRAIT.SOUL_BARBS
-]);
+export const shroudInvoked = defineTriggerPoint<{ readonly cast: RuntimeCast<NecromancerSkill> }>(
+  'necromancer.shroud-invoked',
+  [TRAIT.ARMORED_SHROUD, TRAIT.SOUL_COMPREHENSION, TRAIT.PLAGUE_SENDING, TRAIT.SOUL_BARBS]
+);

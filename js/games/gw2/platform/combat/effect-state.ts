@@ -102,11 +102,7 @@ function windowValue<Source>(
   }
 
   const count = clamp(totalStacks, 0, state.countLimit ?? Infinity);
-  return {
-    count,
-    expiresAt: hasPermanent ? null : maxExpiry,
-    source: lastSource ?? state.source
-  };
+  return { count, expiresAt: hasPermanent ? null : maxExpiry, source: lastSource ?? state.source };
 }
 
 /**
@@ -161,11 +157,7 @@ export function observeBuffState(
     } else if (ordered && options.companionId !== undefined) {
       pool = orderedDurationBoonState(applications, kind, at, RECIPIENT.SUMMONS, options.companionId);
     } else {
-      pool = durationStackState(applications, at, {
-        includes,
-        maximum: durationStackingBoonCapSeconds(kind),
-        ordered
-      });
+      pool = durationStackState(applications, at, { includes, maximum: durationStackingBoonCapSeconds(kind), ordered });
     }
   }
 

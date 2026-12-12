@@ -61,9 +61,7 @@ export function createRangerBuildDefaults(): RangerCanonicalBuild {
       ID.UNLEASHED_THUMP
     ],
     initialUntamedState: 'Pet',
-    ...createCommonBuildDefaults({
-      assumptions: createProfessionAssumptionDefaults(RANGER_ASSUMPTION_CONTROLS)
-    }),
+    ...createCommonBuildDefaults({ assumptions: createProfessionAssumptionDefaults(RANGER_ASSUMPTION_CONTROLS) }),
     initialAstralForce: 100,
     initialArrows: 8
   };
@@ -82,16 +80,8 @@ const rangerBuildCodec = createProfessionBuildCodec<RangerCanonicalBuild>({
       values: ['Pet', 'Ranger'],
       validationMessage: 'initialUntamedState must be either "Pet" or "Ranger".'
     },
-    initialAstralForce: {
-      type: 'number',
-      minimum: 0,
-      maximum: 100
-    },
-    initialArrows: {
-      type: 'number',
-      minimum: 0,
-      maximum: 8
-    }
+    initialAstralForce: { type: 'number', minimum: 0, maximum: 100 },
+    initialArrows: { type: 'number', minimum: 0, maximum: 8 }
   },
   normalizeExtra(build, { saved }) {
     // Unknown or missing pet names fall back to each slot's default pet.

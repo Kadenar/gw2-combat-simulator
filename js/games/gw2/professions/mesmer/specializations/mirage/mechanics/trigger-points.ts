@@ -29,9 +29,10 @@ export const mirageCloneAmbushRequested = defineTriggerPoint<{
 }>('mesmer.mirage-clone-ambush-requested', [TRAIT.INFINITE_HORIZON]);
 
 /** Committed gains retain their source identity and captured clone list. */
-export const mirageResourcesGained = defineTriggerPoint<{
-  readonly gain: MesmerResourceGain;
-}>('mesmer.mirage-resources-gained', [TRAIT.INFINITE_HORIZON]);
+export const mirageResourcesGained = defineTriggerPoint<{ readonly gain: MesmerResourceGain }>(
+  'mesmer.mirage-resources-gained',
+  [TRAIT.INFINITE_HORIZON]
+);
 
 /** Initialization establishes readiness even when the trait is absent. */
 export const mirageInitialized = defineTriggerPoint<Record<string, never>>('mesmer.mirage-initialized', [

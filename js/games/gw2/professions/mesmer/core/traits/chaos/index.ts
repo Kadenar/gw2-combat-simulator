@@ -151,9 +151,7 @@ export const bountifulDisillusionment = defineTrait<MesmerSkill>({
 /** Own Chaotic Persistence tuning alongside its runtime behavior. */
 export const chaoticPersistence = defineTrait<MesmerSkill>({
   id: TRAIT.CHAOTIC_PERSISTENCE,
-  balance: {
-    attributeBonuses: { expertise: 100, concentration: 250 }
-  },
+  balance: { attributeBonuses: { expertise: 100, concentration: 250 } },
   attributes: ({ balanceContext, loadout }) => {
     const profile = requireBalanceProfile(balanceContext.catalog, TRAIT.CHAOTIC_PERSISTENCE);
     // Regeneration enables both flat grants and their participation in utility and trait conversions.
@@ -246,10 +244,7 @@ export const illusionaryMembrane = defineTrait<MesmerSkill>({
 /** Own Chaotic Interruption tuning alongside its runtime behavior. */
 export const chaoticInterruption = defineTrait<MesmerSkill>({
   id: TRAIT.CHAOTIC_INTERRUPTION,
-  balance: {
-    recharge: 5,
-    internalCooldown: 1
-  },
+  balance: { recharge: 5, internalCooldown: 1 },
   triggers: [
     onTriggerPoint(mesmerControlAccepted, {
       run: (runtime: MesmerRuntime, input: TriggerPointInput<typeof mesmerControlAccepted>) =>

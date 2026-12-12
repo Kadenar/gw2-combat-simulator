@@ -15,24 +15,24 @@ test('named rotations import through the Current file dialog and Reference manif
   await page.route('**/bug-002-build.json*', (route) => route.fulfill({ json: build }));
   const zeroDelays = { weaponSwapMs: 0, forgeEntryMs: 0, forgeExitMs: 0, shroudEntryMs: 0, shroudExitMs: 0 };
   await page.route('**/bug-002-rotation.json*', (route) =>
-    route.fulfill({
-      json: { rotation: ['Bladesong Harmony'], transitionDelays: zeroDelays }
-    })
+    route.fulfill({ json: { rotation: ['Bladesong Harmony'], transitionDelays: zeroDelays } })
   );
   await page.locator('#btn-import-rotation').click();
   const current = page.locator('.rotation-import-dialog[data-rotation-import-destination="current"]');
   await current.getByRole('tab', { name: 'Upload file', exact: true }).click();
-  await page.locator('#rotation-file-input').setInputFiles({
-    name: 'rotation.json',
-    mimeType: 'application/json',
-    buffer: Buffer.from(
-      JSON.stringify({
-        ...build,
-        rotation: ['Bladesong Harmony'],
-        transitionDelays: { ...zeroDelays, weaponSwapMs: 150 }
-      })
-    )
-  });
+  await page
+    .locator('#rotation-file-input')
+    .setInputFiles({
+      name: 'rotation.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from(
+        JSON.stringify({
+          ...build,
+          rotation: ['Bladesong Harmony'],
+          transitionDelays: { ...zeroDelays, weaponSwapMs: 150 }
+        })
+      )
+    });
   await current.getByRole('button', { name: 'Review import', exact: true }).click();
   await expect(current.getByRole('button', { name: 'Apply rotation', exact: true })).toBeEnabled();
   await expect(current.getByRole('list', { name: 'Import notices' })).toContainText('every profession');
@@ -71,9 +71,7 @@ test('unknown imported skill diagnostics cannot create timeline attributes or el
   await page.evaluate(async (skillId) => {
     const { previewRotationFile, applyRotationImportPreview } =
       await import('/js/games/gw2/app/import-export/rotation-import-dialog.ts');
-    const file = new File([JSON.stringify([{ type: 'cast', skillId }])], 'rotation.json', {
-      type: 'application/json'
-    });
+    const file = new File([JSON.stringify([{ type: 'cast', skillId }])], 'rotation.json', { type: 'application/json' });
     const app = window.professionApp;
     applyRotationImportPreview(app, await previewRotationFile(file, app));
   }, skillId);

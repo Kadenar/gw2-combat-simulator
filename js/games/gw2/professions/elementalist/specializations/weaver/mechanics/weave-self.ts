@@ -169,6 +169,7 @@ const weaveSelfTasks = {
 } satisfies NonNullable<RuntimeHooks<ElementalistRuntimeState, ElementalistSkill>['tasks']>;
 
 /** Weave Self activation and Perfect Weave work share one owner; the skill's data anchors its recharge. */
-export const weaveSelfLifecycle = {
-  tasks: weaveSelfTasks
-} satisfies RuntimeHooks<ElementalistRuntimeState, ElementalistSkill>;
+export const weaveSelfLifecycle = { tasks: weaveSelfTasks } satisfies RuntimeHooks<
+  ElementalistRuntimeState,
+  ElementalistSkill
+>;

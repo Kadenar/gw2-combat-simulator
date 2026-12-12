@@ -22,15 +22,7 @@ test('Blightbringer counts later poison pulses and resets before reward reaction
     blightbringer.condition(
       ctx,
       state,
-      {
-        type: 'condition',
-        condition: 'Poisoned',
-        stacks: 10,
-        at,
-        activationId,
-        actorType: 'player',
-        ...overrides
-      },
+      { type: 'condition', condition: 'Poisoned', stacks: 10, at, activationId, actorType: 'player', ...overrides },
       { conditionStackIndex }
     );
   apply(0, 'excluded', { actorType: 'summon' });

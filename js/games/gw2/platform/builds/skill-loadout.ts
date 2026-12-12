@@ -4,10 +4,7 @@ import type { SkillId } from '#gw2/platform/skills/types.js';
 /** Build facts shared by headless calculations and presentation; empty slots retain their positions. */
 export interface ResolvedSkillLoadout {
   readonly activeBarId: string;
-  readonly bars: readonly {
-    readonly id: string;
-    readonly skillIds: readonly (SkillId | null)[];
-  }[];
+  readonly bars: readonly { readonly id: string; readonly skillIds: readonly (SkillId | null)[] }[];
 }
 
 /** Ordinary builds select five independent skills, with no presentation or runtime state involved. */

@@ -21,10 +21,7 @@ export interface PatchOverviewEntry {
 }
 
 // Effect fields whose concise label differs from their split storage key; skill fields declare their own labels.
-const EFFECT_FIELD_LABELS: Readonly<Record<string, string>> = Object.freeze({
-  atMs: 'timing',
-  intervalMs: 'interval'
-});
+const EFFECT_FIELD_LABELS: Readonly<Record<string, string>> = Object.freeze({ atMs: 'timing', intervalMs: 'interval' });
 
 /** A skill field's own declaration, or the shared declaration for profile and effect fields of the same name. */
 export function numericFieldSpec(

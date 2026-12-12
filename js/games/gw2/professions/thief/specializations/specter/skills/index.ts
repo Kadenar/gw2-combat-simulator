@@ -103,13 +103,7 @@ const SPECTER_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition<ThiefSkil
           name: 'Haunt Shot',
           actorType: ACTOR.PLAYER
         },
-        {
-          type: 'condition',
-          condition: CONDITION.TORMENT,
-          stacks: 1,
-          duration: 6,
-          actorType: ACTOR.PLAYER
-        }
+        { type: 'condition', condition: CONDITION.TORMENT, stacks: 1, duration: 6, actorType: ACTOR.PLAYER }
       ]),
       {
         type: 'boon',
@@ -132,12 +126,7 @@ const SPECTER_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition<ThiefSkil
     castTimeMs: 240,
     // The ground effect is already placed when a following shroud skill cancels the remaining animation.
     interruptCommitMs: 200,
-    comboFinishers: [
-      {
-        ownerId: 'thief',
-        finisherType: COMBO_FINISHER.BLAST
-      }
-    ],
+    comboFinishers: [{ ownerId: 'thief', finisherType: COMBO_FINISHER.BLAST }],
     effects: impactEffects(
       { atMs: 1000, timingAnchor: 'castEnd', timingScale: 'fixed', persistsAfterInterrupt: true },
       [
@@ -149,20 +138,8 @@ const SPECTER_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition<ThiefSkil
           name: 'Grasping Shadows',
           actorType: ACTOR.PLAYER
         },
-        {
-          type: 'condition',
-          condition: CONDITION.CRIPPLED,
-          stacks: 1,
-          duration: 3,
-          actorType: ACTOR.PLAYER
-        },
-        {
-          type: 'condition',
-          condition: CONDITION.TORMENT,
-          stacks: 2,
-          duration: 6,
-          actorType: ACTOR.PLAYER
-        }
+        { type: 'condition', condition: CONDITION.CRIPPLED, stacks: 1, duration: 3, actorType: ACTOR.PLAYER },
+        { type: 'condition', condition: CONDITION.TORMENT, stacks: 2, duration: 6, actorType: ACTOR.PLAYER }
       ]
     )
   },
@@ -176,12 +153,7 @@ const SPECTER_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition<ThiefSkil
     shadowShroudSkill: true,
     // The leap hits at 800 ms and finishes its activation at 960 ms in the supplied log.
     castTimeMs: 960,
-    comboFinishers: [
-      {
-        ownerId: 'thief',
-        finisherType: COMBO_FINISHER.LEAP
-      }
-    ],
+    comboFinishers: [{ ownerId: 'thief', finisherType: COMBO_FINISHER.LEAP }],
     effects: impactEffects({ atMs: 800, timingAnchor: 'castStart', timingScale: 'fixed' }, [
       {
         weaponStrengthProfileId: 'transform.shadow-shroud',
@@ -191,13 +163,7 @@ const SPECTER_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition<ThiefSkil
         name: "Dawn's Repose",
         actorType: ACTOR.PLAYER
       },
-      {
-        type: 'condition',
-        condition: CONDITION.FEAR,
-        stacks: 1,
-        duration: 1,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'condition', condition: CONDITION.FEAR, stacks: 1, duration: 1, actorType: ACTOR.PLAYER }
     ]),
     // Successful completion grants the intrinsic barrier independently of trait rewards.
     sideEffects: [
@@ -237,13 +203,7 @@ const SPECTER_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition<ThiefSkil
     shadowstepSkill: true,
     cooldown: 25,
     castTimeMs: 360,
-    effects: [
-      {
-        type: 'control',
-        actorType: ACTOR.PLAYER,
-        controlKind: CONTROL.DAZE
-      }
-    ]
+    effects: [{ type: 'control', actorType: ACTOR.PLAYER, controlKind: CONTROL.DAZE }]
   },
   [ID.ETERNAL_NIGHT]: {
     name: 'Eternal Night',
@@ -319,16 +279,8 @@ const SPECTER_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition<ThiefSkil
         timingAnchor: 'castStart',
         timingScale: 'cast'
       },
-      {
-        type: 'control',
-        actorType: ACTOR.PLAYER,
-        controlKind: CONTROL.PULL
-      },
-      {
-        type: 'control',
-        actorType: ACTOR.PLAYER,
-        controlKind: CONTROL.PULL
-      }
+      { type: 'control', actorType: ACTOR.PLAYER, controlKind: CONTROL.PULL },
+      { type: 'control', actorType: ACTOR.PLAYER, controlKind: CONTROL.PULL }
     ]
   },
   [ID.WELL_OF_SORROW]: {
@@ -478,12 +430,7 @@ const SPECTER_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition<ThiefSkil
     cooldown: 16,
     shadowShroudSkill: true,
     castTimeMs: 360,
-    comboFinishers: [
-      {
-        ownerId: 'thief',
-        finisherType: COMBO_FINISHER.BLAST
-      }
-    ],
+    comboFinishers: [{ ownerId: 'thief', finisherType: COMBO_FINISHER.BLAST }],
     effects: [
       {
         weaponStrengthProfileId: 'transform.shadow-shroud',
@@ -493,12 +440,7 @@ const SPECTER_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition<ThiefSkil
         actorType: ACTOR.PLAYER,
         timingAnchor: 'castEnd',
         timingScale: 'fixed',
-        comboFinishers: [
-          {
-            ownerId: 'thief',
-            finisherType: COMBO_FINISHER.BLAST
-          }
-        ]
+        comboFinishers: [{ ownerId: 'thief', finisherType: COMBO_FINISHER.BLAST }]
       },
       {
         type: 'boon',

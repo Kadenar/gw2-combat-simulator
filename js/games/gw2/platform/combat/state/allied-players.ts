@@ -13,10 +13,7 @@ interface Gw2AlliedPlayerAssumptions {
 }
 
 interface Gw2AlliedPlayerConfig {
-  readonly allies?: {
-    readonly count?: number;
-    readonly strikesPerSecond?: number;
-  };
+  readonly allies?: { readonly count?: number; readonly strikesPerSecond?: number };
   /** Whether player boons also reach the player's own summons. */
   readonly sharePlayerBoonsWithSummons?: boolean;
 }
@@ -60,13 +57,7 @@ export function prepareGw2BuffCompanionCandidates(
 
   if (audience.recipients === RECIPIENT.SELF || audience.eligibleCompanionIds) return event;
 
-  return {
-    ...event,
-    audience: {
-      ...audience,
-      eligibleCompanionIds: candidates
-    }
-  };
+  return { ...event, audience: { ...audience, eligibleCompanionIds: candidates } };
 }
 
 const EMPTY_COMPANIONS: readonly string[] = Object.freeze([]);

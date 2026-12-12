@@ -11,9 +11,10 @@ export const harbingerBlightConsumed = defineTriggerPoint<{
 }>('necromancer.blight-consumed', [TRAIT.CASCADING_CORRUPTION]);
 
 /** Preserve the accepted elixir-launched boundary and its original reward order. */
-export const harbingerElixirLaunched = defineTriggerPoint<{
-  readonly cast: RuntimeCast<NecromancerSkill>;
-}>('necromancer.elixir-launched', [TRAIT.BOLSTERING_BREW]);
+export const harbingerElixirLaunched = defineTriggerPoint<{ readonly cast: RuntimeCast<NecromancerSkill> }>(
+  'necromancer.elixir-launched',
+  [TRAIT.BOLSTERING_BREW]
+);
 
 /** Preserve the accepted harbinger-shroud-entered boundary and its original reward order. */
 export const harbingerShroudEntered = defineTriggerPoint<{ readonly skill: NecromancerSkill }>(

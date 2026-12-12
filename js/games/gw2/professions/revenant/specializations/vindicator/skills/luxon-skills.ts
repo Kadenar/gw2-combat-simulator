@@ -18,26 +18,9 @@ export const VINDICATOR_LUXON_SKILL_MECHANICS: Readonly<Record<number, SkillDefi
     legendId: 'LegendaryAlliance',
     castTimeMs: 1000,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 0.222,
-        hits: 1,
-        name: 'Selfish Spirit',
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.VULNERABILITY,
-        stacks: 1,
-        duration: 5,
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'boon',
-        boon: BOON.MIGHT,
-        duration: 5,
-        stacks: 1
-      }
+      { type: 'strike', coefficient: 0.222, hits: 1, name: 'Selfish Spirit', actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 1, duration: 5, actorType: ACTOR.PLAYER },
+      { type: 'boon', boon: BOON.MIGHT, duration: 5, stacks: 1 }
     ]
   },
   [ID.NOMADS_ADVANCE]: {
@@ -58,12 +41,7 @@ export const VINDICATOR_LUXON_SKILL_MECHANICS: Readonly<Record<number, SkillDefi
         timingAnchor: 'castStart',
         timingScale: 'fixed'
       },
-      {
-        type: 'boon',
-        boon: BOON.MIGHT,
-        duration: 6,
-        stacks: 1
-      }
+      { type: 'boon', boon: BOON.MIGHT, duration: 6, stacks: 1 }
     ]
   },
   [ID.REAVERS_RAGE]: {
@@ -76,30 +54,10 @@ export const VINDICATOR_LUXON_SKILL_MECHANICS: Readonly<Record<number, SkillDefi
     legendId: 'LegendaryAlliance',
     castTimeMs: 360,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 2.22,
-        hits: 1,
-        name: "Reaver's Rage",
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'boon',
-        boon: BOON.STABILITY,
-        duration: 1,
-        stacks: 1
-      },
-      {
-        type: 'boon',
-        boon: BOON.STABILITY,
-        duration: 6,
-        stacks: 1
-      },
-      {
-        type: 'control',
-        actorType: ACTOR.PLAYER,
-        controlKind: CONTROL.DAZE
-      }
+      { type: 'strike', coefficient: 2.22, hits: 1, name: "Reaver's Rage", actorType: ACTOR.PLAYER },
+      { type: 'boon', boon: BOON.STABILITY, duration: 1, stacks: 1 },
+      { type: 'boon', boon: BOON.STABILITY, duration: 6, stacks: 1 },
+      { type: 'control', actorType: ACTOR.PLAYER, controlKind: CONTROL.DAZE }
     ]
   },
   [ID.SPEAR_OF_ARCHEMORUS]: {
@@ -119,20 +77,8 @@ export const VINDICATOR_LUXON_SKILL_MECHANICS: Readonly<Record<number, SkillDefi
     effects: impactEffects(
       { atMs: 2840, timingAnchor: 'castEnd', timingScale: 'fixed', persistsAfterInterrupt: true },
       [
-        {
-          type: 'strike',
-          coefficient: 5,
-          hits: 1,
-          name: 'Spear of Archemorus',
-          actorType: ACTOR.PLAYER
-        },
-        {
-          type: 'condition',
-          condition: CONDITION.TORMENT,
-          stacks: 5,
-          duration: 8,
-          actorType: ACTOR.PLAYER
-        }
+        { type: 'strike', coefficient: 5, hits: 1, name: 'Spear of Archemorus', actorType: ACTOR.PLAYER },
+        { type: 'condition', condition: CONDITION.TORMENT, stacks: 5, duration: 8, actorType: ACTOR.PLAYER }
       ]
     )
   },
@@ -146,32 +92,10 @@ export const VINDICATOR_LUXON_SKILL_MECHANICS: Readonly<Record<number, SkillDefi
     legendId: 'LegendaryAlliance',
     castTimeMs: 520,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 2.25,
-        hits: 1,
-        name: 'Scavenger Burst',
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.BURNING,
-        stacks: 2,
-        duration: 5,
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'boon',
-        boon: BOON.QUICKNESS,
-        duration: 5,
-        stacks: 1
-      },
-      {
-        type: 'boon',
-        boon: BOON.FURY,
-        duration: 5,
-        stacks: 1
-      }
+      { type: 'strike', coefficient: 2.25, hits: 1, name: 'Scavenger Burst', actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.BURNING, stacks: 2, duration: 5, actorType: ACTOR.PLAYER },
+      { type: 'boon', boon: BOON.QUICKNESS, duration: 5, stacks: 1 },
+      { type: 'boon', boon: BOON.FURY, duration: 5, stacks: 1 }
     ]
   }
 };

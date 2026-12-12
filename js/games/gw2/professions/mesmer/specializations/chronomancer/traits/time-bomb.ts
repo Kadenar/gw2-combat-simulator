@@ -41,35 +41,16 @@ export function completeChronomancerTimeBomb(context: MesmerRuntime, cast: Runti
       expiresAt: state.timeBombUntil,
       sourceSkill: skill.name
     });
-    context.effects.emit({
-      ...delivery,
-      kind: 'packet',
-      event: packet
-    });
+    context.effects.emit({ ...delivery, kind: 'packet', event: packet });
   }
 
   buildMesmerStrikes(
     context,
-    {
-      id: 'Time Bomb',
-      name: 'Time Bomb',
-      weapon: 'Utility',
-      blade: false
-    },
+    { id: 'Time Bomb', name: 'Time Bomb', weapon: 'Utility', blade: false },
     state.timeBombUntil,
-    {
-      ...timeBomb,
-      name: undefined,
-      summonKind: undefined,
-      source: 'Player',
-      weapon: 'utility'
-    }
+    { ...timeBomb, name: undefined, summonKind: undefined, source: 'Player', weapon: 'utility' }
   ).forEach((packet) => {
-    context.effects.emit({
-      ...delivery,
-      kind: 'packet',
-      event: packet
-    });
+    context.effects.emit({ ...delivery, kind: 'packet', event: packet });
   });
   context.effects.emit({
     ...delivery,

@@ -51,13 +51,7 @@ const shimmeringStances = defineTrait({
         duration: 3,
         audience: { recipients: RECIPIENT.PARTY }
       },
-      {
-        type: 'condition',
-        condition: CONDITION.BLINDNESS,
-        stacks: 1,
-        duration: 3,
-        name: 'Blind'
-      }
+      { type: 'condition', condition: CONDITION.BLINDNESS, stacks: 1, duration: 3, name: 'Blind' }
     ]
   },
   triggers: [
@@ -83,11 +77,7 @@ const shimmeringStances = defineTrait({
           event.skillId === ID.DARING_ADVANCE ||
           event.skillId === ID.EFFULGENT_STANCE_DAMAGE),
       effects: (effect) => effect.type === 'condition',
-      attribution: {
-        source: 'guardian',
-        skillId: TRAIT.SHIMMERING_STANCES,
-        skillName: 'Shimmering Stances'
-      }
+      attribution: { source: 'guardian', skillId: TRAIT.SHIMMERING_STANCES, skillName: 'Shimmering Stances' }
     }
   ]
 });
@@ -168,11 +158,7 @@ const radiantArmaments = defineTrait({
 /** Successful equips extend the capped damage window without revoking already-applied buffs. */
 const empoweredArmaments = defineTrait({
   id: TRAIT.EMPOWERED_ARMAMENTS,
-  balance: {
-    damageIncrease: 0.13,
-    maximumStacks: 20,
-    resourceGain: 6
-  },
+  balance: { damageIncrease: 0.13, maximumStacks: 20, resourceGain: 6 },
   modifierRules: [
     {
       requiresSelection: false,

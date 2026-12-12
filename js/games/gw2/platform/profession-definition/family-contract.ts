@@ -48,6 +48,4 @@ export type Gw2ProfessionSource<TProfessionState extends object = any> = Profess
   TProfessionState,
   Gw2ProfessionContract<TProfessionState>,
   Gw2Build
-> & {
-  runtimeFor(config: Gw2Config, options?: ProfessionRuntimeOptions): RuntimeProfession<TProfessionState>;
-};
+> & { runtimeFor(config: Gw2Config, options?: ProfessionRuntimeOptions): RuntimeProfession<TProfessionState> };

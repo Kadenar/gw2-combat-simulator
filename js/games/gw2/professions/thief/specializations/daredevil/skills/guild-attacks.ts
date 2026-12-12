@@ -11,16 +11,7 @@ export const DAREDEVIL_GUILD_ATTACK_SKILLS: readonly Skill[] = [
     rotationInputExcluded: true,
     castTimeMs: 0,
     cooldown: 11.36,
-    effects: [
-      {
-        type: 'strike',
-        atMs: 0,
-        name: 'Strike',
-        coefficient: 2.4,
-        hits: 1,
-        sourceId: 41056
-      }
-    ]
+    effects: [{ type: 'strike', atMs: 0, name: 'Strike', coefficient: 2.4, hits: 1, sourceId: 41056 }]
   },
   {
     name: 'Thieves Guild (Daredevil) - Impairing Daggers',
@@ -32,38 +23,10 @@ export const DAREDEVIL_GUILD_ATTACK_SKILLS: readonly Skill[] = [
     castTimeMs: 0,
     cooldown: 0,
     effects: [
-      {
-        type: 'strike',
-        atMs: 0,
-        name: 'Strike',
-        coefficient: 0.75,
-        hits: 3,
-        sourceId: 40482
-      },
-      {
-        type: 'condition',
-        name: 'Poisoned',
-        condition: 'Poisoned',
-        stacks: 3,
-        duration: 8,
-        sourceId: 40482
-      },
-      {
-        type: 'condition',
-        name: 'Slow',
-        condition: 'Slow',
-        stacks: 1,
-        duration: 4,
-        sourceId: 40482
-      },
-      {
-        type: 'condition',
-        name: 'Immobilized',
-        condition: 'Immobilized',
-        stacks: 1,
-        duration: 2,
-        sourceId: 40482
-      }
+      { type: 'strike', atMs: 0, name: 'Strike', coefficient: 0.75, hits: 3, sourceId: 40482 },
+      { type: 'condition', name: 'Poisoned', condition: 'Poisoned', stacks: 3, duration: 8, sourceId: 40482 },
+      { type: 'condition', name: 'Slow', condition: 'Slow', stacks: 1, duration: 4, sourceId: 40482 },
+      { type: 'condition', name: 'Immobilized', condition: 'Immobilized', stacks: 1, duration: 2, sourceId: 40482 }
     ]
   },
   {
@@ -75,15 +38,6 @@ export const DAREDEVIL_GUILD_ATTACK_SKILLS: readonly Skill[] = [
     rotationInputExcluded: true,
     castTimeMs: 0,
     cooldown: 3.36,
-    effects: [
-      {
-        type: 'strike',
-        atMs: 0,
-        name: 'Strike',
-        coefficient: 0.9,
-        hits: 2,
-        sourceId: 40005
-      }
-    ]
+    effects: [{ type: 'strike', atMs: 0, name: 'Strike', coefficient: 0.9, hits: 2, sourceId: 40005 }]
   }
 ];

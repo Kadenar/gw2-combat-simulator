@@ -18,17 +18,8 @@ export const SOULBEAST_RAPTOR_SWIFTWING_BEAST_SKILL_MECHANICS: Readonly<Record<n
       beastmodeSkill: true,
       castTimeMs: 0,
       effects: [
-        {
-          type: 'strike',
-          coefficient: 2,
-          hits: 1
-        },
-        {
-          type: 'condition',
-          condition: CONDITION.CRIPPLED,
-          stacks: 1,
-          duration: 4
-        }
+        { type: 'strike', coefficient: 2, hits: 1 },
+        { type: 'condition', condition: CONDITION.CRIPPLED, stacks: 1, duration: 4 }
       ]
     },
     [ID.SAURIAN_MIGHT]: {
@@ -40,17 +31,8 @@ export const SOULBEAST_RAPTOR_SWIFTWING_BEAST_SKILL_MECHANICS: Readonly<Record<n
       beastmodeSkill: true,
       castTimeMs: 0,
       effects: [
-        {
-          type: 'strike',
-          coefficient: 2,
-          hits: 1
-        },
-        {
-          type: 'condition',
-          condition: CONDITION.BLEEDING,
-          stacks: 4,
-          duration: 8
-        }
+        { type: 'strike', coefficient: 2, hits: 1 },
+        { type: 'condition', condition: CONDITION.BLEEDING, stacks: 4, duration: 8 }
       ]
     }
   };

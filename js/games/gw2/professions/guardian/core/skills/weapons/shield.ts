@@ -11,13 +11,7 @@ export const GUARDIAN_WEAPONS_SHIELD_SKILL_MECHANICS: Readonly<Record<number, Sk
     slot: 'Weapon_4',
     cooldown: 20,
     castTimeMs: 520,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 1,
-        hits: 1
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 1, hits: 1 }]
   },
   [ID.SHIELD_OF_ABSORPTION]: {
     name: 'Shield of Absorption',

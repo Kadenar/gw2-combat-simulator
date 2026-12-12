@@ -37,13 +37,7 @@ export const ENGINEER_ELIXIR_GUN_SKILL_MECHANICS: Readonly<Record<string, SkillD
     cooldown: 0,
     kitId: ID.ELIXIR_GUN,
     castTimeMs: 520,
-    comboFinishers: [
-      {
-        ownerId: 'engineer',
-        finisherType: COMBO_FINISHER.PROJECTILE,
-        chance: 0.2
-      }
-    ],
+    comboFinishers: [{ ownerId: 'engineer', finisherType: COMBO_FINISHER.PROJECTILE, chance: 0.2 }],
     effects: [
       {
         weaponStrengthProfileId: 'bundle.ascended',
@@ -53,20 +47,8 @@ export const ENGINEER_ELIXIR_GUN_SKILL_MECHANICS: Readonly<Record<string, SkillD
         name: 'Tranquilizer Dart',
         actorType: ACTOR.PLAYER
       },
-      {
-        type: 'condition',
-        condition: CONDITION.BLEEDING,
-        stacks: 1,
-        duration: 4,
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.WEAKNESS,
-        stacks: 1,
-        duration: 1,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'condition', condition: CONDITION.BLEEDING, stacks: 1, duration: 4, actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.WEAKNESS, stacks: 1, duration: 1, actorType: ACTOR.PLAYER }
     ]
   },
   [ID.GLOB_SHOT]: {
@@ -87,20 +69,8 @@ export const ENGINEER_ELIXIR_GUN_SKILL_MECHANICS: Readonly<Record<string, SkillD
         name: 'Glob Shot',
         actorType: ACTOR.PLAYER
       },
-      {
-        type: 'condition',
-        condition: CONDITION.CRIPPLED,
-        stacks: 1,
-        duration: 3,
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.IMMOBILIZED,
-        stacks: 1,
-        duration: 2,
-        actorType: ACTOR.PLAYER
-      },
+      { type: 'condition', condition: CONDITION.CRIPPLED, stacks: 1, duration: 3, actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.IMMOBILIZED, stacks: 1, duration: 2, actorType: ACTOR.PLAYER },
       {
         type: 'boon',
         audience: { recipients: RECIPIENT.PARTY, maximumRecipients: 3 },
@@ -181,12 +151,7 @@ export const ENGINEER_ELIXIR_GUN_SKILL_MECHANICS: Readonly<Record<string, SkillD
         persistsAfterInterrupt: true,
         name: 'Acid Bomb - Impact',
         actorType: ACTOR.PLAYER,
-        comboFinishers: [
-          {
-            ownerId: 'engineer',
-            finisherType: COMBO_FINISHER.BLAST
-          }
-        ]
+        comboFinishers: [{ ownerId: 'engineer', finisherType: COMBO_FINISHER.BLAST }]
       },
       {
         weaponStrengthProfileId: 'bundle.ascended',
@@ -212,14 +177,7 @@ export const ENGINEER_ELIXIR_GUN_SKILL_MECHANICS: Readonly<Record<string, SkillD
     cooldown: 16,
     kitId: ID.ELIXIR_GUN,
     castTimeMs: 360,
-    comboFields: [
-      {
-        ownerId: 'engineer',
-        fieldType: COMBO_FIELD.LIGHT,
-        duration: 5,
-        startAnchor: 'castEnd'
-      }
-    ],
+    comboFields: [{ ownerId: 'engineer', fieldType: COMBO_FIELD.LIGHT, duration: 5, startAnchor: 'castEnd' }],
     effects: []
   },
   [ID.HEALING_MIST]: {

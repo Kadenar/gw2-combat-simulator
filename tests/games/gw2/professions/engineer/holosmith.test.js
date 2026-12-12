@@ -27,10 +27,7 @@ const baseConfig = Object.freeze({
     expertise: 0,
     vitality: 1000
   }),
-  target: {
-    armor: 2597,
-    conditions: { Vulnerability: 25 }
-  }
+  target: { armor: 2597, conditions: { Vulnerability: 25 } }
 });
 
 const simulate = createObservedProfessionSimulator(engineerProfession, baseConfig);
@@ -194,11 +191,7 @@ test('Solar Focusing Lens respects expiry and refreshes on Forge exit', () => {
 test('ECSU carries pulse readiness, resets at the threshold, and restarts on a discrete crossing', () => {
   const result = runEngineer(
     [{ type: 'wait', durationMs: 3200 }],
-    {
-      specialization: 'Holosmith',
-      initialHeat: 101,
-      selectedTraitIds: [TRAIT.ENHANCED_CAPACITY_STORAGE_UNIT]
-    },
+    { specialization: 'Holosmith', initialHeat: 101, selectedTraitIds: [TRAIT.ENHANCED_CAPACITY_STORAGE_UNIT] },
     {
       initialize(runtime) {
         runtime.schedule('test.threshold', 1.5);
@@ -322,10 +315,7 @@ test('Corona Burst heat persists outside Forge without causing Overheat', () => 
       'Deactivate Photon Forge',
       { type: 'wait', durationMs: 3000 }
     ],
-    {
-      initialHeat: 135,
-      selectedTraitIds: [TRAIT.ENHANCED_CAPACITY_STORAGE_UNIT]
-    }
+    { initialHeat: 135, selectedTraitIds: [TRAIT.ENHANCED_CAPACITY_STORAGE_UNIT] }
   );
 
   assert.ok(outside.events.some((event) => event.type === 'engineer.heat' && Number(event.heat || 0) >= 150 - 1e-9));
@@ -361,9 +351,7 @@ test('cancelled Light Strike leaves the Photon Forge chain ready for the next Li
 });
 
 test('Photon Forge overheats at its trait-adjusted maximum', () => {
-  const core = simulate('Holosmith', ['Engage Photon Forge', { type: 'wait', durationMs: 6000 }], {
-    initialHeat: 90
-  });
+  const core = simulate('Holosmith', ['Engage Photon Forge', { type: 'wait', durationMs: 6000 }], { initialHeat: 90 });
 
   assert.equal(core.planningState.profession[STATE.HEAT].value, 100);
   assert.equal(core.planningState.profession[STATE.OVERHEATED], true);
@@ -385,9 +373,7 @@ test('Photon Forge overheats at its trait-adjusted maximum', () => {
       'Deactivate Photon Forge',
       { type: 'wait', durationMs: 15520 }
     ],
-    {
-      initialHeat: 90
-    }
+    { initialHeat: 90 }
   );
 
   assert.equal(fullyCooled.planningState.profession[STATE.HEAT].value, 0);
@@ -460,10 +446,7 @@ test('Photon Forge waits for its resource tick before overheating at maximum hea
   const result = simulate(
     'Holosmith',
     ['Engage Photon Forge', 'Holographic Shockwave', 'Grenade Barrage', { type: 'wait', durationMs: 1000 }],
-    {
-      initialHeat: 88.6,
-      selectedTraitIds: [TRAIT.PHOTONIC_BLASTING_MODULE]
-    }
+    { initialHeat: 88.6, selectedTraitIds: [TRAIT.PHOTONIC_BLASTING_MODULE] }
   );
   const barrage = result.steps.find((step) => step.skillName === 'Grenade Barrage');
   const overheat = result.events.find((event) => event.type === 'engineer.heat' && event.reason === 'overheat');
@@ -487,10 +470,7 @@ test('Photon Forge starts a fresh Overheat cadence on each entry', () => {
       'Holographic Shockwave',
       'Grenade Barrage'
     ],
-    {
-      initialHeat: 90,
-      selectedTraitIds: [TRAIT.PHOTONIC_BLASTING_MODULE]
-    }
+    { initialHeat: 90, selectedTraitIds: [TRAIT.PHOTONIC_BLASTING_MODULE] }
   );
   const barrage = result.steps.find((step) => step.skillName === 'Grenade Barrage');
   const overheat = result.events.find((event) => event.type === 'engineer.heat' && event.reason === 'overheat');
@@ -617,10 +597,7 @@ test('Overheat delays its tool-belt minimum cooldown until the damage effect', (
   assert.ok(damageEffect.at > overheat.at);
 
   const grenadeBarrageStarts = (rotation, selectedTraitIds = []) => {
-    const result = simulate('Holosmith', rotation, {
-      initialHeat: 90,
-      selectedTraitIds
-    });
+    const result = simulate('Holosmith', rotation, { initialHeat: 90, selectedTraitIds });
 
     assert.equal(result.warnings.length, 0);
     return result.steps.filter((step) => step.skillName === 'Grenade Barrage').map((step) => step.start);
@@ -693,9 +670,7 @@ test('Holosmith offensive traits consume forge heat and attack charges', () => {
   const storm = simulate(
     'Holosmith',
     ['Engage Photon Forge', ID.LIGHT_STRIKE_STORM, ID.BRIGHT_SLASH_STORM, ID.FLASH_CUTTER_STORM],
-    {
-      selectedTraitIds: [TRAIT.CRYSTAL_CONFIGURATION_STORM]
-    }
+    { selectedTraitIds: [TRAIT.CRYSTAL_CONFIGURATION_STORM] }
   );
 
   assert.equal(storm.warnings.length, 0);
@@ -709,10 +684,7 @@ test('Holosmith offensive traits consume forge heat and attack charges', () => {
 });
 
 test('Heat loss triggers Vent Exhaust on dodge and a blast on overheat', () => {
-  const vented = simulate('Holosmith', ['Dodge'], {
-    initialHeat: 50,
-    selectedTraitIds: [TRAIT.THERMAL_RELEASE_VALVE]
-  });
+  const vented = simulate('Holosmith', ['Dodge'], { initialHeat: 50, selectedTraitIds: [TRAIT.THERMAL_RELEASE_VALVE] });
 
   assert.equal(vented.planningState.profession[STATE.HEAT].value, 35);
   // Render the real resource observation through the composed UI so a stale reason cannot hide it.
@@ -755,9 +727,7 @@ test('Heat loss triggers Vent Exhaust on dodge and a blast on overheat', () => {
       'Deactivate Photon Forge',
       { type: 'wait', durationMs: 10000 }
     ],
-    {
-      selectedTraitIds: [TRAIT.PHOTONIC_BLASTING_MODULE]
-    }
+    { selectedTraitIds: [TRAIT.PHOTONIC_BLASTING_MODULE] }
   );
 
   assert.equal(heatLocked.planningState.profession[STATE.HEAT].value, 2);
@@ -805,9 +775,7 @@ test('Holosmith skill patches tune tier effects without changing heat topology',
   const runtime = engineerProfession.runtimeFor(config);
   const catalog = applySkillPatch(runtime.catalog, {
     skills: {
-      [ID.LASER_DISK]: {
-        fields: { enhancedStrikeFactor: { from: 1.35, to: 1.5 } }
-      },
+      [ID.LASER_DISK]: { fields: { enhancedStrikeFactor: { from: 1.35, to: 1.5 } } },
       [ID.PRIME_LIGHT_BEAM]: {
         fields: {
           enhancedStrikeFactor: { from: 1.2, to: 1.4 },
@@ -848,10 +816,7 @@ test('Relic of Fireworks accepts weapon-strength profession mechanics', () => {
   const result = simulate(
     'Holosmith',
     ['Blade Burst', 'Grenade Barrage', 'Static Shock', { type: 'wait', durationMs: 1000 }],
-    {
-      selectedSkillIds,
-      relic: 'Fireworks'
-    }
+    { selectedSkillIds, relic: 'Fireworks' }
   );
   const procs = result.procSteps.filter((step) => step.skill === 'Relic of Fireworks');
 
@@ -876,10 +841,7 @@ test('Relic of Fireworks ignores Grenade Kit bundle skills', () => {
   const result = simulate(
     'Holosmith',
     ['Grenade Kit', 'Poison Grenade', 'Freeze Grenade', { type: 'wait', durationMs: 2000 }],
-    {
-      selectedSkillIds: [5805],
-      relic: 'Fireworks'
-    }
+    { selectedSkillIds: [5805], relic: 'Fireworks' }
   );
 
   // Poison Grenade and Freeze Grenade both recharge in 20s but strike at bundle
@@ -917,21 +879,12 @@ test('Holosmith positive strike factors below one apply and retain delayed captu
   }
 
   const catalog = applySkillPatch(engineerCatalog, {
-    skills: {
-      [ID.SUN_EDGE]: { fields: { highStrikeFactor: 0.4 } }
-    }
+    skills: { [ID.SUN_EDGE]: { fields: { highStrikeFactor: 0.4 } } }
   });
   const context = {
     catalog,
     config: { selectedTraitIds: [] },
-    runtime: {
-      profession: {
-        specialization: {
-          kind: 'Holosmith',
-          state: { heat: { value: 75 } }
-        }
-      }
-    },
+    runtime: { profession: { specialization: { kind: 'Holosmith', state: { heat: { value: 75 } } } } },
     event: { actorType: 'player', metadata: { holosmithStrikeSkillId: ID.SUN_EDGE } }
   };
   assert.equal(rule.factor(context, 'strikeDamage', rule.parameters), 0.4);

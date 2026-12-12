@@ -27,16 +27,8 @@ export const revenantProfession = defineNativeProfession({
         interruptingSkillIds: [SHARED_SKILL_IDS.DODGE],
         decision: 'reset'
       },
-      {
-        id: 'revenant.beguiling-haze-resets',
-        interruptingSkillIds: [ID.BEGUILING_HAZE],
-        decision: 'reset'
-      },
-      {
-        id: 'revenant.citadel-bombardment-resets',
-        interruptingSkillIds: [ID.CITADEL_BOMBARDMENT],
-        decision: 'reset'
-      }
+      { id: 'revenant.beguiling-haze-resets', interruptingSkillIds: [ID.BEGUILING_HAZE], decision: 'reset' },
+      { id: 'revenant.citadel-bombardment-resets', interruptingSkillIds: [ID.CITADEL_BOMBARDMENT], decision: 'reset' }
     ]
   }
 });

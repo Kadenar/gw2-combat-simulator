@@ -39,12 +39,7 @@ export const MESMER_WEAPONS_GREATSWORD_SKILL_MECHANICS: Readonly<Record<number, 
     weapon: 'Greatsword',
     slot: 'Weapon_2',
     cooldown: 5,
-    resource: {
-      mode: 'add',
-      count: 1,
-      timingAnchor: 'castStart',
-      atMs: 560
-    },
+    resource: { mode: 'add', count: 1, timingAnchor: 'castStart', atMs: 560 },
     blade: true,
     castTimeMs: 600,
     // The projectile commits before the animation ends; its bounces and clone survive a later interrupt.
@@ -144,20 +139,13 @@ export const MESMER_WEAPONS_GREATSWORD_SKILL_MECHANICS: Readonly<Record<number, 
       spawnAtMs: 2620,
       spawnAtMsByEntity: [2360, 2620],
       damageTicksByEntity: [
-        {
-          'One berserker': [{ atMs: 720 }, { atMs: 840 }, { atMs: 960 }, { atMs: 1080 }]
-        },
-        {
-          'One berserker': [{ atMs: 1000 }, { atMs: 1120 }, { atMs: 1240 }, { atMs: 1360 }]
-        }
+        { 'One berserker': [{ atMs: 720 }, { atMs: 840 }, { atMs: 960 }, { atMs: 1080 }] },
+        { 'One berserker': [{ atMs: 1000 }, { atMs: 1120 }, { atMs: 1240 }, { atMs: 1360 }] }
       ]
     },
     phantasmSummonProgress: 520 / 560,
     phantasm: true,
-    resource: {
-      mode: 'phantasm',
-      count: 1
-    },
+    resource: { mode: 'phantasm', count: 1 },
     castTimeMs: 560,
     // Once committed, interrupting the remaining animation preserves the attack and phantasm summon.
     interruptCommitMs: 520,

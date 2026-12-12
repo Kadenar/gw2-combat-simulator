@@ -62,7 +62,5 @@ export const specterHooks: RuntimeHooks<ThiefRuntimeState, ThiefSkill> = {
     runtime.resourceController.grant('shadowForce', specterState.from(runtime.profession).shadowClock.maximum);
   },
 
-  tasks: {
-    [SHADOW_DEPLETED]: shadowDepleted
-  }
+  tasks: { [SHADOW_DEPLETED]: shadowDepleted }
 };

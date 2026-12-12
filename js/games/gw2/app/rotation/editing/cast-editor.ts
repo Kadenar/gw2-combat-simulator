@@ -11,11 +11,7 @@ import { mountFloatingEditor, type FloatingEditorHandle } from '#ui/rotation/edi
 export function castEditorForSkill(app: ProfessionAppState, skill: Skill | undefined): ProfessionCastEditor | null {
   return skill
     ? app.profession.ui.castEditor(
-        {
-          build: app.build,
-          catalog: app.activeCatalog,
-          specialization: app.adapter.eliteSpecialization(app.build)
-        },
+        { build: app.build, catalog: app.activeCatalog, specialization: app.adapter.eliteSpecialization(app.build) },
         skill
       )
     : null;

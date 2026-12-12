@@ -15,11 +15,7 @@ test('Deadly Ambition preserves component eligibility and its ID-less identity r
   const result = runThief([], { selectedTraitIds: [TRAIT.DEADLY_AMBITION] });
   assert.deepEqual(result.warnings, []);
   const runtime = observedRuntime(result);
-  const event = thiefHit(1, {
-    skillId: ID.DEATH_BLOSSOM,
-    sourceId: ID.DEATH_BLOSSOM,
-    activationId: 'dual-attack'
-  });
+  const event = thiefHit(1, { skillId: ID.DEATH_BLOSSOM, sourceId: ID.DEATH_BLOSSOM, activationId: 'dual-attack' });
   const emitted = [];
   const context = {
     config: runtime.config,
@@ -75,11 +71,7 @@ test('unrelated strikes leave the dual attack poison claim available', () => {
       helpers: runtime.helpers,
       effects: captureEffectEmissions({ submit: (packet) => emitted.push(packet) }).effects
     });
-    const hit = thiefHit(2, {
-      activationId: 'blossom',
-      skillId: ID.DEATH_BLOSSOM,
-      sourceId: ID.DEATH_BLOSSOM
-    });
+    const hit = thiefHit(2, { activationId: 'blossom', skillId: ID.DEATH_BLOSSOM, sourceId: ID.DEATH_BLOSSOM });
     context.fireTrigger(thiefStruck, { cause: { ...hit, at: 1.5, ...fields }, details: {} });
     context.fireTrigger(thiefStruck, { cause: hit, details: {} });
     assert.equal(emitted.length, 1);

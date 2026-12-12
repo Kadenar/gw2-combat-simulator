@@ -18,14 +18,7 @@ export const SOULBEAST_FELINE_BEAST_SKILL_MECHANICS: Readonly<Record<number, Ski
     castTimeMs: 520,
     interruptCommitMs: 360,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 0.98,
-        hits: 1,
-        atMs: 360,
-        timingAnchor: 'castStart',
-        timingScale: 'fixed'
-      }
+      { type: 'strike', coefficient: 0.98, hits: 1, atMs: 360, timingAnchor: 'castStart', timingScale: 'fixed' }
     ]
   },
   [ID.MAUL_ID_44514]: {
@@ -37,18 +30,8 @@ export const SOULBEAST_FELINE_BEAST_SKILL_MECHANICS: Readonly<Record<number, Ski
     beastmodeSkill: true,
     castTimeMs: 400,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1.4,
-        hits: 2,
-        atMs: 0
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.BLEEDING,
-        stacks: 4,
-        duration: 10
-      }
+      { type: 'strike', coefficient: 1.4, hits: 2, atMs: 0 },
+      { type: 'condition', condition: CONDITION.BLEEDING, stacks: 4, duration: 10 }
     ]
   }
 };

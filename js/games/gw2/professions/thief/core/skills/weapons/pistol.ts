@@ -18,13 +18,7 @@ const REPEATER_ATTACK = {
       actorType: ACTOR.PLAYER,
       timingAnchor: 'castStart',
       timingScale: 'cast',
-      comboFinishers: [
-        {
-          ownerId: 'thief',
-          finisherType: COMBO_FINISHER.PROJECTILE,
-          chance: 0.2
-        }
-      ]
+      comboFinishers: [{ ownerId: 'thief', finisherType: COMBO_FINISHER.PROJECTILE, chance: 0.2 }]
     },
     {
       type: 'condition',
@@ -62,21 +56,9 @@ export const THIEF_WEAPONS_PISTOL_SKILL_MECHANICS: Readonly<Record<number, Skill
         hits: 1,
         name: 'Vital Shot',
         actorType: ACTOR.PLAYER,
-        comboFinishers: [
-          {
-            ownerId: 'thief',
-            finisherType: COMBO_FINISHER.PROJECTILE,
-            chance: 0.2
-          }
-        ]
+        comboFinishers: [{ ownerId: 'thief', finisherType: COMBO_FINISHER.PROJECTILE, chance: 0.2 }]
       },
-      {
-        type: 'condition',
-        condition: CONDITION.BLEEDING,
-        stacks: 1,
-        duration: 6,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'condition', condition: CONDITION.BLEEDING, stacks: 1, duration: 6, actorType: ACTOR.PLAYER }
     ])
   },
   [ID.SNEAK_ATTACK]: {
@@ -97,12 +79,7 @@ export const THIEF_WEAPONS_PISTOL_SKILL_MECHANICS: Readonly<Record<number, Skill
         actorType: ACTOR.PLAYER,
         timingAnchor: 'castStart',
         timingScale: 'cast',
-        comboFinishers: [
-          {
-            ownerId: 'thief',
-            finisherType: COMBO_FINISHER.PROJECTILE
-          }
-        ]
+        comboFinishers: [{ ownerId: 'thief', finisherType: COMBO_FINISHER.PROJECTILE }]
       },
       {
         type: 'condition',
@@ -130,27 +107,10 @@ export const THIEF_WEAPONS_PISTOL_SKILL_MECHANICS: Readonly<Record<number, Skill
         hits: 1,
         name: 'Bola Shot',
         actorType: ACTOR.PLAYER,
-        comboFinishers: [
-          {
-            ownerId: 'thief',
-            finisherType: COMBO_FINISHER.PROJECTILE
-          }
-        ]
+        comboFinishers: [{ ownerId: 'thief', finisherType: COMBO_FINISHER.PROJECTILE }]
       },
-      {
-        type: 'condition',
-        condition: CONDITION.VULNERABILITY,
-        stacks: 5,
-        duration: 3,
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.IMMOBILIZED,
-        stacks: 1,
-        duration: 1.5,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 5, duration: 3, actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.IMMOBILIZED, stacks: 1, duration: 1.5, actorType: ACTOR.PLAYER }
     ])
   },
   [ID.SHADOW_STRIKE]: {
@@ -187,12 +147,7 @@ export const THIEF_WEAPONS_PISTOL_SKILL_MECHANICS: Readonly<Record<number, Skill
           hits: 1,
           name: 'Shot Damage',
           actorType: ACTOR.PLAYER,
-          comboFinishers: [
-            {
-              ownerId: 'thief',
-              finisherType: COMBO_FINISHER.PROJECTILE
-            }
-          ]
+          comboFinishers: [{ ownerId: 'thief', finisherType: COMBO_FINISHER.PROJECTILE }]
         }
       ]),
       {
@@ -249,28 +204,14 @@ export const THIEF_WEAPONS_PISTOL_SKILL_MECHANICS: Readonly<Record<number, Skill
       {
         type: 'strike',
         // EVTC hit offsets rounded independently to 40 ms keep the observed alternating shot spacing.
-        ticks: [240, 400, 480, 640, 720, 880, 960, 1120].map((atMs) => ({
-          atMs,
-          coefficient: 3.36 / 8
-        })),
+        ticks: [240, 400, 480, 640, 720, 880, 960, 1120].map((atMs) => ({ atMs, coefficient: 3.36 / 8 })),
         name: 'Unload',
         actorType: ACTOR.PLAYER,
         timingAnchor: 'castStart',
         timingScale: 'cast',
-        comboFinishers: [
-          {
-            ownerId: 'thief',
-            finisherType: COMBO_FINISHER.PROJECTILE,
-            chance: 0.2
-          }
-        ]
+        comboFinishers: [{ ownerId: 'thief', finisherType: COMBO_FINISHER.PROJECTILE, chance: 0.2 }]
       },
-      {
-        type: 'boon',
-        boon: BOON.MIGHT,
-        duration: 8,
-        stacks: 8
-      }
+      { type: 'boon', boon: BOON.MIGHT, duration: 8, stacks: 8 }
     ]
   },
   [ID.REPEATER]: {
@@ -305,12 +246,7 @@ export const THIEF_WEAPONS_PISTOL_SKILL_MECHANICS: Readonly<Record<number, Skill
         actorType: ACTOR.PLAYER,
         timingAnchor: 'castStart',
         timingScale: 'cast',
-        comboFinishers: [
-          {
-            ownerId: 'thief',
-            finisherType: COMBO_FINISHER.PROJECTILE
-          }
-        ]
+        comboFinishers: [{ ownerId: 'thief', finisherType: COMBO_FINISHER.PROJECTILE }]
       }
     ]
   },
@@ -332,12 +268,7 @@ export const THIEF_WEAPONS_PISTOL_SKILL_MECHANICS: Readonly<Record<number, Skill
         actorType: ACTOR.PLAYER,
         timingAnchor: 'castStart',
         timingScale: 'cast',
-        comboFinishers: [
-          {
-            ownerId: 'thief',
-            finisherType: COMBO_FINISHER.PROJECTILE
-          }
-        ]
+        comboFinishers: [{ ownerId: 'thief', finisherType: COMBO_FINISHER.PROJECTILE }]
       },
       {
         type: 'condition',

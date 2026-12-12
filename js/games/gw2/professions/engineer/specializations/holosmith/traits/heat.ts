@@ -50,8 +50,5 @@ export function photonicOverheatTiming(
   if (!hasTrait(context.traits, TRAIT.PHOTONIC_BLASTING_MODULE)) return;
 
   const profile = requireBalanceProfile(context.helpers, TRAIT.PHOTONIC_BLASTING_MODULE);
-  return {
-    at: at + PHOTONIC_BLAST_DELAY_SECONDS,
-    cooldown: balanceProfileNumber(profile, 'cooldown')
-  };
+  return { at: at + PHOTONIC_BLAST_DELAY_SECONDS, cooldown: balanceProfileNumber(profile, 'cooldown') };
 }

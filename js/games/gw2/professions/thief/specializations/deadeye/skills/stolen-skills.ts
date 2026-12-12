@@ -79,13 +79,7 @@ export const DEADEYE_STOLEN_SKILLS: Readonly<Record<number, SkillDefinition>> = 
         stacks: 1,
         audience: { recipients: RECIPIENT.PARTY, maximumRecipients: 5 }
       },
-      {
-        type: 'condition',
-        condition: CONDITION.BLINDNESS,
-        stacks: 1,
-        duration: 6,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'condition', condition: CONDITION.BLINDNESS, stacks: 1, duration: 6, actorType: ACTOR.PLAYER }
     ]),
     sideEffects: stolenSkillCommit
   },

@@ -82,6 +82,7 @@ const guardianJusticeActions: RuntimeHooks<GuardianRuntimeState, GuardianSkill>[
 };
 
 /** Registers Justice profession actions with the Core hook assembly. */
-export const guardianJusticeLifecycle = {
-  sideEffectHandlers: guardianJusticeActions
-} satisfies RuntimeHooks<GuardianRuntimeState, GuardianSkill>;
+export const guardianJusticeLifecycle = { sideEffectHandlers: guardianJusticeActions } satisfies RuntimeHooks<
+  GuardianRuntimeState,
+  GuardianSkill
+>;

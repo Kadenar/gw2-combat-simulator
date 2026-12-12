@@ -22,11 +22,7 @@ const grenadierCommit = compileProfessionRules({
 }).onCastCommit;
 const commitHeal = (runtime, skill) => grenadierCommit(runtime.mechanics, { skill, command: {} });
 const heal = engineerProfession.catalog.skillsById.get(ID.HEALING_TURRET);
-const config = {
-  specialization: 'Core',
-  selectedTraitIds: [TRAIT.GRENADIER],
-  boons: { alacrity: true }
-};
+const config = { specialization: 'Core', selectedTraitIds: [TRAIT.GRENADIER], boons: { alacrity: true } };
 
 // Use the skill controller so direct casts, trait triggers, and resets share one recharge owner.
 test('Grenadier respects the barrage skill recharge and shared cooldown resets', () => {

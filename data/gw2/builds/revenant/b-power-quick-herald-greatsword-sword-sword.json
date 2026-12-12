@@ -29,32 +29,14 @@
   "utility": "Superior Sharpening Stone",
   "jadeBotCore": true,
   "infusions": [
-    {
-      "stat": "Power",
-      "count": 18
-    },
-    {
-      "stat": "Precision",
-      "count": 0
-    },
-    {
-      "stat": "Condition Damage",
-      "count": 0
-    }
+    { "stat": "Power", "count": 18 },
+    { "stat": "Precision", "count": 0 },
+    { "stat": "Condition Damage", "count": 0 }
   ],
   "specializations": [
-    {
-      "name": "Devastation",
-      "traits": "2-2-2"
-    },
-    {
-      "name": "Invocation",
-      "traits": "2-1-3"
-    },
-    {
-      "name": "Herald",
-      "traits": "2-1-1"
-    }
+    { "name": "Devastation", "traits": "2-2-2" },
+    { "name": "Invocation", "traits": "2-1-3" },
+    { "name": "Herald", "traits": "2-1-1" }
   ],
   "selectedSkillIds": {},
   "selectedLegends": ["LegendaryDragon", "LegendaryAssassin"],
@@ -71,13 +53,7 @@
     "vigor": true,
     "aegis": true,
     "targetMoving": false,
-    "targetConditions": {
-      "Bleeding": 1,
-      "Burning": true,
-      "Torment": 1,
-      "Vulnerability": 25,
-      "Weakness": true
-    },
+    "targetConditions": { "Bleeding": 1, "Burning": true, "Torment": 1, "Vulnerability": 25, "Weakness": true },
     "targetSkillActivationsPerSecond": 0
   },
   "initialEnergy": 50,

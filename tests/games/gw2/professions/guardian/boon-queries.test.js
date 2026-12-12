@@ -22,10 +22,7 @@ function buff(kind, audience = { recipients: 'self' }) {
     kind,
     audience
   };
-  return {
-    ...event,
-    resolvedAudience: gw2BoonApplicationRecipients({ allies: { count: 4 } }, event)
-  };
+  return { ...event, resolvedAudience: gw2BoonApplicationRecipients({ allies: { count: 4 } }, event) };
 }
 
 test('Guardian boons prefer live self applications over later same-time timeline events', () => {

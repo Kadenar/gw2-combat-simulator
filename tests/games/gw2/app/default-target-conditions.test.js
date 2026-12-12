@@ -71,10 +71,7 @@ test('ally calculations use the fixed 520 ms attack cadence per ally', () => {
   }).simulationConfig();
 
   // Shared effects use the fixed ally cadence even when a saved build includes an obsolete rate assumption.
-  assert.deepEqual(config.allies, {
-    count: 3,
-    strikesPerSecond: 1000 / 520
-  });
+  assert.deepEqual(config.allies, { count: 3, strikesPerSecond: 1000 / 520 });
   assert.equal(config.patchId, 'current');
   assert.equal(config.sharePlayerBoonsWithSummons, true);
 

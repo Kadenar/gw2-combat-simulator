@@ -97,10 +97,7 @@ function mechanicPlan(stages: readonly (readonly ['boss' | 'split', string])[], 
 }
 
 const plans: Readonly<Record<string, EncounterPhasePlan>> = {
-  '020101': healthPlan([66, 33], {
-    '66': 'Red, Green and Blue Guardians',
-    '33': 'Red, Green and Blue Guardians'
-  }),
+  '020101': healthPlan([66, 33], { '66': 'Red, Green and Blue Guardians', '33': 'Red, Green and Blue Guardians' }),
   '020102': healthPlan([66, 33], { '66': 'Charged Souls', '33': 'Charged Souls' }),
   '020103': healthPlan([75, 50, 25], { '75': 'Kernan', '50': 'Knuckles', '25': 'Karde' }),
   '020201': healthPlan([80, 60, 40, 20, 10], {
@@ -164,16 +161,10 @@ const plans: Readonly<Record<string, EncounterPhasePlan>> = {
     ]
   },
   '020603': {
-    ...healthPlan([66, 33], {
-      '66': 'Apocalypse Bringer and pyres',
-      '33': 'Wyverns and pyres'
-    }),
+    ...healthPlan([66, 33], { '66': 'Apocalypse Bringer and pyres', '33': 'Wyverns and pyres' }),
     phases: [
       { id: 'opening', kind: 'split', label: 'Hydra and pyres', endHealthPercent: null },
-      ...healthPlan([66, 33], {
-        '66': 'Apocalypse Bringer and pyres',
-        '33': 'Wyverns and pyres'
-      }).phases
+      ...healthPlan([66, 33], { '66': 'Apocalypse Bringer and pyres', '33': 'Wyverns and pyres' }).phases
     ]
   },
   '020701': healthPlan([75, 50, 25], {
@@ -189,10 +180,7 @@ const plans: Readonly<Record<string, EncounterPhasePlan>> = {
     '30': 'Pylon destruction',
     '20': 'Pylon destruction'
   }),
-  '020801': healthPlan([65, 35], {
-    '65': 'Gree and Reeg',
-    '35': 'Gree and Reeg'
-  }),
+  '020801': healthPlan([65, 35], { '65': 'Gree and Reeg', '35': 'Gree and Reeg' }),
   '020802': healthPlan([75, 40], { '75': 'Flux Nova', '40': 'Flux Nova' }),
   '020803': healthPlan([70, 40], {}),
   '030101': healthPlan([75, 50, 25], { 75: 'Red Knight', 50: 'Green Knight', 25: 'Blue Knight' }),
@@ -245,10 +233,7 @@ const plans: Readonly<Record<string, EncounterPhasePlan>> = {
     true
   ),
   '040204': healthPlan([], {}),
-  '040205': healthPlan([75, 25], {
-    '75': 'Doppelgangers',
-    '25': 'Doppelgangers'
-  }),
+  '040205': healthPlan([75, 25], { '75': 'Doppelgangers', '25': 'Doppelgangers' }),
   '040301': mechanicPlan([
     ['boss', 'Mai Trin phase 1'],
     ['split', 'Mai Trin untargetable'],
@@ -266,14 +251,8 @@ const plans: Readonly<Record<string, EncounterPhasePlan>> = {
     ['split', 'Laser sweep'],
     ['boss', 'Echo phase 5']
   ]),
-  '040302': healthPlan([75, 40], {
-    '75': 'Relocation and Necrotic Ritual',
-    '40': 'Relocation and Necrotic Ritual'
-  }),
-  '040303': healthPlan([66, 33], {
-    '66': 'Enforcer, Mindblade and Ritualist',
-    '33': 'Mech Rider and Sniper'
-  }),
+  '040302': healthPlan([75, 40], { '75': 'Relocation and Necrotic Ritual', '40': 'Relocation and Necrotic Ritual' }),
+  '040303': healthPlan([66, 33], { '66': 'Enforcer, Mindblade and Ritualist', '33': 'Mech Rider and Sniper' }),
   '040304': mechanicPlan([
     ['split', 'Purification 1'],
     ['boss', 'Jormag'],
@@ -295,15 +274,8 @@ const plans: Readonly<Record<string, EncounterPhasePlan>> = {
     '40': 'Watchknight Triumvirate',
     '10': 'Watchknight Triumvirate'
   }),
-  '040501': healthPlan([75, 50, 25], {
-    '75': 'Tormented',
-    '50': 'Tormented',
-    '25': 'Tormented'
-  }),
-  '040502': healthPlan([80, 50, 10], {
-    '80': 'Embodiments',
-    '50': 'Embodiments'
-  }),
+  '040501': healthPlan([75, 50, 25], { '75': 'Tormented', '50': 'Tormented', '25': 'Tormented' }),
+  '040502': healthPlan([80, 50, 10], { '80': 'Embodiments', '50': 'Embodiments' }),
   '040601': mechanicPlan(
     [
       ['boss', 'Kela'],
@@ -311,11 +283,7 @@ const plans: Readonly<Record<string, EncounterPhasePlan>> = {
     ],
     true
   ),
-  '040602': healthPlan([70, 40, 10], {
-    '70': 'Weapon change',
-    '40': 'Weapon change',
-    '10': 'Final transition'
-  })
+  '040602': healthPlan([70, 40, 10], { '70': 'Weapon change', '40': 'Weapon change', '10': 'Final transition' })
 };
 
 /** Difficulty changes select the authored mechanics for that mode, independently of EI health totals. */
@@ -421,11 +389,7 @@ export function encounterPhasePlan(id: string, difficulty: EncounterDifficulty):
     if (id === '040305') return healthPlan([60, 20], { 60: 'Watchknight Triumvirate', 20: 'Watchknight Triumvirate' });
 
     if (id === '020801')
-      return healthPlan([65, 35, 10], {
-        65: 'Gree, Reeg and Ereg',
-        35: 'Gree, Reeg and Ereg',
-        10: 'Proto-Greerlings'
-      });
+      return healthPlan([65, 35, 10], { 65: 'Gree, Reeg and Ereg', 35: 'Gree, Reeg and Ereg', 10: 'Proto-Greerlings' });
 
     if (id === '020802') return healthPlan([75, 40, 10], { 75: 'Flux Nova', 40: 'Flux Nova', 10: 'Final transition' });
 

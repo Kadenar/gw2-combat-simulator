@@ -75,9 +75,7 @@ test('mode expiration during a Rage cast restores the cap before independent com
 
 test('canceled Berserk retains spending while removed mode keeps independent entry boons', () => {
   // Give the instant entry a cancellable reservation to verify the lifecycle contract without editing timing data.
-  const delayed = {
-    runtimeFor: (config) => ({ ...warriorProfession.runtimeFor(config), castDurationMs: () => 1000 })
-  };
+  const delayed = { runtimeFor: (config) => ({ ...warriorProfession.runtimeFor(config), castDurationMs: () => 1000 }) };
   const canceled = run([{ name: 'Berserk', interruptAfterMs: 1 }], {}, delayed);
   assert.deepEqual(canceled.warnings, []);
   assert.equal(canceled.planningState.profession[STATE.ADRENALINE].value, 0);
@@ -200,11 +198,7 @@ test('removing King of Fires strike preserves Burning while removing its aura pr
     const patched = withPatchPreview(warriorProfession, {
       id: 'king-live',
       label: 'King live',
-      professions: {
-        warrior: {
-          balanceProfiles: { [TRAIT.KING_OF_FIRES]: { removeEffects: [{ type }] } }
-        }
-      }
+      professions: { warrior: { balanceProfiles: { [TRAIT.KING_OF_FIRES]: { removeEffects: [{ type }] } } } }
     });
     const result = run(['Wild Blow', wait(4000)], config, patched);
     assert.deepEqual(result.warnings, []);
@@ -239,10 +233,7 @@ test('Last Blaze preserves completion, profile edits, and mode-before-condition 
           }),
           initialize(runtime) {
             native.initialize(runtime);
-            Object.assign(runtime.profession.specialization.state, {
-              berserkUntil: 10,
-              fireAuraUntil: 10
-            });
+            Object.assign(runtime.profession.specialization.state, { berserkUntil: 10, fireAuraUntil: 10 });
           },
           reactions: {
             ...native.reactions,

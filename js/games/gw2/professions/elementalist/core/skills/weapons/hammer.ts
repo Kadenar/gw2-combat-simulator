@@ -151,11 +151,7 @@ export const ELEMENTALIST_CORE_HAMMER_SKILL_MECHANICS: Readonly<Record<number, S
         type: 'strike',
         coefficient: 2.8,
         comboFinishers: [
-          {
-            attemptGroup: 'effect:1:tick:1',
-            ownerId: 'elementalist',
-            finisherType: COMBO_FINISHER.BLAST
-          }
+          { attemptGroup: 'effect:1:tick:1', ownerId: 'elementalist', finisherType: COMBO_FINISHER.BLAST }
         ]
       },
       { type: 'boon', boon: BOON.FURY, stacks: 1, duration: 10 },
@@ -178,17 +174,7 @@ export const ELEMENTALIST_CORE_HAMMER_SKILL_MECHANICS: Readonly<Record<number, S
     skillFamily: 'Weapon skill',
     castTimeMs: 480,
     effects: [
-      {
-        type: 'strike',
-        ticks: [
-          {
-            atMs: 360,
-            coefficient: 0.575
-          }
-        ],
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      }
+      { type: 'strike', ticks: [{ atMs: 360, coefficient: 0.575 }], timingAnchor: 'castStart', timingScale: 'cast' }
     ]
   },
   [ID.WATER_RUSH]: {
@@ -205,17 +191,7 @@ export const ELEMENTALIST_CORE_HAMMER_SKILL_MECHANICS: Readonly<Record<number, S
     skillFamily: 'Weapon skill',
     castTimeMs: 640,
     effects: [
-      {
-        type: 'strike',
-        ticks: [
-          {
-            atMs: 320,
-            coefficient: 0.575
-          }
-        ],
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      }
+      { type: 'strike', ticks: [{ atMs: 320, coefficient: 0.575 }], timingAnchor: 'castStart', timingScale: 'cast' }
     ]
   },
   // Chain finisher: the heavy hit that also applies the chain's only Chilled stack before looping back.
@@ -252,39 +228,9 @@ export const ELEMENTALIST_CORE_HAMMER_SKILL_MECHANICS: Readonly<Record<number, S
     castTimeMs: 920,
     interruptMode: 'per-packet',
     effects: [
-      {
-        type: 'strike',
-        ticks: [
-          {
-            atMs: 320,
-            coefficient: 0.575
-          }
-        ],
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      },
-      {
-        type: 'strike',
-        ticks: [
-          {
-            atMs: 480,
-            coefficient: 0.575
-          }
-        ],
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      },
-      {
-        type: 'strike',
-        ticks: [
-          {
-            atMs: 720,
-            coefficient: 0.575
-          }
-        ],
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      },
+      { type: 'strike', ticks: [{ atMs: 320, coefficient: 0.575 }], timingAnchor: 'castStart', timingScale: 'cast' },
+      { type: 'strike', ticks: [{ atMs: 480, coefficient: 0.575 }], timingAnchor: 'castStart', timingScale: 'cast' },
+      { type: 'strike', ticks: [{ atMs: 720, coefficient: 0.575 }], timingAnchor: 'castStart', timingScale: 'cast' },
       ...impactEffects({ atMs: 880, timingAnchor: 'castStart', timingScale: 'cast' }, [
         { type: 'strike', coefficient: 0.575 },
         { type: 'condition', condition: CONDITION.CHILLED, stacks: 1, duration: 3 }
@@ -327,12 +273,7 @@ export const ELEMENTALIST_CORE_HAMMER_SKILL_MECHANICS: Readonly<Record<number, S
           {
             atMs: 800,
             coefficient: 1.438,
-            comboFinishers: [
-              {
-                ownerId: 'elementalist',
-                finisherType: COMBO_FINISHER.LEAP
-              }
-            ]
+            comboFinishers: [{ ownerId: 'elementalist', finisherType: COMBO_FINISHER.LEAP }]
           }
         ],
         timingAnchor: 'castStart',
@@ -359,12 +300,7 @@ export const ELEMENTALIST_CORE_HAMMER_SKILL_MECHANICS: Readonly<Record<number, S
           {
             atMs: 400,
             coefficient: 1.725,
-            comboFinishers: [
-              {
-                ownerId: 'elementalist',
-                finisherType: COMBO_FINISHER.WHIRL
-              }
-            ]
+            comboFinishers: [{ ownerId: 'elementalist', finisherType: COMBO_FINISHER.WHIRL }]
           }
         ],
         timingAnchor: 'castStart',
@@ -386,17 +322,7 @@ export const ELEMENTALIST_CORE_HAMMER_SKILL_MECHANICS: Readonly<Record<number, S
     skillFamily: 'Weapon skill',
     castTimeMs: 680,
     effects: [
-      {
-        type: 'strike',
-        ticks: [
-          {
-            atMs: 560,
-            coefficient: 1.036
-          }
-        ],
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      }
+      { type: 'strike', ticks: [{ atMs: 560, coefficient: 1.036 }], timingAnchor: 'castStart', timingScale: 'cast' }
     ]
   },
   // Nine-hit channel built from paired strike/condition timelines so every landed hit carries its own
@@ -419,12 +345,7 @@ export const ELEMENTALIST_CORE_HAMMER_SKILL_MECHANICS: Readonly<Record<number, S
         { timingAnchor: 'castStart', timingScale: 'cast' }
       ),
       conditionTimeline(
-        HURRICANE_OF_PAIN_TICKS.map((atMs) => ({
-          atMs,
-          condition: CONDITION.VULNERABILITY,
-          stacks: 1,
-          duration: 10
-        })),
+        HURRICANE_OF_PAIN_TICKS.map((atMs) => ({ atMs, condition: CONDITION.VULNERABILITY, stacks: 1, duration: 10 })),
         { timingAnchor: 'castStart', timingScale: 'cast' }
       )
     ]
@@ -488,27 +409,13 @@ export const ELEMENTALIST_CORE_HAMMER_SKILL_MECHANICS: Readonly<Record<number, S
     skillFamily: 'Weapon skill',
     castTimeMs: 280,
     effects: [
-      {
-        type: 'strike',
-        ticks: [
-          {
-            atMs: 280,
-            coefficient: 0.575
-          }
-        ],
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      },
+      { type: 'strike', ticks: [{ atMs: 280, coefficient: 0.575 }], timingAnchor: 'castStart', timingScale: 'cast' },
       ...impactEffects({ atMs: 800, timingAnchor: 'castStart', timingScale: 'cast' }, [
         {
           type: 'strike',
           coefficient: 0.925,
           comboFinishers: [
-            {
-              attemptGroup: 'effect:2:tick:1',
-              ownerId: 'elementalist',
-              finisherType: COMBO_FINISHER.BLAST
-            }
+            { attemptGroup: 'effect:2:tick:1', ownerId: 'elementalist', finisherType: COMBO_FINISHER.BLAST }
           ],
 
           canCrit: true
@@ -531,17 +438,7 @@ export const ELEMENTALIST_CORE_HAMMER_SKILL_MECHANICS: Readonly<Record<number, S
     skillFamily: 'Weapon skill',
     castTimeMs: 560,
     effects: [
-      {
-        type: 'strike',
-        ticks: [
-          {
-            atMs: 440,
-            coefficient: 1.035
-          }
-        ],
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      }
+      { type: 'strike', ticks: [{ atMs: 440, coefficient: 1.035 }], timingAnchor: 'castStart', timingScale: 'cast' }
     ]
   },
   // Five-hit channel with a Bleeding stack per hit; `per-packet` interruption keeps only the landed prefix.
@@ -611,11 +508,7 @@ export const ELEMENTALIST_CORE_HAMMER_SKILL_MECHANICS: Readonly<Record<number, S
         type: 'strike',
         coefficient: 2.8,
         comboFinishers: [
-          {
-            attemptGroup: 'effect:1:tick:1',
-            ownerId: 'elementalist',
-            finisherType: COMBO_FINISHER.BLAST
-          }
+          { attemptGroup: 'effect:1:tick:1', ownerId: 'elementalist', finisherType: COMBO_FINISHER.BLAST }
         ]
       },
       { type: 'condition', condition: CONDITION.BLEEDING, stacks: 5, duration: 6 },
@@ -646,12 +539,7 @@ export const ELEMENTALIST_CORE_HAMMER_SKILL_MECHANICS: Readonly<Record<number, S
         {
           type: 'strike',
           coefficient: 1.4,
-          comboFinishers: [
-            {
-              ownerId: 'elementalist',
-              finisherType: COMBO_FINISHER.PROJECTILE
-            }
-          ]
+          comboFinishers: [{ ownerId: 'elementalist', finisherType: COMBO_FINISHER.PROJECTILE }]
         },
         { type: 'condition', condition, stacks, duration }
       ]).map<SkillEffect>((effect) => ({
@@ -662,14 +550,8 @@ export const ELEMENTALIST_CORE_HAMMER_SKILL_MECHANICS: Readonly<Record<number, S
     ),
     // Retire old orbit contacts before packet selection; consume the captured orbs only on commitment.
     sideEffects: [
-      {
-        on: 'castStart',
-        do: { type: 'elementalist.prepare-hammer-finale' }
-      },
-      {
-        on: 'castCommit',
-        do: { type: 'elementalist.consume-hammer-orbs' }
-      }
+      { on: 'castStart', do: { type: 'elementalist.prepare-hammer-finale' } },
+      { on: 'castCommit', do: { type: 'elementalist.consume-hammer-orbs' } }
     ]
   }
 };

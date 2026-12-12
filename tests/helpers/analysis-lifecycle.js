@@ -32,10 +32,7 @@ export function analysisFixture({ snapshot: preparation, ...overrides } = {}) {
     ...Object.fromEntries(
       Object.keys(work).map((kind) => [
         kind,
-        {
-          run: (operation) => work[kind].push(operation),
-          cancel: () => cancellations.push(kind)
-        }
+        { run: (operation) => work[kind].push(operation), cancel: () => cancellations.push(kind) }
       ])
     ),
     ...overrides

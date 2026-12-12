@@ -30,36 +30,15 @@
   "utility": "Potent Master Tuning Crystal",
   "jadeBotCore": true,
   "infusions": [
-    {
-      "stat": "Condition Damage",
-      "count": 18
-    },
-    {
-      "stat": "Power",
-      "count": 0
-    }
+    { "stat": "Condition Damage", "count": 18 },
+    { "stat": "Power", "count": 0 }
   ],
   "specializations": [
-    {
-      "name": "Deadly Arts",
-      "traits": "3-2-1"
-    },
-    {
-      "name": "Trickery",
-      "traits": "2-3-3"
-    },
-    {
-      "name": "Specter",
-      "traits": "1-1-1"
-    }
+    { "name": "Deadly Arts", "traits": "3-2-1" },
+    { "name": "Trickery", "traits": "2-3-3" },
+    { "name": "Specter", "traits": "1-1-1" }
   ],
-  "selectedSkillIds": {
-    "Heal": 63292,
-    "Utility1": 13037,
-    "Utility2": 63276,
-    "Utility3": 13026,
-    "Elite": 13082
-  },
+  "selectedSkillIds": { "Heal": 63292, "Utility1": 13037, "Utility2": 63276, "Utility3": 13026, "Elite": 13082 },
   "selectedDodge": "Dodge",
   "assumptions": {
     "simulationMode": "deterministic",

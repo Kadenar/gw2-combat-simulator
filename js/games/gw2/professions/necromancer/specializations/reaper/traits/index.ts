@@ -25,10 +25,7 @@ import type {
 } from '#gw2/professions/necromancer/types.js';
 
 /** Shroud Knight owns Reaper Shroud's intrinsic life-force drain. */
-const shroudKnight = defineTrait({
-  id: TRAIT.SHROUD_KNIGHT,
-  balance: { lifeForceDrain: 4, effects: [] }
-});
+const shroudKnight = defineTrait({ id: TRAIT.SHROUD_KNIGHT, balance: { lifeForceDrain: 4, effects: [] } });
 
 /** Accepted Chill admits Bleeding only through the selected, enabled trait trigger. */
 const deathlyChill = defineTrait({
@@ -61,14 +58,7 @@ const chillingNova = defineTrait({
     cooldown: 3,
     criticalChance: 1,
     effects: [
-      {
-        name: 'Strike',
-        canCrit: false,
-        type: 'strike',
-        coefficient: 1.125,
-        hits: 1,
-        actorType: ACTOR.EFFECT
-      },
+      { name: 'Strike', canCrit: false, type: 'strike', coefficient: 1.125, hits: 1, actorType: ACTOR.EFFECT },
       {
         name: CONDITION.CHILLED,
         type: 'condition',
@@ -186,10 +176,7 @@ const auguryOfDeath = defineTrait({
 /** Selected chilled-target hits claim the existing cooldown before granting life force. */
 const chillingVictory = defineTrait({
   id: TRAIT.CHILLING_VICTORY,
-  balance: {
-    cooldown: 1,
-    lifeForceGain: 1
-  },
+  balance: { cooldown: 1, lifeForceGain: 1 },
   triggers: [
     {
       on: 'damage.resolved',
@@ -216,9 +203,7 @@ const chillingVictory = defineTrait({
 /** Only standard boons actually delivered to self admit a life-force reward. */
 const blightersBoon = defineTrait({
   id: TRAIT.BLIGHTERS_BOON,
-  balance: {
-    lifeForceGain: 1
-  },
+  balance: { lifeForceGain: 1 },
   triggers: [
     {
       on: 'buff.applied',
@@ -233,10 +218,7 @@ const blightersBoon = defineTrait({
 /** Owns Decimate Defenses tuning and behavior at its existing execution boundaries. */
 const decimateDefenses = defineTrait({
   id: TRAIT.DECIMATE_DEFENSES,
-  balance: {
-    maximumStacks: 25,
-    criticalChancePerStack: 0.02
-  },
+  balance: { maximumStacks: 25, criticalChancePerStack: 0.02 },
   modifierRules: [
     {
       order: 1,
@@ -266,10 +248,7 @@ const decimateDefenses = defineTrait({
 /** Life Reap admits shroud recharge reductions independently of Onslaught's passive attribute policy. */
 const reapersOnslaught = defineTrait<NecromancerSkill>({
   id: TRAIT.REAPERS_ONSLAUGHT,
-  balance: {
-    attributeBonuses: { ferocity: 300 },
-    rechargeReduction: 1
-  },
+  balance: { attributeBonuses: { ferocity: 300 }, rechargeReduction: 1 },
   // Reaper Shroud enables Ferocity through the shared trait evaluator.
   attributes(context) {
     return {

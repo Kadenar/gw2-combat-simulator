@@ -33,11 +33,7 @@ for (const specialization of ['Core', 'Soulbeast']) {
   test(`Strength of the Pack damage follows its recipient and expires (${specialization})`, () => {
     const result = runRanger(
       [ID.STRENGTH_OF_THE_PACK, wait(12000)],
-      {
-        specialization,
-        selectedPet: 'Hawk',
-        boons: { might: 25, fury: true }
-      },
+      { specialization, selectedPet: 'Hawk', boons: { might: 25, fury: true } },
       {
         initialize(runtime) {
           if (specialization === 'Core')

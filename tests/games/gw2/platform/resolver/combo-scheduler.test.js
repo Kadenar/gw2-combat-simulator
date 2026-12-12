@@ -14,9 +14,7 @@ function fixtureProfession(initialize, catalog = createCanonicalCatalog()) {
     name: 'Combo Fixture',
     catalog,
     resources: { createState: () => ({}) },
-    hooks: {
-      initialize
-    }
+    hooks: { initialize }
   });
 }
 
@@ -58,11 +56,7 @@ test('automatic finishers resolve the oldest overlapping field and quietly skip 
         event: { ...boundaryHit, comboFinishers: [{ ownerId: 'combo-fixture', finisherType: 'Blast' }] }
       });
     });
-    const result = simulateGw2({
-      profession,
-      rotation: [{ type: 'wait', durationMs: 2000 }],
-      config: boundaryConfig
-    });
+    const result = simulateGw2({ profession, rotation: [{ type: 'wait', durationMs: 2000 }], config: boundaryConfig });
     const combos = result.resolvedEvents.filter((event) => event.type === 'combo');
     assert.deepEqual(
       combos.map((event) => event.fieldId),
@@ -162,11 +156,7 @@ test('precombat light finishers grant their aura even when aimed off target', ()
     context.effects.emit({ kind: 'packet', event: { ...boundaryField, fieldType: 'Light' } });
     context.effects.emit({
       kind: 'packet',
-      event: {
-        ...boundaryHit,
-        offTarget: true,
-        comboFinishers: [{ ownerId: 'combo-fixture', finisherType: 'Leap' }]
-      }
+      event: { ...boundaryHit, offTarget: true, comboFinishers: [{ ownerId: 'combo-fixture', finisherType: 'Leap' }] }
     });
   });
   const result = simulateGw2({
@@ -431,14 +421,7 @@ test('owned canonical descriptors produce shared combo events without a professi
         id: 1,
         name: 'Canonical Fire Field',
         castTimeMs: 0,
-        comboFields: [
-          {
-            ownerId: 'combo-fixture',
-            fieldType: 'Fire',
-            duration: 5,
-            startAnchor: 'castEnd'
-          }
-        ],
+        comboFields: [{ ownerId: 'combo-fixture', fieldType: 'Fire', duration: 5, startAnchor: 'castEnd' }],
         effects: []
       },
       {
@@ -450,12 +433,7 @@ test('owned canonical descriptors produce shared combo events without a professi
             type: 'strike',
             weaponStrength: 1000,
             coefficient: 1,
-            comboFinishers: [
-              {
-                ownerId: 'combo-fixture',
-                finisherType: 'Blast'
-              }
-            ]
+            comboFinishers: [{ ownerId: 'combo-fixture', finisherType: 'Blast' }]
           }
         ]
       }
@@ -585,12 +563,7 @@ test('an authoritative owned field overrides an older ambient field', () => {
         actorType: 'player',
         skillName: 'Projectile',
         coefficient: 1,
-        comboFinishers: [
-          {
-            ownerId: 'combo-fixture',
-            finisherType: 'Projectile'
-          }
-        ]
+        comboFinishers: [{ ownerId: 'combo-fixture', finisherType: 'Projectile' }]
       }
     });
   });
@@ -610,25 +583,14 @@ test('pure movement skills resolve skill-level finishers end to end', () => {
         id: 10,
         name: 'Movement Ice Field',
         castTimeMs: 0,
-        comboFields: [
-          {
-            ownerId: 'combo-fixture',
-            fieldType: 'Ice',
-            duration: 5
-          }
-        ],
+        comboFields: [{ ownerId: 'combo-fixture', fieldType: 'Ice', duration: 5 }],
         effects: []
       },
       {
         id: 11,
         name: 'Pure Movement Leap',
         castTimeMs: 0,
-        comboFinishers: [
-          {
-            ownerId: 'combo-fixture',
-            finisherType: 'Leap'
-          }
-        ],
+        comboFinishers: [{ ownerId: 'combo-fixture', finisherType: 'Leap' }],
         effects: []
       }
     ]
@@ -674,12 +636,7 @@ test('cancelled summon attacks do not create resolver combo outcomes', () => {
         coefficient: 1,
         weaponStrengthProfileId: 'summon.weapon-type-1',
         cancelled: true,
-        comboFinishers: [
-          {
-            ownerId: 'combo-fixture',
-            finisherType: 'Projectile'
-          }
-        ]
+        comboFinishers: [{ ownerId: 'combo-fixture', finisherType: 'Projectile' }]
       }
     });
   });

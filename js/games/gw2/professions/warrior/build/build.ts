@@ -53,13 +53,7 @@ const warriorBuildCodec = createProfessionBuildCodec<WarriorCanonicalBuild>({
   catalog: warriorCatalog,
   createDefaults: createWarriorBuildDefaults,
   // The descriptor is the single contract for persisted adrenaline/flow bounds.
-  extraFields: {
-    initialResource: {
-      type: 'number',
-      minimum: 0,
-      maximum: 100
-    }
-  }
+  extraFields: { initialResource: { type: 'number', minimum: 0, maximum: 100 } }
 });
 
 export const migrateWarriorBuild = warriorBuildCodec.migrateBuild;

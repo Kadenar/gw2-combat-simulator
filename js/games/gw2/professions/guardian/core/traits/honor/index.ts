@@ -42,11 +42,7 @@ export const empoweringMight = defineTrait({
         Number(event.coefficient) > 0 &&
         details.hitContext.damage > 0 &&
         Boolean(details.hitContext.critEligible && details.hitContext.critical.didCrit),
-      attribution: {
-        source: 'guardian',
-        skillId: TRAIT.EMPOWERING_MIGHT,
-        skillName: 'Empowering Might'
-      }
+      attribution: { source: 'guardian', skillId: TRAIT.EMPOWERING_MIGHT, skillName: 'Empowering Might' }
     }
   ]
 });

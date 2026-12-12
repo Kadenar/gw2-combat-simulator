@@ -11,16 +11,7 @@ export const CORE_GUILD_ATTACK_SKILLS: readonly Skill[] = [
     rotationInputExcluded: true,
     castTimeMs: 0,
     cooldown: 0,
-    effects: [
-      {
-        type: 'strike',
-        atMs: 0,
-        name: 'Strike',
-        coefficient: 0.8,
-        hits: 1,
-        sourceId: 3669
-      }
-    ]
+    effects: [{ type: 'strike', atMs: 0, name: 'Strike', coefficient: 0.8, hits: 1, sourceId: 3669 }]
   },
   {
     name: 'Thieves Guild (Core) - Unload',
@@ -31,16 +22,7 @@ export const CORE_GUILD_ATTACK_SKILLS: readonly Skill[] = [
     rotationInputExcluded: true,
     castTimeMs: 0,
     cooldown: 5.8,
-    effects: [
-      {
-        type: 'strike',
-        atMs: 0,
-        name: 'Strike',
-        coefficient: 2.0999999999999996,
-        hits: 12,
-        sourceId: 3666
-      }
-    ]
+    effects: [{ type: 'strike', atMs: 0, name: 'Strike', coefficient: 2.0999999999999996, hits: 12, sourceId: 3666 }]
   },
   {
     name: 'Thieves Guild (Core) - Scorpion Wire',
@@ -52,30 +34,9 @@ export const CORE_GUILD_ATTACK_SKILLS: readonly Skill[] = [
     castTimeMs: 0,
     cooldown: 0,
     effects: [
-      {
-        type: 'strike',
-        atMs: 0,
-        name: 'Strike',
-        coefficient: 1.5,
-        hits: 1,
-        sourceId: 3665
-      },
-      {
-        type: 'condition',
-        name: 'Poisoned',
-        condition: 'Poisoned',
-        stacks: 2,
-        duration: 10,
-        sourceId: 3665
-      },
-      {
-        type: 'condition',
-        name: 'Weakness',
-        condition: 'Weakness',
-        stacks: 1,
-        duration: 4,
-        sourceId: 3665
-      }
+      { type: 'strike', atMs: 0, name: 'Strike', coefficient: 1.5, hits: 1, sourceId: 3665 },
+      { type: 'condition', name: 'Poisoned', condition: 'Poisoned', stacks: 2, duration: 10, sourceId: 3665 },
+      { type: 'condition', name: 'Weakness', condition: 'Weakness', stacks: 1, duration: 4, sourceId: 3665 }
     ]
   },
   {
@@ -87,16 +48,7 @@ export const CORE_GUILD_ATTACK_SKILLS: readonly Skill[] = [
     rotationInputExcluded: true,
     castTimeMs: 0,
     cooldown: 2.68,
-    effects: [
-      {
-        type: 'strike',
-        atMs: 0,
-        name: 'Strike',
-        coefficient: 1.2,
-        hits: 2,
-        sourceId: 3661
-      }
-    ]
+    effects: [{ type: 'strike', atMs: 0, name: 'Strike', coefficient: 1.2, hits: 2, sourceId: 3661 }]
   },
   {
     name: 'Thieves Guild (Core) - Twisting Fang II',
@@ -107,16 +59,7 @@ export const CORE_GUILD_ATTACK_SKILLS: readonly Skill[] = [
     rotationInputExcluded: true,
     castTimeMs: 0,
     cooldown: 2.68,
-    effects: [
-      {
-        type: 'strike',
-        atMs: 0,
-        name: 'Strike',
-        coefficient: 1.6,
-        hits: 1,
-        sourceId: 3662
-      }
-    ]
+    effects: [{ type: 'strike', atMs: 0, name: 'Strike', coefficient: 1.6, hits: 1, sourceId: 3662 }]
   },
   {
     name: 'Thieves Guild (Core) - Twisting Fang III',
@@ -127,16 +70,7 @@ export const CORE_GUILD_ATTACK_SKILLS: readonly Skill[] = [
     rotationInputExcluded: true,
     castTimeMs: 0,
     cooldown: 2.68,
-    effects: [
-      {
-        type: 'strike',
-        atMs: 0,
-        name: 'Strike',
-        coefficient: 2.5,
-        hits: 1,
-        sourceId: 3663
-      }
-    ]
+    effects: [{ type: 'strike', atMs: 0, name: 'Strike', coefficient: 2.5, hits: 1, sourceId: 3663 }]
   },
   {
     name: 'Thieves Guild (Core) - Basic Attack',
@@ -147,15 +81,6 @@ export const CORE_GUILD_ATTACK_SKILLS: readonly Skill[] = [
     rotationInputExcluded: true,
     castTimeMs: 0,
     cooldown: 1,
-    effects: [
-      {
-        type: 'strike',
-        atMs: 0,
-        name: 'Strike',
-        coefficient: 1.2,
-        hits: 1,
-        sourceId: 13082
-      }
-    ]
+    effects: [{ type: 'strike', atMs: 0, name: 'Strike', coefficient: 1.2, hits: 1, sourceId: 13082 }]
   }
 ];

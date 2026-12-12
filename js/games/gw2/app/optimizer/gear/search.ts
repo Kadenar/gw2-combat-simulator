@@ -537,10 +537,7 @@ export function createOptimizerEvaluator(space: OptimizerSpace, adapter: Optimiz
       }
     }
 
-    return {
-      ...config,
-      randomness: { ...config.randomness, mode: SIMULATION_RANDOMNESS_MODES.DETERMINISTIC }
-    };
+    return { ...config, randomness: { ...config.randomness, mode: SIMULATION_RANDOMNESS_MODES.DETERMINISTIC } };
   }
 
   const evaluate = (equipment: OptimizerEquipment): Gw2SimulationResult =>

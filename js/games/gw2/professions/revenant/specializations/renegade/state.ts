@@ -39,8 +39,5 @@ export function fervorStackActive(stack: Readonly<RevenantTimedStack>, at: numbe
 /** Select public fields without mutating their owner; the planning observer detaches the result. */
 export function projectRenegadePlanningState(input: Gw2PlanningStateInput<SpecializationRuntimeState>) {
   const state = renegadeState.from(input.profession);
-  return {
-    [STATE.KALLAS_FERVOR]: state.kallasFervor,
-    [STATE.RAZORCLAWS_RAGE]: state.razorclawsRage
-  };
+  return { [STATE.KALLAS_FERVOR]: state.kallasFervor, [STATE.RAZORCLAWS_RAGE]: state.razorclawsRage };
 }

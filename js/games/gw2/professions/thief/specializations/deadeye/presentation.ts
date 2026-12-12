@@ -30,9 +30,7 @@ export const deadeyeUi = Object.freeze({
   /** Expose selected Malice as damage scaling independent of how it was generated. */
   skillDamageState(context: SkillDamagePreviewPreparation): SkillDamageState | null {
     // Direct evaluation supplies damage state without prerequisite actions.
-    return {
-      assumptions: [`Malice: ${Number(context.values.malice ?? 0)}`]
-    };
+    return { assumptions: [`Malice: ${Number(context.values.malice ?? 0)}`] };
   },
   /** Declare this module's conditional inputs without adding simulation settings. */
   previewControls(context: ProfessionAttributePreviewContext) {

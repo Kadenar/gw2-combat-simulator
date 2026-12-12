@@ -122,10 +122,7 @@ export const MESMER_WEAPONS_SWORD_SKILL_MECHANICS: Readonly<Record<number, Skill
     cooldown: 12,
     // Swap's five seconds begin when Illusionary Leap grants the flip during its animation.
     flipArm: { skillId: ID.SWAP, duration: 5, windowStartOffset: 0.2, anchor: 'castStart' },
-    resource: {
-      mode: 'add',
-      count: 1
-    },
+    resource: { mode: 'add', count: 1 },
     castTimeMs: 400,
     interruptCommitMs: 240,
     effects: impactEffects({ timingAnchor: 'castStart', timingScale: 'fixed' }, [
@@ -161,13 +158,7 @@ export const MESMER_WEAPONS_SWORD_SKILL_MECHANICS: Readonly<Record<number, Skill
     slot: 'Weapon_3',
     cooldown: 0,
     castTimeMs: 0,
-    comboFinishers: [
-      {
-        ownerId: 'mesmer',
-        finisherType: COMBO_FINISHER.LEAP,
-        fieldSelectionAnchor: 'castStart'
-      }
-    ],
+    comboFinishers: [{ ownerId: 'mesmer', finisherType: COMBO_FINISHER.LEAP, fieldSelectionAnchor: 'castStart' }],
     // The logged Swap buff grants a fresh five-second Disenchant window.
     flipArm: { skillId: ID.DISENCHANT, duration: 5, anchor: 'castCommit' },
     effects: [],
@@ -207,10 +198,7 @@ export const MESMER_WEAPONS_SWORD_SKILL_MECHANICS: Readonly<Record<number, Skill
     slot: 'Weapon_3',
     cooldown: 12,
     weaponVariantRootId: 10173,
-    resource: {
-      mode: 'add',
-      count: 1
-    },
+    resource: { mode: 'add', count: 1 },
     // Landing deals damage at 800 ms, followed by 200 ms of player aftercast.
     castTimeMs: 1000,
     effects: impactEffects({ timingAnchor: 'castStart', timingScale: 'fixed' }, [
@@ -223,13 +211,7 @@ export const MESMER_WEAPONS_SWORD_SKILL_MECHANICS: Readonly<Record<number, Skill
         actorType: ACTOR.PLAYER,
         weapon: WEAPON.SWORD.toLowerCase(),
         // Retain a field crossed during the leap even when it expires before landing.
-        comboFinishers: [
-          {
-            ownerId: 'mesmer',
-            finisherType: COMBO_FINISHER.LEAP,
-            fieldSelectionAnchor: 'castStart'
-          }
-        ]
+        comboFinishers: [{ ownerId: 'mesmer', finisherType: COMBO_FINISHER.LEAP, fieldSelectionAnchor: 'castStart' }]
       }
     ])
   },
@@ -298,10 +280,7 @@ export const MESMER_WEAPONS_SWORD_SKILL_MECHANICS: Readonly<Record<number, Skill
       phantasmalBladeDelayAfterSpawnMs: 83
     },
     phantasm: true,
-    resource: {
-      mode: 'phantasm',
-      count: 1
-    },
+    resource: { mode: 'phantasm', count: 1 },
     phantasmSummonProgress: 720 / 880,
     castTimeMs: 880,
     // Shared interrupt consumers use the fixed cutoff while the custom lifecycle retains the launched phantasm.
@@ -330,12 +309,7 @@ export const MESMER_WEAPONS_SWORD_SKILL_MECHANICS: Readonly<Record<number, Skill
         actorType: ACTOR.SUMMON,
         summonKind: 'phantasm',
         weapon: 'phantasm medium',
-        comboFinishers: [
-          {
-            ownerId: 'mesmer',
-            finisherType: COMBO_FINISHER.LEAP
-          }
-        ]
+        comboFinishers: [{ ownerId: 'mesmer', finisherType: COMBO_FINISHER.LEAP }]
       },
       {
         type: 'strike',

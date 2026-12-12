@@ -15,10 +15,7 @@ const runtimeRoutes = gameDataManifest.games.flatMap((game) =>
 );
 
 // Defines the content types for runtime data files.
-const runtimeContentTypes = {
-  '.csv': 'text/csv; charset=utf-8',
-  '.json': 'application/json; charset=utf-8'
-};
+const runtimeContentTypes = { '.csv': 'text/csv; charset=utf-8', '.json': 'application/json; charset=utf-8' };
 
 // Supplies the profession-specific copy and display differences used by the shared simulator page template.
 const professionPages = {
@@ -46,12 +43,8 @@ const professionPages = {
     attributeNote:
       'Values are calculated for the selected weapon set. Dynamic Ranger modifiers resolve during simulation.'
   },
-  revenant: {
-    attributeNote: 'Dynamic Revenant modifiers resolve during simulation.'
-  },
-  thief: {
-    attributeNote: 'Dynamic Thief modifiers resolve during simulation.'
-  },
+  revenant: { attributeNote: 'Dynamic Revenant modifiers resolve during simulation.' },
+  thief: { attributeNote: 'Dynamic Thief modifiers resolve during simulation.' },
   warrior: {
     attributeNote:
       'Values are calculated for the selected weapon set. Dynamic Warrior modifiers resolve during simulation.'
@@ -116,9 +109,7 @@ function copyRuntimeData() {
     async writeBundle() {
       await Promise.all(
         runtimeRoutes.map(({ publicPath, source }) =>
-          cp(source, path.resolve('dist', 'site', publicPath), {
-            recursive: true
-          })
+          cp(source, path.resolve('dist', 'site', publicPath), { recursive: true })
         )
       );
     }
@@ -178,13 +169,7 @@ function injectGithubPagesRedirect() {
 
         return {
           html,
-          tags: [
-            {
-              tag: 'script',
-              children: readFileSync(snippetPath, 'utf8'),
-              injectTo: 'head-prepend'
-            }
-          ]
+          tags: [{ tag: 'script', children: readFileSync(snippetPath, 'utf8'), injectTo: 'head-prepend' }]
         };
       }
     }
@@ -203,16 +188,10 @@ export default defineConfig(({ command, mode }) => ({
     // Use IPv4 loopback so Vite detects ports occupied by other local IPv4 servers.
     host: '127.0.0.1',
     // Exclude local captures and compiled copies from file watching so their size does not delay source reads.
-    watch: {
-      ignored: ['**/.scratch/**', '**/.tmp/**', '**/.lavish/**', '**/dist/**', '**/reference-repos/**']
-    }
+    watch: { ignored: ['**/.scratch/**', '**/.tmp/**', '**/.lavish/**', '**/dist/**', '**/reference-repos/**'] }
   },
   // Keep all local artwork under images, with one alias independent of JavaScript and CSS source depth.
-  resolve: {
-    alias: {
-      '@images': path.resolve('images')
-    }
-  },
+  resolve: { alias: { '@images': path.resolve('images') } },
   plugins: [
     renderProfessionPages(),
     copyRuntimeData(),

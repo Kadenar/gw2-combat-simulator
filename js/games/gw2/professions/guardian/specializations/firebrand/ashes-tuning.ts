@@ -63,10 +63,5 @@ export function resolveAshes(selection: AshesSelection): ResolvedAshes | undefin
     overrideTraitId = traitId;
   }
 
-  return {
-    triggerIntervalSeconds: skillNumber(mechanic, 'internalCooldown'),
-    baseline,
-    burning,
-    overrideTraitId
-  };
+  return { triggerIntervalSeconds: skillNumber(mechanic, 'internalCooldown'), baseline, burning, overrideTraitId };
 }

@@ -31,14 +31,7 @@ function contractProfession() {
         name: 'Delayed Packet',
         castTimeMs: 200,
         effects: [
-          {
-            type: 'strike',
-            coefficient: 0,
-            atMs: 100,
-            timingAnchor: 'castStart',
-            timingScale: 'fixed',
-            flatDamage: 1
-          },
+          { type: 'strike', coefficient: 0, atMs: 100, timingAnchor: 'castStart', timingScale: 'fixed', flatDamage: 1 },
           {
             type: 'strike',
             coefficient: 0,
@@ -49,12 +42,7 @@ function contractProfession() {
           }
         ]
       },
-      {
-        id: 990002,
-        name: 'Long Follow-up',
-        castTimeMs: 2000,
-        effects: []
-      },
+      { id: 990002, name: 'Long Follow-up', castTimeMs: 2000, effects: [] },
       {
         id: 990004,
         name: 'Long Condition',
@@ -75,35 +63,14 @@ function contractProfession() {
         id: 990005,
         name: 'Metadata Bait',
         castTimeMs: 100,
-        effects: [
-          {
-            type: 'strike',
-            coefficient: 1,
-            atMs: 2000,
-            timingAnchor: 'castStart',
-            timingScale: 'fixed'
-          }
-        ]
+        effects: [{ type: 'strike', coefficient: 1, atMs: 2000, timingAnchor: 'castStart', timingScale: 'fixed' }]
       },
-      {
-        id: 990006,
-        name: 'Persistent Actor',
-        castTimeMs: 100,
-        effects: []
-      },
+      { id: 990006, name: 'Persistent Actor', castTimeMs: 100, effects: [] },
       {
         id: 990007,
         name: 'Clean Metadata Bait',
         castTimeMs: 100,
-        effects: [
-          {
-            type: 'strike',
-            coefficient: 1,
-            atMs: 2000,
-            timingAnchor: 'castStart',
-            timingScale: 'fixed'
-          }
-        ]
+        effects: [{ type: 'strike', coefficient: 1, atMs: 2000, timingAnchor: 'castStart', timingScale: 'fixed' }]
       }
     ]
   });
@@ -112,9 +79,7 @@ function contractProfession() {
     id: 'resolution-contract',
     name: 'Resolution Contract',
     catalog,
-    resources: {
-      createState: () => ({ actorActiveUntil: 0 })
-    },
+    resources: { createState: () => ({ actorActiveUntil: 0 }) },
     hooks: {
       onCastStart(context, { skill, start }) {
         if (skill.id !== 990005) return;
@@ -200,11 +165,7 @@ test('terminal packets require an explicit observation tail or wait', () => {
     false
   );
 
-  const defaultResult = simulateGw2({
-    profession,
-    rotation: ['Delayed Packet'],
-    config: fixtureConfig()
-  });
+  const defaultResult = simulateGw2({ profession, rotation: ['Delayed Packet'], config: fixtureConfig() });
 
   assert.equal(defaultResult.rotationEndTime, 0.2);
   assert.equal(
@@ -308,11 +269,7 @@ test('event metadata cannot extend an unrelated condition', () => {
 });
 
 test('persistent actors respect lifetime, observation end, and target death', () => {
-  const defaultResult = simulateGw2({
-    profession,
-    rotation: ['Persistent Actor'],
-    config: fixtureConfig()
-  });
+  const defaultResult = simulateGw2({ profession, rotation: ['Persistent Actor'], config: fixtureConfig() });
 
   assert.equal(defaultResult.totalDamage, 0);
 

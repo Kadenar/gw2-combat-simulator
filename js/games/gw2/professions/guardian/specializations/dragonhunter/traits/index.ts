@@ -24,13 +24,7 @@ const soaringDevastation = defineTrait({
   balance: {
     effects: [
       { type: 'strike', name: 'Strike', coefficient: 1.5, hits: 1 },
-      {
-        type: 'condition',
-        name: CONDITION.IMMOBILIZED,
-        condition: CONDITION.IMMOBILIZED,
-        stacks: 1,
-        duration: 3
-      }
+      { type: 'condition', name: CONDITION.IMMOBILIZED, condition: CONDITION.IMMOBILIZED, stacks: 1, duration: 3 }
     ]
   }
 });
@@ -42,13 +36,7 @@ const bigGameHunter = defineTrait({
     damageMultiplier: 1.25,
     pulseInterval: 12,
     effects: [
-      {
-        type: 'condition',
-        name: CONDITION.VULNERABILITY,
-        condition: CONDITION.VULNERABILITY,
-        stacks: 1,
-        duration: 10
-      }
+      { type: 'condition', name: CONDITION.VULNERABILITY, condition: CONDITION.VULNERABILITY, stacks: 1, duration: 10 }
     ]
   },
   modifierRules: [
@@ -106,9 +94,7 @@ const huntersDetermination = defineTrait({
 /** Owns Hunter's Premonition's tuning and behavior at the existing Dragonhunter boundaries. */
 const huntersPremonition = defineTrait({
   id: TRAIT.HUNTERS_PREMONITION,
-  balance: {
-    effects: [{ type: 'boon', name: BOON.AEGIS, boon: BOON.AEGIS, stacks: 1, duration: 3 }]
-  },
+  balance: { effects: [{ type: 'boon', name: BOON.AEGIS, boon: BOON.AEGIS, stacks: 1, duration: 3 }] },
   triggers: [
     {
       order: 0,
@@ -130,15 +116,7 @@ const huntersPremonition = defineTrait({
 const dulledSenses = defineTrait({
   id: TRAIT.DULLED_SENSES,
   balance: {
-    effects: [
-      {
-        type: 'condition',
-        name: CONDITION.CRIPPLED,
-        condition: CONDITION.CRIPPLED,
-        stacks: 1,
-        duration: 4
-      }
-    ]
+    effects: [{ type: 'condition', name: CONDITION.CRIPPLED, condition: CONDITION.CRIPPLED, stacks: 1, duration: 4 }]
   },
   triggers: [onTriggerPoint(dragonhunterControlAccepted, { run: applyDulledSenses })]
 });

@@ -145,10 +145,7 @@ const RITUALIST_BASE_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition<Ne
         // Condition scaling multiplies the shared outgoing bonuses instead of joining their additive bucket.
         operation: 'multiply',
         // Defiant targets receive the capped bonus; ordinary targets count up to five conditions.
-        parameters: {
-          damagePerCondition: 0.04,
-          maximumConditions: 5
-        },
+        parameters: { damagePerCondition: 0.04, maximumConditions: 5 },
         factor: (context, _target, parameters) =>
           1 +
           (context.config?.target?.defiant
@@ -211,14 +208,7 @@ const RITUALIST_BASE_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition<Ne
     cooldown: 15,
     usableInShroud: true,
     castTimeMs: 0,
-    effects: [
-      {
-        type: 'condition',
-        condition: CONDITION.FEAR,
-        stacks: 1,
-        duration: 2
-      }
-    ],
+    effects: [{ type: 'condition', condition: CONDITION.FEAR, stacks: 1, duration: 2 }],
     effectVariants: [{ when: () => true, transform: () => [] }],
     // This definition selects its producer; shared owners retain recipients, charge pools, and creature lifetimes.
     sideEffects: [

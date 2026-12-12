@@ -58,12 +58,7 @@ export function mountBossScenarios(app: ProfessionAppState): void {
   let message = '';
   let storageBlocked = false;
   let displayedSummary:
-    | {
-        key: string;
-        encounter: EncounterResult;
-        phaseSnapshots: ReturnType<typeof encounterDpsSnapshots>;
-      }
-    | undefined;
+    { key: string; encounter: EncounterResult; phaseSnapshots: ReturnType<typeof encounterDpsSnapshots> } | undefined;
   const active = () => scenarios.find((draft) => draft.id === activeId);
   const parse = (value: unknown): BossScenarioDraft => {
     const patchId = (value as Partial<BossScenarioDraft> | null)?.patchId;

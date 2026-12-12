@@ -12,9 +12,7 @@ test('Akeem Confusion and Torment inherit player condition modifiers', () => {
   relic.control(
     { effects: captured.effects },
     { type: 'control', at: 1, actorType: 'player' },
-    {
-      activeConditionStackCount: () => 5
-    }
+    { activeConditionStackCount: () => 5 }
   );
   assert.deepEqual(new Set(captured.events.map((event) => event.condition)), new Set(['Confusion', 'Torment']));
 

@@ -88,10 +88,7 @@ export function projectTroubadourInstruments(windows: Readonly<Record<string, nu
   at = gw2Time(at);
   return Object.entries(windows)
     .filter(([, expiresAt]) => buffDeadlineActive(expiresAt, at))
-    .map(([name, expiresAt]) => ({
-      name,
-      remaining: Math.max(0, Math.round((expiresAt - at) * 1000))
-    }));
+    .map(([name, expiresAt]) => ({ name, remaining: Math.max(0, Math.round((expiresAt - at) * 1000)) }));
 }
 
 /** Both detached previews select the same instruments without spending notes or performing their attacks. */

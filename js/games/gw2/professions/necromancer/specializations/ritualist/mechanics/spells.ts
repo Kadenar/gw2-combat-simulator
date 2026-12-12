@@ -113,9 +113,7 @@ function grantWeaponSpell(
     recipients: RECIPIENT.PARTY,
     eligibleCompanionIds: necromancerActiveMinionCompanionIds(runtime)
   });
-  const recipients: Record<string, ChargeGrant> = {
-    player: createChargeGrant(personal, expiresAt)
-  };
+  const recipients: Record<string, ChargeGrant> = { player: createChargeGrant(personal, expiresAt) };
   for (const key of audience.companionIds) recipients[key] = createChargeGrant(allied, expiresAt);
 
   // Defensive grants retain allied effect windows independently of the party's offensive strike cadence.
@@ -123,12 +121,7 @@ function grantWeaponSpell(
     for (let index = 1; index <= audience.alliedPlayerCount; index++)
       recipients[`ally:${audience.alliedPlayerIndex ?? index}`] = createChargeGrant(allied, expiresAt);
 
-  state.weaponSpells[spell] = {
-    generation,
-    skillId: cast.skill.id,
-    skillName: cast.skill.name,
-    recipients
-  };
+  state.weaponSpells[spell] = { generation, skillId: cast.skill.id, skillName: cast.skill.name, recipients };
   runtime.effects.emit({
     kind: 'packet',
     event: {

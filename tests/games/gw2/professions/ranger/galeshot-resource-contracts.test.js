@@ -67,9 +67,7 @@ test('Wind Force survives dismissal as pending work and grants once at the selec
   const seen = [];
   const result = runRanger(
     [ID.SUMMON_CYCLONE_BOW, ID.BLUSTER, ID.DISMISS_CYCLONE_BOW, wait(2000)],
-    {
-      specialization: 'Galeshot'
-    },
+    { specialization: 'Galeshot' },
     {
       catalog: (catalog) =>
         withSkill(withProfile(catalog, TRAIT.TEACHINGS_OF_THE_TENGU, { minimumStacks: 2.5 }), ID.BLUSTER, {
@@ -117,12 +115,8 @@ test('Wind Force respects interrupted casts and survives cancelled Hawkeye attem
         { type: 'cast', skillId: ID.BLUSTER, ...(interruptMs == null ? {} : { interruptMs }) },
         wait(1000)
       ],
-      {
-        specialization: 'Galeshot'
-      },
-      {
-        catalog: (catalog) => withSkill(catalog, ID.BLUSTER, { castTimeMs: 2000, windForceApplyMs: 200, effects: [] })
-      }
+      { specialization: 'Galeshot' },
+      { catalog: (catalog) => withSkill(catalog, ID.BLUSTER, { castTimeMs: 2000, windForceApplyMs: 200, effects: [] }) }
     );
     assert.deepEqual(result.warnings, []);
     assert.equal(state(result).windForce.value, expected);
@@ -130,9 +124,7 @@ test('Wind Force respects interrupted casts and survives cancelled Hawkeye attem
 
   const cancelled = runRanger(
     [ID.SUMMON_CYCLONE_BOW, { type: 'cast', skillId: ID.HAWKEYE, interruptMs: 1 }, wait(2000)],
-    {
-      specialization: 'Galeshot'
-    },
+    { specialization: 'Galeshot' },
     {
       initialize(runtime) {
         runtime.resourceController.grant('windForce', 5);
@@ -201,9 +193,7 @@ test('Wind Force has no passive recovery and isolates selected capacities', () =
     const result = runRanger(
       [wait(5000)],
       { specialization: 'Galeshot' },
-      {
-        catalog: (catalog) => withProfile(catalog, TRAIT.TEACHINGS_OF_THE_TENGU, { minimumStacks: maximum })
-      }
+      { catalog: (catalog) => withProfile(catalog, TRAIT.TEACHINGS_OF_THE_TENGU, { minimumStacks: maximum }) }
     );
     assert.deepEqual(result.warnings, []);
     assert.equal(state(result).windForce.value, 0);
@@ -233,12 +223,7 @@ test('Shrike resets hit progress and preserves arrow cadence even when its strik
               const current = galeshotState.from(runtime.profession);
               current.missileHits = 13;
               runtime.mechanics.fireTrigger(missileResolved, {
-                event: {
-                  type: 'damage',
-                  at: runtime.time,
-                  actorType: 'player',
-                  skillName: 'Projectile fixture'
-                }
+                event: { type: 'damage', at: runtime.time, actorType: 'player', skillName: 'Projectile fixture' }
               });
               assert.equal(current.missileHits, 0);
               assert.equal(runtime.resourceController.value('arrows'), 8);
@@ -295,10 +280,7 @@ test('Galeshot arrow restoration preserves fractional gains and uses the current
     { specialization: 'Galeshot' },
     {
       extend: (native) => ({
-        catalog: withProfile(native.catalog, TRAIT.TEACHINGS_OF_THE_TENGU, {
-          maximumStacks: 4.5,
-          pulseInterval: 5
-        })
+        catalog: withProfile(native.catalog, TRAIT.TEACHINGS_OF_THE_TENGU, { maximumStacks: 4.5, pulseInterval: 5 })
       })
     }
   );

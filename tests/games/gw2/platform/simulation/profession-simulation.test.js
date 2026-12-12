@@ -17,9 +17,7 @@ function fixtureProfession() {
         state: { create: () => ({ calls: [] }) },
         hooks: {
           initialize: (runtime) => runtime.profession.core.calls.push('native'),
-          tasks: {
-            'fixture.work': (runtime) => runtime.profession.core.calls.push('work')
-          }
+          tasks: { 'fixture.work': (runtime) => runtime.profession.core.calls.push('work') }
         }
       })
     ]
@@ -36,10 +34,7 @@ test('shared scenarios initialize native state before fixtures and preserve queu
         output,
         observation: { kind: 'tail', durationMs: 1000 },
         extend: (native) => ({
-          tasks: {
-            ...native.tasks,
-            'fixture.extension': (runtime) => runtime.profession.core.calls.push('extension')
-          }
+          tasks: { ...native.tasks, 'fixture.extension': (runtime) => runtime.profession.core.calls.push('extension') }
         }),
         initialize(runtime) {
           assert.deepEqual(runtime.profession.core.calls, ['native']);

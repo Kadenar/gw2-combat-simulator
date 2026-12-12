@@ -25,13 +25,7 @@ export const RANGER_CORE_LONGBOW_SKILL_MECHANICS: Readonly<Record<number, SkillD
         projectile: true,
         coefficient: 1.33,
         hits: 1,
-        comboFinishers: [
-          {
-            ownerId: 'ranger',
-            finisherType: COMBO_FINISHER.PROJECTILE,
-            chance: 0.2
-          }
-        ]
+        comboFinishers: [{ ownerId: 'ranger', finisherType: COMBO_FINISHER.PROJECTILE, chance: 0.2 }]
       }
     ]
   },
@@ -50,13 +44,7 @@ export const RANGER_CORE_LONGBOW_SKILL_MECHANICS: Readonly<Record<number, SkillD
         type: 'strike',
         projectile: true,
         ticks: [360, 520, 680, 840, 1000, 1160, 1320, 1480, 1640, 1800].map((atMs) => ({ atMs, coefficient: 0.6 })),
-        comboFinishers: [
-          {
-            ownerId: 'ranger',
-            finisherType: COMBO_FINISHER.PROJECTILE,
-            chance: 0.2
-          }
-        ]
+        comboFinishers: [{ ownerId: 'ranger', finisherType: COMBO_FINISHER.PROJECTILE, chance: 0.2 }]
       },
       {
         type: 'condition',
@@ -83,12 +71,7 @@ export const RANGER_CORE_LONGBOW_SKILL_MECHANICS: Readonly<Record<number, SkillD
         projectile: true,
         coefficient: 0.4,
         hits: 1,
-        comboFinishers: [
-          {
-            ownerId: 'ranger',
-            finisherType: COMBO_FINISHER.PROJECTILE
-          }
-        ]
+        comboFinishers: [{ ownerId: 'ranger', finisherType: COMBO_FINISHER.PROJECTILE }]
       },
       { type: 'buff', kind: STATUS.STEALTH, duration: 3, stacks: 1 }
     ]
@@ -107,17 +90,9 @@ export const RANGER_CORE_LONGBOW_SKILL_MECHANICS: Readonly<Record<number, SkillD
         projectile: true,
         coefficient: 0.8,
         hits: 1,
-        comboFinishers: [
-          {
-            ownerId: 'ranger',
-            finisherType: COMBO_FINISHER.PROJECTILE
-          }
-        ]
+        comboFinishers: [{ ownerId: 'ranger', finisherType: COMBO_FINISHER.PROJECTILE }]
       },
-      {
-        type: 'control',
-        controlKind: CONTROL.KNOCKBACK
-      }
+      { type: 'control', controlKind: CONTROL.KNOCKBACK }
     ]
   },
   [ID.BARRAGE]: {

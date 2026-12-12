@@ -28,33 +28,13 @@
   "food": "Cilantro Lime Sous-Vide Steak",
   "utility": "Superior Sharpening Stone",
   "jadeBotCore": true,
-  "infusions": [
-    {
-      "stat": "Power",
-      "count": 18
-    }
-  ],
+  "infusions": [{ "stat": "Power", "count": 18 }],
   "specializations": [
-    {
-      "name": "Strength",
-      "traits": "3-3-1"
-    },
-    {
-      "name": "Arms",
-      "traits": "2-3-3"
-    },
-    {
-      "name": "Berserker",
-      "traits": "1-1-1"
-    }
+    { "name": "Strength", "traits": "3-3-1" },
+    { "name": "Arms", "traits": "2-3-3" },
+    { "name": "Berserker", "traits": "1-1-1" }
   ],
-  "selectedSkillIds": {
-    "Heal": 30189,
-    "Utility1": 30258,
-    "Utility2": 14404,
-    "Utility3": 14410,
-    "Elite": 14355
-  },
+  "selectedSkillIds": { "Heal": 30189, "Utility1": 30258, "Utility2": 14404, "Utility3": 14410, "Elite": 14355 },
   "assumptions": {
     "simulationMode": "deterministic",
     "might": 25,

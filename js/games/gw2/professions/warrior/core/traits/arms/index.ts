@@ -259,10 +259,7 @@ export const furiousBurst = defineTrait({
 /** Owns this trait's tuning and selected contributions. */
 export const deepStrikes = defineTrait({
   id: TRAIT.DEEP_STRIKES,
-  balance: {
-    criticalChance: 0.05,
-    attributeBonuses: { conditionDamage: 180 }
-  },
+  balance: { criticalChance: 0.05, attributeBonuses: { conditionDamage: 180 } },
   attributes(context) {
     return {
       attributeEffects: [
@@ -291,9 +288,7 @@ export const deepStrikes = defineTrait({
 /** Owns this trait's tuning and selected contributions. */
 export const unsuspectingFoe = defineTrait({
   id: TRAIT.UNSUSPECTING_FOE,
-  balance: {
-    criticalChance: 0.25
-  },
+  balance: { criticalChance: 0.25 },
   modifierRules: [
     {
       order: 5,
@@ -330,10 +325,7 @@ export const woundingPrecision = defineTrait({
 /** Owns this trait's tuning and selected contributions. */
 export const blademaster = defineTrait({
   id: TRAIT.BLADEMASTER,
-  balance: {
-    rechargeMultiplier: 0.8,
-    attributeBonuses: { expertise: 120, conditionDamage: 120 }
-  },
+  balance: { rechargeMultiplier: 0.8, attributeBonuses: { expertise: 120, conditionDamage: 120 } },
   // Declare both the permanent Expertise and weapon-dependent Condition Damage together.
   attributes(context) {
     const profile = requireBalanceProfile(context.balanceContext.catalog, TRAIT.BLADEMASTER);

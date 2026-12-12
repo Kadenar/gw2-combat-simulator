@@ -51,11 +51,7 @@ export function createMesmerBuildDefaults(): MesmerCanonicalBuild {
       Utility3: SKILL.RAIN_OF_SWORDS,
       Elite: SKILL.THOUSAND_CUTS
     },
-    ...createCommonBuildDefaults({
-      assumptions: {
-        targetSkillActivationsPerSecond: 0
-      }
-    }),
+    ...createCommonBuildDefaults({ assumptions: { targetSkillActivationsPerSecond: 0 } }),
     initialResource: 5
   };
 }
@@ -66,13 +62,7 @@ const mesmerBuildCodec = createProfessionBuildCodec<MesmerCanonicalBuild>({
   catalog: mesmerCatalog,
   createDefaults: createMesmerBuildDefaults,
   // Clone, blade, and note resources share one persisted numeric range.
-  extraFields: {
-    initialResource: {
-      type: 'number',
-      minimum: 0,
-      maximum: 5
-    }
-  }
+  extraFields: { initialResource: { type: 'number', minimum: 0, maximum: 5 } }
 });
 
 export const migrateMesmerBuild = mesmerBuildCodec.migrateBuild;

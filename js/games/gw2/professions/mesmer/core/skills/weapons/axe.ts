@@ -33,12 +33,7 @@ export const MESMER_WEAPONS_AXE_SKILL_MECHANICS: Readonly<Record<number, SkillDe
         actorType: ACTOR.PLAYER,
         weapon: WEAPON.AXE.toLowerCase()
       },
-      {
-        type: 'condition',
-        condition: CONDITION.BLEEDING,
-        duration: 2,
-        stacks: 1
-      }
+      { type: 'condition', condition: CONDITION.BLEEDING, duration: 2, stacks: 1 }
     ]
   },
   [ID.ETHEREAL_CHOP]: {
@@ -60,12 +55,7 @@ export const MESMER_WEAPONS_AXE_SKILL_MECHANICS: Readonly<Record<number, SkillDe
         actorType: ACTOR.PLAYER,
         weapon: WEAPON.AXE.toLowerCase()
       },
-      {
-        type: 'condition',
-        condition: CONDITION.TORMENT,
-        duration: 2,
-        stacks: 1
-      }
+      { type: 'condition', condition: CONDITION.TORMENT, duration: 2, stacks: 1 }
     ]
   },
   [ID.MIRROR_STRIKES]: {
@@ -88,18 +78,8 @@ export const MESMER_WEAPONS_AXE_SKILL_MECHANICS: Readonly<Record<number, SkillDe
         actorType: ACTOR.PLAYER,
         weapon: WEAPON.AXE.toLowerCase()
       },
-      {
-        type: 'condition',
-        condition: CONDITION.BLEEDING,
-        duration: 6,
-        stacks: 1
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.TORMENT,
-        duration: 6,
-        stacks: 1
-      }
+      { type: 'condition', condition: CONDITION.BLEEDING, duration: 6, stacks: 1 },
+      { type: 'condition', condition: CONDITION.TORMENT, duration: 6, stacks: 1 }
     ]
   },
   // Shared Axe skills apply outside Mirage; Mirage owns its replacement declarations.
@@ -113,19 +93,10 @@ export const MESMER_WEAPONS_AXE_SKILL_MECHANICS: Readonly<Record<number, SkillDe
     cooldown: 6,
     ammo: 2,
 
-    resource: {
-      mode: 'add',
-      count: 1
-    },
+    resource: { mode: 'add', count: 1 },
     // The shared replacement keeps the same measured Axe cast timing as Mirage.
     castTimeMs: 920,
-    comboFinishers: [
-      {
-        ownerId: 'mesmer',
-        finisherType: COMBO_FINISHER.WHIRL,
-        applications: 2
-      }
-    ],
+    comboFinishers: [{ ownerId: 'mesmer', finisherType: COMBO_FINISHER.WHIRL, applications: 2 }],
     effects: [
       {
         type: 'strike',
@@ -136,18 +107,8 @@ export const MESMER_WEAPONS_AXE_SKILL_MECHANICS: Readonly<Record<number, SkillDe
         actorType: ACTOR.PLAYER,
         weapon: WEAPON.AXE.toLowerCase()
       },
-      {
-        type: 'condition',
-        condition: CONDITION.TORMENT,
-        duration: 4,
-        stacks: 3
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.CRIPPLED,
-        duration: 1,
-        stacks: 3
-      }
+      { type: 'condition', condition: CONDITION.TORMENT, duration: 4, stacks: 3 },
+      { type: 'condition', condition: CONDITION.CRIPPLED, duration: 1, stacks: 3 }
     ]
   },
   [ID.AXES_OF_SYMMETRY_NON_MIRAGE]: {
@@ -161,12 +122,7 @@ export const MESMER_WEAPONS_AXE_SKILL_MECHANICS: Readonly<Record<number, SkillDe
     shadowstepSkill: true,
     peithaImpactDelayMs: 520,
     castTimeMs: 1000,
-    comboFinishers: [
-      {
-        ownerId: 'mesmer',
-        finisherType: COMBO_FINISHER.LEAP
-      }
-    ],
+    comboFinishers: [{ ownerId: 'mesmer', finisherType: COMBO_FINISHER.LEAP }],
     effects: [
       {
         type: 'strike',
@@ -176,18 +132,8 @@ export const MESMER_WEAPONS_AXE_SKILL_MECHANICS: Readonly<Record<number, SkillDe
         actorType: ACTOR.PLAYER,
         weapon: WEAPON.AXE.toLowerCase()
       },
-      {
-        type: 'condition',
-        condition: CONDITION.CONFUSION,
-        duration: 6,
-        stacks: 5
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.CONFUSION,
-        duration: 6,
-        stacks: 1
-      }
+      { type: 'condition', condition: CONDITION.CONFUSION, duration: 6, stacks: 5 },
+      { type: 'condition', condition: CONDITION.CONFUSION, duration: 6, stacks: 1 }
     ],
     sideEffects: [{ on: 'castCommit', do: { type: 'mesmer.axes-confusion' } }]
   }
@@ -217,21 +163,10 @@ export function scheduleAxesClones(state: MesmerRuntime, cast: RuntimeCast<Mesme
           blade: false
         },
         impactAt,
-        {
-          coefficient: 1.75,
-          hits: 1,
-          weaponStrength: axeCloneAttack.weaponStrength
-        },
-        {
-          ...attribution,
-          name: `${skill.name} - Clone`
-        }
+        { coefficient: 1.75, hits: 1, weaponStrength: axeCloneAttack.weaponStrength },
+        { ...attribution, name: `${skill.name} - Clone` }
       ).forEach((packet) => {
-        state.effects.emit({
-          ...delivery,
-          kind: 'packet',
-          event: packet
-        });
+        state.effects.emit({ ...delivery, kind: 'packet', event: packet });
       });
       buildMesmerConditions(
         state,
@@ -242,11 +177,7 @@ export function scheduleAxesClones(state: MesmerRuntime, cast: RuntimeCast<Mesme
         `${skill.name} - Clone`,
         { ...attribution, skillId: skill.id }
       ).forEach((packet) => {
-        state.effects.emit({
-          ...delivery,
-          kind: 'packet',
-          event: packet
-        });
+        state.effects.emit({ ...delivery, kind: 'packet', event: packet });
       });
     }
   }
@@ -273,15 +204,9 @@ export function completeAxesConfusion(state: MesmerRuntime, cast: RuntimeCast<Me
         { type: 'condition', condition: CONDITION.CONFUSION, duration: 6, stacks: clones.length },
         'Player',
         skill.name,
-        {
-          skillId: skill.id
-        }
+        { skillId: skill.id }
       ).forEach((packet) => {
-        state.effects.emit({
-          ...delivery,
-          kind: 'packet',
-          event: packet
-        });
+        state.effects.emit({ ...delivery, kind: 'packet', event: packet });
       });
     }
   }

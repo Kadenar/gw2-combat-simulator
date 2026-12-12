@@ -32,14 +32,7 @@ export const RANGER_PET_SKILL_TIMINGS: Readonly<Record<string, PetSkillTimingDef
     quicknessRecoveryMs: 1440,
     unbuffedImpactMs: {},
     overridesSkillCastTime: true,
-    petOverrides: {
-      'Jungle Spider': {
-        recoveryMs: 2080
-      },
-      'Black Widow Spider': {
-        recoveryMs: 2080
-      }
-    }
+    petOverrides: { 'Jungle Spider': { recoveryMs: 2080 }, 'Black Widow Spider': { recoveryMs: 2080 } }
   },
   [ID.FELINE_SLASH]: {
     castTimeMs: 1200,
@@ -55,18 +48,10 @@ export const RANGER_PET_SKILL_TIMINGS: Readonly<Record<string, PetSkillTimingDef
     quicknessRecoveryMs: 960,
     unbuffedImpactMs: { 360: 520, 560: 760 },
     petOverrides: {
-      'Jungle Stalker': {
-        recoveryMs: 1240
-      },
-      Lynx: {
-        recoveryMs: 1320
-      },
-      'Snow Leopard': {
-        quicknessRecoveryMs: 1000
-      },
-      Jaguar: {
-        recoveryMs: 1320
-      }
+      'Jungle Stalker': { recoveryMs: 1240 },
+      Lynx: { recoveryMs: 1320 },
+      'Snow Leopard': { quicknessRecoveryMs: 1000 },
+      Jaguar: { recoveryMs: 1320 }
     }
   },
   [ID.MOA_PECK]: {
@@ -93,18 +78,10 @@ export const RANGER_PET_SKILL_TIMINGS: Readonly<Record<string, PetSkillTimingDef
     unbuffedImpactMs: {},
     overridesSkillCastTime: true,
     petOverrides: {
-      'Alpine Wolf': {
-        quicknessRecoveryMs: 1000
-      },
-      'Fern Hound': {
-        recoveryMs: 1440
-      },
-      Hyena: {
-        recoveryMs: 1440
-      },
-      Wolf: {
-        quicknessRecoveryMs: 1000
-      }
+      'Alpine Wolf': { quicknessRecoveryMs: 1000 },
+      'Fern Hound': { recoveryMs: 1440 },
+      Hyena: { recoveryMs: 1440 },
+      Wolf: { quicknessRecoveryMs: 1000 }
     }
   },
   [ID.CANINE_BRUTAL_CHARGE]: {
@@ -114,17 +91,7 @@ export const RANGER_PET_SKILL_TIMINGS: Readonly<Record<string, PetSkillTimingDef
     quicknessRecoveryMs: 1560,
     unbuffedImpactMs: {},
     overridesSkillCastTime: true,
-    petOverrides: {
-      'Fern Hound': {
-        recoveryMs: 2200
-      },
-      Hyena: {
-        recoveryMs: 2240
-      },
-      Wolf: {
-        recoveryMs: 2240
-      }
-    }
+    petOverrides: { 'Fern Hound': { recoveryMs: 2200 }, Hyena: { recoveryMs: 2240 }, Wolf: { recoveryMs: 2240 } }
   },
   [ID.URSINE_SLASH]: {
     castTimeMs: 1920,
@@ -150,15 +117,9 @@ export const RANGER_PET_SKILL_TIMINGS: Readonly<Record<string, PetSkillTimingDef
     unbuffedImpactMs: {},
     overridesSkillCastTime: true,
     petOverrides: {
-      'Marsh Drake': {
-        quicknessRecoveryMs: 1320
-      },
-      'Ice Drake': {
-        quicknessRecoveryMs: 1320
-      },
-      'River Drake': {
-        recoveryMs: 1320
-      }
+      'Marsh Drake': { quicknessRecoveryMs: 1320 },
+      'Ice Drake': { quicknessRecoveryMs: 1320 },
+      'River Drake': { recoveryMs: 1320 }
     }
   },
   [ID.TWIN_DARTS]: {
@@ -170,12 +131,8 @@ export const RANGER_PET_SKILL_TIMINGS: Readonly<Record<string, PetSkillTimingDef
     petNames: ['Whiptail Devourer', 'Lashtail Devourer'],
     overridesSkillCastTime: true,
     petOverrides: {
-      'Whiptail Devourer': {
-        quicknessCastTimeMs: 1200
-      },
-      'Lashtail Devourer': {
-        quicknessCastTimeMs: 1200
-      }
+      'Whiptail Devourer': { quicknessCastTimeMs: 1200 },
+      'Lashtail Devourer': { quicknessCastTimeMs: 1200 }
     }
   },
   [ID.BIRD_SLASH]: {
@@ -187,21 +144,11 @@ export const RANGER_PET_SKILL_TIMINGS: Readonly<Record<string, PetSkillTimingDef
     unbuffedImpactMs: { 280: 400, 360: 480 },
     petOverrides: {
       // Hawk cycles average about 1840 ms, including the AI decision gap.
-      Hawk: {
-        quicknessRecoveryMs: 1840
-      },
-      Raven: {
-        quicknessRecoveryMs: 1840
-      },
-      Owl: {
-        quicknessRecoveryMs: 1840
-      },
-      Eagle: {
-        quicknessRecoveryMs: 1840
-      },
-      'White Raven': {
-        quicknessRecoveryMs: 1840
-      }
+      Hawk: { quicknessRecoveryMs: 1840 },
+      Raven: { quicknessRecoveryMs: 1840 },
+      Owl: { quicknessRecoveryMs: 1840 },
+      Eagle: { quicknessRecoveryMs: 1840 },
+      'White Raven': { quicknessRecoveryMs: 1840 }
     }
   },
   [ID.FELINE_BITE]: {
@@ -211,30 +158,13 @@ export const RANGER_PET_SKILL_TIMINGS: Readonly<Record<string, PetSkillTimingDef
     quicknessRecoveryMs: 840,
     unbuffedImpactMs: { 400: 560 },
     petOverrides: {
-      'Jungle Stalker': {
-        recoveryMs: 1160,
-        quicknessRecoveryMs: 880
-      },
-      Lynx: {
-        recoveryMs: 1160,
-        quicknessRecoveryMs: 880
-      },
-      'Snow Leopard': {
-        recoveryMs: 1160
-      },
-      Jaguar: {
-        recoveryMs: 1120
-      },
-      Cheetah: {
-        recoveryMs: 1160
-      },
-      'Sand Lion': {
-        recoveryMs: 1160
-      },
-      'White Tiger': {
-        recoveryMs: 1160,
-        quicknessRecoveryMs: 880
-      }
+      'Jungle Stalker': { recoveryMs: 1160, quicknessRecoveryMs: 880 },
+      Lynx: { recoveryMs: 1160, quicknessRecoveryMs: 880 },
+      'Snow Leopard': { recoveryMs: 1160 },
+      Jaguar: { recoveryMs: 1120 },
+      Cheetah: { recoveryMs: 1160 },
+      'Sand Lion': { recoveryMs: 1160 },
+      'White Tiger': { recoveryMs: 1160, quicknessRecoveryMs: 880 }
     }
   },
   [ID.MOA_FRENZIED_ATTACK]: {
@@ -244,11 +174,7 @@ export const RANGER_PET_SKILL_TIMINGS: Readonly<Record<string, PetSkillTimingDef
     quicknessRecoveryMs: 1120,
     unbuffedImpactMs: {},
     overridesSkillCastTime: true,
-    petOverrides: {
-      'Red Moa': {
-        quicknessRecoveryMs: 1160
-      }
-    }
+    petOverrides: { 'Red Moa': { quicknessRecoveryMs: 1160 } }
   },
   [ID.BIRD_SWOOP]: {
     castTimeMs: 2280,
@@ -257,22 +183,10 @@ export const RANGER_PET_SKILL_TIMINGS: Readonly<Record<string, PetSkillTimingDef
     quicknessRecoveryMs: 1600,
     unbuffedImpactMs: { 520: 760 },
     petOverrides: {
-      Raven: {
-        quicknessCastTimeMs: 1600,
-        quicknessRecoveryMs: 1720
-      },
-      Owl: {
-        quicknessCastTimeMs: 1600,
-        quicknessRecoveryMs: 1680
-      },
-      Eagle: {
-        quicknessCastTimeMs: 1600,
-        quicknessRecoveryMs: 1680
-      },
-      'White Raven': {
-        quicknessCastTimeMs: 1600,
-        quicknessRecoveryMs: 1720
-      }
+      Raven: { quicknessCastTimeMs: 1600, quicknessRecoveryMs: 1720 },
+      Owl: { quicknessCastTimeMs: 1600, quicknessRecoveryMs: 1680 },
+      Eagle: { quicknessCastTimeMs: 1600, quicknessRecoveryMs: 1680 },
+      'White Raven': { quicknessCastTimeMs: 1600, quicknessRecoveryMs: 1720 }
     }
   },
   [ID.QUICKENING_SCREECH_PET]: {
@@ -282,24 +196,10 @@ export const RANGER_PET_SKILL_TIMINGS: Readonly<Record<string, PetSkillTimingDef
     quicknessRecoveryMs: 1600,
     unbuffedImpactMs: { 520: 760 },
     petOverrides: {
-      Raven: {
-        quicknessCastTimeMs: 1560,
-        recoveryMs: 2400,
-        quicknessRecoveryMs: 1640
-      },
-      Owl: {
-        quicknessCastTimeMs: 1560,
-        quicknessRecoveryMs: 1640
-      },
-      Eagle: {
-        quicknessCastTimeMs: 1560,
-        quicknessRecoveryMs: 1640
-      },
-      'White Raven': {
-        quicknessCastTimeMs: 1560,
-        recoveryMs: 2400,
-        quicknessRecoveryMs: 1640
-      }
+      Raven: { quicknessCastTimeMs: 1560, recoveryMs: 2400, quicknessRecoveryMs: 1640 },
+      Owl: { quicknessCastTimeMs: 1560, quicknessRecoveryMs: 1640 },
+      Eagle: { quicknessCastTimeMs: 1560, quicknessRecoveryMs: 1640 },
+      'White Raven': { quicknessCastTimeMs: 1560, recoveryMs: 2400, quicknessRecoveryMs: 1640 }
     }
   },
   [ID.SPIT]: {
@@ -310,18 +210,10 @@ export const RANGER_PET_SKILL_TIMINGS: Readonly<Record<string, PetSkillTimingDef
     unbuffedImpactMs: {},
     overridesSkillCastTime: true,
     petOverrides: {
-      'Forest Spider': {
-        quicknessCastTimeMs: 1360
-      },
-      'Jungle Spider': {
-        quicknessCastTimeMs: 1360
-      },
-      'Cave Spider': {
-        quicknessCastTimeMs: 1360
-      },
-      'Black Widow Spider': {
-        quicknessCastTimeMs: 1360
-      }
+      'Forest Spider': { quicknessCastTimeMs: 1360 },
+      'Jungle Spider': { quicknessCastTimeMs: 1360 },
+      'Cave Spider': { quicknessCastTimeMs: 1360 },
+      'Black Widow Spider': { quicknessCastTimeMs: 1360 }
     }
   },
   [ID.SPIDER_POISON_GAS]: {
@@ -332,14 +224,8 @@ export const RANGER_PET_SKILL_TIMINGS: Readonly<Record<string, PetSkillTimingDef
     unbuffedImpactMs: {},
     overridesSkillCastTime: true,
     petOverrides: {
-      'Jungle Spider': {
-        recoveryMs: 3080,
-        quicknessRecoveryMs: 2160
-      },
-      'Black Widow Spider': {
-        recoveryMs: 3080,
-        quicknessRecoveryMs: 2160
-      }
+      'Jungle Spider': { recoveryMs: 3080, quicknessRecoveryMs: 2160 },
+      'Black Widow Spider': { recoveryMs: 3080, quicknessRecoveryMs: 2160 }
     }
   },
   [ID.PORCINE_MAUL]: {
@@ -348,11 +234,7 @@ export const RANGER_PET_SKILL_TIMINGS: Readonly<Record<string, PetSkillTimingDef
     recoveryMs: 1280,
     quicknessRecoveryMs: 1280,
     unbuffedImpactMs: { '600': 600 },
-    petOverrides: {
-      Siamoth: {
-        recoveryMs: 1320
-      }
-    }
+    petOverrides: { Siamoth: { recoveryMs: 1320 } }
   },
   [ID.PORCINE_JAB]: {
     castTimeMs: 1400,
@@ -367,15 +249,7 @@ export const RANGER_PET_SKILL_TIMINGS: Readonly<Record<string, PetSkillTimingDef
     recoveryMs: 1920,
     quicknessRecoveryMs: 1920,
     unbuffedImpactMs: { '1080': 1080 },
-    petOverrides: {
-      Warthog: {
-        recoveryMs: 1960,
-        quicknessRecoveryMs: 1960
-      },
-      Pig: {
-        recoveryMs: 1960
-      }
-    }
+    petOverrides: { Warthog: { recoveryMs: 1960, quicknessRecoveryMs: 1960 }, Pig: { recoveryMs: 1960 } }
   },
   [ID.FORAGE_ROCK]: {
     castTimeMs: 1200,
@@ -406,12 +280,7 @@ export const RANGER_PET_SKILL_TIMINGS: Readonly<Record<string, PetSkillTimingDef
     quicknessRecoveryMs: 3760,
     unbuffedImpactMs: {},
     overridesSkillCastTime: true,
-    petOverrides: {
-      'Fire Wyvern': {
-        recoveryMs: 5480,
-        quicknessRecoveryMs: 3680
-      }
-    }
+    petOverrides: { 'Fire Wyvern': { recoveryMs: 5480, quicknessRecoveryMs: 3680 } }
   },
   [ID.SMOKESCALE_TAKEDOWN]: {
     castTimeMs: 1240,
@@ -453,11 +322,7 @@ export const RANGER_PET_SKILL_TIMINGS: Readonly<Record<string, PetSkillTimingDef
     quicknessRecoveryMs: 960,
     unbuffedImpactMs: {},
     overridesSkillCastTime: true,
-    petOverrides: {
-      'Fire Wyvern': {
-        quicknessRecoveryMs: 920
-      }
-    }
+    petOverrides: { 'Fire Wyvern': { quicknessRecoveryMs: 920 } }
   },
   [ID.BRISTLEBACK_SPIKE_SHOOT]: {
     castTimeMs: 1360,

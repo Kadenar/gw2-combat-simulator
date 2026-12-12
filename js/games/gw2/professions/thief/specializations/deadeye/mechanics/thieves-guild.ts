@@ -7,10 +7,5 @@ export const DEADEYE_THIEVES_GUILD_ACTOR: ThiefSummonDefinition = Object.freeze(
   variant: 'Deadeye',
   weapon: 'Rifle',
   weaponStrengthProfileId: 'weapon.rifle',
-  attacks: [
-    {
-      skillId: 'thief.guild.deadeye.basic',
-      initialDelay: 1
-    }
-  ]
+  attacks: [{ skillId: 'thief.guild.deadeye.basic', initialDelay: 1 }]
 });

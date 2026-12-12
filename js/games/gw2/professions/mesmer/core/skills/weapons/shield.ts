@@ -14,15 +14,9 @@ export const MESMER_WEAPONS_SHIELD_SKILL_MECHANICS: Readonly<Record<number, Skil
 
     cooldown: 30,
     // The summon owns its attack and conversion timeline independently of the player cast.
-    phantasmTiming: {
-      damageAtMs: 1440,
-      spawnAtMs: 2160
-    },
+    phantasmTiming: { damageAtMs: 1440, spawnAtMs: 2160 },
     phantasm: true,
-    resource: {
-      mode: 'phantasm',
-      count: 1
-    },
+    resource: { mode: 'phantasm', count: 1 },
     castTimeMs: 1640,
     effects: [
       {

@@ -55,10 +55,7 @@ export const earthsEmbrace = defineTrait({
 
 export const serratedStones = defineTrait({
   id: TRAIT.SERRATED_STONES,
-  balance: {
-    damageMultiplier: 1.05,
-    durationMultiplier: 20
-  },
+  balance: { damageMultiplier: 1.05, durationMultiplier: 20 },
   attributes: ({ balanceContext }) => ({
     traitDurations: {
       'Bleeding Duration': balanceNumber(balanceContext.catalog, TRAIT.SERRATED_STONES, 'durationMultiplier')
@@ -79,9 +76,7 @@ export const serratedStones = defineTrait({
 
 export const elementalShielding = defineTrait({
   id: TRAIT.ELEMENTAL_SHIELDING,
-  balance: {
-    effects: [{ type: 'boon', name: BOON.PROTECTION, boon: BOON.PROTECTION, stacks: 1, duration: 3 }]
-  },
+  balance: { effects: [{ type: 'boon', name: BOON.PROTECTION, boon: BOON.PROTECTION, stacks: 1, duration: 3 }] },
   triggers: [
     onTriggerPoint(auraAccepted, {
       run: (runtime: ElementalistRuntime, { cause }: ElementalistReaction) =>
@@ -92,9 +87,7 @@ export const elementalShielding = defineTrait({
 
 export const earthenBlast = defineTrait({
   id: TRAIT.EARTHEN_BLAST,
-  balance: {
-    effects: [{ name: 'Earthen Blast', type: 'strike', coefficient: 0.36, hits: 1, canCrit: false }]
-  },
+  balance: { effects: [{ name: 'Earthen Blast', type: 'strike', coefficient: 0.36, hits: 1, canCrit: false }] },
   // Alternate mechanic boundaries share one entry handler; only one boundary fires for each entry.
   triggers: [attunementChanged, attunementInvoked, attunementReentered].map((on) =>
     onTriggerPoint(on, {
@@ -300,10 +293,7 @@ function applyResolverElementalShielding(context: MechanicCombatContext, event: 
       triggeredBy: resolverSourceSkill(event),
       priority: Number(event.priority || 0)
     },
-    transform: (packet) => ({
-      ...packet,
-      name: requireBalanceProfile(context.helpers, TRAIT.ELEMENTAL_SHIELDING).name
-    })
+    transform: (packet) => ({ ...packet, name: requireBalanceProfile(context.helpers, TRAIT.ELEMENTAL_SHIELDING).name })
   });
 }
 

@@ -32,16 +32,7 @@ import type {
 export const reapersMight = defineTrait({
   id: TRAIT.REAPERS_MIGHT,
   balance: {
-    effects: [
-      {
-        name: BOON.MIGHT,
-        type: 'boon',
-        boon: BOON.MIGHT,
-        stacks: 1,
-        duration: 15,
-        actorType: ACTOR.PLAYER
-      }
-    ]
+    effects: [{ name: BOON.MIGHT, type: 'boon', boon: BOON.MIGHT, stacks: 1, duration: 15, actorType: ACTOR.PLAYER }]
   },
   triggers: [
     onTriggerPoint(necromancerStrike, {
@@ -59,16 +50,7 @@ export const siphonedPower = defineTrait({
   balance: {
     threshold: 0.5,
     cooldown: 1,
-    effects: [
-      {
-        name: BOON.MIGHT,
-        type: 'boon',
-        boon: BOON.MIGHT,
-        stacks: 3,
-        duration: 8,
-        actorType: ACTOR.PLAYER
-      }
-    ]
+    effects: [{ name: BOON.MIGHT, type: 'boon', boon: BOON.MIGHT, stacks: 3, duration: 8, actorType: ACTOR.PLAYER }]
   },
   triggers: [
     onTriggerPoint(necromancerStrike, {
@@ -104,14 +86,7 @@ export const awakenThePain = defineTrait({
   balance: {
     attributePerStack: 10,
     effects: [
-      {
-        name: BOON.MIGHT,
-        type: 'boon',
-        boon: BOON.MIGHT,
-        stacks: 5,
-        duration: 5,
-        packetLabel: 'on shroud entry'
-      }
+      { name: BOON.MIGHT, type: 'boon', boon: BOON.MIGHT, stacks: 5, duration: 5, packetLabel: 'on shroud entry' }
     ]
   },
   // The trait portion of Might follows the queried actor, with build assumptions before runtime exists.
@@ -236,16 +211,7 @@ export const maliciousSwarm = defineTrait({
 export const spitefulSpirit = defineTrait({
   id: TRAIT.SPITEFUL_SPIRIT,
   balance: {
-    effects: [
-      {
-        name: 'Strike',
-        type: 'strike',
-        coefficient: 1,
-        hits: 1,
-        canCrit: false,
-        actorType: ACTOR.EFFECT
-      }
-    ]
+    effects: [{ name: 'Strike', type: 'strike', coefficient: 1, hits: 1, canCrit: false, actorType: ACTOR.EFFECT }]
   },
   triggers: [
     onTriggerPoint(shroudEntered, {
@@ -259,10 +225,7 @@ export const spitefulSpirit = defineTrait({
 export const dread = defineTrait({
   id: TRAIT.DREAD,
   // Trait balance is the single tuning source for modifiers and presentation.
-  balance: {
-    duration: 3,
-    damageIncrease: 0.2
-  },
+  balance: { duration: 3, damageIncrease: 0.2 },
   modifierRules: [
     {
       order: -16,

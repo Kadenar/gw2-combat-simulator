@@ -19,14 +19,7 @@ export const RANGER_CORE_DRAKE_PET_SKILL_MECHANICS: Readonly<Record<number, Skil
     cooldown: 0,
     castTimeMs: RANGER_PET_SKILL_TIMINGS[ID.DRAKE_BITE]!.castTimeMs,
     quicknessCastTimeMs: RANGER_PET_SKILL_TIMINGS[ID.DRAKE_BITE]!.quicknessCastTimeMs,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 0.3425,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 0.3425, source: 'ranger-pet', actorType: ACTOR.SUMMON }]
   }),
   // Natural Tail Swipe uses wiki PvE effects; the selected pet profile supplies its measured action cadence.
   [ID.DRAKE_TAIL_SWIPE]: definePetSkill({
@@ -44,13 +37,7 @@ export const RANGER_CORE_DRAKE_PET_SKILL_MECHANICS: Readonly<Record<number, Skil
         coefficient: 0.9,
         source: 'ranger-pet',
         actorType: ACTOR.SUMMON,
-        comboFinishers: [
-          {
-            ownerId: 'ranger',
-            ownerActorType: ACTOR.SUMMON,
-            finisherType: COMBO_FINISHER.BLAST
-          }
-        ]
+        comboFinishers: [{ ownerId: 'ranger', ownerActorType: ACTOR.SUMMON, finisherType: COMBO_FINISHER.BLAST }]
       },
       {
         type: 'condition',
@@ -71,14 +58,7 @@ export const RANGER_CORE_DRAKE_PET_SKILL_MECHANICS: Readonly<Record<number, Skil
     cooldown: 20,
     quicknessCastTimeMs: 1000,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1.25,
-        hits: 5,
-        atMs: 0,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      },
+      { type: 'strike', coefficient: 1.25, hits: 5, atMs: 0, source: 'ranger-pet', actorType: ACTOR.SUMMON },
       {
         type: 'condition',
         condition: CONDITION.BURNING,
@@ -98,14 +78,7 @@ export const RANGER_CORE_DRAKE_PET_SKILL_MECHANICS: Readonly<Record<number, Skil
     cooldown: 20,
     quicknessCastTimeMs: 1000,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1.25,
-        hits: 5,
-        atMs: 0,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      },
+      { type: 'strike', coefficient: 1.25, hits: 5, atMs: 0, source: 'ranger-pet', actorType: ACTOR.SUMMON },
       {
         type: 'condition',
         condition: CONDITION.POISONED,
@@ -125,14 +98,7 @@ export const RANGER_CORE_DRAKE_PET_SKILL_MECHANICS: Readonly<Record<number, Skil
     cooldown: 25,
     quicknessCastTimeMs: 1000,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1.25,
-        hits: 5,
-        atMs: 0,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      },
+      { type: 'strike', coefficient: 1.25, hits: 5, atMs: 0, source: 'ranger-pet', actorType: ACTOR.SUMMON },
       {
         type: 'condition',
         condition: CONDITION.CHILLED,
@@ -151,16 +117,7 @@ export const RANGER_CORE_DRAKE_PET_SKILL_MECHANICS: Readonly<Record<number, Skil
 
     cooldown: 20,
     quicknessCastTimeMs: 1000,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 1.65,
-        hits: 5,
-        atMs: 0,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 1.65, hits: 5, atMs: 0, source: 'ranger-pet', actorType: ACTOR.SUMMON }]
   }),
   [ID.SONIC_SHRIEK]: definePetSkill({
     name: 'Sonic Shriek',
@@ -171,14 +128,7 @@ export const RANGER_CORE_DRAKE_PET_SKILL_MECHANICS: Readonly<Record<number, Skil
     cooldown: 20,
     quicknessCastTimeMs: 1000,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1.25,
-        hits: 5,
-        atMs: 0,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      },
+      { type: 'strike', coefficient: 1.25, hits: 5, atMs: 0, source: 'ranger-pet', actorType: ACTOR.SUMMON },
       {
         type: 'condition',
         condition: CONDITION.CONFUSION,

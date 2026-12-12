@@ -49,10 +49,7 @@ export const necromancerCoreModule = defineNativeModule({
 
     autoattackChains: NECROMANCER_CORE_AUTOATTACK_CHAINS
   }),
-  state: {
-    create: createNecromancerCoreState,
-    project: projectNecromancerPlanningState
-  },
+  state: { create: createNecromancerCoreState, project: projectNecromancerPlanningState },
   traitDefinitions: necromancerCoreTraits,
   attributes: necromancerPassiveAttributes,
   hooks: necromancerCoreHooks,

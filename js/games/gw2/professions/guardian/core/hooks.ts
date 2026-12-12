@@ -127,8 +127,6 @@ export const guardianCoreHooks = composeRuntimeHooks<GuardianRuntimeState, Guard
         reactToSymbolOfIgnition(runtime, event);
       }
     },
-    tasks: {
-      [GUARDIAN_SPEAR_EXPIRY]: expireSpearIllumination
-    }
+    tasks: { [GUARDIAN_SPEAR_EXPIRY]: expireSpearIllumination }
   }
 ]);

@@ -82,10 +82,7 @@ test('Ritualist attacks honor authored Power overrides without reclassifying the
   const autoId = 'necromancer.ritualist.anguish.autoattack';
   const autoEffect = catalog.skillsById.get(autoId).effects.find((effect) => effect.type === 'strike');
   const commands = requireSkillAction(catalog.skillsById.get(ID.SUMMON_SPIRITS), 'commands').effects;
-  const override = (effect, power) => ({
-    ...effect,
-    metadata: { ...effect.metadata, ritualistPowerOverride: power }
-  });
+  const override = (effect, power) => ({ ...effect, metadata: { ...effect.metadata, ritualistPowerOverride: power } });
   const baseline = run(rotation, { config });
   const patched = run(rotation, {
     config,
@@ -341,10 +338,7 @@ test('Splinter triggers Nightmare in one direction and rejected effects spend no
 // Allied Splinter retains its trigger attribution while consuming the caster's separate Nightmare grant.
 test('ally-triggered Splinter consumes caster Nightmare charges without reusing allied charges', () => {
   const config = { ...base, allies: { count: 1, strikesPerSecond: 1 } };
-  const result = run([cast(ID.NIGHTMARE_WEAPON), cast(ID.SPLINTER_WEAPON), wait(1200)], {
-    config,
-    combatStartTime: 0
-  });
+  const result = run([cast(ID.NIGHTMARE_WEAPON), cast(ID.SPLINTER_WEAPON), wait(1200)], { config, combatStartTime: 0 });
   const grants = state(result).weaponSpells;
   assert.equal(grants.nightmare.recipients.player.count, 4);
   assert.equal(grants.nightmare.recipients['ally:1'].count, 2);
@@ -619,9 +613,7 @@ test('exit cancels spirit attacks while Lingering preserves creatures until depl
 test('Preservation grants selected boons to its newly committed spirit', () => {
   const result = run([cast(ID.RITUALISTS_SHROUD), cast(ID.PRESERVATION)], {
     config: { ...base, allies: { count: 0 } },
-    skills: {
-      [ID.PRESERVATION]: { effects: [{ type: 'boon', boon: 'protection', duration: 7 }] }
-    }
+    skills: { [ID.PRESERVATION]: { effects: [{ type: 'boon', boon: 'protection', duration: 7 }] } }
   });
   assert.deepEqual(result.warnings, []);
   assert.ok(result.planningState.profession[STATE.ACTIVE_SPIRITS].preservation);
@@ -747,9 +739,7 @@ test('removed initial spirit attacks preserve the creature and independent effec
       sideEffects: { opening: { removeEffects: [{ type: 'strike', name: 'Wanderlust Initial Swing' }] } }
     }
   };
-  const result = run([cast(ID.RITUALISTS_SHROUD), cast(ID.ANGUISH), cast(ID.WANDERLUST), wait(5000)], {
-    skills
-  });
+  const result = run([cast(ID.RITUALISTS_SHROUD), cast(ID.ANGUISH), cast(ID.WANDERLUST), wait(5000)], { skills });
   assert.deepEqual(Object.keys(state(result).activeSpirits), ['anguish', 'wanderlust']);
   assert.equal(
     result.resolvedEvents.some((event) => event.sourceId === 'ritualist.painful-bond'),

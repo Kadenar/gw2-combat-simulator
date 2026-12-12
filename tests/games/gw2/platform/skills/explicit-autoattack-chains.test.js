@@ -25,9 +25,7 @@ for (const professionId of [
     for (const module of modules) {
       // Authored flags must classify inputs before catalog assembly supplies chain metadata.
       for (const id of (module.data.autoattackChains ?? []).flat()) {
-        const authored = {
-          ...module.data.skills?.find((skill) => skill.id === id)
-        };
+        const authored = { ...module.data.skills?.find((skill) => skill.id === id) };
         assert.equal(typeof authored.autoattack, 'boolean', `${module.id}: skill ${id} needs an explicit input flag`);
         assert.equal(catalog.skillsById.get(id).autoattack, authored.autoattack);
       }

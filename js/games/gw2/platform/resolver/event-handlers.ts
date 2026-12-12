@@ -122,9 +122,7 @@ export function createGw2ResolverEventHandlers({
     },
 
     control(ctx, event) {
-      reactions.dispatch('control.resolved', ctx, event, {
-        activeConditionStackCount
-      });
+      reactions.dispatch('control.resolved', ctx, event, { activeConditionStackCount });
     },
 
     weapon_set(ctx, event) {

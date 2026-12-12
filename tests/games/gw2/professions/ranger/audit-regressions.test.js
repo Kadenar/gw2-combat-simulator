@@ -159,11 +159,7 @@ test('Resounding Timbre combines configured and generated duration boons without
   ]) {
     const result = runRanger(
       [wait(3000), ID.SIC_EM],
-      {
-        ...config,
-        selectedTraitIds: [TRAIT.RESOUNDING_TIMBRE],
-        boons: { quickness: true }
-      },
+      { ...config, selectedTraitIds: [TRAIT.RESOUNDING_TIMBRE], boons: { quickness: true } },
       {
         initialize(runtime) {
           for (const [duration, audience] of [
@@ -418,12 +414,7 @@ test('Wellspring does not enter the same healing cast boon-copy snapshot', () =>
 test('Soulbeast control declarations preserve ally recipients across both boons and their shared cooldown', () => {
   const result = runRanger(
     [wait(1500)],
-    {
-      ...config,
-      specialization: 'Soulbeast',
-      allies: { count: 1 },
-      selectedTraitIds: [TRAIT.BESTIAL_RAGE]
-    },
+    { ...config, specialization: 'Soulbeast', allies: { count: 1 }, selectedTraitIds: [TRAIT.BESTIAL_RAGE] },
     {
       initialize(runtime) {
         for (const at of [1, 1.25, 1.32])

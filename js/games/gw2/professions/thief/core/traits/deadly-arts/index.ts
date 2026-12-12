@@ -96,13 +96,7 @@ export const evenTheOdds = defineTrait({
   id: TRAIT.EVEN_THE_ODDS,
   balance: {
     effects: [
-      {
-        type: 'condition',
-        name: CONDITION.VULNERABILITY,
-        condition: CONDITION.VULNERABILITY,
-        stacks: 10,
-        duration: 10
-      }
+      { type: 'condition', name: CONDITION.VULNERABILITY, condition: CONDITION.VULNERABILITY, stacks: 10, duration: 10 }
     ]
   },
   triggers: [
@@ -159,13 +153,7 @@ export const exposedWeakness = defineTrait({
 /** Owns Improvisation tuning and behavior at the existing execution boundaries. */
 export const improvisation = defineTrait({
   id: TRAIT.IMPROVISATION,
-  balance: {
-    maximumStacks: 2,
-    internalCooldown: 15,
-    rechargeMultiplier: 0.75,
-    resourceGain: 1,
-    lifeForceGain: 1
-  },
+  balance: { maximumStacks: 2, internalCooldown: 15, rechargeMultiplier: 0.75, resourceGain: 1, lifeForceGain: 1 },
   triggers: [
     // Antiquary Swipe pilfers shorten recharging utilities before Kleptomaniac.
     onTriggerPoint(stealCompleted, {
@@ -198,9 +186,7 @@ export const lotusPoison = defineTrait({
 /** Owns Mug tuning and behavior at the existing execution boundaries. */
 export const mug = defineTrait({
   id: TRAIT.MUG,
-  balance: {
-    effects: [{ type: 'strike', name: 'Mug', canCrit: false, coefficient: 1.5, hits: 1 }]
-  },
+  balance: { effects: [{ type: 'strike', name: 'Mug', canCrit: false, coefficient: 1.5, hits: 1 }] },
   triggers: [onTriggerPoint(stealCommitted, { run: applyMug })]
 });
 
@@ -213,13 +199,7 @@ export const panicStrike = defineTrait({
     // Potent Poison replaces the base application with its additional stack.
     playerStacks: 2,
     effects: [
-      {
-        type: 'condition',
-        name: CONDITION.IMMOBILIZED,
-        condition: CONDITION.IMMOBILIZED,
-        stacks: 1,
-        duration: 2.5
-      },
+      { type: 'condition', name: CONDITION.IMMOBILIZED, condition: CONDITION.IMMOBILIZED, stacks: 1, duration: 2.5 },
       { type: 'condition', name: CONDITION.POISONED, condition: CONDITION.POISONED, stacks: 1, duration: 4 }
     ]
   },
@@ -232,10 +212,7 @@ export const panicStrike = defineTrait({
 /** Owns Potent Poison tuning and behavior at the existing execution boundaries. */
 export const potentPoison = defineTrait({
   id: TRAIT.POTENT_POISON,
-  balance: {
-    conditionDamageMultiplier: 1.33,
-    conditionDurationBonus: 0.33
-  },
+  balance: { conditionDamageMultiplier: 1.33, conditionDurationBonus: 0.33 },
   attributes({ balanceContext }) {
     return {
       traitDurations: {
@@ -258,10 +235,7 @@ export const potentPoison = defineTrait({
 /** Owns Revealed Training tuning and behavior at the existing execution boundaries. */
 export const revealedTraining = defineTrait<ThiefSkill>({
   id: TRAIT.REVEALED_TRAINING,
-  balance: {
-    attributeBonuses: { power: 80 },
-    conditionalAttributeBonuses: { power: 120 }
-  },
+  balance: { attributeBonuses: { power: 80 }, conditionalAttributeBonuses: { power: 120 } },
   // Keep the permanent bonus and live Revealed bonus under the same selected trait.
   attributes(context) {
     const profile = requireBalanceProfile(context.balanceContext.catalog, TRAIT.REVEALED_TRAINING);

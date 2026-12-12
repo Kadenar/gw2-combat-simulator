@@ -36,10 +36,7 @@ test('non-weapon effect ownership has one canonical classifier', () => {
 });
 
 test('modifier ownership is independent from proc actor ownership', () => {
-  const playerOwnedEffect = {
-    actorType: 'effect',
-    ownerActorType: 'player'
-  };
+  const playerOwnedEffect = { actorType: 'effect', ownerActorType: 'player' };
 
   assert.equal(isGw2PlayerActorEvent(playerOwnedEffect), false);
   assert.equal(isGw2PlayerModifierOwnedEvent(playerOwnedEffect), true);
@@ -50,11 +47,5 @@ test('modifier ownership is independent from proc actor ownership', () => {
   assert.equal(isGw2PlayerActorEvent({ actorType: 'environment' }), false);
   assert.equal(isGw2PlayerModifierOwnedEvent({ actorType: 'environment' }), false);
   assert.equal(gw2EventOwnerActorType({ actorType: 'environment' }), 'environment');
-  assert.equal(
-    gw2EventOwnerActorType({
-      actorType: 'effect',
-      ownerActorType: 'summon'
-    }),
-    'summon'
-  );
+  assert.equal(gw2EventOwnerActorType({ actorType: 'effect', ownerActorType: 'summon' }), 'summon');
 });

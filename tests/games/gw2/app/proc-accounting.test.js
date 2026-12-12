@@ -31,11 +31,7 @@ function result(resolvedEvents, events = []) {
     dpsWindow: 3,
     breakdown: resolvedEvents
       .filter((event) => event.damage > 0)
-      .map((event) => ({
-        ...event,
-        sourceSkill: event.skillName,
-        conditionDamage: event.damage
-      }))
+      .map((event) => ({ ...event, sourceSkill: event.skillName, conditionDamage: event.damage }))
   };
 }
 

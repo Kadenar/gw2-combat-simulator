@@ -22,10 +22,7 @@ export const MESMER_WEAPONS_PISTOL_SKILL_MECHANICS: Readonly<Record<number, Skil
     },
     phantasm: true,
     phantasmSummonProgress: 360 / 560,
-    resource: {
-      mode: 'phantasm',
-      count: 1
-    },
+    resource: { mode: 'phantasm', count: 1 },
     castTimeMs: 560,
     // Cancelling after commitment preserves the Duelist's attacks and clone conversion while retaining its cast lockout.
     interruptCommitMs: 360,
@@ -37,18 +34,9 @@ export const MESMER_WEAPONS_PISTOL_SKILL_MECHANICS: Readonly<Record<number, Skil
         // The released player burst finishes independently of the remaining cast animation.
         persistsAfterInterrupt: true,
         ticks: [
-          {
-            atMs: 360,
-            coefficient: 0.33
-          },
-          {
-            atMs: 360,
-            coefficient: 0.33
-          },
-          {
-            atMs: 400,
-            coefficient: 0.33
-          }
+          { atMs: 360, coefficient: 0.33 },
+          { atMs: 360, coefficient: 0.33 },
+          { atMs: 400, coefficient: 0.33 }
         ],
         name: 'Damage',
         actorType: ACTOR.PLAYER,
@@ -72,13 +60,7 @@ export const MESMER_WEAPONS_PISTOL_SKILL_MECHANICS: Readonly<Record<number, Skil
         actorType: ACTOR.SUMMON,
         summonKind: 'phantasm',
         weapon: 'phantasm medium',
-        comboFinishers: [
-          {
-            ownerId: 'mesmer',
-            finisherType: COMBO_FINISHER.PROJECTILE,
-            chance: 0.2
-          }
-        ]
+        comboFinishers: [{ ownerId: 'mesmer', finisherType: COMBO_FINISHER.PROJECTILE, chance: 0.2 }]
       },
       {
         type: 'condition',
@@ -118,19 +100,9 @@ export const MESMER_WEAPONS_PISTOL_SKILL_MECHANICS: Readonly<Record<number, Skil
         weapon: WEAPON.PISTOL.toLowerCase(),
         timingAnchor: 'castStart',
         timingScale: 'fixed',
-        comboFinishers: [
-          {
-            ownerId: 'mesmer',
-            finisherType: COMBO_FINISHER.PROJECTILE
-          }
-        ]
+        comboFinishers: [{ ownerId: 'mesmer', finisherType: COMBO_FINISHER.PROJECTILE }]
       },
-      {
-        type: 'condition',
-        condition: CONDITION.CONFUSION,
-        duration: 5,
-        stacks: 3
-      }
+      { type: 'condition', condition: CONDITION.CONFUSION, duration: 5, stacks: 3 }
     ]
   }
 };

@@ -93,10 +93,7 @@ test('critical sigils reserve all selected cooldowns before reentrant delivery',
   ]) {
     const { sigil, context } = criticalFixture(names);
     const trigger = () => sigil.criticalHit(context, criticalHit, { chance: 1, didCrit: true });
-    const captured = captureEffectEmissions({
-      submit: trigger,
-      announce: trigger
-    });
+    const captured = captureEffectEmissions({ submit: trigger, announce: trigger });
     context.effects = captured.effects;
     trigger();
     assert.deepEqual(
@@ -323,10 +320,7 @@ test('missed attacks leave consecutive swaps out of combat', () => {
 
 test('critical facts follow weapon swaps without proc sigils', () => {
   const defaults = defaultSimulationConfig();
-  const stats = {
-    ...defaults.attributeInputs.weaponSets[0].commonTotals,
-    precision: 895
-  };
+  const stats = { ...defaults.attributeInputs.weaponSets[0].commonTotals, precision: 895 };
   const result = simulateMesmer(
     ['__combat_start', 'Swap Weapons', 'Flying Cutter'],
     defaultSimulationConfig({
@@ -334,20 +328,8 @@ test('critical facts follow weapon swaps without proc sigils', () => {
       weaponSet2Primary: 'Dagger',
       weaponSet2Secondary: 'Sword',
       stats,
-      attributeInputs: baseAttributeInputs(
-        { ...{}, ...stats },
-        {
-          ...{},
-          ...{
-            ...stats,
-            precision: 3100
-          }
-        }
-      ),
-      boons: {
-        ...defaults.boons,
-        fury: false
-      },
+      attributeInputs: baseAttributeInputs({ ...{}, ...stats }, { ...{}, ...{ ...stats, precision: 3100 } }),
+      boons: { ...defaults.boons, fury: false },
       sigilSets: [{ names: [] }, { names: [] }],
       randomness: { mode: 'stochastic', seed: 1 }
     })

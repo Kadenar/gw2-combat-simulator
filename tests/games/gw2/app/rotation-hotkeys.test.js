@@ -162,14 +162,7 @@ test('palette hotkey labels stay compact for large key names and modifiers', () 
 
 test('rotation keys are captured only while the rotation builder is active', () => {
   const bindings = defaultInputBindings();
-  const f5 = {
-    code: 'F5',
-    isComposing: false,
-    ctrlKey: false,
-    altKey: false,
-    shiftKey: false,
-    metaKey: false
-  };
+  const f5 = { code: 'F5', isComposing: false, ctrlKey: false, altKey: false, shiftKey: false, metaKey: false };
 
   assert.equal(activeRotationHotkeyAction(bindings, f5, false), null);
   assert.equal(activeRotationHotkeyAction(bindings, f5, true), 'profession-5');
@@ -245,10 +238,7 @@ test('GW2 key codes use browser physical-key names and invalid XML is rejected',
 });
 
 test('palette skills expose their logical hotkey action', () => {
-  const html = paletteSkillHtml({
-    name: 'Test skill',
-    hotkeyAction: 'weapon-2'
-  });
+  const html = paletteSkillHtml({ name: 'Test skill', hotkeyAction: 'weapon-2' });
 
   assert.match(html, /data-hotkey-action="weapon-2"/);
 });

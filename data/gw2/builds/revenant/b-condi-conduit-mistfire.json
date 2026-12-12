@@ -29,32 +29,14 @@
   "utility": "Toxic Tuning Crystal",
   "jadeBotCore": true,
   "infusions": [
-    {
-      "stat": "Condition Damage",
-      "count": 15
-    },
-    {
-      "stat": "Expertise",
-      "count": 3
-    },
-    {
-      "stat": "Condition Damage",
-      "count": 0
-    }
+    { "stat": "Condition Damage", "count": 15 },
+    { "stat": "Expertise", "count": 3 },
+    { "stat": "Condition Damage", "count": 0 }
   ],
   "specializations": [
-    {
-      "name": "Corruption",
-      "traits": "1-1-1"
-    },
-    {
-      "name": "Invocation",
-      "traits": "2-2-2"
-    },
-    {
-      "name": "Conduit",
-      "traits": "3-2-1"
-    }
+    { "name": "Corruption", "traits": "1-1-1" },
+    { "name": "Invocation", "traits": "2-2-2" },
+    { "name": "Conduit", "traits": "3-2-1" }
   ],
   "selectedSkillIds": {},
   "selectedLegends": ["LegendaryDemon", "LegendaryEntity"],

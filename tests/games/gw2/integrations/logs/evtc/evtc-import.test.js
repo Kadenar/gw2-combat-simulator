@@ -142,14 +142,7 @@ test('ZIP inflation accepts valid output and retains size and CRC validation', a
 });
 
 const catalog = rotationCatalog([
-  {
-    id: 1_000,
-    name: 'Mind Stab',
-    type: 'Weapon',
-    slot: 'Weapon_2',
-    castTimeMs: 800,
-    effects: []
-  },
+  { id: 1_000, name: 'Mind Stab', type: 'Weapon', slot: 'Weapon_2', castTimeMs: 800, effects: [] },
   {
     id: 2_000,
     name: 'Time Sink',
@@ -158,43 +151,17 @@ const catalog = rotationCatalog([
     castTimeMs: 0,
     effects: [{ type: 'strike', atMs: 0 }]
   },
-  {
-    id: 3_000,
-    name: 'Blink',
-    type: 'Utility',
-    slot: 'Utility',
-    castTimeMs: 500,
-    effects: []
-  },
-  {
-    id: -3,
-    name: 'Swap Weapons',
-    type: 'Action',
-    slot: 'Action',
-    castTimeMs: 0,
-    effects: []
-  }
+  { id: 3_000, name: 'Blink', type: 'Utility', slot: 'Utility', castTimeMs: 500, effects: [] },
+  { id: -3, name: 'Swap Weapons', type: 'Action', slot: 'Action', castTimeMs: 0, effects: [] }
 ]);
 
 test('requires an address when multiple players have equal action evidence', () => {
   const secondAddress = 0x2000n;
   const fixture = log({
-    agents: [
-      ...log().agents,
-      {
-        ...log().agents[0],
-        address: secondAddress,
-        character: 'Second Chronomancer'
-      }
-    ],
+    agents: [...log().agents, { ...log().agents[0], address: secondAddress, character: 'Second Chronomancer' }],
     events: [
       event({ time: 1_000, stateChange: 67, skillId: 1_000 }),
-      event({
-        time: 1_000,
-        source: secondAddress,
-        stateChange: 67,
-        skillId: 1_000
-      })
+      event({ time: 1_000, source: secondAddress, stateChange: 67, skillId: 1_000 })
     ]
   });
   const players = detectEvtcRotationPlayers(fixture);

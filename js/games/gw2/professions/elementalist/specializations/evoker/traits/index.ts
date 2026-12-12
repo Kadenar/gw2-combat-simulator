@@ -101,11 +101,7 @@ const evocation = defineTrait({
 /** Owns Elemental Balance tuning at its existing execution boundaries. */
 const elementalBalance = defineTrait({
   id: TRAIT.ELEMENTAL_BALANCE,
-  balance: {
-    threshold: 2,
-    duration: 5,
-    rechargeMultiplier: 0.34
-  },
+  balance: { threshold: 2, duration: 5, rechargeMultiplier: 0.34 },
   triggers: [
     onTriggerPoint(evokerEntryObserved, {
       run: (runtime: ElementalistRuntime, input: ElementalistTransitionDelivery<ElementalistEntryTransition>) =>
@@ -118,9 +114,7 @@ const elementalBalance = defineTrait({
 /** Owns Elemental Dynamo tuning at its existing execution boundaries. */
 const elementalDynamo = defineTrait({
   id: TRAIT.ELEMENTAL_DYNAMO,
-  balance: {
-    resourceGain: 1
-  },
+  balance: { resourceGain: 1 },
   triggers: [
     onTriggerPoint(evokerEntryObserved, {
       run: (runtime: ElementalistRuntime, input: ElementalistTransitionDelivery<ElementalistEntryTransition>) =>
@@ -132,12 +126,7 @@ const elementalDynamo = defineTrait({
 /** Owns Specialized Elements tuning at its existing execution boundaries. */
 const specializedElements = defineTrait({
   id: TRAIT.SPECIALIZED_ELEMENTS,
-  balance: {
-    rechargeMultiplier: 0.9,
-    empoweredRechargeMultiplier: 0.8,
-    maximumStacks: 6,
-    playerStacks: 3
-  },
+  balance: { rechargeMultiplier: 0.9, empoweredRechargeMultiplier: 0.8, maximumStacks: 6, playerStacks: 3 },
   triggers: [
     onTriggerPoint(evokerInitialized, {
       run: (runtime: ElementalistRuntime) => initializeSpecializedElements(runtime)
@@ -188,11 +177,7 @@ const galvanicEnchantment = defineTrait({
 /** Owns Enhanced Potency tuning at its existing execution boundaries. */
 const enhancedPotency = defineTrait({
   id: TRAIT.ENHANCED_POTENCY,
-  balance: {
-    criticalChance: 0.15,
-    attributeBonuses: { ferocity: 75 },
-    attributePerStack: 5
-  },
+  balance: { criticalChance: 0.15, attributeBonuses: { ferocity: 75 }, attributePerStack: 5 },
   // Selection gates both elemental bonuses; live boons never become ordinary conversion inputs.
   attributes(context) {
     const config: ElementalistConfig | undefined = context.config;
@@ -311,18 +296,13 @@ const familiarsFocus = defineTrait({
     { ruleId: 'elementalist.familiars-prowess-strike', qualifier: "Improves Familiar's Prowess" },
     { ruleId: 'elementalist.familiars-prowess-condition', qualifier: "Improves Familiar's Prowess" }
   ],
-  balance: {
-    damageIncrease: 0.12,
-    conditionDamageIncrease: 0.1
-  }
+  balance: { damageIncrease: 0.12, conditionDamageIncrease: 0.1 }
 });
 
 /** Owns Familiar's Blessing tuning at its existing execution boundaries. */
 const familiarsBlessing = defineTrait({
   id: TRAIT.FAMILIARS_BLESSING,
-  balance: {
-    effects: [boon(BOON.QUICKNESS, BOON.QUICKNESS, 1, 1.75), boon(BOON.ALACRITY, BOON.ALACRITY, 1, 4)]
-  },
+  balance: { effects: [boon(BOON.QUICKNESS, BOON.QUICKNESS, 1, 1.75), boon(BOON.ALACRITY, BOON.ALACRITY, 1, 4)] },
   triggers: [
     onTriggerPoint(evokerCastCompleted, {
       run: (runtime: ElementalistRuntime, { cast }: ElementalistCastCompleted) =>

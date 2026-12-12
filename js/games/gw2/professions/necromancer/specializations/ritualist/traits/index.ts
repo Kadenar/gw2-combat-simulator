@@ -49,9 +49,7 @@ const spiritsStrength = defineTrait({
 /** Owns Explosive Growth tuning and behavior at its existing execution boundaries. */
 const explosiveGrowth = defineTrait({
   id: TRAIT.EXPLOSIVE_GROWTH,
-  balance: {
-    effects: [{ name: 'Strike', type: 'strike', coefficient: 1.2, hits: 1, actorType: ACTOR.EFFECT }]
-  },
+  balance: { effects: [{ name: 'Strike', type: 'strike', coefficient: 1.2, hits: 1, actorType: ACTOR.EFFECT }] },
   triggers: [onTriggerPoint(creatureSummoned, { run: summonExplosiveGrowth })]
 });
 

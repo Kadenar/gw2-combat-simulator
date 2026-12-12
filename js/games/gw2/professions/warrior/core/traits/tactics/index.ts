@@ -93,9 +93,7 @@ export const marchingOrders = defineTrait({
 /** Owns this trait's tuning and selected contributions. */
 export const soldiersComfort = defineTrait({
   id: TRAIT.SOLDIERS_COMFORT,
-  balance: {
-    effects: [{ name: BOON.PROTECTION, type: 'boon', boon: BOON.PROTECTION, stacks: 1, duration: 4 }]
-  },
+  balance: { effects: [{ name: BOON.PROTECTION, type: 'boon', boon: BOON.PROTECTION, stacks: 1, duration: 4 }] },
   triggers: [
     onTriggerPoint(soldierFocusApplied, {
       run: (runtime, input: TriggerPointInput<typeof soldierFocusApplied>) =>
@@ -107,9 +105,7 @@ export const soldiersComfort = defineTrait({
 /** Owns this trait's tuning and selected contributions. */
 export const martialCadence = defineTrait({
   id: TRAIT.MARTIAL_CADENCE,
-  balance: {
-    effects: [{ name: BOON.STABILITY, type: 'boon', boon: BOON.STABILITY, stacks: 1, duration: 3 }]
-  },
+  balance: { effects: [{ name: BOON.STABILITY, type: 'boon', boon: BOON.STABILITY, stacks: 1, duration: 3 }] },
   triggers: [
     onTriggerPoint(soldierFocusApplied, {
       run: (runtime, input: TriggerPointInput<typeof soldierFocusApplied>) =>
@@ -144,9 +140,7 @@ export const empowerAllies = defineTrait({
 /** Owns this trait's tuning and selected contributions. */
 export const roaringReveille = defineTrait({
   id: TRAIT.ROARING_REVEILLE,
-  balance: {
-    attributeBonuses: { concentration: 120 }
-  },
+  balance: { attributeBonuses: { concentration: 120 } },
   attributes(context) {
     return {
       attributeEffects: [

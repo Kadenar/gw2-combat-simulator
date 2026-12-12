@@ -138,11 +138,7 @@ for (const rate of [2, 4]) {
     const cooldown = balanceProfileNumber(profile, 'cooldown');
     const firstPulse = balanceProfileNumber(profile, 'auraPulseInterval') / 2;
     const run = (end) =>
-      observeGw2Runtime({
-        profession: native,
-        config,
-        rotation: [{ type: 'wait', durationMs: end * 1000 }]
-      });
+      observeGw2Runtime({ profession: native, config, rotation: [{ type: 'wait', durationMs: end * 1000 }] });
     const procs = (result) =>
       result.resolvedEvents.filter(
         (event) => event.type === 'damage' && event.sourceId === NECROMANCER_TRAIT_IDS.VAMPIRIC_PRESENCE
@@ -236,15 +232,7 @@ test('long allied grants do not reuse their activation order ahead of later cast
         const emit = (at, sourceId, actorType) =>
           runtime.effects.emit({
             kind: 'packet',
-            event: {
-              type: 'damage',
-              at,
-              source: 'fixture',
-              sourceId,
-              actorType,
-              coefficient: 1,
-              weaponStrength: 1000
-            }
+            event: { type: 'damage', at, source: 'fixture', sourceId, actorType, coefficient: 1, weaponStrength: 1000 }
           });
 
         if (cast.skill.id === 991601)

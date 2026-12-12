@@ -23,10 +23,7 @@ export interface MesmerChronomancerState {
 
 /** Starts each Chronomancer with no active continuum snapshot or time bomb. */
 function createChronomancerState(): MesmerChronomancerState {
-  return {
-    continuum: null,
-    timeBombUntil: 0
-  };
+  return { continuum: null, timeBombUntil: 0 };
 }
 
 export const chronomancerState = defineProfessionSpecializationState('Chronomancer', createChronomancerState);

@@ -18,15 +18,7 @@ export const MECHANIST_MECH_ATTACK_SKILL_MECHANICS: Readonly<Record<string, Skil
 
     cooldown: 0,
     castTimeMs: 0,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 1,
-        hits: 1,
-        name: 'Aerial Support',
-        actorType: ACTOR.PLAYER
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 1, hits: 1, name: 'Aerial Support', actorType: ACTOR.PLAYER }]
   },
   [ID.ROCKET_PUNCH_MECH]: {
     name: 'Rocket Punch (Mech)',
@@ -46,18 +38,8 @@ export const MECHANIST_MECH_ATTACK_SKILL_MECHANICS: Readonly<Record<string, Skil
         actorType: ACTOR.SUMMON,
         damageKind: 'explosion'
       },
-      {
-        type: 'condition',
-        condition: CONDITION.BURNING,
-        stacks: 1,
-        duration: 5,
-        actorType: ACTOR.SUMMON
-      },
-      {
-        type: 'control',
-        actorType: ACTOR.SUMMON,
-        controlKind: CONTROL.STUN
-      }
+      { type: 'condition', condition: CONDITION.BURNING, stacks: 1, duration: 5, actorType: ACTOR.SUMMON },
+      { type: 'control', actorType: ACTOR.SUMMON, controlKind: CONTROL.STUN }
     ]
   },
   [ID.HEAVY_SMASH_MECH]: {

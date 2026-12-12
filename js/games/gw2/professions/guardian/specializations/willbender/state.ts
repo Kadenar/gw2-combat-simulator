@@ -29,11 +29,7 @@ function createWillbenderState(): GuardianWillbenderState {
     justiceUntil: 0,
     resolveUntil: 0,
     courageUntil: 0,
-    virtueHitCounts: {
-      justice: 0,
-      resolve: 0,
-      courage: 0
-    },
+    virtueHitCounts: { justice: 0, resolve: 0, courage: 0 },
     lethalTempo: { count: 0, expiresAt: 0 }
   };
 }

@@ -39,11 +39,7 @@ const conditions = (result, skillId) =>
 // Consumption uses grant-established expiry order without refreshing unrelated pools or expired survivors.
 test('player venoms spend shorter grants first and regrants prune only their selected pool', () => {
   const core = thiefProfession.runtimeFor({}).createState({}).core;
-  const context = {
-    profession: { core },
-    helpers: thiefProfession.catalog,
-    effects: captureEffectEmissions().effects
-  };
+  const context = { profession: { core }, helpers: thiefProfession.catalog, effects: captureEffectEmissions().effects };
   addVenomCharges(core, THIEF.SPIDER_VENOM, 0, 2, 10);
   addVenomCharges(core, THIEF.SKALE_VENOM, 0, 2, 1);
   const skale = core.venomChargeBatches[THIEF.SKALE_VENOM];
@@ -188,9 +184,10 @@ test('Sharpening Stone applications expire independently at their authored durat
   // Expired private batches may remain stored; entitlement is observed at the live runtime clock.
   const runtime = observedRuntime(result);
   assert.equal(
-    activeBatches(runtime.profession.core.sharpeningStoneGrants, runtime.time, {
-      order: 'earliest-expiry'
-    }).reduce((sum, grant) => sum + grant.count, 0),
+    activeBatches(runtime.profession.core.sharpeningStoneGrants, runtime.time, { order: 'earliest-expiry' }).reduce(
+      (sum, grant) => sum + grant.count,
+      0
+    ),
     charges - 1
   );
   assert.equal(conditions(result, RANGER.SHARPENING_STONE).length, 1);
@@ -244,10 +241,7 @@ test('recast ally venoms spend one charge per strike instead of overlapping proc
   const result = thief(
     'Core',
     ['Spider Venom', '__cooldown_reset', 'Spider Venom', { type: 'combat-start' }, wait(13000)],
-    {
-      selectedSkillIds: [13037],
-      allies: { count: 1, strikesPerSecond: 1 }
-    }
+    { selectedSkillIds: [13037], allies: { count: 1, strikesPerSecond: 1 } }
   );
   const procs = conditions(result, THIEF.SPIDER_VENOM).filter((event) => event.metadata?.triggeredByAlly);
   assert.equal(procs.length, 12);

@@ -108,14 +108,7 @@ test('named profile grants validate and patch independently across grant groups'
     });
   const base = make();
   const patched = applyBalanceProfilePatch(base, {
-    balanceProfiles: {
-      1: {
-        fields: {
-          'attributeBonuses.power': 0,
-          'conditionalAttributeBonuses.power': 40
-        }
-      }
-    }
+    balanceProfiles: { 1: { fields: { 'attributeBonuses.power': 0, 'conditionalAttributeBonuses.power': 40 } } }
   });
   const owner = patched.balanceProfilesById.get(1);
   assert.equal(ownerAttributeBonusNumber(owner, 'power'), 0);

@@ -29,13 +29,7 @@ const SPELLBREAKER_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition<Warr
 
     cooldown: 15,
     castTimeMs: 600,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 3,
-        hits: 1
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 3, hits: 1 }]
   },
   [ID.FULL_COUNTER]: {
     name: 'Full Counter',
@@ -59,14 +53,7 @@ const SPELLBREAKER_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition<Warr
 
     cooldown: 90,
     castTimeMs: 1000,
-    comboFields: [
-      {
-        ownerId: 'warrior',
-        fieldType: COMBO_FIELD.LIGHTNING,
-        duration: 5,
-        startAnchor: 'castEnd'
-      }
-    ],
+    comboFields: [{ ownerId: 'warrior', fieldType: COMBO_FIELD.LIGHTNING, duration: 5, startAnchor: 'castEnd' }],
     // Targets never carry boons; only the damage pulses and Lightning field have simulated effects.
     effects: impactEffects({ timingAnchor: 'castEnd', timingScale: 'fixed' }, [
       {

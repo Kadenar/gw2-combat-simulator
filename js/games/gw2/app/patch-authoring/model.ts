@@ -65,11 +65,7 @@ function groupSkillsByAttunement(
         (ELEMENTALIST_ATTUNEMENT_ORDER.get(left) ?? Number.MAX_SAFE_INTEGER) -
         (ELEMENTALIST_ATTUNEMENT_ORDER.get(right) ?? Number.MAX_SAFE_INTEGER)
     )
-    .map(([label, entries]) => ({
-      key: label.toLocaleLowerCase(),
-      label,
-      skills: entries
-    }));
+    .map(([label, entries]) => ({ key: label.toLocaleLowerCase(), label, skills: entries }));
 }
 
 /** Assigns a skill to a stable weapon, slot, profession, or triggered-action group. */
@@ -80,11 +76,7 @@ function skillGroupIdentity(entry: NativePatchAuthoringSkill): SkillGroupIdentit
     const weapon = String(entry.skill.weapon || '').trim();
     return weapon
       ? { key: `weapon:${weapon}`, label: `${weapon} weapon`, order: 0 }
-      : {
-          key: 'weapon:other',
-          label: 'Weapon and kit skills',
-          order: 1
-        };
+      : { key: 'weapon:other', label: 'Weapon and kit skills', order: 1 };
   }
 
   if (type === 'Heal') {
@@ -103,11 +95,7 @@ function skillGroupIdentity(entry: NativePatchAuthoringSkill): SkillGroupIdentit
     return { key: 'profession', label: 'Profession skills', order: 5 };
   }
 
-  return {
-    key: 'triggered',
-    label: 'Actions and triggered skills',
-    order: 6
-  };
+  return { key: 'triggered', label: 'Actions and triggered skills', order: 6 };
 }
 
 /** Builds ordered, searchable skill groups for the authoring navigation. */
@@ -137,11 +125,7 @@ export function groupPatchAuthoringSkills(
 
 /** Creates the minimal valid preview shell used before an active preview exists. */
 export function createPatchPreviewDraft(): PatchPreview {
-  return {
-    id: 'upcoming-patch',
-    label: 'Upcoming Patch',
-    professions: {}
-  };
+  return { id: 'upcoming-patch', label: 'Upcoming Patch', professions: {} };
 }
 
 /** Resolves every supported numeric edit form to the value shown in the editor. */
@@ -166,12 +150,7 @@ export function numericEditForValue(liveValue: number, previewValue: number): Nu
 export function createEffectTemplate(type: string): SkillEffect {
   switch (type) {
     case 'condition':
-      return {
-        type,
-        condition: CONDITION.BLEEDING,
-        stacks: 1,
-        duration: 1
-      };
+      return { type, condition: CONDITION.BLEEDING, stacks: 1, duration: 1 };
     case 'boon':
       return { type, boon: BOON.MIGHT, stacks: 1, duration: 1 };
     case 'buff':

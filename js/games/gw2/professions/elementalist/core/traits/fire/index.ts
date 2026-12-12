@@ -128,9 +128,7 @@ export const burningPrecision = defineTrait({
 
 export const conjurer = defineTrait({
   id: TRAIT.CONJURER,
-  balance: {
-    effects: [{ type: 'aura', name: 'Conjurer', aura: AURA.FIRE, duration: 4 }]
-  },
+  balance: { effects: [{ type: 'aura', name: 'Conjurer', aura: AURA.FIRE, duration: 4 }] },
   triggers: [onTriggerPoint(conjureEquipped, { run: applyConjurerAura })]
 });
 
@@ -167,18 +165,11 @@ export const burningRage = defineTrait({
   ])
 });
 
-export const smotheringAuras = defineTrait({
-  id: TRAIT.SMOTHERING_AURAS,
-  balance: { durationMultiplier: 1.33 }
-});
+export const smotheringAuras = defineTrait({ id: TRAIT.SMOTHERING_AURAS, balance: { durationMultiplier: 1.33 } });
 
 export const powerOverwhelming = defineTrait({
   id: TRAIT.POWER_OVERWHELMING,
-  balance: {
-    minimumStacks: 10,
-    attributeBonuses: { power: 150 },
-    conditionalAttributeBonuses: { power: 300 }
-  },
+  balance: { minimumStacks: 10, attributeBonuses: { power: 150 }, conditionalAttributeBonuses: { power: 300 } },
   // Might and the active attunement select one live Power bonus.
   attributes(context) {
     const profile = requireBalanceProfile(context.balanceContext.catalog, TRAIT.POWER_OVERWHELMING);
@@ -203,10 +194,7 @@ export const powerOverwhelming = defineTrait({
 
 export const pyromancersTraining = defineTrait<ElementalistSkill>({
   id: TRAIT.PYROMANCERS_TRAINING,
-  balance: {
-    damageMultiplier: 1.07,
-    rechargeMultiplier: 0.8
-  },
+  balance: { damageMultiplier: 1.07, rechargeMultiplier: 0.8 },
   modifierRules: [
     {
       order: -10,
@@ -261,12 +249,7 @@ export const pyromancersPuissance = defineTrait({
 /** Own field extensions, stack lifetime, and damage tuning while keeping ordered resolver calls explicit. */
 export const persistingFlames = defineTrait({
   id: TRAIT.PERSISTING_FLAMES,
-  balance: {
-    damageIncreasePerStack: 0.02,
-    duration: 15,
-    durationPerTier: 2,
-    maximumStacks: 5
-  },
+  balance: { damageIncreasePerStack: 0.02, duration: 15, durationPerTier: 2, maximumStacks: 5 },
   modifierRules: [
     {
       id: 'elementalist.persisting-flames',

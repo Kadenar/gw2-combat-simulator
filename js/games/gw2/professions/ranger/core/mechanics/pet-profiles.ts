@@ -34,10 +34,7 @@ export interface PetAutoProfile {
 }
 
 /** Fixed pet baselines used by Wuthering Wind; live pet attacks supply their own scaling metadata. */
-export const RANGER_PET_STRIKE_SCALING = Object.freeze({
-  basePower: 1524,
-  baseConditionDamage: 1000
-});
+export const RANGER_PET_STRIKE_SCALING = Object.freeze({ basePower: 1524, baseConditionDamage: 1000 });
 
 const DEFAULT_PET_BASE_ATTRIBUTES: RangerPetAttributes = Object.freeze({
   power: 1524,
@@ -164,10 +161,7 @@ function buildPetAutoProfile(pet: RangerPetDefinition): PetAutoProfile | null {
       return {
         ...profile(
           pet.specialSkillIds.filter((id) => id !== ID.JACARANDA_PHOTOSYNTHESIZE),
-          {
-            [ID.JACARANDA_ROOT_SLAP]: 1.64,
-            [ID.JACARANDA_CALL_LIGHTNING]: 1.48
-          }
+          { [ID.JACARANDA_ROOT_SLAP]: 1.64, [ID.JACARANDA_CALL_LIGHTNING]: 1.48 }
         ),
         commandRecovery: { [ID.JACARANDAS_EMBRACE]: 1.48 }
       };

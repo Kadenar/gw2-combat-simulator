@@ -16,13 +16,7 @@ export function bladecallEffects(): SkillEffect[] {
         hits,
         actorType: ACTOR.PLAYER,
         weapon: WEAPON.DAGGER.toLowerCase(),
-        comboFinishers: [
-          {
-            ownerId: 'mesmer',
-            finisherType: COMBO_FINISHER.PROJECTILE,
-            chance: 0.2
-          }
-        ]
+        comboFinishers: [{ ownerId: 'mesmer', finisherType: COMBO_FINISHER.PROJECTILE, chance: 0.2 }]
       }
     ])
   );

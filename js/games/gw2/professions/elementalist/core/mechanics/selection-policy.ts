@@ -7,6 +7,4 @@ export function elementalistLoadoutIdentity(id: SkillId, catalog: Pick<Canonical
 }
 
 /** An equipped slot selects its attunement variants; shared selection follows declared flip parents. */
-export const elementalistSlotSelectionPolicy = {
-  identity: elementalistLoadoutIdentity
-} satisfies SlotSelectionPolicy;
+export const elementalistSlotSelectionPolicy = { identity: elementalistLoadoutIdentity } satisfies SlotSelectionPolicy;

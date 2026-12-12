@@ -55,10 +55,7 @@ export const MESMER_WEAPONS_FOCUS_SKILL_MECHANICS: Readonly<Record<number, Skill
       spawnAtMs: 1920
     },
     phantasm: true,
-    resource: {
-      mode: 'phantasm',
-      count: 1
-    },
+    resource: { mode: 'phantasm', count: 1 },
     castTimeMs: 640,
     effects: [
       // The player fires the new initial projectile once; only the phantasm attack repeats.

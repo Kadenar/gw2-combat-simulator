@@ -490,11 +490,7 @@ test('trait profile selection validates named effects and preserves cast attribu
 test('trait profiles retain mechanic cancellation ownership independently of cast identity', () => {
   const helpers = createCanonicalCatalog({
     balanceProfiles: [
-      {
-        id: 42,
-        name: 'Owned trait',
-        effects: [{ type: 'boon', boon: 'might', duration: 2, stacks: 1 }]
-      }
+      { id: 42, name: 'Owned trait', effects: [{ type: 'boon', boon: 'might', duration: 2, stacks: 1 }] }
     ]
   });
   const receipts = [];

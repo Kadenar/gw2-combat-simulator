@@ -399,11 +399,7 @@ test('rotation warnings bind only their own navigation action', () => {
   ];
   mountRotationWarnings(container, [
     { time: '', message: 'General notice' },
-    {
-      time: '1.000s',
-      message: 'Rejected <skill>',
-      action: { label: 'Show <source>', activate: () => calls++ }
-    }
+    { time: '1.000s', message: 'Rejected <skill>', action: { label: 'Show <source>', activate: () => calls++ } }
   ]);
   assert.equal((container.innerHTML.match(/<button/g) || []).length, 1);
   assert.match(container.innerHTML, /type="button" class="rotation-warning-link" data-warning-index="1"/);

@@ -23,9 +23,7 @@ test('rotation DPS summary mounts directly after the timeline', () => {
       inserted = elements;
     }
   };
-  const panel = {
-    querySelector: (selector) => (selector === '#rotation-timeline' ? timeline : null)
-  };
+  const panel = { querySelector: (selector) => (selector === '#rotation-timeline' ? timeline : null) };
   const root = {
     getElementById: () => null,
     createElement: () => ({

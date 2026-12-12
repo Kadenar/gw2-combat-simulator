@@ -27,11 +27,7 @@ function advanceDiscreteResource(nextAt: number, tickDelay: number, interval: nu
   const count = Math.max(0, Math.floor((through - next) / period) + 1);
   const ideal = (next + count * period) / 1_000_000;
   const deadline = gw2Time(ideal);
-  return {
-    count,
-    nextAt: deadline,
-    tickDelay: (timeKey(deadline) - timeKey(ideal)) / 1_000_000
-  };
+  return { count, nextAt: deadline, tickDelay: (timeKey(deadline) - timeKey(ideal)) / 1_000_000 };
 }
 
 export interface DiscreteResourceClock extends ResourceClock {

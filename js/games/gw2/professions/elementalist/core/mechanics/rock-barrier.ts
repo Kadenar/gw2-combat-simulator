@@ -54,6 +54,7 @@ const elementalistRockBarrierTasks = {
 };
 
 /** Registers Rock Barrier opening and release with the Core hook assembly. */
-export const elementalistRockBarrierLifecycle = {
-  tasks: elementalistRockBarrierTasks
-} satisfies RuntimeHooks<ElementalistRuntimeState, ElementalistSkill>;
+export const elementalistRockBarrierLifecycle = { tasks: elementalistRockBarrierTasks } satisfies RuntimeHooks<
+  ElementalistRuntimeState,
+  ElementalistSkill
+>;

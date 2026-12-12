@@ -38,13 +38,7 @@ import { runThief } from '#tests/helpers/thief-simulation.js';
 import { bindTriggerPoints } from '#tests/helpers/trigger-points.js';
 
 // Exercise real extension handlers and both phases with minimal duration/resource contracts.
-const self = {
-  includesSelf: true,
-  includesSummons: false,
-  alliedPlayerCount: 0,
-  companionIds: [],
-  recipientCount: 1
-};
+const self = { includesSelf: true, includesSummons: false, alliedPlayerCount: 0, companionIds: [], recipientCount: 1 };
 const shared = { ...self, includesSummons: true, companionIds: ['pet'], recipientCount: 2 };
 const buff = (at, duration = 5, resolvedAudience = self, kind = 'fury', stacks = 1) => ({
   type: 'buff',
@@ -181,9 +175,7 @@ test('extensions preserve past duration and intensity observations across recipi
   const chart = buildTimeSeries(
     { rotationEndTime: 15, observationEndTime: 15, combatEndTime: 15, dpsStartTime: 0, ...effectFields(events, 15) },
     1000,
-    {
-      durationStackCaps: { fury: 30 }
-    }
+    { durationStackCaps: { fury: 30 } }
   );
   assert.equal(chartValueAt(chart.effects.fury, 2000), 8);
   assert.equal(chartValueAt(chart.effects.fury, 7000), 7);
@@ -254,14 +246,7 @@ test('No Quarter consumes scheduled Fury before a tied hit regardless of inserti
       initialize(runtime) {
         runtime.effects.emit({
           kind: 'packet',
-          event: {
-            ...buff(1),
-            type: 'damage',
-            coefficient: 1,
-            weaponStrength: 1000,
-            skillId: 1,
-            skillName: 'Probe'
-          }
+          event: { ...buff(1), type: 'damage', coefficient: 1, weaponStrength: 1000, skillId: 1, skillName: 'Probe' }
         });
         runtime.effects.emit({ kind: 'packet', event: buff(1, 5) });
       }
@@ -273,10 +258,7 @@ test('No Quarter consumes scheduled Fury before a tied hit regardless of inserti
 test('forced critical hits preserve the Fury fact needed by No Quarter', () => {
   const result = runThief(
     [{ type: 'wait', durationMs: 3000 }],
-    {
-      specialization: 'Core',
-      selectedTraitIds: [THIEF_TRAIT_IDS.NO_QUARTER]
-    },
+    { specialization: 'Core', selectedTraitIds: [THIEF_TRAIT_IDS.NO_QUARTER] },
     {
       initialize(runtime) {
         runtime.effects.emit({ kind: 'packet', event: buff(0, 2) });
@@ -504,10 +486,7 @@ test('Essence of Speed extends self Quickness once and ignores ally-only grants'
   for (const includesSelf of [false, true]) {
     const result = runRanger(
       [{ type: 'wait', durationMs: 3000 }],
-      {
-        specialization: 'Soulbeast',
-        selectedTraitIds: [RANGER_TRAIT_IDS.ESSENCE_OF_SPEED]
-      },
+      { specialization: 'Soulbeast', selectedTraitIds: [RANGER_TRAIT_IDS.ESSENCE_OF_SPEED] },
       {
         initialize(runtime) {
           runtime.effects.emit({ kind: 'packet', event: buff(0, 2) });

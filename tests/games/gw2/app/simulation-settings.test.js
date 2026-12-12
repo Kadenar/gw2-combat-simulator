@@ -41,10 +41,7 @@ test('simulation settings normalize invalid storage and persist separately from 
   const values = new Map();
   Object.defineProperty(globalThis, 'localStorage', {
     configurable: true,
-    value: {
-      getItem: (key) => values.get(key) ?? null,
-      setItem: (key, value) => values.set(key, value)
-    }
+    value: { getItem: (key) => values.get(key) ?? null, setItem: (key, value) => values.set(key, value) }
   });
   t.after(() => {
     if (previous) Object.defineProperty(globalThis, 'localStorage', previous);
@@ -141,11 +138,7 @@ function settingsWorkspace(t, initialDelay = 0) {
     setItem: (key, value) => values.set(key, value)
   });
   stubGlobal(t, 'document', {
-    body: {
-      dataset: {},
-      removeAttribute() {},
-      classList: { remove() {}, contains: () => false }
-    },
+    body: { dataset: {}, removeAttribute() {}, classList: { remove() {}, contains: () => false } },
     getElementById: () => null,
     dispatchEvent() {},
     querySelector: () => null,

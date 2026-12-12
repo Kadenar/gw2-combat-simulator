@@ -116,11 +116,7 @@ const baseConfig = Object.freeze({
     expertise: 0,
     vitality: 1000
   }),
-  target: {
-    armor: 2597,
-    defiant: true,
-    conditions: { Vulnerability: 25 }
-  }
+  target: { armor: 2597, defiant: true, conditions: { Vulnerability: 25 } }
 });
 
 const simulate = createObservedProfessionSimulator(thiefProfession, baseConfig);
@@ -391,12 +387,8 @@ test('Dagger attacks restore endurance and apply Shadow Shot blindness', () => {
 });
 
 test('Stealth attacks gain positional damage and consume malice for bonus damage', () => {
-  const front = simulate('Core', ['Cloak and Dagger', 'Backstab'], {
-    target: { defiant: false }
-  });
-  const behind = simulate('Core', ['Cloak and Dagger', 'Backstab'], {
-    target: { defiant: true }
-  });
+  const front = simulate('Core', ['Cloak and Dagger', 'Backstab'], { target: { defiant: false } });
+  const behind = simulate('Core', ['Cloak and Dagger', 'Backstab'], { target: { defiant: true } });
   const skillDamage = (result, name) => result.breakdown.find((entry) => entry.sourceSkill === name)?.damage || 0;
 
   assertFlooredDamageMultiplier(skillDamage(behind, 'Backstab'), skillDamage(front, 'Backstab'), 2);
@@ -429,10 +421,7 @@ test('Stealth attacks gain positional damage and consume malice for bonus damage
   const markedRifle = simulate(
     'Deadeye',
     ["Deadeye's Mark", 'Kneel', 'Three Round Burst', 'Shadow Meld', "Malicious Death's Judgment"],
-    {
-      ...rifleConfig,
-      selectedTraitIds: [TRAIT.MALICIOUS_INTENT]
-    }
+    { ...rifleConfig, selectedTraitIds: [TRAIT.MALICIOUS_INTENT] }
   );
   assertFlooredDamageMultiplier(
     skillDamage(markedRifle, "Malicious Death's Judgment"),
@@ -444,15 +433,9 @@ test('Stealth attacks gain positional damage and consume malice for bonus damage
 
 test('Revealed Training does not empower the stealth attack that reveals the thief', () => {
   const rotation = ['Cloak and Dagger', 'Backstab', 'Double Strike'];
-  const config = {
-    selectedSkillIds: [],
-    attributeInputs: baseAttributeInputs({ power: 2000, precision: 5000 })
-  };
+  const config = { selectedSkillIds: [], attributeInputs: baseAttributeInputs({ power: 2000, precision: 5000 }) };
   const baseline = simulate('Core', rotation, config);
-  const trained = simulate('Core', rotation, {
-    ...config,
-    selectedTraitIds: [TRAIT.REVEALED_TRAINING]
-  });
+  const trained = simulate('Core', rotation, { ...config, selectedTraitIds: [TRAIT.REVEALED_TRAINING] });
   const damage = (result, name) => result.breakdown.find((entry) => entry.sourceSkill === name)?.damage || 0;
 
   assertFlooredDamageMultiplier(damage(trained, 'Backstab'), damage(baseline, 'Backstab'), 1.04);
@@ -475,11 +458,7 @@ test('Specter conditions land with their associated strikes', () => {
     const result = simulate(
       'Specter',
       rotation,
-      {
-        initialShadowForce: 100,
-        primaryWeapon: 'Scepter',
-        secondaryWeapon: 'Dagger'
-      },
+      { initialShadowForce: 100, primaryWeapon: 'Scepter', secondaryWeapon: 'Dagger' },
       observationTail(1000)
     );
     const hits = result.events.filter((event) => event.type === 'damage' && event.skillId === skillId);
@@ -525,10 +504,7 @@ test('interrupted scepter autos advance only after a packet lands', () => {
       const result = simulate(
         'Specter',
         [...setup, { name, interruptMs }],
-        {
-          primaryWeapon: 'Scepter',
-          secondaryWeapon: 'Dagger'
-        },
+        { primaryWeapon: 'Scepter', secondaryWeapon: 'Dagger' },
         observationTail(1500)
       );
       const packets = result.events.filter((event) => event.type === 'damage' && event.skillId === skillId);
@@ -553,10 +529,7 @@ test('scepter autoattack progress survives other damaging skill casts', () => {
     [['Shadow Bolt', 'Measured Shot', 'Endless Night', 'Double Bolt'], ID.TRIPLE_BOLT],
     [['Shadow Bolt', { name: 'Double Bolt', interruptMs: 400 }, 'Measured Shot', 'Triple Bolt'], ID.SHADOW_BOLT]
   ]) {
-    const result = simulate('Specter', rotation, {
-      primaryWeapon: 'Scepter',
-      secondaryWeapon: 'Pistol'
-    });
+    const result = simulate('Specter', rotation, { primaryWeapon: 'Scepter', secondaryWeapon: 'Pistol' });
     assert.deepEqual(result.warnings, []);
     assert.equal(result.planningState.profession[STATE.AUTOATTACK_CHAINS][ID.SHADOW_BOLT] ?? ID.SHADOW_BOLT, expected);
   }
@@ -574,10 +547,7 @@ test('scepter chain expires three seconds after its last successful cast complet
     [['Shadow Bolt', wait(2960), 'Double Bolt'], ID.TRIPLE_BOLT],
     [['Shadow Bolt', wait(3000), 'Shadow Bolt'], ID.DOUBLE_BOLT]
   ]) {
-    const result = simulate('Specter', rotation, {
-      primaryWeapon: 'Scepter',
-      secondaryWeapon: 'Pistol'
-    });
+    const result = simulate('Specter', rotation, { primaryWeapon: 'Scepter', secondaryWeapon: 'Pistol' });
     assert.deepEqual(result.warnings, []);
     assert.equal(result.planningState.profession[STATE.AUTOATTACK_CHAINS][ID.SHADOW_BOLT] ?? ID.SHADOW_BOLT, expected);
   }
@@ -591,10 +561,7 @@ test('scepter chain expires three seconds after its last successful cast complet
 
 test('Measured Shot arms an Endless Night flip that is consumed or expires', () => {
   // A completed opener grants a finite flip; using the child consumes it and waiting expires it.
-  const config = {
-    primaryWeapon: 'Scepter',
-    secondaryWeapon: 'Pistol'
-  };
+  const config = { primaryWeapon: 'Scepter', secondaryWeapon: 'Pistol' };
   const armed = simulate('Specter', ['Measured Shot'], config);
   const measuredShot = armed.events.find((event) => event.type === 'action' && event.skillId === ID.MEASURED_SHOT);
 
@@ -632,9 +599,7 @@ test('Mind Shock grants stability before its delayed strike and stun', () => {
   const result = simulate(
     'Specter',
     [ID.ENTER_SHADOW_SHROUD, ID.MIND_SHOCK],
-    {
-      initialShadowForce: 100
-    },
+    { initialShadowForce: 100 },
     observationTail(4000)
   );
   const stability = result.events.find((event) => event.type === 'buff' && event.kind === 'stability');
@@ -683,16 +648,11 @@ test('Specter traits amplify force gains and add their Siphon recharge reduction
     assert.equal(result.planningState.profession[STATE.SHADOW_CLOCK].value, expectedGain);
   }
 
-  const initiative = simulate('Specter', ['Shadow Sap'], {
-    primaryWeapon: 'Scepter',
-    secondaryWeapon: 'Dagger'
-  });
+  const initiative = simulate('Specter', ['Shadow Sap'], { primaryWeapon: 'Scepter', secondaryWeapon: 'Dagger' });
 
   assert.equal(initiative.planningState.profession[STATE.SHADOW_CLOCK].value, 4);
 
-  const reduced = simulate('Specter', ['Siphon'], {
-    selectedTraitIds: [TRAIT.LEAD_ATTACKS, TRAIT.SLEIGHT_OF_HAND]
-  });
+  const reduced = simulate('Specter', ['Siphon'], { selectedTraitIds: [TRAIT.LEAD_ATTACKS, TRAIT.SLEIGHT_OF_HAND] });
 
   const lead = simulate('Specter', ['Siphon'], { selectedTraitIds: [TRAIT.LEAD_ATTACKS] });
   const sleight = simulate('Specter', ['Siphon'], { selectedTraitIds: [TRAIT.SLEIGHT_OF_HAND] });
@@ -847,11 +807,7 @@ test('Spear slots 2 and 3 expose and enforce their linked chain', () => {
     weaponPaletteRows(
       paletteInputFixture({
         planning: { availability: {}, activeWeaponSet: 1, profession: { [STATE.SPEAR_CHAIN_STAGE]: stage } },
-        build: {
-          ...createThiefBuildDefaults(),
-          weapons: ['Spear', ''],
-          alternateWeapons: ['Spear', '']
-        },
+        build: { ...createThiefBuildDefaults(), weapons: ['Spear', ''], alternateWeapons: ['Spear', ''] },
         specialization: thiefAppAdapter.eliteSpecialization({
           ...createThiefBuildDefaults(),
           weapons: ['Spear', ''],
@@ -914,10 +870,7 @@ test('Spear slots 2 and 3 expose and enforce their linked chain', () => {
     true
   );
 
-  const spearConfig = {
-    primaryWeapon: 'Spear',
-    secondaryWeapon: ''
-  };
+  const spearConfig = { primaryWeapon: 'Spear', secondaryWeapon: '' };
   const afterAutoattack = simulate('Core', ['Barbed Spear'], spearConfig);
 
   assert.equal(afterAutoattack.planningState.profession[STATE.SPEAR_CHAIN_STAGE], 0);
@@ -941,11 +894,7 @@ test('Skale and Devourer Venom grant party charges that proc together on attacks
   const result = simulate(
     'Core',
     ['Skale Venom', 'Devourer Venom', 'Heartseeker'],
-    {
-      selectedSkillIds: [13055, 13093],
-      allies: { count: 4, strikesPerSecond: 10 },
-      target: { conditions: {} }
-    },
+    { selectedSkillIds: [13055, 13093], allies: { count: 4, strikesPerSecond: 10 }, target: { conditions: {} } },
     observationTail(500)
   );
   const buff = (kind) => result.events.find((event) => event.type === 'buff' && event.kind === kind);
@@ -989,10 +938,7 @@ test('Skale and Devourer Venom grant party charges that proc together on attacks
   const limited = simulate(
     'Core',
     ['Skale Venom', 'Devourer Venom', 'Double Strike', 'Wild Strike', 'Lotus Strike', 'Double Strike'],
-    {
-      selectedSkillIds: [13055, 13093],
-      target: { conditions: {} }
-    }
+    { selectedSkillIds: [13055, 13093], target: { conditions: {} } }
   );
   const personalProcs = (skillId) =>
     limited.resolvedEvents.filter(
@@ -1432,11 +1378,7 @@ test('Specter Thieves Guild Well of Sorrow chooses conditions from target state 
 
 test('Antiquary exposes every artifact from Swipe and Scuffle', () => {
   const expectedArtifactIds = [...THIEF_ARTIFACT_IDS.OFFENSIVE, ...THIEF_ARTIFACT_IDS.DEFENSIVE];
-  const config = {
-    selectedSkillIds: [77255],
-    primaryWeapon: 'Axe',
-    secondaryWeapon: 'Dagger'
-  };
+  const config = { selectedSkillIds: [77255], primaryWeapon: 'Axe', secondaryWeapon: 'Dagger' };
 
   const swipe = simulate('Antiquary', ['Skritt Swipe'], config);
 
@@ -1534,18 +1476,12 @@ test('Guitar breakdown separates Rockout and Final Smash without a third conditi
 });
 
 test('Meticulous Custodian upgrades artifact packets and effect durations', () => {
-  const config = {
-    primaryWeapon: 'Sword',
-    secondaryWeapon: 'Pistol'
-  };
+  const config = { primaryWeapon: 'Sword', secondaryWeapon: 'Pistol' };
   const artifact = (name, meticulous = false) =>
     simulate(
       'Antiquary',
       ['Skritt Swipe', thiefCatalog.skills.find((skill) => skill.name === name).id, { type: 'wait', durationMs: 6000 }],
-      {
-        ...config,
-        selectedTraitIds: meticulous ? [TRAIT.METICULOUS_CUSTODIAN] : []
-      }
+      { ...config, selectedTraitIds: meticulous ? [TRAIT.METICULOUS_CUSTODIAN] : [] }
     );
   const damage = (result, match) =>
     result.breakdown.find((entry) => (typeof match === 'function' ? match(entry) : entry.name === match));

@@ -211,10 +211,7 @@ export const necromancerCoreTooltips = {
     // Facts read the same accepted-effect and cast declarations that execute the resource rewards.
     [...castLifeForceGrants(entity), ...(entity.effects ?? []).flatMap(effectLifeForceGrants)]
       .flatMap((action) => [
-        {
-          name: action.label,
-          detail: lifeForce(action.amount.parameters.percent)
-        },
+        { name: action.label, detail: lifeForce(action.amount.parameters.percent) },
         ...(action.amount.parameters.perCondition
           ? [{ name: 'Life force per condition', detail: lifeForce(action.amount.parameters.perCondition.percent) }]
           : [])
@@ -226,9 +223,7 @@ export const necromancerCoreTooltips = {
               {
                 name: 'Life force spent',
                 // Match whole-point in-game facts without rounding the cost used by simulation.
-                detail: entity.cost.amount.toLocaleString('en-US', {
-                  maximumFractionDigits: 0
-                })
+                detail: entity.cost.amount.toLocaleString('en-US', { maximumFractionDigits: 0 })
               }
             ]
       ),

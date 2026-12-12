@@ -26,11 +26,7 @@ const resolved = warriorProfession.resolveProfession({ specialization: 'Bladeswo
 // Supplying Warrior module data also types inline callbacks without parameter annotations or assertions.
 defineNativeModule({
   id: 'Core',
-  data: createNativeModuleData<WarriorSkill>({
-    id: 'Core',
-    traitLines: TRAIT_LINES,
-    skills: []
-  }),
+  data: createNativeModuleData<WarriorSkill>({ id: 'Core', traitLines: TRAIT_LINES, skills: [] }),
   state: { create: () => ({}) },
   hooks: {
     onCastStart(context, cast) {

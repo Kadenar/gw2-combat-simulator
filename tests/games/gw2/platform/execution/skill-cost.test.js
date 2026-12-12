@@ -106,13 +106,7 @@ test('continuous resource admission and payment agree just before recovery readi
         }
       },
       policies: {
-        energy: {
-          kind: 'continuous',
-          state: () => pool,
-          maximum: () => 10,
-          initial: () => 0,
-          recovery: () => 1
-        }
+        energy: { kind: 'continuous', state: () => pool, maximum: () => 10, initial: () => 0, recovery: () => 1 }
       }
     });
     runtime.resourceController.initialize();

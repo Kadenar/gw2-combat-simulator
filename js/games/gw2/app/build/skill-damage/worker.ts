@@ -18,8 +18,6 @@ createGameWorkerEndpoint<Gw2ProfessionSource, SkillDamageWorkerMessage>({
   calculate(profession, { request }) {
     const cache = caches.get(profession) ?? new Map();
     caches.set(profession, cache);
-    return {
-      evaluation: evaluateSkillDamage(request, profession, cache)
-    };
+    return { evaluation: evaluateSkillDamage(request, profession, cache) };
   }
 });

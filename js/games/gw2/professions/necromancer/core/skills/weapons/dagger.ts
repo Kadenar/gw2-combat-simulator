@@ -21,15 +21,7 @@ export const NECROMANCER_WEAPONS_DAGGER_SKILL_MECHANICS: Readonly<Record<number,
     castTimeMs: 360,
     // The slash lands before its aftercast; committed interruptions keep its strike packet.
     interruptCommitMs: 200,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 0.9,
-        hits: 2,
-        atMs: 0,
-        persistsAfterInterrupt: true
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 0.9, hits: 2, atMs: 0, persistsAfterInterrupt: true }]
   },
   [ID.NECROTIC_STAB]: {
     name: 'Necrotic Stab',
@@ -205,12 +197,7 @@ export const NECROMANCER_WEAPONS_DAGGER_SKILL_MECHANICS: Readonly<Record<number,
         coefficient: 1.2,
         hits: 1
       },
-      {
-        type: 'condition',
-        condition: CONDITION.BLINDNESS,
-        stacks: 1,
-        duration: 6
-      }
+      { type: 'condition', condition: CONDITION.BLINDNESS, stacks: 1, duration: 6 }
     ]
   },
   [ID.ENFEEBLING_BLOOD]: {

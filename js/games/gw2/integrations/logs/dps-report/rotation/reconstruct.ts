@@ -382,12 +382,7 @@ function reconstructDpsReportWithProfile(
       specializationName: profile.specializationName,
       recordedActionCount: recordedActionCount(report, player)
     },
-    phase: {
-      index: phaseIndex,
-      name: phase.name,
-      start: phase.start,
-      end: phase.end
-    },
+    phase: { index: phaseIndex, name: phase.name, start: phase.start, end: phase.end },
     sourceActions: recorded.map((action) => ({
       startMs: action.start,
       durationMs: action.end - action.start,

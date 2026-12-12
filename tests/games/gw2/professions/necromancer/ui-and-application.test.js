@@ -28,13 +28,7 @@ const baseConfig = Object.freeze({
     expertise: 0,
     vitality: 1000
   }),
-  target: {
-    armor: 2597,
-    conditions: {
-      Chilled: true,
-      Vulnerability: 25
-    }
-  }
+  target: { armor: 2597, conditions: { Chilled: true, Vulnerability: 25 } }
 });
 
 const simulate = createObservedProfessionSimulator(necromancerProfession, baseConfig);
@@ -51,9 +45,7 @@ test('Cascading Corruption initializes and presents one patched progress cap', (
     const family = withPatchPreview(necromancerProfession, {
       id: patchId,
       label: 'Corruption progress',
-      professions: {
-        necromancer: { balanceProfiles: { [TRAIT.CASCADING_CORRUPTION]: { fields: { maximumStacks } } } }
-      }
+      professions: { necromancer: { balanceProfiles: { [TRAIT.CASCADING_CORRUPTION]: { fields: { maximumStacks } } } } }
     });
     const config = { specialization: 'Harbinger', patchId, initialCascadingCorruptionStacks: savedProgress };
     const planningState = planningFixture(family, config, (runtime) => {
@@ -92,9 +84,7 @@ test('Carapace state tracking follows the inspected observation across Necromanc
     const family = withPatchPreview(necromancerProfession, {
       id: 'carapace-display',
       label: 'Carapace display',
-      professions: {
-        necromancer: { balanceProfiles: { [TRAIT.FLESH_OF_THE_MASTER]: { fields: { maximumStacks } } } }
-      }
+      professions: { necromancer: { balanceProfiles: { [TRAIT.FLESH_OF_THE_MASTER]: { fields: { maximumStacks } } } } }
     });
     const patch = family.resolvePatch({ id: 'carapace-display' });
     for (const specialization of ['Core', 'Reaper', 'Scourge', 'Harbinger', 'Ritualist']) {
@@ -127,10 +117,7 @@ test('Carapace state tracking follows the inspected observation across Necromanc
             rotation: [{ type: 'wait', durationMs: 10000 }]
           },
 
-          adapter: {
-            eliteSpecialization: () => specialization,
-            calculateCursorPreview: () => ({ planningState })
-          },
+          adapter: { eliteSpecialization: () => specialization, calculateCursorPreview: () => ({ planningState }) },
           rotationInsertionIndex: 0
         };
         const carapace = () =>
@@ -200,9 +187,7 @@ test('Necromancer resources and palette change with specialization state', () =>
   const scourgeResources = necromancerProfession.ui.resourceViews({
     catalog: necromancerProfession.catalog,
     specialization: 'Scourge',
-    build: {
-      weapons: ['Spear', '']
-    },
+    build: { weapons: ['Spear', ''] },
     professionState: {
       [STATE.LIFE_FORCE]: { value: 80, maximum: 100, updatedAt: 0, unitsPerSecond: 0 },
 
@@ -210,25 +195,18 @@ test('Necromancer resources and palette change with specialization state', () =>
       [STATE.SHADES]: [10, 20]
     }
   });
-  const reaperEntry = necromancerProfession.ui.paletteGroups({
-    specialization: 'Reaper',
-    professionState: {}
-  })[0].skillIds;
+  const reaperEntry = necromancerProfession.ui.paletteGroups({ specialization: 'Reaper', professionState: {} })[0]
+    .skillIds;
   const reaperBar = necromancerProfession.ui.paletteGroups({
     specialization: 'Reaper',
     professionState: {
-      ...{
-        [STATE.ACTIVE_SHROUD]: 'reaper'
-      },
+      ...{ [STATE.ACTIVE_SHROUD]: 'reaper' },
       [STATE.AVAILABLE_FLIPS]: { [ID.EXIT_REAPERS_SHROUD]: armSkillFlip({}, 0, 0, Infinity) }
     }
   });
   const ritualistPalette = necromancerProfession.ui.paletteGroups({
     specialization: 'Ritualist',
-    professionState: {
-      [STATE.ACTIVE_SHROUD]: '',
-      [STATE.ACTIVE_SPIRITS]: {}
-    }
+    professionState: { [STATE.ACTIVE_SHROUD]: '', [STATE.ACTIVE_SPIRITS]: {} }
   });
 
   assert.deepEqual(
@@ -256,43 +234,28 @@ test('Necromancer resources and palette change with specialization state', () =>
     ['life-force', 'soul-shards', 'active-shades']
   );
   assert.deepEqual(
-    scourgeResources.slice(1).map((resource) => ({
-      displayMode: resource.displayMode,
-      pipStyle: resource.pipStyle,
-      showValue: resource.showValue,
-      value: resource.value
-    })),
+    scourgeResources
+      .slice(1)
+      .map((resource) => ({
+        displayMode: resource.displayMode,
+        pipStyle: resource.pipStyle,
+        showValue: resource.showValue,
+        value: resource.value
+      })),
     [
-      {
-        displayMode: 'counter',
-        pipStyle: 'necromancer-soul-shards',
-        showValue: false,
-        value: 4
-      },
-      {
-        displayMode: 'counter',
-        pipStyle: 'necromancer-scourge-shades',
-        showValue: false,
-        value: 2
-      }
+      { displayMode: 'counter', pipStyle: 'necromancer-soul-shards', showValue: false, value: 4 },
+      { displayMode: 'counter', pipStyle: 'necromancer-scourge-shades', showValue: false, value: 2 }
     ]
   );
   assert.deepEqual(
     necromancerProfession.ui.rotationStateSnapshot({
       balanceContext: withPatchPreview(necromancerProfession).resolvePatch({ id: 'current' }).balanceContext,
       specialization: 'Harbinger',
-      build: {
-        specializations: [{ name: 'Harbinger', traits: '3-3-1' }]
-      },
+      build: { specializations: [{ name: 'Harbinger', traits: '3-3-1' }] },
       professionState: { [STATE.BLIGHT]: 12, [STATE.CASCADING_CORRUPTION_STACKS]: 7 }
     }),
     [
-      {
-        id: 'harbinger-blight',
-        label: 'Blight',
-        value: '12/25',
-        title: 'Current Harbinger Blight stacks'
-      },
+      { id: 'harbinger-blight', label: 'Blight', value: '12/25', title: 'Current Harbinger Blight stacks' },
       {
         id: 'cascading-corruption-stacks',
         label: 'Cascading Corruption',
@@ -306,10 +269,7 @@ test('Necromancer resources and palette change with specialization state', () =>
       .resourceViews({
         catalog: necromancerProfession.catalog,
         specialization: 'Harbinger',
-        build: {
-          weapons: ['Greatsword', ''],
-          alternateWeapons: ['Spear', '']
-        },
+        build: { weapons: ['Greatsword', ''], alternateWeapons: ['Spear', ''] },
         professionState: {
           [STATE.LIFE_FORCE]: { value: 80, maximum: 100, updatedAt: 0, unitsPerSecond: 0 },
 
@@ -388,10 +348,7 @@ test('Necromancer renders life force above its F-skills', async () => {
   assert.doesNotMatch(html, /data-resource-id="cascading-corruption"/);
 
   app.build.weapons = ['Spear', ''];
-  app.build.specializations[2] = {
-    name: 'Scourge',
-    traits: '1-1-2'
-  };
+  app.build.specializations[2] = { name: 'Scourge', traits: '1-1-2' };
   app.analysis.state.results = {
     planningState: {
       effects: [],
@@ -455,14 +412,8 @@ test('Necromancer shroud transitions stay adjacent and toggle availability', () 
     ['Harbinger', 'harbinger', ID.HARBINGER_SHROUD, ID.EXIT_HARBINGER_SHROUD],
     ['Ritualist', 'ritualist', ID.RITUALISTS_SHROUD, ID.EXIT_RITUALISTS_SHROUD]
   ]) {
-    const inactiveContext = {
-      specialization,
-      professionState: { [STATE.ACTIVE_SHROUD]: '' }
-    };
-    const activeContext = {
-      specialization,
-      professionState: { [STATE.ACTIVE_SHROUD]: shroud }
-    };
+    const inactiveContext = { specialization, professionState: { [STATE.ACTIVE_SHROUD]: '' } };
+    const activeContext = { specialization, professionState: { [STATE.ACTIVE_SHROUD]: shroud } };
 
     for (const context of [inactiveContext, activeContext]) {
       assert.deepEqual(

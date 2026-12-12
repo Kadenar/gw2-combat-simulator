@@ -61,10 +61,7 @@ export async function assertManifestRegressions(
 
       if (preset.rotation) assert.ok(rotation.length > 0, label);
 
-      const build = adapter.toApplicationBuild({
-        ...savedBuild,
-        rotation
-      });
+      const build = adapter.toApplicationBuild({ ...savedBuild, rotation });
       assert.equal(build.schemaVersion, adapter.profession.createBuildDefaults().schemaVersion, label);
       const config = adapter
         .createBuildContext({
@@ -101,12 +98,7 @@ export async function assertManifestRegressions(
       } else if (result.warnings.length) unexpectedWarnings.push({ label, warnings: result.warnings });
 
       if (!Number.isFinite(result.dps) || dpsError > 0.01) {
-        mismatches.push({
-          label,
-          expectedDps: preset.benchmarkDps,
-          actualDps: result.dps,
-          relativeError: dpsError
-        });
+        mismatches.push({ label, expectedDps: preset.benchmarkDps, actualDps: result.dps, relativeError: dpsError });
       }
     }
   }

@@ -29,10 +29,7 @@ interface SimulationConfigOptions extends Omit<BuildContextInput, 'patch'> {
 /** Keep baseline and modifier comparisons stable while preserving all other simulation settings. */
 export function deterministicSimulationConfig(config: Gw2Config): Gw2Config {
   return config.randomness?.mode === SIMULATION_RANDOMNESS_MODES.STOCHASTIC
-    ? {
-        ...config,
-        randomness: { ...config.randomness, mode: SIMULATION_RANDOMNESS_MODES.DETERMINISTIC }
-      }
+    ? { ...config, randomness: { ...config.randomness, mode: SIMULATION_RANDOMNESS_MODES.DETERMINISTIC } }
     : config;
 }
 

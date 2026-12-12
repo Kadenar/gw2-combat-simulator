@@ -94,18 +94,14 @@ const MECH_WEAPON_PROFILE_BY_SKILL_ID: ReadonlyMap<SkillId, string> = new Map<Sk
 ]);
 
 /** Resolves the mech-native weapon profile and its damage-per-coefficient baseline. */
-function mechWeaponScaling(skillId: SkillId | null | undefined): Readonly<{
-  damagePerCoefficient: number;
-  profileId: string;
-}> {
+function mechWeaponScaling(
+  skillId: SkillId | null | undefined
+): Readonly<{ damagePerCoefficient: number; profileId: string }> {
   // Fall back to type-2 (melee) profile for any mech attack whose native
   // weapon profile has not yet been empirically measured.
   const profileId = (skillId == null ? null : MECH_WEAPON_PROFILE_BY_SKILL_ID.get(skillId)) || MECH_TYPE_2_PROFILE_ID;
   const midpoint = weaponStrengthMidpoint(weaponStrengthProfile(profileId));
-  return {
-    damagePerCoefficient: (midpoint * MECH_REFERENCE_POWER) / STANDARD_TARGET_ARMOR,
-    profileId
-  };
+  return { damagePerCoefficient: (midpoint * MECH_REFERENCE_POWER) / STANDARD_TARGET_ARMOR, profileId };
 }
 
 /** Native attacks and replay decoration share scaling fields without changing packet attribution or activation. */
@@ -134,10 +130,7 @@ interface MechImpactPayload {
 /** Commands and basic attacks share the mech's direct or copied Quickness, evaluated at execution time. */
 export function engineerMechHasQuickness(context: MechanicQueriesOf<EngineerRuntime>, at: number): boolean {
   return (
-    context.combat.activeBoonStacks(BOON.QUICKNESS, at, 1, {
-      actor: 'companion',
-      companionId: 'engineer.mech'
-    }) > 0
+    context.combat.activeBoonStacks(BOON.QUICKNESS, at, 1, { actor: 'companion', companionId: 'engineer.mech' }) > 0
   );
 }
 
@@ -276,10 +269,7 @@ function stepMechAttack(
   const effects = mechImpactEffects(skillId, skill.effects || [], quickness);
   // Separate windup from impact so a command can supersede an attack that has not landed yet.
   const impactMs = effects.find((effect) => effect.type === 'strike')?.atMs || 0;
-  context.schedule('engineer.mech-impact', at + impactMs / 1000, {
-    skillId,
-    previousCommandEnd: state.mech.busyUntil
-  });
+  context.schedule('engineer.mech-impact', at + impactMs / 1000, { skillId, previousCommandEnd: state.mech.busyUntil });
 
   const castMs = quickness ? summonQuicknessCastTimeMs(skill) : skill.castTimeMs || 0;
   const recovery = cannon?.recovery ?? MECHANIST_ATTACK_TIMING.meleeChainRecovery[phase];

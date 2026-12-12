@@ -39,13 +39,7 @@
     { "name": "Critical Strikes", "traits": "3-2-1" },
     { "name": "Deadeye", "traits": "3-3-3" }
   ],
-  "selectedSkillIds": {
-    "Heal": 45088,
-    "Utility1": 13046,
-    "Utility2": 41372,
-    "Utility3": 41158,
-    "Elite": 45508
-  },
+  "selectedSkillIds": { "Heal": 45088, "Utility1": 13046, "Utility2": 41372, "Utility3": 41158, "Elite": 45508 },
   "selectedDodge": "Dodge",
   "assumptions": {
     "might": 25,

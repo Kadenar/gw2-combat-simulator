@@ -37,12 +37,7 @@ export const GUARDIAN_WEAPONS_LONGBOW_SKILL_MECHANICS: Readonly<Record<number, S
     cooldown: 4,
     castTimeMs: 680,
     effects: [
-      {
-        type: 'strike',
-        ticks: [{ atMs: 680, coefficient: 2.8 }],
-        timingAnchor: 'castStart',
-        timingScale: 'fixed'
-      }
+      { type: 'strike', ticks: [{ atMs: 680, coefficient: 2.8 }], timingAnchor: 'castStart', timingScale: 'fixed' }
     ]
   },
   [ID.DEFLECTING_SHOT]: {
@@ -58,14 +53,8 @@ export const GUARDIAN_WEAPONS_LONGBOW_SKILL_MECHANICS: Readonly<Record<number, S
     effects: impactEffects(
       { atMs: 640, timingAnchor: 'castStart', timingScale: 'fixed', persistsAfterInterrupt: true },
       [
-        {
-          type: 'strike',
-          coefficient: 1.8
-        },
-        {
-          type: 'control',
-          controlKind: CONTROL.KNOCKBACK
-        }
+        { type: 'strike', coefficient: 1.8 },
+        { type: 'control', controlKind: CONTROL.KNOCKBACK }
       ]
     )
   },
@@ -101,12 +90,7 @@ export const GUARDIAN_WEAPONS_LONGBOW_SKILL_MECHANICS: Readonly<Record<number, S
         timingAnchor: 'castEnd',
         timingScale: 'fixed'
       },
-      {
-        type: 'condition',
-        condition: CONDITION.BURNING,
-        stacks: 1,
-        duration: 12
-      }
+      { type: 'condition', condition: CONDITION.BURNING, stacks: 1, duration: 12 }
     ]
   },
   [ID.HUNTERS_WARD]: {

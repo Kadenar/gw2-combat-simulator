@@ -402,9 +402,7 @@ test('Dragon Trigger admits its exact deadline then expires autonomously and sta
   const patched = withPatchPreview(warriorProfession, {
     id: 'short-trigger',
     label: 'Short charge deadline',
-    professions: {
-      warrior: { skills: { [ID.DRAGON_TRIGGER]: { fields: { duration: { from: 30, to: 0.48 } } } } }
-    }
+    professions: { warrior: { skills: { [ID.DRAGON_TRIGGER]: { fields: { duration: { from: 30, to: 0.48 } } } } } }
   });
   const config = { patchId: 'short-trigger', initialResource: 20 };
   const released = run(['Dragon Trigger', slash(2), combat], config, patched);
@@ -430,10 +428,7 @@ test('cast-bar skills exit charging at acceptance, while instant skills retain t
   assert.equal(state(instant).dragonCharges.value, 2);
   const exited = run(
     ['Dragon Trigger', wait(240), { name: 'Combat Stimulant', interruptAfterMs: 1 }, wait(500), slash(1), combat],
-    {
-      initialResource: 30,
-      selectedSkillIds: [62978]
-    }
+    { initialResource: 30, selectedSkillIds: [62978] }
   );
   const rejectedSlash = exited.steps.find((step) => step.skillId === ID.DRAGON_SLASH_FORCE);
   assert.equal(rejectedSlash.invalid, true);
@@ -828,10 +823,12 @@ test('cartridge component removal separates its bonus and Burning and a removed 
 test('release choices use native charge outcomes and disable unreachable levels without future Flow assumptions', () => {
   const config = { initialResource: 25, selectedTraitIds: [TRAIT.DARING_DRAGON] };
   const skill = warriorProfession.catalog.skillsById.get(ID.DRAGON_SLASH_FORCE);
-  const model = warriorProfession.ui.castEditor({ specialization: 'Bladesworn' }, skill).prepare({
-    preview: (command) => run(['Dragon Trigger', ...(command ? [command] : [])], config),
-    formatTime: (ms) => `${(ms / 1000).toFixed(3)}s`
-  });
+  const model = warriorProfession.ui
+    .castEditor({ specialization: 'Bladesworn' }, skill)
+    .prepare({
+      preview: (command) => run(['Dragon Trigger', ...(command ? [command] : [])], config),
+      formatTime: (ms) => `${(ms / 1000).toFixed(3)}s`
+    });
   assert.deepEqual(
     model.choices.map((choice) => choice.id),
     ['maximum', '1', '2', '3', '4', '5']
@@ -913,10 +910,7 @@ test('Fierce as Fire scales its authored grant by committed ammunition', () => {
   });
   const result = run(
     ['Unsheathe Gunsaber', { type: 'cast', skillId: 62732 }],
-    {
-      patchId: 'fierce-count',
-      selectedTraitIds: [TRAIT.FIERCE_AS_FIRE]
-    },
+    { patchId: 'fierce-count', selectedTraitIds: [TRAIT.FIERCE_AS_FIRE] },
     source
   );
   assert.deepEqual(result.warnings, []);

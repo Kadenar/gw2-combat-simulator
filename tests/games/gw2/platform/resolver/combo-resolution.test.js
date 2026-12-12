@@ -28,12 +28,7 @@ const query = {
   activeWeaponSetAt: () => 1
 };
 
-const helpers = {
-  conditionName: (name) => name,
-  skills: [],
-  skillsById: new Map(),
-  weaponStrength: () => 1000
-};
+const helpers = { conditionName: (name) => name, skills: [], skillsById: new Map(), weaponStrength: () => 1000 };
 
 function field(fieldId, fieldType, at = 0, expiresAt = 5) {
   return {
@@ -115,11 +110,7 @@ test('combo boon resolution samples changing live concentration instead of confi
       stacks: 1
     },
     ...[0.25, 1, 3].map((at) =>
-      finisher(`duration:${at}`, 'fire:duration', {
-        at,
-        effectAt: at,
-        finisherType: 'Blast'
-      })
+      finisher(`duration:${at}`, 'fire:duration', { at, effectAt: at, finisherType: 'Blast' })
     )
   ];
   const result = resolveTestGw2Events({
@@ -285,12 +276,7 @@ test('Burning Bolts separates combo damage and preserves trigger attribution', (
 });
 
 test('explicit bindings resolve one authoritative combo at effectAt', () => {
-  const result = resolve([
-    field('fire:1', 'Fire'),
-    finisher('projectile:1', 'fire:1', {
-      effectAt: 3
-    })
-  ]);
+  const result = resolve([field('fire:1', 'Fire'), finisher('projectile:1', 'fire:1', { effectAt: 3 })]);
   const combo = result.resolvedEvents.find((event) => event.type === 'combo');
   const burning = result.resolvedEvents.find((event) => event.type === 'condition' && event.condition === 'Burning');
 
@@ -512,10 +498,7 @@ test('target death rejects distinct same-time combo finishers and reactions', ()
         })
       )
     ],
-    {
-      relic: 'Bloodstone',
-      target: { armor: 2597, health: 1 }
-    }
+    { relic: 'Bloodstone', target: { armor: 2597, health: 1 } }
   );
 
   assert.equal(result.deathTime, 0.52);

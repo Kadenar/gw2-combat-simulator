@@ -570,9 +570,7 @@ test('Firebrand page exhaustion waits on the selected recovery policy and disabl
   const patched = withPatchPreview(guardianProfession, {
     id: 'no-pages',
     label: 'No page regeneration',
-    professions: {
-      guardian: { balanceProfiles: { [TRAIT.PURITY_OF_WORD]: { fields: { pulseInterval: 0 } } } }
-    }
+    professions: { guardian: { balanceProfiles: { [TRAIT.PURITY_OF_WORD]: { fields: { pulseInterval: 0 } } } } }
   });
   const result = run(
     [ID.TOME_OF_JUSTICE, ID.SEARING_SPELL],
@@ -592,9 +590,7 @@ test('Firebrand mantra selection survives Alacrity refreshes and explicit resets
       const result = run(
         rotation,
         { ...firebrand, selectedSkillIds },
-        {
-          initialize: (runtime) => boon(runtime, 'alacrity', 0.5, 1)
-        }
+        { initialize: (runtime) => boon(runtime, 'alacrity', 0.5, 1) }
       );
       const runtime = observedRuntime(result);
       assert.deepEqual(result.warnings, []);
@@ -735,9 +731,7 @@ test('removed Firebrand components preserve independent page grants and Might wi
     id: 'firebrand-components',
     label: 'Firebrand component removal',
     professions: {
-      guardian: {
-        skills: { [ashesBurningSkill.id]: { removeEffects: [{ type: 'condition', all: true }] } }
-      }
+      guardian: { skills: { [ashesBurningSkill.id]: { removeEffects: [{ type: 'condition', all: true }] } } }
     }
   });
   const result = run(

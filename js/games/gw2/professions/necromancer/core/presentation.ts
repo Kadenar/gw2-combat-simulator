@@ -31,21 +31,9 @@ import { buildAssumptionControls } from '#gw2/professions/shared/build-assumptio
 import { PROFESSION_STATE_IDS as STATE } from '#gw2/professions/state-ids.js';
 
 const NECROMANCER_EFFECT_PRESENTATIONS: readonly ProfessionEffectPresentation[] = Object.freeze([
-  {
-    id: 'necromancer-deaths-carapace',
-    kind: 'necromancer-deaths-carapace',
-    name: "Death's Carapace"
-  },
-  {
-    id: 'necromancer-taste-for-blood',
-    kind: 'taste-for-blood',
-    name: 'Taste for Blood'
-  },
-  {
-    id: 'necromancer-soul-barbs',
-    kind: 'necromancer-soul-barbs',
-    name: 'Soul Barbs'
-  }
+  { id: 'necromancer-deaths-carapace', kind: 'necromancer-deaths-carapace', name: "Death's Carapace" },
+  { id: 'necromancer-taste-for-blood', kind: 'taste-for-blood', name: 'Taste for Blood' },
+  { id: 'necromancer-soul-barbs', kind: 'necromancer-soul-barbs', name: 'Soul Barbs' }
 ]);
 
 export function necromancerUiState(context: Pick<NecromancerUiContext, 'professionState'>): NecromancerUiState {
@@ -109,22 +97,11 @@ export function necromancerTransformPaletteGroups(
   const shroudSkills = shroud ? shroudSkillIds(catalog, shroud) : [];
 
   if (shroudSkills.length) {
-    groups.push({
-      id: 'shroud',
-      label: 'Sh',
-      skillIds: [...new Set(shroudSkills)],
-      color: '#4d9560',
-      stackId
-    });
+    groups.push({ id: 'shroud', label: 'Sh', skillIds: [...new Set(shroudSkills)], color: '#4d9560', stackId });
   }
 
   if (state[STATE.ACTIVE_SHROUD] === 'lich') {
-    groups.push({
-      id: 'lich',
-      label: 'Lch',
-      skillIds: [...NECROMANCER_LICH_SKILL_IDS],
-      color: '#78b886'
-    });
+    groups.push({ id: 'lich', label: 'Lch', skillIds: [...NECROMANCER_LICH_SKILL_IDS], color: '#78b886' });
   }
 
   groups.push({

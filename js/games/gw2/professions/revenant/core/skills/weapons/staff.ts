@@ -18,15 +18,7 @@ export const REVENANT_WEAPONS_STAFF_SKILL_MECHANICS: Readonly<Record<number, Ski
     cooldown: 0,
     energyCost: 0,
     castTimeMs: 440,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 0.65,
-        hits: 1,
-        name: 'Rapid Swipe',
-        actorType: ACTOR.PLAYER
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 0.65, hits: 1, name: 'Rapid Swipe', actorType: ACTOR.PLAYER }]
   },
   [ID.FORCEFUL_BASH]: {
     name: 'Forceful Bash',
@@ -39,15 +31,7 @@ export const REVENANT_WEAPONS_STAFF_SKILL_MECHANICS: Readonly<Record<number, Ski
     cooldown: 0,
     energyCost: 0,
     castTimeMs: 440,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 0.75,
-        hits: 1,
-        name: 'Forceful Bash',
-        actorType: ACTOR.PLAYER
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 0.75, hits: 1, name: 'Forceful Bash', actorType: ACTOR.PLAYER }]
   },
   [ID.REJUVENATING_ASSAULT]: {
     name: 'Rejuvenating Assault',
@@ -85,20 +69,8 @@ export const REVENANT_WEAPONS_STAFF_SKILL_MECHANICS: Readonly<Record<number, Ski
     energyCost: 5,
     castTimeMs: 520,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1.5,
-        hits: 1,
-        name: "Mender's Rebuke",
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.WEAKNESS,
-        stacks: 1,
-        duration: 3,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'strike', coefficient: 1.5, hits: 1, name: "Mender's Rebuke", actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.WEAKNESS, stacks: 1, duration: 3, actorType: ACTOR.PLAYER }
     ]
   },
   [ID.WARDING_RIFT]: {
@@ -111,20 +83,8 @@ export const REVENANT_WEAPONS_STAFF_SKILL_MECHANICS: Readonly<Record<number, Ski
     energyCost: 10,
     castTimeMs: 1000,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 0.4,
-        hits: 1,
-        name: 'Warding Rift',
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.BLINDNESS,
-        stacks: 1,
-        duration: 4,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'strike', coefficient: 0.4, hits: 1, name: 'Warding Rift', actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.BLINDNESS, stacks: 1, duration: 4, actorType: ACTOR.PLAYER }
     ]
   },
   [ID.RENEWING_WAVE]: {
@@ -160,11 +120,7 @@ export const REVENANT_WEAPONS_STAFF_SKILL_MECHANICS: Readonly<Record<number, Ski
         timingAnchor: 'castStart',
         timingScale: 'cast'
       },
-      {
-        type: 'control',
-        actorType: ACTOR.PLAYER,
-        controlKind: CONTROL.KNOCKBACK
-      }
+      { type: 'control', actorType: ACTOR.PLAYER, controlKind: CONTROL.KNOCKBACK }
     ]
   }
 };

@@ -28,8 +28,5 @@ export const vindicatorState = defineProfessionSpecializationState('Vindicator',
 /** Select public fields without mutating their owner; the planning observer detaches the result. */
 export function projectVindicatorPlanningState(input: Gw2PlanningStateInput<SpecializationRuntimeState>) {
   const state = vindicatorState.from(input.profession);
-  return {
-    [STATE.REAVERS_CURSE_UNTIL]: state.reaversCurseUntil,
-    [STATE.ALLIANCE_FACTION]: state.allianceFaction
-  };
+  return { [STATE.REAVERS_CURSE_UNTIL]: state.reaversCurseUntil, [STATE.ALLIANCE_FACTION]: state.allianceFaction };
 }

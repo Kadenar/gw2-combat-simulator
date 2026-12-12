@@ -51,10 +51,7 @@ const harbingerElixirTasks = {
     launchElixir(runtime, cast, impactAt);
   },
   [IMPACT](runtime, data) {
-    const { cast, empowered } = data as {
-      cast: RuntimeCast<NecromancerSkill>;
-      empowered: boolean;
-    };
+    const { cast, empowered } = data as { cast: RuntimeCast<NecromancerSkill>; empowered: boolean };
     const action = requireSkillAction(cast.skill, 'empowered');
     // The elixir's Blight grant contributes to its own damage, including when the grant reaches the cap.
     const blight = grantBlight(runtime, skillNumber(cast.skill, 'blightGain'));

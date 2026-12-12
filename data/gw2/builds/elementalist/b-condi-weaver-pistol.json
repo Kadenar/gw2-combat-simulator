@@ -30,44 +30,17 @@
   "utility": "Tuning Icicle",
   "jadeBotCore": true,
   "infusions": [
-    {
-      "stat": "Expertise",
-      "count": 18
-    },
-    {
-      "stat": "Precision",
-      "count": 0
-    },
-    {
-      "stat": "Power",
-      "count": 0
-    },
-    {
-      "stat": "Condition Damage",
-      "count": 0
-    }
+    { "stat": "Expertise", "count": 18 },
+    { "stat": "Precision", "count": 0 },
+    { "stat": "Power", "count": 0 },
+    { "stat": "Condition Damage", "count": 0 }
   ],
   "specializations": [
-    {
-      "name": "Fire",
-      "traits": "1-1-2"
-    },
-    {
-      "name": "Earth",
-      "traits": "2-1-2"
-    },
-    {
-      "name": "Weaver",
-      "traits": "1-1-1"
-    }
+    { "name": "Fire", "traits": "1-1-2" },
+    { "name": "Earth", "traits": "2-1-2" },
+    { "name": "Weaver", "traits": "1-1-1" }
   ],
-  "selectedSkillIds": {
-    "Heal": 5503,
-    "Utility1": 40183,
-    "Utility2": 5542,
-    "Utility3": 5571,
-    "Elite": 43638
-  },
+  "selectedSkillIds": { "Heal": 5503, "Utility1": 40183, "Utility2": 5542, "Utility3": 5571, "Elite": 43638 },
   "assumptions": {
     "simulationMode": "deterministic",
     "hitboxSize": "small",
@@ -105,10 +78,5 @@
   "evokerElement": "Fire",
   "initialEvokerCharges": 6,
   "initialEvokerEmpowered": 0,
-  "pistolBullets": {
-    "Fire": true,
-    "Water": false,
-    "Air": false,
-    "Earth": true
-  }
+  "pistolBullets": { "Fire": true, "Water": false, "Air": false, "Earth": true }
 }

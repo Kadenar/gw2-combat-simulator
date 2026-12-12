@@ -40,11 +40,7 @@ function lifetimeContext(traits = [], rechargeRate = 1) {
     fullEnd: 0,
     rechargeWork: 0,
     action: {},
-    state: {
-      time: 0,
-      activeWeaponSet: 1,
-      profession: profession.createState(config)
-    },
+    state: { time: 0, activeWeaponSet: 1, profession: profession.createState(config) },
     hasBuff: () => false,
     tasks: { nextAt: () => Infinity },
     eventsOfType: (type) => events.filter((event) => event.type === type)
@@ -346,10 +342,7 @@ test('pending mirrors use task anchors, cast scaling, and the live-clock clamp',
       start: 1,
       fullEnd: 5,
       effectiveEnd: 2,
-      skill: {
-        castTimeMs: 2000,
-        tasks: [{ type: 'mesmer.mirage.create-mirror', timingAnchor, timingScale, atMs }]
-      }
+      skill: { castTimeMs: 2000, tasks: [{ type: 'mesmer.mirage.create-mirror', timingAnchor, timingScale, atMs }] }
     });
     assert.deepEqual(context.profession.specialization.state.pendingMirrors, [
       { activationId: 'mirror-cast', at: expected }

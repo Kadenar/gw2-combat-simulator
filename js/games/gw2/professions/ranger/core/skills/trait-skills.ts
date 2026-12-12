@@ -21,10 +21,7 @@ export const RANGER_CORE_TRAIT_SKILLS: readonly Skill[] = [
         boon: BOON.FURY,
         duration: 5,
         stacks: 1,
-        audience: {
-          recipients: RECIPIENT.PARTY,
-          maximumRecipients: 5
-        }
+        audience: { recipients: RECIPIENT.PARTY, maximumRecipients: 5 }
       },
       {
         name: BOON.MIGHT,
@@ -32,10 +29,7 @@ export const RANGER_CORE_TRAIT_SKILLS: readonly Skill[] = [
         boon: BOON.MIGHT,
         duration: 5,
         stacks: 6,
-        audience: {
-          recipients: RECIPIENT.PARTY,
-          maximumRecipients: 5
-        }
+        audience: { recipients: RECIPIENT.PARTY, maximumRecipients: 5 }
       },
       {
         name: BOON.SWIFTNESS,
@@ -43,29 +37,15 @@ export const RANGER_CORE_TRAIT_SKILLS: readonly Skill[] = [
         boon: BOON.SWIFTNESS,
         duration: 5,
         stacks: 1,
-        audience: {
-          recipients: RECIPIENT.PARTY,
-          maximumRecipients: 5
-        }
+        audience: { recipients: RECIPIENT.PARTY, maximumRecipients: 5 }
       },
-      {
-        name: CONDITION.WEAKNESS,
-        type: 'condition',
-        condition: CONDITION.WEAKNESS,
-        duration: 5,
-        stacks: 1
-      },
+      { name: CONDITION.WEAKNESS, type: 'condition', condition: CONDITION.WEAKNESS, duration: 5, stacks: 1 },
       {
         type: 'custom',
         eventType: 'proc',
         event: { name: 'Lesser Call of the Wild - Blast Finisher', procType: 'trait' },
         name: 'Blast Finisher',
-        comboFinishers: [
-          {
-            ownerId: 'ranger',
-            finisherType: COMBO_FINISHER.BLAST
-          }
-        ]
+        comboFinishers: [{ ownerId: 'ranger', finisherType: COMBO_FINISHER.BLAST }]
       }
     ]
   },
@@ -80,13 +60,7 @@ export const RANGER_CORE_TRAIT_SKILLS: readonly Skill[] = [
     cooldown: 20,
     castTimeMs: 0,
     effects: [
-      {
-        name: CONDITION.IMMOBILIZED,
-        type: 'condition',
-        condition: CONDITION.IMMOBILIZED,
-        duration: 1,
-        stacks: 1
-      },
+      { name: CONDITION.IMMOBILIZED, type: 'condition', condition: CONDITION.IMMOBILIZED, duration: 1, stacks: 1 },
       {
         name: CONDITION.CRIPPLED,
         type: 'condition',

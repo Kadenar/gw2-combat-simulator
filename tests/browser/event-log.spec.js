@@ -167,15 +167,7 @@ test('event log tree starts collapsed, traces causes, and reveals rows from the 
     const partOf = { kind: 'recorded', label: 'part of' };
     mountEventLog(document.getElementById('log'), [
       { at: 0, type: 'cast', description: 'CAST Strike (500ms)', id: 'c1', ordinal: 1, span: 0.5 },
-      {
-        at: 0.5,
-        type: 'damage',
-        description: 'HIT Strike',
-        id: 'h1',
-        parentId: 'c1',
-        parentLink: partOf,
-        metric: 10
-      },
+      { at: 0.5, type: 'damage', description: 'HIT Strike', id: 'h1', parentId: 'c1', parentLink: partOf, metric: 10 },
       {
         at: 0.5,
         type: 'trigger',

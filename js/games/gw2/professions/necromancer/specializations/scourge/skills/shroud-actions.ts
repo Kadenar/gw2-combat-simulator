@@ -69,6 +69,7 @@ const scourgeShroudActions = {
 } satisfies NonNullable<RuntimeHooks<NecromancerRuntimeState, NecromancerSkill>['sideEffectHandlers']>;
 
 /** Shroud actions author effects; barrier rewards observe accepted buffs through the shared resolver. */
-export const scourgeShroudLifecycle = {
-  sideEffectHandlers: scourgeShroudActions
-} satisfies RuntimeHooks<NecromancerRuntimeState, NecromancerSkill>;
+export const scourgeShroudLifecycle = { sideEffectHandlers: scourgeShroudActions } satisfies RuntimeHooks<
+  NecromancerRuntimeState,
+  NecromancerSkill
+>;

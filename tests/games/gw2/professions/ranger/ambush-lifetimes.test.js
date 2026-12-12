@@ -99,10 +99,7 @@ test('all supported weapon ambushes share availability and Let Loose ownership',
     assert.ok(skill?.unleashedAmbushSkill, String(skillId));
     const result = runRanger(
       [ID.UNLEASH_RANGER, skillId],
-      {
-        ...config,
-        primaryWeapon: skill.weapon
-      },
+      { ...config, primaryWeapon: skill.weapon },
       { observation: { kind: 'tail', durationMs: 5000 } }
     );
     assert.deepEqual(result.warnings, [], skill.name);
@@ -132,10 +129,7 @@ test('Toxic Shot checks existing poison at impact and preserves its condition ow
   ]) {
     const result = runRanger(
       [ID.UNLEASH_RANGER, ID.TOXIC_SHOT],
-      {
-        specialization: 'Untamed',
-        primaryWeapon: 'Shortbow'
-      },
+      { specialization: 'Untamed', primaryWeapon: 'Shortbow' },
       {
         observation: { kind: 'tail', durationMs: 2000 },
         initialize(runtime) {

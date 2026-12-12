@@ -26,12 +26,7 @@ export interface ElementalistAttunementReentry extends AttunementEntry {
 export type ElementalistEntryTransition = ElementalistAttunementSwap | ElementalistAttunementReentry;
 
 export type ElementalistTransition =
-  | ElementalistEntryTransition
-  | {
-      readonly kind: 'fresh-air';
-      readonly at: number;
-      readonly sourceSkill?: string;
-    };
+  ElementalistEntryTransition | { readonly kind: 'fresh-air'; readonly at: number; readonly sourceSkill?: string };
 
 export interface ElementalistTransitionDelivery<T extends ElementalistTransition = ElementalistTransition> {
   readonly transition: T;
@@ -73,11 +68,6 @@ export function queueElementalistTransition(
             : {})
         };
   // Fresh Air belongs to the triggering critical hit's activation as well as its causal chain.
-  const cause = runtime.effects.emit({
-    kind: 'packet',
-    event,
-    cause: triggeringEvent,
-    receipt: true
-  });
+  const cause = runtime.effects.emit({ kind: 'packet', event, cause: triggeringEvent, receipt: true });
   runtime.schedule(ELEMENTALIST_TRANSITION_TASK, transition.at, { transition, cause }, undefined, priority);
 }

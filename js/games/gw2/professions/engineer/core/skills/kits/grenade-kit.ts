@@ -38,13 +38,7 @@ export const ENGINEER_GRENADE_KIT_SKILL_MECHANICS: Readonly<Record<string, Skill
     castTimeMs: 680,
     interruptCommitMs: 400,
     retainsCastLockoutAfterInterrupt: true,
-    comboFinishers: [
-      {
-        ownerId: 'engineer',
-        finisherType: COMBO_FINISHER.PROJECTILE,
-        chance: 0.2
-      }
-    ],
+    comboFinishers: [{ ownerId: 'engineer', finisherType: COMBO_FINISHER.PROJECTILE, chance: 0.2 }],
     effects: [
       {
         weaponStrengthProfileId: 'bundle.ascended',
@@ -119,13 +113,7 @@ export const ENGINEER_GRENADE_KIT_SKILL_MECHANICS: Readonly<Record<string, Skill
         damageKind: 'explosion',
         projectile: true
       },
-      {
-        type: 'condition',
-        condition: CONDITION.BLINDNESS,
-        stacks: 1,
-        duration: 5,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'condition', condition: CONDITION.BLINDNESS, stacks: 1, duration: 5, actorType: ACTOR.PLAYER }
     ]
   },
   [ID.FREEZE_GRENADE]: {

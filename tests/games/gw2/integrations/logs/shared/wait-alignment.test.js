@@ -69,9 +69,7 @@ test('Warrior replay preserves idle gaps with the selected trait and active offh
       actions.map((action) => ({ ...action, skill: resolveSkill(action) })),
       0,
       null,
-      {
-        commandFor: (action) => ({ type: 'cast', skillId: action.skillId })
-      }
+      { commandFor: (action) => ({ type: 'cast', skillId: action.skillId }) }
     );
     assert.deepEqual(
       rotation.filter((command) => command.type === 'wait'),

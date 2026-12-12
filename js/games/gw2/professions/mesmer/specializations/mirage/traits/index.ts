@@ -69,9 +69,7 @@ const nomadsEndurance = defineTrait<MesmerSkill>({
 /** Renewing Oasis owns tuning consumed at the ordered cloak, ambush, or shatter boundary. */
 const renewingOasis = defineTrait<MesmerSkill>({
   id: TRAIT.RENEWING_OASIS,
-  balance: {
-    effects: [{ name: BOON.REGENERATION, type: 'boon', boon: BOON.REGENERATION, duration: 4, stacks: 1 }]
-  },
+  balance: { effects: [{ name: BOON.REGENERATION, type: 'boon', boon: BOON.REGENERATION, duration: 4, stacks: 1 }] },
   triggers: [
     onTriggerPoint(mirageCloakGranted, {
       run: (runtime, input: TriggerPointInput<typeof mirageCloakGranted>) => renewingOasisCloak(runtime, input)
@@ -89,10 +87,7 @@ const riddleOfSand = defineTrait<MesmerSkill>({
     onTriggerPoint(mesmerShatterCompleted, {
       run: (runtime, input: TriggerPointInput<typeof mesmerShatterCompleted>) => primeRiddleAfterShatter(runtime, input)
     }),
-    onTriggerPoint(mirageInitialized, {
-      requiresSelection: false,
-      run: (runtime) => initializeRiddle(runtime)
-    }),
+    onTriggerPoint(mirageInitialized, { requiresSelection: false, run: (runtime) => initializeRiddle(runtime) }),
     onTriggerPoint(mirageAmbushAccepted, {
       run: (runtime, input: TriggerPointInput<typeof mirageAmbushAccepted>) => riddleAmbush(runtime, input)
     })
@@ -102,9 +97,7 @@ const riddleOfSand = defineTrait<MesmerSkill>({
 /** Desert Distortion owns tuning consumed at the ordered cloak, ambush, or shatter boundary. */
 const desertDistortion = defineTrait<MesmerSkill>({
   id: TRAIT.DESERT_DISTORTION,
-  balance: {
-    resourceGain: 1
-  },
+  balance: { resourceGain: 1 },
   triggers: [
     onTriggerPoint(mesmerShatterCompleted, {
       run: (runtime, input: TriggerPointInput<typeof mesmerShatterCompleted>) =>
@@ -116,9 +109,7 @@ const desertDistortion = defineTrait<MesmerSkill>({
 /** Mirage Mantle owns tuning consumed at the ordered cloak, ambush, or shatter boundary. */
 const mirageMantle = defineTrait<MesmerSkill>({
   id: TRAIT.MIRAGE_MANTLE,
-  balance: {
-    effects: [{ name: BOON.ALACRITY, type: 'boon', boon: BOON.ALACRITY, duration: 4, stacks: 1 }]
-  },
+  balance: { effects: [{ name: BOON.ALACRITY, type: 'boon', boon: BOON.ALACRITY, duration: 4, stacks: 1 }] },
   triggers: [
     onTriggerPoint(mirageAmbushAccepted, {
       run: (runtime, input: TriggerPointInput<typeof mirageAmbushAccepted>) => mantleAmbush(runtime, input)
@@ -129,12 +120,7 @@ const mirageMantle = defineTrait<MesmerSkill>({
 /** Phantom Pain owns tuning consumed at the ordered cloak, ambush, or shatter boundary. */
 const phantomPain = defineTrait<MesmerSkill>({
   id: TRAIT.PHANTOM_PAIN,
-  balance: {
-    damageIncreasePerStack: 0.0625,
-    conditionDamageIncreasePerStack: 0.05,
-    maximumStacks: 4,
-    duration: 10
-  },
+  balance: { damageIncreasePerStack: 0.0625, conditionDamageIncreasePerStack: 0.05, maximumStacks: 4, duration: 10 },
   modifierRules: [
     {
       id: 'mesmer.phantom-pain',
@@ -171,11 +157,7 @@ const phantomPain = defineTrait<MesmerSkill>({
 /** Dune Cloak owns tuning consumed at the ordered cloak, ambush, or shatter boundary. */
 const duneCloak = defineTrait<MesmerSkill>({
   id: TRAIT.DUNE_CLOAK,
-  balance: {
-    threshold: 3,
-    rechargeReduction: 1,
-    duration: 1
-  },
+  balance: { threshold: 3, rechargeReduction: 1, duration: 1 },
   triggers: [
     onTriggerPoint(mesmerShatterCompleted, {
       run: (runtime, input: TriggerPointInput<typeof mesmerShatterCompleted>) => grantDuneCloak(runtime, input)
@@ -207,9 +189,7 @@ const infiniteHorizon = defineTrait<MesmerSkill>({
 /** Self-Deception owns tuning consumed at the ordered cloak, ambush, or shatter boundary. */
 const selfDeception = defineTrait<MesmerSkill>({
   id: TRAIT.SELF_DECEPTION,
-  balance: {
-    resourceGain: 1
-  },
+  balance: { resourceGain: 1 },
   triggers: [
     onTriggerPoint(mirageCastCommitted, {
       run: (runtime, input: TriggerPointInput<typeof mirageCastCommitted>) => selfDeceptionCommitted(runtime, input)
@@ -220,10 +200,7 @@ const selfDeception = defineTrait<MesmerSkill>({
 /** Collect Mirage traits while retaining shared cloak, mirror, endurance, and ambush state. */
 // The intrinsic trait owns its specialization's shared resource/window tuning.
 export const mirageTraits = [
-  defineTrait<MesmerSkill>({
-    id: TRAIT.MIRAGE_CLOAK,
-    balance: { duration: 0.75, durationPerTier: 1.5 }
-  }),
+  defineTrait<MesmerSkill>({ id: TRAIT.MIRAGE_CLOAK, balance: { duration: 0.75, durationPerTier: 1.5 } }),
   nomadsEndurance,
   selfDeception,
   renewingOasis,
@@ -457,11 +434,7 @@ function selfDeceptionCommitted(
       balanceNumber(state.helpers, TRAIT.SELF_DECEPTION, 'resourceGain'),
       weapon,
       `Self-Deception: ${skill.name}`,
-      {
-        traitId: TRAIT.SELF_DECEPTION,
-        traitName: 'Self-Deception',
-        sourceSkillId: skill.id
-      }
+      { traitId: TRAIT.SELF_DECEPTION, traitName: 'Self-Deception', sourceSkillId: skill.id }
     );
   }
 }
@@ -598,9 +571,7 @@ function grantDuneCloak(state: MesmerRuntime, { resolution }: TriggerPointInput<
     grantMirageCloak(
       at,
       'Dune Cloak',
-      {
-        duration: balanceNumber(state.helpers, TRAIT.DUNE_CLOAK, 'duration')
-      },
+      { duration: balanceNumber(state.helpers, TRAIT.DUNE_CLOAK, 'duration') },
       delivery
     );
   }

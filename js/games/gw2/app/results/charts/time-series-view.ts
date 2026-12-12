@@ -86,12 +86,7 @@ interface ChartEffectsView {
 interface ChartLayout {
   readonly cssWidth: number;
   readonly height: number;
-  readonly pad: {
-    readonly top: number;
-    readonly right: number;
-    readonly bottom: number;
-    readonly left: number;
-  };
+  readonly pad: { readonly top: number; readonly right: number; readonly bottom: number; readonly left: number };
   readonly plotWidth: number;
   readonly plotHeight: number;
 }
@@ -162,10 +157,7 @@ function healthBreakpointMarkers(
       seen.add(healthPercent);
       return true;
     })
-    .map((breakpoint) => ({
-      ...breakpoint,
-      timeMs: Math.min(durationMs, breakpoint.timeMs)
-    }))
+    .map((breakpoint) => ({ ...breakpoint, timeMs: Math.min(durationMs, breakpoint.timeMs) }))
     .sort((left, right) => left.timeMs - right.timeMs)
     .map(({ healthPercent, timeMs, damage }) => ({
       label: `${chartNumber(healthPercent)}%`,
@@ -184,19 +176,13 @@ function fightPhases(series: ChartSeries, markers: readonly ChartMarker[], optio
   ]);
   for (const marker of markers) {
     if (marker.healthPercent !== undefined && Number.isFinite(marker.damage)) {
-      boundaries.set(marker.healthPercent, {
-        timeMs: marker.timeMs,
-        damage: marker.damage
-      });
+      boundaries.set(marker.healthPercent, { timeMs: marker.timeMs, damage: marker.damage });
     }
   }
 
   // Only recorded death completes the final health range; observation end may leave the target alive.
   if (options.targetDied && Number.isFinite(finalDamage)) {
-    boundaries.set(0, {
-      timeMs: series.durationMs,
-      damage: finalDamage
-    });
+    boundaries.set(0, { timeMs: series.durationMs, damage: finalDamage });
   }
 
   return [
@@ -212,10 +198,7 @@ function fightPhases(series: ChartSeries, markers: readonly ChartMarker[], optio
     // Range buttons select damage phases; splits remain on the full-fight clock and transition markers.
     ...(options.encounterPhases
       ?.filter((phase) => phase.kind === 'boss')
-      .map((phase) => ({
-        ...phase,
-        enabled: phase.endMs > phase.startMs
-      })) ??
+      .map((phase) => ({ ...phase, enabled: phase.endMs > phase.startMs })) ??
       TARGET_HEALTH_BANDS.map((range) => {
         const start = boundaries.get(range.startHealth);
         const end = boundaries.get(range.endHealth);
@@ -235,11 +218,7 @@ function fightPhases(series: ChartSeries, markers: readonly ChartMarker[], optio
 
 function dpsViewForPhase(series: ChartSeries, markers: readonly ChartMarker[], phase: ChartFightPhase): ChartDpsView {
   if (phase.id === 'full') {
-    return {
-      durationMs: series.durationMs,
-      dps: series.dps,
-      markers
-    };
+    return { durationMs: series.durationMs, dps: series.dps, markers };
   }
 
   return {
@@ -247,18 +226,13 @@ function dpsViewForPhase(series: ChartSeries, markers: readonly ChartMarker[], p
     dps: buildPhaseDpsSeries(series.cumulativeDamage, phase.startMs, phase.endMs, phase.startDamage, phase.endDamage),
     markers: markers
       .filter((marker) => marker.timeMs >= phase.startMs && marker.timeMs <= phase.endMs)
-      .map((marker) => ({
-        ...marker,
-        timeMs: marker.timeMs - phase.startMs
-      }))
+      .map((marker) => ({ ...marker, timeMs: marker.timeMs - phase.startMs }))
   };
 }
 
 function effectsViewForPhase(series: ChartSeries, phase: ChartFightPhase): ChartEffectsView {
   if (phase.id === 'full') {
-    return {
-      effects: series.effects
-    };
+    return { effects: series.effects };
   }
 
   return {
@@ -316,12 +290,7 @@ function drawLineChart(
   context.setTransform(dpr, 0, 0, dpr, 0, 0);
   context.clearRect(0, 0, cssWidth, height);
 
-  const pad = {
-    top: markers.length ? 28 : 16,
-    right: 16,
-    bottom: 28,
-    left: 54
-  };
+  const pad = { top: markers.length ? 28 : 16, right: 16, bottom: 28, left: 54 };
   const plotWidth = cssWidth - pad.left - pad.right;
   const markerGroups = new Map<number, ChartMarker[]>();
   for (const marker of markers) {
@@ -457,13 +426,7 @@ function drawLineChart(
     context.fillText(emptyText, pad.left + plotWidth / 2, pad.top + plotHeight / 2);
   }
 
-  return {
-    cssWidth,
-    height,
-    pad,
-    plotWidth,
-    plotHeight
-  };
+  return { cssWidth, height, pad, plotWidth, plotHeight };
 }
 
 // The column header's info disclosure explains the projection once instead of a note below every table.
@@ -689,10 +652,7 @@ function chartHtml(
     )
   );
   const effectIndexes = new Map(effects.map((name, index) => [name, index]));
-  const effectGroups: readonly {
-    type: ChartEffectType;
-    label: string;
-  }[] = [
+  const effectGroups: readonly { type: ChartEffectType; label: string }[] = [
     { type: 'boon', label: 'Boons' },
     { type: 'condition', label: 'Conditions' },
     { type: 'buff', label: 'Buffs' }

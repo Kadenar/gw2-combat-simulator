@@ -73,26 +73,12 @@ for (const section of ['skills', 'balanceProfiles']) {
 
   // Removed allowlist names must fail as unsupported even if a candidate declares matching numeric properties.
   test(`${section} rejects the obsolete activeDamageIncrease and ferocityBonus fields`, () => {
-    const source = {
-      id: 1,
-      name: 'Unused fields',
-      activeDamageIncrease: 1,
-      ferocityBonus: 20,
-      effects: []
-    };
+    const source = { id: 1, name: 'Unused fields', activeDamageIncrease: 1, ferocityBonus: 20, effects: [] };
     const fields =
       section === 'skills'
         ? skillPatchableNumericFields(source, createCanonicalCatalog().skillFields)
         : balanceProfilePatchableNumericFields(source, createCanonicalCatalog().profileFields);
-    const catalog = createCanonicalCatalog({
-      [section]: [
-        {
-          id: source.id,
-          name: source.name,
-          effects: []
-        }
-      ]
-    });
+    const catalog = createCanonicalCatalog({ [section]: [{ id: source.id, name: source.name, effects: [] }] });
     for (const field of ['activeDamageIncrease', 'ferocityBonus']) {
       assert.equal(fields[field], undefined);
       assert.throws(() => apply(catalog, { [section]: { 1: { fields: { [field]: 2 } } } }), /unsupported patch field/);
@@ -108,20 +94,14 @@ test('Soul Shards flat formula edits change resolved damage and reject the ignor
     professions: {
       necromancer: {
         skills: {
-          [ID.SOUL_SHARDS]: {
-            effects: [{ name: 'Soul Shards', flatStrikeBase: 100, flatStrikePowerCoeff: 0.2 }]
-          }
+          [ID.SOUL_SHARDS]: { effects: [{ name: 'Soul Shards', flatStrikeBase: 100, flatStrikePowerCoeff: 0.2 }] }
         }
       }
     }
   });
   assert.throws(
     () =>
-      family.validatePatch({
-        skills: {
-          [ID.SOUL_SHARDS]: { effects: [{ name: 'Soul Shards', coefficient: 100 }] }
-        }
-      }),
+      family.validatePatch({ skills: { [ID.SOUL_SHARDS]: { effects: [{ name: 'Soul Shards', coefficient: 100 }] } } }),
     /cannot tune a flat strike/
   );
   const run = createProfessionSimulator(family);

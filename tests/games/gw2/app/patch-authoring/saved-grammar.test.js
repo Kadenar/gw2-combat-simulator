@@ -96,14 +96,7 @@ for (const section of ['skills', 'balanceProfiles']) {
             professionName: 'Warrior',
             skillFields: {},
             modules: [
-              {
-                id: 'Core',
-                traits: [],
-                modifierRules: [],
-                skills: [],
-                balanceProfiles: [],
-                [section]: [entry]
-              }
+              { id: 'Core', traits: [], modifierRules: [], skills: [], balanceProfiles: [], [section]: [entry] }
             ]
           }
         ]

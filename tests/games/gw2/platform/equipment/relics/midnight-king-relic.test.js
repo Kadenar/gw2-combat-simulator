@@ -117,9 +117,7 @@ test('Midnight King accepts Fear and Taunt but not movement conditions', () => {
 });
 
 test('Midnight King boons use live concentration through standard boon resolution', () => {
-  const result = run([control(0)], {
-    config: { attributeInputs: baseAttributeInputs({ concentration: 1500 }) }
-  });
+  const result = run([control(0)], { config: { attributeInputs: baseAttributeInputs({ concentration: 1500 }) } });
   assert.deepEqual(
     grants(result).map(({ kind, duration }) => ({ kind, duration })),
     [

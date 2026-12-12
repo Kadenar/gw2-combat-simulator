@@ -214,12 +214,7 @@ export class SkillDamageLifecycle {
 
     this.cache = { input, signature, baseline };
     this.failedSignature = null;
-    this.current = {
-      ...this.current,
-      plan,
-      error,
-      preparation: { controls, values, stats, statsError }
-    };
+    this.current = { ...this.current, plan, error, preparation: { controls, values, stats, statsError } };
   }
 
   /** Notify the panel before submitting work, so synchronous completion sees prepared state. */

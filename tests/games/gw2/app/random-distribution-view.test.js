@@ -37,11 +37,7 @@ test('randomized DPS range renders completed simulations and percentage progress
     randomDistributionRequested: true,
     randomDistributionStale: true,
     randomDistributionTrials: 500,
-    randomDistributionProgress: {
-      completed: 125,
-      total: 500,
-      percent: 25
-    }
+    randomDistributionProgress: { completed: 125, total: 500, percent: 25 }
   });
 
   assert.match(container.innerHTML, /role="progressbar"/);

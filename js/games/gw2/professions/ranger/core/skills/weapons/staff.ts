@@ -15,13 +15,7 @@ export const RANGER_CORE_STAFF_SKILL_MECHANICS: Readonly<Record<number, SkillDef
     autoattack: true,
     // Ordinary repeatable attack; excluded from player-input metrics.
     castTimeMs: 833,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 0.3,
-        hits: 1
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 0.3, hits: 1 }]
   },
   [ID.ASTRAL_WISP]: {
     name: 'Astral Wisp',
@@ -70,11 +64,7 @@ export const RANGER_CORE_STAFF_SKILL_MECHANICS: Readonly<Record<number, SkillDef
     cooldown: 20,
     castTimeMs: 500,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 0.5,
-        hits: 1
-      },
+      { type: 'strike', coefficient: 0.5, hits: 1 },
       // Each target is immobilized once by the advancing vines (wiki: Vine_Surge, PvE).
       { type: 'condition', condition: CONDITION.IMMOBILIZED, stacks: 1, duration: 1.5 }
     ]

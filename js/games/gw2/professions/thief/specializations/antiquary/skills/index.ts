@@ -71,31 +71,15 @@ const ANTIQUARY_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition<ThiefSk
       },
       {
         type: 'condition' as const,
-        ticks: [400, 920, 1440, 1960].map((atMs) => ({
-          atMs,
-          condition: CONDITION.CONFUSION,
-          stacks: 1,
-          duration: 8
-        })),
+        ticks: [400, 920, 1440, 1960].map((atMs) => ({ atMs, condition: CONDITION.CONFUSION, stacks: 1, duration: 8 })),
         damageBreakdownName: 'Metal Legion Guitar - Rockout',
         actorType: ACTOR.PLAYER,
         timingAnchor: 'castStart' as const,
         timingScale: 'fixed' as const
       },
-      {
-        type: 'control' as const,
-        actorType: ACTOR.PLAYER,
-        controlKind: CONTROL.STUN
-      }
+      { type: 'control' as const, actorType: ACTOR.PLAYER, controlKind: CONTROL.STUN }
     ]),
-    sideEffects: [
-      ...ARTIFACT_START,
-      {
-        on: 'castCommit',
-        do: { type: 'thief.guitar' as const }
-      },
-      ...ARTIFACT_END
-    ]
+    sideEffects: [...ARTIFACT_START, { on: 'castCommit', do: { type: 'thief.guitar' as const } }, ...ARTIFACT_END]
   },
   [ID.FORGED_SURFER_DASH]: {
     name: 'Forged Surfer Dash',
@@ -159,11 +143,7 @@ const ANTIQUARY_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition<ThiefSk
     interruptCommitMs: 440,
     retainsCastLockoutAfterInterrupt: true,
     effects: impactEffects({ persistsAfterInterrupt: true }, [
-      {
-        type: 'control' as const,
-        actorType: ACTOR.PLAYER,
-        controlKind: CONTROL.TAUNT
-      },
+      { type: 'control' as const, actorType: ACTOR.PLAYER, controlKind: CONTROL.TAUNT },
       {
         type: 'boon' as const,
         audience: { recipients: RECIPIENT.PARTY, maximumRecipients: 5 },
@@ -394,13 +374,7 @@ const ANTIQUARY_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition<ThiefSk
           timingAnchor: 'castEnd' as const,
           timingScale: 'fixed' as const
         },
-        {
-          type: 'condition' as const,
-          condition: CONDITION.BLINDNESS,
-          stacks: 1,
-          duration: 5,
-          actorType: ACTOR.PLAYER
-        }
+        { type: 'condition' as const, condition: CONDITION.BLINDNESS, stacks: 1, duration: 5, actorType: ACTOR.PLAYER }
       ]),
 
       {
@@ -432,11 +406,7 @@ const ANTIQUARY_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition<ThiefSk
         timingAnchor: 'castEnd' as const,
         timingScale: 'fixed' as const
       },
-      {
-        type: 'control' as const,
-        actorType: ACTOR.PLAYER,
-        controlKind: CONTROL.KNOCKBACK
-      }
+      { type: 'control' as const, actorType: ACTOR.PLAYER, controlKind: CONTROL.KNOCKBACK }
     ],
     // Scuffle grants this manually activated backfire in place of an artifact; using it spends the held grant.
     sideEffects: [{ on: 'castStart', do: { type: 'thief.artifact-spend' as const } }]

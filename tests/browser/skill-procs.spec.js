@@ -21,10 +21,7 @@ test("skill details group proc counts by trigger and disclose only that skill's 
         })
       },
       adapter: { eliteSpecialization: () => 'Core' },
-      activeCatalog: {
-        skills: [],
-        skillsById: new Map()
-      },
+      activeCatalog: { skills: [], skillsById: new Map() },
       build: { rotation: [{ type: 'wait', durationMs: 10000 }], targetHealth: 100000 },
       // A current analysis snapshot enables the charts and skill disclosure interactions under test.
       analysis: {

@@ -21,17 +21,18 @@ export const mesmerProfessionActionCommitted = defineTriggerPoint<{
 }>('mesmer.profession-action-committed', [TRAIT.ILLUSIONARY_DEFENSE, TRAIT.SHAPER_OF_CHAOS]);
 
 /** Specialization rewards follow Core shatter materialization and its marker, using the captured committed spend. */
-export const mesmerShatterCompleted = defineTriggerPoint<{
-  readonly resolution: MesmerShatterResolution;
-}>('mesmer.shatter-completed', [
-  TRAIT.STRETCHED_TIME,
-  TRAIT.SEIZE_THE_MOMENT,
-  TRAIT.ILLUSIONARY_REVERSION,
-  TRAIT.DEADLY_BLADES,
-  TRAIT.INFINITE_FORGE,
-  TRAIT.RIDDLE_OF_SAND,
-  TRAIT.NOMADS_ENDURANCE,
-  TRAIT.PHANTOM_PAIN,
-  TRAIT.DESERT_DISTORTION,
-  TRAIT.DUNE_CLOAK
-]);
+export const mesmerShatterCompleted = defineTriggerPoint<{ readonly resolution: MesmerShatterResolution }>(
+  'mesmer.shatter-completed',
+  [
+    TRAIT.STRETCHED_TIME,
+    TRAIT.SEIZE_THE_MOMENT,
+    TRAIT.ILLUSIONARY_REVERSION,
+    TRAIT.DEADLY_BLADES,
+    TRAIT.INFINITE_FORGE,
+    TRAIT.RIDDLE_OF_SAND,
+    TRAIT.NOMADS_ENDURANCE,
+    TRAIT.PHANTOM_PAIN,
+    TRAIT.DESERT_DISTORTION,
+    TRAIT.DUNE_CLOAK
+  ]
+);

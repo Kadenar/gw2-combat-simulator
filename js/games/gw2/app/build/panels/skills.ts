@@ -100,12 +100,7 @@ function multiSelectionInspectionGroupHtml(app: ProfessionAppState, group: Profe
         (entry) => String(entry.value) === String(selection.selectionValue)
       );
       const selectedSkill = app.activeCatalog.skillsById.get(Number(selection.skillId));
-      const display = selectedEntry
-        ? {
-            name: selectedEntry.label,
-            icon: selectedEntry.icon
-          }
-        : selectedSkill;
+      const display = selectedEntry ? { name: selectedEntry.label, icon: selectedEntry.icon } : selectedSkill;
 
       if (!display || !options.length) return '';
 
@@ -272,12 +267,7 @@ export function renderSkills(app: ProfessionAppState): void {
               professionState: app.analysis.state.results?.planningState?.profession,
               catalog: app.activeCatalog
             },
-            {
-              key,
-              index,
-              ...(rawSkillId == null ? {} : { skillId }),
-              ...(value == null ? {} : { value })
-            }
+            { key, index, ...(rawSkillId == null ? {} : { skillId }), ...(value == null ? {} : { value }) }
           );
         } else if (rawSkillId != null) {
           const values = Array.isArray(app.build[key]) ? [...app.build[key]] : [];

@@ -3,16 +3,8 @@
     {
       "id": "gw2",
       "runtimeData": [
-        {
-          "kind": "builds",
-          "source": "data/gw2/builds",
-          "publicPath": "data/gw2/builds"
-        },
-        {
-          "kind": "rotations",
-          "source": "data/gw2/rotations",
-          "publicPath": "data/gw2/rotations"
-        }
+        { "kind": "builds", "source": "data/gw2/builds", "publicPath": "data/gw2/builds" },
+        { "kind": "rotations", "source": "data/gw2/rotations", "publicPath": "data/gw2/rotations" }
       ]
     }
   ]

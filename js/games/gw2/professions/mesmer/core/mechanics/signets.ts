@@ -39,10 +39,7 @@ export function applyMesmerSignetReset(state: MesmerRuntime, context: ActionCont
       name: context.skill.name,
       detail: phantasms ? 'Phantasm skill cooldowns reset' : 'Eligible shatter and instrument cooldowns reset'
     });
-    state.effects.emit({
-      kind: 'packet',
-      event: packet
-    });
+    state.effects.emit({ kind: 'packet', event: packet });
   }
 }
 

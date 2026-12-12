@@ -62,10 +62,7 @@ export const dwarvenBattleTraining = defineTrait({
 
 export const enduringRecovery = defineTrait({
   id: TRAIT.ENDURING_RECOVERY,
-  balance: {
-    enduranceRegenerationMultiplier: 1.25,
-    effects: []
-  }
+  balance: { enduranceRegenerationMultiplier: 1.25, effects: [] }
 });
 
 export const versedInStone = defineTrait({
@@ -89,16 +86,7 @@ export const viciousReprisalTrait = defineTrait({
     damageIncrease: 0.1,
     conditionDamageIncrease: 0.1,
     cooldown: 1,
-    effects: [
-      {
-        name: BOON.MIGHT,
-        type: 'boon',
-        boon: BOON.MIGHT,
-        duration: 10,
-        stacks: 1,
-        actorType: ACTOR.PLAYER
-      }
-    ]
+    effects: [{ name: BOON.MIGHT, type: 'boon', boon: BOON.MIGHT, duration: 10, stacks: 1, actorType: ACTOR.PLAYER }]
   },
   modifierRules: [
     {

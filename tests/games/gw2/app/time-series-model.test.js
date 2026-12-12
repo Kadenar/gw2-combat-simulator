@@ -191,9 +191,7 @@ test('shared chart lookup and series cover damage timing and configurable effect
       ]
     },
     1000,
-    {
-      effectName: (value) => `Effect <${value}>`
-    }
+    { effectName: (value) => `Effect <${value}>` }
   );
 
   assert.equal(series.durationMs, 1500);
@@ -204,10 +202,7 @@ test('shared chart lookup and series cover damage timing and configurable effect
   assert.equal(series.effects['Effect <Burning>'][1].v, 3);
   assert.equal(series.effects['Effect <Burning>'].at(-1).v, 3);
   assert.equal(series.effects['Effect <power>'][0].v, 2);
-  assert.deepEqual(series.effectTypes, {
-    'Effect <Burning>': 'condition',
-    'Effect <power>': 'buff'
-  });
+  assert.deepEqual(series.effectTypes, { 'Effect <Burning>': 'condition', 'Effect <power>': 'buff' });
 });
 
 test('shared DPS charts start their sample grid at the first hit', () => {
@@ -490,11 +485,7 @@ test('sustained generation renders shared, self-only, and incomplete estimates',
   audiences.ally = { percent: 0, status: 'available', intervals: 0, sources: [] };
   mountTimeSeriesCharts(container, selfOnly);
   assert.equal(cell(), '0.0% Self: 40.0% 1 source Self trait 2 intervals 40.0%');
-  audiences.self = {
-    ...audiences.self,
-    percent: null,
-    status: 'incomplete'
-  };
+  audiences.self = { ...audiences.self, percent: null, status: 'incomplete' };
   mountTimeSeriesCharts(container, selfOnly);
   assert.match(cell(), /Self: Incomplete/);
 

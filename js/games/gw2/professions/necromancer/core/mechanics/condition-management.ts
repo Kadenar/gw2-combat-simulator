@@ -90,12 +90,7 @@ function applySelfCondition(
 
   purgeNecromancerSelfConditions(runtime);
   const expiresAt = gw2Time(runtime.time + effectiveDuration);
-  runtime.profession.core.selfConditions.push({
-    condition,
-    stacks,
-    appliedAt: runtime.time,
-    expiresAt
-  });
+  runtime.profession.core.selfConditions.push({ condition, stacks, appliedAt: runtime.time, expiresAt });
   runtime.effects.emit({
     kind: 'packet',
     event: { ...event, name: `${skill.name} - self ${condition}`, duration: effectiveDuration, expiresAt }
@@ -348,6 +343,7 @@ const necromancerConditionTasks = {
 };
 
 /** Registers self-condition tasks with the Core hook assembly. */
-export const necromancerConditionLifecycle = {
-  tasks: necromancerConditionTasks
-} satisfies RuntimeHooks<NecromancerRuntimeState, NecromancerSkill>;
+export const necromancerConditionLifecycle = { tasks: necromancerConditionTasks } satisfies RuntimeHooks<
+  NecromancerRuntimeState,
+  NecromancerSkill
+>;

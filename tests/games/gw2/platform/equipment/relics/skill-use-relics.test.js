@@ -50,11 +50,7 @@ test('Deadeye relic follows player cantrip completions independently of professi
     'Strike'
   ];
   const run = (relic) =>
-    observeGw2Runtime({
-      profession: slotProfession.runtimeFor({ relic }),
-      config: { relic },
-      rotation
-    });
+    observeGw2Runtime({ profession: slotProfession.runtimeFor({ relic }), config: { relic }, rotation });
   const result = run('Deadeye');
   const baseline = run('');
   assert.deepEqual(result.warnings, []);

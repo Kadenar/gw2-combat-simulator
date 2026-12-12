@@ -31,10 +31,7 @@ interface RotationProfileOverrides {
 // External log identities stay here; shared identity metadata owns the supported profession/spec inventory.
 const overrides: Partial<Record<keyof typeof PROFESSION_IDENTITIES, RotationProfileOverrides>> = {
   elementalist: {
-    skillIdAliases: {
-      5736: ELEMENTALIST_ID.GLYPH_OF_STORMS_FIRE,
-      5737: ELEMENTALIST_ID.GLYPH_OF_STORMS_AIR
-    }
+    skillIdAliases: { 5736: ELEMENTALIST_ID.GLYPH_OF_STORMS_FIRE, 5737: ELEMENTALIST_ID.GLYPH_OF_STORMS_AIR }
   },
   mesmer: {
     dodgeBySpecialization: {
@@ -61,9 +58,7 @@ const overrides: Partial<Record<keyof typeof PROFESSION_IDENTITIES, RotationProf
     aliases: { 'legend swap': 'Swap Legends' },
     // Both spear autoattack IDs replay as Abyssal Strike, including in localized reports.
     skillIdAliases: { 73139: 73015 },
-    skillIdAliasesBySpecialization: {
-      conduit: { 78191: 28287, 78203: 27917, 78351: 76503 }
-    }
+    skillIdAliasesBySpecialization: { conduit: { 78191: 28287, 78203: 27917, 78351: 76503 } }
   }
 };
 
@@ -87,10 +82,7 @@ export const ROTATION_PROFILES: readonly RotationProfessionProfile[] = Object.fr
         specializationName,
         dodge:
           source.dodgeBySpecialization?.[specializationId] ||
-          Object.freeze({
-            name: 'Dodge',
-            skillId: SHARED_SKILL_IDS.DODGE
-          }),
+          Object.freeze({ name: 'Dodge', skillId: SHARED_SKILL_IDS.DODGE }),
         weaponSwap: Object.freeze({ name: 'Swap Weapons', skillId: SHARED_SKILL_IDS.SWAP_WEAPONS }),
         skillNameAliases: aliasesFor(source, specializationId),
         skillIdAliases: Object.freeze({

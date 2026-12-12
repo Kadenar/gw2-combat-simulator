@@ -55,9 +55,7 @@ function modifierAuthoringValue(value: Gw2ModifierRule['amount'] | Gw2ModifierRu
     return Object.freeze({ kind: 'static', value });
   }
 
-  return Object.freeze({
-    kind: typeof value === 'function' ? 'resolver' : 'absent'
-  });
+  return Object.freeze({ kind: typeof value === 'function' ? 'resolver' : 'absent' });
 }
 
 function createPatchAuthoringMetadata(
@@ -241,16 +239,9 @@ function preparePreviewModifierRules(
   }
 
   const targets = entries.map(([id, edit]) =>
-    Object.freeze({
-      id,
-      moduleId: ownerById.get(id)!,
-      fields: modifierPatchFields(edit)
-    })
+    Object.freeze({ id, moduleId: ownerById.get(id)!, fields: modifierPatchFields(edit) })
   );
-  return {
-    byModule,
-    targets: Object.freeze(targets)
-  };
+  return { byModule, targets: Object.freeze(targets) };
 }
 
 function modulesWithModifierRules(
@@ -265,10 +256,7 @@ function modulesWithModifierRules(
     const modifiers = Object.freeze({ ...module.modifiers, modifierRules });
 
     // Clone only declaration shells touched by a preview; catalog data and state factories stay shared.
-    return Object.freeze({
-      ...module,
-      modifiers
-    });
+    return Object.freeze({ ...module, modifiers });
   });
 }
 
@@ -583,10 +571,7 @@ export function withPatchPreview<
   return Object.freeze(
     Object.defineProperties(
       {},
-      {
-        ...Object.getOwnPropertyDescriptors(family),
-        ...Object.getOwnPropertyDescriptors(services)
-      }
+      { ...Object.getOwnPropertyDescriptors(family), ...Object.getOwnPropertyDescriptors(services) }
     )
   ) as NativePatchAuthoringContract<TModules, TPresentation, TBuild>;
 }

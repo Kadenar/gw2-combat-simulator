@@ -134,9 +134,7 @@ test('critical chance query selects the next eligible player strike', () => {
     { ...before, at: 1.8, critEligible: undefined },
     { ...before, at: 1.9, criticalChance: NaN }
   ];
-  const result = {
-    ...effectFields([before, ...ineligible, after], 120)
-  };
+  const result = { ...effectFields([before, ...ineligible, after], 120) };
 
   assert.equal(criticalChanceEventAt(result, 1000), after);
   assert.equal(criticalChanceEventAt(result, 2000), after);

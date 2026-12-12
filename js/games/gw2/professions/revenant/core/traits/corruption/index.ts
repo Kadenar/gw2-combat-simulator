@@ -92,13 +92,7 @@ export const invokingTorment = defineTrait({
   balance: {
     id: TRAIT.INVOKING_TORMENT,
     effects: impactEffects({ atMs: 760, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        coefficient: 1,
-        hits: 1,
-        name: 'Invoke Torment',
-        actorType: ACTOR.PLAYER
-      },
+      { type: 'strike', coefficient: 1, hits: 1, name: 'Invoke Torment', actorType: ACTOR.PLAYER },
       {
         type: 'condition',
         condition: CONDITION.TORMENT,

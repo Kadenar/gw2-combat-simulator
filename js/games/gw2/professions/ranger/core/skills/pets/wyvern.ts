@@ -19,16 +19,7 @@ export const RANGER_CORE_WYVERN_PET_SKILL_MECHANICS: Readonly<Record<number, Ski
     cooldown: 0,
     castTimeMs: RANGER_PET_SKILL_TIMINGS[ID.WYVERN_WING_SWIPE]!.castTimeMs,
     quicknessCastTimeMs: RANGER_PET_SKILL_TIMINGS[ID.WYVERN_WING_SWIPE]!.quicknessCastTimeMs,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 0.6,
-        hits: 2,
-        atMs: 0,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 0.6, hits: 2, atMs: 0, source: 'ranger-pet', actorType: ACTOR.SUMMON }]
   }),
   // Natural Tail Lash uses wiki PvE effects; the selected pet profile supplies its measured action cadence.
   [ID.WYVERN_TAIL_LASH]: definePetSkill({
@@ -41,12 +32,7 @@ export const RANGER_CORE_WYVERN_PET_SKILL_MECHANICS: Readonly<Record<number, Ski
     castTimeMs: RANGER_PET_SKILL_TIMINGS[ID.WYVERN_TAIL_LASH]!.castTimeMs,
     quicknessCastTimeMs: RANGER_PET_SKILL_TIMINGS[ID.WYVERN_TAIL_LASH]!.quicknessCastTimeMs,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 0.4,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      },
+      { type: 'strike', coefficient: 0.4, source: 'ranger-pet', actorType: ACTOR.SUMMON },
       {
         type: 'condition',
         condition: CONDITION.CRIPPLED,
@@ -68,20 +54,8 @@ export const RANGER_CORE_WYVERN_PET_SKILL_MECHANICS: Readonly<Record<number, Ski
     castTimeMs: RANGER_PET_SKILL_TIMINGS[ID.WYVERN_WING_BUFFET]!.castTimeMs,
     quicknessCastTimeMs: RANGER_PET_SKILL_TIMINGS[ID.WYVERN_WING_BUFFET]!.quicknessCastTimeMs,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1.2,
-        hits: 4,
-        atMs: 0,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      },
-      {
-        type: 'control',
-        controlKind: CONTROL.LAUNCH,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      }
+      { type: 'strike', coefficient: 1.2, hits: 4, atMs: 0, source: 'ranger-pet', actorType: ACTOR.SUMMON },
+      { type: 'control', controlKind: CONTROL.LAUNCH, source: 'ranger-pet', actorType: ACTOR.SUMMON }
     ]
   }),
   [ID.LIGHTNING_ASSAULT]: definePetSkill({
@@ -92,15 +66,7 @@ export const RANGER_CORE_WYVERN_PET_SKILL_MECHANICS: Readonly<Record<number, Ski
 
     cooldown: 30,
     quicknessCastTimeMs: 333,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 0.6,
-        hits: 1,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 0.6, hits: 1, source: 'ranger-pet', actorType: ACTOR.SUMMON }]
   }),
   [ID.CONSUMING_FLAME]: definePetSkill({
     name: 'Consuming Flame',
@@ -111,13 +77,7 @@ export const RANGER_CORE_WYVERN_PET_SKILL_MECHANICS: Readonly<Record<number, Ski
     cooldown: 25,
     quicknessCastTimeMs: 1667,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 0.2,
-        hits: 1,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      },
+      { type: 'strike', coefficient: 0.2, hits: 1, source: 'ranger-pet', actorType: ACTOR.SUMMON },
       {
         type: 'condition',
         condition: CONDITION.BURNING,

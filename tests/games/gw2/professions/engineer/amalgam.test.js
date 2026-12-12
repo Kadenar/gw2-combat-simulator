@@ -29,10 +29,7 @@ const baseConfig = Object.freeze({
     expertise: 0,
     vitality: 1000
   }),
-  target: {
-    armor: 2597,
-    conditions: { Vulnerability: 25 }
-  }
+  target: { armor: 2597, conditions: { Vulnerability: 25 } }
 });
 
 const simulate = createObservedProfessionSimulator(engineerProfession, baseConfig);
@@ -62,13 +59,7 @@ test('Amalgam resolver procs honor positive poison fields and zero strike coeffi
       procs: createProcRegistry(() => context),
       helpers: catalog,
       traits: new Set([TRAIT.CARBOLIC_COMPOSITION]),
-      profession: {
-        core: {},
-        specialization: {
-          kind: 'Amalgam',
-          state: { evolvedUntil: 10, rapaciousUntil: 10 }
-        }
-      },
+      profession: { core: {}, specialization: { kind: 'Amalgam', state: { evolvedUntil: 10, rapaciousUntil: 10 } } },
       queue: new StableEventQueue(),
       effects: captureEffectEmissions({
         submit(event, delivery) {
@@ -105,13 +96,7 @@ test('Rapacious with zero ICD cannot trigger itself but still triggers Carbolic 
     helpers: catalog,
     traits: new Set([TRAIT.CARBOLIC_COMPOSITION]),
     queue: new StableEventQueue(),
-    profession: {
-      core: {},
-      specialization: {
-        kind: 'Amalgam',
-        state: { evolvedUntil: 10, rapaciousUntil: 10 }
-      }
-    },
+    profession: { core: {}, specialization: { kind: 'Amalgam', state: { evolvedUntil: 10, rapaciousUntil: 10 } } },
     effects: captureEffectEmissions({
       submit(event, delivery) {
         if (delivery.settlement === 'reaction') conditions.push(event);
@@ -223,9 +208,7 @@ test('Evolve grants each selected protocol strain without leaking it to casts', 
   assert.equal(state[STATE.BERSERKER_UNTIL], stability.at + stability.duration);
   assert.equal(state[STATE.PREDATOR_UNTIL], quickness.at + quickness.duration);
 
-  const demolish = simulate('Amalgam', [76693], {
-    selectedMorphSkillIds: [76568, 76959, 76693]
-  });
+  const demolish = simulate('Amalgam', [76693], { selectedMorphSkillIds: [76568, 76959, 76693] });
 
   assert.equal(
     demolish.events.some((event) => event.type === 'buff' && event.kind === 'stability'),
@@ -260,9 +243,7 @@ test('Hardened Chrome and New Genes grant the requested morph boons', () => {
     assert.ok(newGenes.some((event) => event.kind === kind && event.duration === duration && event.stacks === stacks));
   }
 
-  const evolve = simulate('Amalgam', ['Evolve'], {
-    selectedTraitIds: [TRAIT.HARDENED_CHROME]
-  });
+  const evolve = simulate('Amalgam', ['Evolve'], { selectedTraitIds: [TRAIT.HARDENED_CHROME] });
   const protection = evolve.events.find((event) => event.type === 'buff' && event.sourceId === TRAIT.HARDENED_CHROME);
 
   assert.equal(protection.duration, 4);
@@ -333,10 +314,7 @@ test('Carbolic Composition poisons only Amalgam skill hits', () => {
 
   assert.equal(rapacious.criticalChance, 1);
   assert.deepEqual(
-    {
-      actorType: rapacious.actorType,
-      ownerActorType: rapacious.ownerActorType
-    },
+    { actorType: rapacious.actorType, ownerActorType: rapacious.ownerActorType },
     { actorType: 'effect', ownerActorType: 'player' }
   );
   assert.ok(
@@ -386,18 +364,14 @@ test('Silver Lining enables Rapacious damage outside Evolve until the strain exp
 
 test('Silver Lining moves strain activation from Evolve to each morph', () => {
   const selectedMorphSkillIds = [76959, 76568, 76693];
-  const baseMorph = simulate('Amalgam', [76959], {
-    selectedMorphSkillIds
-  });
+  const baseMorph = simulate('Amalgam', [76959], { selectedMorphSkillIds });
 
   assert.equal(
     baseMorph.events.some((event) => event.type === 'buff' && event.skillName === 'Resiliant Strain'),
     false
   );
 
-  const baseEvolve = simulate('Amalgam', ['Evolve'], {
-    selectedMorphSkillIds
-  });
+  const baseEvolve = simulate('Amalgam', ['Evolve'], { selectedMorphSkillIds });
 
   assert.ok(
     baseEvolve.events.some(
@@ -409,10 +383,7 @@ test('Silver Lining moves strain activation from Evolve to each morph', () => {
     )
   );
 
-  const silverMorph = simulate('Amalgam', [76959], {
-    selectedMorphSkillIds,
-    selectedTraitIds: [TRAIT.SILVER_LINING]
-  });
+  const silverMorph = simulate('Amalgam', [76959], { selectedMorphSkillIds, selectedTraitIds: [TRAIT.SILVER_LINING] });
 
   assert.ok(
     silverMorph.events.some(
@@ -453,9 +424,7 @@ for (const silver of [false, true]) {
         action,
         { type: 'wait', durationMs: 1000 }
       ],
-      {
-        selectedTraitIds: silver ? [TRAIT.SILVER_LINING] : []
-      }
+      { selectedTraitIds: silver ? [TRAIT.SILVER_LINING] : [] }
     );
     assert.deepEqual(result.warnings, []);
     const grants = result.resolvedEvents.filter(
@@ -498,10 +467,7 @@ test('Mercurial Tendencies reduces Evolve recharge after control', () => {
 
 test('Willing Host and Symbiotic Synergy apply their damage windows', () => {
   const selectedMorphSkillIds = [76815, 76568, 76693];
-  const baselineMorph = simulate('Amalgam', [76815], {
-    selectedMorphSkillIds,
-    target: { conditions: {} }
-  });
+  const baselineMorph = simulate('Amalgam', [76815], { selectedMorphSkillIds, target: { conditions: {} } });
   const symbioticMorph = simulate('Amalgam', [76815], {
     selectedMorphSkillIds,
     selectedTraitIds: [TRAIT.SYMBIOTIC_SYNERGY],

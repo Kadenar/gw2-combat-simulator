@@ -127,10 +127,7 @@ const photonicBlastingModule = defineTrait({
 });
 
 /** Registers the passive heat adjustment consumed by Forge's cadence. */
-const lightDensityAmplifier = defineTrait({
-  id: TRAIT.LIGHT_DENSITY_AMPLIFIER,
-  balance: { resourceGain: 1 }
-});
+const lightDensityAmplifier = defineTrait({ id: TRAIT.LIGHT_DENSITY_AMPLIFIER, balance: { resourceGain: 1 } });
 
 /** Laser's Edge samples live heat after trait-adjusted capacity and overheat state. */
 const lasersEdge = defineTrait({

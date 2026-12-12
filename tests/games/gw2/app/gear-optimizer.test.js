@@ -544,10 +544,7 @@ test('bounded refinement stays deterministic across worker counts without rescor
   const captured = {
     ...request(
       { prefixes: ["Berserker's", "Assassin's", "Viper's"] },
-      {
-        rotation: adapter.toApplicationBuild({ rotation: ['Chop'] }).rotation,
-        weapons: ['Axe', 'Axe']
-      }
+      { rotation: adapter.toApplicationBuild({ rotation: ['Chop'] }).rotation, weapons: ['Axe', 'Axe'] }
     ),
     search: 'fast'
   };
@@ -1081,10 +1078,7 @@ for (const create of [createGroupedOptimizer, createFastOptimizer]) {
   test(`${create.name} excludes failed coverage from results while retaining completed simulations`, () => {
     const captured = request(
       { rune: ['Firebrand', 'Fireworks'], minQuicknessOvercapPercent: 0 },
-      {
-        rotation: adapter.toApplicationBuild({ rotation: ['Chop', 'Chop'] }).rotation,
-        weapons: ['Greatsword', '']
-      }
+      { rotation: adapter.toApplicationBuild({ rotation: ['Chop', 'Chop'] }).rotation, weapons: ['Greatsword', ''] }
     );
     const job = create(captured, adapter);
     const progress = [];
@@ -1675,13 +1669,7 @@ test('only usable weapon sets contribute search dimensions and equivalence', asy
     {},
     {
       specializations: [...both.build.specializations.slice(0, 2), { name: 'Bladesworn', traits: '1-1-1' }],
-      selectedSkillIds: {
-        Heal: 14389,
-        Utility1: 14404,
-        Utility2: 14410,
-        Utility3: 14354,
-        Elite: 14355
-      },
+      selectedSkillIds: { Heal: 14389, Utility1: 14404, Utility2: 14410, Utility3: 14354, Elite: 14355 },
       startingWeaponSet: 2
     }
   );
@@ -1696,10 +1684,7 @@ test('a rotation swapping to a valid second set retains its independent equipmen
       prefixes: ["Berserker's", "Viper's"],
       locks: optimizerSlots(initial.build, adapter).filter((slot) => slot !== 'AlternateWeapon1')
     },
-    {
-      ...initial.build,
-      rotation: adapter.toApplicationBuild({ rotation: ['Chop', 'Swap Weapons', 'Chop'] }).rotation
-    }
+    { ...initial.build, rotation: adapter.toApplicationBuild({ rotation: ['Chop', 'Swap Weapons', 'Chop'] }).rotation }
   );
   const job = createGroupedOptimizer(captured, adapter);
   const result = job.evaluateRange(0n, job.space.count);

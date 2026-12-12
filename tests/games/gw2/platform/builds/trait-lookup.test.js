@@ -23,10 +23,7 @@ test('trait lookup accepts stable and numeric-string IDs from a normalized trait
 });
 
 test('trait lookup reads raw configured IDs without resolving catalog names', () => {
-  const context = {
-    config: { selectedTraitIds: ['123'] },
-    catalog: { traits: [{ id: 123, name: 'Fixture Trait' }] }
-  };
+  const context = { config: { selectedTraitIds: ['123'] }, catalog: { traits: [{ id: 123, name: 'Fixture Trait' }] } };
 
   assert.equal(hasTrait(context, 123), true);
   assert.equal(hasTrait(context, '123'), true);
@@ -50,14 +47,5 @@ test('trait lookup safely rejects absent and malformed contexts', () => {
 });
 
 test('normalized trait sets remain authoritative over raw configuration', () => {
-  assert.equal(
-    hasTrait(
-      {
-        traits: new Set(),
-        config: { selectedTraitIds: [123] }
-      },
-      123
-    ),
-    false
-  );
+  assert.equal(hasTrait({ traits: new Set(), config: { selectedTraitIds: [123] } }, 123), false);
 });

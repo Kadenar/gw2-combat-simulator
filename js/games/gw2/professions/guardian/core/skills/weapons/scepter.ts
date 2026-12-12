@@ -16,14 +16,7 @@ export const GUARDIAN_WEAPONS_SCEPTER_SKILL_MECHANICS: Readonly<Record<number, S
     // Ordinary repeatable attack; excluded from player-input metrics.
     castTimeMs: 440,
     interruptCommitMs: 360,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 0.6,
-        hits: 1,
-        persistsAfterInterrupt: true
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 0.6, hits: 1, persistsAfterInterrupt: true }]
   },
   [ID.SYMBOL_OF_PUNISHMENT]: {
     name: 'Symbol of Punishment',
@@ -37,13 +30,7 @@ export const GUARDIAN_WEAPONS_SCEPTER_SKILL_MECHANICS: Readonly<Record<number, S
     cooldown: 10,
     castTimeMs: 320,
     comboFields: [
-      {
-        ownerId: 'guardian',
-        fieldType: COMBO_FIELD.LIGHT,
-        duration: 4,
-        startMs: 240,
-        startAnchor: 'castStart'
-      }
+      { ownerId: 'guardian', fieldType: COMBO_FIELD.LIGHT, duration: 4, startMs: 240, startAnchor: 'castStart' }
     ],
     // Share timing defaults while preserving each packet, effect order, and local schedule.
     effects: impactEffects({ timingAnchor: 'castStart', timingScale: 'fixed' }, [
@@ -52,10 +39,7 @@ export const GUARDIAN_WEAPONS_SCEPTER_SKILL_MECHANICS: Readonly<Record<number, S
         metadata: { guardianSymbol: true },
         // Smite strikes random spots in the symbol, so some opportunities miss. Seven of eight landed in every logged
         // cast; Writ's larger symbol makes later hits unreliable, so this calibrated timeline is not extended.
-        ticks: [240, 760, 1240, 1760, 2760, 3240, 3760].map((atMs) => ({
-          atMs,
-          coefficient: 0.2
-        }))
+        ticks: [240, 760, 1240, 1760, 2760, 3240, 3760].map((atMs) => ({ atMs, coefficient: 0.2 }))
       },
       {
         type: 'strike',
@@ -88,11 +72,7 @@ export const GUARDIAN_WEAPONS_SCEPTER_SKILL_MECHANICS: Readonly<Record<number, S
     cooldown: 15,
     castTimeMs: 520,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 0.25,
-        hits: 1
-      },
+      { type: 'strike', coefficient: 0.25, hits: 1 },
       {
         // Chains of Light applies a duration condition, not a hard disable (wiki: Chains_of_Light).
         type: 'condition',

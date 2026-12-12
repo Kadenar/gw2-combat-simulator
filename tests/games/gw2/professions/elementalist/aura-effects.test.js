@@ -118,11 +118,7 @@ test('Core and Tempest aura boons submit patched authored effects', () => {
     });
     assert.deepEqual(
       events.map(({ kind, stacks, duration }) => ({ kind, stacks, duration })),
-      effects.map((effect) => ({
-        kind: effect.boon,
-        stacks: effect.stacks,
-        duration: effect.duration
-      })),
+      effects.map((effect) => ({ kind: effect.boon, stacks: effect.stacks, duration: effect.duration })),
       trait
     );
   }
@@ -164,9 +160,7 @@ test('Tempest preserves aura damage windows and grants boons for every actual au
       combo: createGw2ComboController()
     });
     bindTriggerPoints(context, elementalistProfession, { specialization: 'Tempest' });
-    context.fireTrigger(auraAccepted, {
-      cause: { type: 'aura', at: 1, skillName: 'Fixture Aura', ...origin }
-    });
+    context.fireTrigger(auraAccepted, { cause: { type: 'aura', at: 1, skillName: 'Fixture Aura', ...origin } });
     assert.equal(context.liveEffects.queries.buffApplications('tempestuous aria')[0].expiresAt, 8);
     assert.deepEqual(
       queued.map((event) => event.kind),

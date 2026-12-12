@@ -190,16 +190,7 @@ export const NECROMANCER_MINION_ATTACK_SKILLS: readonly Skill[] = [
       criticalDamage: 1.5,
       commandId: ID.HAUNT
     },
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 0.3,
-        hits: 1,
-        actorType: ACTOR.SUMMON,
-        sourceId: 3642,
-        name: 'Slash'
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 0.3, hits: 1, actorType: ACTOR.SUMMON, sourceId: 3642, name: 'Slash' }]
   },
   {
     name: 'flesh-golem attack',

@@ -101,12 +101,7 @@ export function createElementalistCoreState(config: ElementalistConfig = {}): El
     dazingDischargeUntil: 0,
     shatteringStone: createChargeGrant(0, 0),
     hammerOrbs: { Fire: null, Water: null, Air: null, Earth: null },
-    hammerOrbActivationIds: {
-      Fire: null,
-      Water: null,
-      Air: null,
-      Earth: null
-    },
+    hammerOrbActivationIds: { Fire: null, Water: null, Air: null, Earth: null },
     hammerOrbLastCastAt: Number.NEGATIVE_INFINITY,
     etchings: {},
     spearNextDamageBonus: false,

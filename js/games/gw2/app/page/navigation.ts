@@ -275,11 +275,7 @@ export function mountSimulatorNavigation(): void {
     const restore = (): void => {
       if (view !== activeView) return;
 
-      document.defaultView?.scrollTo({
-        left: position.left,
-        top: position.top,
-        behavior: 'auto'
-      });
+      document.defaultView?.scrollTo({ left: position.left, top: position.top, behavior: 'auto' });
     };
 
     restore();

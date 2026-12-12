@@ -44,18 +44,12 @@ for (const [key, trait, trigger, literalDuration] of [
         };
         const native = warriorProfession.runtimeFor(config);
         const profiles = new Map(native.catalog.balanceProfilesById);
-        profiles.set(trait, {
-          ...profiles.get(trait),
-          internalCooldown: duration
-        });
+        profiles.set(trait, { ...profiles.get(trait), internalCooldown: duration });
         const elapsed = duration;
         let emitted = 0;
         const result = observeGw2Runtime({
           config,
-          profession: {
-            ...native,
-            catalog: { ...native.catalog, balanceProfilesById: profiles }
-          },
+          profession: { ...native, catalog: { ...native.catalog, balanceProfilesById: profiles } },
           // Observe engine admission after native mechanic initialization.
           engineInitialize(runtime) {
             runtime.procs.setDeadline(trait, 1);

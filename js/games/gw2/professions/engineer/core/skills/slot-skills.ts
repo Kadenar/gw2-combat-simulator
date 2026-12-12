@@ -46,18 +46,8 @@ export const ENGINEER_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, Skill
     cooldown: 75,
     castTimeMs: 680,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1,
-        hits: 1,
-        name: 'Supply Crate',
-        actorType: ACTOR.SUMMON
-      },
-      {
-        type: 'control',
-        actorType: ACTOR.SUMMON,
-        controlKind: CONTROL.STUN
-      }
+      { type: 'strike', coefficient: 1, hits: 1, name: 'Supply Crate', actorType: ACTOR.SUMMON },
+      { type: 'control', actorType: ACTOR.SUMMON, controlKind: CONTROL.STUN }
     ]
   },
   [ID.DETONATE_HEALING_TURRET]: {
@@ -76,12 +66,7 @@ export const ENGINEER_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, Skill
         type: 'strike',
         coefficient: 2,
         hits: 1,
-        comboFinishers: [
-          {
-            ownerId: 'engineer',
-            finisherType: COMBO_FINISHER.BLAST
-          }
-        ],
+        comboFinishers: [{ ownerId: 'engineer', finisherType: COMBO_FINISHER.BLAST }],
         damageKind: 'explosion',
         name: 'Detonate Healing Turret',
         actorType: ACTOR.PLAYER
@@ -107,14 +92,7 @@ export const ENGINEER_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, Skill
     paletteTileOrder: 3,
     cooldown: 0,
     castTimeMs: 0,
-    comboFields: [
-      {
-        ownerId: 'engineer',
-        fieldType: COMBO_FIELD.WATER,
-        duration: 3,
-        startAnchor: 'castEnd'
-      }
-    ],
+    comboFields: [{ ownerId: 'engineer', fieldType: COMBO_FIELD.WATER, duration: 3, startAnchor: 'castEnd' }],
     effects: [
       {
         type: 'boon',
@@ -157,21 +135,12 @@ export const ENGINEER_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, Skill
         type: 'strike',
         coefficient: 3,
         hits: 1,
-        comboFinishers: [
-          {
-            ownerId: 'engineer',
-            finisherType: COMBO_FINISHER.BLAST
-          }
-        ],
+        comboFinishers: [{ ownerId: 'engineer', finisherType: COMBO_FINISHER.BLAST }],
         damageKind: 'explosion',
         name: 'Detonate (engineer skill)',
         actorType: ACTOR.PLAYER
       },
-      {
-        type: 'control',
-        actorType: ACTOR.PLAYER,
-        controlKind: CONTROL.STUN
-      }
+      { type: 'control', actorType: ACTOR.PLAYER, controlKind: CONTROL.STUN }
     ],
     // Gadgeteer adds one independent mine blast without duplicating the control packet.
     effectVariants: [gadgeteerMineVariant],
@@ -197,13 +166,7 @@ export const ENGINEER_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, Skill
     cooldown: 25,
     castTimeMs: 0,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 2,
-        hits: 1,
-        name: 'Detonate Supply Crate Turrets',
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'strike', coefficient: 2, hits: 1, name: 'Detonate Supply Crate Turrets', actorType: ACTOR.PLAYER }
     ]
   },
   [ID.OVERCHARGE_SUPPLY_CRATE]: {

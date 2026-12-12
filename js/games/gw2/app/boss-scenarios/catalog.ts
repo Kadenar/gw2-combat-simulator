@@ -128,11 +128,7 @@ const groups: readonly [string, readonly [string, string][]][] = [
 
 // Only encounters in the supported authoring roster are selectable; health availability is checked separately.
 export const ENCOUNTER_TEMPLATES: readonly EncounterTemplate[] = groups.flatMap(([group, encounters]) =>
-  encounters.map(([id, name]) => ({
-    id,
-    name,
-    group
-  }))
+  encounters.map(([id, name]) => ({ id, name, group }))
 );
 
 /** Select only evidence for the chosen encounter and mode; NM health is never reused as CM health. */

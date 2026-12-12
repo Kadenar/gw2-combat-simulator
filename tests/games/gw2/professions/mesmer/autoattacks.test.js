@@ -80,10 +80,7 @@ test('Ether Clone creates a clone below cap and inflicts torment at cap', () => 
     false
   );
 
-  const atCap = simulateMesmer(['Ether Bolt', 'Ether Blast', 'Ether Clone'], {
-    ...config,
-    initialResource: 3
-  });
+  const atCap = simulateMesmer(['Ether Bolt', 'Ether Blast', 'Ether Clone'], { ...config, initialResource: 3 });
 
   assert.equal(atCap.planningState.profession[STATE.RESOURCE], 3);
   assert.equal(

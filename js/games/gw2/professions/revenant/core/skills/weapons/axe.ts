@@ -18,27 +18,9 @@ export const REVENANT_WEAPONS_AXE_SKILL_MECHANICS: Readonly<Record<number, Skill
     castTimeMs: 440,
     interruptCommitMs: 400,
     effects: impactEffects({ atMs: 400, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        coefficient: 1.65,
-        hits: 1,
-        name: 'Frigid Blitz',
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.CHILLED,
-        stacks: 1,
-        duration: 2,
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.TORMENT,
-        stacks: 3,
-        duration: 6,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'strike', coefficient: 1.65, hits: 1, name: 'Frigid Blitz', actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.CHILLED, stacks: 1, duration: 2, actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.TORMENT, stacks: 3, duration: 6, actorType: ACTOR.PLAYER }
     ])
   },
   [ID.TEMPORAL_RIFT]: {
@@ -56,25 +38,9 @@ export const REVENANT_WEAPONS_AXE_SKILL_MECHANICS: Readonly<Record<number, Skill
     energyPaidAt: 'castCommit',
     // Share one impact timing while preserving independent payloads and declaration order.
     effects: impactEffects({ atMs: 640, timingAnchor: 'castEnd', timingScale: 'fixed', persistsAfterInterrupt: true }, [
-      {
-        type: 'strike',
-        coefficient: 0.75,
-        hits: 1,
-        name: 'Temporal Rift',
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.TORMENT,
-        stacks: 4,
-        duration: 10,
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'control',
-        actorType: ACTOR.PLAYER,
-        controlKind: CONTROL.PULL
-      }
+      { type: 'strike', coefficient: 0.75, hits: 1, name: 'Temporal Rift', actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.TORMENT, stacks: 4, duration: 10, actorType: ACTOR.PLAYER },
+      { type: 'control', actorType: ACTOR.PLAYER, controlKind: CONTROL.PULL }
     ])
   }
 };

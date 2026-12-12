@@ -275,10 +275,7 @@ test('optimizer checks potion attributes and verifies scores under the captured 
   // The two runs independently round damage to whole points after applying the multiplier.
   assert.ok(Math.abs(score.totalDamage - unbuffedDamage * damageFactor('god')) < 2);
   verifyOptimizerScore(optimizerScore(score), optimizerScore(evaluator.evaluate(equipment)));
-  const tooMuchToughness = {
-    ...request,
-    selections: { maxToughness: before.Toughness.final }
-  };
+  const tooMuchToughness = { ...request, selections: { maxToughness: before.Toughness.final } };
   assert.equal(
     createOptimizerEvaluator(createOptimizerSpace(tooMuchToughness, warrior), warrior).score(equipment),
     null

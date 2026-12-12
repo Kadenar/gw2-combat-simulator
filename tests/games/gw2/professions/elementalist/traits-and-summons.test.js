@@ -337,10 +337,7 @@ test('Weaver traits enforce dual-attunement, boon, modifier, and recharge rules'
     rotation: ['Air Attunement', 'Pyro Vortex', 'Air Attunement'],
     startAttunement: 'Fire',
     secondaryAttunement: 'Fire',
-    assumptions: {
-      ...elementalistProfession.createBuildDefaults().assumptions,
-      alacrity: false
-    }
+    assumptions: { ...elementalistProfession.createBuildDefaults().assumptions, alacrity: false }
   });
 
   assert.equal(
@@ -368,10 +365,7 @@ test('Weaver traits enforce dual-attunement, boon, modifier, and recharge rules'
     rotation: [{ type: 'combat-start' }, 'Water Attunement', 'Air Attunement'],
     startAttunement: 'Fire',
     secondaryAttunement: 'Fire',
-    assumptions: {
-      ...elementalistProfession.createBuildDefaults().assumptions,
-      alacrity: false
-    }
+    assumptions: { ...elementalistProfession.createBuildDefaults().assumptions, alacrity: false }
   });
 
   assert.deepEqual(
@@ -404,14 +398,8 @@ test('Elemental Polyphony applies both active Weaver attunement bonuses', () => 
     startAttunement: 'Fire',
     weapons: ['Sword', 'Warhorn']
   };
-  const fireFire = runNative({
-    ...common,
-    secondaryAttunement: 'Fire'
-  });
-  const fireEarth = runNative({
-    ...common,
-    secondaryAttunement: 'Earth'
-  });
+  const fireFire = runNative({ ...common, secondaryAttunement: 'Fire' });
+  const fireEarth = runNative({ ...common, secondaryAttunement: 'Earth' });
   const strike = (result) =>
     result.resolvedEvents.find((event) => event.type === 'damage' && event.skillName === 'Flame Uprising').damage;
   const burning = (result) =>
@@ -694,10 +682,7 @@ test('Flame Barrage cannot apply future projectile burns outside the observation
         patch: elementalistAppAdapter.profession.resolvePatch({ id: app.patch.id ?? 'current' })
       })
       .simulationConfig(),
-    {
-      profession: elementalistProfession,
-      observation: { kind: 'tail', durationMs: 1000 }
-    }
+    { profession: elementalistProfession, observation: { kind: 'tail', durationMs: 1000 } }
   );
   const burns = result.resolvedEvents.filter(
     (event) => event.type === 'condition' && event.skillName === 'Flame Barrage'
@@ -741,15 +726,8 @@ test('selected Earth Elemental auto-summons, attacks, and executes Stomp', () =>
   const result = runNative({
     lines: [['Fire'], ['Air'], ['Catalyst', '2-1-1']],
     rotation: ['Stomp', 'Stomp', 9000],
-    selectedSkillIds: {
-      ...elementalistProfession.createBuildDefaults().selectedSkillIds,
-      Elite: 25489
-    },
-    assumptions: {
-      ...elementalistProfession.createBuildDefaults().assumptions,
-      quickness: false,
-      alacrity: false
-    }
+    selectedSkillIds: { ...elementalistProfession.createBuildDefaults().selectedSkillIds, Elite: 25489 },
+    assumptions: { ...elementalistProfession.createBuildDefaults().assumptions, quickness: false, alacrity: false }
   });
   const summonActions = result.events.filter((event) => event.type === 'action' && event.actorType === 'summon');
   const stompDamage = result.events.find((event) => event.type === 'damage' && event.skillName === 'Stomp');
@@ -799,22 +777,10 @@ test('selected Earth Elemental auto-summons, attacks, and executes Stomp', () =>
 });
 
 test('Elementalist actions expose Dodge and contextual conjure controls', () => {
-  const selectedSkillIds = {
-    Heal: 34743,
-    Utility1: 5567,
-    Utility2: 5542,
-    Utility3: 5624,
-    Elite: 25488
-  };
-  const { app } = createNativeApp({
-    lines: [['Fire'], ['Air'], ['Arcane']],
-    selectedSkillIds
-  });
+  const selectedSkillIds = { Heal: 34743, Utility1: 5567, Utility2: 5542, Utility3: 5624, Elite: 25488 };
+  const { app } = createNativeApp({ lines: [['Fire'], ['Air'], ['Arcane']], selectedSkillIds });
 
-  Object.assign(app, {
-    skills: elementalistCatalog.skills,
-    weaponData: elementalistAppAdapter.weaponData
-  });
+  Object.assign(app, { skills: elementalistCatalog.skills, weaponData: elementalistAppAdapter.weaponData });
 
   assert.deepEqual(
     queryPaletteActions(capturePaletteInput(app)).map((skill) => skill.name),
@@ -866,11 +832,7 @@ test('Elementalist actions expose Dodge and contextual conjure controls', () => 
   assert.doesNotMatch(initialHtml, /data-skill="__pickup_/);
 
   const equippedHtml = renderResult(
-    runNative({
-      lines: [['Fire'], ['Air'], ['Arcane']],
-      rotation: ['Conjure Frost Bow'],
-      selectedSkillIds
-    })
+    runNative({ lines: [['Fire'], ['Air'], ['Arcane']], rotation: ['Conjure Frost Bow'], selectedSkillIds })
   );
 
   assert.match(equippedHtml, /data-skill="Frost Volley"/);

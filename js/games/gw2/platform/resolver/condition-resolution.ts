@@ -116,10 +116,7 @@ export function createGw2ConditionResolution({
 
       if (!(stacks > 0)) continue;
 
-      environmentConditions.set(condition, {
-        name: condition,
-        stacks
-      });
+      environmentConditions.set(condition, { name: condition, stacks });
     }
 
     scheduleEnvironment(ctx, at);
@@ -841,11 +838,7 @@ export interface Gw2ResolverConditionState extends Gw2RuntimeConditionEntry {
 
 /** Mutable application and payout records stay inside condition resolution. */
 type ConditionApplication = Gw2ResolverEvent &
-  ConditionApplicationFields & {
-    settledThrough: number;
-    bufferedRawDamage: number;
-    bufferedDurationUs: number;
-  };
+  ConditionApplicationFields & { settledThrough: number; bufferedRawDamage: number; bufferedDurationUs: number };
 
 interface ConditionState {
   stacks: ConditionApplication[];

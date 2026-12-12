@@ -63,14 +63,7 @@ test('shared eligibility precedes profession filters and cast state changes', ()
   for (const skill of [excluded, profession.catalog.skillsById.get(wrongSpecialization.id)]) {
     assert.equal(adapter.isSkillAvailable(skill, context), false);
     assert.equal(
-      paletteAvailability(
-        paletteInputFixture({
-          ui: profession.ui,
-          planning: null
-        }),
-        context,
-        skill
-      ).available,
+      paletteAvailability(paletteInputFixture({ ui: profession.ui, planning: null }), context, skill).available,
       false
     );
   }
@@ -78,14 +71,7 @@ test('shared eligibility precedes profession filters and cast state changes', ()
   assert.equal(filterChecks, 0, 'Rejected builds must not reach the profession browser filter');
   assert.equal(adapter.isSkillAvailable(weapon, context), true);
   assert.equal(
-    paletteAvailability(
-      paletteInputFixture({
-        ui: profession.ui,
-        planning: null
-      }),
-      context,
-      weapon
-    ).available,
+    paletteAvailability(paletteInputFixture({ ui: profession.ui, planning: null }), context, weapon).available,
     true
   );
 

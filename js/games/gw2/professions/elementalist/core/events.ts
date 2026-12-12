@@ -23,12 +23,7 @@ type Packet = Partial<SimulationEventBase> & {
   stacks?: number;
   condition?: string;
   controlKind?: string;
-} & {
-  at: number;
-  skill?: Skill;
-  cause?: Gw2ResolverEvent;
-  interval?: number;
-};
+} & { at: number; skill?: Skill; cause?: Gw2ResolverEvent; interval?: number };
 /** Normalizes the procedural envelope before the shared runtime validates and queues it. */
 function fields(packet: Packet) {
   const { skill, cause: _cause, interval: _interval, ...rest } = packet;
@@ -48,9 +43,7 @@ function fields(packet: Packet) {
 /** Selects the authored hit plan; only the shared service expands and publishes its effects. */
 export function elementalistStrikeRequest(
   runtime: ElementalistRuntime,
-  packet: Packet & {
-    coefficient: number;
-  },
+  packet: Packet & { coefficient: number },
   emissionCast?: EffectDelivery['cast']
 ): ProfileEmission {
   if (packet.activationId == null && packet.actorType === ACTOR.EFFECT)
@@ -96,11 +89,7 @@ export function elementalistStrikeRequest(
 
 /** Conditions retain authored duration for the shared application transaction. */
 export function elementalistConditionRequest(
-  packet: Packet & {
-    condition: string;
-    stacks: number;
-    duration: number;
-  },
+  packet: Packet & { condition: string; stacks: number; duration: number },
   emissionCast?: EffectDelivery['cast']
 ): PacketEmission {
   return {
@@ -118,10 +107,7 @@ export function elementalistConditionRequest(
 
 /** Computed grants use profile expansion for attribution; shared delivery samples their duration. */
 export function elementalistBuffRequest(
-  packet: Packet & {
-    kind: string;
-    duration: number;
-  },
+  packet: Packet & { kind: string; duration: number },
   emissionCast?: EffectDelivery['cast']
 ): ProfileEmission {
   const attribution = fields(packet);
@@ -156,11 +142,6 @@ export function elementalistControlRequest(
     kind: 'packet',
     cause: packet.cause,
     cast: emissionCast,
-    event: {
-      ...fields(packet),
-      type: 'control',
-      at: packet.at,
-      controlKind: packet.controlKind
-    }
+    event: { ...fields(packet), type: 'control', at: packet.at, controlKind: packet.controlKind }
   };
 }

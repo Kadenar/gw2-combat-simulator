@@ -74,9 +74,7 @@ test('Bountiful Disillusionment grants boons on off-target zero-clone shatters',
       { name: 'Mind Wrack', offTarget: true },
       { type: 'wait', durationMs: 2000 }
     ],
-    {
-      initialResource: 0
-    }
+    { initialResource: 0 }
   );
   assert.deepEqual(result.warnings, []);
   assert.deepEqual(

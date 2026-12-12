@@ -7,18 +7,8 @@ import type { CanonicalCatalog, Skill, SkillId } from '#gw2/platform/skills/type
 
 export type AvailabilityResult =
   | Readonly<{ ready: true }>
-  | Readonly<{
-      ready: false;
-      retryAt: null;
-      reason: string;
-      code: string;
-    }>
-  | Readonly<{
-      ready: false;
-      retryAt: number;
-      reason: string;
-      code: string;
-    }>;
+  | Readonly<{ ready: false; retryAt: null; reason: string; code: string }>
+  | Readonly<{ ready: false; retryAt: number; reason: string; code: string }>;
 
 export const CAST_READY: AvailabilityResult = Object.freeze({ ready: true });
 

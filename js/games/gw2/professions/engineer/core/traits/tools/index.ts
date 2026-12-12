@@ -53,19 +53,12 @@ export const streamlinedKits = defineTrait({
     ]
   },
   // Kit entry admits this reward independently of the intrinsic kit transition.
-  triggers: [
-    {
-      on: 'castCommit',
-      run: (runtime, cast) => applyStreamlinedKits(runtime, cast.skill, runtime.time)
-    }
-  ]
+  triggers: [{ on: 'castCommit', run: (runtime, cast) => applyStreamlinedKits(runtime, cast.skill, runtime.time) }]
 });
 
 export const optimizedActivation = defineTrait({
   id: TRAIT.OPTIMIZED_ACTIVATION,
-  balance: {
-    effects: [{ name: BOON.VIGOR, type: 'boon', boon: BOON.VIGOR, stacks: 1, duration: 4 }]
-  },
+  balance: { effects: [{ name: BOON.VIGOR, type: 'boon', boon: BOON.VIGOR, stacks: 1, duration: 4 }] },
   // Vigor follows every accepted toolbelt activation, including independent mech commands.
   triggers: [
     onTriggerPoint(toolbeltActivated, {

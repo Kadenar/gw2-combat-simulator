@@ -40,9 +40,7 @@ test('timeline marks failed interrupts and accepts channels that granted a boon'
       ])
     },
     adapter: { skillTooltip: () => ({ description: '', facts: [] }), eliteSpecialization: () => '' },
-    profession: {
-      ui: professionUiFixture({ timelineWeaponLineTransition: () => null })
-    }
+    profession: { ui: professionUiFixture({ timelineWeaponLineTransition: () => null }) }
   });
   const steps = [
     { interrupted: true },
@@ -228,9 +226,7 @@ test('timeline labels the executed skill variant while preserving the saved comm
       ])
     },
     adapter: { skillTooltip: () => ({ description: '', facts: [] }), eliteSpecialization: () => 'Amalgam' },
-    profession: {
-      ui: professionUiFixture({ timelineWeaponLineTransition: () => null })
-    }
+    profession: { ui: professionUiFixture({ timelineWeaponLineTransition: () => null }) }
   });
   const build = {
     rotation: [{ type: 'cast', skillId: base.id }],
@@ -597,10 +593,7 @@ test('rotation dead-time visibility applies to the timeline and persists', () =>
   const panel = { dataset: {} };
   const root = {
     defaultView: {
-      localStorage: {
-        getItem: (key) => stored.get(key) ?? null,
-        setItem: (key, value) => stored.set(key, value)
-      }
+      localStorage: { getItem: (key) => stored.get(key) ?? null, setItem: (key, value) => stored.set(key, value) }
     },
     getElementById: () => ({ closest: () => panel })
   };
@@ -623,9 +616,7 @@ test('rotation proc overlay preferences normalize stored checkbox values', () =>
 });
 
 test('rotation proc overlay preferences persist independently', () => {
-  const root = storageRoot({
-    [ROTATION_PROC_OVERLAY_STORAGE_KEYS.sigil]: 'true'
-  });
+  const root = storageRoot({ [ROTATION_PROC_OVERLAY_STORAGE_KEYS.sigil]: 'true' });
 
   assert.equal(readStoredRotationProcOverlayVisibility(root, 'sigil'), true);
   assert.equal(readStoredRotationProcOverlayVisibility(root, 'relic'), false);

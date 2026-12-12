@@ -46,13 +46,7 @@ export function createGw2HitResolution({
     damageContributors?: Gw2ModifierContribution[]
   ): Gw2HitResolutionContext['critical'] {
     if (event.canCrit === false || flatStrike) {
-      return {
-        chance: 0,
-        chanceBeforeCap: 0,
-        contributors: [],
-        damage: 1,
-        didCrit: false
-      };
+      return { chance: 0, chanceBeforeCap: 0, contributors: [], damage: 1, didCrit: false };
     }
 
     const critical = ctx.query.critical(event, event.at, ctx, stats, damageContributors);
@@ -83,13 +77,7 @@ export function createGw2HitResolution({
       (event.flatDamage ?? event.flatStrikeBase ?? 0) +
       (event.flatStrikePowerCoeff || 0) * stats.power +
       (event.flatDamageConditionCoeff ? event.flatDamageConditionCoeff * stats.conditionDamage : 0);
-    return {
-      baseDamage,
-      targetArmor: null,
-      criticalMultiplier: 1,
-      outgoingMultiplier,
-      weaponStrength: null
-    };
+    return { baseDamage, targetArmor: null, criticalMultiplier: 1, outgoingMultiplier, weaponStrength: null };
   }
 
   // Power-scaling strikes: normal skills and independent summons share crit and
@@ -141,14 +129,7 @@ export function createGw2HitResolution({
 
     const weaponStrength = resolvedWeaponStrength(ctx, event);
     const baseDamage = strikeDamage(event.coefficient || 0, weaponStrength.value, power, targetArmor);
-    return {
-      baseDamage,
-      targetArmor,
-      criticalMultiplier,
-      outgoingMultiplier,
-      outgoingContributors,
-      weaponStrength
-    };
+    return { baseDamage, targetArmor, criticalMultiplier, outgoingMultiplier, outgoingContributors, weaponStrength };
   }
 
   function buildHitResolutionContext(ctx: Gw2ResolverRuntime, event: Gw2ResolverEvent): Gw2HitResolutionContext {
@@ -271,10 +252,7 @@ export function createGw2HitResolution({
     };
   }
 
-  return Object.freeze({
-    buildHitResolutionContext,
-    applyResolvedHit
-  });
+  return Object.freeze({ buildHitResolutionContext, applyResolvedHit });
 }
 
 export interface Gw2HitResolutionContext {

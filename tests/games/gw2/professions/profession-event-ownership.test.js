@@ -74,15 +74,17 @@ const PLAYER_MODIFIER_PREDICATES = Object.freeze([
   [
     'Engineer Sharpshooter',
     (event) => {
-      const attributes = engineerProfession.runtimeFor({}).calculations.modifyConditionAttributes(
-        {
-          catalog: engineerCatalog,
-          time: 1,
-          event: { ...event, condition: 'Bleeding' },
-          traits: new Set([ENGINEER_TRAIT_IDS.SHARPSHOOTER])
-        },
-        { power: 150, conditionDamage: 0 }
-      );
+      const attributes = engineerProfession
+        .runtimeFor({})
+        .calculations.modifyConditionAttributes(
+          {
+            catalog: engineerCatalog,
+            time: 1,
+            event: { ...event, condition: 'Bleeding' },
+            traits: new Set([ENGINEER_TRAIT_IDS.SHARPSHOOTER])
+          },
+          { power: 150, conditionDamage: 0 }
+        );
       return attributes.conditionDamage > 0;
     }
   ],
@@ -93,35 +95,28 @@ const PLAYER_MODIFIER_PREDICATES = Object.freeze([
         time: 1,
         event,
         traits: new Set([ENGINEER_TRAIT_IDS.WILLING_HOST]),
-        runtime: {
-          profession: {
-            specialization: { kind: 'Amalgam', state: { willingHostUntil: 2 } }
-          }
-        }
+        runtime: { profession: { specialization: { kind: 'Amalgam', state: { willingHostUntil: 2 } } } }
       })
   ],
   [
     'Necromancer core',
     (event) =>
-      necromancerProfession.runtimeFor({}).calculations.modifyAttributes(
-        {
-          catalog: necromancerCatalog,
-          time: 1,
-          event: event ?? {},
-          actorType: event?.actorType,
-          config: { selectedSkillIds: [10622] }
-        },
-        { power: 0 }
-      ).power > 0
+      necromancerProfession
+        .runtimeFor({})
+        .calculations.modifyAttributes(
+          {
+            catalog: necromancerCatalog,
+            time: 1,
+            event: event ?? {},
+            actorType: event?.actorType,
+            config: { selectedSkillIds: [10622] }
+          },
+          { power: 0 }
+        ).power > 0
   ],
   [
     'Ranger core',
-    (event) =>
-      rangerSurvivalInstincts.when({
-        time: 1,
-        event,
-        traits: new Set([RANGER_TRAIT_IDS.SURVIVAL_INSTINCTS])
-      })
+    (event) => rangerSurvivalInstincts.when({ time: 1, event, traits: new Set([RANGER_TRAIT_IDS.SURVIVAL_INSTINCTS]) })
   ],
   [
     'Soulbeast',
@@ -130,11 +125,7 @@ const PLAYER_MODIFIER_PREDICATES = Object.freeze([
         time: 1,
         event,
         traits: new Set([RANGER_TRAIT_IDS.LOUD_WHISTLE]),
-        runtime: {
-          profession: {
-            specialization: { kind: 'Soulbeast', state: { beastmodeActive: true } }
-          }
-        }
+        runtime: { profession: { specialization: { kind: 'Soulbeast', state: { beastmodeActive: true } } } }
       })
   ],
   [
@@ -175,12 +166,7 @@ for (const [profession, predicate] of PLAYER_MODIFIER_PREDICATES) {
 }
 
 test('actual-player skill modifiers do not follow modifier ownership', () => {
-  const context = {
-    time: 1,
-    profession: {
-      catalog: { skillsById: new Map([[1, { id: 1, skillFamily: 'Shout' }]]) }
-    }
-  };
+  const context = { time: 1, profession: { catalog: { skillsById: new Map([[1, { id: 1, skillFamily: 'Shout' }]]) } } };
 
   assert.equal(
     reaperShout.when({ ...context, event: { actorType: 'player', skillId: reaperShout.sourceSkillId } }),

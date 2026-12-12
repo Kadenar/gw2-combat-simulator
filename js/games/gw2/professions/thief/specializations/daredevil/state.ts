@@ -53,11 +53,7 @@ export function createDaredevilState(config: ThiefConfig = {}): DaredevilState {
   const selected =
     replacements.find((dodge) => hasTrait(config, dodge.traitId)) ??
     replacements.find((dodge) => dodge.choice === config.selectedDodge);
-  return {
-    selectedDodge: selected ? { ...selected } : null,
-    weakeningStrikeReady: false,
-    weakeningStrikeExpiresAt: 0
-  };
+  return { selectedDodge: selected ? { ...selected } : null, weakeningStrikeReady: false, weakeningStrikeExpiresAt: 0 };
 }
 
 export const daredevilState = defineProfessionSpecializationState('Daredevil', createDaredevilState);

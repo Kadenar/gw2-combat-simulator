@@ -70,13 +70,7 @@ export const ELEMENTALIST_CORE_STAFF_SKILL_MECHANICS: Readonly<Record<number, Sk
     skillFamily: 'Weapon skill',
     castTimeMs: 280,
     comboFields: [
-      {
-        ownerId: 'elementalist',
-        fieldType: COMBO_FIELD.FIRE,
-        duration: 4,
-        startAnchor: 'castStart',
-        startMs: 160
-      }
+      { ownerId: 'elementalist', fieldType: COMBO_FIELD.FIRE, duration: 4, startAnchor: 'castStart', startMs: 160 }
     ],
     // Share timing defaults while preserving each packet, effect order, and local schedule.
     effects: impactEffects({ timingAnchor: 'castStart', timingScale: 'cast' }, [
@@ -116,12 +110,7 @@ export const ELEMENTALIST_CORE_STAFF_SKILL_MECHANICS: Readonly<Record<number, Sk
     castTimeMs: 600,
     effects: impactEffects({ atMs: 600, timingAnchor: 'castStart', timingScale: 'cast' }, [
       { type: 'strike', coefficient: 2.75, projectile: true },
-      {
-        type: 'condition',
-        condition: CONDITION.BURNING,
-        stacks: 3,
-        duration: 6
-      }
+      { type: 'condition', condition: CONDITION.BURNING, stacks: 3, duration: 6 }
     ])
   },
   // Leaves a burning trail: one strike as the skill starts plus six field-tick packets one
@@ -138,13 +127,7 @@ export const ELEMENTALIST_CORE_STAFF_SKILL_MECHANICS: Readonly<Record<number, Sk
     skillFamily: 'Weapon skill',
     castTimeMs: 1000,
     comboFields: [
-      {
-        ownerId: 'elementalist',
-        fieldType: COMBO_FIELD.FIRE,
-        duration: 6,
-        startAnchor: 'castStart',
-        startMs: 80
-      }
+      { ownerId: 'elementalist', fieldType: COMBO_FIELD.FIRE, duration: 6, startAnchor: 'castStart', startMs: 80 }
     ],
     effects: [
       ...impactEffects({ atMs: 80, timingAnchor: 'castStart', timingScale: 'cast' }, [
@@ -197,12 +180,7 @@ export const ELEMENTALIST_CORE_STAFF_SKILL_MECHANICS: Readonly<Record<number, Sk
     effects: METEOR_SHOWER_STAGES.map(({ commitMs, impacts }) =>
       strikeTimeline(
         impacts.map((atMs) => ({ atMs, coefficient: 2 })),
-        {
-          timingAnchor: 'castStart',
-          timingScale: 'fixed',
-          persistsAfterInterrupt: true,
-          interruptCommitMs: commitMs
-        }
+        { timingAnchor: 'castStart', timingScale: 'fixed', persistsAfterInterrupt: true, interruptCommitMs: commitMs }
       )
     )
   },
@@ -220,17 +198,7 @@ export const ELEMENTALIST_CORE_STAFF_SKILL_MECHANICS: Readonly<Record<number, Sk
     skillFamily: 'Weapon skill',
     castTimeMs: 840,
     effects: [
-      {
-        type: 'strike',
-        ticks: [
-          {
-            atMs: 600,
-            coefficient: 0.3
-          }
-        ],
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      }
+      { type: 'strike', ticks: [{ atMs: 600, coefficient: 0.3 }], timingAnchor: 'castStart', timingScale: 'cast' }
     ]
   },
   // Delayed drop: the blast finisher and its five Vulnerability stacks land at 1760ms.
@@ -250,11 +218,7 @@ export const ELEMENTALIST_CORE_STAFF_SKILL_MECHANICS: Readonly<Record<number, Sk
         type: 'strike',
         coefficient: 1.5,
         comboFinishers: [
-          {
-            attemptGroup: 'effect:1:tick:1',
-            ownerId: 'elementalist',
-            finisherType: COMBO_FINISHER.BLAST
-          }
+          { attemptGroup: 'effect:1:tick:1', ownerId: 'elementalist', finisherType: COMBO_FINISHER.BLAST }
         ]
       },
       { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 5, duration: 10 }
@@ -273,13 +237,7 @@ export const ELEMENTALIST_CORE_STAFF_SKILL_MECHANICS: Readonly<Record<number, Sk
     skillFamily: 'Weapon skill',
     castTimeMs: 560,
     comboFields: [
-      {
-        ownerId: 'elementalist',
-        fieldType: COMBO_FIELD.WATER,
-        duration: 4,
-        startAnchor: 'castStart',
-        startMs: 440
-      }
+      { ownerId: 'elementalist', fieldType: COMBO_FIELD.WATER, duration: 4, startAnchor: 'castStart', startMs: 440 }
     ],
     effects: []
   },
@@ -296,13 +254,7 @@ export const ELEMENTALIST_CORE_STAFF_SKILL_MECHANICS: Readonly<Record<number, Sk
     skillFamily: 'Weapon skill',
     castTimeMs: 280,
     comboFields: [
-      {
-        ownerId: 'elementalist',
-        fieldType: COMBO_FIELD.ICE,
-        duration: 5,
-        startAnchor: 'castStart',
-        startMs: 160
-      }
+      { ownerId: 'elementalist', fieldType: COMBO_FIELD.ICE, duration: 5, startAnchor: 'castStart', startMs: 160 }
     ],
     effects: [
       {
@@ -317,14 +269,7 @@ export const ELEMENTALIST_CORE_STAFF_SKILL_MECHANICS: Readonly<Record<number, Sk
         timingAnchor: 'castStart',
         timingScale: 'cast'
       },
-      {
-        type: 'aura',
-        aura: AURA.FROST,
-        duration: 3,
-        atMs: 160,
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      }
+      { type: 'aura', aura: AURA.FROST, duration: 3, atMs: 160, timingAnchor: 'castStart', timingScale: 'cast' }
     ]
   },
   [ID.HEALING_RAIN]: {
@@ -339,13 +284,7 @@ export const ELEMENTALIST_CORE_STAFF_SKILL_MECHANICS: Readonly<Record<number, Sk
     skillFamily: 'Weapon skill',
     castTimeMs: 840,
     comboFields: [
-      {
-        ownerId: 'elementalist',
-        fieldType: COMBO_FIELD.WATER,
-        duration: 6,
-        startAnchor: 'castStart',
-        startMs: 720
-      }
+      { ownerId: 'elementalist', fieldType: COMBO_FIELD.WATER, duration: 6, startAnchor: 'castStart', startMs: 720 }
     ],
     effects: [
       {
@@ -379,17 +318,7 @@ export const ELEMENTALIST_CORE_STAFF_SKILL_MECHANICS: Readonly<Record<number, Sk
     skillFamily: 'Weapon skill',
     castTimeMs: 840,
     effects: [
-      {
-        type: 'strike',
-        ticks: [
-          {
-            atMs: 600,
-            coefficient: 0.8
-          }
-        ],
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      }
+      { type: 'strike', ticks: [{ atMs: 600, coefficient: 0.8 }], timingAnchor: 'castStart', timingScale: 'cast' }
     ]
   },
   [ID.LIGHTNING_SURGE]: {
@@ -480,13 +409,7 @@ export const ELEMENTALIST_CORE_STAFF_SKILL_MECHANICS: Readonly<Record<number, Sk
     skillFamily: 'Weapon skill',
     castTimeMs: 680,
     comboFields: [
-      {
-        ownerId: 'elementalist',
-        fieldType: COMBO_FIELD.LIGHTNING,
-        duration: 4,
-        startAnchor: 'castStart',
-        startMs: 560
-      }
+      { ownerId: 'elementalist', fieldType: COMBO_FIELD.LIGHTNING, duration: 4, startAnchor: 'castStart', startMs: 560 }
     ],
     effects: [
       // Centered stationary targets do not cross the perimeter; the existing movement assumption admits contact.
@@ -514,11 +437,7 @@ export const ELEMENTALIST_CORE_STAFF_SKILL_MECHANICS: Readonly<Record<number, Sk
         type: 'strike',
         coefficient: 1.2,
         comboFinishers: [
-          {
-            attemptGroup: 'effect:1:tick:1',
-            ownerId: 'elementalist',
-            finisherType: COMBO_FINISHER.PROJECTILE
-          }
+          { attemptGroup: 'effect:1:tick:1', ownerId: 'elementalist', finisherType: COMBO_FINISHER.PROJECTILE }
         ]
       },
       { type: 'condition', condition: CONDITION.WEAKNESS, stacks: 1, duration: 3 }
@@ -553,11 +472,7 @@ export const ELEMENTALIST_CORE_STAFF_SKILL_MECHANICS: Readonly<Record<number, Sk
           type: 'strike',
           coefficient: 1.5,
           comboFinishers: [
-            {
-              attemptGroup: 'effect:1:tick:1',
-              ownerId: 'elementalist',
-              finisherType: COMBO_FINISHER.BLAST
-            }
+            { attemptGroup: 'effect:1:tick:1', ownerId: 'elementalist', finisherType: COMBO_FINISHER.BLAST }
           ]
         },
         { type: 'condition', condition: CONDITION.BLEEDING, stacks: 6, duration: 12 },
@@ -600,12 +515,7 @@ export const ELEMENTALIST_CORE_STAFF_SKILL_MECHANICS: Readonly<Record<number, Sk
           {
             atMs: 840,
             coefficient: 1,
-            comboFinishers: [
-              {
-                ownerId: 'elementalist',
-                finisherType: COMBO_FINISHER.BLAST
-              }
-            ]
+            comboFinishers: [{ ownerId: 'elementalist', finisherType: COMBO_FINISHER.BLAST }]
           }
         ],
         timingAnchor: 'castStart',

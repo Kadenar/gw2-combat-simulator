@@ -3,9 +3,5 @@ import { illusionSource } from '#gw2/professions/mesmer/core/mechanics/modifier-
 
 // Illusion strikes share profession additions but do not inherit the player's additive sigil bonuses.
 export const mesmerCoreModifiers = Object.freeze({
-  damageBuckets: {
-    strikeDamage: {
-      includeSigil: (context) => !illusionSource(context)
-    }
-  }
+  damageBuckets: { strikeDamage: { includeSigil: (context) => !illusionSource(context) } }
 } satisfies ProfessionModifierDefinition);

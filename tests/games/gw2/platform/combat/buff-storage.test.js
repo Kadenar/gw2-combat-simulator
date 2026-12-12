@@ -174,12 +174,7 @@ test('replacement and overlapping refresh windows retain their distinct historic
     recordTimedBuffProc(
       runtime,
       { at },
-      {
-        relicId: RELIC_IDS.CLAW,
-        kind: 'relic-claw',
-        name: 'Relic of the Claw',
-        duration
-      }
+      { relicId: RELIC_IDS.CLAW, kind: 'relic-claw', name: 'Relic of the Claw', duration }
     );
   assert.equal(runtime.combat.activeBuffStacks('relic-claw', 5, 1), 1, 'Claw retains the longer overlapping grant');
   assert.equal(runtime.combat.activeBuffStacks('relic-claw', 10.000001, 1), 0);

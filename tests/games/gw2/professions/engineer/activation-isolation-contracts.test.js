@@ -270,10 +270,7 @@ test('Channeling Conduits isolates its shared cooldown while explicit barrier st
     for (const traitTriggers of [false, true]) {
       const { result, runtime } = run(
         'Mechanist',
-        {
-          traitTriggers,
-          selectedTraitIds: selected ? [TRAIT.MECH_FRAME_CHANNELING_CONDUITS] : []
-        },
+        { traitTriggers, selectedTraitIds: selected ? [TRAIT.MECH_FRAME_CHANNELING_CONDUITS] : [] },
         { timeline: [emitAt(buff(1, 'barrier')), emitAt(buff(1.5, 'barrier')), emitAt(buff(2, 'barrier'))] }
       );
       assert.equal(
@@ -361,11 +358,7 @@ test('Forge stays intrinsic while new Lens grants and enhanced-capacity renewal 
 test('Explicit Solar Focusing Lens charges resolve and expire while new trait producers are disabled', () => {
   const { result, runtime } = run(
     'Holosmith',
-    {
-      traitTriggers: false,
-      selectedTraitIds: [TRAIT.SOLAR_FOCUSING_LENS],
-      duration: 4
-    },
+    { traitTriggers: false, selectedTraitIds: [TRAIT.SOLAR_FOCUSING_LENS], duration: 4 },
     {
       timeline: [
         emitAt(cause(1, { type: 'engineer.solar-focusing-lens', stacks: 2, duration: 1 })),
@@ -395,10 +388,7 @@ test('Scrapper threshold rewards and Stability renewal obey selection and isolat
     for (const traitTriggers of [false, true]) {
       const { result, runtime } = run(
         'Scrapper',
-        {
-          traitTriggers,
-          selectedTraitIds: selected ? [TRAIT.APPLIED_FORCE, TRAIT.MASS_MOMENTUM] : []
-        },
+        { traitTriggers, selectedTraitIds: selected ? [TRAIT.APPLIED_FORCE, TRAIT.MASS_MOMENTUM] : [] },
         { timeline: [emitAt(buff(1, 'might', 9)), emitAt(buff(2, 'might', 1))] }
       );
       const active = selected && traitTriggers;
@@ -421,11 +411,7 @@ test('Scrapper threshold rewards and Stability renewal obey selection and isolat
 test('Scrapper admitted Mass Momentum survives isolation and stops when Stability expires', () => {
   const { result, runtime } = run(
     'Scrapper',
-    {
-      traitTriggers: false,
-      selectedTraitIds: [TRAIT.MASS_MOMENTUM],
-      duration: 5
-    },
+    { traitTriggers: false, selectedTraitIds: [TRAIT.MASS_MOMENTUM], duration: 5 },
     {
       timeline: [
         emitAt(buff(1, 'stability', 1, 2)),
@@ -464,10 +450,7 @@ test('Kinetic Accelerators isolates the selected Function Gyro finisher and acce
     for (const traitTriggers of [false, true]) {
       const { result, runtime } = run(
         'Scrapper',
-        {
-          traitTriggers,
-          selectedTraitIds: selected ? [TRAIT.KINETIC_ACCELERATORS] : []
-        },
+        { traitTriggers, selectedTraitIds: selected ? [TRAIT.KINETIC_ACCELERATORS] : [] },
         {
           timeline: [
             {

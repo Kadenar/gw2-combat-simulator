@@ -35,25 +35,9 @@ export const MECHANIST_MECH_COMMAND_SKILL_MECHANICS: Readonly<Record<string, Ski
       quicknessCastTimeMs: 1080,
       // Share one impact timing while preserving independent payloads and declaration order.
       effects: impactEffects({ atMs: 600, timingAnchor: 'castStart', timingScale: 'cast' }, [
-        {
-          type: 'strike',
-          coefficient: 2.2,
-          hits: 1,
-          name: 'Jade Mortar',
-          actorType: ACTOR.SUMMON
-        },
-        {
-          type: 'condition',
-          condition: CONDITION.BURNING,
-          stacks: 3,
-          duration: 6,
-          actorType: ACTOR.SUMMON
-        },
-        {
-          type: 'control',
-          actorType: ACTOR.SUMMON,
-          controlKind: CONTROL.DAZE
-        }
+        { type: 'strike', coefficient: 2.2, hits: 1, name: 'Jade Mortar', actorType: ACTOR.SUMMON },
+        { type: 'condition', condition: CONDITION.BURNING, stacks: 3, duration: 6, actorType: ACTOR.SUMMON },
+        { type: 'control', actorType: ACTOR.SUMMON, controlKind: CONTROL.DAZE }
       ])
     })
   },
@@ -74,24 +58,9 @@ export const MECHANIST_MECH_COMMAND_SKILL_MECHANICS: Readonly<Record<string, Ski
       // Barrier and both boons pulse together and use the same player-first target selection.
       effects: (
         [
-          {
-            type: 'buff',
-            kind: 'barrier',
-            duration: 5,
-            stacks: 1
-          },
-          {
-            type: 'boon',
-            boon: BOON.MIGHT,
-            duration: 20,
-            stacks: 2
-          },
-          {
-            type: 'boon',
-            boon: BOON.FURY,
-            duration: 3,
-            stacks: 1
-          }
+          { type: 'buff', kind: 'barrier', duration: 5, stacks: 1 },
+          { type: 'boon', boon: BOON.MIGHT, duration: 20, stacks: 2 },
+          { type: 'boon', boon: BOON.FURY, duration: 3, stacks: 1 }
         ] as const
       ).map((effect) => ({
         ...effect,
@@ -221,20 +190,8 @@ export const MECHANIST_MECH_COMMAND_SKILL_MECHANICS: Readonly<Record<string, Ski
       castTimeMs: 1520,
       quicknessCastTimeMs: 1520,
       effects: impactEffects({ atMs: 720, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-        {
-          type: 'strike',
-          coefficient: 1.6,
-          hits: 1,
-          name: 'Rolling Smash',
-          actorType: ACTOR.SUMMON
-        },
-        {
-          type: 'condition',
-          condition: CONDITION.BLEEDING,
-          stacks: 4,
-          duration: 8,
-          actorType: ACTOR.SUMMON
-        }
+        { type: 'strike', coefficient: 1.6, hits: 1, name: 'Rolling Smash', actorType: ACTOR.SUMMON },
+        { type: 'condition', condition: CONDITION.BLEEDING, stacks: 4, duration: 8, actorType: ACTOR.SUMMON }
       ])
     })
   },
@@ -251,18 +208,8 @@ export const MECHANIST_MECH_COMMAND_SKILL_MECHANICS: Readonly<Record<string, Ski
       quicknessCastTimeMs: 1000,
       // Use the close-range impact; explicit impact delays can account for additional projectile travel.
       effects: impactEffects({ atMs: 840, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-        {
-          type: 'strike',
-          coefficient: 2.5,
-          hits: 1,
-          name: 'Core Reactor Shot',
-          actorType: ACTOR.SUMMON
-        },
-        {
-          type: 'control',
-          actorType: ACTOR.SUMMON,
-          controlKind: CONTROL.LAUNCH
-        }
+        { type: 'strike', coefficient: 2.5, hits: 1, name: 'Core Reactor Shot', actorType: ACTOR.SUMMON },
+        { type: 'control', actorType: ACTOR.SUMMON, controlKind: CONTROL.LAUNCH }
       ])
     })
   },
@@ -286,13 +233,7 @@ export const MECHANIST_MECH_COMMAND_SKILL_MECHANICS: Readonly<Record<string, Ski
           actorType: ACTOR.SUMMON,
           damageKind: 'explosion'
         },
-        {
-          type: 'condition',
-          condition: CONDITION.WEAKNESS,
-          stacks: 1,
-          duration: 5,
-          actorType: ACTOR.SUMMON
-        }
+        { type: 'condition', condition: CONDITION.WEAKNESS, stacks: 1, duration: 5, actorType: ACTOR.SUMMON }
       ])
     })
   },

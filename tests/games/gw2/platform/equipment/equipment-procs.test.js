@@ -107,14 +107,8 @@ test('Thief relic progresses on individual hits instead of an aggregate hit', ()
     ['Unstable Bladestorm', { name: '__wait', waitMs: 4000 }],
     defaultSimulationConfig({
       relic: 'Thief',
-      attributeInputs: baseAttributeInputs({
-        ...defaults.attributeInputs.weaponSets[0].commonTotals,
-        precision: 3100
-      }),
-      boons: {
-        ...defaults.boons,
-        fury: true
-      }
+      attributeInputs: baseAttributeInputs({ ...defaults.attributeInputs.weaponSets[0].commonTotals, precision: 3100 }),
+      boons: { ...defaults.boons, fury: true }
     })
   );
   const hits = result.resolvedEvents.filter(
@@ -148,29 +142,17 @@ test('a damage packet removed before resolution cannot trigger critical sigils',
   };
   const result = resolveTestGw2Events({
     ...scenario,
-    config: {
-      sigilSets: [{ names: ['Air', 'Earth', 'Torment'] }]
-    },
+    config: { sigilSets: [{ names: ['Air', 'Earth', 'Torment'] }] },
     traits: new Set(),
     query: {
-      statsAt: () => ({
-        power: 1_000,
-        precision: 4_000,
-        ferocity: 0,
-        conditionDamage: 0,
-        expertise: 0
-      }),
+      statsAt: () => ({ power: 1_000, precision: 4_000, ferocity: 0, conditionDamage: 0, expertise: 0 }),
       critical: () => ({ chance: 1, damage: 1.5 }),
       strikeMultiplier: () => 1,
       conditionMultiplier: () => 1,
       conditionDurationMultiplier: () => 1,
       activeWeaponSetAt: () => 1
     },
-    helpers: {
-      conditionName: (name) => name,
-      skills: [],
-      weaponStrength: () => 1_000
-    }
+    helpers: { conditionName: (name) => name, skills: [], weaponStrength: () => 1_000 }
   });
 
   assert.equal(
@@ -228,14 +210,8 @@ test('critical sigils enqueue and resolve their own proc event', () => {
   const result = simulateMesmer(
     [{ type: 'cast', skillId: 69311 }],
     defaultSimulationConfig({
-      attributeInputs: baseAttributeInputs({
-        ...defaults.attributeInputs.weaponSets[0].commonTotals,
-        precision: 3100
-      }),
-      boons: {
-        ...defaults.boons,
-        fury: true
-      },
+      attributeInputs: baseAttributeInputs({ ...defaults.attributeInputs.weaponSets[0].commonTotals, precision: 3100 }),
+      boons: { ...defaults.boons, fury: true },
       sigilSets: [
         { names: ['Air'], strikeAdd: 0, conditionAdd: 0 },
         { names: [], strikeAdd: 0, conditionAdd: 0 }
@@ -258,24 +234,14 @@ test("seeded critical sigils consume the hit's single sampled crit outcome", () 
   }
 
   const config = defaultSimulationConfig({
-    attributeInputs: baseAttributeInputs({
-      ...defaults.attributeInputs.weaponSets[0].commonTotals,
-      precision: 1945
-    }),
-    boons: {
-      ...defaults.boons,
-      fury: false
-    },
+    attributeInputs: baseAttributeInputs({ ...defaults.attributeInputs.weaponSets[0].commonTotals, precision: 1945 }),
+    boons: { ...defaults.boons, fury: false },
     sigilSets: [
       { names: ['Earth', 'Torment'], strikeAdd: 0, conditionAdd: 0 },
       { names: [], strikeAdd: 0, conditionAdd: 0 }
     ]
   });
-  const run = (mode, seed = 37) =>
-    simulateMesmer(rotation, {
-      ...config,
-      randomness: { mode, seed }
-    });
+  const run = (mode, seed = 37) => simulateMesmer(rotation, { ...config, randomness: { mode, seed } });
 
   const stochastic = run('stochastic');
   const random = createSimulationRandom({ mode: 'stochastic', seed: 37 });
@@ -323,14 +289,8 @@ test('critical-strike food consumes seeded crit and proc outcomes in stochastic 
     rotation,
     defaultSimulationConfig({
       food: 'Cilantro Lime Sous-Vide Steak',
-      attributeInputs: baseAttributeInputs({
-        ...defaults.attributeInputs.weaponSets[0].commonTotals,
-        precision: 1945
-      }),
-      boons: {
-        ...defaults.boons,
-        fury: false
-      },
+      attributeInputs: baseAttributeInputs({ ...defaults.attributeInputs.weaponSets[0].commonTotals, precision: 1945 }),
+      boons: { ...defaults.boons, fury: false },
       randomness: { mode: 'stochastic', seed }
     })
   );
@@ -363,10 +323,7 @@ test('critical-strike food procs remain unmodified without profession effects', 
     ['Flying Cutter', { name: '__wait', waitMs: 2000 }, 'Flying Cutter'],
     defaultSimulationConfig({
       food: 'Cilantro Lime Sous-Vide Steak',
-      attributeInputs: baseAttributeInputs({
-        ...defaults.attributeInputs.weaponSets[0].commonTotals,
-        precision: 3100
-      })
+      attributeInputs: baseAttributeInputs({ ...defaults.attributeInputs.weaponSets[0].commonTotals, precision: 3100 })
     })
   );
   const nourishment = result.resolvedEvents.filter(
@@ -383,17 +340,8 @@ test('critical-strike food procs remain unmodified without profession effects', 
     ['Flying Cutter', { name: '__wait', waitMs: 2000 }, 'Flying Cutter'],
     defaultSimulationConfig({
       food: 'Cilantro Lime Sous-Vide Steak',
-      attributeInputs: baseAttributeInputs({
-        ...defaults.attributeInputs.weaponSets[0].commonTotals,
-        precision: 3100
-      }),
-      target: {
-        ...defaults.target,
-        conditions: {
-          ...defaults.target.conditions,
-          Vulnerability: 0
-        }
-      }
+      attributeInputs: baseAttributeInputs({ ...defaults.attributeInputs.weaponSets[0].commonTotals, precision: 3100 }),
+      target: { ...defaults.target, conditions: { ...defaults.target.conditions, Vulnerability: 0 } }
     })
   ).resolvedEvents.filter((event) => event.type === 'damage' && event.skillName === 'Nourishment');
 
@@ -473,18 +421,9 @@ test('Severance affects strikes after its control trigger', () => {
     primaryWeapon: 'Sword',
     secondaryWeapon: 'Pistol',
     initialResource: 0,
-    attributeInputs: baseAttributeInputs({
-      ...defaults.attributeInputs.weaponSets[0].commonTotals,
-      precision: 1000
-    }),
-    boons: {
-      ...defaults.boons,
-      fury: false
-    },
-    target: {
-      ...defaults.target,
-      vulnerability: 0
-    }
+    attributeInputs: baseAttributeInputs({ ...defaults.attributeInputs.weaponSets[0].commonTotals, precision: 1000 }),
+    boons: { ...defaults.boons, fury: false },
+    target: { ...defaults.target, vulnerability: 0 }
   });
   const run = (names, chance = 1) =>
     simulateMesmer(['Magic Bullet', 'Mind Slash'], {
@@ -575,16 +514,8 @@ test('weapon swaps activate only the equipped set duration sigils', () => {
       weaponSet2Secondary: 'Sword',
       attributeInputs: baseAttributeInputs({ expertise: 0 }),
       sigilSets: [
-        {
-          strikeAdd: 0,
-          conditionAdd: 0,
-          conditionDurationBonus: 10
-        },
-        {
-          strikeAdd: 0,
-          conditionAdd: 0,
-          conditionDurationBonus: 0
-        }
+        { strikeAdd: 0, conditionAdd: 0, conditionDurationBonus: 10 },
+        { strikeAdd: 0, conditionAdd: 0, conditionDurationBonus: 0 }
       ]
     })
   );
@@ -628,11 +559,7 @@ test('Relic of the Claw can trigger from a precombat control skill and expires',
 test('Relic of the Claw records activation and refresh procs', () => {
   const claw = simulateMesmer(
     ['Signet of Domination', 'Diversion', { name: '__wait', waitMs: 8001 }, 'Signet of Domination'],
-    defaultSimulationConfig({
-      specialization: 'Core',
-      initialResource: 3,
-      relic: 'Claw'
-    })
+    defaultSimulationConfig({ specialization: 'Core', initialResource: 3, relic: 'Claw' })
   );
 
   const procs = claw.procSteps.filter((proc) => proc.skill === 'Relic of the Claw');
@@ -688,10 +615,7 @@ test('Relic of Fireworks records activation and refresh procs', () => {
 test('Relic of Fireworks ignores non-weapon skills with qualifying cooldowns', () => {
   const fireworks = simulateMesmer(
     ['Well of Calamity'],
-    defaultSimulationConfig({
-      specialization: 'Chronomancer',
-      relic: 'Fireworks'
-    })
+    defaultSimulationConfig({ specialization: 'Chronomancer', relic: 'Fireworks' })
   );
 
   assert.equal(
@@ -703,11 +627,7 @@ test('Relic of Fireworks ignores non-weapon skills with qualifying cooldowns', (
 test('Relic of Akeem triggers on control against five confusion stacks', () => {
   const result = simulateMesmer(
     ['Bladesong Sorrow', { type: 'cast', skillId: 69311 }, 'Bladesong Dissonance', { name: '__wait', waitMs: 12000 }],
-    defaultSimulationConfig({
-      relic: 'Akeem',
-      initialResource: 5,
-      modifiers: { strike: 1, condition: 1 }
-    })
+    defaultSimulationConfig({ relic: 'Akeem', initialResource: 5, modifiers: { strike: 1, condition: 1 } })
   );
 
   assert.ok(
@@ -729,11 +649,7 @@ test('Relic of Akeem triggers on control against five confusion stacks', () => {
 test('condition-only relic rows report their recorded activations as hits', () => {
   const akeem = simulateMesmer(
     ['Bladesong Sorrow', { type: 'cast', skillId: 69311 }, 'Bladesong Dissonance', { name: '__wait', waitMs: 12000 }],
-    defaultSimulationConfig({
-      relic: 'Akeem',
-      initialResource: 5,
-      modifiers: { strike: 1, condition: 1 }
-    })
+    defaultSimulationConfig({ relic: 'Akeem', initialResource: 5, modifiers: { strike: 1, condition: 1 } })
   );
   const akeemRow = skillBreakdownRows(akeem).find((row) => row.name === 'Relic of Akeem');
   const akeemProcs = akeem.procSteps.filter((proc) => proc.type === 'relic_proc' && proc.skill === 'Relic of Akeem');
@@ -802,10 +718,7 @@ test('sigil rows report their recorded activations for hit counts and averages',
 test('Relic of Akeem is reported when its trigger ends the rotation', () => {
   const result = simulateMesmer(
     ['Bladesong Sorrow', { type: 'cast', skillId: 69311 }, 'Bladesong Dissonance'],
-    defaultSimulationConfig({
-      relic: 'Akeem',
-      initialResource: 5
-    })
+    defaultSimulationConfig({ relic: 'Akeem', initialResource: 5 })
   );
 
   assert.ok(
@@ -817,38 +730,25 @@ test('Relic of Akeem is reported when its trigger ends the rotation', () => {
 });
 
 test('Relic of the Eagle activates after runtime damage drops the target below 50%', () => {
-  const config = defaultSimulationConfig({
-    relic: '',
-    modifiers: { strike: 1, condition: 1 }
-  });
+  const config = defaultSimulationConfig({ relic: '', modifiers: { strike: 1, condition: 1 } });
   const probe = simulateMesmer([{ type: 'cast', skillId: 69311 }], config);
   const firstHitDamage = probe.resolvedEvents.find(
     (event) => event.type === 'damage' && event.skillName === 'Bladecall'
   ).damage;
-  const target = {
-    ...config.target,
-    health: firstHitDamage * 1.5
-  };
+  const target = { ...config.target, health: firstHitDamage * 1.5 };
   const base = simulateMesmer(
     [
       { type: 'cast', skillId: 69311 },
       { type: 'cast', skillId: 69311 }
     ],
-    {
-      ...config,
-      target
-    }
+    { ...config, target }
   );
   const eagle = simulateMesmer(
     [
       { type: 'cast', skillId: 69311 },
       { type: 'cast', skillId: 69311 }
     ],
-    {
-      ...config,
-      relic: 'Eagle',
-      target
-    }
+    { ...config, relic: 'Eagle', target }
   );
   const hits = (result) =>
     result.resolvedEvents
@@ -866,14 +766,7 @@ test('permanent target conditions satisfy condition-dependent relic triggers', (
     defaultSimulationConfig({
       relic: 'Akeem',
       initialResource: 5,
-      target: {
-        ...defaultSimulationConfig().target,
-        conditions: {
-          Confusion: 5,
-          Torment: 0,
-          Vulnerability: 0
-        }
-      }
+      target: { ...defaultSimulationConfig().target, conditions: { Confusion: 5, Torment: 0, Vulnerability: 0 } }
     })
   );
 
@@ -889,10 +782,7 @@ test('Relic of Aristocracy extends conditions after weakness or vulnerability', 
     initialResource: 0,
     primaryWeapon: 'Sword',
     secondaryWeapon: 'Pistol',
-    attributeInputs: baseAttributeInputs({
-      ...defaultSimulationConfig().stats,
-      expertise: 0
-    }),
+    attributeInputs: baseAttributeInputs({ ...defaultSimulationConfig().stats, expertise: 0 }),
     modifiers: { strike: 1, condition: 1 }
   });
   const result = simulateMesmer(

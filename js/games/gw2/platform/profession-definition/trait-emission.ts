@@ -113,11 +113,7 @@ export function emitTraitProfile(
     transform: (event, effect) => {
       // Metadata was merged with authored effect/tick annotations during materialization; identity must not erase it.
       const { metadata: _metadata, ...identity } = attributionFor(effect);
-      const attributed = {
-        ...event,
-        name: options.preserveName ? event.name : profile.name,
-        ...identity
-      };
+      const attributed = { ...event, name: options.preserveName ? event.name : profile.name, ...identity };
       const transformed = options.transform ? options.transform(attributed, effect) : attributed;
       return transformed && { ...transformed, traitId: trait };
     },

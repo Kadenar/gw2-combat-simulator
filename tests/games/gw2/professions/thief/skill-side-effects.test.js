@@ -350,11 +350,7 @@ test('stealth grants respect commit predicates, Revealed, extension and cancella
       },
       catalog: (catalog) =>
         applySkillPatch(catalog, {
-          skills: {
-            [ID.HIDE_IN_SHADOWS]: {
-              sideEffects: { stealth: { effects: [{ type: 'buff', duration: 10 }] } }
-            }
-          }
+          skills: { [ID.HIDE_IN_SHADOWS]: { sideEffects: { stealth: { effects: [{ type: 'buff', duration: 10 }] } } } }
         })
     }
   );
@@ -367,9 +363,7 @@ test('stealth grants respect commit predicates, Revealed, extension and cancella
     Math.abs(runtime.resourceController.value('initiative') - runtime.time) < 1e-9,
     'extension adds no entry-trait reward beyond ordinary recovery'
   );
-  const cancelled = runThief([{ skillId: ID.HIDE_IN_SHADOWS, interruptMs: 0 }], {
-    selectedSkillIds: [13027]
-  });
+  const cancelled = runThief([{ skillId: ID.HIDE_IN_SHADOWS, interruptMs: 0 }], { selectedSkillIds: [13027] });
   assert.deepEqual(cancelled.warnings, []);
   assert.equal(observedRuntime(cancelled).profession.core.stealthUntil, 0);
   assert.equal(
@@ -387,10 +381,7 @@ test('Malicious Ashen scales its final strike on impact and refunds a fully land
       initialize(runtime) {
         runtime.profession.core.stealthUntil = 10;
         runtime.resourceController.replace('malice', 5);
-        Object.assign(runtime.profession.specialization.state, {
-          markedTargetId: 'primary-target',
-          markExpiresAt: 10
-        });
+        Object.assign(runtime.profession.specialization.state, { markedTargetId: 'primary-target', markExpiresAt: 10 });
       },
       probes: [
         [

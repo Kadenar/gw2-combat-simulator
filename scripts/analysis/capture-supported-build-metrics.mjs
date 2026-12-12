@@ -28,11 +28,7 @@ function finalDamagingPacket(result) {
       return [{ at: event.at, name: event.name, type: 'strike' }];
     }
 
-    return (event.damageTicks || []).map((tick) => ({
-      at: tick.at,
-      name: event.name,
-      type: 'condition'
-    }));
+    return (event.damageTicks || []).map((tick) => ({ at: tick.at, name: event.name, type: 'condition' }));
   });
 
   return packets.sort((left, right) => left.at - right.at).at(-1) || null;
@@ -48,10 +44,7 @@ export function simulateBenchmarkPreset(adapter, savedBuild, savedRotation, patc
   } = prepareBenchmarkPreset({ adapter, savedBuild, savedRotation }, patchId);
   const config = deterministicSimulationConfig(preparedConfig);
   // Benchmarks need combat events and APM, but never consume chart histories or projected party-boon reports.
-  return {
-    build,
-    result: simulateGw2({ profession, rotation, config, collectChartData: false })
-  };
+  return { build, result: simulateGw2({ profession, rotation, config, collectChartData: false }) };
 }
 
 export async function captureSupportedBuildMetrics(

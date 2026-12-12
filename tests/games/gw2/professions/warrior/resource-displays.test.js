@@ -10,11 +10,7 @@ import { observeGw2Runtime } from '#tests/helpers/observed-runtime.js';
 
 const patchId = 'warrior-ownership';
 const preview = (patch) =>
-  withPatchPreview(warriorProfession, {
-    id: patchId,
-    label: 'Warrior ownership',
-    professions: { warrior: patch }
-  });
+  withPatchPreview(warriorProfession, { id: patchId, label: 'Warrior ownership', professions: { warrior: patch } });
 
 // Fixed Core capacity and trait-owned elite capacities agree with resource presentation.
 test('Warrior initialization and displays share fixed Core and selected elite caps', () => {

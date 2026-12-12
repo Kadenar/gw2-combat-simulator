@@ -84,9 +84,7 @@ test('Revenant Brutality claims at swap completion and honors the exclusive ICD 
             withSkill(
               revenantCooldown(REVENANT_TRAIT_IDS.BRUTALITY, duration)(catalog),
               SHARED_SKILL_IDS.SWAP_WEAPONS,
-              {
-                cooldown: 0
-              }
+              { cooldown: 0 }
             )
         }
       );
@@ -505,10 +503,7 @@ test('Magebane Tether admits a burst at its native recharge boundary', () => {
 });
 
 test('Guardian charge procs stay blocked at the exact ICD boundary', () => {
-  const state = firebrandState.create({
-    config: {},
-    catalog: guardianCatalog
-  });
+  const state = firebrandState.create({ config: {}, catalog: guardianCatalog });
   state.ashes.grants.push({ count: 2, expiresAt: 10 });
   state.ashes.readyAt = READY_AT;
   const { context, procs, conditions } = professionContext({
@@ -657,9 +652,7 @@ test('Demonic Lore claims its cooldown field only for a surviving Burning packet
 test('Vampiric Presence preserves player and companion cooldown scopes', () => {
   const core = necromancerProfession.resolveProfession({}).createState({}).core;
   core.activeMinions.fixture = 2;
-  const catalog = withProfile(necromancerCatalog, NECROMANCER_TRAIT_IDS.VAMPIRIC_PRESENCE, {
-    cooldown: 2
-  });
+  const catalog = withProfile(necromancerCatalog, NECROMANCER_TRAIT_IDS.VAMPIRIC_PRESENCE, { cooldown: 2 });
   const { context } = professionContext({
     id: 'necromancer',
     catalog,

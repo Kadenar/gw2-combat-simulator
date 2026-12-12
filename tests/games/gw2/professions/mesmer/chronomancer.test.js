@@ -108,18 +108,9 @@ test('Illusionary Reversion refunds one clone only after shattering three', () =
     specialization: 'Chronomancer',
     selectedTraitIds: [TRAIT.ILLUSIONARY_REVERSION]
   });
-  const fullShatter = simulateMesmer(['Split Second'], {
-    ...config,
-    initialResource: 3
-  });
-  const partialShatter = simulateMesmer(['Split Second'], {
-    ...config,
-    initialResource: 2
-  });
-  const continuumSplit = simulateMesmer(['Continuum Split'], {
-    ...config,
-    initialResource: 3
-  });
+  const fullShatter = simulateMesmer(['Split Second'], { ...config, initialResource: 3 });
+  const partialShatter = simulateMesmer(['Split Second'], { ...config, initialResource: 2 });
+  const continuumSplit = simulateMesmer(['Continuum Split'], { ...config, initialResource: 3 });
 
   assert.equal(fullShatter.planningState.profession[STATE.RESOURCE], 1);
   assert.equal(partialShatter.planningState.profession[STATE.RESOURCE], 0);
@@ -134,18 +125,10 @@ test('Illusionary Reversion refunds one clone only after shattering three', () =
 // A phantasm must finish attacking before conversion, including its Chronophantasma repeat.
 test('Phantasmal Lancer attacks before conversion and Chronophantasma repeats before final conversion', () => {
   const rotation = ['Phantasmal Lancer', { name: '__wait', waitMs: 5000 }];
-  const baseConfig = {
-    initialResource: 0,
-    primaryWeapon: 'Spear',
-    secondaryWeapon: ''
-  };
+  const baseConfig = { initialResource: 0, primaryWeapon: 'Spear', secondaryWeapon: '' };
   const normal = simulateMesmer(
     rotation,
-    defaultSimulationConfig({
-      ...baseConfig,
-      specialization: 'Virtuoso',
-      selectedTraitIds: []
-    })
+    defaultSimulationConfig({ ...baseConfig, specialization: 'Virtuoso', selectedTraitIds: [] })
   );
   const chronophantasma = simulateMesmer(
     rotation,
@@ -325,18 +308,9 @@ test('Split Second shatter traits affect only the first strike from each source'
     modifiers: { strike: 1, condition: 1 }
   });
   const baseline = simulateMesmer(rotation, config);
-  const timeCatchesUp = simulateMesmer(rotation, {
-    ...config,
-    selectedTraitIds: [TRAIT.TIME_CATCHES_UP]
-  });
-  const mentalAnguish = simulateMesmer(rotation, {
-    ...config,
-    selectedTraitIds: [TRAIT.MENTAL_ANGUISH]
-  });
-  const maim = simulateMesmer(rotation, {
-    ...config,
-    selectedTraitIds: [TRAIT.MAIM_THE_DISILLUSIONED]
-  });
+  const timeCatchesUp = simulateMesmer(rotation, { ...config, selectedTraitIds: [TRAIT.TIME_CATCHES_UP] });
+  const mentalAnguish = simulateMesmer(rotation, { ...config, selectedTraitIds: [TRAIT.MENTAL_ANGUISH] });
+  const maim = simulateMesmer(rotation, { ...config, selectedTraitIds: [TRAIT.MAIM_THE_DISILLUSIONED] });
   const packets = (result) =>
     result.resolvedEvents.filter((event) => event.type === 'damage' && event.skillName === 'Split Second');
   const baselinePackets = packets(baseline);

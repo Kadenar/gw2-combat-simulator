@@ -30,36 +30,15 @@
   "utility": "Superior Sharpening Stone",
   "jadeBotCore": true,
   "infusions": [
-    {
-      "stat": "Power",
-      "count": 18
-    },
-    {
-      "stat": "Precision",
-      "count": 0
-    }
+    { "stat": "Power", "count": 18 },
+    { "stat": "Precision", "count": 0 }
   ],
   "specializations": [
-    {
-      "name": "Skirmishing",
-      "traits": "1-2-3"
-    },
-    {
-      "name": "Beastmastery",
-      "traits": "3-3-3"
-    },
-    {
-      "name": "Soulbeast",
-      "traits": "2-2-3"
-    }
+    { "name": "Skirmishing", "traits": "1-2-3" },
+    { "name": "Beastmastery", "traits": "3-3-3" },
+    { "name": "Soulbeast", "traits": "2-2-3" }
   ],
-  "selectedSkillIds": {
-    "Heal": 31914,
-    "Utility1": 12633,
-    "Utility2": 12492,
-    "Utility3": 12491,
-    "Elite": 45717
-  },
+  "selectedSkillIds": { "Heal": 31914, "Utility1": 12633, "Utility2": 12492, "Utility3": 12491, "Elite": 45717 },
   "selectedPet": "Pig",
   "selectedPet2": "Lynx",
   "selectedHammerSkillIds": [63335, 69262, 63131, 63208],

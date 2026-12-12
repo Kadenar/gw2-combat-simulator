@@ -27,16 +27,7 @@ export const RANGER_CORE_SPEAR_SKILL_MECHANICS: Readonly<Record<number, SkillDef
     // Ordinary repeatable attack; excluded from player-input metrics.
     castTimeMs: 520,
     interruptCommitMs: 400,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 1.1,
-        hits: 1,
-        atMs: 400,
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 1.1, hits: 1, atMs: 400, timingAnchor: 'castStart', timingScale: 'cast' }]
   },
   [ID.WYVERNS_LASH]: {
     name: "Wyvern's Lash",
@@ -50,17 +41,8 @@ export const RANGER_CORE_SPEAR_SKILL_MECHANICS: Readonly<Record<number, SkillDef
     castTimeMs: 440,
     interruptCommitMs: 400,
     effects: impactEffects({ atMs: 400, timingAnchor: 'castStart', timingScale: 'cast' }, [
-      {
-        type: 'strike',
-        coefficient: 1.4,
-        hits: 1
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.CRIPPLED,
-        stacks: 1,
-        duration: 2
-      }
+      { type: 'strike', coefficient: 1.4, hits: 1 },
+      { type: 'condition', condition: CONDITION.CRIPPLED, stacks: 1, duration: 2 }
     ])
   },
   [ID.CHEETAHS_STRIKE]: {
@@ -75,17 +57,8 @@ export const RANGER_CORE_SPEAR_SKILL_MECHANICS: Readonly<Record<number, SkillDef
     castTimeMs: 760,
     interruptCommitMs: 560,
     effects: impactEffects({ atMs: 560, timingAnchor: 'castStart', timingScale: 'cast' }, [
-      {
-        type: 'strike',
-        coefficient: 1.8,
-        hits: 1
-      },
-      {
-        type: 'boon',
-        boon: BOON.SWIFTNESS,
-        duration: 3,
-        stacks: 1
-      }
+      { type: 'strike', coefficient: 1.8, hits: 1 },
+      { type: 'boon', boon: BOON.SWIFTNESS, duration: 3, stacks: 1 }
     ])
   },
   [ID.MONGOOSES_FRENZY]: {
@@ -108,12 +81,7 @@ export const RANGER_CORE_SPEAR_SKILL_MECHANICS: Readonly<Record<number, SkillDef
         timingAnchor: 'castStart',
         timingScale: 'cast'
       },
-      {
-        type: 'condition',
-        condition: CONDITION.VULNERABILITY,
-        stacks: 8,
-        duration: 8
-      }
+      { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 8, duration: 8 }
     ]
   },
   [ID.FALCONS_STOOP]: {
@@ -146,12 +114,7 @@ export const RANGER_CORE_SPEAR_SKILL_MECHANICS: Readonly<Record<number, SkillDef
         hits: 1,
         comboFinishers: [{ ownerId: 'ranger', finisherType: COMBO_FINISHER.PROJECTILE }]
       },
-      {
-        type: 'condition',
-        condition: CONDITION.CRIPPLED,
-        stacks: 1,
-        duration: 4
-      }
+      { type: 'condition', condition: CONDITION.CRIPPLED, stacks: 1, duration: 4 }
     ])
   },
   [ID.WARCLAWS_ENGAGE]: {
@@ -202,18 +165,8 @@ export const RANGER_CORE_SPEAR_SKILL_MECHANICS: Readonly<Record<number, SkillDef
     ammoCastLockout: 0.5,
     castTimeMs: 400,
     effects: [
-      {
-        type: 'buff',
-        kind: STATUS.STEALTH,
-        duration: 3,
-        stacks: 1
-      },
-      {
-        type: 'boon',
-        boon: BOON.SWIFTNESS,
-        duration: 6,
-        stacks: 1
-      }
+      { type: 'buff', kind: STATUS.STEALTH, duration: 3, stacks: 1 },
+      { type: 'boon', boon: BOON.SWIFTNESS, duration: 6, stacks: 1 }
     ],
     // Prowess remains independent of stealth and Revealed, with one shared choice window.
     sideEffects: [{ on: 'castCommit', do: { type: 'ranger.hunters-prowess' } }]
@@ -271,19 +224,9 @@ export const RANGER_CORE_SPEAR_EXTRA_SKILLS: readonly RangerSkill[] = [
         projectile: true,
         coefficient: 3.25,
         hits: 1,
-        comboFinishers: [
-          {
-            ownerId: 'ranger',
-            finisherType: COMBO_FINISHER.PROJECTILE
-          }
-        ]
+        comboFinishers: [{ ownerId: 'ranger', finisherType: COMBO_FINISHER.PROJECTILE }]
       },
-      {
-        type: 'condition',
-        condition: CONDITION.CRIPPLED,
-        stacks: 1,
-        duration: 4
-      }
+      { type: 'condition', condition: CONDITION.CRIPPLED, stacks: 1, duration: 4 }
     ]),
     // An accepted attempt consumes every choice, including an interrupted attack.
     sideEffects: [{ on: 'castStart', do: { type: 'ranger.spear-opportunity' } }]
@@ -317,17 +260,9 @@ export const RANGER_CORE_SPEAR_EXTRA_SKILLS: readonly RangerSkill[] = [
           }
         ],
         hits: 1,
-        comboFinishers: [
-          {
-            ownerId: 'ranger',
-            finisherType: COMBO_FINISHER.LEAP
-          }
-        ]
+        comboFinishers: [{ ownerId: 'ranger', finisherType: COMBO_FINISHER.LEAP }]
       },
-      {
-        type: 'control',
-        controlKind: CONTROL.DAZE
-      }
+      { type: 'control', controlKind: CONTROL.DAZE }
     ]),
     // An accepted attempt consumes every choice, including an interrupted attack.
     sideEffects: [{ on: 'castStart', do: { type: 'ranger.spear-opportunity' } }]
@@ -345,17 +280,8 @@ export const RANGER_CORE_SPEAR_EXTRA_SKILLS: readonly RangerSkill[] = [
     castTimeMs: 680,
     interruptMode: 'per-packet',
     effects: [
-      {
-        type: 'strike',
-        coefficient: 2,
-        hits: 1
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.IMMOBILIZED,
-        stacks: 1,
-        duration: 2
-      },
+      { type: 'strike', coefficient: 2, hits: 1 },
+      { type: 'condition', condition: CONDITION.IMMOBILIZED, stacks: 1, duration: 2 },
       {
         // The four-second net reapplies a one-second cripple instead of one long application.
         type: 'condition',

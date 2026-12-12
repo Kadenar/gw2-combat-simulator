@@ -56,18 +56,8 @@ export const SCOURGE_BASE_SKILL_MECHANICS: Readonly<Record<number, SkillDefiniti
     castTimeMs: 360,
     effects: [
       barrier,
-      {
-        type: 'condition',
-        condition: CONDITION.POISONED,
-        stacks: 1,
-        duration: 10
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.TORMENT,
-        stacks: 3,
-        duration: 8
-      }
+      { type: 'condition', condition: CONDITION.POISONED, stacks: 1, duration: 10 },
+      { type: 'condition', condition: CONDITION.TORMENT, stacks: 3, duration: 8 }
     ]
   },
   [ID.GHASTLY_BREACH]: {
@@ -84,22 +74,8 @@ export const SCOURGE_BASE_SKILL_MECHANICS: Readonly<Record<number, SkillDefiniti
         type: 'strike',
         ticks: Array.from({ length: 5 }, (_, index) => ({ atMs: index * 1000, coefficient: 3.5 / 5 }))
       },
-      {
-        type: 'condition',
-        condition: CONDITION.SLOW,
-        stacks: 1,
-        duration: 2,
-        applications: 5,
-        intervalMs: 1000
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.BURNING,
-        stacks: 1,
-        duration: 2,
-        applications: 5,
-        intervalMs: 1000
-      },
+      { type: 'condition', condition: CONDITION.SLOW, stacks: 1, duration: 2, applications: 5, intervalMs: 1000 },
+      { type: 'condition', condition: CONDITION.BURNING, stacks: 1, duration: 2, applications: 5, intervalMs: 1000 },
       {
         type: 'boon',
         boon: BOON.MIGHT,
@@ -126,12 +102,7 @@ export const SCOURGE_BASE_SKILL_MECHANICS: Readonly<Record<number, SkillDefiniti
         coefficient: 1,
         hits: 1
       },
-      {
-        type: 'condition',
-        condition: CONDITION.TORMENT,
-        stacks: 3,
-        duration: 8
-      }
+      { type: 'condition', condition: CONDITION.TORMENT, stacks: 3, duration: 8 }
     ]
   },
   [ID.SAND_FLARE]: {
@@ -141,15 +112,7 @@ export const SCOURGE_BASE_SKILL_MECHANICS: Readonly<Record<number, SkillDefiniti
     slot: 'Heal',
     cooldown: 25,
     castTimeMs: 680,
-    effects: [
-      barrier,
-      {
-        type: 'condition',
-        condition: CONDITION.TORMENT,
-        stacks: 3,
-        duration: 8
-      }
-    ]
+    effects: [barrier, { type: 'condition', condition: CONDITION.TORMENT, stacks: 3, duration: 8 }]
   },
   [ID.SAND_CASCADE]: {
     name: 'Sand Cascade',
@@ -183,13 +146,7 @@ export const SCOURGE_BASE_SKILL_MECHANICS: Readonly<Record<number, SkillDefiniti
           type: 'scourge.garish-pillar',
           id: 'garishPillar',
           effects: [
-            {
-              name: 'Strike',
-              type: 'strike',
-              coefficient: 0.333,
-              hits: 1,
-              actorType: ACTOR.PLAYER
-            },
+            { name: 'Strike', type: 'strike', coefficient: 0.333, hits: 1, actorType: ACTOR.PLAYER },
             {
               name: CONDITION.FEAR,
               type: 'condition',
@@ -269,13 +226,7 @@ export const SCOURGE_BASE_SKILL_MECHANICS: Readonly<Record<number, SkillDefiniti
           type: 'scourge.manifest',
           id: 'shade',
           effects: [
-            {
-              name: 'Strike',
-              type: 'strike',
-              coefficient: 0.666,
-              hits: 1,
-              actorType: ACTOR.PLAYER
-            },
+            { name: 'Strike', type: 'strike', coefficient: 0.666, hits: 1, actorType: ACTOR.PLAYER },
             {
               name: CONDITION.TORMENT,
               type: 'condition',

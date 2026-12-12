@@ -254,22 +254,14 @@ function normalizeRule(rule: Gw2ModifierRule, declarationIndex: number): Readonl
   const resolver = normalizeResolver(
     { ...rule, id },
     field,
-    field === 'factor'
-      ? {
-          positive: true,
-          allowZero
-        }
-      : undefined
+    field === 'factor' ? { positive: true, allowZero } : undefined
   );
 
   if (Object.keys(normalized.parameters).length && typeof resolver !== 'function') {
     throw ruleError(id, 'parameters require a resolver-backed numeric value.');
   }
 
-  return Object.freeze({
-    ...normalized,
-    [field]: resolver
-  });
+  return Object.freeze({ ...normalized, [field]: resolver });
 }
 
 /** Validate and detach rule data without compiling evaluators or invoking live predicates and numeric resolvers. */
@@ -714,11 +706,7 @@ export function createModifierHooks({
     modifyStrikeDamage: createDamageHook(rulesByTarget.strikeDamage, 'strikeDamage', policies.strikeDamage),
     modifyConditionDamage: createDamageHook(rulesByTarget.conditionDamage, 'conditionDamage', policies.conditionDamage)
   });
-  compiledModifierSpecs.set(hooks, {
-    rulesByTarget,
-    policies,
-    specializedByTraitKey: new Map()
-  });
+  compiledModifierSpecs.set(hooks, { rulesByTarget, policies, specializedByTraitKey: new Map() });
   return hooks;
 }
 

@@ -39,12 +39,7 @@ const baseConfig = Object.freeze({
     expertise: 0,
     vitality: 1000
   }),
-  target: {
-    armor: 2597,
-    health: 3_970_000,
-    defiant: true,
-    conditions: { Vulnerability: 25 }
-  }
+  target: { armor: 2597, health: 3_970_000, defiant: true, conditions: { Vulnerability: 25 } }
 });
 
 const simulate = createObservedProfessionSimulator(warriorProfession, baseConfig);
@@ -105,9 +100,7 @@ test('Throw Bolas applies immobilize and resolves a projectile combo at impact',
 
 test('Signet of Might grants might before the next action without delaying it', () => {
   // Instant activation must commit its boon before the next same-time action is scheduled.
-  const result = simulate('Core', [ID.SIGNET_OF_MIGHT, ID.THROW_BOLAS], {
-    selectedSkillIds: [14404, 14354]
-  });
+  const result = simulate('Core', [ID.SIGNET_OF_MIGHT, ID.THROW_BOLAS], { selectedSkillIds: [14404, 14354] });
   const might = result.events.find((event) => event.skillId === ID.SIGNET_OF_MIGHT && event.kind === 'might');
   const nextAction = result.events.find((event) => event.skillId === ID.THROW_BOLAS && event.type === 'action');
   assert.equal(might.at, 0);
@@ -139,21 +132,14 @@ test('Warrior catalog normalizes authored skills and reviewed aliases', () => {
 
 // Dragon Slash release charges are a Warrior rotation field that both migration and validation must preserve.
 test('Warrior builds keep and validate Dragon Slash release charges', () => {
-  const chargedRelease = migrateWarriorBuild({
-    rotation: [{ skillId: 62797, releaseAtCharges: 3 }]
-  });
+  const chargedRelease = migrateWarriorBuild({ rotation: [{ skillId: 62797, releaseAtCharges: 3 }] });
 
   assert.equal(chargedRelease.rotation[0].releaseAtCharges, 3);
   assert.equal(validateWarriorBuild(chargedRelease).valid, true);
   assert.match(
     validateWarriorBuild({
       ...chargedRelease,
-      rotation: [
-        {
-          ...chargedRelease.rotation[0],
-          releaseAtCharges: 0
-        }
-      ]
+      rotation: [{ ...chargedRelease.rotation[0], releaseAtCharges: 0 }]
     }).errors.join(' '),
     /releaseAtCharges must be a positive whole number/
   );
@@ -200,18 +186,11 @@ test('Warrior F keys follow the selected primary weapons', () => {
       specialization,
       professionState,
       config: { specialization },
-      build: {
-        ...createWarriorBuildDefaults(),
-        weapons,
-        alternateWeapons
-      }
+      build: { ...createWarriorBuildDefaults(), weapons, alternateWeapons }
     };
     const paletteGroups = warriorProfession.ui.paletteGroups(context);
 
-    return {
-      palette: paletteGroups[0].skillIds,
-      paletteGroups
-    };
+    return { palette: paletteGroups[0].skillIds, paletteGroups };
   };
 
   const core = groups('Core', ['Axe', 'Axe'], ['Greatsword', '']);
@@ -359,9 +338,7 @@ test('Bladesworn gunsaber autos follow the standard autoattack chain display', (
     chain
   );
   const displayedSteps = (rotation) => {
-    const result = simulate('Bladesworn', ['Unsheathe Gunsaber', ...rotation], {
-      initialResource: 100
-    });
+    const result = simulate('Bladesworn', ['Unsheathe Gunsaber', ...rotation], { initialResource: 100 });
 
     return chain.map((skillId) =>
       autoattackChainSkillAvailable(
@@ -384,9 +361,7 @@ test('Bladesworn gunsaber autos follow the standard autoattack chain display', (
   const skippedSecondStep = simulate(
     'Bladesworn',
     ['Unsheathe Gunsaber', { type: 'cast', skillId: 62966 }, ID.EXPLOSIVE_THRUST],
-    {
-      initialResource: 100
-    }
+    { initialResource: 100 }
   );
 
   assert.match(skippedSecondStep.warnings[0].message, /cast Steel Divide first/);
@@ -394,9 +369,7 @@ test('Bladesworn gunsaber autos follow the standard autoattack chain display', (
   const resetChain = simulate(
     'Bladesworn',
     ['Unsheathe Gunsaber', { type: 'cast', skillId: 62966 }, { type: 'cast', skillId: 62930 }, ID.STEEL_DIVIDE],
-    {
-      initialResource: 100
-    }
+    { initialResource: 100 }
   );
 
   assert.match(resetChain.warnings[0].message, /cast Swift Cut first/);
@@ -476,9 +449,7 @@ test('Warrior adrenaline renders one bar for each ten adrenaline', () => {
 });
 
 test('Paragon motivation renders as a compact emblem counter', () => {
-  const result = simulate('Paragon', ['Chant of Action'], {
-    initialResource: 10
-  });
+  const result = simulate('Paragon', ['Chant of Action'], { initialResource: 10 });
   const motivation = warriorProfession.ui
     .resourceViews({
       catalog: warriorCatalog,
@@ -534,15 +505,11 @@ test('Core Warrior weapon swap toggles the active set', () => {
 });
 
 test('Berserker gates primal bursts behind berserk mode', () => {
-  const blocked = simulate('Berserker', ['Arc Divider'], {
-    initialResource: 30
-  });
+  const blocked = simulate('Berserker', ['Arc Divider'], { initialResource: 30 });
 
   assert.match(blocked.warnings[0].message, /requires? berserk mode/);
 
-  const result = simulate('Berserker', ['Berserk', 'Arc Divider'], {
-    initialResource: 30
-  });
+  const result = simulate('Berserker', ['Berserk', 'Arc Divider'], { initialResource: 30 });
 
   assert.deepEqual(result.warnings, []);
   assert.notEqual(result.planningState.profession[STATE.BERSERK_UNTIL], null);
@@ -602,9 +569,7 @@ test('Berserker spear and greatsword packets retain weapon and explosion ownersh
 });
 
 test('Spellbreaker uses its reduced adrenaline cap for Full Counter', () => {
-  const result = simulate('Spellbreaker', ['Full Counter'], {
-    initialResource: 30
-  });
+  const result = simulate('Spellbreaker', ['Full Counter'], { initialResource: 30 });
 
   assert.deepEqual(result.warnings, []);
   assert.equal(result.planningState.profession[STATE.ADRENALINE].maximum, 20);
@@ -797,12 +762,7 @@ test('Spellbreaker control grants independent Insight stacks and No Escape', () 
       time: 10,
       runtime: {
         profession: {
-          specialization: {
-            kind: 'Spellbreaker',
-            state: {
-              attackerInsightExpiries: [11, 12, 13, 14, 15]
-            }
-          }
+          specialization: { kind: 'Spellbreaker', state: { attackerInsightExpiries: [11, 12, 13, 14, 15] } }
         }
       }
     },
@@ -810,12 +770,7 @@ test('Spellbreaker control grants independent Insight stacks and No Escape', () 
     (context) => [attackersInsight.grantedAttributes(context)]
   );
 
-  assert.deepEqual(attributes, {
-    power: 1250,
-    precision: 1250,
-    ferocity: 250,
-    vitality: 1050
-  });
+  assert.deepEqual(attributes, { power: 1250, precision: 1250, ferocity: 250, vitality: 1050 });
 
   const kick = simulate('Spellbreaker', ['Kick'], {
     selectedTraitIds: [TRAIT.ATTACKERS_INSIGHT],
@@ -946,10 +901,7 @@ test('Bloodlust uses seeded rolls in both simulation modes', () => {
     bleedingStacks(simulate('Spellbreaker', rotation, { ...config, randomness: { mode: 'deterministic', seed } })),
     expectedStochasticStacks
   );
-  const stochastic = simulate('Spellbreaker', rotation, {
-    ...config,
-    randomness: { mode: 'stochastic', seed }
-  });
+  const stochastic = simulate('Spellbreaker', rotation, { ...config, randomness: { mode: 'stochastic', seed } });
 
   assert.equal(bleedingStacks(stochastic), expectedStochasticStacks);
   assert.deepEqual(

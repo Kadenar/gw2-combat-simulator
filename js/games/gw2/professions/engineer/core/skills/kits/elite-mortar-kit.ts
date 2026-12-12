@@ -40,13 +40,7 @@ export const ENGINEER_ELITE_MORTAR_KIT_SKILL_MECHANICS: Readonly<Record<string, 
     interruptCommitMs: 520,
     retainsCastLockoutAfterInterrupt: true,
     comboFields: [
-      {
-        ownerId: 'engineer',
-        fieldType: COMBO_FIELD.POISON,
-        duration: 5,
-        startAnchor: 'castEnd',
-        inclusiveExpiry: true
-      }
+      { ownerId: 'engineer', fieldType: COMBO_FIELD.POISON, duration: 5, startAnchor: 'castEnd', inclusiveExpiry: true }
     ],
     effects: [
       {
@@ -99,13 +93,7 @@ export const ENGINEER_ELITE_MORTAR_KIT_SKILL_MECHANICS: Readonly<Record<string, 
         name: 'Endothermic Shell',
         actorType: ACTOR.PLAYER
       },
-      {
-        type: 'condition',
-        condition: CONDITION.CHILLED,
-        stacks: 1,
-        duration: 1,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'condition', condition: CONDITION.CHILLED, stacks: 1, duration: 1, actorType: ACTOR.PLAYER }
     ]
   },
   [ID.FLASH_SHELL]: {
@@ -129,13 +117,7 @@ export const ENGINEER_ELITE_MORTAR_KIT_SKILL_MECHANICS: Readonly<Record<string, 
         name: 'Flash Shell',
         actorType: ACTOR.PLAYER
       },
-      {
-        type: 'condition',
-        condition: CONDITION.BLINDNESS,
-        stacks: 1,
-        duration: 5,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'condition', condition: CONDITION.BLINDNESS, stacks: 1, duration: 5, actorType: ACTOR.PLAYER }
     ]
   },
   [ID.ORBITAL_STRIKE]: {
@@ -148,12 +130,7 @@ export const ENGINEER_ELITE_MORTAR_KIT_SKILL_MECHANICS: Readonly<Record<string, 
     toolbeltParentId: ID.ELITE_MORTAR_KIT,
     mechanicSlot: 5,
     castTimeMs: 880,
-    comboFinishers: [
-      {
-        ownerId: 'engineer',
-        finisherType: COMBO_FINISHER.BLAST
-      }
-    ],
+    comboFinishers: [{ ownerId: 'engineer', finisherType: COMBO_FINISHER.BLAST }],
     effects: [
       {
         type: 'strike',
@@ -191,13 +168,7 @@ export const ENGINEER_ELITE_MORTAR_KIT_SKILL_MECHANICS: Readonly<Record<string, 
     kitId: ID.ELITE_MORTAR_KIT,
     castTimeMs: 560,
     comboFields: [
-      {
-        ownerId: 'engineer',
-        fieldType: COMBO_FIELD.WATER,
-        duration: 5,
-        startAnchor: 'castEnd',
-        inclusiveExpiry: true
-      }
+      { ownerId: 'engineer', fieldType: COMBO_FIELD.WATER, duration: 5, startAnchor: 'castEnd', inclusiveExpiry: true }
     ],
     effects: []
   }

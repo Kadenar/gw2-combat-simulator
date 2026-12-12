@@ -87,15 +87,8 @@ export const GUARDIAN_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, Skill
     // Use the reviewed activation duration so damage and control resolve at cast completion.
     castTimeMs: 880,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1,
-        hits: 1
-      },
-      {
-        type: 'control',
-        controlKind: CONTROL.KNOCKDOWN
-      }
+      { type: 'strike', coefficient: 1, hits: 1 },
+      { type: 'control', controlKind: CONTROL.KNOCKDOWN }
     ]
   },
   [ID.SHELTER]: {
@@ -119,15 +112,8 @@ export const GUARDIAN_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, Skill
 
     castTimeMs: 200,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1.2,
-        hits: 1
-      },
-      {
-        type: 'control',
-        controlKind: CONTROL.KNOCKDOWN
-      }
+      { type: 'strike', coefficient: 1.2, hits: 1 },
+      { type: 'control', controlKind: CONTROL.KNOCKDOWN }
     ]
   },
   [ID.SANCTUARY]: {
@@ -152,23 +138,9 @@ export const GUARDIAN_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, Skill
     castTimeMs: 880,
     interruptCommitMs: 820,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 0.25,
-        hits: 1
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.BURNING,
-        stacks: 3,
-        duration: 5
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.IMMOBILIZED,
-        stacks: 1,
-        duration: 6
-      }
+      { type: 'strike', coefficient: 0.25, hits: 1 },
+      { type: 'condition', condition: CONDITION.BURNING, stacks: 3, duration: 5 },
+      { type: 'condition', condition: CONDITION.IMMOBILIZED, stacks: 1, duration: 6 }
     ]
   },
   [ID.RENEWED_FOCUS]: {
@@ -274,17 +246,8 @@ export const GUARDIAN_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, Skill
     shadowstepSkill: true,
     castTimeMs: 200,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 0.5,
-        hits: 1
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.BURNING,
-        stacks: 1,
-        duration: 8
-      }
+      { type: 'strike', coefficient: 0.5, hits: 1 },
+      { type: 'condition', condition: CONDITION.BURNING, stacks: 1, duration: 8 }
     ]
   },
   [ID.LITANY_OF_WRATH]: {

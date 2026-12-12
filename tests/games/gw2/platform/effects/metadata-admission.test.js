@@ -54,9 +54,7 @@ test('inline payload patches use the same schema after cloning their action decl
     ]
   });
   const patch = (metadata) =>
-    applySkillPatch(catalog, {
-      skills: { 1: { sideEffects: { reward: { addEffects: [{ ...strike, metadata }] } } } }
-    });
+    applySkillPatch(catalog, { skills: { 1: { sideEffects: { reward: { addEffects: [{ ...strike, metadata }] } } } } });
   assert.deepEqual(
     patch({ captured: 3 }).skills[0].sideEffects[0].do.effects.map((effect) => effect.metadata.captured),
     [2, 3]

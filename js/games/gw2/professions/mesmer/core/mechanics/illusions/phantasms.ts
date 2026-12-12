@@ -162,11 +162,7 @@ export function createPhantasmCastScheduler({
         // Expose each scheduled resource deadline, including staggered Chronophantasma conversions, for cursor inspection.
         conversionTimes: executions.map((item) => gw2Time(item.conversionAt))
       });
-      state.effects.emit({
-        ...execution.delivery,
-        kind: 'packet',
-        event: packet
-      });
+      state.effects.emit({ ...execution.delivery, kind: 'packet', event: packet });
     }
 
     {
@@ -180,11 +176,7 @@ export function createPhantasmCastScheduler({
         // The marker type identifies completion; repeat distinguishes the second attack in the event log.
         repeat: false
       });
-      state.effects.emit({
-        ...execution.delivery,
-        kind: 'packet',
-        event: packet
-      });
+      state.effects.emit({ ...execution.delivery, kind: 'packet', event: packet });
     }
 
     if (policy.bonusStrike) {
@@ -226,11 +218,7 @@ export function createPhantasmCastScheduler({
         name: skill.name,
         count: resummoned
       });
-      state.effects.emit({
-        ...execution.delivery,
-        kind: 'packet',
-        event: packet
-      });
+      state.effects.emit({ ...execution.delivery, kind: 'packet', event: packet });
     }
 
     {
@@ -243,11 +231,7 @@ export function createPhantasmCastScheduler({
         count,
         repeat: true
       });
-      state.effects.emit({
-        ...execution.delivery,
-        kind: 'packet',
-        event: packet
-      });
+      state.effects.emit({ ...execution.delivery, kind: 'packet', event: packet });
     }
 
     state.effects.emit({
@@ -307,10 +291,7 @@ export function createPhantasmCastScheduler({
         count,
         null,
         `${skill.name} phantasm conversion`,
-        {
-          kind: 'phantasm-conversion',
-          sourceSkillId: skill.id
-        },
+        { kind: 'phantasm-conversion', sourceSkillId: skill.id },
         delivery
       );
     }

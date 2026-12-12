@@ -148,9 +148,7 @@ export function paletteHtml(projection: PaletteProjection): string {
 
   // Resources attached to a specific group are rendered with that group and
   // excluded from the remaining unpositioned resource block.
-  const resourceGroupsHtml = activeResourceGroup(resources, {
-    excludeIds: attachedResourceIds
-  });
+  const resourceGroupsHtml = activeResourceGroup(resources, { excludeIds: attachedResourceIds });
 
   let resourceAnchorRendered = false;
   // The first eligible anchor consumes the unpositioned resource block; later

@@ -68,9 +68,7 @@ test('Ashes buff history, expiry cleanup, and planning state share the effect-cl
   let deadline;
   const result = runGuardian(
     [wait(1), ID.TOME_OF_JUSTICE, ID.ASHES_OF_THE_JUST, wait(11000)],
-    {
-      specialization: 'Firebrand'
-    },
+    { specialization: 'Firebrand' },
     {
       probes: [
         [
@@ -165,10 +163,7 @@ test('Fervid gives allies and the player the same aligned inclusive expiry', () 
     for (const at of [raw - 0.000001, raw, (raw + aligned) / 2, aligned, aligned + 0.000001]) {
       const result = runGuardian(
         [wait((at + 0.000001) * 1000)],
-        {
-          specialization: 'Firebrand',
-          allies: { count: 1, strikesPerSecond: 1 / at }
-        },
+        { specialization: 'Firebrand', allies: { count: 1, strikesPerSecond: 1 / at } },
         {
           initialize: (runtime) => runtime.schedule('test.ashes', grantAt),
           extend: (native) => ({
@@ -220,9 +215,7 @@ test('Fervid removes components before claiming but rejects nonpositive grant nu
       label: 'Fervid admission',
       professions: {
         guardian: {
-          balanceProfiles: {
-            [REWORK.FERVID_CONVICTION]: grant
-          },
+          balanceProfiles: { [REWORK.FERVID_CONVICTION]: grant },
           skills: {
             ...(mode === 'burning'
               ? { [ashesBurningSkill.id]: { removeEffects: [{ type: 'condition', name: 'Burning' }] } }

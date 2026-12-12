@@ -18,10 +18,7 @@ export interface ResolvedCriticalHitOptions<
   readonly chanceOnCriticalHit?: number | ((context: TContext) => number);
   readonly actorTypes?: readonly SimulationActorType[];
   readonly when?: (context: TContext, event: TEvent, details: TDetails) => boolean;
-  readonly internalCooldown?: {
-    readonly key: SkillId;
-    readonly duration: number | ((context: TContext) => number);
-  };
+  readonly internalCooldown?: { readonly key: SkillId; readonly duration: number | ((context: TContext) => number) };
   readonly randomStream?: string;
   readonly handler: (
     context: TContext,

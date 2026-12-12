@@ -176,10 +176,7 @@ test('Warrior ammo preserves serial charge recovery', () => {
         onCastCommit(runtime, cast) {
           native.onCastCommit?.(runtime, cast);
 
-          if (cast.skill.id === skill.id)
-            seen.push({
-              ammo: { ...runtime.cooldownController.readAmmo(skill.id) }
-            });
+          if (cast.skill.id === skill.id) seen.push({ ammo: { ...runtime.cooldownController.readAmmo(skill.id) } });
         }
       })
     },
@@ -208,11 +205,7 @@ test('delaying ammo reuse preserves the serial charge recharge schedule', () => 
       }
     ]
   });
-  const profession = defineTestProfession({
-    id: 'ammo-fixture',
-    name: 'Ammo Fixture',
-    catalog
-  });
+  const profession = defineTestProfession({ id: 'ammo-fixture', name: 'Ammo Fixture', catalog });
   const result = observeGw2Runtime({
     profession: profession.runtimeFor({}),
     config: {},
@@ -299,15 +292,8 @@ test("shared scheduler detects a skill's cooldown expiry on the next action tick
       }
     ]
   });
-  const profession = defineTestProfession({
-    id: 'cooldown-fixture',
-    name: 'Cooldown Fixture',
-    catalog
-  });
-  const result = simulateGw2({
-    profession,
-    rotation: ['Fixture Cooldown', 'Fixture Cooldown']
-  });
+  const profession = defineTestProfession({ id: 'cooldown-fixture', name: 'Cooldown Fixture', catalog });
+  const result = simulateGw2({ profession, rotation: ['Fixture Cooldown', 'Fixture Cooldown'] });
   const actions = result.events.filter((event) => event.type === 'action');
 
   assert.deepEqual(

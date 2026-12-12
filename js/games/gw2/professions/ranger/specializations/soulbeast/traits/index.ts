@@ -22,9 +22,7 @@ import { claimActivation } from '#kernel/execution/activation-claims.js';
 /** Owns Unstoppable Union's live tuning and trait behavior. */
 const unstoppableUnion = defineTrait({
   id: TRAIT.UNSTOPPABLE_UNION,
-  balance: {
-    effects: [{ name: BOON.PROTECTION, type: 'boon', boon: BOON.PROTECTION, duration: 2.5, stacks: 1 }]
-  },
+  balance: { effects: [{ name: BOON.PROTECTION, type: 'boon', boon: BOON.PROTECTION, duration: 2.5, stacks: 1 }] },
   triggers: [
     onTriggerPoint(beastmodeChanged, {
       run: (runtime, input: TriggerPointInput<typeof beastmodeChanged>) => applyUnstoppableUnion(runtime, input.skill)
@@ -35,10 +33,7 @@ const unstoppableUnion = defineTrait({
 /** Owns Leader of the Pack's live tuning and trait behavior. */
 const leaderOfThePack = defineTrait({
   id: TRAIT.LEADER_OF_THE_PACK,
-  balance: {
-    durationMultiplier: 1.2,
-    sharedDurationMultiplier: 0.5
-  }
+  balance: { durationMultiplier: 1.2, sharedDurationMultiplier: 0.5 }
 });
 
 /** Owns Live Fast's live tuning and trait behavior. */
@@ -63,15 +58,7 @@ const twiceAsVicious = defineTrait({
   balance: {
     damageIncrease: 0.07,
     conditionDamageIncrease: 0.1,
-    effects: [
-      {
-        name: 'twice-as-vicious',
-        type: 'buff',
-        kind: 'twice-as-vicious',
-        duration: 10,
-        stacks: 1
-      }
-    ]
+    effects: [{ name: 'twice-as-vicious', type: 'buff', kind: 'twice-as-vicious', duration: 10, stacks: 1 }]
   },
   modifierRules: [
     {
@@ -197,13 +184,7 @@ const apexPredator = defineTrait({
 });
 
 /** Owns Essence of Speed's live tuning and trait behavior. */
-const essenceOfSpeed = defineTrait({
-  id: TRAIT.ESSENCE_OF_SPEED,
-  balance: {
-    internalCooldown: 5,
-    duration: 2
-  }
-});
+const essenceOfSpeed = defineTrait({ id: TRAIT.ESSENCE_OF_SPEED, balance: { internalCooldown: 5, duration: 2 } });
 
 /** Owns Furious Strength's live tuning and trait behavior. */
 const furiousStrength = defineTrait({

@@ -125,14 +125,7 @@ const reaversCurse = defineTrait({
     rechargeMultiplier: 0.5,
     damageMultiplier: 2,
     effects: [
-      {
-        name: 'reavers-curse',
-        type: 'buff',
-        kind: 'reavers-curse',
-        duration: 6,
-        stacks: 1,
-        actorType: ACTOR.PLAYER
-      }
+      { name: 'reavers-curse', type: 'buff', kind: 'reavers-curse', duration: 6, stacks: 1, actorType: ACTOR.PLAYER }
     ]
   },
   // Consumed charges belong to the landing packet; later state cannot grant the bonus to another dodge.
@@ -213,11 +206,7 @@ const friendOfTheLuxons = defineTrait({
     effects: [{ type: 'buff', name: 'friend-of-the-luxons', kind: 'friend-of-the-luxons', duration: 10, stacks: 1 }]
   },
   triggers: [
-    {
-      emit: TRAIT.FRIEND_OF_THE_LUXONS,
-      on: 'castCommit',
-      when: (_runtime, cast) => LUXON_SKILLS.has(cast.skill.id)
-    }
+    { emit: TRAIT.FRIEND_OF_THE_LUXONS, on: 'castCommit', when: (_runtime, cast) => LUXON_SKILLS.has(cast.skill.id) }
   ],
   modifierRules: [
     {

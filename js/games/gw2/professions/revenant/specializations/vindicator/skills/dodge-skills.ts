@@ -79,13 +79,7 @@ export const VINDICATOR_DODGE_SKILL_MECHANICS: Readonly<Record<number, SkillDefi
         timingAnchor: 'castStart',
         timingScale: 'fixed'
       },
-      {
-        type: 'condition',
-        condition: CONDITION.VULNERABILITY,
-        stacks: 5,
-        duration: 10,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 5, duration: 10, actorType: ACTOR.PLAYER }
     ]
   },
   [ID.IMPERIAL_IMPACT]: {
@@ -107,13 +101,7 @@ export const VINDICATOR_DODGE_SKILL_MECHANICS: Readonly<Record<number, SkillDefi
         timingScale: 'fixed'
       },
       // The landing chills foes and shares both boons with the party; tooltips read these same packets.
-      {
-        type: 'condition',
-        condition: CONDITION.CHILLED,
-        stacks: 1,
-        duration: 2,
-        actorType: ACTOR.PLAYER
-      },
+      { type: 'condition', condition: CONDITION.CHILLED, stacks: 1, duration: 2, actorType: ACTOR.PLAYER },
       {
         type: 'boon',
         boon: BOON.MIGHT,

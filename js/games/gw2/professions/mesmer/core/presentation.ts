@@ -134,24 +134,9 @@ const CORE_MECHANIC_SKILLS = Object.freeze([ID.MIND_WRACK, ID.CRY_OF_FRUSTRATION
 /** Publishes Core Mesmer effect labels, colors, and patch-aware stack caps to result views. */
 function mesmerCoreEffectPresentations(): ProfessionEffectPresentation[] {
   return [
-    {
-      id: 'mesmer-compounding-power',
-      kind: 'compounding',
-      name: 'Compounding Power',
-      color: '#cfb5ff'
-    },
-    {
-      id: 'mesmer-illusionary-membrane',
-      kind: 'illusionary-membrane',
-      name: 'Illusionary Membrane',
-      color: '#6ec9d8'
-    },
-    {
-      id: 'mesmer-fencers-finesse',
-      kind: 'fencer',
-      name: "Fencer's Finesse",
-      color: '#e1c070'
-    }
+    { id: 'mesmer-compounding-power', kind: 'compounding', name: 'Compounding Power', color: '#cfb5ff' },
+    { id: 'mesmer-illusionary-membrane', kind: 'illusionary-membrane', name: 'Illusionary Membrane', color: '#6ec9d8' },
+    { id: 'mesmer-fencers-finesse', kind: 'fencer', name: "Fencer's Finesse", color: '#e1c070' }
   ];
 }
 
@@ -219,10 +204,6 @@ export const mesmerCoreUi: MesmerUiSlice = Object.freeze({
     uiSpecialization(context) === 'Core' ? mesmerMechanicPaletteGroups(context, CORE_MECHANIC_SKILLS, 'clones') : [],
   resourceViews: (context: MesmerUiContext) =>
     uiSpecialization(context) === 'Core'
-      ? mesmerResourceViews(context, {
-          id: 'clones',
-          singular: 'clone',
-          plural: 'clones'
-        })
+      ? mesmerResourceViews(context, { id: 'clones', singular: 'clone', plural: 'clones' })
       : []
 });

@@ -43,9 +43,7 @@ test('Mark of Evasion triggers at dodge completion with bleeding and party regen
 
   for (const result of [
     simulate('Core', ['Dodge']),
-    simulate('Core', [{ name: 'Dodge', interruptMs: 100 }, wait(1000)], {
-      selectedTraitIds: [TRAIT.MARK_OF_EVASION]
-    }),
+    simulate('Core', [{ name: 'Dodge', interruptMs: 100 }, wait(1000)], { selectedTraitIds: [TRAIT.MARK_OF_EVASION] }),
     simulate('Core', ['Dodge', { type: 'combat-start' }], { selectedTraitIds: [TRAIT.MARK_OF_EVASION] })
   ]) {
     assert.deepEqual(result.warnings, []);

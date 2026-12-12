@@ -60,49 +60,32 @@ const calculateRevenantAttributes = createCalculateAttributes(
 
 const revenantModifiers = Object.freeze({
   modifyAttributes(context, value) {
-    return revenantProfession.resolveProfession(context?.config || {}).calculations.modifyAttributes(
-      {
-        catalog: revenantCatalog,
-        ...context
-      },
-      value
-    );
+    return revenantProfession
+      .resolveProfession(context?.config || {})
+      .calculations.modifyAttributes({ catalog: revenantCatalog, ...context }, value);
   },
   modifyCriticalChance(context, value) {
-    return revenantProfession.resolveProfession(context?.config || {}).calculations.modifyCriticalChance(
-      {
-        catalog: revenantCatalog,
-        ...context
-      },
-      value
-    );
+    return revenantProfession
+      .resolveProfession(context?.config || {})
+      .calculations.modifyCriticalChance({ catalog: revenantCatalog, ...context }, value);
   },
   modifyStrikeDamage(context, value) {
-    return revenantProfession.resolveProfession(context?.config || {}).calculations.modifyStrikeDamage(
-      {
-        catalog: revenantCatalog,
-        ...context
-      },
-      value
-    );
+    return revenantProfession
+      .resolveProfession(context?.config || {})
+      .calculations.modifyStrikeDamage({ catalog: revenantCatalog, ...context }, value);
   },
   modifyConditionDamage(context, value) {
-    return revenantProfession.resolveProfession(context?.config || {}).calculations.modifyConditionDamage(
-      {
-        catalog: revenantCatalog,
-        ...context
-      },
-      value
-    );
+    return revenantProfession
+      .resolveProfession(context?.config || {})
+      .calculations.modifyConditionDamage({ catalog: revenantCatalog, ...context }, value);
   },
   modifyConditionDuration(context, value) {
-    return revenantProfession.resolveProfession(context?.config || {}).calculations.modifyConditionDuration(
-      {
-        ...context,
-        catalog: revenantProfession.resolveProfession(context?.config || {}).catalog
-      },
-      value
-    );
+    return revenantProfession
+      .resolveProfession(context?.config || {})
+      .calculations.modifyConditionDuration(
+        { ...context, catalog: revenantProfession.resolveProfession(context?.config || {}).catalog },
+        value
+      );
   }
 });
 
@@ -130,15 +113,9 @@ test('legend loadout validation requires two legal distinct legends', () => {
 
   assert.equal(defaults.assumptions.hitboxSize, 'small');
   assert.ok(revenantProfession.ui.assumptionControls.some((control) => control.key === 'hitboxSize'));
-  assert.deepEqual(validateRevenantBuild(defaults), {
-    valid: true,
-    errors: []
-  });
+  assert.deepEqual(validateRevenantBuild(defaults), { valid: true, errors: [] });
   assert.equal(
-    validateRevenantBuild({
-      ...defaults,
-      selectedLegends: [LEGEND.ASSASSIN, LEGEND.ASSASSIN]
-    }).valid,
+    validateRevenantBuild({ ...defaults, selectedLegends: [LEGEND.ASSASSIN, LEGEND.ASSASSIN] }).valid,
     false
   );
   assert.equal(
@@ -158,10 +135,7 @@ test('legend loadout validation requires two legal distinct legends', () => {
   assert.equal(migrated.startingLegend, LEGEND.ASSASSIN);
   assert.equal(migrateRevenantBuild({ ...defaults, assumptions: {} }).assumptions.hitboxSize, 'small');
   assert.equal(
-    validateRevenantBuild({
-      ...defaults,
-      assumptions: { ...defaults.assumptions, hitboxSize: 'huge' }
-    }).valid,
+    validateRevenantBuild({ ...defaults, assumptions: { ...defaults.assumptions, hitboxSize: 'huge' } }).valid,
     false
   );
 });
@@ -177,20 +151,14 @@ test('legend loadout exposes core legends plus only the active elite legend', ()
         : [])
     ]);
     const options = revenantLegendLoadout
-      .view({
-        specialization,
-        build: baseConfig
-      })
+      .view({ specialization, build: baseConfig })
       .selectors[0].options.map((option) => option.value);
 
     assert.deepEqual(options, legal);
   }
 
   const conduit = revenantLegendLoadout.normalizeBuild(
-    {
-      selectedLegends: [LEGEND.ALLIANCE, LEGEND.ENTITY],
-      startingLegend: LEGEND.ALLIANCE
-    },
+    { selectedLegends: [LEGEND.ALLIANCE, LEGEND.ENTITY], startingLegend: LEGEND.ALLIANCE },
     { specialization: 'Conduit' }
   );
 
@@ -211,16 +179,9 @@ test('profession palette deduplicates actions and shows only active Conduit rele
       .paletteGroups({
         specialization,
         catalog: revenantCatalog,
-        build: {
-          ...baseConfig,
-          selectedLegends,
-          startingLegend: activeLegendId
-        },
+        build: { ...baseConfig, selectedLegends, startingLegend: activeLegendId },
         professionState: {
-          ...{
-            [STATE.ACTIVE_LEGEND_ID]: activeLegendId,
-            [STATE.ACTIVE_LOADOUT_ID]: activeLegendId
-          },
+          ...{ [STATE.ACTIVE_LEGEND_ID]: activeLegendId, [STATE.ACTIVE_LOADOUT_ID]: activeLegendId },
           [STATE.AVAILABLE_FLIPS]: {}
         }
       })
@@ -328,9 +289,7 @@ test('energy accumulates fractionally with elapsed time and skills pay their exp
 
   assert.match(denied.warnings[0].message, /requires 35 energy/);
 
-  const utilityDenied = simulate('Core', ['Phase Traversal'], {
-    initialEnergy: 29
-  });
+  const utilityDenied = simulate('Core', ['Phase Traversal'], { initialEnergy: 29 });
 
   assert.match(utilityDenied.warnings[0].message, /requires 30 energy/);
   const weaponDenied = simulate('Conduit', ['Chilling Isolation'], {
@@ -365,11 +324,7 @@ test('Energy affordability rounds up to the absolute action tick regardless of i
         ...waits.map((durationMs) => ({ type: 'wait', durationMs })),
         { type: 'cast', skillId: 42949 }
       ],
-      {
-        initialEnergy: 24.5,
-        selectedLegends: [LEGEND.RENEGADE, LEGEND.ASSASSIN],
-        startingLegend: LEGEND.RENEGADE
-      }
+      { initialEnergy: 24.5, selectedLegends: [LEGEND.RENEGADE, LEGEND.ASSASSIN], startingLegend: LEGEND.RENEGADE }
     );
     assert.deepEqual(result.warnings, []);
     assert.equal(
@@ -464,10 +419,7 @@ test('non-damaging Revenant heals do not enter combat', () => {
       { type: 'cast', skillId: 45686 },
       { type: 'wait', durationMs: 20000 }
     ],
-    {
-      selectedLegends: [LEGEND.RENEGADE, LEGEND.ASSASSIN],
-      startingLegend: LEGEND.RENEGADE
-    }
+    { selectedLegends: [LEGEND.RENEGADE, LEGEND.ASSASSIN], startingLegend: LEGEND.RENEGADE }
   );
 
   assert.equal(breakrazor.totalDamage, 0);
@@ -484,10 +436,7 @@ test('non-damaging Revenant heals do not enter combat', () => {
   const followedByDamage = simulate(
     'Conduit',
     ['Enchanted Daggers', { type: 'wait', durationMs: 20000 }, 'Phase Traversal', { type: 'wait', durationMs: 10000 }],
-    {
-      selectedLegends: [LEGEND.ASSASSIN, LEGEND.ENTITY],
-      startingLegend: LEGEND.ASSASSIN
-    }
+    { selectedLegends: [LEGEND.ASSASSIN, LEGEND.ENTITY], startingLegend: LEGEND.ASSASSIN }
   );
 
   assert.ok(followedByDamage.totalDamage > 0);
@@ -543,11 +492,7 @@ test('legend swaps use the destination legend icon', () => {
     type: 'cast',
     skillId: revenantCatalog.skills.find((candidate) => candidate.name === name).id
   }));
-  const build = {
-    ...baseConfig,
-    selectedLegends: [LEGEND.ASSASSIN, LEGEND.DEMON],
-    startingLegend: LEGEND.ASSASSIN
-  };
+  const build = { ...baseConfig, selectedLegends: [LEGEND.ASSASSIN, LEGEND.DEMON], startingLegend: LEGEND.ASSASSIN };
   const iconAt = (index) =>
     revenantProfession.ui.timelineSkillIcon({
       entry: rotation[index],
@@ -568,10 +513,7 @@ test('Charged Mists uses the low-energy legend reset', () => {
   const normal = simulate('Core', ['Swap Legends'], { initialEnergy: 5 });
 
   assert.equal(normal.planningState.profession[STATE.ENERGY].value, 50);
-  const charged = simulate('Core', ['Swap Legends'], {
-    initialEnergy: 5,
-    selectedTraitIds: [TRAIT.CHARGED_MISTS]
-  });
+  const charged = simulate('Core', ['Swap Legends'], { initialEnergy: 5, selectedTraitIds: [TRAIT.CHARGED_MISTS] });
 
   assert.equal(charged.planningState.profession[STATE.ENERGY].value, 75);
   // The threshold is inclusive; a swap at exactly 10 must receive the bonus.
@@ -621,9 +563,7 @@ test('legend invocation traits resolve after swap effects', () => {
   const result = simulate(
     'Core',
     ['Swap Legends'],
-    {
-      selectedTraitIds: [TRAIT.INVOKING_TORMENT, TRAIT.DIABOLIC_INFERNO, TRAIT.SPIRIT_BOON, TRAIT.SONG_OF_THE_MISTS]
-    },
+    { selectedTraitIds: [TRAIT.INVOKING_TORMENT, TRAIT.DIABOLIC_INFERNO, TRAIT.SPIRIT_BOON, TRAIT.SONG_OF_THE_MISTS] },
     observationTail(1000)
   );
   const swap = result.events.find((event) => event.type === 'sigil_swap');
@@ -711,42 +651,24 @@ test('Retribution and Invocation traits use live combat state', () => {
     event: player,
     time: 1,
     runtime: { totals: { strike: 0, condition: 0 }, ...(extra.runtime || {}) },
-    query: {
-      targetHasCondition: () => true,
-      targetConditionStacks: () => 20,
-      ...(extra.query || {})
-    }
+    query: { targetHasCondition: () => true, targetConditionStacks: () => 20, ...(extra.query || {}) }
   });
 
   assert.equal(
-    revenantModifiers.modifyStrikeDamage(
-      context(TRAIT.RISING_TIDE, {
-        config: { playerHealthFraction: 1 }
-      }),
-      1
-    ),
+    revenantModifiers.modifyStrikeDamage(context(TRAIT.RISING_TIDE, { config: { playerHealthFraction: 1 } }), 1),
     1.1
   );
   assert.equal(revenantModifiers.modifyStrikeDamage(context(TRAIT.DWARVEN_BATTLE_TRAINING), 1), 1.1);
   assert.equal(
     revenantModifiers.modifyConditionDamage(
-      context(TRAIT.VICIOUS_REPRISAL, {
-        config: { boons: { resolution: true } }
-      }),
+      context(TRAIT.VICIOUS_REPRISAL, { config: { boons: { resolution: true } } }),
       1
     ),
     1.1
   );
   assert.equal(
     revenantModifiers.modifyCriticalChance(
-      {
-        config: {
-          selectedTraitIds: [TRAIT.ROILING_MISTS],
-          boons: { fury: true }
-        },
-        event: player,
-        time: 1
-      },
+      { config: { selectedTraitIds: [TRAIT.ROILING_MISTS], boons: { fury: true } }, event: player, time: 1 },
       0.25
     ),
     0.5
@@ -908,10 +830,7 @@ test('Core Revenant completion traits apply Battle Scarred before Notoriety', ()
 test('Vicious Reprisal preserves its hit gate and expands authored repetitions', () => {
   const result = runRevenant(
     [{ type: 'wait', durationMs: 2000 }],
-    {
-      selectedTraitIds: [TRAIT.VICIOUS_REPRISAL],
-      boons: { resolution: true }
-    },
+    { selectedTraitIds: [TRAIT.VICIOUS_REPRISAL], boons: { resolution: true } },
     {
       catalog: (catalog) =>
         withProfile(catalog, TRAIT.VICIOUS_REPRISAL, {
@@ -995,10 +914,7 @@ test('upkeep Energy drain begins when its cast completes', () => {
 });
 
 test('Soulcleave spends Energy at activation completion after out-of-combat regeneration caps', () => {
-  const config = {
-    selectedLegends: [LEGEND.RENEGADE, LEGEND.ASSASSIN],
-    startingLegend: LEGEND.RENEGADE
-  };
+  const config = { selectedLegends: [LEGEND.RENEGADE, LEGEND.ASSASSIN], startingLegend: LEGEND.RENEGADE };
   const result = simulate('Renegade', ["Soulcleave's Summit"], config);
   const sustained = simulate('Renegade', ["Soulcleave's Summit", { type: 'wait', durationMs: 2000 }], config);
   const cancelled = simulate('Renegade', [{ name: "Soulcleave's Summit", interruptAfterMs: 100 }], config);
@@ -1021,10 +937,7 @@ test('out-of-combat upkeep drain continues after activation', () => {
       { type: 'cast', skillId: 26821 },
       { type: 'wait', durationMs: 2000 }
     ],
-    {
-      selectedLegends: [LEGEND.CENTAUR, LEGEND.ASSASSIN],
-      startingLegend: LEGEND.CENTAUR
-    }
+    { selectedLegends: [LEGEND.CENTAUR, LEGEND.ASSASSIN], startingLegend: LEGEND.CENTAUR }
   );
 
   // The 5-Energy activation leaves 45; upkeep then drains eight per second against five regeneration.
@@ -1107,16 +1020,9 @@ test('Herald palette replaces active facets with their consume skills', () => {
   const context = {
     catalog: revenantCatalog,
     specialization: 'Herald',
-    build: {
-      ...baseConfig,
-      selectedLegends: [LEGEND.DRAGON, LEGEND.ASSASSIN],
-      startingLegend: LEGEND.DRAGON
-    },
+    build: { ...baseConfig, selectedLegends: [LEGEND.DRAGON, LEGEND.ASSASSIN], startingLegend: LEGEND.DRAGON },
     professionState: {
-      ...{
-        [STATE.ACTIVE_LEGEND_ID]: LEGEND.DRAGON,
-        [STATE.ACTIVE_LOADOUT_ID]: LEGEND.DRAGON
-      },
+      ...{ [STATE.ACTIVE_LEGEND_ID]: LEGEND.DRAGON, [STATE.ACTIVE_LOADOUT_ID]: LEGEND.DRAGON },
       [STATE.AVAILABLE_FLIPS]: {
         [SKILL.INFUSE_LIGHT]: armSkillFlip({}, 0, 0, Infinity),
         [SKILL.BURST_OF_STRENGTH]: armSkillFlip({}, 0, 0, Infinity),

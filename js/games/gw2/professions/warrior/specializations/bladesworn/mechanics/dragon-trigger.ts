@@ -262,13 +262,7 @@ export function slashEffects(_runtime: WarriorRuntime, cast: RuntimeCast<Warrior
   if (min > 0 && max > 0) {
     const stacks = dragonSlashCoefficient(1, 20, released.charges, released.maximum);
     const duration = dragonSlashCoefficient(min, max, released.charges, released.maximum);
-    effects.push({
-      ...timing,
-      type: 'condition',
-      condition: CONDITION.BURNING,
-      stacks,
-      duration
-    });
+    effects.push({ ...timing, type: 'condition', condition: CONDITION.BURNING, stacks, duration });
   }
 
   return effects;

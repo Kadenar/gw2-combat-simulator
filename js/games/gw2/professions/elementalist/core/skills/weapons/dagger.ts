@@ -73,13 +73,7 @@ export const ELEMENTALIST_CORE_DAGGER_SKILL_MECHANICS: Readonly<Record<number, S
     interruptMode: 'per-packet',
     // Share the channel timing while retaining each timeline's packet indices and interruption behavior.
     effects: impactEffects({ timingAnchor: 'castStart', timingScale: 'cast' }, [
-      {
-        type: 'strike',
-        ticks: DRAKES_BREATH_TICK_OFFSETS_MS.map((atMs) => ({
-          atMs,
-          coefficient: 1.05
-        }))
-      },
+      { type: 'strike', ticks: DRAKES_BREATH_TICK_OFFSETS_MS.map((atMs) => ({ atMs, coefficient: 1.05 })) },
       {
         type: 'condition',
         ticks: DRAKES_BREATH_TICK_OFFSETS_MS.map((atMs) => ({
@@ -104,14 +98,7 @@ export const ELEMENTALIST_CORE_DAGGER_SKILL_MECHANICS: Readonly<Record<number, S
     cooldown: 12,
     skillFamily: 'Weapon skill',
     castTimeMs: 800,
-    comboFields: [
-      {
-        ownerId: 'elementalist',
-        fieldType: COMBO_FIELD.FIRE,
-        duration: 4,
-        startAnchor: 'castEnd'
-      }
-    ],
+    comboFields: [{ ownerId: 'elementalist', fieldType: COMBO_FIELD.FIRE, duration: 4, startAnchor: 'castEnd' }],
     effects: [
       ...impactEffects({ atMs: 800, timingAnchor: 'castStart', timingScale: 'cast' }, [
         { type: 'strike', coefficient: 3 },
@@ -119,14 +106,7 @@ export const ELEMENTALIST_CORE_DAGGER_SKILL_MECHANICS: Readonly<Record<number, S
       ]),
       // The fire trail Burning Speed leaves behind pulses its strike and Burning once per second.
       ...impactEffects({ timingAnchor: 'castStart', timingScale: 'cast' }, [
-        {
-          type: 'strike',
-          coefficient: 0.2,
-          damageKind: 'field-tick',
-          atMs: 160,
-          applications: 5,
-          intervalMs: 1000
-        },
+        { type: 'strike', coefficient: 0.2, damageKind: 'field-tick', atMs: 160, applications: 5, intervalMs: 1000 },
         {
           type: 'condition',
           condition: CONDITION.BURNING,
@@ -154,22 +134,10 @@ export const ELEMENTALIST_CORE_DAGGER_SKILL_MECHANICS: Readonly<Record<number, S
     // The field is committed before the final 40 ms of aftercast.
     interruptCommitMs: 360,
     retainsCastLockoutAfterInterrupt: true,
-    comboFields: [
-      {
-        ownerId: 'elementalist',
-        fieldType: COMBO_FIELD.FIRE,
-        duration: 5,
-        startAnchor: 'castEnd'
-      }
-    ],
+    comboFields: [{ ownerId: 'elementalist', fieldType: COMBO_FIELD.FIRE, duration: 5, startAnchor: 'castEnd' }],
     effects: impactEffects({ atMs: 280, timingAnchor: 'castStart', timingScale: 'cast' }, [
       { type: 'strike', coefficient: 2 },
-      {
-        type: 'condition',
-        condition: CONDITION.BURNING,
-        stacks: 2,
-        duration: 4
-      }
+      { type: 'condition', condition: CONDITION.BURNING, stacks: 2, duration: 4 }
     ])
   },
   [ID.FIRE_GRAB]: {
@@ -187,12 +155,7 @@ export const ELEMENTALIST_CORE_DAGGER_SKILL_MECHANICS: Readonly<Record<number, S
     effects: [
       {
         type: 'strike',
-        ticks: [
-          {
-            atMs: 480,
-            coefficient: 3.5
-          }
-        ],
+        ticks: [{ atMs: 480, coefficient: 3.5 }],
         timingAnchor: 'castStart',
         timingScale: 'cast',
         persistsAfterInterrupt: true
@@ -237,50 +200,10 @@ export const ELEMENTALIST_CORE_DAGGER_SKILL_MECHANICS: Readonly<Record<number, S
     skillFamily: 'Weapon skill',
     castTimeMs: 1360,
     effects: [
-      {
-        type: 'strike',
-        ticks: [
-          {
-            atMs: 520,
-            coefficient: 0.6
-          }
-        ],
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      },
-      {
-        type: 'strike',
-        ticks: [
-          {
-            atMs: 760,
-            coefficient: 0.6
-          }
-        ],
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      },
-      {
-        type: 'strike',
-        ticks: [
-          {
-            atMs: 1000,
-            coefficient: 0.6
-          }
-        ],
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      },
-      {
-        type: 'strike',
-        ticks: [
-          {
-            atMs: 1240,
-            coefficient: 0.6
-          }
-        ],
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      }
+      { type: 'strike', ticks: [{ atMs: 520, coefficient: 0.6 }], timingAnchor: 'castStart', timingScale: 'cast' },
+      { type: 'strike', ticks: [{ atMs: 760, coefficient: 0.6 }], timingAnchor: 'castStart', timingScale: 'cast' },
+      { type: 'strike', ticks: [{ atMs: 1000, coefficient: 0.6 }], timingAnchor: 'castStart', timingScale: 'cast' },
+      { type: 'strike', ticks: [{ atMs: 1240, coefficient: 0.6 }], timingAnchor: 'castStart', timingScale: 'cast' }
     ]
   },
   // Blast finisher that lands before its own ice field opens at cast end, so it can only finish an earlier field.
@@ -295,24 +218,13 @@ export const ELEMENTALIST_CORE_DAGGER_SKILL_MECHANICS: Readonly<Record<number, S
     cooldown: 12,
     skillFamily: 'Weapon skill',
     castTimeMs: 600,
-    comboFields: [
-      {
-        ownerId: 'elementalist',
-        fieldType: COMBO_FIELD.ICE,
-        duration: 2,
-        startAnchor: 'castEnd'
-      }
-    ],
+    comboFields: [{ ownerId: 'elementalist', fieldType: COMBO_FIELD.ICE, duration: 2, startAnchor: 'castEnd' }],
     effects: impactEffects({ atMs: 200, timingAnchor: 'castStart', timingScale: 'cast' }, [
       {
         type: 'strike',
         coefficient: 0.4,
         comboFinishers: [
-          {
-            attemptGroup: 'effect:1:tick:1',
-            ownerId: 'elementalist',
-            finisherType: COMBO_FINISHER.BLAST
-          }
+          { attemptGroup: 'effect:1:tick:1', ownerId: 'elementalist', finisherType: COMBO_FINISHER.BLAST }
         ]
       },
       { type: 'condition', condition: CONDITION.CHILLED, stacks: 1, duration: 3 }
@@ -391,28 +303,8 @@ export const ELEMENTALIST_CORE_DAGGER_SKILL_MECHANICS: Readonly<Record<number, S
     // Cutting the two-hit attack short keeps only strikes that have already landed.
     interruptMode: 'per-packet',
     effects: [
-      {
-        type: 'strike',
-        ticks: [
-          {
-            atMs: 360,
-            coefficient: 0.75
-          }
-        ],
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      },
-      {
-        type: 'strike',
-        ticks: [
-          {
-            atMs: 560,
-            coefficient: 0.75
-          }
-        ],
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      }
+      { type: 'strike', ticks: [{ atMs: 360, coefficient: 0.75 }], timingAnchor: 'castStart', timingScale: 'cast' },
+      { type: 'strike', ticks: [{ atMs: 560, coefficient: 0.75 }], timingAnchor: 'castStart', timingScale: 'cast' }
     ]
   },
   // Delayed payload: the blast plus Weakness and Fury resolve roughly a second after the short cast ends.
@@ -432,11 +324,7 @@ export const ELEMENTALIST_CORE_DAGGER_SKILL_MECHANICS: Readonly<Record<number, S
         type: 'strike',
         coefficient: 2.4,
         comboFinishers: [
-          {
-            attemptGroup: 'effect:1:tick:1',
-            ownerId: 'elementalist',
-            finisherType: COMBO_FINISHER.BLAST
-          }
+          { attemptGroup: 'effect:1:tick:1', ownerId: 'elementalist', finisherType: COMBO_FINISHER.BLAST }
         ]
       },
       { type: 'condition', condition: CONDITION.WEAKNESS, stacks: 1, duration: 3 },
@@ -496,17 +384,7 @@ export const ELEMENTALIST_CORE_DAGGER_SKILL_MECHANICS: Readonly<Record<number, S
     skillFamily: 'Weapon skill',
     castTimeMs: 120,
     effects: [
-      {
-        type: 'strike',
-        ticks: [
-          {
-            atMs: 80,
-            coefficient: 1.5
-          }
-        ],
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      }
+      { type: 'strike', ticks: [{ atMs: 80, coefficient: 1.5 }], timingAnchor: 'castStart', timingScale: 'cast' }
     ]
   },
   [ID.UPDRAFT]: {
@@ -592,11 +470,7 @@ export const ELEMENTALIST_CORE_DAGGER_SKILL_MECHANICS: Readonly<Record<number, S
         type: 'strike',
         coefficient: 2.3,
         comboFinishers: [
-          {
-            attemptGroup: 'effect:1:tick:1',
-            ownerId: 'elementalist',
-            finisherType: COMBO_FINISHER.LEAP
-          }
+          { attemptGroup: 'effect:1:tick:1', ownerId: 'elementalist', finisherType: COMBO_FINISHER.LEAP }
         ]
       },
       { type: 'condition', condition: CONDITION.IMMOBILIZED, stacks: 1, duration: 2 }
@@ -619,11 +493,7 @@ export const ELEMENTALIST_CORE_DAGGER_SKILL_MECHANICS: Readonly<Record<number, S
         type: 'strike',
         coefficient: 3,
         comboFinishers: [
-          {
-            attemptGroup: 'effect:1:tick:1',
-            ownerId: 'elementalist',
-            finisherType: COMBO_FINISHER.BLAST
-          }
+          { attemptGroup: 'effect:1:tick:1', ownerId: 'elementalist', finisherType: COMBO_FINISHER.BLAST }
         ],
 
         canCrit: true
@@ -650,16 +520,7 @@ export const ELEMENTALIST_CORE_DAGGER_SKILL_MECHANICS: Readonly<Record<number, S
       {
         type: 'strike',
         ticks: [
-          {
-            atMs: 0,
-            coefficient: 0,
-            comboFinishers: [
-              {
-                ownerId: 'elementalist',
-                finisherType: COMBO_FINISHER.BLAST
-              }
-            ]
-          }
+          { atMs: 0, coefficient: 0, comboFinishers: [{ ownerId: 'elementalist', finisherType: COMBO_FINISHER.BLAST }] }
         ],
         timingAnchor: 'castStart',
         timingScale: 'cast'

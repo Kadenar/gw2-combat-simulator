@@ -35,12 +35,7 @@ export const NECROMANCER_WEAPONS_FOCUS_SKILL_MECHANICS: Readonly<Record<number, 
           }
         ]
       },
-      {
-        type: 'condition',
-        condition: CONDITION.VULNERABILITY,
-        duration: 6,
-        stacks: 8
-      }
+      { type: 'condition', condition: CONDITION.VULNERABILITY, duration: 6, stacks: 8 }
     ]
   },
   [ID.SPINAL_SHIVERS]: {
@@ -59,12 +54,7 @@ export const NECROMANCER_WEAPONS_FOCUS_SKILL_MECHANICS: Readonly<Record<number, 
         hits: 1,
         name: 'Spinal Shivers'
       },
-      {
-        type: 'condition',
-        condition: CONDITION.CHILLED,
-        stacks: 1,
-        duration: 5
-      }
+      { type: 'condition', condition: CONDITION.CHILLED, stacks: 1, duration: 5 }
     ]
   }
 };

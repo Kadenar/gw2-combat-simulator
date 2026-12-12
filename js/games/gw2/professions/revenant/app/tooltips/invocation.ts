@@ -56,10 +56,7 @@ export const revenantInvocationTooltips = {
           label,
           facts: simulationEffectFacts(balanceContext.catalog.skillsById.get(id)!.effects).facts
         })),
-        {
-          label: 'Centaur',
-          facts: [{ name: 'Call of the Centaur', detail: 'Healing is outside simulation scope.' }]
-        },
+        { label: 'Centaur', facts: [{ name: 'Call of the Centaur', detail: 'Healing is outside simulation scope.' }] },
         {
           label: 'Dragon',
           facts: simulationEffectFacts(balanceContext.catalog.skillsById.get(ID.CALL_OF_THE_DRAGON)!.effects).facts

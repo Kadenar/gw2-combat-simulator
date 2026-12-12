@@ -102,11 +102,7 @@ export const GALESHOT_BASE_SKILL_MECHANICS: Readonly<Record<number, SkillDefinit
     castTimeMs: 600,
     // Share timing defaults while preserving each packet, effect order, and local schedule.
     effects: impactEffects({ timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        ticks: [{ atMs: 600, coefficient: 2 }],
-        name: 'Perfect Storm - Traveling Tornado Damage'
-      },
+      { type: 'strike', ticks: [{ atMs: 600, coefficient: 2 }], name: 'Perfect Storm - Traveling Tornado Damage' },
       {
         type: 'strike',
         ticks: [680, 1200, 1720, 2240, 2760, 3280, 3800, 4320, 4840, 5360, 5880, 6400].map((atMs) => ({
@@ -115,11 +111,7 @@ export const GALESHOT_BASE_SKILL_MECHANICS: Readonly<Record<number, SkillDefinit
         })),
         name: 'Perfect Storm - Stationary Tornado Damage'
       },
-      {
-        type: 'control',
-        atMs: 600,
-        controlKind: CONTROL.LAUNCH
-      }
+      { type: 'control', atMs: 600, controlKind: CONTROL.LAUNCH }
     ]),
     // Accepted starts restore the live arrow amount through the existing capped recovery clock.
     sideEffects: [
@@ -144,17 +136,8 @@ export const GALESHOT_BASE_SKILL_MECHANICS: Readonly<Record<number, SkillDefinit
     cooldown: 20,
     castTimeMs: 333,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1,
-        hits: 1
-      },
-      {
-        type: 'boon',
-        boon: BOON.AEGIS,
-        duration: 3,
-        stacks: 1
-      }
+      { type: 'strike', coefficient: 1, hits: 1 },
+      { type: 'boon', boon: BOON.AEGIS, duration: 3, stacks: 1 }
     ]
   },
   [ID.DISMISS_CYCLONE_BOW]: {
@@ -199,19 +182,11 @@ export const GALESHOT_BASE_SKILL_MECHANICS: Readonly<Record<number, SkillDefinit
       {
         type: 'strike',
         projectile: true,
-        ticks: [480, 480, 520, 520, 600].map((atMs) => ({
-          atMs,
-          coefficient: 0.7
-        })),
+        ticks: [480, 480, 520, 520, 600].map((atMs) => ({ atMs, coefficient: 0.7 })),
         timingAnchor: 'castStart',
         timingScale: 'fixed'
       },
-      {
-        type: 'condition',
-        condition: CONDITION.VULNERABILITY,
-        stacks: 2,
-        duration: 6
-      }
+      { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 2, duration: 6 }
     ],
     // Accepted starts restore the live arrow amount through the existing capped recovery clock.
     sideEffects: [
@@ -280,10 +255,7 @@ export const GALESHOT_BASE_SKILL_MECHANICS: Readonly<Record<number, SkillDefinit
         weaponStrengthProfileId: 'transform.cyclone-bow',
         type: 'strike',
         projectile: true,
-        ticks: [800, 920, 1040, 1160, 1280].map((atMs) => ({
-          atMs,
-          coefficient: 1.36
-        })),
+        ticks: [800, 920, 1040, 1160, 1280].map((atMs) => ({ atMs, coefficient: 1.36 })),
         timingAnchor: 'castStart',
         timingScale: 'fixed'
       }
@@ -307,10 +279,7 @@ export const GALESHOT_BASE_SKILL_MECHANICS: Readonly<Record<number, SkillDefinit
         weaponStrengthProfileId: 'transform.cyclone-bow',
         type: 'strike',
         projectile: true,
-        ticks: [520, 600, 640].map((atMs) => ({
-          atMs,
-          coefficient: 0.64
-        })),
+        ticks: [520, 600, 640].map((atMs) => ({ atMs, coefficient: 0.64 })),
         timingAnchor: 'castStart',
         timingScale: 'fixed'
       }
@@ -346,12 +315,7 @@ export const GALESHOT_BASE_SKILL_MECHANICS: Readonly<Record<number, SkillDefinit
         timingAnchor: 'castStart',
         timingScale: 'fixed'
       },
-      {
-        type: 'condition',
-        condition: CONDITION.CRIPPLED,
-        stacks: 1,
-        duration: 4
-      }
+      { type: 'condition', condition: CONDITION.CRIPPLED, stacks: 1, duration: 4 }
     ],
     sideEffects: [
       // Pay for accepted attempts; the guarded gain retains its precommit task deadline.
@@ -386,12 +350,7 @@ export const GALESHOT_BASE_SKILL_MECHANICS: Readonly<Record<number, SkillDefinit
         timingScale: 'fixed',
         persistsAfterInterrupt: true
       },
-      {
-        type: 'condition',
-        condition: CONDITION.IMMOBILIZED,
-        stacks: 1,
-        duration: 2
-      }
+      { type: 'condition', condition: CONDITION.IMMOBILIZED, stacks: 1, duration: 2 }
     ],
     // Committed shortened casts retain Cloudburst's reset at their effective completion boundary.
     sideEffects: [
@@ -459,10 +418,7 @@ export const GALESHOT_BASE_SKILL_MECHANICS: Readonly<Record<number, SkillDefinit
         timingAnchor: 'castStart',
         timingScale: 'fixed'
       },
-      {
-        type: 'control',
-        controlKind: CONTROL.DAZE
-      }
+      { type: 'control', controlKind: CONTROL.DAZE }
     ],
     // Committed shortened casts retain Cloudburst's reset at their effective completion boundary.
     sideEffects: [

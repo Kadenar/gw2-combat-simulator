@@ -63,13 +63,7 @@ export const RANGER_CORE_PORCINE_PET_SKILL_MECHANICS: Readonly<Record<number, Sk
       {
         type: 'strike',
         coefficient: 0.67,
-        comboFinishers: [
-          {
-            ownerId: 'ranger',
-            ownerActorType: ACTOR.SUMMON,
-            finisherType: COMBO_FINISHER.LEAP
-          }
-        ],
+        comboFinishers: [{ ownerId: 'ranger', ownerActorType: ACTOR.SUMMON, finisherType: COMBO_FINISHER.LEAP }],
         source: 'ranger-pet',
         actorType: ACTOR.SUMMON
       },
@@ -201,13 +195,7 @@ export const RANGER_CORE_PORCINE_PET_SKILL_MECHANICS: Readonly<Record<number, Sk
     quicknessCastTimeMs: RANGER_PET_SKILL_TIMINGS[ID.BLOODTHIRSTY_CHARGE]!.quicknessCastTimeMs,
     // The strike, bleed, and knockback land together before the charge's recovery finishes.
     effects: impactEffects({ atMs: 400, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        coefficient: 1,
-        hits: 1,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      },
+      { type: 'strike', coefficient: 1, hits: 1, source: 'ranger-pet', actorType: ACTOR.SUMMON },
       {
         type: 'condition',
         condition: CONDITION.BLEEDING,
@@ -216,12 +204,7 @@ export const RANGER_CORE_PORCINE_PET_SKILL_MECHANICS: Readonly<Record<number, Sk
         source: 'ranger-pet',
         actorType: ACTOR.SUMMON
       },
-      {
-        type: 'control',
-        controlKind: CONTROL.KNOCKBACK,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      }
+      { type: 'control', controlKind: CONTROL.KNOCKBACK, source: 'ranger-pet', actorType: ACTOR.SUMMON }
     ])
   })
 };

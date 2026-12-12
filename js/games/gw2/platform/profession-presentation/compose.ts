@@ -73,14 +73,7 @@ function normalizedCoreUiContext(context: unknown): object {
   }
 
   const candidate = context as UiSelectionCandidate;
-  return {
-    ...candidate,
-    specialization: 'Core',
-    config: {
-      ...(candidate.config || {}),
-      specialization: 'Core'
-    }
-  };
+  return { ...candidate, specialization: 'Core', config: { ...(candidate.config || {}), specialization: 'Core' } };
 }
 
 function deduplicateUiEntries(values: readonly unknown[], callbackName: string): unknown[] {
@@ -169,10 +162,7 @@ export function createProfessionFamilyUi(
     const specialization = definition.specializations[requested];
 
     if (specialization && eliteNames.has(requested)) {
-      return {
-        context,
-        slices: [definition.core, specialization]
-      };
+      return { context, slices: [definition.core, specialization] };
     }
 
     return {
@@ -185,26 +175,17 @@ export function createProfessionFamilyUi(
   const scalarSlices = <T>(context: T, skill?: Skill): { readonly context: T; readonly slices: UiSlice[] } => {
     if (explicitUiSpecialization(context)) {
       const selected = active(context);
-      return {
-        context: selected.context,
-        slices: [...selected.slices, family]
-      };
+      return { context: selected.context, slices: [...selected.slices, family] };
     }
 
     const skillSpecialization = (skill?.specialization || '').trim();
     const specialization = definition.specializations[skillSpecialization];
 
     if (specialization && eliteNames.has(skillSpecialization)) {
-      return {
-        context,
-        slices: [definition.core, specialization, family]
-      };
+      return { context, slices: [definition.core, specialization, family] };
     }
 
-    return {
-      context,
-      slices: [...allSlices, family]
-    };
+    return { context, slices: [...allSlices, family] };
   };
 
   // List selection, identity checks, and ordering share one path; each callback is registered in the complete contract below.

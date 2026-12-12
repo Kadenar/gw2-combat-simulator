@@ -14,10 +14,7 @@ export function bladeswornBuffPolicies(source: BalanceProfileSource): BuffStateP
     { kind: 'supercharged-cartridges', maximumStacks: 1 },
     { kind: 'guns-and-glory', maximumStacks: 1 },
     { kind: 'positive-flow' },
-    {
-      kind: 'fierce-as-fire',
-      maximumStacks: balanceNumber(source, TRAIT.FIERCE_AS_FIRE, 'maximumStacks')
-    }
+    { kind: 'fierce-as-fire', maximumStacks: balanceNumber(source, TRAIT.FIERCE_AS_FIRE, 'maximumStacks') }
   ];
 }
 

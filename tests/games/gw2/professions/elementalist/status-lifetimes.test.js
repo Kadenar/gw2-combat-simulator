@@ -18,11 +18,7 @@ import { PROFESSION_STATE_IDS as STATE } from '#gw2/professions/state-ids.js';
 import { runElementalist } from '#tests/helpers/elementalist-simulation.js';
 import { observedRuntime } from '#tests/helpers/observed-runtime.js';
 
-const config = {
-  specialization: 'Core',
-  primaryWeapon: 'Scepter',
-  startAttunement: 'Earth'
-};
+const config = { specialization: 'Core', primaryWeapon: 'Scepter', startAttunement: 'Earth' };
 const glyphFor = (element) =>
   elementalistCatalog.skills.find(
     (candidate) => candidate.name === (element === 'Fire' ? 'Glyph of Elementals' : 'Glyph of Elementals (Earth)')
@@ -116,12 +112,7 @@ test('an expired automatic elemental stays absent until an explicit glyph clears
         { type: 'cast', skillId: glyph.id },
         { type: 'wait', durationMs: 1000 }
       ],
-      {
-        ...config,
-        patchId: 'elemental-lifecycle',
-        selectedSkillIds: [glyph.id],
-        selectedTraitIds: []
-      },
+      { ...config, patchId: 'elemental-lifecycle', selectedSkillIds: [glyph.id], selectedTraitIds: [] },
       {
         profession,
         timeline: [
@@ -188,10 +179,7 @@ test('replacing an elemental interrupts its action, removes its flip, and reject
         }
       },
       { at: 0.5, run: (r) => complete(r, glyphFor('Earth'), completeElementalistGlyphCast) },
-      {
-        at: 1,
-        run: (r) => assert.deepEqual(Object.keys(r.flips), [String(commandFor('Earth').id)])
-      }
+      { at: 1, run: (r) => assert.deepEqual(Object.keys(r.flips), [String(commandFor('Earth').id)]) }
     ]
   });
   const action = result.events.find((e) => e.type === 'action' && e.actorType === 'summon');
@@ -250,18 +238,11 @@ test('the live queue resolves a final elemental command hit before same-time tea
     const profession = withPatchPreview(elementalistProfession, {
       id: 'short-elemental',
       label: 'Short elemental lifetime',
-      professions: {
-        elementalist: { skills: { [ID.GLYPH_OF_ELEMENTALS]: { fields: { duration: lifetime } } } }
-      }
+      professions: { elementalist: { skills: { [ID.GLYPH_OF_ELEMENTALS]: { fields: { duration: lifetime } } } } }
     });
     const result = runElementalist(
       [ID.GLYPH_OF_ELEMENTALS, ID.FLAME_BARRAGE_ELEMENTAL_COMMAND, { type: 'wait', durationMs: 3000 }],
-      {
-        patchId: 'short-elemental',
-        specialization: 'Core',
-        selectedSkillIds: [25488],
-        boons: { quickness: false }
-      },
+      { patchId: 'short-elemental', specialization: 'Core', selectedSkillIds: [25488], boons: { quickness: false } },
       { profession }
     );
     assert.deepEqual(result.warnings, []);

@@ -35,12 +35,7 @@ export const ELEMENTALIST_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, S
           {
             atMs: 520,
             coefficient: 0.5,
-            comboFinishers: [
-              {
-                ownerId: 'elementalist',
-                finisherType: COMBO_FINISHER.BLAST
-              }
-            ]
+            comboFinishers: [{ ownerId: 'elementalist', finisherType: COMBO_FINISHER.BLAST }]
           }
         ],
         timingAnchor: 'castStart',
@@ -103,12 +98,7 @@ export const ELEMENTALIST_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, S
           {
             atMs: 0,
             coefficient: 1.4,
-            comboFinishers: [
-              {
-                ownerId: 'elementalist',
-                finisherType: COMBO_FINISHER.PROJECTILE
-              }
-            ]
+            comboFinishers: [{ ownerId: 'elementalist', finisherType: COMBO_FINISHER.PROJECTILE }]
           }
         ],
         timingAnchor: 'castStart',
@@ -146,11 +136,7 @@ export const ELEMENTALIST_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, S
         type: 'strike',
         coefficient: 1.4,
         comboFinishers: [
-          {
-            attemptGroup: 'effect:1:tick:1',
-            ownerId: 'elementalist',
-            finisherType: COMBO_FINISHER.BLAST
-          }
+          { attemptGroup: 'effect:1:tick:1', ownerId: 'elementalist', finisherType: COMBO_FINISHER.BLAST }
         ],
 
         canCrit: true
@@ -245,12 +231,7 @@ export const ELEMENTALIST_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, S
     castTimeMs: 480,
     effects: impactEffects({ atMs: 400, timingAnchor: 'castStart', timingScale: 'cast' }, [
       { type: 'strike', coefficient: 1.5 },
-      {
-        type: 'condition',
-        condition: CONDITION.BURNING,
-        stacks: 3,
-        duration: 6
-      }
+      { type: 'condition', condition: CONDITION.BURNING, stacks: 3, duration: 6 }
     ])
   },
   [ID.GLYPH_OF_ELEMENTAL_POWER_WATER]: {
@@ -395,12 +376,7 @@ export const ELEMENTALIST_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, S
         conditionTimeline(
           [
             1600, 1920, 2240, 2560, 2880, 3200, 3520, 3840, 4160, 4480, 4800, 5120, 5440, 5760, 6080, 6400, 6720, 7040
-          ].map((atMs) => ({
-            atMs,
-            condition: CONDITION.CHILLED,
-            stacks: 1,
-            duration: 3
-          }))
+          ].map((atMs) => ({ atMs, condition: CONDITION.CHILLED, stacks: 1, duration: 3 }))
         )
       ])
     },
@@ -466,23 +442,10 @@ export const ELEMENTALIST_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, S
             { atMs: 4880, coefficient: 0.2475 }
           ]
         ].flatMap((ticks) => [
-          strikeTimeline(ticks, {
-            timingAnchor: 'castStart',
-            timingScale: 'cast',
-            persistsAfterInterrupt: true
-          }),
+          strikeTimeline(ticks, { timingAnchor: 'castStart', timingScale: 'cast', persistsAfterInterrupt: true }),
           conditionTimeline(
-            ticks.map(({ atMs }) => ({
-              atMs,
-              condition: CONDITION.VULNERABILITY,
-              stacks: 2,
-              duration: 8
-            })),
-            {
-              timingAnchor: 'castStart',
-              timingScale: 'cast',
-              persistsAfterInterrupt: true
-            }
+            ticks.map(({ atMs }) => ({ atMs, condition: CONDITION.VULNERABILITY, stacks: 2, duration: 8 })),
+            { timingAnchor: 'castStart', timingScale: 'cast', persistsAfterInterrupt: true }
           )
         ]),
         // The single-packet layer shares an impact without splitting the earlier multi-packet layers.
@@ -557,12 +520,7 @@ export const ELEMENTALIST_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, S
     interruptCommitMs: 480,
     effects: impactEffects({ atMs: 440, timingAnchor: 'castStart', timingScale: 'cast' }, [
       { type: 'strike', coefficient: 0.5 },
-      {
-        type: 'condition',
-        condition: CONDITION.BURNING,
-        stacks: 2,
-        duration: 10
-      }
+      { type: 'condition', condition: CONDITION.BURNING, stacks: 2, duration: 10 }
     ])
   },
   [ID.SIGNET_OF_EARTH]: {
@@ -663,12 +621,7 @@ export const ELEMENTALIST_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, S
     skillFamily: 'Cantrip',
     castTimeMs: 0,
     effects: impactEffects({ atMs: 0, timingAnchor: 'castStart', timingScale: 'cast' }, [
-      {
-        type: 'condition',
-        condition: CONDITION.BURNING,
-        stacks: 2,
-        duration: 6
-      },
+      { type: 'condition', condition: CONDITION.BURNING, stacks: 2, duration: 6 },
       { type: 'boon', boon: BOON.MIGHT, stacks: 3, duration: 9 }
     ])
   }

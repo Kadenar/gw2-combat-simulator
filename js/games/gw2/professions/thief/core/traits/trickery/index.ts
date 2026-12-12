@@ -83,21 +83,14 @@ export const deadlyAmbush = defineTrait({
 /** Owns Kleptomaniac tuning and behavior at the existing execution boundaries. */
 export const kleptomaniac = defineTrait({
   id: TRAIT.KLEPTOMANIAC,
-  balance: {
-    resourceGain: 2
-  },
+  balance: { resourceGain: 2 },
   triggers: [onTriggerPoint(stealCompleted, { run: applyKleptomaniac })]
 });
 
 /** Owns Lead Attacks tuning and behavior at the existing execution boundaries. */
 export const leadAttacks = defineTrait({
   id: TRAIT.LEAD_ATTACKS,
-  balance: {
-    maximumStacks: 15,
-    duration: 10,
-    damageIncreasePerStack: 0.01,
-    rechargeMultiplier: 0.85
-  },
+  balance: { maximumStacks: 15, duration: 10, damageIncreasePerStack: 0.01, rechargeMultiplier: 0.85 },
   modifierRules: [
     {
       order: 7,
@@ -147,10 +140,7 @@ export const preparedness = defineTrait({
 /** Owns Quick Pockets tuning and behavior at the existing execution boundaries. */
 export const quickPockets = defineTrait({
   id: TRAIT.QUICK_POCKETS,
-  balance: {
-    internalCooldown: 8,
-    resourceGain: 3
-  },
+  balance: { internalCooldown: 8, resourceGain: 3 },
   triggers: [
     onTriggerPoint(thiefWeaponSwapped, {
       when: (runtime) => runtime.engagement.combatMechanicsAllowed(),
@@ -162,10 +152,7 @@ export const quickPockets = defineTrait({
 /** Owns Sleight of Hand tuning and behavior at the existing execution boundaries. */
 export const sleightOfHand = defineTrait({
   id: TRAIT.SLEIGHT_OF_HAND,
-  balance: {
-    rechargeMultiplier: 0.8,
-    effects: [{ type: 'control', name: CONTROL.DAZE, controlKind: CONTROL.DAZE }]
-  },
+  balance: { rechargeMultiplier: 0.8, effects: [{ type: 'control', name: CONTROL.DAZE, controlKind: CONTROL.DAZE }] },
   rechargeRules: [
     {
       when: (_runtime, skill) => Boolean(skill.stealTraitSkill) && skill.stealRechargeMode !== 'additive',

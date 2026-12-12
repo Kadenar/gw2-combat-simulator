@@ -80,15 +80,7 @@ export const ENCOUNTER_HEALTH: readonly EncounterHealth[] = [
     encounterId: '020201',
     difficulty: 'normal',
     targets: [
-      {
-        index: 0,
-        name: 'Slothasor',
-        health: 18973828,
-        primary: true,
-        healthBars: null,
-        armor: 2597,
-        hitboxWidth: 360
-      }
+      { index: 0, name: 'Slothasor', health: 18973828, primary: true, healthBars: null, armor: 2597, hitboxWidth: 360 }
     ]
   },
   {
@@ -218,30 +210,14 @@ export const ENCOUNTER_HEALTH: readonly EncounterHealth[] = [
     encounterId: '020403',
     difficulty: 'challenge',
     targets: [
-      {
-        index: 0,
-        name: 'Samarog',
-        health: 40000000,
-        primary: true,
-        healthBars: null,
-        armor: 2597,
-        hitboxWidth: 420
-      }
+      { index: 0, name: 'Samarog', health: 40000000, primary: true, healthBars: null, armor: 2597, hitboxWidth: 420 }
     ]
   },
   {
     encounterId: '020403',
     difficulty: 'normal',
     targets: [
-      {
-        index: 0,
-        name: 'Samarog',
-        health: 29493000,
-        primary: true,
-        healthBars: null,
-        armor: 2597,
-        hitboxWidth: 420
-      }
+      { index: 0, name: 'Samarog', health: 29493000, primary: true, healthBars: null, armor: 2597, hitboxWidth: 420 }
     ]
   },
   {
@@ -314,30 +290,14 @@ export const ENCOUNTER_HEALTH: readonly EncounterHealth[] = [
     encounterId: '020506',
     difficulty: 'challenge',
     targets: [
-      {
-        index: 0,
-        name: 'Dhuum',
-        health: 40000000,
-        primary: true,
-        healthBars: null,
-        armor: 2597,
-        hitboxWidth: 400
-      }
+      { index: 0, name: 'Dhuum', health: 40000000, primary: true, healthBars: null, armor: 2597, hitboxWidth: 400 }
     ]
   },
   {
     encounterId: '020506',
     difficulty: 'normal',
     targets: [
-      {
-        index: 0,
-        name: 'Dhuum',
-        health: 32000000,
-        primary: true,
-        healthBars: null,
-        armor: 2597,
-        hitboxWidth: 400
-      }
+      { index: 0, name: 'Dhuum', health: 32000000, primary: true, healthBars: null, armor: 2597, hitboxWidth: 400 }
     ]
   },
   {
@@ -374,78 +334,30 @@ export const ENCOUNTER_HEALTH: readonly EncounterHealth[] = [
     encounterId: '020602',
     difficulty: 'challenge',
     targets: [
-      {
-        index: 0,
-        name: 'Nikare',
-        health: 19219604,
-        primary: true,
-        healthBars: null,
-        armor: 2597,
-        hitboxWidth: 120
-      },
-      {
-        index: 1,
-        name: 'Kenut',
-        health: 17548336,
-        primary: true,
-        healthBars: null,
-        armor: 2597,
-        hitboxWidth: 120
-      }
+      { index: 0, name: 'Nikare', health: 19219604, primary: true, healthBars: null, armor: 2597, hitboxWidth: 120 },
+      { index: 1, name: 'Kenut', health: 17548336, primary: true, healthBars: null, armor: 2597, hitboxWidth: 120 }
     ]
   },
   {
     encounterId: '020602',
     difficulty: 'normal',
     targets: [
-      {
-        index: 0,
-        name: 'Nikare',
-        health: 17548336,
-        primary: true,
-        healthBars: null,
-        armor: 2597,
-        hitboxWidth: 120
-      },
-      {
-        index: 1,
-        name: 'Kenut',
-        health: 15877066,
-        primary: true,
-        healthBars: null,
-        armor: 2597,
-        hitboxWidth: 120
-      }
+      { index: 0, name: 'Nikare', health: 17548336, primary: true, healthBars: null, armor: 2597, hitboxWidth: 120 },
+      { index: 1, name: 'Kenut', health: 15877066, primary: true, healthBars: null, armor: 2597, hitboxWidth: 120 }
     ]
   },
   {
     encounterId: '020603',
     difficulty: 'challenge',
     targets: [
-      {
-        index: 0,
-        name: 'Qadim',
-        health: 21195636,
-        primary: true,
-        healthBars: null,
-        armor: 2597,
-        hitboxWidth: 240
-      }
+      { index: 0, name: 'Qadim', health: 21195636, primary: true, healthBars: null, armor: 2597, hitboxWidth: 240 }
     ]
   },
   {
     encounterId: '020603',
     difficulty: 'normal',
     targets: [
-      {
-        index: 0,
-        name: 'Qadim',
-        health: 19268760,
-        primary: true,
-        healthBars: null,
-        armor: 2597,
-        hitboxWidth: 240
-      }
+      { index: 0, name: 'Qadim', health: 19268760, primary: true, healthBars: null, armor: 2597, hitboxWidth: 240 }
     ]
   },
   {
@@ -650,21 +562,13 @@ export const ENCOUNTER_HEALTH: readonly EncounterHealth[] = [
     ]
   },
   { encounterId: '030101', difficulty: 'challenge', targets: [fractalTarget('MAMA', 4973977, 290)] },
-  {
-    encounterId: '030102',
-    difficulty: 'challenge',
-    targets: [fractalTarget('Siax the Corrupted', 5874030, 240)]
-  },
+  { encounterId: '030102', difficulty: 'challenge', targets: [fractalTarget('Siax the Corrupted', 5874030, 240)] },
   {
     encounterId: '030103',
     difficulty: 'challenge',
     targets: [fractalTarget('Ensolyss of the Endless Torment', 13439478, 260)]
   },
-  {
-    encounterId: '030201',
-    difficulty: 'challenge',
-    targets: [fractalTarget('Skorvald the Shattered', 5492616, 180)]
-  },
+  { encounterId: '030201', difficulty: 'challenge', targets: [fractalTarget('Skorvald the Shattered', 5492616, 180)] },
   { encounterId: '030202', difficulty: 'challenge', targets: [fractalTarget('Artsariiv', 5867657, 350)] },
   { encounterId: '030203', difficulty: 'challenge', targets: [fractalTarget('Arkk', 9789212, 120)] },
   {
@@ -831,30 +735,14 @@ export const ENCOUNTER_HEALTH: readonly EncounterHealth[] = [
     encounterId: '040302',
     difficulty: 'challenge',
     targets: [
-      {
-        index: 0,
-        name: 'Ankka',
-        health: 46955764,
-        primary: true,
-        healthBars: null,
-        armor: 2597,
-        hitboxWidth: 48
-      }
+      { index: 0, name: 'Ankka', health: 46955764, primary: true, healthBars: null, armor: 2597, hitboxWidth: 48 }
     ]
   },
   {
     encounterId: '040302',
     difficulty: 'normal',
     targets: [
-      {
-        index: 0,
-        name: 'Ankka',
-        health: 26453952,
-        primary: true,
-        healthBars: null,
-        armor: 2597,
-        hitboxWidth: 48
-      }
+      { index: 0, name: 'Ankka', health: 26453952, primary: true, healthBars: null, armor: 2597, hitboxWidth: 48 }
     ]
   },
   {
@@ -1077,75 +965,35 @@ export const ENCOUNTER_HEALTH: readonly EncounterHealth[] = [
     encounterId: '040501',
     difficulty: 'challenge',
     targets: [
-      {
-        index: 0,
-        name: 'Dagda',
-        health: 50963904,
-        primary: true,
-        healthBars: null,
-        armor: 2597,
-        hitboxWidth: 120
-      }
+      { index: 0, name: 'Dagda', health: 50963904, primary: true, healthBars: null, armor: 2597, hitboxWidth: 120 }
     ]
   },
   {
     encounterId: '040501',
     difficulty: 'normal',
     targets: [
-      {
-        index: 0,
-        name: 'Dagda',
-        health: 42469920,
-        primary: true,
-        healthBars: null,
-        armor: 2597,
-        hitboxWidth: 120
-      }
+      { index: 0, name: 'Dagda', health: 42469920, primary: true, healthBars: null, armor: 2597, hitboxWidth: 120 }
     ]
   },
   {
     encounterId: '040502',
     difficulty: 'challenge',
     targets: [
-      {
-        index: 0,
-        name: 'Cerus',
-        health: 95557328,
-        primary: true,
-        healthBars: null,
-        armor: 2597,
-        hitboxWidth: 280
-      }
+      { index: 0, name: 'Cerus', health: 95557328, primary: true, healthBars: null, armor: 2597, hitboxWidth: 280 }
     ]
   },
   {
     encounterId: '040502',
     difficulty: 'legendary',
     targets: [
-      {
-        index: 0,
-        name: 'Cerus',
-        health: 117057712,
-        primary: true,
-        healthBars: null,
-        armor: 2597,
-        hitboxWidth: 280
-      }
+      { index: 0, name: 'Cerus', health: 117057712, primary: true, healthBars: null, armor: 2597, hitboxWidth: 280 }
     ]
   },
   {
     encounterId: '040502',
     difficulty: 'normal',
     targets: [
-      {
-        index: 0,
-        name: 'Cerus',
-        health: 47778660,
-        primary: true,
-        healthBars: null,
-        armor: 2597,
-        hitboxWidth: 280
-      }
+      { index: 0, name: 'Cerus', health: 47778660, primary: true, healthBars: null, armor: 2597, hitboxWidth: 280 }
     ]
   },
   {
@@ -1182,45 +1030,21 @@ export const ENCOUNTER_HEALTH: readonly EncounterHealth[] = [
     encounterId: '040602',
     difficulty: 'challenge',
     targets: [
-      {
-        index: 0,
-        name: 'Vloxx',
-        health: 84939840,
-        primary: true,
-        healthBars: null,
-        armor: 2597,
-        hitboxWidth: 300
-      }
+      { index: 0, name: 'Vloxx', health: 84939840, primary: true, healthBars: null, armor: 2597, hitboxWidth: 300 }
     ]
   },
   {
     encounterId: '040602',
     difficulty: 'legendary',
     targets: [
-      {
-        index: 0,
-        name: 'Vloxx',
-        health: 102777208,
-        primary: true,
-        healthBars: null,
-        armor: 2597,
-        hitboxWidth: 300
-      }
+      { index: 0, name: 'Vloxx', health: 102777208, primary: true, healthBars: null, armor: 2597, hitboxWidth: 300 }
     ]
   },
   {
     encounterId: '040602',
     difficulty: 'normal',
     targets: [
-      {
-        index: 0,
-        name: 'Vloxx',
-        health: 42469920,
-        primary: true,
-        healthBars: null,
-        armor: 2597,
-        hitboxWidth: 300
-      }
+      { index: 0, name: 'Vloxx', health: 42469920, primary: true, healthBars: null, armor: 2597, hitboxWidth: 300 }
     ]
   }
 ];

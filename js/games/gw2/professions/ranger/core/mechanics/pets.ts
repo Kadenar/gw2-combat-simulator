@@ -337,13 +337,7 @@ function emitRangerPetSkill(
 
         // Ranger-stat exceptions retain caster provenance too, so their pet-owned trait children cannot migrate on swap.
         // Capture the name with the caster so delayed packets cannot borrow a replacement pet's label.
-        return {
-          ...stampRangerPetEvent(context, event),
-          entityName,
-          summonOwner: companionId,
-          at,
-          icon: skill.icon
-        };
+        return { ...stampRangerPetEvent(context, event), entityName, summonOwner: companionId, at, icon: skill.icon };
       }
     };
   };

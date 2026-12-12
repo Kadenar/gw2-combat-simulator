@@ -133,10 +133,7 @@ test('meteor damage falls only on landed hits and stops at its configured floor'
   const effects = [strikeTimeline(Array.from({ length: 10 }, (_, index) => ({ atMs: index * 100, coefficient: 3 })))];
   const select = (chance, random) =>
     selectMeteorShowerImpacts(
-      {
-        combat: { targetHitboxSize: () => 'small' },
-        random
-      },
+      { combat: { targetHitboxSize: () => 'small' }, random },
       { skill: { ...skill, meteorSmallTargetHitChance: chance }, start: 0, fullEnd: 1, effectiveEnd: 1 },
       effects
     );
@@ -159,12 +156,7 @@ test('early Meteor Shower cancellation replaces normal recharge with a fixed coo
     let readyAt;
     const result = runElementalist(
       [cast(ID.METEOR_SHOWER, { interruptAfterMs: 400 }), wait(5000)],
-      {
-        primaryWeapon: 'Staff',
-        startAttunement: 'Fire',
-        selectedTraitIds: [],
-        boons: { alacrity }
-      },
+      { primaryWeapon: 'Staff', startAttunement: 'Fire', selectedTraitIds: [], boons: { alacrity } },
       {
         probes: [
           [

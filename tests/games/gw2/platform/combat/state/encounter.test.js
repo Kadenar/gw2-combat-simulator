@@ -48,12 +48,7 @@ const hit = (at, flatDamage) => ({
   actorType: 'player'
 });
 const run = (endTime, events = [], extra = {}) =>
-  resolveTestGw2Events({
-    endTime,
-    events,
-    config: { encounter, target: {}, sigilSets: [{ names: [] }] },
-    ...extra
-  });
+  resolveTestGw2Events({ endTime, events, config: { encounter, target: {}, sigilSets: [{ names: [] }] }, ...extra });
 
 // Absolute health must follow both selected targets and condition queries scoped to another target.
 test('health loss uses the queried target maximum instead of the first configured target', () => {
@@ -280,9 +275,7 @@ function simulateCombatBoundary(events, phase, start, inherited) {
   const profession = defineTestProfession({
     id: 'encounter-entry',
     name: 'Encounter entry',
-    catalog: createCanonicalCatalog({
-      skills: [{ id: 990301, name: 'Precast', castTimeMs: 0, effects: [] }]
-    }),
+    catalog: createCanonicalCatalog({ skills: [{ id: 990301, name: 'Precast', castTimeMs: 0, effects: [] }] }),
     hooks: {
       onCastStart(runtime) {
         for (const event of events) runtime.effects.emit({ kind: 'packet', event });
@@ -354,13 +347,7 @@ test('marker-time conditions belong to the initialized encounter target and can 
 });
 
 test('reporting bands preserve excess damage, while zero-duration invulnerability still clamps its triggering hit', () => {
-  const bands = createEncounter(
-    {
-      repeatFrom: null,
-      phases: [bossPhase('a', 50, 0), bossPhase('b', 0, 0)]
-    },
-    () => {}
-  );
+  const bands = createEncounter({ repeatFrom: null, phases: [bossPhase('a', 50, 0), bossPhase('b', 0, 0)] }, () => {});
   bands.begin(0);
   assert.equal(bands.damage(700, 'player', 1), 700);
   assert.equal(bands.remainingHealth, 300);

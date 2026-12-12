@@ -200,9 +200,7 @@ test('Guardian stack displays use the caps from the selected patch', () => {
     label: 'Guardian snapshot',
     professions: {
       guardian: {
-        balanceProfiles: {
-          [TRAIT.SYMBOLIC_AVENGER]: { fields: { maximumStacks: 7 } }
-        },
+        balanceProfiles: { [TRAIT.SYMBOLIC_AVENGER]: { fields: { maximumStacks: 7 } } },
         skills: { [ID.EFFULGENT_STANCE]: { fields: { maximumStacks: 12 } } }
       }
     }

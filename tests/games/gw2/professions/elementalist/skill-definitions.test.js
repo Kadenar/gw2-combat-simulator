@@ -104,10 +104,7 @@ test('Frigid Flurry declares independent projectile attempts only on surviving p
               effects: skill.effects.map((effect) =>
                 effect.type !== 'strike' || mode !== 'removed'
                   ? effect
-                  : {
-                      ...effect,
-                      ticks: effect.ticks.map((tick) => ({ ...tick, comboFinishers: [] }))
-                    }
+                  : { ...effect, ticks: effect.ticks.map((tick) => ({ ...tick, comboFinishers: [] })) }
               )
             }
           ]
@@ -258,12 +255,7 @@ test('Weave Self activation is skill-owned, cancellable, and reads the element l
         { type: 'cast', skillId: ID.WEAVE_SELF, ...(mode === 'cancelled' ? { interruptAfterMs: 0 } : {}) },
         { type: 'wait', durationMs: 1000 }
       ],
-      {
-        specialization: 'Weaver',
-        selectedSkillIds: [43638],
-        startAttunement: 'Fire',
-        selectedTraitIds: []
-      },
+      { specialization: 'Weaver', selectedSkillIds: [43638], startAttunement: 'Fire', selectedTraitIds: [] },
       {
         profession: patchedProfession([
           [ID.WEAVE_SELF, { castTimeMs: 1000, ...(mode === 'removed' ? { sideEffects: [] } : {}) }]

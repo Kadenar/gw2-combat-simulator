@@ -268,11 +268,7 @@ const evokerSkillCommitTasks: NonNullable<RuntimeHooks<ElementalistRuntimeState,
     for (const effect of [...(combinedMight ? [combinedMight] : [might, fireBonus]), fury]) {
       if (!effect) continue;
 
-      const boon = {
-        kind: effect.boon,
-        stacks: Number(effect.stacks),
-        duration: effect.duration
-      };
+      const boon = { kind: effect.boon, stacks: Number(effect.stacks), duration: effect.duration };
       context.effects.emit(
         elementalistBuffRequest(
           {
@@ -367,12 +363,7 @@ function grantWeaponSkillCharges(
 
   if (gain <= 0) return;
 
-  const chargeGain = {
-    activationId: cast.id,
-    source: skill.name,
-    sourceId: skill.id,
-    gain
-  };
+  const chargeGain = { activationId: cast.id, source: skill.name, sourceId: skill.id, gain };
 
   // Defer grants while a basic familiar is casting. Its charge reset would otherwise erase them.
   // reservationId check excludes the familiar itself from deferring its own grant

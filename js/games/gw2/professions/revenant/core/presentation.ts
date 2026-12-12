@@ -118,9 +118,7 @@ export const revenantCoreUi: RevenantUiSlice = Object.freeze({
   skillDamageState(_context: SkillDamagePreviewPreparation, input: PreviewSkill): SkillDamageState | null {
     // Direct evaluation supplies damage state without prerequisite actions.
     const skill = input as import('#gw2/professions/revenant/types.js').RevenantSkill;
-    return {
-      ...(skill.legendId ? { config: { startingLegend: skill.legendId } } : {})
-    };
+    return { ...(skill.legendId ? { config: { startingLegend: skill.legendId } } : {}) };
   },
 
   /** Declare this module's conditional inputs without adding simulation settings. */

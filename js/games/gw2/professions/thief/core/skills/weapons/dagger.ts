@@ -50,20 +50,8 @@ export const THIEF_WEAPONS_DAGGER_SKILL_MECHANICS: Readonly<Record<number, Skill
     // Wild Strike commits its strike and bleeding on the ~160 ms impact before the chain animation ends.
     interruptCommitMs: 160,
     effects: impactEffects({ atMs: 160, timingAnchor: 'castStart', timingScale: 'cast' }, [
-      {
-        type: 'strike',
-        coefficient: 0.8,
-        hits: 1,
-        name: 'Wild Strike',
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.BLEEDING,
-        stacks: 2,
-        duration: 3,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'strike', coefficient: 0.8, hits: 1, name: 'Wild Strike', actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.BLEEDING, stacks: 2, duration: 3, actorType: ACTOR.PLAYER }
     ]),
     // Endurance is a commitment reward, independent of target contact.
     sideEffects: [
@@ -85,20 +73,8 @@ export const THIEF_WEAPONS_DAGGER_SKILL_MECHANICS: Readonly<Record<number, Skill
     retainsCastLockoutAfterInterrupt: true,
     interruptLockoutReleaseMs: 400,
     effects: impactEffects({ atMs: 280, timingAnchor: 'castStart', timingScale: 'cast' }, [
-      {
-        type: 'strike',
-        coefficient: 1.2,
-        hits: 1,
-        name: 'Lotus Strike',
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.POISONED,
-        stacks: 2,
-        duration: 5,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'strike', coefficient: 1.2, hits: 1, name: 'Lotus Strike', actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.POISONED, stacks: 2, duration: 5, actorType: ACTOR.PLAYER }
     ])
   },
   [ID.BACKSTAB]: {
@@ -251,12 +227,7 @@ export const THIEF_WEAPONS_DAGGER_SKILL_MECHANICS: Readonly<Record<number, Skill
         timingScale: 'fixed',
         actorType: ACTOR.PLAYER,
         persistsAfterInterrupt: true,
-        comboFinishers: [
-          {
-            ownerId: 'thief',
-            finisherType: COMBO_FINISHER.PROJECTILE
-          }
-        ]
+        comboFinishers: [{ ownerId: 'thief', finisherType: COMBO_FINISHER.PROJECTILE }]
       }
     ]
   },
@@ -309,27 +280,10 @@ export const THIEF_WEAPONS_DAGGER_SKILL_MECHANICS: Readonly<Record<number, Skill
         hits: 1,
         name: 'Dancing Dagger',
         actorType: ACTOR.PLAYER,
-        comboFinishers: [
-          {
-            ownerId: 'thief',
-            finisherType: COMBO_FINISHER.PROJECTILE
-          }
-        ]
+        comboFinishers: [{ ownerId: 'thief', finisherType: COMBO_FINISHER.PROJECTILE }]
       },
-      {
-        type: 'condition',
-        condition: CONDITION.CRIPPLED,
-        stacks: 1,
-        duration: 3,
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.TORMENT,
-        stacks: 1,
-        duration: 6,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'condition', condition: CONDITION.CRIPPLED, stacks: 1, duration: 3, actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.TORMENT, stacks: 1, duration: 6, actorType: ACTOR.PLAYER }
     ])
   },
   [ID.CLOAK_AND_DAGGER]: {

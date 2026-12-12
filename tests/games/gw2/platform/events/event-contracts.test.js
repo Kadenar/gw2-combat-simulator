@@ -26,14 +26,7 @@ test('typed event boundary rejects values outside the declared contract', () => 
     'environment'
   );
   assert.throws(
-    () =>
-      assertSimulationEvent({
-        type: 'damage',
-        actorType: 'player',
-        at: 0,
-        source: 'fixture',
-        sourceId: 1
-      }),
+    () => assertSimulationEvent({ type: 'damage', actorType: 'player', at: 0, source: 'fixture', sourceId: 1 }),
     /coefficient or flat strike value/
   );
   assert.throws(

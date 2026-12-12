@@ -63,9 +63,7 @@ test('Motivation policies initialize empty, cap fractional rewards, and isolate 
       label: 'Motivation cap',
       professions: {
         warrior: {
-          balanceProfiles: {
-            [TRAIT.RALLY_THE_VALIANT]: { fields: { maximumStacks, pulseInterval: 0 } }
-          },
+          balanceProfiles: { [TRAIT.RALLY_THE_VALIANT]: { fields: { maximumStacks, pulseInterval: 0 } } },
           skills: { [ID.CHANT_OF_ACTION]: { fields: { resourceGain: 6.5 } } }
         }
       }
@@ -101,13 +99,7 @@ test('a final partial pulse stops before a same-time refill and command echo', (
   const source = withPatchPreview(warriorProfession, {
     id: 'partial-refrain',
     label: 'Partial refrain',
-    professions: {
-      warrior: {
-        skills: {
-          [ID.CHANT_OF_RECUPERATION]: { fields: { resourceGain: 1.5 } }
-        }
-      }
-    }
+    professions: { warrior: { skills: { [ID.CHANT_OF_RECUPERATION]: { fields: { resourceGain: 1.5 } } } } }
   });
   const config = {
     specialization: 'Paragon',
@@ -301,11 +293,7 @@ test('Rally grants at burst acceptance, while canceled bursts and chants retain 
 });
 
 test('burst-consumed echoes cancel their old wake and restart the remaining repeat from consumption', () => {
-  const config = {
-    initialResource: 10,
-    selectedSkillIds: [76755],
-    selectedTraitIds: [TRAIT.REVERBERATION]
-  };
+  const config = { initialResource: 10, selectedSkillIds: [76755], selectedTraitIds: [TRAIT.REVERBERATION] };
   const prefix = ['"We Shall Return!"', 'Chant of Action'];
   const consumed = run(prefix, config);
   assert.deepEqual(consumed.warnings, []);
@@ -388,19 +376,13 @@ test('removed opening packets and disabled cadences retain chant state without q
           [ID.CHANT_OF_ACTION]: { sideEffects: { chant: { removeEffects: [{ type: 'boon', all: true }] } } },
           [ID.WE_SHALL_RETURN]: { fields: { pulseInterval: { from: 3, to: 0 } } }
         },
-        balanceProfiles: {
-          [TRAIT.RALLY_THE_VALIANT]: { fields: { pulseInterval: { from: 3, to: 0 } } }
-        }
+        balanceProfiles: { [TRAIT.RALLY_THE_VALIANT]: { fields: { pulseInterval: { from: 3, to: 0 } } } }
       }
     }
   });
   const result = run(
     ['Chant of Action', '"We Shall Return!"', wait(10000)],
-    {
-      initialResource: 10,
-      patchId: 'silent-paragon',
-      selectedSkillIds: [76755]
-    },
+    { initialResource: 10, patchId: 'silent-paragon', selectedSkillIds: [76755] },
     patched
   );
   assert.equal(state(result).motivation.value, 4);
@@ -427,9 +409,7 @@ test('Action refrain reads patched Might and Enduring Refrain values', () => {
             }
           }
         },
-        balanceProfiles: {
-          [TRAIT.ENDURING_REFRAIN]: { fields: { stackMultiplier: 3 } }
-        }
+        balanceProfiles: { [TRAIT.ENDURING_REFRAIN]: { fields: { stackMultiplier: 3 } } }
       }
     }
   });

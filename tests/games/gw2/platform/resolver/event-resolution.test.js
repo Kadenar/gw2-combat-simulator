@@ -76,10 +76,7 @@ test('shared buff handling records allied recipient scope before reactions run',
     output: 'detailed',
     resolvedPackets: history.writer,
     resolved: history.events,
-    config: {
-      allies: { count: 4, strikesPerSecond: 1 },
-      sharePlayerBoonsWithSummons: true
-    },
+    config: { allies: { count: 4, strikesPerSecond: 1 }, sharePlayerBoonsWithSummons: true },
     liveEffects: createTestLiveEffects([], {
       allies: { count: 4, strikesPerSecond: 1 },
       sharePlayerBoonsWithSummons: true
@@ -88,10 +85,7 @@ test('shared buff handling records allied recipient scope before reactions run',
   const handlers = createGw2ResolverEventHandlers({
     liveEffects: context.liveEffects,
     combo: createGw2ComboController(),
-    hitResolution: {
-      buildHitResolutionContext: () => ({}),
-      applyResolvedHit: () => {}
-    },
+    hitResolution: { buildHitResolutionContext: () => ({}), applyResolvedHit: () => {} },
     conditions: {
       activeConditionStackCount: () => 0,
       handleConditionTick: () => ({}),
@@ -127,11 +121,7 @@ test('shared buff handling records allied recipient scope before reactions run',
     kind: 'might',
     duration: 10,
     stacks: 1,
-    audience: {
-      recipients: 'party',
-      maximumRecipients: 5,
-      eligibleCompanionIds: ['clone:one', 'clone:two']
-    }
+    audience: { recipients: 'party', maximumRecipients: 5, eligibleCompanionIds: ['clone:one', 'clone:two'] }
   };
 
   handlers.buff(context, application);
@@ -182,13 +172,7 @@ test('flat and no-crit strikes skip critical queries', () => {
     config: { sigilSets: [{ names: [] }] },
     traits: new Set(),
     query: {
-      statsAt: () => ({
-        power: 1_000,
-        precision: 1_000,
-        ferocity: 0,
-        conditionDamage: 0,
-        expertise: 0
-      }),
+      statsAt: () => ({ power: 1_000, precision: 1_000, ferocity: 0, conditionDamage: 0, expertise: 0 }),
       critical: () => {
         criticalQueries += 1;
 
@@ -199,11 +183,7 @@ test('flat and no-crit strikes skip critical queries', () => {
       conditionDurationMultiplier: () => 1,
       activeWeaponSetAt: () => 1
     },
-    helpers: {
-      conditionName: (name) => name,
-      skills: [],
-      weaponStrength: () => 1_000
-    }
+    helpers: { conditionName: (name) => name, skills: [], weaponStrength: () => 1_000 }
   });
   const strikes = result.resolvedEvents.filter((event) => event.type === 'damage');
 
@@ -243,10 +223,7 @@ test('resolver profession state changes are chronological and preserve counters'
               { atMs: 5000, coefficient: 1 },
               { atMs: 6000, coefficient: 1 }
             ],
-            {
-              timingAnchor: 'castStart',
-              timingScale: 'fixed'
-            }
+            { timingAnchor: 'castStart', timingScale: 'fixed' }
           ),
           {
             type: 'custom',
@@ -265,13 +242,8 @@ test('resolver profession state changes are chronological and preserve counters'
     name: 'Chronology Fixture',
     catalog,
     resources: {
-      createState: (config) => ({
-        active: Boolean(config.initialActive),
-        hitCount: 0
-      }),
-      projectPlanningState: ({ profession }) => ({
-        active: profession.active
-      })
+      createState: (config) => ({ active: Boolean(config.initialActive), hitCount: 0 }),
+      projectPlanningState: ({ profession }) => ({ active: profession.active })
     },
     modifiers: {
       // Resolve the state-dependent multiplier at impact so queued changes affect later hits.
@@ -298,10 +270,7 @@ test('resolver profession state changes are chronological and preserve counters'
       }
     }
   });
-  const result = simulateGw2({
-    profession,
-    rotation: ['Chronology Fixture', { type: 'wait', durationMs: 6000 }]
-  });
+  const result = simulateGw2({ profession, rotation: ['Chronology Fixture', { type: 'wait', durationMs: 6000 }] });
   const hits = result.resolvedEvents.filter((event) => event.type === 'damage');
 
   assert.equal(Math.round(hits[1].damage / hits[0].damage), 2);
@@ -427,12 +396,7 @@ test('test profession runs end to end without importing Mesmer', () => {
     ],
     config: {
       selectedTraitIds: ['fixture.power'],
-      attributeInputs: baseAttributeInputs({
-        power: 1000,
-        precision: 1000,
-        ferocity: 0,
-        conditionDamage: 0
-      }),
+      attributeInputs: baseAttributeInputs({ power: 1000, precision: 1000, ferocity: 0, conditionDamage: 0 }),
       target: { armor: 2597 },
       weaponStrength: 1000
     }
@@ -441,12 +405,7 @@ test('test profession runs end to end without importing Mesmer', () => {
     profession: testProfession,
     rotation: [{ type: 'cast', skillId: 900001 }],
     config: {
-      attributeInputs: baseAttributeInputs({
-        power: 1000,
-        precision: 1000,
-        ferocity: 0,
-        conditionDamage: 0
-      }),
+      attributeInputs: baseAttributeInputs({ power: 1000, precision: 1000, ferocity: 0, conditionDamage: 0 }),
       target: { armor: 2597 },
       weaponStrength: 1000
     }
@@ -500,23 +459,13 @@ test('resolver modifiers receive stable trait, event, and runtime context', () =
       ]
     }
   });
-  const base = simulateGw2({
-    profession,
-    rotation: ['Context Strike']
-  });
+  const base = simulateGw2({ profession, rotation: ['Context Strike'] });
   const modified = simulateGw2({
     profession,
     rotation: ['Context Strike'],
-    config: {
-      selectedTraitIds: ['context-fixture.damage']
-    }
+    config: { selectedTraitIds: ['context-fixture.damage'] }
   });
 
   assertFlooredDamageMultiplier(modified.strikeDamage, base.strikeDamage, 2);
-  assert.deepEqual(observed, {
-    actorType: 'player',
-    hasRuntimeProfession: true,
-    skillId: 930002,
-    trait: true
-  });
+  assert.deepEqual(observed, { actorType: 'player', hasRuntimeProfession: true, skillId: 930002, trait: true });
 });

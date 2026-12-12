@@ -16,20 +16,8 @@ export const ENGINEER_WEAPONS_MACE_SKILL_MECHANICS: Readonly<Record<number, Skil
     cooldown: 0,
     castTimeMs: 360,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1,
-        hits: 1,
-        name: 'Mace Strike',
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.CONFUSION,
-        stacks: 1,
-        duration: 5,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'strike', coefficient: 1, hits: 1, name: 'Mace Strike', actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.CONFUSION, stacks: 1, duration: 5, actorType: ACTOR.PLAYER }
     ]
   },
   [ID.MACE_SMASH]: {
@@ -43,20 +31,8 @@ export const ENGINEER_WEAPONS_MACE_SKILL_MECHANICS: Readonly<Record<number, Skil
     cooldown: 0,
     castTimeMs: 360,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1.2,
-        hits: 1,
-        name: 'Mace Smash',
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.CONFUSION,
-        stacks: 2,
-        duration: 5,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'strike', coefficient: 1.2, hits: 1, name: 'Mace Smash', actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.CONFUSION, stacks: 2, duration: 5, actorType: ACTOR.PLAYER }
     ]
   },
   [ID.MACE_BLAST]: {
@@ -70,12 +46,7 @@ export const ENGINEER_WEAPONS_MACE_SKILL_MECHANICS: Readonly<Record<number, Skil
     cooldown: 0,
     castTimeMs: 520,
     // Mace Blast is both an Explosion for Engineer traits and a leap combo finisher.
-    comboFinishers: [
-      {
-        ownerId: 'engineer',
-        finisherType: COMBO_FINISHER.LEAP
-      }
-    ],
+    comboFinishers: [{ ownerId: 'engineer', finisherType: COMBO_FINISHER.LEAP }],
     effects: [
       {
         type: 'strike',
@@ -85,13 +56,7 @@ export const ENGINEER_WEAPONS_MACE_SKILL_MECHANICS: Readonly<Record<number, Skil
         actorType: ACTOR.PLAYER,
         damageKind: 'explosion'
       },
-      {
-        type: 'condition',
-        condition: CONDITION.CONFUSION,
-        stacks: 3,
-        duration: 5,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'condition', condition: CONDITION.CONFUSION, stacks: 3, duration: 5, actorType: ACTOR.PLAYER }
     ]
   },
   [ID.ENERGIZING_SLAM]: {
@@ -103,27 +68,9 @@ export const ENGINEER_WEAPONS_MACE_SKILL_MECHANICS: Readonly<Record<number, Skil
     cooldown: 6,
     castTimeMs: 520,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1.85,
-        hits: 1,
-        name: 'Energizing Slam',
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.VULNERABILITY,
-        stacks: 3,
-        duration: 5,
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.CONFUSION,
-        stacks: 3,
-        duration: 5,
-        actorType: ACTOR.PLAYER
-      },
+      { type: 'strike', coefficient: 1.85, hits: 1, name: 'Energizing Slam', actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 3, duration: 5, actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.CONFUSION, stacks: 3, duration: 5, actorType: ACTOR.PLAYER },
       {
         type: 'boon',
         audience: { recipients: RECIPIENT.PARTY, maximumRecipients: 5 },
@@ -156,27 +103,12 @@ export const ENGINEER_WEAPONS_MACE_SKILL_MECHANICS: Readonly<Record<number, Skil
         name: 'Rocket Fist Prototype',
         actorType: ACTOR.PLAYER,
         // The fist explodes on impact while the traveling fist is a physical projectile finisher.
-        comboFinishers: [
-          {
-            ownerId: 'engineer',
-            finisherType: COMBO_FINISHER.PROJECTILE
-          }
-        ],
+        comboFinishers: [{ ownerId: 'engineer', finisherType: COMBO_FINISHER.PROJECTILE }],
         damageKind: 'explosion',
         projectile: true
       },
-      {
-        type: 'condition',
-        condition: CONDITION.BURNING,
-        stacks: 1,
-        duration: 5,
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'control',
-        actorType: ACTOR.PLAYER,
-        controlKind: CONTROL.STUN
-      }
+      { type: 'condition', condition: CONDITION.BURNING, stacks: 1, duration: 5, actorType: ACTOR.PLAYER },
+      { type: 'control', actorType: ACTOR.PLAYER, controlKind: CONTROL.STUN }
     ]
   }
 };

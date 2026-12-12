@@ -68,9 +68,5 @@ export function createPeriodicTask<TContext extends PeriodicTaskContext>(definit
     if (state.generation === data) restart(context, definition.nextAt(context));
   }
 
-  return {
-    restart,
-    stop: (context: TContext) => restart(context, Infinity),
-    deliver
-  };
+  return { restart, stop: (context: TContext) => restart(context, Infinity), deliver };
 }

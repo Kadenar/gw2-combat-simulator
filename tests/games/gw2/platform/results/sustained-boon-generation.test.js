@@ -162,12 +162,7 @@ test('simultaneous source activations sum their yields and retain incomplete sib
   assert.equal(result.intervals, 2);
   assert.deepEqual(result.sources[0].reasons, []);
   const unfinished = events.map((event, index) =>
-    index === 1
-      ? {
-          ...event,
-          boonGeneration: { ...event.boonGeneration, expectedApplications: 2 }
-        }
-      : event
+    index === 1 ? { ...event, boonGeneration: { ...event.boonGeneration, expectedApplications: 2 } } : event
   );
   const partial = ally(estimate(unfinished, 45));
   assert.equal(partial.percent, null);
@@ -304,13 +299,7 @@ test('transformed boon batches remain incomplete when a transform omits an appli
             effects: [{ type: 'strike', coefficient: 1, applications: 2, intervalMs: 1000 }],
             transform: (event) =>
               event.at === at
-                ? {
-                    ...event,
-                    type: 'buff',
-                    kind: 'quickness',
-                    duration: 5,
-                    audience: { recipients: 'party' }
-                  }
+                ? { ...event, type: 'buff', kind: 'quickness', duration: 5, audience: { recipients: 'party' } }
                 : null
           });
       }

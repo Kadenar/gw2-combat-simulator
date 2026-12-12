@@ -104,9 +104,7 @@ const riversFlow = defineTrait({
 /** Owns this trait's tuning and selected contributions. */
 const dragonscaleDefense = defineTrait({
   id: TRAIT.DRAGONSCALE_DEFENSE,
-  balance: {
-    effects: [{ name: BOON.STABILITY, type: 'boon', boon: BOON.STABILITY, stacks: 1, duration: 3 }]
-  },
+  balance: { effects: [{ name: BOON.STABILITY, type: 'boon', boon: BOON.STABILITY, stacks: 1, duration: 3 }] },
   triggers: [
     {
       order: 0,
@@ -156,9 +154,7 @@ export const fierceAsFire = defineTrait({
 /** Owns this trait's tuning and selected contributions. */
 const lushForest = defineTrait({
   id: TRAIT.LUSH_FOREST,
-  balance: {
-    rechargeReduction: 0.75
-  },
+  balance: { rechargeReduction: 0.75 },
   triggers: [
     onTriggerPoint(ammunitionCommitted, {
       run: (runtime, input: TriggerPointInput<typeof ammunitionCommitted>) =>
@@ -204,11 +200,7 @@ const daringDragon = defineTrait({
 /** Owns this trait's tuning and selected contributions. */
 const gunsAndGlory = defineTrait({
   id: TRAIT.GUNS_AND_GLORY,
-  balance: {
-    attributeBonuses: { ferocity: 250 },
-    maximumStacks: 12,
-    resourceGain: 3
-  },
+  balance: { attributeBonuses: { ferocity: 250 }, maximumStacks: 12, resourceGain: 3 },
   // Only live self applications enable Guns and Glory.
   attributes(context) {
     return {
@@ -374,14 +366,7 @@ function gunsaberEntryReward(runtime: WarriorRuntime, cast: RuntimeCast<WarriorS
   grantPositiveFlow(runtime, 'gunsaber', stacks, duration);
   runtime.effects.emit({
     kind: 'packet',
-    event: {
-      ...event,
-      type: 'buff',
-      name: 'Positive Flow',
-      kind: 'positive-flow',
-      stacks,
-      duration
-    }
+    event: { ...event, type: 'buff', name: 'Positive Flow', kind: 'positive-flow', stacks, duration }
   });
 }
 

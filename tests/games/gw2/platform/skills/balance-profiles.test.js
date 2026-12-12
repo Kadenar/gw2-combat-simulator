@@ -23,9 +23,7 @@ test('balance-profile lookup retains owner identity and treats an absent ID expl
 test('balance-profile numeric lookup returns patched values and rejects invalid fields', () => {
   const profile = { id: 101, name: 'Patchable', threshold: 3, effects: [] };
   const catalog = createCanonicalCatalog({ balanceProfiles: [profile] });
-  const patched = applyBalanceProfilePatch(catalog, {
-    balanceProfiles: { 101: { fields: { threshold: 7 } } }
-  });
+  const patched = applyBalanceProfilePatch(catalog, { balanceProfiles: { 101: { fields: { threshold: 7 } } } });
   const resolved = requireBalanceProfile(patched, 101);
 
   assert.equal(balanceProfileNumber(resolved, 'threshold'), 7);

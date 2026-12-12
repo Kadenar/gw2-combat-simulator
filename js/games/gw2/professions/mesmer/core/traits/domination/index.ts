@@ -238,18 +238,9 @@ function triggerRendingShatter(
       },
       'Player',
       `${resolution.skill.name} - Rending Shatter`,
-      {
-        source: 'Trait',
-        sourceId: TRAIT.RENDING_SHATTER,
-        skillId: resolution.skill.id,
-        actorType: ACTOR.PLAYER
-      }
+      { source: 'Trait', sourceId: TRAIT.RENDING_SHATTER, skillId: resolution.skill.id, actorType: ACTOR.PLAYER }
     ).forEach((packet) => {
-      context.effects.emit({
-        ...resolution.delivery,
-        kind: 'packet',
-        event: packet
-      });
+      context.effects.emit({ ...resolution.delivery, kind: 'packet', event: packet });
     });
   }
 }

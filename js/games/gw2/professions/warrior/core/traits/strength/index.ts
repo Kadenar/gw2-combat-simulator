@@ -211,19 +211,14 @@ export const aggressiveOnslaught = defineTrait({
 /** Owns this trait's tuning and selected contributions. */
 export const buildingMomentum = defineTrait({
   id: TRAIT.BUILDING_MOMENTUM,
-  balance: {
-    resourceGain: 15
-  },
+  balance: { resourceGain: 15 },
   triggers: [onTriggerPoint(burstFirstHit, { run: (runtime) => buildingMomentumBurst(runtime) })]
 });
 
 /** Owns this trait's tuning and selected contributions. */
 export const pinnacleOfStrength = defineTrait({
   id: TRAIT.PINNACLE_OF_STRENGTH,
-  balance: {
-    criticalChance: 0.05,
-    attributePerStack: 10
-  },
+  balance: { criticalChance: 0.05, attributePerStack: 10 },
   // Might adds temporary Power without entering ordinary conversions or Blood Reaction.
   attributes(context) {
     const might =
@@ -309,9 +304,7 @@ export const forcefulGreatsword = defineTrait({
 /** Owns this trait's tuning and selected contributions. */
 export const greatFortitude = defineTrait({
   id: TRAIT.GREAT_FORTITUDE,
-  balance: {
-    attributeConversion: 0.1
-  },
+  balance: { attributeConversion: 0.1 },
   attributes(context) {
     // Round eligible Power conversions; temporary Berserk Power never enters this pool.
     return {

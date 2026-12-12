@@ -24,20 +24,8 @@ export const THIEF_WEAPONS_AXE_SKILL_MECHANICS: Readonly<Record<number, SkillDef
     effects: impactEffects(
       { atMs: 400, timingAnchor: 'castStart', timingScale: 'fixed', persistsAfterInterrupt: true },
       [
-        {
-          type: 'strike',
-          coefficient: 0.8,
-          hits: 1,
-          name: 'Spinning Axe',
-          actorType: ACTOR.PLAYER
-        },
-        {
-          type: 'condition',
-          condition: CONDITION.BLEEDING,
-          stacks: 1,
-          duration: 3,
-          actorType: ACTOR.PLAYER
-        }
+        { type: 'strike', coefficient: 0.8, hits: 1, name: 'Spinning Axe', actorType: ACTOR.PLAYER },
+        { type: 'condition', condition: CONDITION.BLEEDING, stacks: 1, duration: 3, actorType: ACTOR.PLAYER }
       ]
     ),
     // Throw ownership is independent of whether its outgoing strike can hit a target.
@@ -59,20 +47,8 @@ export const THIEF_WEAPONS_AXE_SKILL_MECHANICS: Readonly<Record<number, SkillDef
     effects: impactEffects(
       { atMs: 520, timingAnchor: 'castStart', timingScale: 'fixed', persistsAfterInterrupt: true },
       [
-        {
-          type: 'strike',
-          coefficient: 0.8,
-          hits: 1,
-          name: 'Spinning Axe',
-          actorType: ACTOR.PLAYER
-        },
-        {
-          type: 'condition',
-          condition: CONDITION.BLEEDING,
-          stacks: 1,
-          duration: 3,
-          actorType: ACTOR.PLAYER
-        }
+        { type: 'strike', coefficient: 0.8, hits: 1, name: 'Spinning Axe', actorType: ACTOR.PLAYER },
+        { type: 'condition', condition: CONDITION.BLEEDING, stacks: 1, duration: 3, actorType: ACTOR.PLAYER }
       ]
     ),
     // Throw ownership is independent of whether its outgoing strike can hit a target.
@@ -122,27 +98,10 @@ export const THIEF_WEAPONS_AXE_SKILL_MECHANICS: Readonly<Record<number, SkillDef
           hits: 1,
           name: 'Cunning Salvo',
           actorType: ACTOR.PLAYER,
-          comboFinishers: [
-            {
-              ownerId: 'thief',
-              finisherType: COMBO_FINISHER.BLAST
-            }
-          ]
+          comboFinishers: [{ ownerId: 'thief', finisherType: COMBO_FINISHER.BLAST }]
         },
-        {
-          type: 'condition',
-          condition: CONDITION.BLEEDING,
-          stacks: 2,
-          duration: 8,
-          actorType: ACTOR.PLAYER
-        },
-        {
-          type: 'condition',
-          condition: CONDITION.CRIPPLED,
-          stacks: 1,
-          duration: 4,
-          actorType: ACTOR.PLAYER
-        }
+        { type: 'condition', condition: CONDITION.BLEEDING, stacks: 2, duration: 8, actorType: ACTOR.PLAYER },
+        { type: 'condition', condition: CONDITION.CRIPPLED, stacks: 1, duration: 4, actorType: ACTOR.PLAYER }
       ]
     ),
     // Throw ownership is independent of whether its outgoing strike can hit a target.
@@ -170,13 +129,7 @@ export const THIEF_WEAPONS_AXE_SKILL_MECHANICS: Readonly<Record<number, SkillDef
           hits: 3,
           name: 'Venomous Volley',
           actorType: ACTOR.PLAYER,
-          comboFinishers: [
-            {
-              ownerId: 'thief',
-              finisherType: COMBO_FINISHER.PROJECTILE,
-              chance: 0.2
-            }
-          ]
+          comboFinishers: [{ ownerId: 'thief', finisherType: COMBO_FINISHER.PROJECTILE, chance: 0.2 }]
         },
         { type: 'condition', condition: CONDITION.POISONED, stacks: 3, duration: 2, actorType: ACTOR.PLAYER }
       ]

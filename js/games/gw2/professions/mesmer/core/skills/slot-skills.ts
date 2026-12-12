@@ -41,20 +41,9 @@ export const MESMER_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, SkillDe
     armedAtStart: true,
     castTimeMs: 0,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1.33,
-        hits: 1,
-        name: 'Damage',
-        actorType: ACTOR.PLAYER
-      },
+      { type: 'strike', coefficient: 1.33, hits: 1, name: 'Damage', actorType: ACTOR.PLAYER },
       // Apply the live debuff with the instant strike so reconstructed Mantra casts update target state.
-      {
-        type: 'condition',
-        condition: CONDITION.VULNERABILITY,
-        duration: 8,
-        stacks: 5
-      }
+      { type: 'condition', condition: CONDITION.VULNERABILITY, duration: 8, stacks: 5 }
     ],
     sideEffects: [{ on: 'castCommit', do: { type: 'mesmer.exhaust-mantra' } }]
   },
@@ -84,10 +73,7 @@ export const MESMER_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, SkillDe
     slot: 'Utility',
 
     cooldown: 25,
-    resource: {
-      mode: 'add',
-      count: 2
-    },
+    resource: { mode: 'add', count: 2 },
     castTimeMs: 0,
     effects: []
   },
@@ -183,12 +169,7 @@ export const MESMER_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, SkillDe
     pulseInterval: 10,
     resourceGain: 1,
     // Restart the passive clone interval only after the active cast completes.
-    tasks: [
-      {
-        type: 'mesmer.core.restart-signet-illusions-passive',
-        timingAnchor: 'castEnd'
-      }
-    ],
+    tasks: [{ type: 'mesmer.core.restart-signet-illusions-passive', timingAnchor: 'castEnd' }],
     castTimeMs: 1120,
     effects: [],
     // Committed activation refreshes the selected catalog's eligible shatters and instruments.
@@ -202,15 +183,9 @@ export const MESMER_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, SkillDe
 
     cooldown: 20,
     // Post-patch conversion follows the eight-hit attack, so clone availability no longer uses the old twelve-hit cycle.
-    phantasmTiming: {
-      damageAtMs: 3640,
-      spawnAtMs: 5680
-    },
+    phantasmTiming: { damageAtMs: 3640, spawnAtMs: 5680 },
     phantasm: true,
-    resource: {
-      mode: 'phantasm',
-      count: 1
-    },
+    resource: { mode: 'phantasm', count: 1 },
     castTimeMs: 760,
     // The summon appears before the cast ends, so later cancellation must preserve its attacks and blade conversion.
     interruptCommitMs: 720,
@@ -270,21 +245,8 @@ export const MESMER_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, SkillDe
         applications: 6,
         intervalMs: 1000
       },
-      {
-        type: 'buff',
-        kind: STATUS.SUPERSPEED,
-        duration: 1.5,
-        applications: 6,
-        intervalMs: 1000
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.SLOW,
-        stacks: 1,
-        duration: 1,
-        applications: 6,
-        intervalMs: 1000
-      }
+      { type: 'buff', kind: STATUS.SUPERSPEED, duration: 1.5, applications: 6, intervalMs: 1000 },
+      { type: 'condition', condition: CONDITION.SLOW, stacks: 1, duration: 1, applications: 6, intervalMs: 1000 }
     ])
   },
   [ID.PHANTASMAL_DEFENDER]: {
@@ -295,32 +257,15 @@ export const MESMER_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, SkillDe
 
     cooldown: 40,
     // The summon owns its attack and conversion timeline independently of the player cast.
-    phantasmTiming: {
-      damageAtMs: 3800,
-      spawnAtMs: 4510
-    },
+    phantasmTiming: { damageAtMs: 3800, spawnAtMs: 4510 },
     phantasm: true,
-    resource: {
-      mode: 'phantasm',
-      count: 1
-    },
+    resource: { mode: 'phantasm', count: 1 },
     castTimeMs: 760,
     effects: [
       // Apply Taunt before its control trigger so disable reactions observe the target condition.
       ...impactEffects({ atMs: 0, timingAnchor: 'castEnd', timingScale: 'fixed' }, [
-        {
-          type: 'condition',
-          condition: CONDITION.TAUNT,
-          stacks: 1,
-          duration: 3,
-          actorType: ACTOR.PLAYER
-        },
-        {
-          type: 'control',
-          controlKind: CONTROL.TAUNT,
-          source: 'Player',
-          actorType: ACTOR.PLAYER
-        }
+        { type: 'condition', condition: CONDITION.TAUNT, stacks: 1, duration: 3, actorType: ACTOR.PLAYER },
+        { type: 'control', controlKind: CONTROL.TAUNT, source: 'Player', actorType: ACTOR.PLAYER }
       ]),
       {
         type: 'strike',
@@ -342,14 +287,7 @@ export const MESMER_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, SkillDe
     skillFamily: 'Signet',
     cooldown: 30,
     // The signet can relock after a reset during its aftercast.
-    tasks: [
-      {
-        type: 'mesmer.core.relock-signet-ether',
-        atMs: 280,
-        timingAnchor: 'castEnd',
-        timingScale: 'fixed'
-      }
-    ],
+    tasks: [{ type: 'mesmer.core.relock-signet-ether', atMs: 280, timingAnchor: 'castEnd', timingScale: 'fixed' }],
     castTimeMs: 920,
     // Commit the phantasm reset before the cast finishes.
     interruptCommitMs: 880,

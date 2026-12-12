@@ -10,15 +10,7 @@ test('runtime data declares only game namespaced public paths', async () => {
   const gw2 = manifest.games.find(({ id }) => id === 'gw2');
 
   assert.deepEqual(gw2.runtimeData, [
-    {
-      kind: 'builds',
-      source: 'data/gw2/builds',
-      publicPath: 'data/gw2/builds'
-    },
-    {
-      kind: 'rotations',
-      source: 'data/gw2/rotations',
-      publicPath: 'data/gw2/rotations'
-    }
+    { kind: 'builds', source: 'data/gw2/builds', publicPath: 'data/gw2/builds' },
+    { kind: 'rotations', source: 'data/gw2/rotations', publicPath: 'data/gw2/rotations' }
   ]);
 });

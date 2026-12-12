@@ -131,10 +131,7 @@ test('minion strike multipliers read Necromantic Corruption and Spirits Strength
     },
     'Ritualist',
     ['Summon Bone Fiend', { type: 'wait', durationMs: 4000 }],
-    {
-      selectedSkillIds: [10533],
-      selectedTraitIds: [TRAIT.NECROMANTIC_CORRUPTION, TRAIT.SPIRITS_STRENGTH]
-    }
+    { selectedSkillIds: [10533], selectedTraitIds: [TRAIT.NECROMANTIC_CORRUPTION, TRAIT.SPIRITS_STRENGTH] }
   );
   const attack = result.events.find((event) => event.type === 'damage' && event.independentSummonStrike);
   assert.ok(attack);

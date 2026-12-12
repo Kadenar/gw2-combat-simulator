@@ -90,15 +90,7 @@ export const VINDICATOR_PROFESSION_SKILL_MECHANICS: Readonly<Record<string, Skil
     energyCost: 0,
     resourceGain: 8,
     castTimeMs: 0,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 0.93,
-        hits: 1,
-        name: 'Call of the Alliance',
-        actorType: ACTOR.PLAYER
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 0.93, hits: 1, name: 'Call of the Alliance', actorType: ACTOR.PLAYER }]
   },
   [ID.LEGENDARY_ALLIANCE_STANCE]: {
     rotationInputExcluded: true,

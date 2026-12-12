@@ -66,13 +66,7 @@ export const RANGER_CORE_GREATSWORD_SKILL_MECHANICS: Readonly<Record<number, Ski
     autoattack: true,
     // Ordinary repeatable attack; excluded from player-input metrics.
     castTimeMs: 400,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 0.88,
-        hits: 1
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 0.88, hits: 1 }]
   },
   [ID.SLICE]: {
     name: 'Slice',
@@ -84,13 +78,7 @@ export const RANGER_CORE_GREATSWORD_SKILL_MECHANICS: Readonly<Record<number, Ski
     autoattack: true,
     // Ordinary repeatable attack; excluded from player-input metrics.
     castTimeMs: 600,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 1.1,
-        hits: 1
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 1.1, hits: 1 }]
   },
   [ID.ENDURING_SWING]: {
     name: 'Enduring Swing',
@@ -103,23 +91,10 @@ export const RANGER_CORE_GREATSWORD_SKILL_MECHANICS: Readonly<Record<number, Ski
     // Ordinary repeatable attack; excluded from player-input metrics.
     resourceGain: 15,
     castTimeMs: 800,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 1.76,
-        hits: 1
-      }
-    ],
+    effects: [{ type: 'strike', coefficient: 1.76, hits: 1 }],
     // Only a fully completed chain finisher grants the selected endurance reward.
     sideEffects: [
-      {
-        on: 'castCommit',
-        do: {
-          type: 'resourceGrant',
-          resource: 'endurance',
-          amount: { skillField: 'resourceGain' }
-        }
-      }
+      { on: 'castCommit', do: { type: 'resourceGrant', resource: 'endurance', amount: { skillField: 'resourceGain' } } }
     ]
   },
   [ID.MAUL_SOULBEAST]: {
@@ -212,11 +187,7 @@ export const RANGER_CORE_GREATSWORD_SKILL_MECHANICS: Readonly<Record<number, Ski
     castTimeMs: 333,
     // The PvE kick lands once and its knockback can trigger control reactions.
     effects: [
-      {
-        type: 'strike',
-        coefficient: 2.5,
-        hits: 1
-      },
+      { type: 'strike', coefficient: 2.5, hits: 1 },
       { type: 'control', controlKind: CONTROL.KNOCKBACK }
     ],
     // A committed follow-up consumes its window and restores the parent.
@@ -231,11 +202,7 @@ export const RANGER_CORE_GREATSWORD_SKILL_MECHANICS: Readonly<Record<number, Ski
     cooldown: 20,
     castTimeMs: 640,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 2.5,
-        hits: 1
-      },
+      { type: 'strike', coefficient: 2.5, hits: 1 },
       // Select one control packet at acceptance without rewriting effects in the Core hook.
       { type: 'control', controlKind: CONTROL.DAZE, when: (runtime) => !runtime.config.target?.defiant },
       { type: 'control', controlKind: CONTROL.STUN, when: (runtime) => Boolean(runtime.config.target?.defiant) }

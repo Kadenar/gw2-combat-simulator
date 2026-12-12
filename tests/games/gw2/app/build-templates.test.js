@@ -37,11 +37,7 @@ function createApp() {
         rotation: normalizeRotation(Array.isArray(build.rotation) ? build.rotation : [], null, { strict: true })
       })
     },
-    build: {
-      profession: 'mesmer',
-      marker: 'current',
-      rotation: [{ type: 'cast', skillId: 'Current rotation' }]
-    },
+    build: { profession: 'mesmer', marker: 'current', rotation: [{ type: 'cast', skillId: 'Current rotation' }] },
     changedCalls: [],
     changed(...args) {
       this.changedCalls.push(args);
@@ -54,11 +50,7 @@ function createApp() {
 
 // Browser tests cover profession-scoped manifest loading and picker initialization, which require a real document.
 test('template metadata classifies damage type and boon roles', () => {
-  const power = {
-    label: 'Power',
-    build: 'data/gw2/builds/mesmer/b-power-chronomancer.json',
-    section: 'Chronomancer'
-  };
+  const power = { label: 'Power', build: 'data/gw2/builds/mesmer/b-power-chronomancer.json', section: 'Chronomancer' };
   const condi = {
     label: 'Condition',
     build: 'data/gw2/builds/mesmer/b-condi-chronomancer.json',
@@ -154,11 +146,7 @@ test('template actions load paired or partial state and support undo', async (t)
   const payloads = new Map([
     [
       'data/gw2/builds/mesmer/test-build.json',
-      {
-        profession: 'mesmer',
-        marker: 'template',
-        rotation: ['Embedded rotation is ignored']
-      }
+      { profession: 'mesmer', marker: 'template', rotation: ['Embedded rotation is ignored'] }
     ],
     ['data/gw2/rotations/mesmer/test-rotation.json', { rotation: ['Template rotation'] }]
   ]);
@@ -167,10 +155,7 @@ test('template actions load paired or partial state and support undo', async (t)
     const path = String(url).split('?')[0];
     const payload = payloads.get(path);
 
-    return {
-      ok: payload !== undefined,
-      json: async () => structuredClone(payload)
-    };
+    return { ok: payload !== undefined, json: async () => structuredClone(payload) };
   });
   const preset = {
     section: 'Chronomancer',
@@ -233,10 +218,7 @@ test('template loading preserves explicit Mesmer variant IDs before the first si
 
   t.mock.method(globalThis, 'fetch', async (url) => {
     const payload = payloads.get(String(url).split('?')[0]);
-    return {
-      ok: payload !== undefined,
-      json: async () => structuredClone(payload)
-    };
+    return { ok: payload !== undefined, json: async () => structuredClone(payload) };
   });
   const app = {
     ...createApp(),
@@ -370,20 +352,13 @@ test('Engineer rotation-only template loading keeps the protocol loadout and sup
 test('a complete template without a rotation clears stale rotation state', async (t) => {
   t.mock.method(globalThis, 'fetch', async () => ({
     ok: true,
-    json: async () => ({
-      profession: 'mesmer',
-      marker: 'build-only-template'
-    })
+    json: async () => ({ profession: 'mesmer', marker: 'build-only-template' })
   }));
   const app = createApp();
 
   await loadTemplateAction(
     app,
-    {
-      section: 'Mirage',
-      label: 'Power',
-      build: 'data/gw2/builds/mesmer/build-only.json'
-    },
+    { section: 'Mirage', label: 'Power', build: 'data/gw2/builds/mesmer/build-only.json' },
     'template'
   );
 
@@ -454,10 +429,7 @@ test('a late template cannot overwrite a newer template or My Builds selection',
     t.mock.method(globalThis, 'fetch', async (url) =>
       String(url).startsWith('first')
         ? first.promise
-        : {
-            ok: true,
-            json: async () => ({ profession: 'mesmer', marker: 'second' })
-          }
+        : { ok: true, json: async () => ({ profession: 'mesmer', marker: 'second' }) }
     );
     const app = createApp();
     const oldLoad = loadTemplateAction(app, { label: 'First', build: 'first.json' }, 'template');
@@ -540,11 +512,7 @@ test('a malformed paired rotation leaves the build and library metadata untouche
   const app = createApp();
   const request = beginLibraryLoad(app, 'template');
   await assert.rejects(
-    loadLibraryTemplate(app, request, {
-      label: 'Example',
-      build: 'build.json',
-      rotation: 'rotation.json'
-    }),
+    loadLibraryTemplate(app, request, { label: 'Example', build: 'build.json', rotation: 'rotation.json' }),
     /Rotation array missing/
   );
   assert.equal(app.build.marker, 'current');

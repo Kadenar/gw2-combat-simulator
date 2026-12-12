@@ -27,13 +27,7 @@ export const ENGINEER_WEAPONS_RIFLE_SKILL_MECHANICS: Readonly<Record<number, Ski
         timingScale: 'fixed',
         name: 'Rifle Burst',
         actorType: ACTOR.PLAYER,
-        comboFinishers: [
-          {
-            ownerId: 'engineer',
-            finisherType: COMBO_FINISHER.PROJECTILE,
-            chance: 0.2
-          }
-        ],
+        comboFinishers: [{ ownerId: 'engineer', finisherType: COMBO_FINISHER.PROJECTILE, chance: 0.2 }],
         projectile: true
       },
       {
@@ -112,20 +106,8 @@ export const ENGINEER_WEAPONS_RIFLE_SKILL_MECHANICS: Readonly<Record<number, Ski
     castTimeMs: 400,
     // Share one impact timing while preserving independent payloads and declaration order.
     effects: impactEffects({ atMs: 360, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        coefficient: 2.2,
-        hits: 1,
-        name: 'Maximum Damage',
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.BLEEDING,
-        stacks: 3,
-        duration: 9,
-        actorType: ACTOR.PLAYER
-      },
+      { type: 'strike', coefficient: 2.2, hits: 1, name: 'Maximum Damage', actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.BLEEDING, stacks: 3, duration: 9, actorType: ACTOR.PLAYER },
       {
         type: 'boon',
         audience: { recipients: RECIPIENT.PARTY, maximumRecipients: 5 },
@@ -149,28 +131,9 @@ export const ENGINEER_WEAPONS_RIFLE_SKILL_MECHANICS: Readonly<Record<number, Ski
     sideEffects: [{ on: 'castCommit', do: { type: 'engineer.rocket-burst-grant', amount: 5 } }],
     // Share one impact timing while preserving independent payloads and declaration order.
     effects: impactEffects({ atMs: 520, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        coefficient: 1.25,
-        hits: 1,
-        name: 'Net Shot',
-        actorType: ACTOR.PLAYER,
-        projectile: true
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.VULNERABILITY,
-        stacks: 8,
-        duration: 8,
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.IMMOBILIZED,
-        stacks: 1,
-        duration: 4,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'strike', coefficient: 1.25, hits: 1, name: 'Net Shot', actorType: ACTOR.PLAYER, projectile: true },
+      { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 8, duration: 8, actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.IMMOBILIZED, stacks: 1, duration: 4, actorType: ACTOR.PLAYER }
     ])
   },
   [ID.OVERCHARGED_SHOT]: {
@@ -192,11 +155,7 @@ export const ENGINEER_WEAPONS_RIFLE_SKILL_MECHANICS: Readonly<Record<number, Ski
         actorType: ACTOR.PLAYER,
         projectile: true
       },
-      {
-        type: 'control',
-        actorType: ACTOR.PLAYER,
-        controlKind: CONTROL.LAUNCH
-      }
+      { type: 'control', actorType: ACTOR.PLAYER, controlKind: CONTROL.LAUNCH }
     ]
   },
   [ID.JUMP_SHOT]: {
@@ -228,20 +187,10 @@ export const ENGINEER_WEAPONS_RIFLE_SKILL_MECHANICS: Readonly<Record<number, Ski
           name: 'Landing Damage',
           actorType: ACTOR.PLAYER,
           comboFinishers: [
-            {
-              ownerId: 'engineer',
-              finisherType: COMBO_FINISHER.LEAP,
-              fieldSelectionAnchor: 'castStart'
-            }
+            { ownerId: 'engineer', finisherType: COMBO_FINISHER.LEAP, fieldSelectionAnchor: 'castStart' }
           ]
         },
-        {
-          type: 'condition',
-          condition: CONDITION.VULNERABILITY,
-          stacks: 3,
-          duration: 7,
-          actorType: ACTOR.PLAYER
-        }
+        { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 3, duration: 7, actorType: ACTOR.PLAYER }
       ])
     ]
   }

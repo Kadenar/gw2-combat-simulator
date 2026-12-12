@@ -97,13 +97,7 @@ export const NECROMANCER_WEAPONS_GREATSWORD_SKILL_MECHANICS: Readonly<Record<num
       {
         type: 'strike',
         ticks: [{ atMs: 840, coefficient: 3.6 }],
-        comboFinishers: [
-          {
-            ownerId: 'necromancer',
-            finisherType: COMBO_FINISHER.WHIRL,
-            applications: 3
-          }
-        ],
+        comboFinishers: [{ ownerId: 'necromancer', finisherType: COMBO_FINISHER.WHIRL, applications: 3 }],
         timingAnchor: 'castStart',
         timingScale: 'cast'
       }
@@ -132,13 +126,7 @@ export const NECROMANCER_WEAPONS_GREATSWORD_SKILL_MECHANICS: Readonly<Record<num
         type: 'strike',
         coefficient: 3,
         hits: 1,
-        comboFinishers: [
-          {
-            ownerId: 'necromancer',
-            finisherType: COMBO_FINISHER.WHIRL,
-            applications: 2
-          }
-        ]
+        comboFinishers: [{ ownerId: 'necromancer', finisherType: COMBO_FINISHER.WHIRL, applications: 2 }]
       },
       {
         type: 'strike',
@@ -152,12 +140,7 @@ export const NECROMANCER_WEAPONS_GREATSWORD_SKILL_MECHANICS: Readonly<Record<num
         canCrit: false,
         damageKind: 'life-steal'
       },
-      {
-        type: 'condition',
-        condition: CONDITION.VULNERABILITY,
-        duration: 10,
-        stacks: 12
-      }
+      { type: 'condition', condition: CONDITION.VULNERABILITY, duration: 10, stacks: 12 }
     ])
   },
   [ID.NIGHTFALL]: {

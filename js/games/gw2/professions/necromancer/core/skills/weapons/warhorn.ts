@@ -15,14 +15,7 @@ export const NECROMANCER_WEAPONS_WARHORN_SKILL_MECHANICS: Readonly<Record<number
     slot: 'Weapon_4',
     cooldown: 24,
     castTimeMs: 1000,
-    effects: [
-      {
-        type: 'condition',
-        condition: CONDITION.FEAR,
-        stacks: 1,
-        duration: 1
-      }
-    ]
+    effects: [{ type: 'condition', condition: CONDITION.FEAR, stacks: 1, duration: 1 }]
   },
   [ID.LOCUST_SWARM]: {
     name: 'Locust Swarm',

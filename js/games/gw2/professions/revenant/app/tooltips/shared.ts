@@ -114,10 +114,7 @@ export const upkeepReleaseTooltip: DescribeSimulationTooltip = skillTooltip<Reve
     return parent?.manualReleaseCooldown == null
       ? []
       : [
-          {
-            name: 'Parent cooldown on release',
-            detail: tooltipSeconds(tooltipNumber(parent, 'manualReleaseCooldown'))
-          }
+          { name: 'Parent cooldown on release', detail: tooltipSeconds(tooltipNumber(parent, 'manualReleaseCooldown')) }
         ];
   }
 );

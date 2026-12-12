@@ -32,10 +32,7 @@ function context(events) {
     playerAddress: PLAYER,
     catalog: engineerCatalog,
     recordedActions: [],
-    log: log({
-      agents: [{ ...log().agents[0], profession: 3, elite: 0 }],
-      events: [...mappings, ...events]
-    })
+    log: log({ agents: [{ ...log().agents[0], profession: 3, elite: 0 }], events: [...mappings, ...events] })
   });
 }
 

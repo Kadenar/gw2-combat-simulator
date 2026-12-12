@@ -203,9 +203,7 @@ test('Elemental Empowerment tracks all ten stacks in its timed pool', () => {
   const context = {
     procs: createProcRegistry(() => context),
     helpers: elementalistCatalog,
-    profession: {
-      specialization: { kind: 'Catalyst', state }
-    }
+    profession: { specialization: { kind: 'Catalyst', state } }
   };
 
   for (let index = 1; index <= 11; index += 1) {
@@ -241,12 +239,7 @@ test('Elemental Empowerment tracks all ten stacks in its timed pool', () => {
           concentration: 1000
         })
       },
-      runtime: {
-        combatStartTime: 0,
-        profession: {
-          specialization: { kind: 'Catalyst', state }
-        }
-      },
+      runtime: { combatStartTime: 0, profession: { specialization: { kind: 'Catalyst', state } } },
       time: 12
     },
     {

@@ -22,19 +22,10 @@ const catalog = createCanonicalCatalog({
     { id: 5, name: 'Independent input', castTimeMs: 40, independentCast: true, effects: [] }
   ]
 });
-const profession = defineTestProfession({
-  id: 'transition-fixture',
-  name: 'Transition Fixture',
-  catalog
-});
+const profession = defineTestProfession({ id: 'transition-fixture', name: 'Transition Fixture', catalog });
 function simulate(rotation, delay = 100, options = {}) {
   const config = { transitionDelays: { weaponSwapMs: delay } };
-  return simulateGw2({
-    rotation,
-    profession,
-    config,
-    ...options
-  });
+  return simulateGw2({ rotation, profession, config, ...options });
 }
 
 // Every execution entry accepts the same partial preferences without modifying the caller's settings.

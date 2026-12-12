@@ -173,12 +173,7 @@ export function rotationObservations(result: Gw2SimulationResult, duration: numb
         track.id,
         {
           label: track.name ?? track.kind,
-          effect: {
-            kind: track.kind,
-            name: track.name,
-            origin: track.origin,
-            recipient: track.recipient
-          },
+          effect: { kind: track.kind, name: track.name, origin: track.origin, recipient: track.recipient },
           uptime,
           averageStacks
         }

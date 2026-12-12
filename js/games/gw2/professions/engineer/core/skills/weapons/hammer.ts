@@ -18,19 +18,8 @@ export const ENGINEER_WEAPONS_HAMMER_SKILL_MECHANICS: Readonly<Record<number, Sk
     castTimeMs: 480,
     // Share one impact timing while preserving independent payloads and declaration order.
     effects: impactEffects({ atMs: 360, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        coefficient: 0.7,
-        hits: 1,
-        name: 'Positive Strike',
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'boon',
-        boon: BOON.MIGHT,
-        duration: 8,
-        stacks: 1
-      }
+      { type: 'strike', coefficient: 0.7, hits: 1, name: 'Positive Strike', actorType: ACTOR.PLAYER },
+      { type: 'boon', boon: BOON.MIGHT, duration: 8, stacks: 1 }
     ])
   },
   [ID.NEGATIVE_BASH]: {
@@ -45,20 +34,8 @@ export const ENGINEER_WEAPONS_HAMMER_SKILL_MECHANICS: Readonly<Record<number, Sk
     castTimeMs: 640,
     // Share one impact timing while preserving independent payloads and declaration order.
     effects: impactEffects({ atMs: 320, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        coefficient: 1,
-        hits: 1,
-        name: 'Negative Bash',
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.VULNERABILITY,
-        stacks: 1,
-        duration: 8,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'strike', coefficient: 1, hits: 1, name: 'Negative Bash', actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 1, duration: 8, actorType: ACTOR.PLAYER }
     ])
   },
   [ID.EQUALIZING_BLOW]: {
@@ -77,26 +54,9 @@ export const ENGINEER_WEAPONS_HAMMER_SKILL_MECHANICS: Readonly<Record<number, Sk
     interruptLockoutReleaseMs: 400,
     // Share one impact timing while preserving independent payloads and declaration order.
     effects: impactEffects({ atMs: 320, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        coefficient: 1.4,
-        hits: 1,
-        name: 'Equalizing Blow',
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.VULNERABILITY,
-        stacks: 3,
-        duration: 8,
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'boon',
-        boon: BOON.MIGHT,
-        duration: 8,
-        stacks: 3
-      }
+      { type: 'strike', coefficient: 1.4, hits: 1, name: 'Equalizing Blow', actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 3, duration: 8, actorType: ACTOR.PLAYER },
+      { type: 'boon', boon: BOON.MIGHT, duration: 8, stacks: 3 }
     ])
   },
   [ID.ELECTRO_WHIRL]: {
@@ -107,12 +67,7 @@ export const ENGINEER_WEAPONS_HAMMER_SKILL_MECHANICS: Readonly<Record<number, Sk
     slot: 'Weapon_2',
     cooldown: 6,
     castTimeMs: 680,
-    comboFinishers: [
-      {
-        ownerId: 'engineer',
-        finisherType: COMBO_FINISHER.WHIRL
-      }
-    ],
+    comboFinishers: [{ ownerId: 'engineer', finisherType: COMBO_FINISHER.WHIRL }],
     effects: [
       {
         type: 'strike',
@@ -145,11 +100,7 @@ export const ENGINEER_WEAPONS_HAMMER_SKILL_MECHANICS: Readonly<Record<number, Sk
         timingScale: 'fixed' as const,
         actorType: ACTOR.PLAYER,
         comboFinishers: [
-          {
-            ownerId: 'engineer',
-            finisherType: COMBO_FINISHER.LEAP,
-            attemptGroup: `rocket-charge-leap-${index + 1}`
-          }
+          { ownerId: 'engineer', finisherType: COMBO_FINISHER.LEAP, attemptGroup: `rocket-charge-leap-${index + 1}` }
         ]
       })),
       {
@@ -183,13 +134,7 @@ export const ENGINEER_WEAPONS_HAMMER_SKILL_MECHANICS: Readonly<Record<number, Sk
         name: 'Shock Shield',
         actorType: ACTOR.PLAYER
       },
-      {
-        type: 'condition',
-        condition: CONDITION.VULNERABILITY,
-        stacks: 10,
-        duration: 5,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 10, duration: 5, actorType: ACTOR.PLAYER }
     ]
   },
   [ID.THUNDERCLAP]: {

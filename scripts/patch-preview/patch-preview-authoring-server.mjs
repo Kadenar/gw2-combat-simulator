@@ -25,10 +25,7 @@ const contentTypes = {
   '.png': 'image/png',
   '.svg': 'image/svg+xml'
 };
-const handlePatchPreviewAuthoring = createPatchPreviewAuthoringApi({
-  root,
-  buildRoot
-});
+const handlePatchPreviewAuthoring = createPatchPreviewAuthoringApi({ root, buildRoot });
 
 function isWithin(directory, target) {
   return target === directory || target.startsWith(`${directory}${path.sep}`);
@@ -61,10 +58,7 @@ createServer(async (request, response) => {
     if (await handlePatchPreviewAuthoring(request, response, pathname)) return;
 
     if (request.method !== 'GET' && request.method !== 'HEAD') {
-      response.writeHead(405, {
-        'Content-Type': 'text/plain; charset=utf-8',
-        Allow: 'GET, HEAD'
-      });
+      response.writeHead(405, { 'Content-Type': 'text/plain; charset=utf-8', Allow: 'GET, HEAD' });
       response.end('Method not allowed');
 
       return;

@@ -86,12 +86,7 @@ function emitCloneAttack(runtime: MesmerRuntime, clone: MesmerClone, at: number)
   const attack = attackFor(clone);
   const step = sequenceStep(clone, attack);
   const skillName = step.name || `${clone.weapon} Clone`;
-  const cloneSkill = {
-    id: step.id,
-    name: skillName,
-    weapon: clone.weapon,
-    blade: false
-  };
+  const cloneSkill = { id: step.id, name: skillName, weapon: clone.weapon, blade: false };
   const impactAt = gw2Time(at + (step.damageAtMs || 0) / 1000);
   const attribution = mesmerCloneAttribution(clone.id);
   buildMesmerStrikes(
@@ -100,34 +95,20 @@ function emitCloneAttack(runtime: MesmerRuntime, clone: MesmerClone, at: number)
     impactAt,
     {
       ...(step.ticks?.length
-        ? {
-            ticks: step.ticks,
-            timingAnchor: 'castStart' as const,
-            timingScale: 'fixed' as const
-          }
-        : {
-            coefficient: step.coefficient,
-            hits: step.hits,
-            atMs: step.atMs
-          }),
+        ? { ticks: step.ticks, timingAnchor: 'castStart' as const, timingScale: 'fixed' as const }
+        : { coefficient: step.coefficient, hits: step.hits, atMs: step.atMs }),
       weaponStrength: attack.weaponStrength
     },
     attribution
   ).forEach((packet) => {
-    runtime.effects.emit({
-      kind: 'packet',
-      event: packet
-    });
+    runtime.effects.emit({ kind: 'packet', event: packet });
   });
   for (const condition of step.conditions || []) {
     buildMesmerConditions(runtime, skillName, impactAt, condition, attribution.source, '', {
       ...attribution,
       skillId: step.id
     }).forEach((packet) => {
-      runtime.effects.emit({
-        kind: 'packet',
-        event: packet
-      });
+      runtime.effects.emit({ kind: 'packet', event: packet });
     });
   }
 

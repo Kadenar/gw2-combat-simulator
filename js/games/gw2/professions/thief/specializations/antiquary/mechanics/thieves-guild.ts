@@ -7,10 +7,5 @@ export const ANTIQUARY_THIEVES_GUILD_ACTOR: ThiefSummonDefinition = Object.freez
   variant: 'Skritt',
   weapon: 'Sword',
   weaponStrengthProfileId: 'weapon.sword',
-  attacks: [
-    {
-      skillId: 'thief.guild.antiquary.basic',
-      initialDelay: 1
-    }
-  ]
+  attacks: [{ skillId: 'thief.guild.antiquary.basic', initialDelay: 1 }]
 });

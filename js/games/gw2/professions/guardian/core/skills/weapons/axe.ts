@@ -16,14 +16,8 @@ export const GUARDIAN_WEAPONS_AXE_SKILL_MECHANICS: Readonly<Record<number, Skill
     castTimeMs: 640,
     // Share timing defaults while preserving each packet, effect order, and local schedule.
     effects: impactEffects({ timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        ticks: [360, 600].map((atMs) => ({ atMs, coefficient: 0.36 }))
-      },
-      {
-        type: 'condition',
-        ticks: [{ atMs: 600, condition: CONDITION.BLEEDING, stacks: 2, duration: 2.5 }]
-      }
+      { type: 'strike', ticks: [360, 600].map((atMs) => ({ atMs, coefficient: 0.36 })) },
+      { type: 'condition', ticks: [{ atMs: 600, condition: CONDITION.BLEEDING, stacks: 2, duration: 2.5 }] }
     ])
   },
   [ID.BLEEDING_EDGE]: {
@@ -39,14 +33,8 @@ export const GUARDIAN_WEAPONS_AXE_SKILL_MECHANICS: Readonly<Record<number, Skill
     interruptCommitMs: 640,
     // Share timing defaults while preserving each packet, effect order, and local schedule.
     effects: impactEffects({ timingAnchor: 'castStart', timingScale: 'fixed', persistsAfterInterrupt: true }, [
-      {
-        type: 'strike',
-        ticks: [480, 640].map((atMs) => ({ atMs, coefficient: 0.36 }))
-      },
-      {
-        type: 'condition',
-        ticks: [{ atMs: 640, condition: CONDITION.BLEEDING, stacks: 2, duration: 2.5 }]
-      }
+      { type: 'strike', ticks: [480, 640].map((atMs) => ({ atMs, coefficient: 0.36 })) },
+      { type: 'condition', ticks: [{ atMs: 640, condition: CONDITION.BLEEDING, stacks: 2, duration: 2.5 }] }
     ])
   },
   [ID.SEARING_SLASH]: {
@@ -61,14 +49,8 @@ export const GUARDIAN_WEAPONS_AXE_SKILL_MECHANICS: Readonly<Record<number, Skill
     castTimeMs: 640,
     // Share timing defaults while preserving each packet, effect order, and local schedule.
     effects: impactEffects({ timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        ticks: [480, 640].map((atMs) => ({ atMs, coefficient: 1.2 }))
-      },
-      {
-        type: 'condition',
-        ticks: [{ atMs: 640, condition: CONDITION.BURNING, stacks: 2, duration: 2.5 }]
-      }
+      { type: 'strike', ticks: [480, 640].map((atMs) => ({ atMs, coefficient: 1.2 })) },
+      { type: 'condition', ticks: [{ atMs: 640, condition: CONDITION.BURNING, stacks: 2, duration: 2.5 }] }
     ])
   },
   [ID.SYMBOL_OF_VENGEANCE]: {
@@ -108,12 +90,7 @@ export const GUARDIAN_WEAPONS_AXE_SKILL_MECHANICS: Readonly<Record<number, Skill
           intervalMs: 1000
         }
       ]),
-      {
-        type: 'boon',
-        audience: { recipients: RECIPIENT.PARTY, maximumRecipients: 5 },
-        boon: BOON.FURY,
-        duration: 1.5
-      },
+      { type: 'boon', audience: { recipients: RECIPIENT.PARTY, maximumRecipients: 5 }, boon: BOON.FURY, duration: 1.5 },
       // Later symbol pulses repeat Fury at their fixed offsets after the initial application.
       {
         type: 'boon',
@@ -127,10 +104,7 @@ export const GUARDIAN_WEAPONS_AXE_SKILL_MECHANICS: Readonly<Record<number, Skill
         timingScale: 'fixed',
         persistsAfterInterrupt: true
       },
-      {
-        type: 'control',
-        controlKind: CONTROL.DAZE
-      }
+      { type: 'control', controlKind: CONTROL.DAZE }
     ]
   },
   [ID.BLAZING_EDGE]: {
@@ -144,21 +118,10 @@ export const GUARDIAN_WEAPONS_AXE_SKILL_MECHANICS: Readonly<Record<number, Skill
     // Share the strike and Burning impact while the pull retains cast-completion timing.
     effects: [
       ...impactEffects({ atMs: 480, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-        {
-          type: 'strike',
-          coefficient: 0.8
-        },
-        {
-          type: 'condition',
-          condition: CONDITION.BURNING,
-          stacks: 1,
-          duration: 5
-        }
+        { type: 'strike', coefficient: 0.8 },
+        { type: 'condition', condition: CONDITION.BURNING, stacks: 1, duration: 5 }
       ]),
-      {
-        type: 'control',
-        controlKind: CONTROL.PULL
-      }
+      { type: 'control', controlKind: CONTROL.PULL }
     ]
   }
 };

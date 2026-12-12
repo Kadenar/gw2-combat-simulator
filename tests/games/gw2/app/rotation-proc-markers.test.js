@@ -25,23 +25,11 @@ test('proc display groups only consecutive occurrences of the same proc', () => 
   ]);
 
   assert.deepEqual(
-    groups.map((group) => ({
-      key: group.key,
-      starts: group.steps.map((step) => step.start)
-    })),
+    groups.map((group) => ({ key: group.key, starts: group.steps.map((step) => step.start) })),
     [
-      {
-        key: 'relic_proc:Relic of Fireworks',
-        starts: [480, 1280]
-      },
-      {
-        key: 'trait_proc:Sharper Images',
-        starts: [1400]
-      },
-      {
-        key: 'relic_proc:Relic of Fireworks',
-        starts: [2200]
-      }
+      { key: 'relic_proc:Relic of Fireworks', starts: [480, 1280] },
+      { key: 'trait_proc:Sharper Images', starts: [1400] },
+      { key: 'relic_proc:Relic of Fireworks', starts: [2200] }
     ]
   );
 });
@@ -78,14 +66,7 @@ test('proc timeline markers follow their simulated activation times', () => {
         icon: 'air.png',
         start: 400
       },
-      {
-        type: 'trait_proc',
-        skill: 'Trait Proc',
-        sourceSkill: 'Follow-up',
-        detail: '',
-        icon: 'trait.png',
-        start: 800
-      },
+      { type: 'trait_proc', skill: 'Trait Proc', sourceSkill: 'Follow-up', detail: '', icon: 'trait.png', start: 800 },
       {
         type: 'trait_proc',
         skill: 'Sovereign of Light',
@@ -121,24 +102,9 @@ test('proc timeline markers follow their simulated activation times', () => {
       activations: marker.activations.length
     })),
     [
-      {
-        skill: 'Sigil of Air',
-        start: 0,
-        insertionIndex: 1,
-        activations: 2
-      },
-      {
-        skill: 'Sigil of Air',
-        start: 400,
-        insertionIndex: 1,
-        activations: 1
-      },
-      {
-        skill: 'Sigil of Earth',
-        start: 900,
-        insertionIndex: 2,
-        activations: 1
-      }
+      { skill: 'Sigil of Air', start: 0, insertionIndex: 1, activations: 2 },
+      { skill: 'Sigil of Air', start: 400, insertionIndex: 1, activations: 1 },
+      { skill: 'Sigil of Earth', start: 900, insertionIndex: 2, activations: 1 }
     ]
   );
   assert.deepEqual(
@@ -172,34 +138,10 @@ test('timed relic expiration markers merge refreshes and stay within the rotatio
       { rotationCommandIndex: 2, skillName: 'Finisher', start: 11500, end: 12000 }
     ],
     procSteps: [
-      {
-        type: 'relic_proc',
-        skill: 'Relic of Fireworks',
-        sourceSkill: 'Opening Strike',
-        start: 1000,
-        expiresAt: 7000
-      },
-      {
-        type: 'relic_proc',
-        skill: 'Relic of Fireworks',
-        sourceSkill: 'Follow-up',
-        start: 5000,
-        expiresAt: 11000
-      },
-      {
-        type: 'relic_proc',
-        skill: 'Relic of the Claw',
-        sourceSkill: 'Control',
-        start: 2000,
-        expiresAt: 10000
-      },
-      {
-        type: 'relic_proc',
-        skill: 'Relic of Peitha',
-        sourceSkill: 'Shadowstep',
-        start: 9000,
-        expiresAt: 13000
-      }
+      { type: 'relic_proc', skill: 'Relic of Fireworks', sourceSkill: 'Opening Strike', start: 1000, expiresAt: 7000 },
+      { type: 'relic_proc', skill: 'Relic of Fireworks', sourceSkill: 'Follow-up', start: 5000, expiresAt: 11000 },
+      { type: 'relic_proc', skill: 'Relic of the Claw', sourceSkill: 'Control', start: 2000, expiresAt: 10000 },
+      { type: 'relic_proc', skill: 'Relic of Peitha', sourceSkill: 'Shadowstep', start: 9000, expiresAt: 13000 }
     ]
   };
 
@@ -212,20 +154,8 @@ test('timed relic expiration markers merge refreshes and stay within the rotatio
       expired: marker.expired
     })),
     [
-      {
-        skill: 'Relic of the Claw',
-        start: 10000,
-        insertionIndex: 2,
-        activations: 1,
-        expired: true
-      },
-      {
-        skill: 'Relic of Fireworks',
-        start: 11000,
-        insertionIndex: 2,
-        activations: 2,
-        expired: true
-      }
+      { skill: 'Relic of the Claw', start: 10000, insertionIndex: 2, activations: 1, expired: true },
+      { skill: 'Relic of Fireworks', start: 11000, insertionIndex: 2, activations: 2, expired: true }
     ]
   );
 });
@@ -327,13 +257,9 @@ test('proc visibility remains hidden after its first render', () => {
 test('cooldown-reduction procs use a refresh icon and reduction badge', () => {
   const sourceIcon = 'https://example.com/source-skill.png';
   const app = {
-    patch: patchSelectionFixture({
-      skills: [{ name: 'Abyssal Strike', ...{ icon: sourceIcon } }]
-    }),
+    patch: patchSelectionFixture({ skills: [{ name: 'Abyssal Strike', ...{ icon: sourceIcon } }] }),
     attributeData: { activeTraits: [] },
-    activeCatalog: {
-      skills: [{ name: 'Abyssal Strike', ...{ icon: sourceIcon } }]
-    }
+    activeCatalog: { skills: [{ name: 'Abyssal Strike', ...{ icon: sourceIcon } }] }
   };
   const proc = {
     type: 'skill_proc',

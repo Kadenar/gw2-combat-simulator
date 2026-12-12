@@ -45,11 +45,7 @@ function conditionClockImportObservation(result: ConditionClockObservation): Rot
       'insufficient-ticks': 'At least five separate condition tick cycles are needed.',
       'unstable-ticks': 'Condition tick timestamps do not establish a consistent one-second phase.'
     };
-    return {
-      title: 'Condition clock offset',
-      summary: 'No reliable estimate.',
-      detail: reasons[result.reason]
-    };
+    return { title: 'Condition clock offset', summary: 'No reliable estimate.', detail: reasons[result.reason] };
   }
 
   return {

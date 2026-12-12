@@ -106,15 +106,7 @@ test('Catalyst hit rewards preserve eligibility, sphere suppression, and actual 
           catalystState.from(runtime.profession).sphereActiveUntil = sphereActive ? 10 : 0;
           catalystHooks.reactions['damage.resolved'](
             runtime.mechanics,
-            {
-              type: 'damage',
-              at: 0,
-              actorType,
-              coefficient,
-              hits: 7,
-              sourceId: 42,
-              skillName: 'Accepted fixture'
-            },
+            { type: 'damage', at: 0, actorType, coefficient, hits: 7, sourceId: 42, skillName: 'Accepted fixture' },
             resolvedTestHitDetails()
           );
         }
@@ -132,14 +124,7 @@ test('Catalyst hit rewards preserve eligibility, sphere suppression, and actual 
         for (let index = 0; index < 2; index++)
           catalystHooks.reactions['damage.resolved'](
             runtime.mechanics,
-            {
-              type: 'damage',
-              at: 0,
-              actorType: 'player',
-              coefficient: 1,
-              sourceId: 42,
-              skillName: 'Overflow fixture'
-            },
+            { type: 'damage', at: 0, actorType: 'player', coefficient: 1, sourceId: 42, skillName: 'Overflow fixture' },
             resolvedTestHitDetails()
           );
       }

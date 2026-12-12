@@ -46,10 +46,7 @@ export function effectFields(applications = [], end = 120, { policies = [], fram
     );
     for (const [kind, windows] of conditions)
       states.push(
-        timedEffectState(kind, windows, conditionStackLimit(kind), {
-          category: 'condition',
-          recipient: 'target'
-        })
+        timedEffectState(kind, windows, conditionStackLimit(kind), { category: 'condition', recipient: 'target' })
       );
     recorder.capture(at, states);
     for (const frame of frames.filter((frame) => frame.at === at)) recorder.capture(at, frame.states, 'fixture');

@@ -22,10 +22,7 @@ export const dragonhunterModule = defineNativeModule({
     skillFlips: GUARDIAN_DRAGONHUNTER_SKILL_FLIPS,
     skills: materializeSkillDefinitions(DRAGONHUNTER_SKILL_MECHANICS)
   }),
-  state: {
-    create: dragonhunterState.create,
-    project: projectDragonhunterPlanningState
-  },
+  state: { create: dragonhunterState.create, project: projectDragonhunterPlanningState },
   traitDefinitions: dragonhunterTraits,
   hooks: dragonhunterHooks,
   presentation: bindDragonhunterUi

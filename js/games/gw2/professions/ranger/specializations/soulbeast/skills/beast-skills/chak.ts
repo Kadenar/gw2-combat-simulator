@@ -17,17 +17,8 @@ export const SOULBEAST_CHAK_BEAST_SKILL_MECHANICS: Readonly<Record<number, Skill
     beastmodeSkill: true,
     castTimeMs: 0,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1,
-        hits: 1
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.VULNERABILITY,
-        stacks: 8,
-        duration: 8
-      }
+      { type: 'strike', coefficient: 1, hits: 1 },
+      { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 8, duration: 8 }
     ]
   },
   [ID.SPIT_GOOP]: {
@@ -39,17 +30,8 @@ export const SOULBEAST_CHAK_BEAST_SKILL_MECHANICS: Readonly<Record<number, Skill
     beastmodeSkill: true,
     castTimeMs: 0,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1,
-        hits: 1
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.CRIPPLED,
-        stacks: 1,
-        duration: 3
-      }
+      { type: 'strike', coefficient: 1, hits: 1 },
+      { type: 'condition', condition: CONDITION.CRIPPLED, stacks: 1, duration: 3 }
     ]
   }
 };

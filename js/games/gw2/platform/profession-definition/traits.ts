@@ -117,10 +117,7 @@ export interface TraitDefinition<TSkill extends Skill = Skill> {
     readonly requiresSelection?: boolean;
   })[];
   /** Reference shared damage rules this trait supplies or improves without compiling them a second time. */
-  readonly modifierReferences?: readonly {
-    readonly ruleId: string;
-    readonly qualifier: string;
-  }[];
+  readonly modifierReferences?: readonly { readonly ruleId: string; readonly qualifier: string }[];
   readonly rechargeRules?: readonly Omit<RechargeRule<never, TSkill>, 'trait'>[];
   readonly triggers?: readonly OwnedTrigger<TraitTrigger<never, TSkill>>[];
   readonly hooks?: TraitHooks<TSkill>;
@@ -140,15 +137,7 @@ export function traitBalanceProfiles<TSkill extends Skill>(
 
     if (!name) throw new TypeError(`Trait ${trait.id} has no owned trait metadata for its profile label.`);
 
-    return [
-      {
-        id: trait.balance.id ?? trait.id,
-        name,
-        skillFamily: 'Trait',
-        effects: [],
-        ...trait.balance
-      }
-    ];
+    return [{ id: trait.balance.id ?? trait.id, name, skillFamily: 'Trait', effects: [], ...trait.balance }];
   });
 }
 

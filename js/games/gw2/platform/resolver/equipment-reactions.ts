@@ -10,12 +10,7 @@ import type { NativeResolvedDamageDetails } from '#gw2/platform/profession-defin
 import type { Gw2ResolverRuntime } from '#gw2/platform/resolver/runtime-state.js';
 import type { Gw2ResolverReactionContributions, Gw2ResolverStageDetails } from '#gw2/platform/resolver/types.js';
 
-const GW2_REACTION_ORDER = Object.freeze({
-  EARLY_COMMON: -200,
-  COMMON: -100,
-  LATE_COMMON: 100,
-  FINAL_COMMON: 200
-});
+const GW2_REACTION_ORDER = Object.freeze({ EARLY_COMMON: -200, COMMON: -100, LATE_COMMON: 100, FINAL_COMMON: 200 });
 
 function conditionHelpers(
   context: Gw2ResolverRuntime,
@@ -89,11 +84,7 @@ export function createGw2EquipmentReactionContributions(): Gw2ResolverReactionCo
           ctx.relic.damageResolved(ctx, event);
         }
       },
-      {
-        id: 'food.critical-strike',
-        order: GW2_REACTION_ORDER.LATE_COMMON,
-        handler: criticalFoodReaction
-      },
+      { id: 'food.critical-strike', order: GW2_REACTION_ORDER.LATE_COMMON, handler: criticalFoodReaction },
       {
         id: 'relic.after-hit',
         order: GW2_REACTION_ORDER.FINAL_COMMON,

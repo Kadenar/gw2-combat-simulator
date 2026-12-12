@@ -26,11 +26,7 @@ function actionApp(skills) {
     profession: {
       catalog,
       resolveProfession: () => ({ canSwapWeaponSetsInCombat: true }),
-      ui: {
-        castEditor: () => null,
-        isPaletteSkillInstant: () => false,
-        resolvePaletteAction: () => professionAction
-      }
+      ui: { castEditor: () => null, isPaletteSkillInstant: () => false, resolvePaletteAction: () => professionAction }
     },
     activeCatalog: catalog,
     analysis: {
@@ -55,12 +51,7 @@ function actionApp(skills) {
 const ordinary = { id: 1, name: 'Ordinary', type: 'Utility', castTimeMs: 500 };
 const instant = { id: 2, name: 'Instant', type: 'Utility', castTimeMs: 0 };
 const dragonSlash = { id: 3, name: 'Dragon Slash', type: 'Profession', dragonSlash: true };
-const doubleEdge = {
-  id: 4,
-  name: 'Double Edge',
-  type: 'Utility',
-  skillFamily: 'Double Edge'
-};
+const doubleEdge = { id: 4, name: 'Double Edge', type: 'Utility', skillFamily: 'Double Edge' };
 const anchor = { querySelector: () => null };
 const descriptor = {
   prepare() {
@@ -69,13 +60,7 @@ const descriptor = {
 };
 
 function request(type, skill = ordinary) {
-  return {
-    type,
-    name: skill.name,
-    skillId: skill.id,
-    anchor,
-    ...(type === 'drop' ? { index: 2 } : {})
-  };
+  return { type, name: skill.name, skillId: skill.id, anchor, ...(type === 'drop' ? { index: 2 } : {}) };
 }
 
 // Dropping at the displayed cursor reuses its prefix; probing another position preserves that cached result.
@@ -219,11 +204,7 @@ test('native activation uses the displayed face for its editor but inserts the c
   dispatchPaletteActivation(
     app,
     displayed.name,
-    {
-      currentTarget: { ...anchor, dataset: { skillId: '10', displaySkillId: '11' } },
-      ctrlKey: true,
-      shiftKey: false
-    },
+    { currentTarget: { ...anchor, dataset: { skillId: '10', displaySkillId: '11' } }, ctrlKey: true, shiftKey: false },
     {
       openActivation: (options) => {
         opened = options;
@@ -263,9 +244,7 @@ test('Shift applies concurrency only to eligible activations; Ctrl remains an ac
       dispatchPaletteAction(
         app,
         { ...request(type, skill), shiftKey: true, ctrlKey: true },
-        {
-          openActivation: (options) => options.onApply(600)
-        }
+        { openActivation: (options) => options.onApply(600) }
       );
       const command = app.build.rotation.at(-1);
       const concurrent = type === 'activate' && skill !== ordinary && skill.canCastConcurrently !== false;

@@ -12,11 +12,7 @@ import { resolveTestGw2Events } from '#tests/helpers/gw2-resolver.js';
 function createFixture() {
   return {
     events: [],
-    context: {
-      config: { primaryWeapon: 'Sword' },
-      activeWeaponSet: 1,
-      helpers: { skillsById: new Map(), skills: [] }
-    }
+    context: { config: { primaryWeapon: 'Sword' }, activeWeaponSet: 1, helpers: { skillsById: new Map(), skills: [] } }
   };
 }
 
@@ -43,10 +39,7 @@ test('Mesmer packet builders merge application, tick, and explicit metadata with
     context,
     { id: 1, name: 'Fixture', blade: true },
     1,
-    {
-      metadata,
-      ticks: [{ atMs: 250, coefficient: 1, metadata: tickMetadata }]
-    },
+    { metadata, ticks: [{ atMs: 250, coefficient: 1, metadata: tickMetadata }] },
     extra
   );
   for (const event of [condition, damage]) {
@@ -73,13 +66,7 @@ test('Mesmer packet builders merge application, tick, and explicit metadata with
           context,
           'Fixture',
           0,
-          {
-            type: 'condition',
-            condition: 'Bleeding',
-            duration: 2,
-            metadata: { cloneId: 'invalid' },
-            stacks: 1
-          },
+          { type: 'condition', condition: 'Bleeding', duration: 2, metadata: { cloneId: 'invalid' }, stacks: 1 },
           'Player',
           '',
           { skillId: 123 }
@@ -141,11 +128,7 @@ test('Mesmer packet builders attach canonical skill and summon identity', () => 
       { type: 'condition', condition: 'Bleeding', duration: 3, stacks: 1 },
       'Clone',
       '',
-      {
-        skillId: 123,
-        actorType: 'summon',
-        summonKind: 'clone'
-      }
+      { skillId: 123, actorType: 'summon', summonKind: 'clone' }
     )
   );
   events.push(...buildMesmerStrikes(context, { id: 456, name: 'Damage Skill' }, 3, { coefficient: 1 }));
@@ -160,13 +143,7 @@ test('Mesmer packet builders attach canonical skill and summon identity', () => 
     })),
     [
       { source: 'mesmer', sourceId: 123, actorType: 'player', summonKind: undefined, skillId: 123 },
-      {
-        source: 'Clone',
-        sourceId: 123,
-        actorType: 'summon',
-        summonKind: 'clone',
-        skillId: 123
-      },
+      { source: 'Clone', sourceId: 123, actorType: 'summon', summonKind: 'clone', skillId: 123 },
       { source: 'Player', sourceId: 456, actorType: 'player', summonKind: undefined, skillId: 456 }
     ]
   );
@@ -183,13 +160,7 @@ test('Mesmer packet builders preserve explicit derived-effect identity', () => {
       { type: 'condition', condition: 'Bleeding', duration: 3, stacks: 1 },
       'Player',
       '',
-      {
-        skillId: 123,
-        source: 'Phantasm',
-        sourceId: 'explicit-condition',
-        actorType: 'summon',
-        summonKind: 'phantasm'
-      }
+      { skillId: 123, source: 'Phantasm', sourceId: 'explicit-condition', actorType: 'summon', summonKind: 'phantasm' }
     )
   );
   events.push(
@@ -239,10 +210,7 @@ test('Mesmer packet ownership is independent of source labels', () => {
         { type: 'condition', condition: 'Bleeding', duration: 3, stacks: 1 },
         source,
         '',
-        {
-          skillId: 123,
-          summonKind: 'phantasm'
-        }
+        { skillId: 123, summonKind: 'phantasm' }
       )
     );
     assert.equal(events.at(-1).actorType, 'summon');
@@ -254,11 +222,7 @@ test('Mesmer packet ownership is independent of source labels', () => {
         { id: 456, name: 'Damage Skill' },
         0,
         { coefficient: 1 },
-        {
-          source,
-          actorType: 'effect',
-          ownerActorType: 'player'
-        }
+        { source, actorType: 'effect', ownerActorType: 'player' }
       )
     );
     assert.equal(events.at(-1).actorType, 'effect');

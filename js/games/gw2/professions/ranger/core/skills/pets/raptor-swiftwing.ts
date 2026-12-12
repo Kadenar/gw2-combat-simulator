@@ -85,13 +85,7 @@ export const RANGER_CORE_RAPTOR_SWIFTWING_PET_SKILL_MECHANICS: Readonly<Record<n
     // Shriek's daze and torment accompany its pet-owned strike so control-triggered traits can resolve.
     // Retain the API coefficient: the unquickened sample's lower damage does not isolate a scaling change.
     effects: impactEffects({ atMs: 560, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        coefficient: 0.25,
-        hits: 1,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      },
+      { type: 'strike', coefficient: 0.25, hits: 1, source: 'ranger-pet', actorType: ACTOR.SUMMON },
       {
         type: 'condition',
         condition: CONDITION.TORMENT,

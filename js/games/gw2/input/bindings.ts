@@ -14,48 +14,13 @@ export const INPUT_CONTROLS = Object.freeze([
   { id: 'slot-8', label: 'Utility skill 2', group: 'Utility', code: 'Digit8' },
   { id: 'slot-9', label: 'Utility skill 3', group: 'Utility', code: 'Digit9' },
   { id: 'slot-10', label: 'Elite skill', group: 'Utility', code: 'Digit0' },
-  {
-    id: 'profession-1',
-    label: 'Profession skill 1',
-    group: 'Profession',
-    code: 'F1'
-  },
-  {
-    id: 'profession-2',
-    label: 'Profession skill 2',
-    group: 'Profession',
-    code: 'F2'
-  },
-  {
-    id: 'profession-3',
-    label: 'Profession skill 3',
-    group: 'Profession',
-    code: 'F3'
-  },
-  {
-    id: 'profession-4',
-    label: 'Profession skill 4',
-    group: 'Profession',
-    code: 'F4'
-  },
-  {
-    id: 'profession-5',
-    label: 'Profession skill 5',
-    group: 'Profession',
-    code: 'F5'
-  },
-  {
-    id: 'profession-6',
-    label: 'Profession skill 6',
-    group: 'Profession',
-    code: 'F6'
-  },
-  {
-    id: 'profession-7',
-    label: 'Profession skill 7',
-    group: 'Profession',
-    code: 'F7'
-  }
+  { id: 'profession-1', label: 'Profession skill 1', group: 'Profession', code: 'F1' },
+  { id: 'profession-2', label: 'Profession skill 2', group: 'Profession', code: 'F2' },
+  { id: 'profession-3', label: 'Profession skill 3', group: 'Profession', code: 'F3' },
+  { id: 'profession-4', label: 'Profession skill 4', group: 'Profession', code: 'F4' },
+  { id: 'profession-5', label: 'Profession skill 5', group: 'Profession', code: 'F5' },
+  { id: 'profession-6', label: 'Profession skill 6', group: 'Profession', code: 'F6' },
+  { id: 'profession-7', label: 'Profession skill 7', group: 'Profession', code: 'F7' }
 ] as const);
 
 export type InputBindings = Record<InputControlId, string>;

@@ -30,9 +30,7 @@ export function normalizeTransitionDelays(value: unknown): TransitionDelays {
 
 /** Record actual bar-transition recovery separately from casts, recharge, and sigil-swap triggers. */
 function emitTransitionLockout(
-  context: {
-    readonly effects: EffectEmissionService;
-  },
+  context: { readonly effects: EffectEmissionService },
   kind: TransitionDelayKind,
   at: number,
   duration: number,

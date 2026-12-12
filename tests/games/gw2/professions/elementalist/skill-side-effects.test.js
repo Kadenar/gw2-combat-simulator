@@ -59,10 +59,7 @@ function fox({ might = 0, element = 'Fire', command = {}, skill = {}, timeline =
     ...elementalistProfession,
     runtimeFor(config) {
       const native = elementalistProfession.runtimeFor(config);
-      return {
-        ...native,
-        catalog: withSkill(native.catalog, ID.FOXS_FURY, skill)
-      };
+      return { ...native, catalog: withSkill(native.catalog, ID.FOXS_FURY, skill) };
     }
   };
   return runElementalist(

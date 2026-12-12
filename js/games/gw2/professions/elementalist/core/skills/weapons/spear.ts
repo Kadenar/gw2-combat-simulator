@@ -51,12 +51,7 @@ export const ELEMENTALIST_CORE_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Sk
     effects: [
       {
         type: 'strike',
-        ticks: [
-          {
-            atMs: 520,
-            coefficient: 1.5
-          }
-        ],
+        ticks: [{ atMs: 520, coefficient: 1.5 }],
         timingAnchor: 'castStart',
         timingScale: 'cast',
         persistsAfterInterrupt: true
@@ -83,11 +78,7 @@ export const ELEMENTALIST_CORE_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Sk
           type: 'strike',
           coefficient: 2.6,
           comboFinishers: [
-            {
-              attemptGroup: 'effect:1:tick:1',
-              ownerId: 'elementalist',
-              finisherType: COMBO_FINISHER.BLAST
-            }
+            { attemptGroup: 'effect:1:tick:1', ownerId: 'elementalist', finisherType: COMBO_FINISHER.BLAST }
           ]
         },
         { type: 'condition', condition: CONDITION.BURNING, stacks: 1, duration: 5 }
@@ -106,12 +97,7 @@ export const ELEMENTALIST_CORE_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Sk
     cooldown: 15,
     skillFamily: 'Weapon skill',
     // Seethe empowers the next qualifying spear hit after completion.
-    tasks: [
-      {
-        type: 'elementalist.core.arm-spear-damage',
-        timingAnchor: 'castCommit'
-      }
-    ],
+    tasks: [{ type: 'elementalist.core.arm-spear-damage', timingAnchor: 'castCommit' }],
     castTimeMs: 360,
     // A captured entitlement follows the next spear activation, including its delayed packets after cast cleanup.
     modifiers: [
@@ -158,12 +144,7 @@ export const ELEMENTALIST_CORE_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Sk
     effects: [
       {
         type: 'strike',
-        ticks: [
-          {
-            atMs: 560,
-            coefficient: 3
-          }
-        ],
+        ticks: [{ atMs: 560, coefficient: 3 }],
         timingAnchor: 'castStart',
         timingScale: 'cast',
         persistsAfterInterrupt: true
@@ -183,14 +164,7 @@ export const ELEMENTALIST_CORE_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Sk
     cooldown: 25,
     skillFamily: 'Weapon skill',
     castTimeMs: 240,
-    comboFields: [
-      {
-        ownerId: 'elementalist',
-        fieldType: COMBO_FIELD.FIRE,
-        duration: 7,
-        startAnchor: 'castEnd'
-      }
-    ],
+    comboFields: [{ ownerId: 'elementalist', fieldType: COMBO_FIELD.FIRE, duration: 7, startAnchor: 'castEnd' }],
     etchingReleases: { lesser: ID.LESSER_VOLCANO, full: ID.VOLCANO },
     effects: [
       {
@@ -220,72 +194,12 @@ export const ELEMENTALIST_CORE_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Sk
     castTimeMs: 600,
     etchingRootId: ID.ETCHING_VOLCANO,
     effects: [
-      {
-        type: 'strike',
-        ticks: [
-          {
-            atMs: 1520,
-            coefficient: 0.63
-          }
-        ],
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      },
-      {
-        type: 'strike',
-        ticks: [
-          {
-            atMs: 1800,
-            coefficient: 0.567
-          }
-        ],
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      },
-      {
-        type: 'strike',
-        ticks: [
-          {
-            atMs: 2080,
-            coefficient: 0.504
-          }
-        ],
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      },
-      {
-        type: 'strike',
-        ticks: [
-          {
-            atMs: 2360,
-            coefficient: 0.441
-          }
-        ],
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      },
-      {
-        type: 'strike',
-        ticks: [
-          {
-            atMs: 2640,
-            coefficient: 0.378
-          }
-        ],
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      },
-      {
-        type: 'strike',
-        ticks: [
-          {
-            atMs: 2920,
-            coefficient: 0.315
-          }
-        ],
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      }
+      { type: 'strike', ticks: [{ atMs: 1520, coefficient: 0.63 }], timingAnchor: 'castStart', timingScale: 'cast' },
+      { type: 'strike', ticks: [{ atMs: 1800, coefficient: 0.567 }], timingAnchor: 'castStart', timingScale: 'cast' },
+      { type: 'strike', ticks: [{ atMs: 2080, coefficient: 0.504 }], timingAnchor: 'castStart', timingScale: 'cast' },
+      { type: 'strike', ticks: [{ atMs: 2360, coefficient: 0.441 }], timingAnchor: 'castStart', timingScale: 'cast' },
+      { type: 'strike', ticks: [{ atMs: 2640, coefficient: 0.378 }], timingAnchor: 'castStart', timingScale: 'cast' },
+      { type: 'strike', ticks: [{ atMs: 2920, coefficient: 0.315 }], timingAnchor: 'castStart', timingScale: 'cast' }
     ],
     // A committed release consumes only its own etching and never advances another etching.
     sideEffects: [{ on: 'castCommit', do: { type: 'elementalist.consume-etching' } }]
@@ -346,12 +260,7 @@ export const ELEMENTALIST_CORE_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Sk
     effects: [
       {
         type: 'strike',
-        ticks: [
-          {
-            atMs: 520,
-            coefficient: 1
-          }
-        ],
+        ticks: [{ atMs: 520, coefficient: 1 }],
         timingAnchor: 'castStart',
         timingScale: 'cast',
         persistsAfterInterrupt: true
@@ -391,12 +300,7 @@ export const ELEMENTALIST_CORE_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Sk
     cooldown: 15,
     skillFamily: 'Weapon skill',
     // Ripple empowers the next qualifying spear recharge after completion.
-    tasks: [
-      {
-        type: 'elementalist.core.arm-spear-recharge',
-        timingAnchor: 'castCommit'
-      }
-    ],
+    tasks: [{ type: 'elementalist.core.arm-spear-recharge', timingAnchor: 'castCommit' }],
     castTimeMs: 800,
     effects: []
   },
@@ -428,14 +332,7 @@ export const ELEMENTALIST_CORE_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Sk
     skillFamily: 'Weapon skill',
     castTimeMs: 240,
     interruptCommitMs: 200,
-    comboFields: [
-      {
-        ownerId: 'elementalist',
-        fieldType: COMBO_FIELD.WATER,
-        duration: 7,
-        startAnchor: 'castEnd'
-      }
-    ],
+    comboFields: [{ ownerId: 'elementalist', fieldType: COMBO_FIELD.WATER, duration: 7, startAnchor: 'castEnd' }],
     etchingReleases: { lesser: ID.LESSER_JO_KULHLAUP, full: ID.JO_KULHLAUP },
     effects: [],
     // Roots open their field-length window; releases consume only their own etching.
@@ -454,17 +351,7 @@ export const ELEMENTALIST_CORE_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Sk
     castTimeMs: 600,
     etchingRootId: ID.ETCHING_JO_KULHLAUP,
     effects: [
-      {
-        type: 'strike',
-        ticks: [
-          {
-            atMs: 560,
-            coefficient: 1.5
-          }
-        ],
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      }
+      { type: 'strike', ticks: [{ atMs: 560, coefficient: 1.5 }], timingAnchor: 'castStart', timingScale: 'cast' }
     ],
     // Roots open their field-length window; releases consume only their own etching.
     sideEffects: [{ on: 'castCommit', do: { type: 'elementalist.consume-etching' } }]
@@ -482,17 +369,7 @@ export const ELEMENTALIST_CORE_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Sk
     castTimeMs: 600,
     etchingRootId: ID.ETCHING_JO_KULHLAUP,
     effects: [
-      {
-        type: 'strike',
-        ticks: [
-          {
-            atMs: 560,
-            coefficient: 3
-          }
-        ],
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      }
+      { type: 'strike', ticks: [{ atMs: 560, coefficient: 3 }], timingAnchor: 'castStart', timingScale: 'cast' }
     ],
     // Roots open their field-length window; releases consume only their own etching.
     sideEffects: [{ on: 'castCommit', do: { type: 'elementalist.consume-etching' } }]
@@ -600,12 +477,7 @@ export const ELEMENTALIST_CORE_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Sk
     cooldown: 15,
     skillFamily: 'Weapon skill',
     // Energize guarantees the next qualifying spear critical hit after completion.
-    tasks: [
-      {
-        type: 'elementalist.core.arm-spear-critical',
-        timingAnchor: 'castCommit'
-      }
-    ],
+    tasks: [{ type: 'elementalist.core.arm-spear-critical', timingAnchor: 'castCommit' }],
     castTimeMs: 0,
     effects: [
       {
@@ -637,11 +509,7 @@ export const ELEMENTALIST_CORE_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Sk
         type: 'strike',
         coefficient: 1.84,
         comboFinishers: [
-          {
-            attemptGroup: 'effect:1:tick:1',
-            ownerId: 'elementalist',
-            finisherType: COMBO_FINISHER.BLAST
-          }
+          { attemptGroup: 'effect:1:tick:1', ownerId: 'elementalist', finisherType: COMBO_FINISHER.BLAST }
         ],
 
         canCrit: true
@@ -661,14 +529,7 @@ export const ELEMENTALIST_CORE_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Sk
     cooldown: 25,
     skillFamily: 'Weapon skill',
     castTimeMs: 240,
-    comboFields: [
-      {
-        ownerId: 'elementalist',
-        fieldType: COMBO_FIELD.LIGHTNING,
-        duration: 7,
-        startAnchor: 'castEnd'
-      }
-    ],
+    comboFields: [{ ownerId: 'elementalist', fieldType: COMBO_FIELD.LIGHTNING, duration: 7, startAnchor: 'castEnd' }],
     etchingReleases: { lesser: ID.LESSER_DERECHO, full: ID.DERECHO },
     effects: [
       {
@@ -759,11 +620,7 @@ export const ELEMENTALIST_CORE_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Sk
         type: 'strike',
         coefficient: 3,
         comboFinishers: [
-          {
-            attemptGroup: 'effect:1:tick:1',
-            ownerId: 'elementalist',
-            finisherType: COMBO_FINISHER.PROJECTILE
-          }
+          { attemptGroup: 'effect:1:tick:1', ownerId: 'elementalist', finisherType: COMBO_FINISHER.PROJECTILE }
         ]
       },
       { type: 'condition', condition: CONDITION.CRIPPLED, stacks: 1, duration: 5 }
@@ -780,12 +637,7 @@ export const ELEMENTALIST_CORE_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Sk
     cooldown: 15,
     skillFamily: 'Weapon skill',
     // Harden adds control to the next qualifying spear hit after completion.
-    tasks: [
-      {
-        type: 'elementalist.core.arm-spear-control',
-        timingAnchor: 'castCommit'
-      }
-    ],
+    tasks: [{ type: 'elementalist.core.arm-spear-control', timingAnchor: 'castCommit' }],
     castTimeMs: 200,
     effects: []
   },
@@ -822,14 +674,7 @@ export const ELEMENTALIST_CORE_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Sk
     cooldown: 25,
     skillFamily: 'Weapon skill',
     castTimeMs: 240,
-    comboFields: [
-      {
-        ownerId: 'elementalist',
-        fieldType: COMBO_FIELD.DARK,
-        duration: 7,
-        startAnchor: 'castEnd'
-      }
-    ],
+    comboFields: [{ ownerId: 'elementalist', fieldType: COMBO_FIELD.DARK, duration: 7, startAnchor: 'castEnd' }],
     etchingReleases: { lesser: ID.LESSER_HABOOB, full: ID.HABOOB },
     effects: [],
     // Roots open their field-length window; releases consume only their own etching.
@@ -850,13 +695,7 @@ export const ELEMENTALIST_CORE_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Sk
     etchingRootId: ID.ETCHING_HABOOB,
     effects: impactEffects({ atMs: 560, timingAnchor: 'castStart', timingScale: 'cast' }, [
       { type: 'strike', coefficient: 1.75 },
-      {
-        type: 'condition',
-        condition: CONDITION.BLINDNESS,
-        stacks: 1,
-        duration: 3,
-        applications: 1
-      },
+      { type: 'condition', condition: CONDITION.BLINDNESS, stacks: 1, duration: 3, applications: 1 },
       { type: 'condition', condition: CONDITION.CRIPPLED, stacks: 1, duration: 5 }
     ]),
     // Roots open their field-length window; releases consume only their own etching.
@@ -878,13 +717,7 @@ export const ELEMENTALIST_CORE_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Sk
     etchingRootId: ID.ETCHING_HABOOB,
     effects: impactEffects({ atMs: 560, timingAnchor: 'castStart', timingScale: 'cast' }, [
       { type: 'strike', coefficient: 4.25 },
-      {
-        type: 'condition',
-        condition: CONDITION.BLINDNESS,
-        stacks: 1,
-        duration: 3,
-        applications: 1
-      },
+      { type: 'condition', condition: CONDITION.BLINDNESS, stacks: 1, duration: 3, applications: 1 },
       { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 5, duration: 6 },
       { type: 'condition', condition: CONDITION.WEAKNESS, stacks: 1, duration: 4 },
       { type: 'condition', condition: CONDITION.CRIPPLED, stacks: 1, duration: 5 }

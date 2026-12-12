@@ -43,12 +43,7 @@ export const SOULBEAST_AVIAN_BEAST_SKILL_MECHANICS: Readonly<Record<number, Skil
         // The merged leap can finish the same fields as its pet counterpart.
         comboFinishers: [{ ownerId: 'ranger', finisherType: COMBO_FINISHER.LEAP }]
       },
-      {
-        type: 'condition',
-        condition: CONDITION.VULNERABILITY,
-        stacks: 5,
-        duration: 6
-      }
+      { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 5, duration: 6 }
     ]
   }
 };

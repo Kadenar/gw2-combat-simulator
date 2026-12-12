@@ -144,14 +144,8 @@ export const LUMINARY_STANCE_SKILL_MECHANICS: Readonly<Record<number, SkillDefin
     ],
     // Keep the stance's strike and daze on one impact.
     effects: impactEffects({ atMs: PIERCING_STANCE_IMPACT_MS, timingAnchor: 'castStart', timingScale: 'cast' }, [
-      {
-        type: 'strike',
-        coefficient: 2
-      },
-      {
-        type: 'control',
-        controlKind: CONTROL.DAZE
-      }
+      { type: 'strike', coefficient: 2 },
+      { type: 'control', controlKind: CONTROL.DAZE }
     ]),
     // Schedule the intrinsic self effect at its boundary even when the hostile impact misses.
     sideEffects: [
@@ -206,6 +200,7 @@ const luminaryStanceActions: RuntimeHooks<GuardianRuntimeState, GuardianSkill>['
 };
 
 /** Registers Luminary stance actions with the Luminary hook assembly. */
-export const luminaryStanceLifecycle = {
-  sideEffectHandlers: luminaryStanceActions
-} satisfies RuntimeHooks<GuardianRuntimeState, GuardianSkill>;
+export const luminaryStanceLifecycle = { sideEffectHandlers: luminaryStanceActions } satisfies RuntimeHooks<
+  GuardianRuntimeState,
+  GuardianSkill
+>;

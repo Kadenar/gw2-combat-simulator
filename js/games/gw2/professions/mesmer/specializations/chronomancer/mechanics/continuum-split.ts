@@ -68,13 +68,7 @@ function beginContinuumSplit(runtime: MesmerRuntime, skill: MesmerSkill, activat
   };
   // Restore after same-time cast completion at -100, before ordinary cast tasks at priority 0.
   runtime.schedule(EXPIRY, expiresAt, expiresAt, undefined, -30);
-  const resolution: MesmerShatterResolution = {
-    skill,
-    at,
-    spent,
-    traitHits: [{ at, count: spent + 1 }],
-    delivery: {}
-  };
+  const resolution: MesmerShatterResolution = { skill, at, spent, traitHits: [{ at, count: spent + 1 }], delivery: {} };
   const definition = mesmerShatterDefinition(runtime, skill.id);
   runtime.fireTrigger(mesmerShatterResolved, {
     resolution,

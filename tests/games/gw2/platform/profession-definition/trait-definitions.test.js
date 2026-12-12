@@ -45,11 +45,7 @@ function selectionFixture() {
   const first = { id: 301, name: 'First' };
   const second = { id: 302, name: 'Second' };
   const line = (traits) => ({ id: 30, name: 'Line', elite: false, minorTraits: [], majorTraits: [traits] });
-  const data = (traits) => ({
-    skills: [skill],
-    traits,
-    traitLines: [line(traits)]
-  });
+  const data = (traits) => ({ skills: [skill], traits, traitLines: [line(traits)] });
   const traitDefinitions = [{ ...first, balance: { maximumStacks: 2, duration: 1 } }];
   const replacement = new Proxy(
     defineNativeModule({ id: 'Core', data: data([second, first]), traitDefinitions, state: { create: () => ({}) } }),
@@ -691,10 +687,7 @@ test('definition attributes use resolved minors, eligible conversions and patch 
     return finalizeProfessionBuildAttributes(
       common,
       attributeSeedFromCommon(common),
-      {
-        activeTraits,
-        profileContext: context.balanceContext ?? family.resolvePatch().balanceContext
-      },
+      { activeTraits, profileContext: context.balanceContext ?? family.resolvePatch().balanceContext },
       context
     );
   }, family.attributeContributions);
@@ -771,10 +764,7 @@ test('trait attribute helpers resolve overridden profile IDs without changing co
           { conversionPool: { Power: 105 }, conversions: equipmentAttributeConversions() },
           attributeEffects
         ).attributes,
-        {
-          Power: power,
-          Ferocity: ferocity
-        }
+        { Power: power, Ferocity: ferocity }
       );
     }
   }
@@ -980,21 +970,14 @@ test('compiled critical admission retains per-run state, actor gates, and the ex
   const proc = criticalProcHandler({
     id: 'fixture.critical',
     when: (runtime) => hasTrait(runtime, 101),
-    internalCooldown: {
-      duration: (runtime) => tuning(runtime.helpers, 'internalCooldown'),
-      key: 101
-    },
+    internalCooldown: { duration: (runtime) => tuning(runtime.helpers, 'internalCooldown'), key: 101 },
     handler: (runtime) => {
       runtime.profession.core.count += 1;
     }
   });
   const family = familyWith(
     moduleWith([
-      defineTrait({
-        ...metadata,
-        balance: { internalCooldown: 2 },
-        triggers: [{ on: 'damage.resolved', run: proc }]
-      })
+      defineTrait({ ...metadata, balance: { internalCooldown: 2 }, triggers: [{ on: 'damage.resolved', run: proc }] })
     ])
   );
   const runtime = family.runtimeFor({});
@@ -1028,17 +1011,7 @@ test('composition rejects duplicate ownership and invalid declarative references
     /Duplicate trait definition/
   );
   assert.throws(
-    () =>
-      familyWith(
-        moduleWith([
-          trait,
-          defineTrait({
-            id: 102,
-            name: 'Duplicate profile',
-            balance: { id: 101 }
-          })
-        ])
-      ),
+    () => familyWith(moduleWith([trait, defineTrait({ id: 102, name: 'Duplicate profile', balance: { id: 101 } })])),
     /Duplicate balance profile/
   );
   assert.throws(() => familyWith(moduleWith([plain], { data: {} })), /no owned trait metadata/);

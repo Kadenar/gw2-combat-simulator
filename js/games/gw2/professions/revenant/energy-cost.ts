@@ -53,10 +53,7 @@ export function revenantEnergyCost(
       catalog: runtime.helpers,
       time: runtime.time,
       flips: runtime.flips,
-      state: {
-        activeUpkeeps: core.activeUpkeeps,
-        ...(specialization.kind === 'Conduit' ? specialization.state : {})
-      },
+      state: { activeUpkeeps: core.activeUpkeeps, ...(specialization.kind === 'Conduit' ? specialization.state : {}) },
       traits: normalizeSelectedTraitIds(runtime.config.selectedTraitIds)
     },
     skill

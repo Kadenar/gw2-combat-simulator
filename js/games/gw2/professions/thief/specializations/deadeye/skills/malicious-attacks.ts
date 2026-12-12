@@ -102,13 +102,7 @@ export const DEADEYE_MALICIOUS_ATTACKS: Readonly<Record<number, SkillDefinition<
           actorType: ACTOR.PLAYER,
           comboFinishers: [{ ownerId: 'thief', finisherType: COMBO_FINISHER.PROJECTILE }]
         },
-        {
-          type: 'condition' as const,
-          condition: CONDITION.BLEEDING,
-          stacks: 3,
-          duration: 5,
-          actorType: ACTOR.PLAYER
-        },
+        { type: 'condition' as const, condition: CONDITION.BLEEDING, stacks: 3, duration: 5, actorType: ACTOR.PLAYER },
         {
           type: 'condition' as const,
           condition: CONDITION.IMMOBILIZED,
@@ -160,13 +154,7 @@ export const DEADEYE_MALICIOUS_ATTACKS: Readonly<Record<number, SkillDefinition<
                 type: 'thief.sneak-torment',
                 id: 'malice',
                 effects: [
-                  {
-                    type: 'condition',
-                    name: CONDITION.TORMENT,
-                    condition: CONDITION.TORMENT,
-                    stacks: 1,
-                    duration: 1
-                  }
+                  { type: 'condition', name: CONDITION.TORMENT, condition: CONDITION.TORMENT, stacks: 1, duration: 1 }
                 ]
               }
             ]
@@ -181,12 +169,7 @@ export const DEADEYE_MALICIOUS_ATTACKS: Readonly<Record<number, SkillDefinition<
       ...impactEffects({ timingAnchor: 'castStart' as const, timingScale: 'cast' as const }, [
         {
           type: 'condition' as const,
-          ticks: sneakAttackReleases.map((atMs) => ({
-            atMs,
-            condition: CONDITION.BLEEDING,
-            stacks: 1,
-            duration: 5
-          })),
+          ticks: sneakAttackReleases.map((atMs) => ({ atMs, condition: CONDITION.BLEEDING, stacks: 1, duration: 5 })),
           actorType: ACTOR.PLAYER
         }
       ])
@@ -333,12 +316,7 @@ export const DEADEYE_MALICIOUS_ATTACKS: Readonly<Record<number, SkillDefinition<
       },
       {
         type: 'condition' as const,
-        ticks: shadowsquallImpacts.map((atMs) => ({
-          atMs,
-          condition: CONDITION.POISONED,
-          stacks: 1,
-          duration: 6
-        })),
+        ticks: shadowsquallImpacts.map((atMs) => ({ atMs, condition: CONDITION.POISONED, stacks: 1, duration: 6 })),
         actorType: ACTOR.PLAYER,
         timingAnchor: 'castStart' as const,
         timingScale: 'cast' as const
@@ -377,15 +355,7 @@ export const DEADEYE_MALICIOUS_ATTACKS: Readonly<Record<number, SkillDefinition<
                 {
                   type: 'thief.hook-quickness',
                   id: 'malice',
-                  effects: [
-                    {
-                      type: 'boon',
-                      name: BOON.QUICKNESS,
-                      boon: BOON.QUICKNESS,
-                      duration: 0.75,
-                      stacks: 1
-                    }
-                  ]
+                  effects: [{ type: 'boon', name: BOON.QUICKNESS, boon: BOON.QUICKNESS, duration: 0.75, stacks: 1 }]
                 }
               ]
             }
@@ -470,27 +440,9 @@ export const DEADEYE_MALICIOUS_ATTACKS: Readonly<Record<number, SkillDefinition<
           actorType: ACTOR.PLAYER,
           comboFinishers: [{ ownerId: 'thief', finisherType: COMBO_FINISHER.BLAST }]
         },
-        {
-          type: 'condition' as const,
-          condition: CONDITION.BLEEDING,
-          stacks: 1,
-          duration: 8,
-          actorType: ACTOR.PLAYER
-        },
-        {
-          type: 'condition' as const,
-          condition: CONDITION.POISONED,
-          stacks: 1,
-          duration: 1,
-          actorType: ACTOR.PLAYER
-        },
-        {
-          type: 'condition' as const,
-          condition: CONDITION.CRIPPLED,
-          stacks: 1,
-          duration: 4,
-          actorType: ACTOR.PLAYER
-        }
+        { type: 'condition' as const, condition: CONDITION.BLEEDING, stacks: 1, duration: 8, actorType: ACTOR.PLAYER },
+        { type: 'condition' as const, condition: CONDITION.POISONED, stacks: 1, duration: 1, actorType: ACTOR.PLAYER },
+        { type: 'condition' as const, condition: CONDITION.CRIPPLED, stacks: 1, duration: 4, actorType: ACTOR.PLAYER }
       ]
     ),
     // The axe exists after a committed throw even when its outgoing strike misses.
@@ -618,6 +570,7 @@ const maliciousAttackActions: NonNullable<RuntimeHooks<ThiefRuntimeState, ThiefS
 };
 
 /** Registers malicious attack actions with the Deadeye hook assembly. */
-export const maliciousAttackLifecycle = {
-  sideEffectHandlers: maliciousAttackActions
-} satisfies RuntimeHooks<ThiefRuntimeState, ThiefSkill>;
+export const maliciousAttackLifecycle = { sideEffectHandlers: maliciousAttackActions } satisfies RuntimeHooks<
+  ThiefRuntimeState,
+  ThiefSkill
+>;

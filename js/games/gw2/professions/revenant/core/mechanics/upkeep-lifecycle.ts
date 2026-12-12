@@ -139,8 +139,5 @@ export const revenantUpkeepLifecycle: RuntimeHooks<RevenantRuntimeState, Revenan
   modifyEffects(runtime, cast, effects) {
     return isRevenantUpkeep(cast.skill) || upkeepRelease(runtime, cast.skill) ? [] : effects;
   },
-  tasks: {
-    [REVENANT_ENERGY_DEPLETED]: starveRevenantUpkeeps,
-    ...cadenceTasks(coreCadences)
-  }
+  tasks: { [REVENANT_ENERGY_DEPLETED]: starveRevenantUpkeeps, ...cadenceTasks(coreCadences) }
 };

@@ -30,7 +30,7 @@ export function gainAffinity(runtime: RevenantRuntime, amount: number): void {
 }
 
 /** Capture the pre-grant pool so a cap crossing can reward Energy only once. */
-export const affinityGranted = defineTriggerPoint<{
-  readonly previous: number;
-  readonly maximum: number;
-}>('revenant.affinity-granted', [TRAIT.EXPANDED_CONSCIOUSNESS]);
+export const affinityGranted = defineTriggerPoint<{ readonly previous: number; readonly maximum: number }>(
+  'revenant.affinity-granted',
+  [TRAIT.EXPANDED_CONSCIOUSNESS]
+);

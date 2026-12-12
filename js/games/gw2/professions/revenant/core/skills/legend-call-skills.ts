@@ -23,13 +23,7 @@ export const REVENANT_LEGEND_CALL_SKILL_MECHANICS: Readonly<Record<number, Skill
     energyCost: 0,
     castTimeMs: 0,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 0.75,
-        hits: 1,
-        name: 'Call of the Dwarf',
-        actorType: ACTOR.PLAYER
-      },
+      { type: 'strike', coefficient: 0.75, hits: 1, name: 'Call of the Dwarf', actorType: ACTOR.PLAYER },
       {
         type: 'condition',
         condition: CONDITION.WEAKNESS,
@@ -50,13 +44,7 @@ export const REVENANT_LEGEND_CALL_SKILL_MECHANICS: Readonly<Record<number, Skill
     energyCost: 0,
     castTimeMs: 0,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 0.93,
-        hits: 1,
-        name: 'Call of the Assassin',
-        actorType: ACTOR.PLAYER
-      },
+      { type: 'strike', coefficient: 0.93, hits: 1, name: 'Call of the Assassin', actorType: ACTOR.PLAYER },
       {
         type: 'condition',
         condition: CONDITION.VULNERABILITY,
@@ -65,13 +53,7 @@ export const REVENANT_LEGEND_CALL_SKILL_MECHANICS: Readonly<Record<number, Skill
         duration: 5,
         actorType: ACTOR.PLAYER
       },
-      {
-        type: 'boon',
-        boon: BOON.QUICKNESS,
-        name: 'Call of the Assassin',
-        duration: 2,
-        stacks: 1
-      }
+      { type: 'boon', boon: BOON.QUICKNESS, name: 'Call of the Assassin', duration: 2, stacks: 1 }
     ]
   },
   [ID.CALL_OF_THE_DEMON]: {
@@ -84,13 +66,7 @@ export const REVENANT_LEGEND_CALL_SKILL_MECHANICS: Readonly<Record<number, Skill
     energyCost: 0,
     castTimeMs: 0,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 0.9,
-        hits: 1,
-        name: 'Call of the Demon',
-        actorType: ACTOR.PLAYER
-      },
+      { type: 'strike', coefficient: 0.9, hits: 1, name: 'Call of the Demon', actorType: ACTOR.PLAYER },
       {
         type: 'condition',
         condition: CONDITION.SLOW,

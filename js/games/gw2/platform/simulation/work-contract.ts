@@ -13,10 +13,7 @@ export type RuntimeWork =
   | InternalWork<'runtime.encounter', { generation: number }>
   | InternalWork<
       'runtime.announcement',
-      {
-        request: import('#gw2/platform/effects/emission.js').AnnouncementEmission;
-        event: SimulationEventBase;
-      }
+      { request: import('#gw2/platform/effects/emission.js').AnnouncementEmission; event: SimulationEventBase }
     >
   | InternalWork<'runtime.flip-expiry', { skillId: SkillId; identity: number | string }>
   | InternalWork<'runtime.complete', { reservationId: string }>

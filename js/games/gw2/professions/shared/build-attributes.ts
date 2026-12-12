@@ -47,10 +47,7 @@ export function createBuildAttributeContext<TTrait extends BuildAttributeTrait>(
   // Share the active patch context across profession attribute rules.
   const profileContext = balanceContext ?? { catalog, modifierRulesById: new Map() };
 
-  return {
-    activeTraits,
-    profileContext
-  };
+  return { activeTraits, profileContext };
 }
 
 /**

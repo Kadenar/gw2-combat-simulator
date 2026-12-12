@@ -142,10 +142,7 @@ export const firebrandTooltips = {
       const adjustment =
         ashes?.overrideTraitId !== undefined
           ? [
-              {
-                name: 'Selected adjustment',
-                detail: tooltipProfile(context, ashes.overrideTraitId).name
-              },
+              { name: 'Selected adjustment', detail: tooltipProfile(context, ashes.overrideTraitId).name },
               ...ashesBurningFacts(ashes.baseline, 'baseline per charge')
             ]
           : [];

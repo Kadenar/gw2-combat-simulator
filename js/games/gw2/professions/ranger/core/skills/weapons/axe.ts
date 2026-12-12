@@ -35,20 +35,9 @@ export const RANGER_CORE_AXE_SKILL_MECHANICS: Readonly<Record<number, SkillDefin
         type: 'strike',
         projectile: true,
         coefficient: 0.9,
-        comboFinishers: [
-          {
-            ownerId: 'ranger',
-            finisherType: COMBO_FINISHER.PROJECTILE,
-            chance: 0.2
-          }
-        ]
+        comboFinishers: [{ ownerId: 'ranger', finisherType: COMBO_FINISHER.PROJECTILE, chance: 0.2 }]
       },
-      {
-        type: 'boon',
-        boon: BOON.MIGHT,
-        duration: 5,
-        stacks: 1
-      }
+      { type: 'boon', boon: BOON.MIGHT, duration: 5, stacks: 1 }
     ])
   },
   [ID.SPLITBLADE]: {
@@ -70,20 +59,9 @@ export const RANGER_CORE_AXE_SKILL_MECHANICS: Readonly<Record<number, SkillDefin
           projectile: true,
           coefficient: 2.5,
           hits: 5,
-          comboFinishers: [
-            {
-              ownerId: 'ranger',
-              finisherType: COMBO_FINISHER.PROJECTILE,
-              chance: 0.2
-            }
-          ]
+          comboFinishers: [{ ownerId: 'ranger', finisherType: COMBO_FINISHER.PROJECTILE, chance: 0.2 }]
         },
-        {
-          type: 'condition',
-          condition: CONDITION.BLEEDING,
-          stacks: 5,
-          duration: 6
-        }
+        { type: 'condition', condition: CONDITION.BLEEDING, stacks: 5, duration: 6 }
       ]
     )
   },
@@ -97,23 +75,9 @@ export const RANGER_CORE_AXE_SKILL_MECHANICS: Readonly<Record<number, SkillDefin
     castTimeMs: 520,
     interruptCommitMs: 360,
     effects: impactEffects({ atMs: 360, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        projectile: true,
-        coefficient: 1.8
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.BLEEDING,
-        stacks: 3,
-        duration: 12
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.CHILLED,
-        stacks: 1,
-        duration: 4
-      }
+      { type: 'strike', projectile: true, coefficient: 1.8 },
+      { type: 'condition', condition: CONDITION.BLEEDING, stacks: 3, duration: 12 },
+      { type: 'condition', condition: CONDITION.CHILLED, stacks: 1, duration: 4 }
     ]),
     // Arm subsequent qualifying hits only on semantic commitment.
     sideEffects: [
@@ -148,12 +112,7 @@ export const RANGER_CORE_AXE_SKILL_MECHANICS: Readonly<Record<number, SkillDefin
           // Approximate shorter throws with the observed 880 ms return window.
           { atMs: PATH_OF_SCARS_RETURN_MS, coefficient: 1.2 }
         ],
-        comboFinishers: [
-          {
-            ownerId: 'ranger',
-            finisherType: COMBO_FINISHER.PROJECTILE
-          }
-        ]
+        comboFinishers: [{ ownerId: 'ranger', finisherType: COMBO_FINISHER.PROJECTILE }]
       },
       {
         type: 'control',
@@ -193,12 +152,7 @@ export const RANGER_CORE_AXE_SKILL_MECHANICS: Readonly<Record<number, SkillDefin
           }))
         }
       ]),
-      {
-        type: 'boon',
-        boon: BOON.RESOLUTION,
-        duration: 4,
-        stacks: 1
-      }
+      { type: 'boon', boon: BOON.RESOLUTION, duration: 4, stacks: 1 }
     ]
   }
 };
@@ -228,12 +182,7 @@ export const RANGER_CORE_AXE_EXTRA_SKILLS: readonly Skill[] = [
           // Approximate longer throws with the observed 1,640 ms return window.
           { atMs: PATH_OF_SCARS_MAX_RANGE_RETURN_MS, coefficient: 1.2 }
         ],
-        comboFinishers: [
-          {
-            ownerId: 'ranger',
-            finisherType: COMBO_FINISHER.PROJECTILE
-          }
-        ]
+        comboFinishers: [{ ownerId: 'ranger', finisherType: COMBO_FINISHER.PROJECTILE }]
       },
       {
         type: 'control',

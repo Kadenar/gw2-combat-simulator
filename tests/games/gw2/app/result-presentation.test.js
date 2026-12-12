@@ -87,18 +87,9 @@ test('result sorting handles defaults, numeric directions, strings, and cycling'
     sortResultRows(rows, columns, 'name', 'asc').map((row) => row.name),
     ['Alpha', 'Beta']
   );
-  assert.deepEqual(nextResultSortState(null, null, 'dps'), {
-    column: 'dps',
-    direction: 'desc'
-  });
-  assert.deepEqual(nextResultSortState('dps', 'desc', 'dps'), {
-    column: 'dps',
-    direction: 'asc'
-  });
-  assert.deepEqual(nextResultSortState('dps', 'asc', 'dps'), {
-    column: null,
-    direction: null
-  });
+  assert.deepEqual(nextResultSortState(null, null, 'dps'), { column: 'dps', direction: 'desc' });
+  assert.deepEqual(nextResultSortState('dps', 'desc', 'dps'), { column: 'dps', direction: 'asc' });
+  assert.deepEqual(nextResultSortState('dps', 'asc', 'dps'), { column: null, direction: null });
 });
 
 // Duration labels retain numeric sorting, while non-player rows show an unavailable value.
@@ -197,22 +188,9 @@ test('shared results render summaries, totals, contributions, and icons', () => 
   );
   mountModifierContributions(container, {
     contributions: [
-      {
-        name: 'Bonus',
-        dpsIncrease: 12,
-        pctIncrease: 1.5,
-        icon: 'bonus.png'
-      },
-      {
-        name: 'Noise',
-        dpsIncrease: -0.1,
-        pctIncrease: -0.001
-      },
-      {
-        name: 'Penalty',
-        dpsIncrease: -12,
-        pctIncrease: -1.5
-      }
+      { name: 'Bonus', dpsIncrease: 12, pctIncrease: 1.5, icon: 'bonus.png' },
+      { name: 'Noise', dpsIncrease: -0.1, pctIncrease: -0.001 },
+      { name: 'Penalty', dpsIncrease: -12, pctIncrease: -1.5 }
     ],
     contributionsStale: false
   });
@@ -267,48 +245,15 @@ test('skill damage rows group player damage before owned entities', () => {
 
   mountDamageBreakdown(container, {
     skillRows: [
-      {
-        name: 'Player Low',
-        strike: 6,
-        condition: 4,
-        total: 10,
-        dps: 2,
-        group: 'Player'
-      },
-      {
-        name: 'Entity High',
-        strike: 75,
-        condition: 25,
-        total: 100,
-        dps: 20,
-        group: 'Entities'
-      },
-      {
-        name: 'Player High',
-        strike: 15,
-        condition: 5,
-        total: 20,
-        dps: 4,
-        group: 'Player'
-      },
-      {
-        name: 'Entity Low',
-        strike: 30,
-        condition: 20,
-        total: 50,
-        dps: 10,
-        group: 'Entities'
-      }
+      { name: 'Player Low', strike: 6, condition: 4, total: 10, dps: 2, group: 'Player' },
+      { name: 'Entity High', strike: 75, condition: 25, total: 100, dps: 20, group: 'Entities' },
+      { name: 'Player High', strike: 15, condition: 5, total: 20, dps: 4, group: 'Player' },
+      { name: 'Entity Low', strike: 30, condition: 20, total: 50, dps: 10, group: 'Entities' }
     ],
     skillColumns: [
       { key: 'name', label: 'Skill', numeric: false },
       { key: 'strike', label: 'Strike', numeric: true },
-      {
-        key: 'condition',
-        label: 'Condition',
-        numeric: true,
-        className: 'condi'
-      },
+      { key: 'condition', label: 'Condition', numeric: true, className: 'condi' },
       { key: 'total', label: 'Total', numeric: true, className: 'total' },
       { key: 'dps', label: 'DPS', numeric: true, className: 'dps' }
     ],

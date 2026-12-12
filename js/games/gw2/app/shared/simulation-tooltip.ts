@@ -356,10 +356,7 @@ export function traitSkillTooltip(
 ): DescribeSimulationTooltip {
   return (context, entity) => {
     const trait = traitTooltip(description, facts)(context, entity);
-    return {
-      ...trait,
-      facts: [...trait.facts, ...skillIds.flatMap((id) => invokedSkillFacts(context, id))]
-    };
+    return { ...trait, facts: [...trait.facts, ...skillIds.flatMap((id) => invokedSkillFacts(context, id))] };
   };
 }
 
@@ -768,11 +765,7 @@ export function describeSimulationSkill(
   if (describe) model = describe(context, skill, undefined, build);
   else {
     const effects = simulationEffectFacts(skill.effects);
-    model = {
-      ...effects,
-      description: ordinarySkillDescription(skill),
-      incomplete: effects.incomplete
-    };
+    model = { ...effects, description: ordinarySkillDescription(skill), incomplete: effects.incomplete };
   }
 
   const facts: TooltipFact[] = [];
@@ -799,10 +792,7 @@ export function describeSimulationSkill(
           ? { ...fact, name: 'Energy cost', detail: tooltipDecimal(costs.energyCost) }
           : fact
       )
-      .map((fact) => ({
-        ...fact,
-        icon: fact.icon || tooltipFactIcon(fact.name)
-      }))
+      .map((fact) => ({ ...fact, icon: fact.icon || tooltipFactIcon(fact.name) }))
   };
   const grouped = presentation.groupSkillFacts?.(tooltip, skill, build) ?? tooltip;
   // Keep strike packets and their conditional bonuses together without crossing section or tab boundaries.

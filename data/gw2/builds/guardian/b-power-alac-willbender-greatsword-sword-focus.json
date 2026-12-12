@@ -29,40 +29,16 @@
   "utility": "Superior Sharpening Stone",
   "jadeBotCore": true,
   "infusions": [
-    {
-      "stat": "Power",
-      "count": 18
-    },
-    {
-      "stat": "Precision",
-      "count": 0
-    },
-    {
-      "stat": "Condition Damage",
-      "count": 0
-    }
+    { "stat": "Power", "count": 18 },
+    { "stat": "Precision", "count": 0 },
+    { "stat": "Condition Damage", "count": 0 }
   ],
   "specializations": [
-    {
-      "name": "Zeal",
-      "traits": "2-2-3"
-    },
-    {
-      "name": "Virtues",
-      "traits": "1-1-1"
-    },
-    {
-      "name": "Willbender",
-      "traits": "2-2-1"
-    }
+    { "name": "Zeal", "traits": "2-2-3" },
+    { "name": "Virtues", "traits": "1-1-1" },
+    { "name": "Willbender", "traits": "2-2-1" }
   ],
-  "selectedSkillIds": {
-    "Heal": 21664,
-    "Utility1": 9168,
-    "Utility2": 62608,
-    "Utility3": 9093,
-    "Elite": 62561
-  },
+  "selectedSkillIds": { "Heal": 21664, "Utility1": 9168, "Utility2": 62608, "Utility3": 9093, "Elite": 62561 },
   "assumptions": {
     "simulationMode": "deterministic",
     "might": 25,

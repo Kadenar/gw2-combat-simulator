@@ -189,10 +189,7 @@ function advanceAutoattackChains(
   for (const [root, expected] of pending) {
     if (root === castChainRootId) continue;
 
-    const overrideContext: AutoattackChainContext = {
-      chainRootId: root,
-      interruptingSkill: skill
-    };
+    const overrideContext: AutoattackChainContext = { chainRootId: root, interruptingSkill: skill };
     const override = matchingOverride(overrides, overrideContext);
     // Skill type is irrelevant: only a nonzero cast whose damage lands by cast end
     // interrupts the pending chain unless a profession declares a narrow exception.
@@ -201,11 +198,7 @@ function advanceAutoattackChains(
     if (decision === 'reset') delete chains[root];
 
     changes.push(
-      Object.freeze({
-        chainRootId: root,
-        nextSkillId: decision === 'preserve' ? expected : null,
-        decision
-      })
+      Object.freeze({ chainRootId: root, nextSkillId: decision === 'preserve' ? expected : null, decision })
     );
   }
 
@@ -222,9 +215,5 @@ function advanceAutoattackChains(
     );
   }
 
-  return Object.freeze({
-    committed,
-    castChainRootId,
-    transitions: Object.freeze(changes)
-  });
+  return Object.freeze({ committed, castChainRootId, transitions: Object.freeze(changes) });
 }

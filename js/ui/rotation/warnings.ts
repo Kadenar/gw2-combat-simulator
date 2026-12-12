@@ -3,10 +3,7 @@ import { escapeHtml } from '#ui/shared/html.js';
 export interface RotationWarning {
   readonly message: string;
   readonly time: string;
-  readonly action?: {
-    readonly label: string;
-    readonly activate: () => void;
-  };
+  readonly action?: { readonly label: string; readonly activate: () => void };
 }
 
 export interface RotationWarningOptions {

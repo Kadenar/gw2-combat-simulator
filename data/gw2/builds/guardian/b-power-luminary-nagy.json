@@ -30,40 +30,16 @@
   "utility": "Superior Sharpening Stone",
   "jadeBotCore": true,
   "infusions": [
-    {
-      "stat": "Power",
-      "count": 18
-    },
-    {
-      "stat": "Precision",
-      "count": 0
-    },
-    {
-      "stat": "Condition Damage",
-      "count": 0
-    }
+    { "stat": "Power", "count": 18 },
+    { "stat": "Precision", "count": 0 },
+    { "stat": "Condition Damage", "count": 0 }
   ],
   "specializations": [
-    {
-      "name": "Zeal",
-      "traits": "2-2-3"
-    },
-    {
-      "name": "Radiance",
-      "traits": "2-3-3"
-    },
-    {
-      "name": "Luminary",
-      "traits": "3-3-2"
-    }
+    { "name": "Zeal", "traits": "2-2-3" },
+    { "name": "Radiance", "traits": "2-3-3" },
+    { "name": "Luminary", "traits": "3-3-2" }
   ],
-  "selectedSkillIds": {
-    "Heal": 21664,
-    "Utility1": 76813,
-    "Utility2": 9093,
-    "Utility3": 77078,
-    "Elite": 76687
-  },
+  "selectedSkillIds": { "Heal": 21664, "Utility1": 76813, "Utility2": 9093, "Utility3": 77078, "Elite": 76687 },
   "assumptions": {
     "simulationMode": "deterministic",
     "might": 25,

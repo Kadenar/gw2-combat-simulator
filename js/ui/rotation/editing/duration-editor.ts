@@ -21,10 +21,7 @@ export function validateDurationMs(rawValue: string | number, minimumMs = 1, ste
   const minimum = Math.max(1, Math.round(Number(minimumMs) || 1));
 
   if (!Number.isFinite(parsed) || parsed < minimum) {
-    return {
-      valid: false,
-      error: `Enter a duration of at least ${minimum} ms.`
-    };
+    return { valid: false, error: `Enter a duration of at least ${minimum} ms.` };
   }
 
   // Validate typed values before rounding so fractional inputs cannot bypass the configured duration grid.

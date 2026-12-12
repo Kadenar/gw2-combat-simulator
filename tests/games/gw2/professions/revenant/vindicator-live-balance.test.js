@@ -124,13 +124,7 @@ test('moved dodge traits and adept Energy Meld traits remain functional in live 
     if (choices.startsWith('2'))
       assert.equal(
         effectiveRevenantEnergyCost(
-          {
-            catalog: live.catalog,
-            specialization: 'Vindicator',
-            time: 0,
-            state: {},
-            traits: new Set(ids)
-          },
+          { catalog: live.catalog, specialization: 'Vindicator', time: 0, state: {}, traits: new Set(ids) },
           live.catalog.skillsById.get(SKILL.ENERGY_MELD)
         ),
         0

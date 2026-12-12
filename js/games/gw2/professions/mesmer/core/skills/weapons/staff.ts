@@ -53,20 +53,8 @@ export const MESMER_WEAPONS_STAFF_SKILL_MECHANICS: Readonly<Record<number, Skill
         timingScale: 'fixed',
         persistsAfterInterrupt: true
       },
-      {
-        type: 'condition',
-        condition: CONDITION.TORMENT,
-        duration: 5,
-        stacks: 1,
-        persistsAfterInterrupt: true
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.CONFUSION,
-        duration: 5,
-        stacks: 1,
-        persistsAfterInterrupt: true
-      }
+      { type: 'condition', condition: CONDITION.TORMENT, duration: 5, stacks: 1, persistsAfterInterrupt: true },
+      { type: 'condition', condition: CONDITION.CONFUSION, duration: 5, stacks: 1, persistsAfterInterrupt: true }
     ]
   },
   [ID.PHASE_RETREAT]: {
@@ -79,18 +67,9 @@ export const MESMER_WEAPONS_STAFF_SKILL_MECHANICS: Readonly<Record<number, Skill
     cooldown: 8,
     shadowstepSkill: true,
     peithaImpactDelayMs: 840,
-    resource: {
-      mode: 'add',
-      count: 1
-    },
+    resource: { mode: 'add', count: 1 },
     castTimeMs: 0,
-    comboFinishers: [
-      {
-        ownerId: 'mesmer',
-        finisherType: COMBO_FINISHER.LEAP,
-        fieldSelectionAnchor: 'castStart'
-      }
-    ],
+    comboFinishers: [{ ownerId: 'mesmer', finisherType: COMBO_FINISHER.LEAP, fieldSelectionAnchor: 'castStart' }],
     effects: []
   },
   [ID.PHANTASMAL_WARLOCK]: {
@@ -104,10 +83,7 @@ export const MESMER_WEAPONS_STAFF_SKILL_MECHANICS: Readonly<Record<number, Skill
     // The summon owns its attack and conversion timeline independently of the player cast.
     phantasmTiming: WARLOCK_ATTACK,
     phantasm: true,
-    resource: {
-      mode: 'phantasm',
-      count: 2
-    },
+    resource: { mode: 'phantasm', count: 2 },
     phantasmSummonProgress: 600 / 880,
     castTimeMs: 880,
     interruptCommitMs: 600,
@@ -147,13 +123,7 @@ export const MESMER_WEAPONS_STAFF_SKILL_MECHANICS: Readonly<Record<number, Skill
     castTimeMs: 0,
     effects: [
       // The self aura must reach aura-gain traits independently of the offensive conditions.
-      {
-        type: 'aura',
-        name: AURA.CHAOS,
-        actorType: ACTOR.PLAYER,
-        aura: AURA.CHAOS,
-        duration: 5
-      },
+      { type: 'aura', name: AURA.CHAOS, actorType: ACTOR.PLAYER, aura: AURA.CHAOS, duration: 5 },
       // The activation blinds once for five seconds, independently of its Confusion.
       {
         type: 'condition',
@@ -163,12 +133,7 @@ export const MESMER_WEAPONS_STAFF_SKILL_MECHANICS: Readonly<Record<number, Skill
         source: 'Player',
         actorType: ACTOR.PLAYER
       },
-      {
-        type: 'condition',
-        condition: CONDITION.CONFUSION,
-        duration: 5,
-        stacks: 3
-      }
+      { type: 'condition', condition: CONDITION.CONFUSION, duration: 5, stacks: 3 }
     ]
   },
   [ID.CHAOS_STORM]: {

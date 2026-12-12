@@ -58,10 +58,7 @@ export function weaponSetActiveSegments(
     segmentStart = at;
   }
 
-  segments.push({
-    weaponSet: activeSet,
-    durationMs: timelineEnd - segmentStart
-  });
+  segments.push({ weaponSet: activeSet, durationMs: timelineEnd - segmentStart });
   return segments;
 }
 

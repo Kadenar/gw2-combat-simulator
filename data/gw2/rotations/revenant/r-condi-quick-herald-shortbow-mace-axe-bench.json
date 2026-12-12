@@ -9,1523 +9,359 @@
     "reportDps": 31878
   },
   "rotation": [
-    {
-      "type": "cast",
-      "skillId": 26644
-    },
-    {
-      "type": "cast",
-      "skillId": 28379
-    },
-    {
-      "type": "cast",
-      "skillId": 27014
-    },
-    {
-      "type": "cast",
-      "skillId": 29371
-    },
-    {
-      "type": "cast",
-      "skillId": 51696
-    },
-    {
-      "type": "cast",
-      "skillId": 43993
-    },
-    {
-      "type": "cast",
-      "skillId": 41829
-    },
-    {
-      "type": "combat-start"
-    },
-    {
-      "type": "cast",
-      "skillId": 27162
-    },
-    {
-      "type": "cast",
-      "skillId": 28113
-    },
-    {
-      "type": "cast",
-      "skillId": -4,
-      "concurrentOffsetMs": 200
-    },
-    {
-      "type": "cast",
-      "skillId": 28287
-    },
-    {
-      "type": "cast",
-      "skillId": -3
-    },
-    {
-      "type": "wait",
-      "durationMs": 40
-    },
-    {
-      "type": "cast",
-      "skillId": 27066,
-      "interruptAfterMs": 80
-    },
-    {
-      "type": "cast",
-      "skillId": 28357
-    },
-    {
-      "type": "wait",
-      "durationMs": 40
-    },
-    {
-      "type": "cast",
-      "skillId": 27964
-    },
-    {
-      "type": "cast",
-      "skillId": 27066,
-      "interruptAfterMs": 360
-    },
-    {
-      "type": "cast",
-      "skillId": 28409
-    },
-    {
-      "type": "cast",
-      "skillId": 26730
-    },
-    {
-      "type": "cast",
-      "skillId": 26666,
-      "interruptAfterMs": 520
-    },
-    {
-      "type": "cast",
-      "skillId": 28357
-    },
-    {
-      "type": "wait",
-      "durationMs": 40
-    },
-    {
-      "type": "cast",
-      "skillId": 27066
-    },
-    {
-      "type": "cast",
-      "skillId": 26730
-    },
-    {
-      "type": "cast",
-      "skillId": 26666
-    },
-    {
-      "type": "cast",
-      "skillId": 27066
-    },
-    {
-      "type": "cast",
-      "skillId": 26730
-    },
-    {
-      "type": "cast",
-      "skillId": 26666,
-      "interruptAfterMs": 520
-    },
-    {
-      "type": "cast",
-      "skillId": 28357
-    },
-    {
-      "type": "wait",
-      "durationMs": 40
-    },
-    {
-      "type": "cast",
-      "skillId": 27066
-    },
-    {
-      "type": "cast",
-      "skillId": 26730
-    },
-    {
-      "type": "cast",
-      "skillId": 26666,
-      "interruptAfterMs": 40
-    },
-    {
-      "type": "cast",
-      "skillId": 27964
-    },
-    {
-      "type": "cast",
-      "skillId": -4,
-      "concurrentOffsetMs": 840
-    },
-    {
-      "type": "cast",
-      "skillId": 27066,
-      "interruptAfterMs": 120
-    },
-    {
-      "type": "cast",
-      "skillId": 27014,
-      "concurrentOffsetMs": 0
-    },
-    {
-      "type": "cast",
-      "skillId": 27162
-    },
-    {
-      "type": "cast",
-      "skillId": 26644,
-      "concurrentOffsetMs": 120
-    },
-    {
-      "type": "cast",
-      "skillId": 28113
-    },
-    {
-      "type": "cast",
-      "skillId": 28357,
-      "interruptAfterMs": 520
-    },
-    {
-      "type": "cast",
-      "skillId": -3
-    },
-    {
-      "type": "wait",
-      "durationMs": 80
-    },
-    {
-      "type": "cast",
-      "skillId": 43993
-    },
-    {
-      "type": "cast",
-      "skillId": 40175
-    },
-    {
-      "type": "cast",
-      "skillId": 41829
-    },
-    {
-      "type": "cast",
-      "skillId": 41820
-    },
-    {
-      "type": "cast",
-      "skillId": 27760,
-      "concurrentOffsetMs": 120
-    },
-    {
-      "type": "wait",
-      "durationMs": 160
-    },
-    {
-      "type": "cast",
-      "skillId": 40497
-    },
-    {
-      "type": "cast",
-      "skillId": 29371,
-      "concurrentOffsetMs": 200
-    },
-    {
-      "type": "cast",
-      "skillId": 40497
-    },
-    {
-      "type": "cast",
-      "skillId": 40497
-    },
-    {
-      "type": "cast",
-      "skillId": 40497,
-      "interruptAfterMs": 120
-    },
-    {
-      "type": "cast",
-      "skillId": 40175
-    },
-    {
-      "type": "cast",
-      "skillId": 40497
-    },
-    {
-      "type": "cast",
-      "skillId": 40497
-    },
-    {
-      "type": "cast",
-      "skillId": 40497,
-      "interruptAfterMs": 440
-    },
-    {
-      "type": "cast",
-      "skillId": 28075
-    },
-    {
-      "type": "cast",
-      "skillId": 51696
-    },
-    {
-      "type": "cast",
-      "skillId": 40175
-    },
-    {
-      "type": "cast",
-      "skillId": 40497,
-      "interruptAfterMs": 40
-    },
-    {
-      "type": "cast",
-      "skillId": 43993
-    },
-    {
-      "type": "cast",
-      "skillId": 41829
-    },
-    {
-      "type": "cast",
-      "skillId": 27014,
-      "concurrentOffsetMs": 280
-    },
-    {
-      "type": "cast",
-      "skillId": 27162
-    },
-    {
-      "type": "cast",
-      "skillId": 26644,
-      "concurrentOffsetMs": 240
-    },
-    {
-      "type": "cast",
-      "skillId": 40497,
-      "interruptAfterMs": 40
-    },
-    {
-      "type": "cast",
-      "skillId": 28113
-    },
-    {
-      "type": "cast",
-      "skillId": -4,
-      "concurrentOffsetMs": 200
-    },
-    {
-      "type": "cast",
-      "skillId": 28287,
-      "interruptAfterMs": 400
-    },
-    {
-      "type": "cast",
-      "skillId": -3
-    },
-    {
-      "type": "wait",
-      "durationMs": 160
-    },
-    {
-      "type": "cast",
-      "skillId": 28357
-    },
-    {
-      "type": "wait",
-      "durationMs": 80
-    },
-    {
-      "type": "cast",
-      "skillId": 27964
-    },
-    {
-      "type": "cast",
-      "skillId": 27066,
-      "interruptAfterMs": 360
-    },
-    {
-      "type": "cast",
-      "skillId": 28409
-    },
-    {
-      "type": "cast",
-      "skillId": 26730
-    },
-    {
-      "type": "cast",
-      "skillId": 26666,
-      "interruptAfterMs": 480
-    },
-    {
-      "type": "cast",
-      "skillId": 28357
-    },
-    {
-      "type": "cast",
-      "skillId": 27066
-    },
-    {
-      "type": "cast",
-      "skillId": 26730
-    },
-    {
-      "type": "cast",
-      "skillId": 26666
-    },
-    {
-      "type": "cast",
-      "skillId": 27066
-    },
-    {
-      "type": "cast",
-      "skillId": 26730
-    },
-    {
-      "type": "cast",
-      "skillId": 26666,
-      "interruptAfterMs": 520
-    },
-    {
-      "type": "cast",
-      "skillId": 28357
-    },
-    {
-      "type": "wait",
-      "durationMs": 40
-    },
-    {
-      "type": "cast",
-      "skillId": 27066
-    },
-    {
-      "type": "cast",
-      "skillId": 26730
-    },
-    {
-      "type": "cast",
-      "skillId": 26666,
-      "interruptAfterMs": 80
-    },
-    {
-      "type": "cast",
-      "skillId": 27964
-    },
-    {
-      "type": "cast",
-      "skillId": -4,
-      "concurrentOffsetMs": 600
-    },
-    {
-      "type": "cast",
-      "skillId": 27014,
-      "concurrentOffsetMs": 280
-    },
-    {
-      "type": "cast",
-      "skillId": 27066,
-      "interruptAfterMs": 40
-    },
-    {
-      "type": "cast",
-      "skillId": 27162
-    },
-    {
-      "type": "cast",
-      "skillId": 26644,
-      "concurrentOffsetMs": 120
-    },
-    {
-      "type": "cast",
-      "skillId": 28113
-    },
-    {
-      "type": "cast",
-      "skillId": 28357,
-      "interruptAfterMs": 520
-    },
-    {
-      "type": "cast",
-      "skillId": -3
-    },
-    {
-      "type": "wait",
-      "durationMs": 120
-    },
-    {
-      "type": "cast",
-      "skillId": 43993
-    },
-    {
-      "type": "cast",
-      "skillId": 40175
-    },
-    {
-      "type": "cast",
-      "skillId": 41829
-    },
-    {
-      "type": "cast",
-      "skillId": 41820
-    },
-    {
-      "type": "cast",
-      "skillId": 27760,
-      "concurrentOffsetMs": 40
-    },
-    {
-      "type": "cast",
-      "skillId": 29371,
-      "concurrentOffsetMs": 120
-    },
-    {
-      "type": "wait",
-      "durationMs": 160
-    },
-    {
-      "type": "cast",
-      "skillId": 40497
-    },
-    {
-      "type": "cast",
-      "skillId": 40497
-    },
-    {
-      "type": "cast",
-      "skillId": 40497
-    },
-    {
-      "type": "cast",
-      "skillId": 40497,
-      "interruptAfterMs": 40
-    },
-    {
-      "type": "cast",
-      "skillId": 40175
-    },
-    {
-      "type": "cast",
-      "skillId": 40497
-    },
-    {
-      "type": "cast",
-      "skillId": 40497
-    },
-    {
-      "type": "cast",
-      "skillId": 40497,
-      "interruptAfterMs": 440
-    },
-    {
-      "type": "cast",
-      "skillId": 28075
-    },
-    {
-      "type": "cast",
-      "skillId": 51696
-    },
-    {
-      "type": "cast",
-      "skillId": 40175
-    },
-    {
-      "type": "cast",
-      "skillId": 40497,
-      "interruptAfterMs": 120
-    },
-    {
-      "type": "cast",
-      "skillId": 43993
-    },
-    {
-      "type": "cast",
-      "skillId": 41829
-    },
-    {
-      "type": "cast",
-      "skillId": 27014,
-      "concurrentOffsetMs": 280
-    },
-    {
-      "type": "cast",
-      "skillId": 27162
-    },
-    {
-      "type": "cast",
-      "skillId": 26644,
-      "concurrentOffsetMs": 200
-    },
-    {
-      "type": "cast",
-      "skillId": 28113
-    },
-    {
-      "type": "cast",
-      "skillId": -4,
-      "concurrentOffsetMs": 280
-    },
-    {
-      "type": "cast",
-      "skillId": 28287
-    },
-    {
-      "type": "cast",
-      "skillId": -3
-    },
-    {
-      "type": "wait",
-      "durationMs": 40
-    },
-    {
-      "type": "cast",
-      "skillId": 27066,
-      "interruptAfterMs": 80
-    },
-    {
-      "type": "cast",
-      "skillId": 28357
-    },
-    {
-      "type": "cast",
-      "skillId": 27964
-    },
-    {
-      "type": "cast",
-      "skillId": 27066,
-      "interruptAfterMs": 400
-    },
-    {
-      "type": "wait",
-      "durationMs": 40
-    },
-    {
-      "type": "cast",
-      "skillId": 28409
-    },
-    {
-      "type": "cast",
-      "skillId": 26730
-    },
-    {
-      "type": "cast",
-      "skillId": 26666,
-      "interruptAfterMs": 520
-    },
-    {
-      "type": "cast",
-      "skillId": 28357
-    },
-    {
-      "type": "wait",
-      "durationMs": 40
-    },
-    {
-      "type": "cast",
-      "skillId": 27066
-    },
-    {
-      "type": "cast",
-      "skillId": 26730
-    },
-    {
-      "type": "cast",
-      "skillId": 26666
-    },
-    {
-      "type": "cast",
-      "skillId": 27066
-    },
-    {
-      "type": "cast",
-      "skillId": 26730
-    },
-    {
-      "type": "cast",
-      "skillId": 26666,
-      "interruptAfterMs": 520
-    },
-    {
-      "type": "cast",
-      "skillId": 28357
-    },
-    {
-      "type": "wait",
-      "durationMs": 80
-    },
-    {
-      "type": "cast",
-      "skillId": 27066
-    },
-    {
-      "type": "cast",
-      "skillId": 26730
-    },
-    {
-      "type": "cast",
-      "skillId": 26666,
-      "interruptAfterMs": 40
-    },
-    {
-      "type": "cast",
-      "skillId": 27964
-    },
-    {
-      "type": "cast",
-      "skillId": -4,
-      "concurrentOffsetMs": 640
-    },
-    {
-      "type": "cast",
-      "skillId": 27014
-    },
-    {
-      "type": "cast",
-      "skillId": 27066,
-      "interruptAfterMs": 80
-    },
-    {
-      "type": "cast",
-      "skillId": 27162
-    },
-    {
-      "type": "cast",
-      "skillId": 26644,
-      "concurrentOffsetMs": 120
-    },
-    {
-      "type": "cast",
-      "skillId": 28113
-    },
-    {
-      "type": "cast",
-      "skillId": 28357,
-      "interruptAfterMs": 560
-    },
-    {
-      "type": "cast",
-      "skillId": -3
-    },
-    {
-      "type": "wait",
-      "durationMs": 40
-    },
-    {
-      "type": "cast",
-      "skillId": 40497,
-      "interruptAfterMs": 40
-    },
-    {
-      "type": "cast",
-      "skillId": 43993
-    },
-    {
-      "type": "cast",
-      "skillId": 40175
-    },
-    {
-      "type": "cast",
-      "skillId": 41829
-    },
-    {
-      "type": "cast",
-      "skillId": 41820
-    },
-    {
-      "type": "cast",
-      "skillId": 27760,
-      "concurrentOffsetMs": 40
-    },
-    {
-      "type": "cast",
-      "skillId": 29371,
-      "concurrentOffsetMs": 160
-    },
-    {
-      "type": "wait",
-      "durationMs": 160
-    },
-    {
-      "type": "cast",
-      "skillId": 40497
-    },
-    {
-      "type": "cast",
-      "skillId": 40497
-    },
-    {
-      "type": "cast",
-      "skillId": 40497
-    },
-    {
-      "type": "cast",
-      "skillId": 40497,
-      "interruptAfterMs": 80
-    },
-    {
-      "type": "cast",
-      "skillId": 40175
-    },
-    {
-      "type": "cast",
-      "skillId": 40497
-    },
-    {
-      "type": "cast",
-      "skillId": 40497
-    },
-    {
-      "type": "cast",
-      "skillId": 40497,
-      "interruptAfterMs": 400
-    },
-    {
-      "type": "wait",
-      "durationMs": 80
-    },
-    {
-      "type": "cast",
-      "skillId": 28075
-    },
-    {
-      "type": "cast",
-      "skillId": 51696
-    },
-    {
-      "type": "cast",
-      "skillId": 40175
-    },
-    {
-      "type": "cast",
-      "skillId": 43993
-    },
-    {
-      "type": "cast",
-      "skillId": 41829
-    },
-    {
-      "type": "cast",
-      "skillId": 27014,
-      "concurrentOffsetMs": 280
-    },
-    {
-      "type": "cast",
-      "skillId": 27162
-    },
-    {
-      "type": "cast",
-      "skillId": 26644,
-      "concurrentOffsetMs": 240
-    },
-    {
-      "type": "cast",
-      "skillId": 28113
-    },
-    {
-      "type": "cast",
-      "skillId": -4,
-      "concurrentOffsetMs": 240
-    },
-    {
-      "type": "cast",
-      "skillId": 28287
-    },
-    {
-      "type": "cast",
-      "skillId": -3
-    },
-    {
-      "type": "wait",
-      "durationMs": 40
-    },
-    {
-      "type": "cast",
-      "skillId": 27066,
-      "interruptAfterMs": 80
-    },
-    {
-      "type": "cast",
-      "skillId": 28357
-    },
-    {
-      "type": "wait",
-      "durationMs": 80
-    },
-    {
-      "type": "cast",
-      "skillId": 27964
-    },
-    {
-      "type": "cast",
-      "skillId": 27066,
-      "interruptAfterMs": 400
-    },
-    {
-      "type": "wait",
-      "durationMs": 40
-    },
-    {
-      "type": "cast",
-      "skillId": 28409
-    },
-    {
-      "type": "cast",
-      "skillId": 26730
-    },
-    {
-      "type": "cast",
-      "skillId": 26666,
-      "interruptAfterMs": 520
-    },
-    {
-      "type": "cast",
-      "skillId": 28357
-    },
-    {
-      "type": "cast",
-      "skillId": 27066
-    },
-    {
-      "type": "cast",
-      "skillId": 26730
-    },
-    {
-      "type": "cast",
-      "skillId": 26666
-    },
-    {
-      "type": "cast",
-      "skillId": 27066
-    },
-    {
-      "type": "cast",
-      "skillId": 26730
-    },
-    {
-      "type": "cast",
-      "skillId": 26666,
-      "interruptAfterMs": 520
-    },
-    {
-      "type": "cast",
-      "skillId": 28357
-    },
-    {
-      "type": "wait",
-      "durationMs": 80
-    },
-    {
-      "type": "cast",
-      "skillId": 27066
-    },
-    {
-      "type": "cast",
-      "skillId": 26730
-    },
-    {
-      "type": "cast",
-      "skillId": 26666,
-      "interruptAfterMs": 80
-    },
-    {
-      "type": "cast",
-      "skillId": 27964
-    },
-    {
-      "type": "cast",
-      "skillId": -4,
-      "concurrentOffsetMs": 560
-    },
-    {
-      "type": "cast",
-      "skillId": 27014,
-      "concurrentOffsetMs": 280
-    },
-    {
-      "type": "cast",
-      "skillId": 27066,
-      "interruptAfterMs": 40
-    },
-    {
-      "type": "cast",
-      "skillId": 27162
-    },
-    {
-      "type": "cast",
-      "skillId": 26644,
-      "concurrentOffsetMs": 80
-    },
-    {
-      "type": "cast",
-      "skillId": 28113
-    },
-    {
-      "type": "cast",
-      "skillId": 28357,
-      "interruptAfterMs": 520
-    },
-    {
-      "type": "cast",
-      "skillId": -3
-    },
-    {
-      "type": "wait",
-      "durationMs": 120
-    },
-    {
-      "type": "cast",
-      "skillId": 43993
-    },
-    {
-      "type": "cast",
-      "skillId": 40175
-    },
-    {
-      "type": "cast",
-      "skillId": 41829
-    },
-    {
-      "type": "cast",
-      "skillId": 41820
-    },
-    {
-      "type": "cast",
-      "skillId": 27760,
-      "concurrentOffsetMs": 80
-    },
-    {
-      "type": "cast",
-      "skillId": 29371,
-      "concurrentOffsetMs": 160
-    },
-    {
-      "type": "wait",
-      "durationMs": 160
-    },
-    {
-      "type": "cast",
-      "skillId": 40497
-    },
-    {
-      "type": "cast",
-      "skillId": 40497
-    },
-    {
-      "type": "cast",
-      "skillId": 40497
-    },
-    {
-      "type": "cast",
-      "skillId": 40497,
-      "interruptAfterMs": 40
-    },
-    {
-      "type": "cast",
-      "skillId": 40175
-    },
-    {
-      "type": "cast",
-      "skillId": 40497
-    },
-    {
-      "type": "cast",
-      "skillId": 40497
-    },
-    {
-      "type": "cast",
-      "skillId": 40497,
-      "interruptAfterMs": 400
-    },
-    {
-      "type": "wait",
-      "durationMs": 80
-    },
-    {
-      "type": "cast",
-      "skillId": 28075
-    },
-    {
-      "type": "cast",
-      "skillId": 51696
-    },
-    {
-      "type": "cast",
-      "skillId": 40175
-    },
-    {
-      "type": "cast",
-      "skillId": 43993
-    },
-    {
-      "type": "cast",
-      "skillId": 41829
-    },
-    {
-      "type": "cast",
-      "skillId": 27014,
-      "concurrentOffsetMs": 320
-    },
-    {
-      "type": "cast",
-      "skillId": 40497,
-      "interruptAfterMs": 40
-    },
-    {
-      "type": "cast",
-      "skillId": 27162
-    },
-    {
-      "type": "cast",
-      "skillId": 26644,
-      "concurrentOffsetMs": 40
-    },
-    {
-      "type": "cast",
-      "skillId": 40497,
-      "interruptAfterMs": 80
-    },
-    {
-      "type": "cast",
-      "skillId": 28113
-    },
-    {
-      "type": "cast",
-      "skillId": -4,
-      "concurrentOffsetMs": 520
-    },
-    {
-      "type": "cast",
-      "skillId": 28287
-    },
-    {
-      "type": "cast",
-      "skillId": 40497,
-      "interruptAfterMs": 40
-    },
-    {
-      "type": "cast",
-      "skillId": -3
-    },
-    {
-      "type": "wait",
-      "durationMs": 120
-    },
-    {
-      "type": "cast",
-      "skillId": 28357
-    },
-    {
-      "type": "wait",
-      "durationMs": 40
-    },
-    {
-      "type": "cast",
-      "skillId": 27964
-    },
-    {
-      "type": "cast",
-      "skillId": 27066,
-      "interruptAfterMs": 400
-    },
-    {
-      "type": "wait",
-      "durationMs": 40
-    },
-    {
-      "type": "cast",
-      "skillId": 28409
-    },
-    {
-      "type": "cast",
-      "skillId": 26730
-    },
-    {
-      "type": "cast",
-      "skillId": 26666,
-      "interruptAfterMs": 480
-    },
-    {
-      "type": "cast",
-      "skillId": 28357
-    },
-    {
-      "type": "wait",
-      "durationMs": 40
-    },
-    {
-      "type": "cast",
-      "skillId": 27066
-    },
-    {
-      "type": "cast",
-      "skillId": 26730
-    },
-    {
-      "type": "cast",
-      "skillId": 26666
-    },
-    {
-      "type": "cast",
-      "skillId": 27066
-    },
-    {
-      "type": "cast",
-      "skillId": 26730
-    },
-    {
-      "type": "cast",
-      "skillId": 26666,
-      "interruptAfterMs": 480
-    },
-    {
-      "type": "cast",
-      "skillId": 28357
-    },
-    {
-      "type": "wait",
-      "durationMs": 40
-    },
-    {
-      "type": "cast",
-      "skillId": 27066
-    },
-    {
-      "type": "cast",
-      "skillId": 26730
-    },
-    {
-      "type": "cast",
-      "skillId": 26666,
-      "interruptAfterMs": 40
-    },
-    {
-      "type": "cast",
-      "skillId": 27964
-    },
-    {
-      "type": "cast",
-      "skillId": -4,
-      "concurrentOffsetMs": 760
-    },
-    {
-      "type": "cast",
-      "skillId": 27066,
-      "interruptAfterMs": 120
-    },
-    {
-      "type": "cast",
-      "skillId": 27014,
-      "concurrentOffsetMs": 0
-    },
-    {
-      "type": "cast",
-      "skillId": 27162
-    },
-    {
-      "type": "cast",
-      "skillId": 26644,
-      "concurrentOffsetMs": 40
-    },
-    {
-      "type": "cast",
-      "skillId": 28113
-    },
-    {
-      "type": "cast",
-      "skillId": 28357,
-      "interruptAfterMs": 520
-    },
-    {
-      "type": "cast",
-      "skillId": -3
-    },
-    {
-      "type": "wait",
-      "durationMs": 80
-    },
-    {
-      "type": "cast",
-      "skillId": 43993
-    },
-    {
-      "type": "cast",
-      "skillId": 40175
-    },
-    {
-      "type": "cast",
-      "skillId": 41829
-    },
-    {
-      "type": "cast",
-      "skillId": 41820
-    },
-    {
-      "type": "cast",
-      "skillId": 27760,
-      "concurrentOffsetMs": 40
-    },
-    {
-      "type": "cast",
-      "skillId": 29371,
-      "concurrentOffsetMs": 160
-    },
-    {
-      "type": "wait",
-      "durationMs": 160
-    },
-    {
-      "type": "cast",
-      "skillId": 40497
-    },
-    {
-      "type": "cast",
-      "skillId": 40497
-    },
-    {
-      "type": "cast",
-      "skillId": 40497
-    },
-    {
-      "type": "cast",
-      "skillId": 40497,
-      "interruptAfterMs": 80
-    },
-    {
-      "type": "cast",
-      "skillId": 40175
-    },
-    {
-      "type": "cast",
-      "skillId": 40497
-    },
-    {
-      "type": "cast",
-      "skillId": 40497
-    },
-    {
-      "type": "cast",
-      "skillId": 40497,
-      "interruptAfterMs": 440
-    },
-    {
-      "type": "cast",
-      "skillId": 28075
-    },
-    {
-      "type": "cast",
-      "skillId": 51696
-    },
-    {
-      "type": "cast",
-      "skillId": 40175
-    },
-    {
-      "type": "cast",
-      "skillId": 40497,
-      "interruptAfterMs": 80
-    },
-    {
-      "type": "cast",
-      "skillId": 43993
-    },
-    {
-      "type": "cast",
-      "skillId": 41829
-    },
-    {
-      "type": "cast",
-      "skillId": 27014,
-      "concurrentOffsetMs": 280
-    },
-    {
-      "type": "cast",
-      "skillId": 27162
-    },
-    {
-      "type": "cast",
-      "skillId": 26644,
-      "concurrentOffsetMs": 240
-    },
-    {
-      "type": "cast",
-      "skillId": 40497,
-      "interruptAfterMs": 40
-    },
-    {
-      "type": "cast",
-      "skillId": 28113
-    },
-    {
-      "type": "cast",
-      "skillId": -4,
-      "concurrentOffsetMs": 200
-    },
-    {
-      "type": "cast",
-      "skillId": 28287,
-      "interruptAfterMs": 400
-    },
-    {
-      "type": "cast",
-      "skillId": -3
-    },
-    {
-      "type": "wait",
-      "durationMs": 160
-    },
-    {
-      "type": "cast",
-      "skillId": 28357
-    },
-    {
-      "type": "cast",
-      "skillId": 27964
-    },
-    {
-      "type": "cast",
-      "skillId": 27066,
-      "interruptAfterMs": 360
-    },
-    {
-      "type": "cast",
-      "skillId": 28409
-    },
-    {
-      "type": "cast",
-      "skillId": 26730
-    },
-    {
-      "type": "cast",
-      "skillId": 26666,
-      "interruptAfterMs": 520
-    },
-    {
-      "type": "cast",
-      "skillId": 28357
-    },
-    {
-      "type": "wait",
-      "durationMs": 40
-    },
-    {
-      "type": "cast",
-      "skillId": 27066
-    },
-    {
-      "type": "cast",
-      "skillId": 26730
-    },
-    {
-      "type": "cast",
-      "skillId": 26666
-    },
-    {
-      "type": "cast",
-      "skillId": 27066
-    },
-    {
-      "type": "cast",
-      "skillId": 26730
-    },
-    {
-      "type": "cast",
-      "skillId": 26666,
-      "interruptAfterMs": 520
-    },
-    {
-      "type": "cast",
-      "skillId": 28357
-    },
-    {
-      "type": "wait",
-      "durationMs": 40
-    },
-    {
-      "type": "cast",
-      "skillId": 27066
-    },
-    {
-      "type": "cast",
-      "skillId": 26730
-    },
-    {
-      "type": "cast",
-      "skillId": 26666,
-      "interruptAfterMs": 80
-    },
-    {
-      "type": "cast",
-      "skillId": 27964
-    },
-    {
-      "type": "cast",
-      "skillId": -4,
-      "concurrentOffsetMs": 800
-    },
-    {
-      "type": "cast",
-      "skillId": 27014
-    },
-    {
-      "type": "cast",
-      "skillId": 27066,
-      "interruptAfterMs": 80
-    },
-    {
-      "type": "cast",
-      "skillId": 27162
-    },
-    {
-      "type": "cast",
-      "skillId": 26644,
-      "concurrentOffsetMs": 160
-    },
-    {
-      "type": "cast",
-      "skillId": 28113
-    },
-    {
-      "type": "cast",
-      "skillId": 28357,
-      "interruptAfterMs": 480
-    },
-    {
-      "type": "cast",
-      "skillId": -3
-    },
-    {
-      "type": "wait",
-      "durationMs": 120
-    },
-    {
-      "type": "cast",
-      "skillId": 43993
-    },
-    {
-      "type": "cast",
-      "skillId": 41829
-    },
-    {
-      "type": "cast",
-      "skillId": 27760
-    },
-    {
-      "type": "cast",
-      "skillId": 40497,
-      "interruptAfterMs": 120
-    },
-    {
-      "type": "cast",
-      "skillId": 28075
-    },
-    {
-      "type": "cast",
-      "skillId": 40497
-    },
-    {
-      "type": "cast",
-      "skillId": 40497
-    }
+    { "type": "cast", "skillId": 26644 },
+    { "type": "cast", "skillId": 28379 },
+    { "type": "cast", "skillId": 27014 },
+    { "type": "cast", "skillId": 29371 },
+    { "type": "cast", "skillId": 51696 },
+    { "type": "cast", "skillId": 43993 },
+    { "type": "cast", "skillId": 41829 },
+    { "type": "combat-start" },
+    { "type": "cast", "skillId": 27162 },
+    { "type": "cast", "skillId": 28113 },
+    { "type": "cast", "skillId": -4, "concurrentOffsetMs": 200 },
+    { "type": "cast", "skillId": 28287 },
+    { "type": "cast", "skillId": -3 },
+    { "type": "wait", "durationMs": 40 },
+    { "type": "cast", "skillId": 27066, "interruptAfterMs": 80 },
+    { "type": "cast", "skillId": 28357 },
+    { "type": "wait", "durationMs": 40 },
+    { "type": "cast", "skillId": 27964 },
+    { "type": "cast", "skillId": 27066, "interruptAfterMs": 360 },
+    { "type": "cast", "skillId": 28409 },
+    { "type": "cast", "skillId": 26730 },
+    { "type": "cast", "skillId": 26666, "interruptAfterMs": 520 },
+    { "type": "cast", "skillId": 28357 },
+    { "type": "wait", "durationMs": 40 },
+    { "type": "cast", "skillId": 27066 },
+    { "type": "cast", "skillId": 26730 },
+    { "type": "cast", "skillId": 26666 },
+    { "type": "cast", "skillId": 27066 },
+    { "type": "cast", "skillId": 26730 },
+    { "type": "cast", "skillId": 26666, "interruptAfterMs": 520 },
+    { "type": "cast", "skillId": 28357 },
+    { "type": "wait", "durationMs": 40 },
+    { "type": "cast", "skillId": 27066 },
+    { "type": "cast", "skillId": 26730 },
+    { "type": "cast", "skillId": 26666, "interruptAfterMs": 40 },
+    { "type": "cast", "skillId": 27964 },
+    { "type": "cast", "skillId": -4, "concurrentOffsetMs": 840 },
+    { "type": "cast", "skillId": 27066, "interruptAfterMs": 120 },
+    { "type": "cast", "skillId": 27014, "concurrentOffsetMs": 0 },
+    { "type": "cast", "skillId": 27162 },
+    { "type": "cast", "skillId": 26644, "concurrentOffsetMs": 120 },
+    { "type": "cast", "skillId": 28113 },
+    { "type": "cast", "skillId": 28357, "interruptAfterMs": 520 },
+    { "type": "cast", "skillId": -3 },
+    { "type": "wait", "durationMs": 80 },
+    { "type": "cast", "skillId": 43993 },
+    { "type": "cast", "skillId": 40175 },
+    { "type": "cast", "skillId": 41829 },
+    { "type": "cast", "skillId": 41820 },
+    { "type": "cast", "skillId": 27760, "concurrentOffsetMs": 120 },
+    { "type": "wait", "durationMs": 160 },
+    { "type": "cast", "skillId": 40497 },
+    { "type": "cast", "skillId": 29371, "concurrentOffsetMs": 200 },
+    { "type": "cast", "skillId": 40497 },
+    { "type": "cast", "skillId": 40497 },
+    { "type": "cast", "skillId": 40497, "interruptAfterMs": 120 },
+    { "type": "cast", "skillId": 40175 },
+    { "type": "cast", "skillId": 40497 },
+    { "type": "cast", "skillId": 40497 },
+    { "type": "cast", "skillId": 40497, "interruptAfterMs": 440 },
+    { "type": "cast", "skillId": 28075 },
+    { "type": "cast", "skillId": 51696 },
+    { "type": "cast", "skillId": 40175 },
+    { "type": "cast", "skillId": 40497, "interruptAfterMs": 40 },
+    { "type": "cast", "skillId": 43993 },
+    { "type": "cast", "skillId": 41829 },
+    { "type": "cast", "skillId": 27014, "concurrentOffsetMs": 280 },
+    { "type": "cast", "skillId": 27162 },
+    { "type": "cast", "skillId": 26644, "concurrentOffsetMs": 240 },
+    { "type": "cast", "skillId": 40497, "interruptAfterMs": 40 },
+    { "type": "cast", "skillId": 28113 },
+    { "type": "cast", "skillId": -4, "concurrentOffsetMs": 200 },
+    { "type": "cast", "skillId": 28287, "interruptAfterMs": 400 },
+    { "type": "cast", "skillId": -3 },
+    { "type": "wait", "durationMs": 160 },
+    { "type": "cast", "skillId": 28357 },
+    { "type": "wait", "durationMs": 80 },
+    { "type": "cast", "skillId": 27964 },
+    { "type": "cast", "skillId": 27066, "interruptAfterMs": 360 },
+    { "type": "cast", "skillId": 28409 },
+    { "type": "cast", "skillId": 26730 },
+    { "type": "cast", "skillId": 26666, "interruptAfterMs": 480 },
+    { "type": "cast", "skillId": 28357 },
+    { "type": "cast", "skillId": 27066 },
+    { "type": "cast", "skillId": 26730 },
+    { "type": "cast", "skillId": 26666 },
+    { "type": "cast", "skillId": 27066 },
+    { "type": "cast", "skillId": 26730 },
+    { "type": "cast", "skillId": 26666, "interruptAfterMs": 520 },
+    { "type": "cast", "skillId": 28357 },
+    { "type": "wait", "durationMs": 40 },
+    { "type": "cast", "skillId": 27066 },
+    { "type": "cast", "skillId": 26730 },
+    { "type": "cast", "skillId": 26666, "interruptAfterMs": 80 },
+    { "type": "cast", "skillId": 27964 },
+    { "type": "cast", "skillId": -4, "concurrentOffsetMs": 600 },
+    { "type": "cast", "skillId": 27014, "concurrentOffsetMs": 280 },
+    { "type": "cast", "skillId": 27066, "interruptAfterMs": 40 },
+    { "type": "cast", "skillId": 27162 },
+    { "type": "cast", "skillId": 26644, "concurrentOffsetMs": 120 },
+    { "type": "cast", "skillId": 28113 },
+    { "type": "cast", "skillId": 28357, "interruptAfterMs": 520 },
+    { "type": "cast", "skillId": -3 },
+    { "type": "wait", "durationMs": 120 },
+    { "type": "cast", "skillId": 43993 },
+    { "type": "cast", "skillId": 40175 },
+    { "type": "cast", "skillId": 41829 },
+    { "type": "cast", "skillId": 41820 },
+    { "type": "cast", "skillId": 27760, "concurrentOffsetMs": 40 },
+    { "type": "cast", "skillId": 29371, "concurrentOffsetMs": 120 },
+    { "type": "wait", "durationMs": 160 },
+    { "type": "cast", "skillId": 40497 },
+    { "type": "cast", "skillId": 40497 },
+    { "type": "cast", "skillId": 40497 },
+    { "type": "cast", "skillId": 40497, "interruptAfterMs": 40 },
+    { "type": "cast", "skillId": 40175 },
+    { "type": "cast", "skillId": 40497 },
+    { "type": "cast", "skillId": 40497 },
+    { "type": "cast", "skillId": 40497, "interruptAfterMs": 440 },
+    { "type": "cast", "skillId": 28075 },
+    { "type": "cast", "skillId": 51696 },
+    { "type": "cast", "skillId": 40175 },
+    { "type": "cast", "skillId": 40497, "interruptAfterMs": 120 },
+    { "type": "cast", "skillId": 43993 },
+    { "type": "cast", "skillId": 41829 },
+    { "type": "cast", "skillId": 27014, "concurrentOffsetMs": 280 },
+    { "type": "cast", "skillId": 27162 },
+    { "type": "cast", "skillId": 26644, "concurrentOffsetMs": 200 },
+    { "type": "cast", "skillId": 28113 },
+    { "type": "cast", "skillId": -4, "concurrentOffsetMs": 280 },
+    { "type": "cast", "skillId": 28287 },
+    { "type": "cast", "skillId": -3 },
+    { "type": "wait", "durationMs": 40 },
+    { "type": "cast", "skillId": 27066, "interruptAfterMs": 80 },
+    { "type": "cast", "skillId": 28357 },
+    { "type": "cast", "skillId": 27964 },
+    { "type": "cast", "skillId": 27066, "interruptAfterMs": 400 },
+    { "type": "wait", "durationMs": 40 },
+    { "type": "cast", "skillId": 28409 },
+    { "type": "cast", "skillId": 26730 },
+    { "type": "cast", "skillId": 26666, "interruptAfterMs": 520 },
+    { "type": "cast", "skillId": 28357 },
+    { "type": "wait", "durationMs": 40 },
+    { "type": "cast", "skillId": 27066 },
+    { "type": "cast", "skillId": 26730 },
+    { "type": "cast", "skillId": 26666 },
+    { "type": "cast", "skillId": 27066 },
+    { "type": "cast", "skillId": 26730 },
+    { "type": "cast", "skillId": 26666, "interruptAfterMs": 520 },
+    { "type": "cast", "skillId": 28357 },
+    { "type": "wait", "durationMs": 80 },
+    { "type": "cast", "skillId": 27066 },
+    { "type": "cast", "skillId": 26730 },
+    { "type": "cast", "skillId": 26666, "interruptAfterMs": 40 },
+    { "type": "cast", "skillId": 27964 },
+    { "type": "cast", "skillId": -4, "concurrentOffsetMs": 640 },
+    { "type": "cast", "skillId": 27014 },
+    { "type": "cast", "skillId": 27066, "interruptAfterMs": 80 },
+    { "type": "cast", "skillId": 27162 },
+    { "type": "cast", "skillId": 26644, "concurrentOffsetMs": 120 },
+    { "type": "cast", "skillId": 28113 },
+    { "type": "cast", "skillId": 28357, "interruptAfterMs": 560 },
+    { "type": "cast", "skillId": -3 },
+    { "type": "wait", "durationMs": 40 },
+    { "type": "cast", "skillId": 40497, "interruptAfterMs": 40 },
+    { "type": "cast", "skillId": 43993 },
+    { "type": "cast", "skillId": 40175 },
+    { "type": "cast", "skillId": 41829 },
+    { "type": "cast", "skillId": 41820 },
+    { "type": "cast", "skillId": 27760, "concurrentOffsetMs": 40 },
+    { "type": "cast", "skillId": 29371, "concurrentOffsetMs": 160 },
+    { "type": "wait", "durationMs": 160 },
+    { "type": "cast", "skillId": 40497 },
+    { "type": "cast", "skillId": 40497 },
+    { "type": "cast", "skillId": 40497 },
+    { "type": "cast", "skillId": 40497, "interruptAfterMs": 80 },
+    { "type": "cast", "skillId": 40175 },
+    { "type": "cast", "skillId": 40497 },
+    { "type": "cast", "skillId": 40497 },
+    { "type": "cast", "skillId": 40497, "interruptAfterMs": 400 },
+    { "type": "wait", "durationMs": 80 },
+    { "type": "cast", "skillId": 28075 },
+    { "type": "cast", "skillId": 51696 },
+    { "type": "cast", "skillId": 40175 },
+    { "type": "cast", "skillId": 43993 },
+    { "type": "cast", "skillId": 41829 },
+    { "type": "cast", "skillId": 27014, "concurrentOffsetMs": 280 },
+    { "type": "cast", "skillId": 27162 },
+    { "type": "cast", "skillId": 26644, "concurrentOffsetMs": 240 },
+    { "type": "cast", "skillId": 28113 },
+    { "type": "cast", "skillId": -4, "concurrentOffsetMs": 240 },
+    { "type": "cast", "skillId": 28287 },
+    { "type": "cast", "skillId": -3 },
+    { "type": "wait", "durationMs": 40 },
+    { "type": "cast", "skillId": 27066, "interruptAfterMs": 80 },
+    { "type": "cast", "skillId": 28357 },
+    { "type": "wait", "durationMs": 80 },
+    { "type": "cast", "skillId": 27964 },
+    { "type": "cast", "skillId": 27066, "interruptAfterMs": 400 },
+    { "type": "wait", "durationMs": 40 },
+    { "type": "cast", "skillId": 28409 },
+    { "type": "cast", "skillId": 26730 },
+    { "type": "cast", "skillId": 26666, "interruptAfterMs": 520 },
+    { "type": "cast", "skillId": 28357 },
+    { "type": "cast", "skillId": 27066 },
+    { "type": "cast", "skillId": 26730 },
+    { "type": "cast", "skillId": 26666 },
+    { "type": "cast", "skillId": 27066 },
+    { "type": "cast", "skillId": 26730 },
+    { "type": "cast", "skillId": 26666, "interruptAfterMs": 520 },
+    { "type": "cast", "skillId": 28357 },
+    { "type": "wait", "durationMs": 80 },
+    { "type": "cast", "skillId": 27066 },
+    { "type": "cast", "skillId": 26730 },
+    { "type": "cast", "skillId": 26666, "interruptAfterMs": 80 },
+    { "type": "cast", "skillId": 27964 },
+    { "type": "cast", "skillId": -4, "concurrentOffsetMs": 560 },
+    { "type": "cast", "skillId": 27014, "concurrentOffsetMs": 280 },
+    { "type": "cast", "skillId": 27066, "interruptAfterMs": 40 },
+    { "type": "cast", "skillId": 27162 },
+    { "type": "cast", "skillId": 26644, "concurrentOffsetMs": 80 },
+    { "type": "cast", "skillId": 28113 },
+    { "type": "cast", "skillId": 28357, "interruptAfterMs": 520 },
+    { "type": "cast", "skillId": -3 },
+    { "type": "wait", "durationMs": 120 },
+    { "type": "cast", "skillId": 43993 },
+    { "type": "cast", "skillId": 40175 },
+    { "type": "cast", "skillId": 41829 },
+    { "type": "cast", "skillId": 41820 },
+    { "type": "cast", "skillId": 27760, "concurrentOffsetMs": 80 },
+    { "type": "cast", "skillId": 29371, "concurrentOffsetMs": 160 },
+    { "type": "wait", "durationMs": 160 },
+    { "type": "cast", "skillId": 40497 },
+    { "type": "cast", "skillId": 40497 },
+    { "type": "cast", "skillId": 40497 },
+    { "type": "cast", "skillId": 40497, "interruptAfterMs": 40 },
+    { "type": "cast", "skillId": 40175 },
+    { "type": "cast", "skillId": 40497 },
+    { "type": "cast", "skillId": 40497 },
+    { "type": "cast", "skillId": 40497, "interruptAfterMs": 400 },
+    { "type": "wait", "durationMs": 80 },
+    { "type": "cast", "skillId": 28075 },
+    { "type": "cast", "skillId": 51696 },
+    { "type": "cast", "skillId": 40175 },
+    { "type": "cast", "skillId": 43993 },
+    { "type": "cast", "skillId": 41829 },
+    { "type": "cast", "skillId": 27014, "concurrentOffsetMs": 320 },
+    { "type": "cast", "skillId": 40497, "interruptAfterMs": 40 },
+    { "type": "cast", "skillId": 27162 },
+    { "type": "cast", "skillId": 26644, "concurrentOffsetMs": 40 },
+    { "type": "cast", "skillId": 40497, "interruptAfterMs": 80 },
+    { "type": "cast", "skillId": 28113 },
+    { "type": "cast", "skillId": -4, "concurrentOffsetMs": 520 },
+    { "type": "cast", "skillId": 28287 },
+    { "type": "cast", "skillId": 40497, "interruptAfterMs": 40 },
+    { "type": "cast", "skillId": -3 },
+    { "type": "wait", "durationMs": 120 },
+    { "type": "cast", "skillId": 28357 },
+    { "type": "wait", "durationMs": 40 },
+    { "type": "cast", "skillId": 27964 },
+    { "type": "cast", "skillId": 27066, "interruptAfterMs": 400 },
+    { "type": "wait", "durationMs": 40 },
+    { "type": "cast", "skillId": 28409 },
+    { "type": "cast", "skillId": 26730 },
+    { "type": "cast", "skillId": 26666, "interruptAfterMs": 480 },
+    { "type": "cast", "skillId": 28357 },
+    { "type": "wait", "durationMs": 40 },
+    { "type": "cast", "skillId": 27066 },
+    { "type": "cast", "skillId": 26730 },
+    { "type": "cast", "skillId": 26666 },
+    { "type": "cast", "skillId": 27066 },
+    { "type": "cast", "skillId": 26730 },
+    { "type": "cast", "skillId": 26666, "interruptAfterMs": 480 },
+    { "type": "cast", "skillId": 28357 },
+    { "type": "wait", "durationMs": 40 },
+    { "type": "cast", "skillId": 27066 },
+    { "type": "cast", "skillId": 26730 },
+    { "type": "cast", "skillId": 26666, "interruptAfterMs": 40 },
+    { "type": "cast", "skillId": 27964 },
+    { "type": "cast", "skillId": -4, "concurrentOffsetMs": 760 },
+    { "type": "cast", "skillId": 27066, "interruptAfterMs": 120 },
+    { "type": "cast", "skillId": 27014, "concurrentOffsetMs": 0 },
+    { "type": "cast", "skillId": 27162 },
+    { "type": "cast", "skillId": 26644, "concurrentOffsetMs": 40 },
+    { "type": "cast", "skillId": 28113 },
+    { "type": "cast", "skillId": 28357, "interruptAfterMs": 520 },
+    { "type": "cast", "skillId": -3 },
+    { "type": "wait", "durationMs": 80 },
+    { "type": "cast", "skillId": 43993 },
+    { "type": "cast", "skillId": 40175 },
+    { "type": "cast", "skillId": 41829 },
+    { "type": "cast", "skillId": 41820 },
+    { "type": "cast", "skillId": 27760, "concurrentOffsetMs": 40 },
+    { "type": "cast", "skillId": 29371, "concurrentOffsetMs": 160 },
+    { "type": "wait", "durationMs": 160 },
+    { "type": "cast", "skillId": 40497 },
+    { "type": "cast", "skillId": 40497 },
+    { "type": "cast", "skillId": 40497 },
+    { "type": "cast", "skillId": 40497, "interruptAfterMs": 80 },
+    { "type": "cast", "skillId": 40175 },
+    { "type": "cast", "skillId": 40497 },
+    { "type": "cast", "skillId": 40497 },
+    { "type": "cast", "skillId": 40497, "interruptAfterMs": 440 },
+    { "type": "cast", "skillId": 28075 },
+    { "type": "cast", "skillId": 51696 },
+    { "type": "cast", "skillId": 40175 },
+    { "type": "cast", "skillId": 40497, "interruptAfterMs": 80 },
+    { "type": "cast", "skillId": 43993 },
+    { "type": "cast", "skillId": 41829 },
+    { "type": "cast", "skillId": 27014, "concurrentOffsetMs": 280 },
+    { "type": "cast", "skillId": 27162 },
+    { "type": "cast", "skillId": 26644, "concurrentOffsetMs": 240 },
+    { "type": "cast", "skillId": 40497, "interruptAfterMs": 40 },
+    { "type": "cast", "skillId": 28113 },
+    { "type": "cast", "skillId": -4, "concurrentOffsetMs": 200 },
+    { "type": "cast", "skillId": 28287, "interruptAfterMs": 400 },
+    { "type": "cast", "skillId": -3 },
+    { "type": "wait", "durationMs": 160 },
+    { "type": "cast", "skillId": 28357 },
+    { "type": "cast", "skillId": 27964 },
+    { "type": "cast", "skillId": 27066, "interruptAfterMs": 360 },
+    { "type": "cast", "skillId": 28409 },
+    { "type": "cast", "skillId": 26730 },
+    { "type": "cast", "skillId": 26666, "interruptAfterMs": 520 },
+    { "type": "cast", "skillId": 28357 },
+    { "type": "wait", "durationMs": 40 },
+    { "type": "cast", "skillId": 27066 },
+    { "type": "cast", "skillId": 26730 },
+    { "type": "cast", "skillId": 26666 },
+    { "type": "cast", "skillId": 27066 },
+    { "type": "cast", "skillId": 26730 },
+    { "type": "cast", "skillId": 26666, "interruptAfterMs": 520 },
+    { "type": "cast", "skillId": 28357 },
+    { "type": "wait", "durationMs": 40 },
+    { "type": "cast", "skillId": 27066 },
+    { "type": "cast", "skillId": 26730 },
+    { "type": "cast", "skillId": 26666, "interruptAfterMs": 80 },
+    { "type": "cast", "skillId": 27964 },
+    { "type": "cast", "skillId": -4, "concurrentOffsetMs": 800 },
+    { "type": "cast", "skillId": 27014 },
+    { "type": "cast", "skillId": 27066, "interruptAfterMs": 80 },
+    { "type": "cast", "skillId": 27162 },
+    { "type": "cast", "skillId": 26644, "concurrentOffsetMs": 160 },
+    { "type": "cast", "skillId": 28113 },
+    { "type": "cast", "skillId": 28357, "interruptAfterMs": 480 },
+    { "type": "cast", "skillId": -3 },
+    { "type": "wait", "durationMs": 120 },
+    { "type": "cast", "skillId": 43993 },
+    { "type": "cast", "skillId": 41829 },
+    { "type": "cast", "skillId": 27760 },
+    { "type": "cast", "skillId": 40497, "interruptAfterMs": 120 },
+    { "type": "cast", "skillId": 28075 },
+    { "type": "cast", "skillId": 40497 },
+    { "type": "cast", "skillId": 40497 }
   ]
 }

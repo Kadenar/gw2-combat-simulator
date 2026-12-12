@@ -26,10 +26,7 @@ export function scheduleDirectSkillResources(
       resourceDefinition.maximum,
       skill.weapon || activePrimaryWeapon(),
       skill.name,
-      {
-        kind: 'skill',
-        sourceSkillId: skill.id
-      },
+      { kind: 'skill', sourceSkillId: skill.id },
       delivery
     );
     return;
@@ -46,10 +43,7 @@ export function scheduleDirectSkillResources(
       skill.resource.count || 0,
       skill.weapon || activePrimaryWeapon(),
       skill.name,
-      {
-        kind: 'skill',
-        sourceSkillId: skill.id
-      },
+      { kind: 'skill', sourceSkillId: skill.id },
       delivery
     );
   }

@@ -147,13 +147,7 @@ test('Lightning Rod replacement retires old pulses and each charge expires after
             'test.replace-rod'(runtime, cast) {
               applySkillSideEffects(
                 runtime,
-                {
-                  ...cast,
-                  id: 'second',
-                  start: runtime.time,
-                  fullEnd: runtime.time,
-                  effectiveEnd: runtime.time
-                },
+                { ...cast, id: 'second', start: runtime.time, fullEnd: runtime.time, effectiveEnd: runtime.time },
                 'castCommit',
                 engineerSpearLifecycle.sideEffectHandlers
               );

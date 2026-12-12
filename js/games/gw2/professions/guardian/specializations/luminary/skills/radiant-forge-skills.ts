@@ -93,12 +93,7 @@ const radiantForgeSkills: Readonly<Record<number, SkillDefinition<GuardianSkill>
       { type: 'condition', name: CONDITION.VULNERABILITY, condition: CONDITION.VULNERABILITY, stacks: 1, duration: 8 }
     ],
     // Snapshot the selected weapon before core modifiers, with one cadence change per accepted blade attack.
-    effectVariants: [
-      {
-        when: () => true,
-        transform: burstEffects
-      }
-    ]
+    effectVariants: [{ when: () => true, transform: burstEffects }]
   },
 
   // Slot 2: hammer and its follow-up.
@@ -116,19 +111,8 @@ const radiantForgeSkills: Readonly<Record<number, SkillDefinition<GuardianSkill>
     effects: [
       ...impactEffects({ atMs: 440, timingAnchor: 'castStart', timingScale: 'cast', persistsAfterInterrupt: true }, [
         // Once launched, the hammer's impact, boons and blast combo survive cancellation of its remaining animation.
-        {
-          type: 'boon',
-          boon: BOON.MIGHT,
-          stacks: 8,
-          duration: 8,
-          audience: { recipients: RECIPIENT.PARTY }
-        },
-        {
-          type: 'boon',
-          boon: BOON.FURY,
-          duration: 6,
-          audience: { recipients: RECIPIENT.PARTY }
-        },
+        { type: 'boon', boon: BOON.MIGHT, stacks: 8, duration: 8, audience: { recipients: RECIPIENT.PARTY } },
+        { type: 'boon', boon: BOON.FURY, duration: 6, audience: { recipients: RECIPIENT.PARTY } },
         {
           weaponStrengthProfileId: 'transform.radiant-forge',
           type: 'strike',
@@ -152,10 +136,7 @@ const radiantForgeSkills: Readonly<Record<number, SkillDefinition<GuardianSkill>
             }
           ]
         },
-        {
-          type: 'control',
-          controlKind: CONTROL.DAZE
-        }
+        { type: 'control', controlKind: CONTROL.DAZE }
       ]),
       // Only the successful blast reaction grants this skill-owned aura.
       { type: 'aura', name: AURA.LIGHT, aura: AURA.LIGHT, duration: 4, metadata: { trigger: 'hammer-combo' } },
@@ -261,13 +242,7 @@ const radiantForgeSkills: Readonly<Record<number, SkillDefinition<GuardianSkill>
           intervalMs: 1000
         },
         // The initial staff impact grants Protection independently of the symbol's Resolution pulses.
-        {
-          type: 'boon',
-          boon: BOON.PROTECTION,
-          duration: 4,
-          atMs: 440,
-          audience: { recipients: RECIPIENT.PARTY }
-        },
+        { type: 'boon', boon: BOON.PROTECTION, duration: 4, atMs: 440, audience: { recipients: RECIPIENT.PARTY } },
         {
           weaponStrengthProfileId: 'transform.radiant-forge',
           type: 'strike',
@@ -349,12 +324,7 @@ const radiantForgeSkills: Readonly<Record<number, SkillDefinition<GuardianSkill>
         ticks: [{ atMs: 760, coefficient: 1.5 }],
         timingAnchor: 'castStart',
         timingScale: 'cast',
-        comboFinishers: [
-          {
-            ownerId: 'guardian',
-            finisherType: COMBO_FINISHER.LEAP
-          }
-        ]
+        comboFinishers: [{ ownerId: 'guardian', finisherType: COMBO_FINISHER.LEAP }]
       },
       // Courage's Immobilize travels with the empowered blade's first strike.
       {
@@ -407,12 +377,7 @@ const radiantForgeSkills: Readonly<Record<number, SkillDefinition<GuardianSkill>
         timingScale: 'cast'
       },
       ...impactEffects({ atMs: 440, timingAnchor: 'castStart', timingScale: 'cast' }, [
-        {
-          type: 'condition',
-          condition: CONDITION.BLINDNESS,
-          stacks: 1,
-          duration: 3
-        }
+        { type: 'condition', condition: CONDITION.BLINDNESS, stacks: 1, duration: 3 }
       ])
     ],
     // Only the committed follow-up consumes its own flip.
@@ -453,14 +418,7 @@ const radiantForgeSkills: Readonly<Record<number, SkillDefinition<GuardianSkill>
     slot: 'Weapon_5',
     cooldown: 0,
     castTimeMs: 480,
-    effects: [
-      {
-        weaponStrengthProfileId: 'transform.radiant-forge',
-        type: 'strike',
-        coefficient: 1.2,
-        hits: 1
-      }
-    ],
+    effects: [{ weaponStrengthProfileId: 'transform.radiant-forge', type: 'strike', coefficient: 1.2, hits: 1 }],
     // Only the committed follow-up consumes its own flip.
     sideEffects: [{ on: 'castCommit', do: { type: 'flipConsume', skillId: ID.BRILLIANT_SLAM } }]
   },

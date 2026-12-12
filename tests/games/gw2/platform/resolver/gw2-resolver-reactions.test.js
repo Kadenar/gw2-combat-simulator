@@ -109,22 +109,10 @@ test('GW2 resolver registry orders notifications stably and discards their resul
     professionReactions,
     contributions: {
       'damage.resolved': [
-        {
-          id: 'common.early',
-          order: -100,
-          handler: () => calls.push('early')
-        },
+        { id: 'common.early', order: -100, handler: () => calls.push('early') },
         // The profession is appended after contributions, so equal-order hooks must still precede it.
-        {
-          id: 'common.zero',
-          order: 0,
-          handler: () => calls.push('zero')
-        },
-        {
-          id: 'common.tie-a',
-          order: 100,
-          handler: () => calls.push('tie-a')
-        },
+        { id: 'common.zero', order: 0, handler: () => calls.push('zero') },
+        { id: 'common.tie-a', order: 100, handler: () => calls.push('tie-a') },
         {
           id: 'common.tie-b',
           order: 100,
@@ -309,17 +297,11 @@ test('condition stage runs once per stack after insertion, including profession 
   });
   const queue = new StableEventQueue();
   const context = createGw2ResolverRuntimeState({
-    liveEffects: createLiveEffects({
-      relic: 'Fractal',
-      target: { conditions: { Bleeding: 1 } }
-    }),
+    liveEffects: createLiveEffects({ relic: 'Fractal', target: { conditions: { Bleeding: 1 } } }),
     combo: createGw2ComboController(),
 
     conditions,
-    config: {
-      relic: 'Fractal',
-      target: { conditions: { Bleeding: 1 } }
-    },
+    config: { relic: 'Fractal', target: { conditions: { Bleeding: 1 } } },
     traits: new Set(),
     horizon: 10,
     query: {

@@ -34,9 +34,7 @@ test('game worker endpoints route by game and content and serialize errors', asy
 
   await listener({ data: { requestId: 17, request: { gameId: 'gw2', contentId: 'engineer' } } });
   await listener({ data: { requestId: 18, request: { gameId: 'fake', contentId: 'missing' } } });
-  await listener({
-    data: { requestId: 20, request: { gameId: 'gw2', contentId: 'engineer', fail: true } }
-  });
+  await listener({ data: { requestId: 20, request: { gameId: 'gw2', contentId: 'engineer', fail: true } } });
 
   assert.deepEqual(posted, [
     { requestId: 17, progress: 0.5 },

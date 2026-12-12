@@ -127,9 +127,5 @@ export const chronomancerUi: MesmerUiSlice = Object.freeze({
       includeActionSkills: true
     })),
   resourceViews: (context: MesmerUiContext) =>
-    mesmerResourceViews(context, {
-      id: 'clones',
-      singular: 'clone',
-      plural: 'clones'
-    })
+    mesmerResourceViews(context, { id: 'clones', singular: 'clone', plural: 'clones' })
 });

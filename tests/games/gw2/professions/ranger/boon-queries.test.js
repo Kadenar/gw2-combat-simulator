@@ -52,10 +52,7 @@ test('Ranger and Soulbeast standard boons use live player recipients and duratio
 });
 
 test('pet retirement clears live boon queries while preserving pre-swap history', () => {
-  const runtime = {
-    profession: { core: createRangerCoreState() },
-    liveEffects: createTestLiveEffects()
-  };
+  const runtime = { profession: { core: createRangerCoreState() }, liveEffects: createTestLiveEffects() };
   // Bind the condition owner so retirement follows the production ownership contract.
   runtime.combat = createMechanicCombatServices(runtime, createTestConditionResolution(), {
     liveEffects: runtime.liveEffects,

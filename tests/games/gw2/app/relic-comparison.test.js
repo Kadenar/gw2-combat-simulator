@@ -146,13 +146,7 @@ test('comparison direct relic DPS matches detailed Last Tyrant damage on an unbo
   const rotation = ['Purging Flames', "Zealot's Flame", { type: 'wait', durationMs: 6000 }];
   const runs = [];
   const comparison = calculateRelicComparison(
-    {
-      rotation,
-      baseConfig: config,
-      equippedRelic: 'Last Tyrant',
-      comparisonRelics: ['Thorns'],
-      initialStacks: 0
-    },
+    { rotation, baseConfig: config, equippedRelic: 'Last Tyrant', comparisonRelics: ['Thorns'], initialStacks: 0 },
     guardianProfession,
     (options) => {
       const result = simulateGw2(options);
@@ -183,13 +177,7 @@ test('the earliest death bounds every series and clips condition payouts at the 
   for (const fastest of ['Fractal', 'Thorns', '']) {
     const calls = [];
     const comparison = calculateRelicComparison(
-      {
-        rotation: [],
-        baseConfig: {},
-        equippedRelic: 'Fractal',
-        comparisonRelics: ['Thorns'],
-        initialStacks: 0
-      },
+      { rotation: [], baseConfig: {}, equippedRelic: 'Fractal', comparisonRelics: ['Thorns'], initialStacks: 0 },
       {},
       (options) => {
         calls.push(options);

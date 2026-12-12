@@ -49,12 +49,7 @@ test("interrupted Gladiator's Defense requires and spends 20 energy without atta
 
 // Cost policies consume explicit inputs regardless of where the state originated.
 test('Conduit costs preserve follow-up charges, unmapped skills, and free active upkeep toggles', () => {
-  const state = {
-    beguilingHazeCharges: 2,
-    activeUpkeeps: [],
-    conduitForm: 'Mesmer',
-    cosmicWisdomUntil: 10
-  };
+  const state = { beguilingHazeCharges: 2, activeUpkeeps: [], conduitForm: 'Mesmer', cosmicWisdomUntil: 10 };
   const input = { specialization: 'Conduit', state, traits: new Set(), time: 0, catalog: revenantCatalog };
   const haze = { id: SKILL.BEGUILING_HAZE, energyCost: 20 };
   const vortex = { id: SKILL.HEX_EATER_VORTEX, energyCost: 15 };

@@ -27,7 +27,5 @@ export const soulbeastState = defineProfessionSpecializationState('Soulbeast', c
 /** Select public fields without mutating their owner; the planning observer detaches the result. */
 export function projectSoulbeastPlanningState(input: Gw2PlanningStateInput<SpecializationRuntimeState>) {
   const state = soulbeastState.from(input.profession);
-  return {
-    [STATE.BEASTMODE_ACTIVE]: state.beastmodeActive
-  };
+  return { [STATE.BEASTMODE_ACTIVE]: state.beastmodeActive };
 }

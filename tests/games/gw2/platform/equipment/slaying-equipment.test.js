@@ -21,12 +21,7 @@ test('slaying bonuses multiply strikes outside the shared additive bucket and fo
     name: 'Equipment query',
     modifiers: {
       modifierRules: [
-        {
-          id: 'test.additive',
-          target: MODIFIER_TARGET.STRIKE_DAMAGE,
-          operation: 'damage-additive',
-          amount: 0.2
-        }
+        { id: 'test.additive', target: MODIFIER_TARGET.STRIKE_DAMAGE, operation: 'damage-additive', amount: 0.2 }
       ]
     }
   });

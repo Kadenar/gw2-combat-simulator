@@ -13,12 +13,7 @@ const REQUIRED_APPLICATIONS = 6;
 
 export const blightbringer = defineRelic({
   damagePayload: emitDamagePayload,
-  createState: () => ({
-    readyAt: 0,
-    count: 0,
-    stackReadyAt: 0,
-    trackedApplications: new Set<string>()
-  }),
+  createState: () => ({ readyAt: 0, count: 0, stackReadyAt: 0, trackedApplications: new Set<string>() }),
   condition(ctx, state, application, helpers) {
     if (
       application.condition !== CONDITION.POISONED ||

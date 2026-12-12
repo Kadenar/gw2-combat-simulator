@@ -84,10 +84,7 @@ function fixture(id, edit, specialization, state) {
     config: {}
   };
   context.procs = createProcRegistry(() => context);
-  return {
-    context,
-    events: capture.events
-  };
+  return { context, events: capture.events };
 }
 
 test('Shattering Ice action rewards share the selected interval and independent removal without changing rearm', () => {
@@ -177,12 +174,7 @@ test('Evocation patches its Fire-familiar Might interval independently of its en
   });
   const result = runElementalist(
     [{ type: 'wait', durationMs: 5000 }],
-    {
-      specialization: 'Evoker',
-      patchId: 'evocation-interval',
-      evokerElement: 'Fire',
-      selectedTraitIds: []
-    },
+    { specialization: 'Evoker', patchId: 'evocation-interval', evokerElement: 'Fire', selectedTraitIds: [] },
     {
       profession,
       timeline: [1, 3, 3.04].map((at) => ({

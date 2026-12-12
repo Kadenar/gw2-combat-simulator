@@ -57,12 +57,7 @@ export const RENEGADE_ORDER_SKILL_MECHANICS: Readonly<Record<number, SkillDefini
       {
         type: 'condition',
         actorType: ACTOR.PLAYER,
-        ticks: BOMBARDMENT_IMPACT_MS.map((atMs) => ({
-          atMs,
-          condition: CONDITION.BURNING,
-          stacks: 1,
-          duration: 1
-        }))
+        ticks: BOMBARDMENT_IMPACT_MS.map((atMs) => ({ atMs, condition: CONDITION.BURNING, stacks: 1, duration: 1 }))
       }
     ])
   },

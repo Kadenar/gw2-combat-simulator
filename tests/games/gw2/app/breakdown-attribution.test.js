@@ -173,10 +173,7 @@ test('same-named trait applications do not lend a skill ID or icon to another tr
         }
       },
 
-      activeCatalog: {
-        skills: [],
-        skillsById: new Map([[SKILL.FIRE_BOMB, { icon: 'fire-bomb.png' }]])
-      },
+      activeCatalog: { skills: [], skillsById: new Map([[SKILL.FIRE_BOMB, { icon: 'fire-bomb.png' }]]) },
       attributeData: { activeTraits: [{ name: 'Photonic Blasting Module', icon: 'photonic-blasting-module.png' }] }
     };
     assert.equal(resultSkillIcon(icons, fire), 'fire-bomb.png');

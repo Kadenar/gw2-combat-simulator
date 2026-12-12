@@ -86,10 +86,7 @@ test('registry validation rejects duplicate IDs and malformed plug-ins', async (
       'fake',
       'pilot',
       defineGameRegistry([
-        {
-          id: 'fake',
-          load: async () => ({ id: 'other', content: [], loadContent: async () => null })
-        }
+        { id: 'fake', load: async () => ({ id: 'other', content: [], loadContent: async () => null }) }
       ])
     ),
     /returned plug-in "other"/

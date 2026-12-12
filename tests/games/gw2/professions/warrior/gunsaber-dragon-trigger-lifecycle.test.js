@@ -136,11 +136,7 @@ test('non-autoattack Gunsaber commitment resets pending chains even when its dam
       [
         cast(ID.UNSHEATHE_GUNSABER),
         cast(ID.SWIFT_CUT),
-        {
-          ...cast(ID.BLOOMING_FIRE),
-          impactDelayMs: 2000,
-          ...(cancelled ? { interruptAfterMs: 1 } : {})
-        }
+        { ...cast(ID.BLOOMING_FIRE), impactDelayMs: 2000, ...(cancelled ? { interruptAfterMs: 1 } : {}) }
       ],
       {
         extend: (native) => ({

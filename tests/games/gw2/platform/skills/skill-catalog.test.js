@@ -42,20 +42,13 @@ test('costs require one nonnegative finite amount and reject other amount source
 
 test('shared autoattack helpers index explicit ID-based chains', () => {
   const chains = [[1, 2, 3]];
-  assert.deepEqual(indexAutoattackChains(chains).get(2), {
-    rootSkillId: 1,
-    index: 1,
-    nextSkillId: 3
-  });
+  assert.deepEqual(indexAutoattackChains(chains).get(2), { rootSkillId: 1, index: 1, nextSkillId: 3 });
 });
 
 test('shared autoattack helper resolves root and progressed chain expectations', () => {
   const positions = indexAutoattackChains([[1, 2, 3]]);
 
-  assert.deepEqual(resolveAutoattackChainStep(positions, {}, 1), {
-    expectedSkillId: 1,
-    matchesExpectedStep: true
-  });
+  assert.deepEqual(resolveAutoattackChainStep(positions, {}, 1), { expectedSkillId: 1, matchesExpectedStep: true });
   assert.deepEqual(resolveAutoattackChainStep(positions, { 1: 2 }, 1), {
     expectedSkillId: 2,
     matchesExpectedStep: false
@@ -96,11 +89,7 @@ test('canonical catalogs own explicit weapon and transformed autoattack chains',
     [1, 2, 3],
     [6, 7]
   ]);
-  assert.deepEqual(catalog.autoattackChainPositions.get(2), {
-    rootSkillId: 1,
-    index: 1,
-    nextSkillId: 3
-  });
+  assert.deepEqual(catalog.autoattackChainPositions.get(2), { rootSkillId: 1, index: 1, nextSkillId: 3 });
   assert.equal(catalog.skillsById.get(2).chainRoot, 1);
   assert.equal(catalog.skillsById.get(2).chainStep, 2);
   assert.equal(catalog.skillsById.get(4).chainRoot, null);
@@ -144,10 +133,7 @@ test('manual sequences retain their explicit input classification', () => {
 
 test('catalogs reject malformed, overlapping, and missing chain declarations', () => {
   const load = (autoattackChains) =>
-    createCanonicalCatalog({
-      skills: [1, 2, 3].map((id) => ({ id, name: `Skill ${id}` })),
-      autoattackChains
-    });
+    createCanonicalCatalog({ skills: [1, 2, 3].map((id) => ({ id, name: `Skill ${id}` })), autoattackChains });
   for (const value of [
     null,
     {},
@@ -242,11 +228,7 @@ test('resource grants validate current-skill amounts without accepting them for 
           sideEffects: [
             {
               on: 'castCommit',
-              do: action ?? {
-                type: 'resourceGrant',
-                resource: 'endurance',
-                amount: { skillField: 'resourceGain' }
-              }
+              do: action ?? { type: 'resourceGrant', resource: 'endurance', amount: { skillField: 'resourceGain' } }
             }
           ]
         }

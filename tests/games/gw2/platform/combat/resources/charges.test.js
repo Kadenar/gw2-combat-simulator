@@ -63,11 +63,7 @@ test('canonical charge refresh resets expired ICDs and preserves live grants aga
   assert.equal(consumeCharge(live, 0.64, 0.04), true);
   // A refresh at the old deadline keeps the tied entitlement and its cooldown; a later refresh starts fresh.
   assert.deepEqual(refreshChargeGrant(prior, 1, 0.137 + 5, 0.6), { count: 2, expiresAt: 5.16, readyAt: 0.6 });
-  assert.deepEqual(refreshChargeGrant(prior, 1, 0.137 + 5, 0.64), {
-    count: 1,
-    expiresAt: 5.16,
-    readyAt: 0
-  });
+  assert.deepEqual(refreshChargeGrant(prior, 1, 0.137 + 5, 0.64), { count: 1, expiresAt: 5.16, readyAt: 0 });
 });
 
 test('charge refresh survives old expiry and preserves its internal cooldown', () => {

@@ -15,13 +15,7 @@ export const SOULBEAST_TURTLE_BEAST_SKILL_MECHANICS: Readonly<Record<number, Ski
     cooldown: 25,
     beastmodeSkill: true,
     castTimeMs: 0,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 1,
-        hits: 1
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 1, hits: 1 }]
   },
   [ID.HEAVY_SHOT]: {
     name: 'Heavy Shot',
@@ -31,12 +25,6 @@ export const SOULBEAST_TURTLE_BEAST_SKILL_MECHANICS: Readonly<Record<number, Ski
     cooldown: 20,
     beastmodeSkill: true,
     castTimeMs: 0,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 1.2,
-        hits: 1
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 1.2, hits: 1 }]
   }
 };

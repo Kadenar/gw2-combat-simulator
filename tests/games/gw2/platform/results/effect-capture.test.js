@@ -14,9 +14,7 @@ function captureFixture() {
   return defineTestProfession({
     id: 'effect-capture',
     name: 'Effect capture',
-    catalog: createCanonicalCatalog({
-      skills: [{ id: 990101, name: 'Grant', castTimeMs: 0, effects: [] }]
-    }),
+    catalog: createCanonicalCatalog({ skills: [{ id: 990101, name: 'Grant', castTimeMs: 0, effects: [] }] }),
     hooks: {
       initialize(runtime) {
         runtime.schedule('set', 1, { persistent: 1, transient: 1 });
@@ -24,14 +22,7 @@ function captureFixture() {
         runtime.schedule('set', 2, { persistent: 3, transient: 0 });
         runtime.effects.emit({
           kind: 'packet',
-          event: {
-            type: 'damage',
-            at: 1,
-            flatDamage: 10,
-            source: 'Test',
-            sourceId: 'test.hit',
-            actorType: 'player'
-          }
+          event: { type: 'damage', at: 1, flatDamage: 10, source: 'Test', sourceId: 'test.hit', actorType: 'player' }
         });
       },
       onCastStart() {

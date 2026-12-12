@@ -27,10 +27,7 @@ import { activeBatchCount } from '#kernel/resources/batch.js';
 const ROT_WALLOW_VENOM_ICON = 'https://render.guildwars2.com/file/0F0B6509C8D5023D949153929E02FD2195AF63FE/2503654.png';
 
 /** Owns Amplified Siphoning tuning and behavior at the existing execution boundaries. */
-const amplifiedSiphoning = defineTrait({
-  id: TRAIT.AMPLIFIED_SIPHONING,
-  balance: { resourceGain: 10 }
-});
+const amplifiedSiphoning = defineTrait({ id: TRAIT.AMPLIFIED_SIPHONING, balance: { resourceGain: 10 } });
 
 /** Owns Dark Sentry tuning and behavior at the existing execution boundaries. */
 const darkSentry = defineTrait({
@@ -38,13 +35,7 @@ const darkSentry = defineTrait({
   balance: {
     internalCooldown: 1,
     effects: [
-      {
-        type: 'buff',
-        name: 'rot-wallow-venom',
-        kind: 'rot-wallow-venom',
-        stacks: 1,
-        duration: 10
-      },
+      { type: 'buff', name: 'rot-wallow-venom', kind: 'rot-wallow-venom', stacks: 1, duration: 10 },
       { type: 'condition', name: CONDITION.TORMENT, condition: CONDITION.TORMENT, stacks: 1, duration: 2 }
     ]
   },
@@ -178,10 +169,7 @@ const shadestep = defineTrait<ThiefSkill>({
 /** Owns Strength of Shadows tuning and behavior at the existing execution boundaries. */
 const strengthOfShadows = defineTrait({
   id: TRAIT.STRENGTH_OF_SHADOWS,
-  balance: {
-    conditionDamageIncrease: 0.2,
-    attributeConversion: 0.13
-  },
+  balance: { conditionDamageIncrease: 0.2, attributeConversion: 0.13 },
   attributes({ balanceContext }) {
     return {
       attributeEffects: [

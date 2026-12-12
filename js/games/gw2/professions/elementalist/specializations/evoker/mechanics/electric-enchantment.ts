@@ -29,11 +29,7 @@ function announceElectricEnchantment(
   announcement: Omit<Parameters<typeof elementalistAnnouncement>[0], 'name' | 'icon'>
 ): void {
   context.effects.emit(
-    elementalistAnnouncement({
-      ...announcement,
-      name: electricEnchantment.name,
-      icon: electricEnchantment.icon
-    })
+    elementalistAnnouncement({ ...announcement, name: electricEnchantment.name, icon: electricEnchantment.icon })
   );
 }
 
@@ -49,13 +45,7 @@ export function grantElectricEnchantments(
     duration,
     skill,
     traitId
-  }: {
-    at: number;
-    stacks: number;
-    duration: number;
-    skill: Pick<Skill, 'id' | 'name'>;
-    traitId?: SkillId;
-  }
+  }: { at: number; stacks: number; duration: number; skill: Pick<Skill, 'id' | 'name'>; traitId?: SkillId }
 ): void {
   const state = evokerState.from(context.profession);
   const grant = {

@@ -73,10 +73,7 @@ export function detectEvtcRotationPlayers(log: ParsedEvtc): readonly EvtcPlayerE
         {
           agent,
           castActions,
-          player: {
-            ...player,
-            recordedActionCount: castActions.length + (swaps.get(agent.address) ?? 0)
-          }
+          player: { ...player, recordedActionCount: castActions.length + (swaps.get(agent.address) ?? 0) }
         }
       ];
     })

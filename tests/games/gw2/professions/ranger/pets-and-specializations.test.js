@@ -40,9 +40,7 @@ const baseConfig = Object.freeze({
   selectedPet: 'Lynx',
   selectedPet2: 'Fanged Iboga',
   selectedHammerSkillIds: [ID.WILD_SWING, ID.OVERBEARING_SMASH, ID.SAVAGE_SHOCK_WAVE, ID.THUMP],
-  professionAssumptions: {
-    targetDefiant: true
-  },
+  professionAssumptions: { targetDefiant: true },
   attributeInputs: baseAttributeInputs({
     power: 2000,
     precision: 1500,
@@ -51,11 +49,7 @@ const baseConfig = Object.freeze({
     expertise: 0,
     vitality: 1000
   }),
-  target: {
-    armor: 2597,
-    defiant: true,
-    conditions: { Vulnerability: 25 }
-  }
+  target: { armor: 2597, defiant: true, conditions: { Vulnerability: 25 } }
 });
 
 // Keep scenario defaults local while sharing simulation setup and nested config merging.
@@ -117,10 +111,7 @@ test('Ranger build migration removes autonomous pet casts from saved rotations',
       { name: 'Tail Lash', skillId: ID.PET_TAIL_LASH },
       'Poisonous Cloud',
       { name: 'Consuming Bite', skillId: ID.CONSUMING_BITE },
-      {
-        name: 'Crippling Anguish',
-        skillId: ID.CRIPPLING_ANGUISH_PET
-      },
+      { name: 'Crippling Anguish', skillId: ID.CRIPPLING_ANGUISH_PET },
       { name: 'Narcotic Spores', skillId: ID.NARCOTIC_SPORES_PET },
       { name: 'Fang Grapple', skillId: ID.FANG_GRAPPLE }
     ]
@@ -168,10 +159,7 @@ test('Go for the Throat follows Soulbeast F3 and unmerged pet F2', () => {
 });
 
 test('Relic of Fireworks triggers on Soulbeast beast skills', () => {
-  const result = simulate('Soulbeast', ['Worldly Impact'], {
-    selectedPet: 'Smokescale',
-    relic: 'Fireworks'
-  });
+  const result = simulate('Soulbeast', ['Worldly Impact'], { selectedPet: 'Smokescale', relic: 'Fireworks' });
   const procs = result.procSteps.filter((step) => step.skill === 'Relic of Fireworks');
 
   assert.ok(procs.length > 0);
@@ -180,15 +168,9 @@ test('Relic of Fireworks triggers on Soulbeast beast skills', () => {
 
 test('precombat pet F2 starts combat before Go for the Throat applies', () => {
   const rotation = ['Furious Pounce', '__combat_start', { type: 'wait', durationMs: 8000 }];
-  const config = {
-    selectedPet: 'Tiger',
-    target: { health: 10000000 }
-  };
+  const config = { selectedPet: 'Tiger', target: { health: 10000000 } };
   const baseline = simulate('Core', rotation, config);
-  const goForTheThroat = simulate('Core', rotation, {
-    ...config,
-    selectedTraitIds: [TRAIT.GO_FOR_THE_THROAT]
-  });
+  const goForTheThroat = simulate('Core', rotation, { ...config, selectedTraitIds: [TRAIT.GO_FOR_THE_THROAT] });
   const proc = goForTheThroat.procSteps.find((step) => step.skill === 'Lesser "Sic \'Em!"');
   const f2Damage = (result) => result.breakdown.find((row) => row.name === 'Furious Pounce').damage;
   const slashDamage = (result) =>
@@ -213,14 +195,8 @@ test('Soulbeast condition modifiers and duration bonuses use their actual target
     target: { health: 10000000 }
   };
   const baseline = simulate('Soulbeast', rotation, config);
-  const huntersTactics = simulate('Soulbeast', rotation, {
-    ...config,
-    selectedTraitIds: [TRAIT.HUNTERS_TACTICS]
-  });
-  const apex = simulate('Soulbeast', rotation, {
-    ...config,
-    selectedTraitIds: [TRAIT.APEX_PREDATOR]
-  });
+  const huntersTactics = simulate('Soulbeast', rotation, { ...config, selectedTraitIds: [TRAIT.HUNTERS_TACTICS] });
+  const apex = simulate('Soulbeast', rotation, { ...config, selectedTraitIds: [TRAIT.APEX_PREDATOR] });
   const apexWithExpertise = simulate('Soulbeast', rotation, {
     ...config,
     selectedTraitIds: [TRAIT.APEX_PREDATOR],
@@ -249,10 +225,7 @@ test('Twice as Vicious activates from a disable', () => {
     selectedHammerSkillIds: [ID.WILD_SWING, ID.OVERBEARING_SMASH, ID.SAVAGE_SHOCK_WAVE, ID.THUMP]
   };
   const baseline = simulate('Soulbeast', rotation, config);
-  const twiceAsVicious = simulate('Soulbeast', rotation, {
-    ...config,
-    selectedTraitIds: [TRAIT.TWICE_AS_VICIOUS]
-  });
+  const twiceAsVicious = simulate('Soulbeast', rotation, { ...config, selectedTraitIds: [TRAIT.TWICE_AS_VICIOUS] });
   const heavySmashDamage = (result) => result.breakdown.find((row) => row.name === 'Heavy Smash').damage;
 
   assertFlooredDamageMultiplier(heavySmashDamage(twiceAsVicious), heavySmashDamage(baseline), 1.07);
@@ -263,12 +236,7 @@ test('Ranger Ice projectile finishers resolve each projectile without triggering
   const run = (selectedTraitIds) =>
     runRanger(
       ['Frost Trap', 'Splitblade', { type: 'wait', durationMs: 1000 }],
-      {
-        specialization: 'Soulbeast',
-        primaryWeapon: 'Axe',
-        secondaryWeapon: 'Axe',
-        selectedTraitIds
-      },
+      { specialization: 'Soulbeast', primaryWeapon: 'Axe', secondaryWeapon: 'Axe', selectedTraitIds },
       {
         extend(native) {
           const skill = native.catalog.skillsById.get(ID.SPLITBLADE);
@@ -294,9 +262,7 @@ test('Ranger Ice projectile finishers resolve each projectile without triggering
 });
 
 test('Core Ranger exposes only the selected pet Beast skill', () => {
-  const result = simulate('Core', ['Rapid Fire', 'Rending Pounce'], {
-    primaryWeapon: 'Longbow'
-  });
+  const result = simulate('Core', ['Rapid Fire', 'Rending Pounce'], { primaryWeapon: 'Longbow' });
 
   assert.deepEqual(result.warnings, []);
   assert.equal(activeRangerUiPet({ professionState: result.planningState.profession }).name, 'Lynx');
@@ -308,9 +274,7 @@ test('Core Ranger exposes only the selected pet Beast skill', () => {
   assert.deepEqual(swapped.warnings, []);
   assert.equal(swapped.planningState.activeWeaponSet, 2);
 
-  const wrongPet = simulate('Core', ['Rending Pounce'], {
-    selectedPet: 'Jungle Stalker'
-  });
+  const wrongPet = simulate('Core', ['Rending Pounce'], { selectedPet: 'Jungle Stalker' });
 
   assert.match(wrongPet.warnings[0].message, /select the pet that owns/);
 
@@ -328,10 +292,7 @@ test('Core Ranger exposes only the selected pet Beast skill', () => {
 test('Ranger pet AI skills are autonomous and Beast commands stay independent', () => {
   const carrionContext = {
     specialization: 'Core',
-    professionState: {
-      [STATE.PET_NAMES]: ['Carrion Devourer', 'Lynx'],
-      [STATE.ACTIVE_PET_SLOT]: 1
-    }
+    professionState: { [STATE.PET_NAMES]: ['Carrion Devourer', 'Lynx'], [STATE.ACTIVE_PET_SLOT]: 1 }
   };
   const carrionPalette = rangerProfession.ui.paletteGroups(carrionContext).find((group) => group.id === 'ranger-pet');
 
@@ -366,9 +327,7 @@ test('Ranger pet AI skills are autonomous and Beast commands stay independent', 
   });
   assert.equal(activeResourceGroup(activeResourceDefinitions(resourceApp)), '');
 
-  const directAuto = simulate('Core', ['Twin Darts'], {
-    selectedPet: 'Carrion Devourer'
-  });
+  const directAuto = simulate('Core', ['Twin Darts'], { selectedPet: 'Carrion Devourer' });
 
   assert.match(directAuto.warnings[0].message, /uses this skill automatically/);
 
@@ -507,10 +466,7 @@ test('pet command readiness includes Alacrity received after recharge started', 
 });
 
 test('Ranger pet commands require received Alacrity', () => {
-  const config = {
-    selectedPet: 'Fanged Iboga',
-    boons: { alacrity: true }
-  };
+  const config = { selectedPet: 'Fanged Iboga', boons: { alacrity: true } };
   // Fang Grapple is the Iboga's Beast command; its other skills are the pet's own casts outside Untamed.
   const playerAlacrity = simulate('Core', ['Fang Grapple'], config);
   // Wait for the heal to copy Alacrity while leaving enough boon duration to cover command recharge.
@@ -582,9 +538,7 @@ test("Nature's Vengeance repeats each spirit slam after its final shake without 
             { type: 'cast', skillId, ...(cancelled ? { interruptAfterMs: 1 } : {}) },
             { type: 'wait', durationMs: 7500 }
           ],
-          {
-            selectedTraitIds: selected ? [TRAIT.NATURES_VENGEANCE] : []
-          }
+          { selectedTraitIds: selected ? [TRAIT.NATURES_VENGEANCE] : [] }
         );
         assert.deepEqual(result.warnings, []);
         const slams = result.events.filter((event) =>
@@ -743,10 +697,7 @@ test('Galeshot regenerates one arrow every five seconds regardless of permanent 
       [5000, 1],
       [10000, 2]
     ]) {
-      const result = simulate('Galeshot', [{ type: 'wait', durationMs }], {
-        initialArrows: 0,
-        boons: { alacrity }
-      });
+      const result = simulate('Galeshot', [{ type: 'wait', durationMs }], { initialArrows: 0, boons: { alacrity } });
       assert.equal(result.planningState.profession[STATE.ARROWS].value, arrows);
     }
   }
@@ -803,18 +754,14 @@ test('Ranger palette groups the active pet, command, swap, and Dodge endurance',
 });
 
 test("Core Ranger arms Winter's Bite readiness on cast commit", () => {
-  const result = simulate('Core', ["Winter's Bite"], {
-    primaryWeapon: 'Axe'
-  });
+  const result = simulate('Core', ["Winter's Bite"], { primaryWeapon: 'Axe' });
 
   assert.deepEqual(result.warnings, []);
   assert.equal(result.planningState.profession[STATE.WINTER_BITE_READY], true);
 });
 
 test('Druid gates, drains, and releases Celestial Avatar', () => {
-  const blocked = simulate('Druid', ['Natural Convergence'], {
-    initialAstralForce: 100
-  });
+  const blocked = simulate('Druid', ['Natural Convergence'], { initialAstralForce: 100 });
 
   assert.match(blocked.warnings[0].message, /enter Celestial Avatar/);
 
@@ -858,9 +805,7 @@ test("Soulbeast starts merged and grants only the selected pet's Beast skills", 
 
   assert.match(blocked.warnings[0].message, /select the pet that grants/);
 
-  const result = simulate('Soulbeast', [ID.SMOKE_ASSAULT], {
-    selectedPet: 'Smokescale'
-  });
+  const result = simulate('Soulbeast', [ID.SMOKE_ASSAULT], { selectedPet: 'Smokescale' });
 
   assert.deepEqual(result.warnings, []);
   assert.equal(result.planningState.profession[STATE.BEASTMODE_ACTIVE], true);
@@ -1001,9 +946,7 @@ test('Poisonous Strikes follows Soulbeast pet ownership', () => {
 
 test('Soulbeast palette swaps between merged skills and the active pet', () => {
   const merged = simulate('Soulbeast', [], { selectedPet: 'Smokescale' });
-  const unmerged = simulate('Soulbeast', ['Leave Beastmode'], {
-    selectedPet: 'Smokescale'
-  });
+  const unmerged = simulate('Soulbeast', ['Leave Beastmode'], { selectedPet: 'Smokescale' });
   const context = (professionState) => ({
     specialization: 'Soulbeast',
     config: { specialization: 'Soulbeast', selectedPet: 'Smokescale' },
@@ -1065,9 +1008,7 @@ test('Soulbeast palette swaps between merged skills and the active pet', () => {
 });
 
 test('Untamed Hammer variants follow unleash state instead of build selections', () => {
-  const blocked = simulate('Untamed', ['Unleashed Wild Swing'], {
-    primaryWeapon: 'Hammer'
-  });
+  const blocked = simulate('Untamed', ['Unleashed Wild Swing'], { primaryWeapon: 'Hammer' });
 
   assert.match(blocked.warnings[0].message, /required weapon is not equipped/);
 
@@ -1084,9 +1025,7 @@ test('Untamed Hammer variants follow unleash state instead of build selections',
 
   assert.match(standardWhileUnleashed.warnings[0].message, /required weapon is not equipped/);
 
-  const druidBlocked = simulate('Druid', ['Unleashed Wild Swing'], {
-    primaryWeapon: 'Hammer'
-  });
+  const druidBlocked = simulate('Druid', ['Unleashed Wild Swing'], { primaryWeapon: 'Hammer' });
 
   assert.match(druidBlocked.warnings[0].message, /required weapon is not equipped/);
   const druidSelected = simulate('Druid', ['Unleashed Wild Swing'], {
@@ -1221,10 +1160,7 @@ test('Untamed manual pet skills obey recharge and share the basic attack lane', 
     const result = simulate(
       'Untamed',
       [...prefix, ID.FELINE_BITE, ID.FELINE_BITE, { type: 'wait', durationMs: 16000 }],
-      {
-        selectedPet: 'Tiger',
-        initialUntamedState: 'Ranger'
-      }
+      { selectedPet: 'Tiger', initialUntamedState: 'Ranger' }
     );
     assert.deepEqual(result.warnings, []);
     const bites = result.events.filter(
@@ -1311,15 +1247,8 @@ test('Selected unleashed Hammer skills remain castable after Overbearing Smash',
     ID.UNLEASHED_SAVAGE_SHOCK_WAVE,
     ID.UNLEASHED_THUMP
   ];
-  const result = simulate('Soulbeast', ['Overbearing Smash'], {
-    primaryWeapon: 'Hammer',
-    selectedHammerSkillIds
-  });
-  const build = {
-    ...createRangerBuildDefaults(),
-    weapons: ['Hammer', ''],
-    selectedHammerSkillIds
-  };
+  const result = simulate('Soulbeast', ['Overbearing Smash'], { primaryWeapon: 'Hammer', selectedHammerSkillIds });
+  const build = { ...createRangerBuildDefaults(), weapons: ['Hammer', ''], selectedHammerSkillIds };
   const app = {
     analysis: { needsPatchComparison: () => false, state: { results: result } },
     patch: rangerAppAdapter.profession.resolvePatch(),
@@ -1414,9 +1343,7 @@ test('Unleash forms share recharge and respect the ambush cooldown', () => {
 test('Natural Fortitude attributes its siphon to the triggering ambush', () => {
   for (const id of [ID.RELENTLESS_WHIRL, ID.DEFT_STRIKE]) {
     const skill = rangerCatalog.skillsById.get(id);
-    const result = simulate('Untamed', ['Unleash Ranger', skill.name], {
-      primaryWeapon: skill.weapon
-    });
+    const result = simulate('Untamed', ['Unleash Ranger', skill.name], { primaryWeapon: skill.weapon });
     assert.deepEqual(result.warnings, []);
     const siphon = result.resolvedEvents.find(
       (event) => event.type === 'damage' && event.sourceId === TRAIT.NATURAL_FORTITUDE
@@ -1468,24 +1395,15 @@ test('Untamed ambush skills require the specialization and an active unleash pro
     );
   }
 
-  assert.equal(
-    rangerAppAdapter.isSkillAvailable(relentlessWhirl, {
-      specialization: 'Untamed'
-    }),
-    true
-  );
+  assert.equal(rangerAppAdapter.isSkillAvailable(relentlessWhirl, { specialization: 'Untamed' }), true);
 
   // Exact ambush expiry is covered by ambush-lifetimes; these casts verify specialization and entry requirements.
   assert.match(
-    simulate('Untamed', ['Relentless Whirl'], {
-      primaryWeapon: 'Hammer'
-    }).warnings[0].message,
+    simulate('Untamed', ['Relentless Whirl'], { primaryWeapon: 'Hammer' }).warnings[0].message,
     /Unleash Ranger first/
   );
   assert.deepEqual(
-    simulate('Untamed', ['Unleash Ranger', 'Relentless Whirl'], {
-      primaryWeapon: 'Hammer'
-    }).warnings,
+    simulate('Untamed', ['Unleash Ranger', 'Relentless Whirl'], { primaryWeapon: 'Hammer' }).warnings,
     []
   );
 
@@ -1575,10 +1493,7 @@ test('Greatsword Counterattack flips to Counterattack Kick and restores its tile
   };
 
   assert.match(
-    simulate('Core', ['Counterattack Kick'], {
-      primaryWeapon: 'Greatsword',
-      secondaryWeapon: ''
-    })
+    simulate('Core', ['Counterattack Kick'], { primaryWeapon: 'Greatsword', secondaryWeapon: '' })
       .warnings.map(({ message }) => message)
       .join(' '),
     /use Counterattack first/
@@ -1629,10 +1544,7 @@ test("Panther's Prowl replaces all four Ranger spear stealth-attack slots", () =
   const stealth = ["Wolf's Onslaught", "Owl's Flight", "Predator's Ambush", "Spider's Web"];
 
   assert.match(
-    simulate('Core', ["Wolf's Onslaught"], {
-      primaryWeapon: 'Spear',
-      secondaryWeapon: ''
-    })
+    simulate('Core', ["Wolf's Onslaught"], { primaryWeapon: 'Spear', secondaryWeapon: '' })
       .warnings.map(({ message }) => message)
       .join(' '),
     /use Panther's Prowl or gain stealth first/
@@ -1682,26 +1594,22 @@ test('Soulbeast evaluates archetypes across merge state and pet changes', () => 
   assert.equal(lynx['Condition Damage'].final - pig['Condition Damage'].final, 150);
 
   for (const merged of [false, true]) {
-    const input = {
-      power: 1000,
-      ferocity: 0,
-      conditionDamage: 0,
-      precision: 1000,
-      vitality: 1000
-    };
-    const actual = rangerProfession.runtimeFor({ specialization: 'Soulbeast' }).calculations.modifyAttributes(
-      {
-        config: { specialization: 'Soulbeast', selectedPet: 'Pig' },
-        catalog: rangerCatalog,
-        runtime: {
-          profession: {
-            core: { petNames: ['Pig', 'Lynx'], activePetSlot: 2, pet: null },
-            specialization: { kind: 'Soulbeast', state: { beastmodeActive: merged } }
+    const input = { power: 1000, ferocity: 0, conditionDamage: 0, precision: 1000, vitality: 1000 };
+    const actual = rangerProfession
+      .runtimeFor({ specialization: 'Soulbeast' })
+      .calculations.modifyAttributes(
+        {
+          config: { specialization: 'Soulbeast', selectedPet: 'Pig' },
+          catalog: rangerCatalog,
+          runtime: {
+            profession: {
+              core: { petNames: ['Pig', 'Lynx'], activePetSlot: 2, pet: null },
+              specialization: { kind: 'Soulbeast', state: { beastmodeActive: merged } }
+            }
           }
-        }
-      },
-      input
-    );
+        },
+        input
+      );
     assert.deepEqual(actual, {
       power: 1000,
       ferocity: 0,

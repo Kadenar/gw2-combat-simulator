@@ -29,15 +29,7 @@ export const ENGINEER_WEAPONS_SHIELD_SKILL_MECHANICS: Readonly<Record<number, Sk
     requiresArmedFlip: true,
     cooldown: 0,
     castTimeMs: 0,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 0.25,
-        hits: 1,
-        name: 'Magnetic Inversion',
-        actorType: ACTOR.PLAYER
-      }
-    ],
+    effects: [{ type: 'strike', coefficient: 0.25, hits: 1, name: 'Magnetic Inversion', actorType: ACTOR.PLAYER }],
     // A committed follow-up consumes its window and restores the parent.
     sideEffects: [{ on: 'castCommit', do: { type: 'flipConsume', skillId: ID.MAGNETIC_INVERSION } }]
   },
@@ -49,13 +41,7 @@ export const ENGINEER_WEAPONS_SHIELD_SKILL_MECHANICS: Readonly<Record<number, Sk
     slot: 'Weapon_5',
     cooldown: 24,
     castTimeMs: 1680,
-    effects: [
-      {
-        type: 'control',
-        actorType: ACTOR.PLAYER,
-        controlKind: CONTROL.STUN
-      }
-    ],
+    effects: [{ type: 'control', actorType: ACTOR.PLAYER, controlKind: CONTROL.STUN }],
     // Expose the follow-up on commitment; its declaration owns the window.
     sideEffects: [{ on: 'castCommit', do: { type: 'flipArm', skillId: ID.THROW_SHIELD, durationSec: null } }]
   },
@@ -71,18 +57,8 @@ export const ENGINEER_WEAPONS_SHIELD_SKILL_MECHANICS: Readonly<Record<number, Sk
     cooldown: 0,
     castTimeMs: 520,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 0.5,
-        hits: 1,
-        name: 'Throw Shield',
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'control',
-        actorType: ACTOR.PLAYER,
-        controlKind: CONTROL.DAZE
-      }
+      { type: 'strike', coefficient: 0.5, hits: 1, name: 'Throw Shield', actorType: ACTOR.PLAYER },
+      { type: 'control', actorType: ACTOR.PLAYER, controlKind: CONTROL.DAZE }
     ],
     // A committed follow-up consumes its window and restores the parent.
     sideEffects: [{ on: 'castCommit', do: { type: 'flipConsume', skillId: ID.THROW_SHIELD } }]

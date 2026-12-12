@@ -193,9 +193,7 @@ for (const [skillId, specialization, legend, active] of [
           startingLegend: legend,
           initialEnergy: 100
         },
-        {
-          catalog: (catalog) => (removed ? withSkill(catalog, skillId, { sideEffects: [] }) : catalog)
-        }
+        { catalog: (catalog) => (removed ? withSkill(catalog, skillId, { sideEffects: [] }) : catalog) }
       );
       assert.deepEqual(result.warnings, []);
       assert.equal(active(result), !removed);
@@ -224,9 +222,7 @@ test('Requiem target-size eligibility is fixed at acceptance', () => {
   for (const initial of ['small', 'large']) {
     const result = runRevenant(
       [{ skillId: ID.ETERNITYS_REQUIEM }, wait(2500)],
-      {
-        professionAssumptions: { hitboxSize: initial }
-      },
+      { professionAssumptions: { hitboxSize: initial } },
       {
         initialize(runtime) {
           runtime.schedule('test.change-hitbox', 0.1);
@@ -384,11 +380,7 @@ test('Twin Moon affinity belongs to each resolved player packet, independently o
     for (const removed of [false, true]) {
       const result = runRevenant(
         ['__combat_start', { skillId: ID.TWIN_MOON_SWEEP, offTarget }],
-        {
-          specialization: 'Conduit',
-          selectedLegends: [LEGEND.ENTITY, LEGEND.ASSASSIN],
-          startingLegend: LEGEND.ENTITY
-        },
+        { specialization: 'Conduit', selectedLegends: [LEGEND.ENTITY, LEGEND.ASSASSIN], startingLegend: LEGEND.ENTITY },
         {
           catalog: (catalog) =>
             withSkill(catalog, ID.TWIN_MOON_SWEEP, {
@@ -437,11 +429,7 @@ test('Heroic Command selects independent skill-owned Might and still refreshes F
       const name = legacy ? 'lasting-legacy-might' : 'might';
       const result = runRevenant(
         ['Heroic Command'],
-        {
-          specialization: 'Renegade',
-          initialEnergy: 100,
-          selectedTraitIds: legacy ? [TRAIT.LASTING_LEGACY] : []
-        },
+        { specialization: 'Renegade', initialEnergy: 100, selectedTraitIds: legacy ? [TRAIT.LASTING_LEGACY] : [] },
         {
           catalog: (catalog) =>
             applySkillPatch(catalog, {
@@ -471,11 +459,7 @@ test('Orders from Above isolates base and Righteous Rebel component removal', ()
   for (const rebel of [false, true]) {
     const result = runRevenant(
       ['Orders from Above', wait(1000)],
-      {
-        specialization: 'Renegade',
-        initialEnergy: 100,
-        selectedTraitIds: rebel ? [TRAIT.RIGHTEOUS_REBEL] : []
-      },
+      { specialization: 'Renegade', initialEnergy: 100, selectedTraitIds: rebel ? [TRAIT.RIGHTEOUS_REBEL] : [] },
       {
         catalog: (catalog) =>
           applySkillPatch(catalog, {

@@ -57,10 +57,7 @@ export interface MesmerConfig extends Gw2Config {
   readonly primaryWeapon: string;
 }
 
-export type MesmerResolverContext = MechanicCombatContext & {
-  config: Gw2Config;
-  profession: MesmerRuntimeState;
-};
+export type MesmerResolverContext = MechanicCombatContext & { config: Gw2Config; profession: MesmerRuntimeState };
 
 export type MesmerResolverEvent = Gw2ResolverEvent & {
   readonly count?: number;
@@ -95,10 +92,7 @@ export interface MesmerAmbushAttack extends MesmerSkill {
   readonly hasVulnerability?: boolean;
   readonly player: MesmerAmbushStrike;
   readonly clone: MesmerAmbushStrike;
-  readonly vulnerability?: {
-    readonly duration: number;
-    readonly stacks: number;
-  };
+  readonly vulnerability?: { readonly duration: number; readonly stacks: number };
 }
 
 /**

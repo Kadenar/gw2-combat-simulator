@@ -89,11 +89,7 @@ export function completeTempestOverload(
     context.fireTrigger(attunementReleased, {
       at: cast.effectiveEnd,
       sourceId: skill.id,
-      emissionCast: {
-        activationId: cast.id,
-        skillId: cast.skill.id,
-        offTarget: cast.command.offTarget
-      }
+      emissionCast: { activationId: cast.id, skillId: cast.skill.id, offTarget: cast.command.offTarget }
     });
   }
 }

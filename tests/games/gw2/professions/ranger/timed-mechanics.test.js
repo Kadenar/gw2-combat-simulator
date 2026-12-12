@@ -123,11 +123,7 @@ test('Avatar lifetime remains present at its exact deadline until exit cleanup c
 // Check both boon sources and ownership at the actual start/expiry boundaries.
 test('Bird of Prey accepts permanent and timed movement buffs only for player-owned damage', () => {
   const rule = galeshotModule.modifiers.modifierRules.find(({ id }) => id === 'ranger.bird-of-prey');
-  const context = {
-    config: { selectedTraitIds: [TRAIT.BIRD_OF_PREY] },
-    event: { actorType: 'player' },
-    time: 1
-  };
+  const context = { config: { selectedTraitIds: [TRAIT.BIRD_OF_PREY] }, event: { actorType: 'player' }, time: 1 };
   assert.equal(rule.when(context), false);
   for (const boon of ['swiftness', 'superspeed']) {
     assert.equal(

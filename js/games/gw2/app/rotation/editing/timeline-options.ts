@@ -259,10 +259,7 @@ function editRotationActivation(app: ProfessionAppState, index: number, event?: 
             ? { concurrentOffsetMs: timingMs ?? undefined }
             : { interruptAfterMs: timingMs ?? undefined }),
           ...(allowTargeting
-            ? {
-                offTarget: targeting.offTarget ? true : undefined,
-                impactDelayMs: targeting.impactDelayMs ?? undefined
-              }
+            ? { offTarget: targeting.offTarget ? true : undefined, impactDelayMs: targeting.impactDelayMs ?? undefined }
             : {})
         }
       });
@@ -300,13 +297,7 @@ function editDoubleEdgeOutcome(app: ProfessionAppState, index: number, event?: E
 
       if (currentEntry !== entry) return;
 
-      commitRotationEdit(app, {
-        type: 'update',
-        index,
-        changes: {
-          doubleEdgeOutcome: outcome
-        }
-      });
+      commitRotationEdit(app, { type: 'update', index, changes: { doubleEdgeOutcome: outcome } });
     }
   });
 }

@@ -24,9 +24,7 @@ import { selectedTraits } from '#gw2/professions/shared/trait-data.js';
 
 // Profession mappings may set their own config fields and initialResource, but no other shared fields.
 type ProfessionConfig<TConfig extends Gw2Config> = Partial<Omit<TConfig, keyof Gw2Config>> &
-  Pick<Gw2Config, 'initialResource'> & {
-    readonly [Key in Exclude<keyof Gw2Config, 'initialResource'>]?: never;
-  };
+  Pick<Gw2Config, 'initialResource'> & { readonly [Key in Exclude<keyof Gw2Config, 'initialResource'>]?: never };
 
 // Check each union member for extra keys, including fields returned in only one conditional branch.
 type ExtraConfigKeys<TConfig, TResult> = TResult extends unknown ? Exclude<keyof TResult, keyof TConfig> : never;

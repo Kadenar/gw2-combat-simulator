@@ -14,13 +14,7 @@ import { PROFESSION_STATE_IDS as STATE } from '#gw2/professions/state-ids.js';
 import { cast } from '#tests/helpers/commands.js';
 import { observedRuntime, observeGw2Runtime } from '#tests/helpers/observed-runtime.js';
 
-const skill = (id, name, extra = {}) => ({
-  id,
-  name,
-  castTimeMs: 0,
-  effects: [],
-  ...extra
-});
+const skill = (id, name, extra = {}) => ({ id, name, castTimeMs: 0, effects: [], ...extra });
 
 // Keep fixture skills fixed while varying chain definitions to exercise controller behavior.
 function chainProfession(autoattackChains) {
@@ -39,62 +33,25 @@ function chainProfession(autoattackChains) {
           castTimeMs: 1000,
           interruptCommitMs: 500
         }),
-        skill(2, 'Second A', {
-          type: 'Weapon',
-          weapon: 'Sword',
-          slot: 'Weapon_1'
-        }),
-        skill(3, 'Third A', {
-          type: 'Weapon',
-          weapon: 'Sword',
-          slot: 'Weapon_1'
-        }),
-        skill(4, 'Root B', {
-          type: 'Weapon',
-          weapon: 'Mace',
-          slot: 'Weapon_1'
-        }),
-        skill(5, 'Second B', {
-          type: 'Weapon',
-          weapon: 'Mace',
-          slot: 'Weapon_1'
-        }),
-        skill(6, 'Third B', {
-          type: 'Weapon',
-          weapon: 'Mace',
-          slot: 'Weapon_1'
-        }),
+        skill(2, 'Second A', { type: 'Weapon', weapon: 'Sword', slot: 'Weapon_1' }),
+        skill(3, 'Third A', { type: 'Weapon', weapon: 'Sword', slot: 'Weapon_1' }),
+        skill(4, 'Root B', { type: 'Weapon', weapon: 'Mace', slot: 'Weapon_1' }),
+        skill(5, 'Second B', { type: 'Weapon', weapon: 'Mace', slot: 'Weapon_1' }),
+        skill(6, 'Third B', { type: 'Weapon', weapon: 'Mace', slot: 'Weapon_1' }),
         skill(7, 'Interrupting Weapon', {
           type: 'Weapon',
           weapon: 'Sword',
           slot: 'Weapon_2',
           castTimeMs: 1000,
           interruptCommitMs: 500,
-          effects: [
-            {
-              type: 'strike',
-              coefficient: 1,
-              atMs: 500,
-              timingAnchor: 'castStart'
-            }
-          ]
+          effects: [{ type: 'strike', coefficient: 1, atMs: 500, timingAnchor: 'castStart' }]
         }),
-        skill(8, 'Instant Damage', {
-          type: 'Utility',
-          effects: [{ type: 'strike', coefficient: 1 }]
-        }),
+        skill(8, 'Instant Damage', { type: 'Utility', effects: [{ type: 'strike', coefficient: 1 }] }),
         skill(9, 'Non-damaging Cast', { type: 'Utility', castTimeMs: 1000 }),
         skill(10, 'Delayed Damage', {
           type: 'Utility',
           castTimeMs: 1000,
-          effects: [
-            {
-              type: 'strike',
-              coefficient: 1,
-              atMs: 1200,
-              timingAnchor: 'castStart'
-            }
-          ]
+          effects: [{ type: 'strike', coefficient: 1, atMs: 1200, timingAnchor: 'castStart' }]
         }),
         skill(11, 'Cast-end Damage', {
           type: 'Utility',
@@ -105,14 +62,7 @@ function chainProfession(autoattackChains) {
           type: 'Profession',
           castTimeMs: 1000,
           independentCast: true,
-          effects: [
-            {
-              type: 'strike',
-              coefficient: 1,
-              atMs: 500,
-              timingAnchor: 'castStart'
-            }
-          ]
+          effects: [{ type: 'strike', coefficient: 1, atMs: 500, timingAnchor: 'castStart' }]
         })
       ]
     },
@@ -120,12 +70,7 @@ function chainProfession(autoattackChains) {
     hooks: {}
   });
 
-  return defineNativeProfession({
-    id: 'chain-fixture',
-    name: 'Chain Fixture',
-    modules: [core],
-    autoattackChains
-  });
+  return defineNativeProfession({ id: 'chain-fixture', name: 'Chain Fixture', modules: [core], autoattackChains });
 }
 
 function chainState(result) {
@@ -250,12 +195,7 @@ test('a cancelled unrelated weapon preserves pending roots by default', () => {
 test('an explicit per-root rule may reset on a cancelled interrupting cast', () => {
   const profession = chainProfession({
     overrides: [
-      {
-        id: 'fixture.cancelled-interrupt-resets-a',
-        chainRootIds: [1],
-        interruptingSkillIds: [7],
-        decision: 'reset'
-      }
+      { id: 'fixture.cancelled-interrupt-resets-a', chainRootIds: [1], interruptingSkillIds: [7], decision: 'reset' }
     ]
   });
   const result = simulateGw2({
@@ -271,12 +211,7 @@ test('an explicit per-root rule may reset on a cancelled interrupting cast', () 
 test('overrides are evaluated per pending root', () => {
   const profession = chainProfession({
     overrides: [
-      {
-        id: 'fixture.interrupt-preserves-a',
-        chainRootIds: [1],
-        interruptingSkillIds: [7],
-        decision: 'preserve'
-      }
+      { id: 'fixture.interrupt-preserves-a', chainRootIds: [1], interruptingSkillIds: [7], decision: 'preserve' }
     ]
   });
   const preserved = simulateGw2({ profession, rotation: ['Root A', 'Interrupting Weapon', 'Second A'] });

@@ -26,19 +26,9 @@ export const WARRIOR_PROFESSION_SKILLS_SKILL_MECHANICS: Readonly<Record<number, 
     adrenalineCost: 10,
     burst: true,
     castTimeMs: 0,
-    comboFinishers: [
-      {
-        ownerId: 'warrior',
-        finisherType: COMBO_FINISHER.LEAP
-      }
-    ],
+    comboFinishers: [{ ownerId: 'warrior', finisherType: COMBO_FINISHER.LEAP }],
     effects: [
-      {
-        type: 'boon',
-        boon: BOON.MIGHT,
-        duration: 5,
-        stacks: 5
-      },
+      { type: 'boon', boon: BOON.MIGHT, duration: 5, stacks: 5 },
       ...[2, 2.5, 3].map((coefficient, index) => ({
         type: 'strike' as const,
         name: `Tier ${index + 1}`,
@@ -84,12 +74,7 @@ export const WARRIOR_PROFESSION_SKILLS_SKILL_MECHANICS: Readonly<Record<number, 
           }
         ]
       },
-      {
-        type: 'boon',
-        boon: BOON.FURY,
-        duration: 8,
-        stacks: 1
-      }
+      { type: 'boon', boon: BOON.FURY, duration: 8, stacks: 1 }
     ],
     // Packet selection uses the accepted spend, never the later live pool.
     effectVariants: [
@@ -124,17 +109,9 @@ export const WARRIOR_PROFESSION_SKILLS_SKILL_MECHANICS: Readonly<Record<number, 
       {
         type: 'strike',
         coefficient: 2.75,
-        comboFinishers: [
-          {
-            ownerId: 'warrior',
-            finisherType: COMBO_FINISHER.BLAST
-          }
-        ]
+        comboFinishers: [{ ownerId: 'warrior', finisherType: COMBO_FINISHER.BLAST }]
       },
-      {
-        type: 'control',
-        controlKind: CONTROL.STUN
-      }
+      { type: 'control', controlKind: CONTROL.STUN }
     ])
   },
   [ID.KILL_SHOT]: {
@@ -161,13 +138,7 @@ export const WARRIOR_PROFESSION_SKILLS_SKILL_MECHANICS: Readonly<Record<number, 
         when: (context) => context.config?.target?.defiant === true || targetHealthBelow(context, 0.5)
       }
     ],
-    comboFinishers: [
-      {
-        ownerId: 'warrior',
-        finisherType: COMBO_FINISHER.PROJECTILE,
-        chance: 1
-      }
-    ],
+    comboFinishers: [{ ownerId: 'warrior', finisherType: COMBO_FINISHER.PROJECTILE, chance: 1 }],
     effects: [
       {
         type: 'strike',
@@ -208,15 +179,8 @@ export const WARRIOR_PROFESSION_SKILLS_SKILL_MECHANICS: Readonly<Record<number, 
     castTimeMs: 560,
     // Share impact timing while preserving independent payloads and declaration order.
     effects: impactEffects({ atMs: 440, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        coefficient: 1.5,
-        hits: 1
-      },
-      {
-        type: 'control',
-        controlKind: CONTROL.DAZE
-      }
+      { type: 'strike', coefficient: 1.5, hits: 1 },
+      { type: 'control', controlKind: CONTROL.DAZE }
     ])
   },
   [ID.COMBUSTIVE_SHOT]: {
@@ -229,14 +193,7 @@ export const WARRIOR_PROFESSION_SKILLS_SKILL_MECHANICS: Readonly<Record<number, 
     adrenalineCost: 10,
     burst: true,
     castTimeMs: 520,
-    comboFields: [
-      {
-        ownerId: 'warrior',
-        fieldType: COMBO_FIELD.FIRE,
-        duration: 3,
-        startAnchor: 'castEnd'
-      }
-    ],
+    comboFields: [{ ownerId: 'warrior', fieldType: COMBO_FIELD.FIRE, duration: 3, startAnchor: 'castEnd' }],
     pulseInterval: 3,
     durationPerTier: 3,
     skillWeapon: WEAPON.LONGBOW,
@@ -322,21 +279,11 @@ export const WARRIOR_PROFESSION_SKILLS_SKILL_MECHANICS: Readonly<Record<number, 
         order: 100
       }
     ],
-    comboFinishers: [
-      {
-        ownerId: 'warrior',
-        finisherType: COMBO_FINISHER.LEAP
-      }
-    ],
+    comboFinishers: [{ ownerId: 'warrior', finisherType: COMBO_FINISHER.LEAP }],
     // Share impact timing while preserving independent payloads and declaration order.
     effects: impactEffects(
       { atMs: 760, timingAnchor: 'castStart', timingScale: 'fixed', persistsAfterInterrupt: true },
-      [
-        {
-          type: 'strike',
-          coefficient: 2.5
-        }
-      ]
+      [{ type: 'strike', coefficient: 2.5 }]
     )
   },
   [ID.PATH_TO_VICTORY]: {
@@ -352,11 +299,7 @@ export const WARRIOR_PROFESSION_SKILLS_SKILL_MECHANICS: Readonly<Record<number, 
     skillWeapon: WEAPON.STAFF,
     // Staff tiers change healing, which is outside combat simulation scope; strike damage stays constant.
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1.5,
-        hits: 1
-      },
+      { type: 'strike', coefficient: 1.5, hits: 1 },
       {
         type: 'boon',
         audience: { recipients: RECIPIENT.PARTY, maximumRecipients: 5 },
@@ -384,12 +327,7 @@ export const WARRIOR_PROFESSION_SKILLS_SKILL_MECHANICS: Readonly<Record<number, 
         coefficient,
         hits: 1
       })),
-      {
-        type: 'condition',
-        condition: CONDITION.VULNERABILITY,
-        stacks: 5,
-        duration: 6
-      }
+      { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 5, duration: 6 }
     ],
     // Select the accepted adrenaline tier without creating another input or recharge.
     effectVariants: [
@@ -416,10 +354,7 @@ export const WARRIOR_PROFESSION_SKILLS_SKILL_MECHANICS: Readonly<Record<number, 
     dualWieldCastTimeMs: 400,
     // Bloodthirster's strike and bleeding retain 80 ms of recovery with or without Dual Wielding.
     effects: impactEffects({ atMs: -80, timingAnchor: 'castEnd', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        coefficient: 2
-      },
+      { type: 'strike', coefficient: 2 },
       ...[3, 6, 9].map((stacks, index) => ({
         type: 'condition' as const,
         name: `Tier ${index + 1}`,

@@ -210,12 +210,7 @@ function commitThiefStealth(
     // Native hit/commit timing admits the packet now; the common buff listener alone mutates stealth state.
     settlement: 'reaction',
     profile: context.skill,
-    effects: effects.map((effect) => ({
-      ...effect,
-      atMs: 0,
-      timingAnchor: 'castStart' as const,
-      when: undefined
-    })),
+    effects: effects.map((effect) => ({ ...effect, atMs: 0, timingAnchor: 'castStart' as const, when: undefined })),
     attribution: {
       source: 'thief',
       sourceId: context.skill.id,

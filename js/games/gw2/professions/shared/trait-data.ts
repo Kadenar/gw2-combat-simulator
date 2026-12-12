@@ -68,9 +68,7 @@ function createProfessionTraitData(catalogSpecializations: readonly Gw2Specializ
     return active;
   }
 
-  return Object.freeze({
-    getActiveTraits
-  });
+  return Object.freeze({ getActiveTraits });
 }
 
 type TraitLayoutCatalog = Pick<CanonicalCatalog, 'balanceDataContext'>;

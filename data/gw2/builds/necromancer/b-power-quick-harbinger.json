@@ -30,36 +30,15 @@
   "utility": "Superior Sharpening Stone",
   "jadeBotCore": true,
   "infusions": [
-    {
-      "stat": "Power",
-      "count": 12
-    },
-    {
-      "stat": "Precision",
-      "count": 6
-    }
+    { "stat": "Power", "count": 12 },
+    { "stat": "Precision", "count": 6 }
   ],
   "specializations": [
-    {
-      "name": "Spite",
-      "traits": "1-2-2"
-    },
-    {
-      "name": "Soul Reaping",
-      "traits": "1-1-2"
-    },
-    {
-      "name": "Harbinger",
-      "traits": "1-2-2"
-    }
+    { "name": "Spite", "traits": "1-2-2" },
+    { "name": "Soul Reaping", "traits": "1-1-2" },
+    { "name": "Harbinger", "traits": "1-2-2" }
   ],
-  "selectedSkillIds": {
-    "Heal": 62667,
-    "Utility1": 10546,
-    "Utility2": 62530,
-    "Utility3": 62662,
-    "Elite": 62655
-  },
+  "selectedSkillIds": { "Heal": 62667, "Utility1": 10546, "Utility2": 62530, "Utility3": 62662, "Elite": 62655 },
   "assumptions": {
     "simulationMode": "deterministic",
     "simulationSeed": 1,

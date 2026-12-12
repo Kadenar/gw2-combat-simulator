@@ -12,10 +12,7 @@ function canonicalRotation(rotation) {
 
     if (entry && typeof entry === 'object') return entry;
 
-    return {
-      type: 'cast',
-      skillId: elementalistCatalog.skills.find((candidate) => candidate.name === entry).id
-    };
+    return { type: 'cast', skillId: elementalistCatalog.skills.find((candidate) => candidate.name === entry).id };
   });
 }
 
@@ -24,10 +21,7 @@ export function createNativeApp({ lines, rotation = [], ...extras }) {
   const commands = canonicalRotation(rotation);
   const build = elementalistAppAdapter.toApplicationBuild({
     ...elementalistProfession.createBuildDefaults(),
-    specializations: lines.map(([name, traits = '1-1-1']) => ({
-      name,
-      traits
-    })),
+    specializations: lines.map(([name, traits = '1-1-1']) => ({ name, traits })),
     rotation: commands,
     ...extras
   });
@@ -65,9 +59,7 @@ export function runNative(options) {
         patch: elementalistAppAdapter.profession.resolvePatch({ id: app.patch.id ?? 'current' })
       })
       .simulationConfig(),
-    {
-      profession: elementalistProfession
-    }
+    { profession: elementalistProfession }
   );
 }
 

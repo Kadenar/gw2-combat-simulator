@@ -19,10 +19,7 @@ function resolveHits(damageDiagnostics, output = 'detailed', target = { health: 
   const rolls = [];
   const retained = [];
   const events = [
-    {
-      coefficient: 1,
-      weaponStrengthProfileId: 'weapon.axe'
-    },
+    { coefficient: 1, weaponStrengthProfileId: 'weapon.axe' },
     {
       flatStrikeBase: 10,
       flatStrikePowerCoeff: 0.1,
@@ -306,12 +303,7 @@ test('scaling hits record armor and critical-damage steps that rebuild their mul
     catalog,
     modifiers: {
       modifierRules: [
-        {
-          id: 'test.keen-critical-damage',
-          target: MODIFIER_TARGET.CRITICAL_DAMAGE,
-          operation: 'multiply',
-          factor: 1.1
-        }
+        { id: 'test.keen-critical-damage', target: MODIFIER_TARGET.CRITICAL_DAMAGE, operation: 'multiply', factor: 1.1 }
       ]
     }
   });

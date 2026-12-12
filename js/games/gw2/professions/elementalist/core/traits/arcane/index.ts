@@ -57,9 +57,7 @@ import { advanceCounter } from '#kernel/resources/counters.js';
 /** Arcane definitions keep active tuning beside their behavior; explicit calls preserve mechanic ordering. */
 export const arcaneProwess = defineTrait({
   id: TRAIT.ARCANE_PROWESS,
-  balance: {
-    effects: [{ type: 'boon', name: BOON.MIGHT, boon: BOON.MIGHT, stacks: 1, duration: 8 }]
-  },
+  balance: { effects: [{ type: 'boon', name: BOON.MIGHT, boon: BOON.MIGHT, stacks: 1, duration: 8 }] },
   triggers: [
     onTriggerPoint(attunementChanged, {
       run: (runtime: ElementalistRuntime, input: ElementalistAttunementChanged) =>
@@ -196,10 +194,7 @@ export const elementalLockdown = defineTrait({
 
 export const elementalEnchantment = defineTrait<ElementalistSkill>({
   id: TRAIT.ELEMENTAL_ENCHANTMENT,
-  balance: {
-    attributeBonuses: { concentration: 180 },
-    rechargeMultiplier: 0.85
-  },
+  balance: { attributeBonuses: { concentration: 180 }, rechargeMultiplier: 0.85 },
   attributes: traitAttributeEffects(TRAIT.ELEMENTAL_ENCHANTMENT, [
     { kind: 'flat', to: 'Concentration', feedsConversions: 'none' }
   ]),
@@ -222,13 +217,7 @@ export const arcaneLightning = defineTrait({
   balance: {
     attributeBonuses: { ferocity: 150 },
     effects: [
-      {
-        type: 'buff',
-        name: 'Arcane Lightning',
-        kind: 'arcane-lightning',
-        stacks: 1,
-        duration: 15
-      },
+      { type: 'buff', name: 'Arcane Lightning', kind: 'arcane-lightning', stacks: 1, duration: 15 },
       { type: 'boon', name: 'Arcane Brilliance', boon: BOON.PROTECTION, stacks: 1, duration: 3.5 },
       { type: 'condition', name: 'Arcane Wave', condition: CONDITION.IMMOBILIZED, stacks: 1, duration: 2 },
       { type: 'boon', name: 'Arcane Echo', boon: BOON.QUICKNESS, stacks: 1, duration: 4 },
@@ -259,13 +248,7 @@ export const bountifulPower = defineTrait({
     threshold: 5,
     effects: [
       { type: 'boon', name: BOON.QUICKNESS, boon: BOON.QUICKNESS, stacks: 1, duration: 5 },
-      {
-        type: 'buff',
-        name: 'Damage Window',
-        kind: 'bountiful-power-active',
-        stacks: 1,
-        duration: 7
-      }
+      { type: 'buff', name: 'Damage Window', kind: 'bountiful-power-active', stacks: 1, duration: 7 }
     ]
   },
   modifierRules: [

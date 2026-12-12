@@ -11,13 +11,7 @@ const { normalizeEffect } = createCatalogNormalizer(createCanonicalCatalog());
 // Supported aura declarations retain the granting activation and parent when becoming runtime events.
 test('aura effects materialize with their payload and causal ownership', () => {
   const effect = normalizeEffect({ type: 'aura', aura: AURA.CHAOS, duration: 4 });
-  const source = {
-    source: 'Trait',
-    sourceId: 667,
-    actorType: 'player',
-    activationId: 'cast:1',
-    parentEventOrder: 3
-  };
+  const source = { source: 'Trait', sourceId: 667, actorType: 'player', activationId: 'cast:1', parentEventOrder: 3 };
   const [{ event }] = materializeSkillEffectApplications({
     skill: { id: 667, name: 'Illusionary Membrane' },
     effect,

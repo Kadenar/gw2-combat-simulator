@@ -25,10 +25,7 @@ export const deadeyeModule = defineNativeModule({
     metadataFields: DEADEYE_METADATA_FIELDS,
     skills: DEADEYE_SKILLS
   }),
-  state: {
-    create: () => deadeyeState.create(),
-    project: projectDeadeyePlanningState
-  },
+  state: { create: () => deadeyeState.create(), project: projectDeadeyePlanningState },
   traitDefinitions: deadeyeTraits,
   // The malicious variant uses the shared all-strikes refund contract with its own live tuning.
   hooks: composeRuntimeHooks([deadeyeHooks, landedChannelRefundLifecycle(ID.MALICIOUS_ASHEN_ASSAULT)]),

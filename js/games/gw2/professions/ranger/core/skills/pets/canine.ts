@@ -19,14 +19,7 @@ export const RANGER_CORE_CANINE_PET_SKILL_MECHANICS: Readonly<Record<number, Ski
     cooldown: 0,
     castTimeMs: RANGER_PET_SKILL_TIMINGS[ID.CANINE_BITE]!.castTimeMs,
     quicknessCastTimeMs: RANGER_PET_SKILL_TIMINGS[ID.CANINE_BITE]!.quicknessCastTimeMs,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 0.335,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 0.335, source: 'ranger-pet', actorType: ACTOR.SUMMON }]
   }),
   // Natural Crippling Leap uses wiki PvE effects; the selected pet profile supplies its measured action cadence.
   [ID.CANINE_CRIPPLING_LEAP]: definePetSkill({
@@ -44,13 +37,7 @@ export const RANGER_CORE_CANINE_PET_SKILL_MECHANICS: Readonly<Record<number, Ski
         coefficient: 0.67,
         source: 'ranger-pet',
         actorType: ACTOR.SUMMON,
-        comboFinishers: [
-          {
-            ownerId: 'ranger',
-            ownerActorType: ACTOR.SUMMON,
-            finisherType: COMBO_FINISHER.LEAP
-          }
-        ]
+        comboFinishers: [{ ownerId: 'ranger', ownerActorType: ACTOR.SUMMON, finisherType: COMBO_FINISHER.LEAP }]
       },
       {
         type: 'condition',
@@ -73,18 +60,8 @@ export const RANGER_CORE_CANINE_PET_SKILL_MECHANICS: Readonly<Record<number, Ski
     castTimeMs: RANGER_PET_SKILL_TIMINGS[ID.CANINE_BRUTAL_CHARGE]!.castTimeMs,
     quicknessCastTimeMs: RANGER_PET_SKILL_TIMINGS[ID.CANINE_BRUTAL_CHARGE]!.quicknessCastTimeMs,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 0.67,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      },
-      {
-        type: 'control',
-        controlKind: CONTROL.KNOCKDOWN,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      }
+      { type: 'strike', coefficient: 0.67, source: 'ranger-pet', actorType: ACTOR.SUMMON },
+      { type: 'control', controlKind: CONTROL.KNOCKDOWN, source: 'ranger-pet', actorType: ACTOR.SUMMON }
     ]
   }),
   [ID.INTIMIDATING_HOWL]: definePetSkill({
@@ -96,13 +73,7 @@ export const RANGER_CORE_CANINE_PET_SKILL_MECHANICS: Readonly<Record<number, Ski
     cooldown: 20,
     quicknessCastTimeMs: 1000,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 0.5,
-        hits: 1,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      },
+      { type: 'strike', coefficient: 0.5, hits: 1, source: 'ranger-pet', actorType: ACTOR.SUMMON },
       {
         // Pet-owned immobilize follows the attack's applications and uses pet condition duration.
         type: 'condition',
@@ -124,13 +95,7 @@ export const RANGER_CORE_CANINE_PET_SKILL_MECHANICS: Readonly<Record<number, Ski
     cooldown: 20,
     quicknessCastTimeMs: 1000,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 0.5,
-        hits: 1,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      },
+      { type: 'strike', coefficient: 0.5, hits: 1, source: 'ranger-pet', actorType: ACTOR.SUMMON },
       {
         type: 'condition',
         condition: CONDITION.CHILLED,
@@ -179,14 +144,6 @@ export const RANGER_CORE_CANINE_PET_SKILL_MECHANICS: Readonly<Record<number, Ski
 
     cooldown: 30,
     quicknessCastTimeMs: 1000,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 0.5,
-        hits: 1,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 0.5, hits: 1, source: 'ranger-pet', actorType: ACTOR.SUMMON }]
   })
 };

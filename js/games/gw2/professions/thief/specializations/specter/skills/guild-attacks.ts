@@ -12,22 +12,8 @@ export const SPECTER_GUILD_ATTACK_SKILLS: readonly Skill[] = [
     castTimeMs: 0,
     cooldown: 0,
     effects: [
-      {
-        type: 'strike',
-        atMs: 0,
-        name: 'Strike',
-        coefficient: 0.33,
-        hits: 1,
-        sourceId: 67807
-      },
-      {
-        type: 'condition',
-        name: 'Torment',
-        condition: 'Torment',
-        stacks: 1,
-        duration: 2,
-        sourceId: 67807
-      }
+      { type: 'strike', atMs: 0, name: 'Strike', coefficient: 0.33, hits: 1, sourceId: 67807 },
+      { type: 'condition', name: 'Torment', condition: 'Torment', stacks: 1, duration: 2, sourceId: 67807 }
     ]
   },
   {
@@ -40,46 +26,11 @@ export const SPECTER_GUILD_ATTACK_SKILLS: readonly Skill[] = [
     castTimeMs: 0,
     cooldown: 0,
     effects: [
-      {
-        type: 'strike',
-        atMs: 0,
-        name: 'Strike',
-        coefficient: 0.33,
-        hits: 1,
-        sourceId: 67795
-      },
-      {
-        type: 'condition',
-        name: 'Poisoned',
-        condition: 'Poisoned',
-        stacks: 1,
-        duration: 3,
-        sourceId: 67795
-      },
-      {
-        type: 'condition',
-        name: 'Bleeding',
-        condition: 'Bleeding',
-        stacks: 2,
-        duration: 4,
-        sourceId: 67795
-      },
-      {
-        type: 'condition',
-        name: 'Torment',
-        condition: 'Torment',
-        stacks: 2,
-        duration: 4,
-        sourceId: 67795
-      },
-      {
-        type: 'condition',
-        name: 'Fallback Torment',
-        condition: 'Torment',
-        stacks: 1,
-        duration: 4,
-        sourceId: 67795
-      }
+      { type: 'strike', atMs: 0, name: 'Strike', coefficient: 0.33, hits: 1, sourceId: 67795 },
+      { type: 'condition', name: 'Poisoned', condition: 'Poisoned', stacks: 1, duration: 3, sourceId: 67795 },
+      { type: 'condition', name: 'Bleeding', condition: 'Bleeding', stacks: 2, duration: 4, sourceId: 67795 },
+      { type: 'condition', name: 'Torment', condition: 'Torment', stacks: 2, duration: 4, sourceId: 67795 },
+      { type: 'condition', name: 'Fallback Torment', condition: 'Torment', stacks: 1, duration: 4, sourceId: 67795 }
     ]
   },
   {
@@ -92,22 +43,8 @@ export const SPECTER_GUILD_ATTACK_SKILLS: readonly Skill[] = [
     castTimeMs: 0,
     cooldown: 0,
     effects: [
-      {
-        type: 'strike',
-        atMs: 0,
-        name: 'Strike',
-        coefficient: 0.375,
-        hits: 1,
-        sourceId: 67812
-      },
-      {
-        type: 'condition',
-        name: 'Torment',
-        condition: 'Torment',
-        stacks: 1,
-        duration: 2,
-        sourceId: 67812
-      }
+      { type: 'strike', atMs: 0, name: 'Strike', coefficient: 0.375, hits: 1, sourceId: 67812 },
+      { type: 'condition', name: 'Torment', condition: 'Torment', stacks: 1, duration: 2, sourceId: 67812 }
     ]
   },
   {
@@ -120,22 +57,8 @@ export const SPECTER_GUILD_ATTACK_SKILLS: readonly Skill[] = [
     castTimeMs: 0,
     cooldown: 0,
     effects: [
-      {
-        type: 'strike',
-        atMs: 0,
-        name: 'Strike',
-        coefficient: 0.45,
-        hits: 1,
-        sourceId: 67817
-      },
-      {
-        type: 'condition',
-        name: 'Torment',
-        condition: 'Torment',
-        stacks: 1,
-        duration: 2,
-        sourceId: 67817
-      }
+      { type: 'strike', atMs: 0, name: 'Strike', coefficient: 0.45, hits: 1, sourceId: 67817 },
+      { type: 'condition', name: 'Torment', condition: 'Torment', stacks: 1, duration: 2, sourceId: 67817 }
     ]
   },
   {
@@ -148,22 +71,8 @@ export const SPECTER_GUILD_ATTACK_SKILLS: readonly Skill[] = [
     castTimeMs: 0,
     cooldown: 0,
     effects: [
-      {
-        type: 'strike',
-        atMs: 0,
-        name: 'Strike',
-        coefficient: 0.45,
-        hits: 1,
-        sourceId: 67818
-      },
-      {
-        type: 'condition',
-        name: 'Torment',
-        condition: 'Torment',
-        stacks: 1,
-        duration: 2,
-        sourceId: 67818
-      }
+      { type: 'strike', atMs: 0, name: 'Strike', coefficient: 0.45, hits: 1, sourceId: 67818 },
+      { type: 'condition', name: 'Torment', condition: 'Torment', stacks: 1, duration: 2, sourceId: 67818 }
     ]
   }
 ];

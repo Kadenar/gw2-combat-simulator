@@ -14,21 +14,11 @@ function modifierCandidates(build: Gw2CanonicalBuild, attributes: BuildAttribute
   const assumptions = build.assumptions as ProfessionBuildAssumptions;
 
   if (Number(assumptions.might) > 0) {
-    candidates.push({
-      id: 'Boon:might',
-      type: 'Boon',
-      boonId: BOON.MIGHT,
-      label: BOON_NAMES[BOON.MIGHT]
-    });
+    candidates.push({ id: 'Boon:might', type: 'Boon', boonId: BOON.MIGHT, label: BOON_NAMES[BOON.MIGHT] });
   }
 
   if (assumptions.fury) {
-    candidates.push({
-      id: 'Boon:fury',
-      type: 'Boon',
-      boonId: BOON.FURY,
-      label: BOON_NAMES[BOON.FURY]
-    });
+    candidates.push({ id: 'Boon:fury', type: 'Boon', boonId: BOON.FURY, label: BOON_NAMES[BOON.FURY] });
   }
 
   if (assumptions.resolution) {
@@ -52,21 +42,11 @@ function modifierCandidates(build: Gw2CanonicalBuild, attributes: BuildAttribute
   for (const name of new Set((build.weaponSigils || []).flat())) {
     if (!name) continue;
 
-    candidates.push({
-      id: `Sigil:${name}`,
-      type: 'Sigil',
-      name,
-      label: `Sigil of ${name}`
-    });
+    candidates.push({ id: `Sigil:${name}`, type: 'Sigil', name, label: `Sigil of ${name}` });
   }
 
   if (build.relic) {
-    candidates.push({
-      id: `Relic:${build.relic}`,
-      type: 'Relic',
-      name: build.relic,
-      label: `Relic of ${build.relic}`
-    });
+    candidates.push({ id: `Relic:${build.relic}`, type: 'Relic', name: build.relic, label: `Relic of ${build.relic}` });
   }
 
   if (FOOD_DATA[build.food]?.proc) {
@@ -80,21 +60,11 @@ function modifierCandidates(build: Gw2CanonicalBuild, attributes: BuildAttribute
 
   // Damage-only utilities need removal comparisons even though they add no attributes.
   if (UTILITY_STRIKE_DAMAGE_BONUSES[build.utility]) {
-    candidates.push({
-      id: `Utility:${build.utility}`,
-      type: 'Utility',
-      name: build.utility,
-      label: build.utility
-    });
+    candidates.push({ id: `Utility:${build.utility}`, type: 'Utility', name: build.utility, label: build.utility });
   }
 
   for (const trait of attributes.activeTraits) {
-    candidates.push({
-      id: `Trait:${trait.name}`,
-      type: 'Trait',
-      name: trait.name,
-      label: trait.name
-    });
+    candidates.push({ id: `Trait:${trait.name}`, type: 'Trait', name: trait.name, label: trait.name });
   }
 
   return candidates;
@@ -128,13 +98,7 @@ export function createModifierContributionRequest(
     if (!skill || (!passiveIds.has(skillId) && !skill.modifiers?.some((modifier) => modifier.scope === 'profession')))
       continue;
 
-    candidates.push({
-      id: `Skill:${skillId}`,
-      type: 'Skill',
-      skillId,
-      name: skill.name,
-      label: skill.name
-    });
+    candidates.push({ id: `Skill:${skillId}`, type: 'Skill', skillId, name: skill.name, label: skill.name });
   }
 
   const comparisons = candidates.map((modifier) => ({ modifier, config: comparisonConfig(modifier) }));

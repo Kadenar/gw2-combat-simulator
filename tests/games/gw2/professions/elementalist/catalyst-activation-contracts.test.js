@@ -69,10 +69,7 @@ function run({ traitTriggers = true, duration = 2, rotation, ...config } = {}, o
   const result = runElementalist(
     rotation ?? [{ type: 'combat-start' }, { type: 'wait', durationMs: duration * 1000 }],
     { specialization: 'Catalyst', startAttunement: 'Fire', selectedTraitIds: [], ...config },
-    {
-      ...options,
-      profession: { runtimeFor: (config) => elementalistProfession.runtimeFor(config, { traitTriggers }) }
-    }
+    { ...options, profession: { runtimeFor: (config) => elementalistProfession.runtimeFor(config, { traitTriggers }) } }
   );
   assert.deepEqual(result.warnings, []);
   return { result, runtime: observedRuntime(result) };

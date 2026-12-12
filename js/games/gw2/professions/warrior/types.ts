@@ -77,9 +77,7 @@ export interface WarriorSkill
 /** Shared full mechanic context; read-only and resolver consumers retain their narrower capabilities. */
 export type WarriorRuntime = MechanicContext<WarriorRuntimeState, WarriorSkill>;
 
-export type WarriorResolverContext = MechanicCombatContext & {
-  profession: WarriorRuntimeState;
-};
+export type WarriorResolverContext = MechanicCombatContext & { profession: WarriorRuntimeState };
 
 export interface WarriorUiContext extends Omit<ProfessionUiCallbackContext<Partial<WarriorPlanningState>>, 'build'> {
   readonly config?: Gw2Config;

@@ -7,12 +7,7 @@ export function normalizeProfessionBuild<TBuild extends object>(
 ) {
   return Object.freeze({
     createBuildDefaults:
-      build.createBuildDefaults ||
-      (() =>
-        ({
-          schemaVersion: 3,
-          profession: professionId
-        }) as unknown as TBuild),
+      build.createBuildDefaults || (() => ({ schemaVersion: 3, profession: professionId }) as unknown as TBuild),
     migrateRotation: build.migrateRotation,
     migrateBuild: build.migrateBuild || ((saved: UnvalidatedBuild) => saved as TBuild),
     validateBuild: build.validateBuild || (() => ({ valid: true, errors: [] }))

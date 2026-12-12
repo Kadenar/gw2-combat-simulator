@@ -200,11 +200,7 @@ test('Shadow Flare uses the shared follow-up window', () => {
       { specialization: 'Deadeye', selectedSkillIds: [41158] },
       {
         catalog: (catalog) =>
-          withSkill(catalog, THIEF.SHADOW_FLARE, {
-            castTimeMs: 400,
-            interruptCommitMs: 400,
-            flipDuration: 0.5
-          }),
+          withSkill(catalog, THIEF.SHADOW_FLARE, { castTimeMs: 400, interruptCommitMs: 400, flipDuration: 0.5 }),
         probes: [
           [0.7, (runtime) => windows.push(Boolean(runtime.flips[THIEF.SHADOW_SWAP]))],
           [1.2, (runtime) => windows.push(Boolean(runtime.flips[THIEF.SHADOW_SWAP]))]
@@ -215,10 +211,7 @@ test('Shadow Flare uses the shared follow-up window', () => {
     assert.deepEqual(windows, [!cancelled, false]);
   }
 
-  const used = runThief(['Shadow Flare', 'Shadow Swap'], {
-    specialization: 'Deadeye',
-    selectedSkillIds: [41158]
-  });
+  const used = runThief(['Shadow Flare', 'Shadow Swap'], { specialization: 'Deadeye', selectedSkillIds: [41158] });
   assert.deepEqual(used.warnings, []);
   assert.equal(observedRuntime(used).flips[THIEF.SHADOW_SWAP], undefined);
 });

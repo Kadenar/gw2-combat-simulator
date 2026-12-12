@@ -142,11 +142,7 @@ function traitContext(selectedTraitIds = []) {
     time: 1,
     effectiveEnd: 1,
     helpers: thiefCatalog,
-    query: {
-      statsAt: () => ({}),
-      furyActiveAt: () => true,
-      targetHasCondition: () => true
-    },
+    query: { statsAt: () => ({}), furyActiveAt: () => true, targetHasCondition: () => true },
     settleCondition(event) {
       conditions.push(event);
       return event;
@@ -194,12 +190,7 @@ for (const [name, traitId, invoke, output] of [
     TRAIT.LOTUS_POISON,
     (c) =>
       c.fireTrigger(thiefConditionApplied, {
-        cause: {
-          type: 'condition',
-          at: c.effectiveEnd,
-          actorType: 'player',
-          condition: 'Poisoned'
-        }
+        cause: { type: 'condition', at: c.effectiveEnd, actorType: 'player', condition: 'Poisoned' }
       }),
     'queue'
   ],
@@ -328,13 +319,7 @@ test("Potent Poison increases Serpent's Touch, Deadly Ambition, and Panic Strike
   for (const potent of [false, true]) {
     const panic = traitContext([TRAIT.PANIC_STRIKE, ...(potent ? [TRAIT.POTENT_POISON] : [])]);
     panic.context.fireTrigger(thiefConditionApplied, {
-      cause: {
-        type: 'condition',
-        at: 1,
-        actorType: 'player',
-        condition: 'Immobilized',
-        skillName: 'Panic Strike'
-      }
+      cause: { type: 'condition', at: 1, actorType: 'player', condition: 'Immobilized', skillName: 'Panic Strike' }
     });
     const poison = panic.context.queue.dequeue();
     assert.equal(poison.sourceId, TRAIT.PANIC_STRIKE);
@@ -399,9 +384,7 @@ test('Lead Attacks replaces oldest stacks across and at the cap while preserving
           withProfile(
             withSkill(live, ID.HEARTSEEKER, { castTimeMs: 0, cost: { resource: 'initiative', amount: 4 } }),
             TRAIT.PREPAREDNESS,
-            {
-              maximumStacks: 30
-            }
+            { maximumStacks: 30 }
           )
       }
     );
@@ -541,11 +524,7 @@ test('Twilight Combo preserves Deadly Ambition through intervening strikes', () 
   for (const at of [1.2, 1.44]) {
     const result = runThief(
       [wait(1000), 'Twilight Combo', 'Twilight Combo'],
-      {
-        primaryWeapon: 'Scepter',
-        secondaryWeapon: 'Dagger',
-        selectedTraitIds: [TRAIT.DEADLY_AMBITION]
-      },
+      { primaryWeapon: 'Scepter', secondaryWeapon: 'Dagger', selectedTraitIds: [TRAIT.DEADLY_AMBITION] },
       {
         initialize(runtime) {
           runtime.effects.emit({ kind: 'packet', event: thiefHit(at, { activationId: 'foreign' }) });
@@ -625,9 +604,8 @@ test('Thief critical proc batches reread patched effects and leave duration samp
 
       if (id === TRAIT.NO_QUARTER) {
         assert.equal(
-          durationStackState(context.liveEffects.queries.boonApplications('fury'), duration + 1, {
-            maximum: 30
-          }).remaining,
+          durationStackState(context.liveEffects.queries.boonApplications('fury'), duration + 1, { maximum: 30 })
+            .remaining,
           4 + duration
         );
       }
@@ -755,13 +733,7 @@ test('Panic Strike applies immobilize then its poison follow-up', () => {
   const { context, conditions } = traitContext([TRAIT.PANIC_STRIKE]);
   reactThiefCoreDamage(
     context,
-    {
-      type: 'damage',
-      at: 1,
-      actorType: 'player',
-      coefficient: 1,
-      skillName: 'Threshold Strike'
-    },
+    { type: 'damage', at: 1, actorType: 'player', coefficient: 1, skillName: 'Threshold Strike' },
     resolvedTestHitDetails()
   );
   assert.equal(conditions[0].condition, 'Immobilized');
@@ -869,9 +841,7 @@ test("Assassin's Fury preserves recipient gating, removed effects, and patched I
         });
         const result = runThief(
           [{ type: 'wait', durationMs: (2 + duration) * 1000 }],
-          {
-            selectedTraitIds: selected ? [TRAIT.ASSASSINS_FURY] : []
-          },
+          { selectedTraitIds: selected ? [TRAIT.ASSASSINS_FURY] : [] },
           {
             catalog: () => live,
             initialize(runtime) {

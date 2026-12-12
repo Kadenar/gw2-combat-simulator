@@ -338,10 +338,7 @@ test('mech support grants fill spare slots after selecting the players', () => {
 
 test('Indomitable Courage shares its triggered boons', () => {
   for (const [specialization, skill, trait] of [['Core', 'Virtue of Courage', GT.INDOMITABLE_COURAGE]]) {
-    const result = run('guardian', [skill], {
-      specialization,
-      selectedTraitIds: [trait]
-    });
+    const result = run('guardian', [skill], { specialization, selectedTraitIds: [trait] });
     assert.deepEqual(result.warnings, []);
     const events = result.resolvedEvents.filter((event) => event.type === 'buff' && event.sourceId === trait);
     assert.ok(events.length);

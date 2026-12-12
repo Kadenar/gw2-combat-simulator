@@ -16,27 +16,9 @@ export const ENGINEER_WEAPONS_SHORTBOW_SKILL_MECHANICS: Readonly<Record<number, 
     cooldown: 0,
     castTimeMs: 360,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 0.3,
-        hits: 1,
-        name: 'Arc Detonator - Packet 1',
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'strike',
-        coefficient: 0.2,
-        hits: 1,
-        name: 'Shock Damage',
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.VULNERABILITY,
-        stacks: 1,
-        duration: 8,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'strike', coefficient: 0.3, hits: 1, name: 'Arc Detonator - Packet 1', actorType: ACTOR.PLAYER },
+      { type: 'strike', coefficient: 0.2, hits: 1, name: 'Shock Damage', actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 1, duration: 8, actorType: ACTOR.PLAYER }
     ]
   },
   [ID.ESSENCE_OF_ANIMATED_SAND]: {
@@ -48,13 +30,7 @@ export const ENGINEER_WEAPONS_SHORTBOW_SKILL_MECHANICS: Readonly<Record<number, 
     cooldown: 8,
     castTimeMs: 520,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1,
-        hits: 1,
-        name: 'Essence of Animated Sand',
-        actorType: ACTOR.PLAYER
-      },
+      { type: 'strike', coefficient: 1, hits: 1, name: 'Essence of Animated Sand', actorType: ACTOR.PLAYER },
       {
         type: 'boon',
         audience: { recipients: RECIPIENT.PARTY, maximumRecipients: 5 },
@@ -99,13 +75,7 @@ export const ENGINEER_WEAPONS_SHORTBOW_SKILL_MECHANICS: Readonly<Record<number, 
     cooldown: 20,
     castTimeMs: 520,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1.32,
-        hits: 1,
-        name: 'Essence of Liquid Wrath',
-        actorType: ACTOR.PLAYER
-      },
+      { type: 'strike', coefficient: 1.32, hits: 1, name: 'Essence of Liquid Wrath', actorType: ACTOR.PLAYER },
       {
         type: 'boon',
         audience: { recipients: RECIPIENT.PARTY, maximumRecipients: 5 },
@@ -138,23 +108,9 @@ export const ENGINEER_WEAPONS_SHORTBOW_SKILL_MECHANICS: Readonly<Record<number, 
     cooldown: 25,
     castTimeMs: 520,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1.5,
-        hits: 1,
-        name: 'Essence of Borrowed Time',
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'control',
-        actorType: ACTOR.PLAYER,
-        controlKind: CONTROL.DAZE
-      },
-      {
-        type: 'control',
-        actorType: ACTOR.PLAYER,
-        controlKind: CONTROL.STUN
-      }
+      { type: 'strike', coefficient: 1.5, hits: 1, name: 'Essence of Borrowed Time', actorType: ACTOR.PLAYER },
+      { type: 'control', actorType: ACTOR.PLAYER, controlKind: CONTROL.DAZE },
+      { type: 'control', actorType: ACTOR.PLAYER, controlKind: CONTROL.STUN }
     ]
   }
 };

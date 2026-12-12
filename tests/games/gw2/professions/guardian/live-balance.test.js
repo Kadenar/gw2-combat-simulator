@@ -159,11 +159,7 @@ test('Stoic Demeanor reduces recharge by three seconds with a quarter-second int
   const changes = [];
   const result = runGuardian(
     [wait(500)],
-    {
-      specialization: 'Firebrand',
-      selectedTraitIds: [TRAIT.STOIC_DEMEANOR],
-      boons: { alacrity: false }
-    },
+    { specialization: 'Firebrand', selectedTraitIds: [TRAIT.STOIC_DEMEANOR], boons: { alacrity: false } },
     {
       initialize(runtime) {
         runtime.cooldownController.setReadyAt(ID.UNBROKEN_LINES, 20);

@@ -6,9 +6,7 @@ import { GUARDIAN_TRAIT_IDS as TRAIT } from '#gw2/professions/guardian/data/ids.
 /** Owns Focus Mastery's live tuning and trait behavior. */
 export const focusMastery = defineTrait({
   id: TRAIT.FOCUS_MASTERY,
-  balance: {
-    rechargeMultiplier: 0.8
-  },
+  balance: { rechargeMultiplier: 0.8 },
   rechargeRules: [
     {
       when: (_runtime, skill) => skill.weapon === WEAPON.FOCUS,

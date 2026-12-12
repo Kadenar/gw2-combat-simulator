@@ -135,11 +135,7 @@ test('removed Heat the Soul Decapitate Quickness preserves Fury and Might', () =
     { [TRAIT.HEAT_THE_SOUL]: remove('boon', 'Decapitate quickness') },
     'Berserker',
     [ID.BERSERK, ID.DECAPITATE],
-    {
-      initialResource: 30,
-      primaryWeapon: 'Axe',
-      selectedTraitIds: [TRAIT.HEAT_THE_SOUL]
-    }
+    { initialResource: 30, primaryWeapon: 'Axe', selectedTraitIds: [TRAIT.HEAT_THE_SOUL] }
   );
   const events = result.events.filter((e) => e.sourceId === TRAIT.HEAT_THE_SOUL);
   assert.equal(
@@ -190,9 +186,7 @@ test('Flow Stabilizer removed window preserves its Fury packet', () => {
     'Bladesworn',
     [ID.FLOW_STABILIZER],
     {},
-    {
-      [ID.FLOW_STABILIZER]: remove('buff', 'Positive Flow')
-    }
+    { [ID.FLOW_STABILIZER]: remove('buff', 'Positive Flow') }
   );
   assert.equal(planningBuffStacks(result.planningState, 'positive-flow'), 0);
   assert.ok(result.events.some((e) => e.kind === 'fury'));

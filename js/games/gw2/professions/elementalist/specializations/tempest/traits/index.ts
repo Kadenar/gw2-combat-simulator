@@ -47,10 +47,7 @@ import type {
 } from '#gw2/professions/elementalist/types.js';
 
 // Singularity is intrinsic to Tempest; overload readiness reads its selected dwell even without an explicit minor ID.
-const singularity = defineTrait({
-  id: TRAIT.SINGULARITY,
-  balance: { duration: 6, effects: [] }
-});
+const singularity = defineTrait({ id: TRAIT.SINGULARITY, balance: { duration: 6, effects: [] } });
 
 const galeSong = defineTrait({
   id: TRAIT.GALE_SONG,
@@ -154,9 +151,7 @@ const invigoratingTorrents = defineTrait({
 
 const elementalBastion = defineTrait({
   id: TRAIT.ELEMENTAL_BASTION,
-  balance: {
-    effects: [{ type: 'boon', name: BOON.ALACRITY, boon: BOON.ALACRITY, stacks: 1, duration: 4 }]
-  },
+  balance: { effects: [{ type: 'boon', name: BOON.ALACRITY, boon: BOON.ALACRITY, stacks: 1, duration: 4 }] },
   triggers: [
     onTriggerPoint(auraAccepted, {
       run: (runtime: ElementalistResolverContext, { cause }: ElementalistReaction) =>
@@ -171,30 +166,10 @@ const unstableConduit = defineTrait({
     // One entry per attunement: the completing overload looks its aura duration up by
     // attunement name, so the effect `name` is the lookup key rather than the aura's name.
     effects: [
-      {
-        type: 'aura',
-        name: 'Fire',
-        aura: AURA.FIRE,
-        duration: 4
-      },
-      {
-        type: 'aura',
-        name: 'Water',
-        aura: AURA.FROST,
-        duration: 4
-      },
-      {
-        type: 'aura',
-        name: 'Air',
-        aura: AURA.SHOCKING,
-        duration: 4
-      },
-      {
-        type: 'aura',
-        name: 'Earth',
-        aura: AURA.MAGNETIC,
-        duration: 4
-      }
+      { type: 'aura', name: 'Fire', aura: AURA.FIRE, duration: 4 },
+      { type: 'aura', name: 'Water', aura: AURA.FROST, duration: 4 },
+      { type: 'aura', name: 'Air', aura: AURA.SHOCKING, duration: 4 },
+      { type: 'aura', name: 'Earth', aura: AURA.MAGNETIC, duration: 4 }
     ]
   },
   triggers: [
@@ -208,9 +183,7 @@ const unstableConduit = defineTrait({
 
 const gatheredFocus = defineTrait({
   id: TRAIT.GATHERED_FOCUS,
-  balance: {
-    attributeBonuses: { concentration: 240 }
-  },
+  balance: { attributeBonuses: { concentration: 240 } },
   attributes: traitAttributeEffects(TRAIT.GATHERED_FOCUS, [
     { kind: 'flat', to: 'Concentration', feedsConversions: 'none' }
   ])

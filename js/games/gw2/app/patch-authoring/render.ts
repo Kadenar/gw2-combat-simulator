@@ -124,15 +124,7 @@ function modifierValueRows(rule: NativePatchAuthoringModifierRule): string {
     const value = rule[field];
 
     if (value.kind === 'static' && value.value != null) {
-      rows.push(
-        numberInput({
-          entity: 'modifier',
-          id: rule.id,
-          field,
-          current: value.value,
-          edit: edit?.[field]
-        })
-      );
+      rows.push(numberInput({ entity: 'modifier', id: rule.id, field, current: value.value, edit: edit?.[field] }));
     } else if (value.kind === 'resolver') {
       rows.push(
         `<p class="patch-resolver-note"><strong>${field}</strong> is resolver-backed${
@@ -146,13 +138,7 @@ function modifierValueRows(rule: NativePatchAuthoringModifierRule): string {
 
   for (const [name, current] of Object.entries(rule.parameters)) {
     rows.push(
-      numberInput({
-        entity: 'modifier-parameter',
-        id: rule.id,
-        field: name,
-        current,
-        edit: edit?.parameters?.[name]
-      })
+      numberInput({ entity: 'modifier-parameter', id: rule.id, field: name, current, edit: edit?.parameters?.[name] })
     );
   }
 
@@ -284,15 +270,7 @@ function effectNumericRows(
   const rows = PATCHABLE_EFFECT_NUMERIC_FIELDS.flatMap((field) => {
     const current = (effect as unknown as Readonly<Record<string, unknown>>)[field];
     return typeof current === 'number' && effectNumericFieldIsPatchable(field, effect)
-      ? [
-          numberInput({
-            entity: 'effect',
-            id: skillId,
-            field,
-            current,
-            edit: topPatch?.[field]
-          })
-        ]
+      ? [numberInput({ entity: 'effect', id: skillId, field, current, edit: topPatch?.[field] })]
       : [];
   });
   rows.push(resourceGrantRows(skillId, effectResourceGrants(effect), topPatch?.resourceGrants, effectIndex));
@@ -316,16 +294,7 @@ function effectNumericRows(
     const tickRows = PATCHABLE_EFFECT_NUMERIC_FIELDS.flatMap((field) => {
       const current = (tick as unknown as Readonly<Record<string, unknown>>)[field];
       return typeof current === 'number' && effectNumericFieldIsPatchable(field, tick, effect)
-        ? [
-            numberInput({
-              entity: 'effect',
-              id: skillId,
-              field,
-              current,
-              edit: tickPatch?.[field],
-              tick: tickIndex
-            })
-          ]
+        ? [numberInput({ entity: 'effect', id: skillId, field, current, edit: tickPatch?.[field], tick: tickIndex })]
         : [];
     });
     rows.push(`<div class="patch-tick"><strong>Tick ${tickIndex}</strong>${tickRows.join('')}</div>`);

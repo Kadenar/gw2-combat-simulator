@@ -27,13 +27,7 @@ const baseConfig = Object.freeze({
     expertise: 0,
     vitality: 1000
   }),
-  target: {
-    armor: 2597,
-    conditions: {
-      Chilled: true,
-      Vulnerability: 25
-    }
-  }
+  target: { armor: 2597, conditions: { Chilled: true, Vulnerability: 25 } }
 });
 
 const simulate = createObservedProfessionSimulator(necromancerProfession, baseConfig);
@@ -80,10 +74,7 @@ test('Ritualist spirits attack, empower Essence Blast, and innervate', () => {
   const lingering = simulate(
     'Ritualist',
     ["Ritualist's Shroud", 'Anguish', "Exit Ritualist's Shroud", { type: 'wait', durationMs: 9000 }],
-    {
-      initialResource: 100,
-      selectedTraitIds: [TRAIT.LINGERING_SPIRITS]
-    }
+    { initialResource: 100, selectedTraitIds: [TRAIT.LINGERING_SPIRITS] }
   );
 
   assert.deepEqual(result.warnings, []);
@@ -156,17 +147,12 @@ test('Ritualist live spirit packets retain independent ownership and cadence', (
       'Essence Blast',
       { type: 'wait', durationMs: 8000 }
     ],
-    {
-      initialResource: 100,
-      selectedTraitIds: [TRAIT.EXPLOSIVE_GROWTH, TRAIT.SPIRITS_STRENGTH]
-    }
+    { initialResource: 100, selectedTraitIds: [TRAIT.EXPLOSIVE_GROWTH, TRAIT.SPIRITS_STRENGTH] }
   );
   const detachedBond = simulate(
     'Ritualist',
     ["Ritualist's Shroud", 'Anguish', "Exit Ritualist's Shroud", { type: 'wait', durationMs: 8000 }],
-    {
-      initialResource: 100
-    }
+    { initialResource: 100 }
   );
   const damageEvents = packets.resolvedEvents.filter((event) => event.type === 'damage');
   const anguish = damageEvents.filter((event) => event.skillName === 'Anguish');
@@ -310,9 +296,7 @@ test('Ritualist spirit autos inherit owner Fury without inheriting owner Might',
 
 test("Innervate Anguish uses profession-mechanic strength without Spirit's Strength", () => {
   const rotation = ["Ritualist's Shroud", 'Anguish', 'Innervate Anguish'];
-  const baseline = simulate('Ritualist', rotation, {
-    initialResource: 100
-  });
+  const baseline = simulate('Ritualist', rotation, { initialResource: 100 });
   const strengthened = simulate('Ritualist', rotation, {
     initialResource: 100,
     selectedTraitIds: [TRAIT.SPIRITS_STRENGTH]
@@ -360,14 +344,9 @@ test('Ritualist weapon spells consume stacks and Resilient Weapon is usable', ()
       'Essence Blast',
       'Essence Blast'
     ],
-    {
-      initialResource: 100,
-      selectedSkillIds: [76739, 76975]
-    }
+    { initialResource: 100, selectedSkillIds: [76739, 76975] }
   );
-  const resilient = simulate('Ritualist', ['Resilient Weapon'], {
-    selectedSkillIds: [77259]
-  });
+  const resilient = simulate('Ritualist', ['Resilient Weapon'], { selectedSkillIds: [77259] });
   const nightmare = weaponSpells.resolvedEvents.filter(
     (event) => event.type === 'damage' && event.skillName === 'Nightmare Weapon'
   );
@@ -403,19 +382,13 @@ test('Ritualist weapon spells scale with allied players', () => {
   const solo = simulate(
     'Ritualist',
     rotation,
-    {
-      selectedSkillIds: [76739, 76975],
-      allies: { count: 0, strikesPerSecond: 1 }
-    },
+    { selectedSkillIds: [76739, 76975], allies: { count: 0, strikesPerSecond: 1 } },
     observationTail(5000)
   );
   const party = simulate(
     'Ritualist',
     rotation,
-    {
-      selectedSkillIds: [76739, 76975],
-      allies: { count: 4, strikesPerSecond: 1 }
-    },
+    { selectedSkillIds: [76739, 76975], allies: { count: 4, strikesPerSecond: 1 } },
     observationTail(5000)
   );
   const allyProcs = party.resolvedEvents.filter((event) => event.type === 'damage' && event.metadata?.triggeredByAlly);
@@ -451,11 +424,7 @@ test('Ritualist weapon spells scale with allied players', () => {
   const wieldersBoon = simulate(
     'Ritualist',
     [{ type: 'combat-start' }, 'Nightmare Weapon'],
-    {
-      selectedSkillIds: [76739],
-      selectedTraitIds: [TRAIT.WIELDERS_BOON],
-      allies: { count: 1, strikesPerSecond: 10 }
-    },
+    { selectedSkillIds: [76739], selectedTraitIds: [TRAIT.WIELDERS_BOON], allies: { count: 1, strikesPerSecond: 10 } },
     observationTail(2000)
   );
 
@@ -530,11 +499,7 @@ test("Wanderlust's player-scaled attacks cannot spend the player's Splinter Weap
       'Necrotic Slash',
       { type: 'wait', durationMs: 4000 }
     ],
-    {
-      initialResource: 100,
-      selectedSkillIds: [76975],
-      selectedTraitIds: [TRAIT.LINGERING_SPIRITS]
-    }
+    { initialResource: 100, selectedSkillIds: [76975], selectedTraitIds: [TRAIT.LINGERING_SPIRITS] }
   );
   const splinterProcs = result.resolvedEvents.filter(
     (event) => event.type === 'damage' && event.name === 'Splinter Weapon'
@@ -774,11 +739,7 @@ for (const [trait, skillId, condition, triggerType, firstOnly] of [
     const result = simulate(
       'Harbinger',
       ['Harbinger Shroud', skillId],
-      {
-        initialResource: 100,
-        initialBlight: 10,
-        selectedTraitIds: [trait]
-      },
+      { initialResource: 100, initialBlight: 10, selectedTraitIds: [trait] },
       observationTail(1000)
     );
     assert.deepEqual(result.warnings, []);
@@ -876,14 +837,7 @@ test('Devouring Darkness scales torment with distinct target conditions', () => 
     primaryWeapon: 'Scepter',
     selectedTraitIds: [TRAIT.LINGERING_CURSE],
     target: {
-      conditions: {
-        Bleeding: true,
-        Burning: true,
-        Chilled: true,
-        Poisoned: true,
-        Torment: true,
-        Vulnerability: 25
-      }
+      conditions: { Bleeding: true, Burning: true, Chilled: true, Poisoned: true, Torment: true, Vulnerability: 25 }
     }
   });
   const application = result.resolvedEvents.find(
@@ -959,9 +913,7 @@ test('cross-specialization Necromancer trait triggers remain executable', () => 
   const reaper = simulate(
     'Reaper',
     ["Reaper's Shroud", 'Soul Spiral', "Exit Reaper's Shroud", { type: 'wait', durationMs: 8100 }],
-    {
-      selectedTraitIds: [TRAIT.TRANSFUSION]
-    }
+    { selectedTraitIds: [TRAIT.TRANSFUSION] }
   );
   const fear = simulate('Reaper', ["Reaper's Mark", { type: 'wait', durationMs: 2100 }], {
     primaryWeapon: 'Staff',
@@ -1011,9 +963,7 @@ test('cross-specialization Necromancer trait triggers remain executable', () => 
 });
 
 test('remaining outgoing Necromancer trait families affect combat state', () => {
-  const carapaceBase = simulate('Core', ['Blood Curse', 'Rending Curse'], {
-    primaryWeapon: 'Scepter'
-  });
+  const carapaceBase = simulate('Core', ['Blood Curse', 'Rending Curse'], { primaryWeapon: 'Scepter' });
   const carapace = simulate('Core', ['Blood Curse', 'Rending Curse'], {
     primaryWeapon: 'Scepter',
     selectedTraitIds: [TRAIT.CORRUPTERS_FERVOR, TRAIT.DEADLY_STRENGTH]
@@ -1033,9 +983,7 @@ test('remaining outgoing Necromancer trait families affect combat state', () => 
     selectedSkillIds: [62530],
     selectedTraitIds: [TRAIT.BOLSTERING_BREW]
   });
-  const empowerment = simulate('Scourge', ['Manifest Sand Shade'], {
-    selectedTraitIds: [TRAIT.DESERT_EMPOWERMENT]
-  });
+  const empowerment = simulate('Scourge', ['Manifest Sand Shade'], { selectedTraitIds: [TRAIT.DESERT_EMPOWERMENT] });
 
   assert.ok(carapace.strikeDamage > carapaceBase.strikeDamage);
   assert.ok(armored.planningState.profession[STATE.CARAPACE_EXPIRIES].length >= 5);
@@ -1058,9 +1006,7 @@ test('remaining outgoing Necromancer trait families affect combat state', () => 
 });
 
 test('Corrupted Talent owns the Harbinger shroud-entry life-force gain', () => {
-  const withoutTrait = simulate('Harbinger', ['Harbinger Shroud'], {
-    initialResource: 0
-  });
+  const withoutTrait = simulate('Harbinger', ['Harbinger Shroud'], { initialResource: 0 });
   const withTrait = simulate('Harbinger', ['Harbinger Shroud'], {
     initialResource: 0,
     selectedTraitIds: [TRAIT.CORRUPTED_TALENT]
@@ -1120,10 +1066,7 @@ test('signet passives and Soul Battery are profession-owned resources', () => {
     initialResource: 0,
     selectedSkillIds: [10611, 21762]
   });
-  const battery = simulate('Core', [], {
-    initialResource: 100,
-    selectedTraitIds: [TRAIT.SOUL_BATTERY]
-  });
+  const battery = simulate('Core', [], { initialResource: 100, selectedTraitIds: [TRAIT.SOUL_BATTERY] });
   const eternal = simulate('Core', [{ type: 'wait', durationMs: 4100 }], {
     initialResource: 0,
     selectedTraitIds: [TRAIT.ETERNAL_LIFE]
@@ -1176,13 +1119,7 @@ test('a zero spirit interval disables recurrence without removing initial spirit
   const profession = withPatchPreview(necromancerProfession, {
     id: 'no-spirit-loop',
     label: 'No spirit loop',
-    professions: {
-      necromancer: {
-        balanceProfiles: {
-          [TRAIT.SPAWNING_POWER]: { fields: { pulseInterval: 0 } }
-        }
-      }
-    }
+    professions: { necromancer: { balanceProfiles: { [TRAIT.SPAWNING_POWER]: { fields: { pulseInterval: 0 } } } } }
   });
   const result = createObservedProfessionSimulator(profession, baseConfig)(
     'Ritualist',

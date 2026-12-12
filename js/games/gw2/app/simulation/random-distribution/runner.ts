@@ -88,19 +88,12 @@ export class RandomDistributionRunner {
             // Keep Worker construction beside its static URL so Vite emits an executable worker chunk.
             () => new Worker(new URL('./worker.js', import.meta.url), { type: 'module' }),
             requestId,
-            {
-              requestId,
-              request: { ...request, ...batch }
-            },
+            { requestId, request: { ...request, ...batch } },
             (data, worker) => {
               if ('progress' in data) {
                 batchProgress[batchIndex] = boundedNumber(data.progress.completed || 0, 0, 0, batch.trials);
                 const completed = batchProgress.reduce((sum, value) => sum + value, 0);
-                applyProgress({
-                  completed,
-                  total: request.trials,
-                  percent: (completed / request.trials) * 100
-                });
+                applyProgress({ completed, total: request.trials, percent: (completed / request.trials) * 100 });
                 return;
               }
 
@@ -118,11 +111,7 @@ export class RandomDistributionRunner {
       }
 
       try {
-        applyDistribution(
-          this.calculate(request, {
-            onProgress: applyProgress
-          })
-        );
+        applyDistribution(this.calculate(request, { onProgress: applyProgress }));
       } catch (error) {
         failDistribution(error);
       }

@@ -72,12 +72,8 @@ export function gw2StaticAttributes(config: Gw2Config, weaponSet = config.starti
     concentration: stats.concentration || 0,
     healingPower: stats.healingPower || 0,
     boonDurationBonus: stats.boonDurationBonus || 0,
-    boonDurationBonuses: {
-      ...(stats.boonDurationBonuses || {})
-    },
+    boonDurationBonuses: { ...(stats.boonDurationBonuses || {}) },
     conditionDurationBonus: stats.conditionDurationBonus || 0,
-    conditionDurationBonuses: {
-      ...(stats.conditionDurationBonuses || {})
-    }
+    conditionDurationBonuses: { ...(stats.conditionDurationBonuses || {}) }
   };
 }

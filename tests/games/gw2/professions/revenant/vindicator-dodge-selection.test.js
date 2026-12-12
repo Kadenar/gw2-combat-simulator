@@ -50,12 +50,7 @@ test('stored Vindicator Jump resolves in display and execution without rewriting
       [3, "Saint's Shield"],
       [1, 'Death Drop']
     ]) {
-      build.specializations = [
-        {
-          name: 'Vindicator',
-          traits: `0-${choice}-0`
-        }
-      ];
+      build.specializations = [{ name: 'Vindicator', traits: `0-${choice}-0` }];
       const skill = resolveEntrySkill(app, command);
       assert.equal(skill.id, SHARED_SKILL_IDS.DODGE);
       const config = {

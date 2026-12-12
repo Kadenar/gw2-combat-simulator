@@ -80,19 +80,9 @@ export const WARRIOR_WEAPONS_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Skil
         damageKind: 'explosion',
         timingAnchor: 'castStart',
         timingScale: 'fixed',
-        comboFinishers: [
-          {
-            ownerId: 'warrior',
-            finisherType: COMBO_FINISHER.BLAST
-          }
-        ]
+        comboFinishers: [{ ownerId: 'warrior', finisherType: COMBO_FINISHER.BLAST }]
       },
-      {
-        type: 'condition',
-        condition: CONDITION.CRIPPLED,
-        stacks: 1,
-        duration: 3
-      }
+      { type: 'condition', condition: CONDITION.CRIPPLED, stacks: 1, duration: 3 }
     ])
   },
   [ID.DISRUPTING_THROW]: {
@@ -113,24 +103,10 @@ export const WARRIOR_WEAPONS_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Skil
         ticks: [{ atMs: 400, coefficient: 2 }],
         timingAnchor: 'castStart',
         timingScale: 'cast',
-        comboFinishers: [
-          {
-            ownerId: 'warrior',
-            finisherType: COMBO_FINISHER.PROJECTILE,
-            chance: 1
-          }
-        ]
+        comboFinishers: [{ ownerId: 'warrior', finisherType: COMBO_FINISHER.PROJECTILE, chance: 1 }]
       },
-      {
-        type: 'condition',
-        condition: CONDITION.IMMOBILIZED,
-        stacks: 1,
-        duration: 2
-      },
-      {
-        type: 'control',
-        controlKind: CONTROL.DAZE
-      }
+      { type: 'condition', condition: CONDITION.IMMOBILIZED, stacks: 1, duration: 2 },
+      { type: 'control', controlKind: CONTROL.DAZE }
     ])
   },
   [ID.SPEARMARSHALS_SUPPORT]: {
@@ -172,15 +148,8 @@ export const WARRIOR_WEAPONS_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Skil
     movementSkill: true,
     castTimeMs: 1240,
     effects: [
-      {
-        type: 'control',
-        controlKind: CONTROL.LAUNCH
-      },
-      {
-        type: 'strike',
-        coefficient: 1.5,
-        hits: 1
-      }
+      { type: 'control', controlKind: CONTROL.LAUNCH },
+      { type: 'strike', coefficient: 1.5, hits: 1 }
     ]
   }
 };

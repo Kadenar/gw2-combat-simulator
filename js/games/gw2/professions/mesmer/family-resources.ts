@@ -16,10 +16,7 @@ export function createMesmerIllusionRewards(context: MesmerRuntime) {
     resourceDefinition: mesmerResourceDefinition(context.profession.specialization.kind, context.helpers),
     activePrimaryWeapon: () => mesmerActivePrimaryWeapon(context),
     onGain: (gain) => {
-      if (context.profession.specialization.kind === 'Mirage')
-        context.fireTrigger(mirageResourcesGained, {
-          gain
-        });
+      if (context.profession.specialization.kind === 'Mirage') context.fireTrigger(mirageResourcesGained, { gain });
     },
     scheduleResourceTask(candidate, delivery = {}) {
       // An unbounded delivery belongs to an already committed actor; finite cutoffs remain exact.

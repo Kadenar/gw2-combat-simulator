@@ -43,8 +43,5 @@ export const specterState = defineProfessionSpecializationState('Specter', creat
 /** Select public fields without mutating their owner; the planning observer detaches the result. */
 export function projectSpecterPlanningState(input: Gw2PlanningStateInput<SpecializationRuntimeState>) {
   const state = specterState.from(input.profession);
-  return {
-    [STATE.SHADOW_CLOCK]: state.shadowClock,
-    [STATE.SHADOW_SHROUD_ACTIVE]: state.shadowShroudActive
-  };
+  return { [STATE.SHADOW_CLOCK]: state.shadowClock, [STATE.SHADOW_SHROUD_ACTIVE]: state.shadowShroudActive };
 }

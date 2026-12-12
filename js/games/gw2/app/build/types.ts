@@ -65,9 +65,7 @@ export type ProfessionDefaultOffhand = (context?: ProfessionOffhandContext) => s
 export type AttributePreviewInput = Pick<
   import('#gw2/app/types.js').ProfessionAppState,
   'build' | 'patch' | 'simulationSettings' | 'adapter' | 'profession' | 'activeCatalog' | 'workspace'
-> & {
-  readonly attributeData: Pick<import('#gw2/build-context/types.js').BuildAttributes, 'activeTraits'> | null;
-};
+> & { readonly attributeData: Pick<import('#gw2/build-context/types.js').BuildAttributes, 'activeTraits'> | null };
 
 /** The attribute panel also supplies its chosen weapon set and complete calculated attributes. */
 export type AttributePreviewState = AttributePreviewInput &

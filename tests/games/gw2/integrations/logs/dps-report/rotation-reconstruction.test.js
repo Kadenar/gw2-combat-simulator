@@ -76,17 +76,8 @@ function reportFixture() {
 function catalogFixture() {
   return rotationCatalog([
     skill(5822, 'Galvanic Bomb', { type: 'weapon', castTimeMs: 600, kitId: 5812 }),
-    skill(5812, 'Bomb Kit', {
-      type: 'utility',
-      castTimeMs: 0,
-      kitTransition: 'equip'
-    }),
-    skill(6111, 'Stow Bomb Kit', {
-      type: 'utility',
-      castTimeMs: 0,
-      kitTransition: 'stow',
-      kitId: 5812
-    }),
+    skill(5812, 'Bomb Kit', { type: 'utility', castTimeMs: 0, kitTransition: 'equip' }),
+    skill(6111, 'Stow Bomb Kit', { type: 'utility', castTimeMs: 0, kitTransition: 'stow', kitId: 5812 }),
     skill(6161, 'Throw Mine', { type: 'utility', castTimeMs: 400 }),
     skill(6162, 'Detonate', { type: 'utility', castTimeMs: 0 }),
     skill(5823, 'Fire Bomb', { type: 'weapon', castTimeMs: 600, kitId: 5812 }),
@@ -105,10 +96,7 @@ function appFixture() {
       eliteSpecialization: () => 'Amalgam',
       createBuildContext: () => ({ simulationConfig: () => ({ selectedMorphSkillIds: [76693, 76640] }) })
     },
-    build: {
-      selectedSkillIds: { Utility1: 5812 },
-      selectedMorphSkillIds: [76693, 76640]
-    },
+    build: { selectedSkillIds: { Utility1: 5812 }, selectedMorphSkillIds: [76693, 76640] },
     activeCatalog: catalogFixture()
   };
 }
@@ -258,21 +246,11 @@ test("dps.report Mushroom King's Blessing casts become cooldown resets", () => {
       {
         name: 'Fixture Chronomancer',
         profession: 'Chronomancer',
-        rotation: [
-          {
-            id: MUSHROOM_KINGS_BLESSING_SKILL_ID,
-            skills: [{ castTime: 500, duration: 0, timeGained: 0 }]
-          }
-        ]
+        rotation: [{ id: MUSHROOM_KINGS_BLESSING_SKILL_ID, skills: [{ castTime: 500, duration: 0, timeGained: 0 }] }]
       }
     ],
     phases: [{ start: 0, end: 1_000, name: 'Full Fight', phaseType: 'Encounter' }],
-    skillMap: {
-      [`s${MUSHROOM_KINGS_BLESSING_SKILL_ID}`]: {
-        name: MUSHROOM_KINGS_BLESSING_NAME,
-        isInstantCast: true
-      }
-    }
+    skillMap: { [`s${MUSHROOM_KINGS_BLESSING_SKILL_ID}`]: { name: MUSHROOM_KINGS_BLESSING_NAME, isInstantCast: true } }
   });
   const result = reconstructDpsReportRotation(report, catalogFixture());
 
@@ -556,10 +534,7 @@ test('imports reported Mechanist commands and Overclock without replaying passiv
       {
         name: 'Fixture Mechanist',
         profession: 'Mechanist',
-        rotation: entries.map(([id], index) => ({
-          id,
-          skills: [{ castTime: 1000 + index * 1000, duration: 0 }]
-        }))
+        rotation: entries.map(([id], index) => ({ id, skills: [{ castTime: 1000 + index * 1000, duration: 0 }] }))
       }
     ],
     phases: [{ start: 0, end: 6000, name: 'Full Fight' }],

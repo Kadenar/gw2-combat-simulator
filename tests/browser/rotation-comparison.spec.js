@@ -265,9 +265,7 @@ test('rotation comparison keeps editable and read-only timelines stacked without
           right: element.getBoundingClientRect().right
         }))
     }));
-    expect(pageWidth, JSON.stringify(pageWidth.overflow)).toMatchObject({
-      clientWidth: pageWidth.scrollWidth
-    });
+    expect(pageWidth, JSON.stringify(pageWidth.overflow)).toMatchObject({ clientWidth: pageWidth.scrollWidth });
     await expect(page.locator('#rotation-timeline')).toBeVisible();
     await expect(referenceTimeline).toBeVisible();
     const header = referenceSection.locator('.rotation-comparison-reference-header');

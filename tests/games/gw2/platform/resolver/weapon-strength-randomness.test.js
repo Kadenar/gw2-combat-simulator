@@ -97,11 +97,7 @@ test('explicit profiles select transforms while ordinary weapons use equipment m
     assert.equal(
       weaponStrengthProfileIdForEvent(
         { ...event, weaponStrengthProfileId: profile },
-        {
-          skill: { id: 1, name: 'renamed', weapon: 'Axe' },
-          activeWeaponSet: 2,
-          config: { weaponSet2Primary: 'Rifle' }
-        }
+        { skill: { id: 1, name: 'renamed', weapon: 'Axe' }, activeWeaponSet: 2, config: { weaponSet2Primary: 'Rifle' } }
       ),
       profile
     );
@@ -114,10 +110,7 @@ test('explicit profiles select transforms while ordinary weapons use equipment m
   assert.equal(
     weaponStrengthProfileIdForEvent(
       { ...event, weaponStrengthSource: 'equipped' },
-      {
-        activeWeaponSet: 2,
-        config: { primaryWeapon: 'Axe', weaponSet2Primary: 'Rifle' }
-      }
+      { activeWeaponSet: 2, config: { primaryWeapon: 'Axe', weaponSet2Primary: 'Rifle' } }
     ),
     'weapon.rifle'
   );
@@ -200,11 +193,7 @@ function fixtureProfession() {
     weaponHands: { Dagger: 'mh+oh' }
   });
 
-  return defineTestProfession({
-    id: 'weapon-strength-fixture',
-    name: 'Weapon Strength Fixture',
-    catalog
-  });
+  return defineTestProfession({ id: 'weapon-strength-fixture', name: 'Weapon Strength Fixture', catalog });
 }
 
 test('derived proc activations own their strength roll independently of the triggering weapon cast', () => {
@@ -346,12 +335,7 @@ function simulateFixture(mode, seed = 1, casts = 1, precision = 0, criticalDamag
     rotation: Array.from({ length: casts }, () => 'Dagger Flurry'),
     config: {
       primaryWeapon: 'Dagger',
-      attributeInputs: baseAttributeInputs({
-        power: 1000,
-        precision,
-        ferocity: 0,
-        conditionDamage: 0
-      }),
+      attributeInputs: baseAttributeInputs({ power: 1000, precision, ferocity: 0, conditionDamage: 0 }),
       target: { armor: 2597 },
       criticalDamageMode,
       randomness: { mode, seed }
@@ -386,10 +370,7 @@ test('stochastic casts share one roll per activation and reroll per cast', () =>
 
   assert.equal(byActivation.size, 2);
 
-  const expectedRandom = createSimulationRandom({
-    mode: 'stochastic',
-    seed
-  });
+  const expectedRandom = createSimulationRandom({ mode: 'stochastic', seed });
   const dagger = weaponStrengthProfile('weapon.dagger');
   const expected = [
     sampleWeaponStrength(dagger, expectedRandom.next('weapon-strength:player')),
@@ -437,22 +418,12 @@ test('explicit fixed strength remains exempt from stochastic sampling', () => {
         name: 'Fixed Strike',
         type: 'Utility',
         castTimeMs: 0,
-        effects: [
-          {
-            type: 'strike',
-            coefficient: 1,
-            weaponStrength: 777
-          }
-        ]
+        effects: [{ type: 'strike', coefficient: 1, weaponStrength: 777 }]
       }
     ]
   });
   const result = simulateGw2({
-    profession: defineTestProfession({
-      id: 'fixed-strength-fixture',
-      name: 'Fixed Strength Fixture',
-      catalog
-    }),
+    profession: defineTestProfession({ id: 'fixed-strength-fixture', name: 'Fixed Strength Fixture', catalog }),
     rotation: ['Fixed Strike'],
     config: { randomness: { mode: 'stochastic', seed: 9 } }
   });
@@ -468,14 +439,7 @@ test('unprofiled coefficient packets are rejected instead of receiving legacy fi
     () =>
       resolvedWeaponStrength(
         { helpers: {} },
-        {
-          type: 'damage',
-          at: 0,
-          source: 'player',
-          sourceId: 990003,
-          actorType: 'player',
-          coefficient: 1
-        }
+        { type: 'damage', at: 0, source: 'player', sourceId: 990003, actorType: 'player', coefficient: 1 }
       ),
     /requires a resolvable weapon-strength profile or explicit weaponStrength/
   );

@@ -29,14 +29,7 @@ const runtime = () => ({
   equipmentBuffPolicies: []
 });
 const grant = (state, kind, at, stacks, duration) =>
-  state.liveEffects.grant({
-    type: 'buff',
-    kind,
-    at,
-    stacks,
-    duration,
-    resolvedAudience: audience
-  });
+  state.liveEffects.grant({ type: 'buff', kind, at, stacks, duration, resolvedAudience: audience });
 const value = (state, kind, recipient = 'self', profession = {}) => {
   const effect = observeRuntimeEffects(state, profession).find(
     (entry) => entry.kind === kind && entry.recipient === recipient
@@ -170,10 +163,7 @@ test('native observations attribute the latest accepted source while retaining e
   grant(state, 'charges', 0, 1, 5);
   grant(state, 'charges', 2, 1, 5);
   const native = timedEffectState('charges', [{ stacks: 1, expiresAt: 8 }]);
-  const profession = {
-    buffPolicies: () => [{ kind: 'charges', owner: 'profession' }],
-    observeEffects: () => [native]
-  };
+  const profession = { buffPolicies: () => [{ kind: 'charges', owner: 'profession' }], observeEffects: () => [native] };
   const read = () => observeRuntimeEffects(state, profession)[0];
   state.time = 2;
   assert.equal(read().source.at, 2);

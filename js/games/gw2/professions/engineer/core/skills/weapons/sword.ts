@@ -18,20 +18,8 @@ export const ENGINEER_WEAPONS_SWORD_SKILL_MECHANICS: Readonly<Record<number, Ski
     castTimeMs: 440,
     // Share one impact timing while preserving independent payloads and declaration order.
     effects: impactEffects({ atMs: 360, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        coefficient: 0.96,
-        hits: 1,
-        name: 'Sun Edge (non-holosmith)',
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.VULNERABILITY,
-        stacks: 1,
-        duration: 10,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'strike', coefficient: 0.96, hits: 1, name: 'Sun Edge (non-holosmith)', actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 1, duration: 10, actorType: ACTOR.PLAYER }
     ])
   },
   [ID.SUN_RIPPER_NON_HOLOSMITH]: {
@@ -46,20 +34,8 @@ export const ENGINEER_WEAPONS_SWORD_SKILL_MECHANICS: Readonly<Record<number, Ski
     castTimeMs: 480,
     // Share one impact timing while preserving independent payloads and declaration order.
     effects: impactEffects({ atMs: 440, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        coefficient: 1.02,
-        hits: 1,
-        name: 'Sun Ripper (non-holosmith)',
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.VULNERABILITY,
-        stacks: 1,
-        duration: 10,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'strike', coefficient: 1.02, hits: 1, name: 'Sun Ripper (non-holosmith)', actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 1, duration: 10, actorType: ACTOR.PLAYER }
     ])
   },
   [ID.GLEAM_SABER_NON_HOLOSMITH]: {
@@ -118,12 +94,7 @@ export const ENGINEER_WEAPONS_SWORD_SKILL_MECHANICS: Readonly<Record<number, Ski
           damageBreakdownName: 'Refraction Cutter Blade',
           sourceId: ID.REFRACTION_CUTTER_BLADE,
           actorType: ACTOR.PLAYER,
-          comboFinishers: [
-            {
-              ownerId: 'engineer',
-              finisherType: COMBO_FINISHER.PROJECTILE
-            }
-          ],
+          comboFinishers: [{ ownerId: 'engineer', finisherType: COMBO_FINISHER.PROJECTILE }],
           projectile: true
         },
         {
@@ -142,33 +113,11 @@ export const ENGINEER_WEAPONS_SWORD_SKILL_MECHANICS: Readonly<Record<number, Ski
     slot: 'Weapon_3',
     cooldown: 14,
     castTimeMs: 840,
-    comboFinishers: [
-      {
-        ownerId: 'engineer',
-        finisherType: COMBO_FINISHER.LEAP
-      }
-    ],
+    comboFinishers: [{ ownerId: 'engineer', finisherType: COMBO_FINISHER.LEAP }],
     effects: [
-      {
-        type: 'strike',
-        coefficient: 2.5,
-        hits: 1,
-        name: 'Radiant Arc (non-holosmith)',
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.CRIPPLED,
-        stacks: 1,
-        duration: 4,
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'boon',
-        boon: BOON.QUICKNESS,
-        duration: 3,
-        stacks: 1
-      }
+      { type: 'strike', coefficient: 2.5, hits: 1, name: 'Radiant Arc (non-holosmith)', actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.CRIPPLED, stacks: 1, duration: 4, actorType: ACTOR.PLAYER },
+      { type: 'boon', boon: BOON.QUICKNESS, duration: 3, stacks: 1 }
     ]
   }
 };

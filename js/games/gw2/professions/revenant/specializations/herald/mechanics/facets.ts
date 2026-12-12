@@ -195,8 +195,5 @@ export const heraldFacetLifecycle: RuntimeHooks<RevenantRuntimeState, RevenantSk
   },
   // Sustained boon pulses are ambient; consumes and their damage keep their own queued effects.
   backgroundTasks: [FACET_PULSE],
-  tasks: {
-    [FACET_PULSE]: facetPulse,
-    [RETENTION_EXPIRY]: expireRetention
-  }
+  tasks: { [FACET_PULSE]: facetPulse, [RETENTION_EXPIRY]: expireRetention }
 };

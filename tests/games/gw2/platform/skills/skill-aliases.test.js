@@ -100,12 +100,7 @@ test('combat-log catalog helpers resolve canonical actions and aliases through t
   const profile = ROTATION_PROFILES.find((candidate) => candidate.specializationId === 'spellbreaker');
   assert.ok(profile);
 
-  const action = {
-    rawSkillId: 999_999,
-    rawName: 'Unknown',
-    canonicalSkillId: 69_297,
-    canonicalName: 'Unknown'
-  };
+  const action = { rawSkillId: 999_999, rawName: 'Unknown', canonicalSkillId: 69_297, canonicalName: 'Unknown' };
   // Both log lookup paths must resolve external aliases using the canonical catalog shape.
   assert.equal(recordedActionSkill(action, { catalog: warriorCatalog, profile })?.id, 45_252);
   assert.equal(catalogSkillById(warriorCatalog, 69_297), warriorCatalog.skillsById.get(45_252));

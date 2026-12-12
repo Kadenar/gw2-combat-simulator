@@ -17,24 +17,9 @@ export const SOULBEAST_FANGED_IBOGA_BEAST_SKILL_MECHANICS: Readonly<Record<numbe
     beastmodeSkill: true,
     castTimeMs: 0,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 0.6,
-        hits: 6,
-        atMs: 0
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.CONFUSION,
-        stacks: 6,
-        duration: 8
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.CONFUSION,
-        stacks: 6,
-        duration: 3
-      }
+      { type: 'strike', coefficient: 0.6, hits: 6, atMs: 0 },
+      { type: 'condition', condition: CONDITION.CONFUSION, stacks: 6, duration: 8 },
+      { type: 'condition', condition: CONDITION.CONFUSION, stacks: 6, duration: 3 }
     ]
   },
   [ID.CRIPPLING_ANGUISH]: {
@@ -46,23 +31,9 @@ export const SOULBEAST_FANGED_IBOGA_BEAST_SKILL_MECHANICS: Readonly<Record<numbe
     beastmodeSkill: true,
     castTimeMs: 0,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 0.75,
-        hits: 1
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.CONFUSION,
-        stacks: 3,
-        duration: 3
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.TORMENT,
-        stacks: 2,
-        duration: 6
-      }
+      { type: 'strike', coefficient: 0.75, hits: 1 },
+      { type: 'condition', condition: CONDITION.CONFUSION, stacks: 3, duration: 3 },
+      { type: 'condition', condition: CONDITION.TORMENT, stacks: 2, duration: 6 }
     ]
   }
 };

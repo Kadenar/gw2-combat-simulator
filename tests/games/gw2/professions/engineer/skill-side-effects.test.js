@@ -22,12 +22,7 @@ test('Gleam Saber declarations reduce only other sword recharges after commitmen
     for (const cancelled of [false, true]) {
       const result = runEngineer(
         [first, second, { type: 'cast', skillId: finisher, interruptAfterMs: cancelled ? 100 : 400 }],
-        {
-          specialization,
-          primaryWeapon: 'Sword',
-          secondaryWeapon: 'Pistol',
-          boons: { quickness: true }
-        },
+        { specialization, primaryWeapon: 'Sword', secondaryWeapon: 'Pistol', boons: { quickness: true } },
         {
           extend: (native) => ({
             catalog: withSkill(native.catalog, finisher, {

@@ -70,13 +70,7 @@ test('orb ownership leaves copied attribution and missing activations unowned', 
       for (const activationId of [undefined, null, ''])
         assert.equal(hook(context, { type, sourceId: id, skillId: id, activationId }), undefined);
       assert.equal(
-        hook(context, {
-          type,
-          sourceId: id,
-          skillId: id,
-          activationId: 'orb',
-          actorType: 'effect'
-        }),
+        hook(context, { type, sourceId: id, skillId: id, activationId: 'orb', actorType: 'effect' }),
         undefined
       );
       assert.equal(

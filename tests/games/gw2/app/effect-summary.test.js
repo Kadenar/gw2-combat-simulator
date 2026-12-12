@@ -14,13 +14,7 @@ import { createTestConditionResolution } from '#tests/helpers/condition-resoluti
 import { captureEffectEmissions } from '#tests/helpers/effect-emission.js';
 import { effectFields } from '#tests/helpers/effect-report.js';
 
-const self = {
-  includesSelf: true,
-  includesSummons: false,
-  alliedPlayerCount: 0,
-  companionIds: [],
-  recipientCount: 1
-};
+const self = { includesSelf: true, includesSummons: false, alliedPlayerCount: 0, companionIds: [], recipientCount: 1 };
 const buff = (kind, at, duration, stacks = 1, extra = {}) => ({
   type: 'buff',
   kind,

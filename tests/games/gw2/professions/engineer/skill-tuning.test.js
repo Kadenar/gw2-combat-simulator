@@ -291,10 +291,7 @@ test('Thorns grants Rapacious until expiry after protocol selection changes', ()
   });
   const result = runEngineer(
     [{ type: 'wait', durationMs: 2000 }],
-    {
-      specialization: 'Amalgam',
-      patchId: 'engineer-ownership'
-    },
+    { specialization: 'Amalgam', patchId: 'engineer-ownership' },
     {
       profession: family,
       initialize(runtime) {

@@ -36,10 +36,7 @@ const config = {
 
 test('Firebrand public projections preserve configured pages and detach the canonical Ashes grant', () => {
   // Public consumers read the canonical grant without sharing mutable runtime state.
-  const state = firebrandState.create({
-    config: { initialTomePages: 2 },
-    catalog: guardianCatalog
-  });
+  const state = firebrandState.create({ config: { initialTomePages: 2 }, catalog: guardianCatalog });
   const projected = projectObservedState(guardianProfession, {
     profession: { core: createGuardianCoreState(), specialization: { kind: 'Firebrand', state } }
   });
@@ -52,18 +49,9 @@ test('Firebrand public projections preserve configured pages and detach the cano
 test('Baseline page capacity preserves explicit starting pages', () => {
   // An omitted value starts full, while every editable starting value survives initialization.
   const selectedTraitIds = [GUARDIAN_TRAIT_IDS.BASTION];
-  assert.equal(
-    firebrandState.create({
-      config: { selectedTraitIds },
-      catalog: guardianCatalog
-    }).tomePages.value,
-    8
-  );
+  assert.equal(firebrandState.create({ config: { selectedTraitIds }, catalog: guardianCatalog }).tomePages.value, 8);
   for (const initialTomePages of [0, 4, 5, 6, 7, 8]) {
-    const state = firebrandState.create({
-      config: { selectedTraitIds, initialTomePages },
-      catalog: guardianCatalog
-    });
+    const state = firebrandState.create({ config: { selectedTraitIds, initialTomePages }, catalog: guardianCatalog });
     assert.equal(state.tomePages.maximum, 8);
     assert.equal(state.tomePages.value, initialTomePages);
   }
@@ -340,12 +328,7 @@ test('Firebrand page regeneration keeps ticking at capacity after natural recove
 
 test('Firebrand page exhaustion requires an explicit stow before weapon inputs', () => {
   const rotation = ['Tome of Resolve', 'Epilogue: Eternal Oasis', 'True Strike', 'Stow Tome', 'True Strike'];
-  const firebrandConfig = {
-    ...config,
-    specialization: 'Firebrand',
-    primaryWeapon: 'Mace',
-    initialTomePages: 2
-  };
+  const firebrandConfig = { ...config, specialization: 'Firebrand', primaryWeapon: 'Mace', initialTomePages: 2 };
   const result = createObservedProfessionSimulator(guardianProfession, firebrandConfig)(undefined, rotation);
 
   const [blocked, ready] = result.steps.filter((step) => step.skillName === 'True Strike');
@@ -563,23 +546,19 @@ test('Signet of Wrath loses its passive condition damage while recharging', () =
   const throughDamage = (result) =>
     result.breakdown.find((entry) => entry.name.startsWith('Through the Heart') && entry.conditionDamage > 0)
       .conditionDamage;
-  const baseConfig = {
-    ...config,
-    primaryWeapon: 'Pistol',
-    secondaryWeapon: 'Pistol'
-  };
+  const baseConfig = { ...config, primaryWeapon: 'Pistol', secondaryWeapon: 'Pistol' };
   const withoutSignet = createObservedProfessionSimulator(guardianProfession, baseConfig)(undefined, [
     'Through the Heart',
     { type: 'wait', durationMs: 9000 }
   ]);
-  const passive = createObservedProfessionSimulator(guardianProfession, {
-    ...baseConfig,
-    selectedSkillIds: [9151]
-  })(undefined, ['Through the Heart', { type: 'wait', durationMs: 9000 }]);
-  const recharging = createObservedProfessionSimulator(guardianProfession, {
-    ...baseConfig,
-    selectedSkillIds: [9151]
-  })(undefined, ['Signet of Wrath', 'Through the Heart', 'Signet of Wrath', { type: 'wait', durationMs: 9000 }]);
+  const passive = createObservedProfessionSimulator(guardianProfession, { ...baseConfig, selectedSkillIds: [9151] })(
+    undefined,
+    ['Through the Heart', { type: 'wait', durationMs: 9000 }]
+  );
+  const recharging = createObservedProfessionSimulator(guardianProfession, { ...baseConfig, selectedSkillIds: [9151] })(
+    undefined,
+    ['Signet of Wrath', 'Through the Heart', 'Signet of Wrath', { type: 'wait', durationMs: 9000 }]
+  );
 
   assert.ok(throughDamage(passive) > throughDamage(withoutSignet));
   assert.ok(Math.abs(throughDamage(recharging) - throughDamage(withoutSignet)) < 1e-9);
@@ -917,10 +896,7 @@ test('Firebrand page initialization preserves explicit pages, caps, trait defaul
       selectedTraitIds: [GUARDIAN_TRAIT_IDS.BASTION, GUARDIAN_TRAIT_IDS.DELIVERANCE],
       initialTomePages: initial
     };
-    const first = firebrandState.create({
-      config,
-      catalog: guardianCatalog
-    });
+    const first = firebrandState.create({ config, catalog: guardianCatalog });
     const second = observedRuntime(runGuardian([], config)).profession.specialization.state;
     assert.equal(second.tomePages.value, expected);
     assert.equal(second.tomePages.maximum, 8);
@@ -933,9 +909,7 @@ test('Firebrand page initialization preserves explicit pages, caps, trait defaul
     label: 'Pages',
     professions: {
       guardian: {
-        balanceProfiles: {
-          [GUARDIAN_TRAIT_IDS.PURITY_OF_WORD]: { fields: { maximumStacks: 6, pulseInterval: 2 } }
-        }
+        balanceProfiles: { [GUARDIAN_TRAIT_IDS.PURITY_OF_WORD]: { fields: { maximumStacks: 6, pulseInterval: 2 } } }
       }
     }
   });
@@ -981,20 +955,8 @@ test('Revelation follows canonical mantra IDs and ignores names', () => {
     for (const id of [mantra.rootId, mantra.normalId, mantra.finalId, 999991]) {
       const result = runGuardian([], config, {
         initialize: (runtime) => {
-          const skill = {
-            ...guardianCatalog.skillsById.get(id),
-            id,
-            name: 'Renamed mantra',
-            skillFamily: 'Mantra'
-          };
-          const cast = {
-            skill,
-            id: 'fixture-mantra',
-            command: {},
-            start: 0,
-            fullEnd: 0,
-            effectiveEnd: 0
-          };
+          const skill = { ...guardianCatalog.skillsById.get(id), id, name: 'Renamed mantra', skillFamily: 'Mantra' };
+          const cast = { skill, id: 'fixture-mantra', command: {}, start: 0, fullEnd: 0, effectiveEnd: 0 };
           // Match runtime dispatch so named mantra actions run before the remaining trait effects.
           applySkillSideEffects(runtime.mechanics, cast, 'castCommit', native.sideEffectHandlers);
           native.onCastCommit(runtime.mechanics, cast);

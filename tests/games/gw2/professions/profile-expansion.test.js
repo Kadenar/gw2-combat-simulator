@@ -165,9 +165,7 @@ test('empty Mesmer Release Potential has no fallback strike, control, or self-co
   const result = runRevenant(
     ['Release Potential: Mesmer', wait],
     { ...conduit, startingLegend: LEGEND.DEMON },
-    {
-      catalog: (catalog) => withSkill(catalog, ID.RELEASE_POTENTIAL_MESMER, { effects: [] })
-    }
+    { catalog: (catalog) => withSkill(catalog, ID.RELEASE_POTENTIAL_MESMER, { effects: [] }) }
   );
   assert.deepEqual(result.warnings, []);
   assert.equal(

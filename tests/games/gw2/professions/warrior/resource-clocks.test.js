@@ -41,10 +41,7 @@ test('Core adrenaline retains its fixed capacity and burst thresholds without pr
     assert.equal(warriorBurstTier(spent), tier);
   for (const id of ['warrior.core.resources', 'warrior.core.burst-tiers'])
     assert.throws(
-      () =>
-        applyBalanceProfilePatch(warriorCatalog, {
-          balanceProfiles: { [id]: { fields: { maximumStacks: 50 } } }
-        }),
+      () => applyBalanceProfilePatch(warriorCatalog, { balanceProfiles: { [id]: { fields: { maximumStacks: 50 } } } }),
       /unknown balance profile/
     );
 });

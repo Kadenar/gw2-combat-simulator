@@ -26,20 +26,9 @@ const MESMER_MIRAGE_SKILL_MECHANICS: Readonly<Record<SkillId, SkillDefinition<Me
     cooldown: 6,
     ammo: 2,
 
-    resource: {
-      mode: 'add',
-      count: 1,
-      timingAnchor: 'castEnd',
-      atMs: 160
-    },
+    resource: { mode: 'add', count: 1, timingAnchor: 'castEnd', atMs: 160 },
     castTimeMs: 920,
-    comboFinishers: [
-      {
-        ownerId: 'mesmer',
-        finisherType: COMBO_FINISHER.WHIRL,
-        applications: 2
-      }
-    ],
+    comboFinishers: [{ ownerId: 'mesmer', finisherType: COMBO_FINISHER.WHIRL, applications: 2 }],
     effects: [
       {
         type: 'strike',
@@ -50,18 +39,8 @@ const MESMER_MIRAGE_SKILL_MECHANICS: Readonly<Record<SkillId, SkillDefinition<Me
         actorType: ACTOR.PLAYER,
         weapon: WEAPON.AXE.toLowerCase()
       },
-      {
-        type: 'condition',
-        condition: CONDITION.TORMENT,
-        duration: 4,
-        stacks: 3
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.CRIPPLED,
-        duration: 1,
-        stacks: 3
-      }
+      { type: 'condition', condition: CONDITION.TORMENT, duration: 4, stacks: 3 },
+      { type: 'condition', condition: CONDITION.CRIPPLED, duration: 1, stacks: 3 }
     ]
   },
   [ID.AXES_OF_SYMMETRY]: {
@@ -88,13 +67,7 @@ const MESMER_MIRAGE_SKILL_MECHANICS: Readonly<Record<SkillId, SkillDefinition<Me
         actorType: ACTOR.PLAYER,
         weapon: WEAPON.AXE.toLowerCase()
       },
-      {
-        type: 'condition',
-        condition: CONDITION.CONFUSION,
-        duration: 6,
-        stacks: 5,
-        atMs: -80
-      }
+      { type: 'condition', condition: CONDITION.CONFUSION, duration: 6, stacks: 5, atMs: -80 }
     ],
     sideEffects: [{ on: 'castStart', do: { type: 'mesmer.axes-clones' } }]
   },
@@ -107,13 +80,7 @@ const MESMER_MIRAGE_SKILL_MECHANICS: Readonly<Record<SkillId, SkillDefinition<Me
     cooldown: 25,
     // The oasis starts pulsing during the cast; its mirror appears three seconds after that first pulse.
     tasks: [
-      {
-        type: 'mesmer.mirage.create-mirror',
-        count: 1,
-        atMs: 3240,
-        timingAnchor: 'castStart',
-        timingScale: 'fixed'
-      }
+      { type: 'mesmer.mirage.create-mirror', count: 1, atMs: 3240, timingAnchor: 'castStart', timingScale: 'fixed' }
     ],
     // Use the observed Quickness cast as the timing reference.
     castTimeMs: 960,
@@ -131,30 +98,12 @@ const MESMER_MIRAGE_SKILL_MECHANICS: Readonly<Record<SkillId, SkillDefinition<Me
     interruptCommitMs: 320,
     // After launch, all six projectiles strike and apply Confusion even if the caster interrupts the aftercast.
     effects: impactEffects({ atMs: 320, timingAnchor: 'castEnd', timingScale: 'fixed', persistsAfterInterrupt: true }, [
-      {
-        type: 'strike',
-        coefficient: 2.4,
-        hits: 6,
-        name: 'Damage',
-        actorType: ACTOR.PLAYER,
-        weapon: 'utility'
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.CONFUSION,
-        stacks: 6,
-        duration: 4
-      }
+      { type: 'strike', coefficient: 2.4, hits: 6, name: 'Damage', actorType: ACTOR.PLAYER, weapon: 'utility' },
+      { type: 'condition', condition: CONDITION.CONFUSION, stacks: 6, duration: 4 }
     ]),
     // The ground mirror appears when the sand projectiles converge, after their damage packets.
     tasks: [
-      {
-        type: 'mesmer.mirage.create-mirror',
-        count: 1,
-        atMs: 1160,
-        timingAnchor: 'castStart',
-        timingScale: 'fixed'
-      }
+      { type: 'mesmer.mirage.create-mirror', count: 1, atMs: 1160, timingAnchor: 'castStart', timingScale: 'fixed' }
     ]
   },
   [ID.MIRAGE_ADVANCE]: {
@@ -178,14 +127,7 @@ const MESMER_MIRAGE_SKILL_MECHANICS: Readonly<Record<SkillId, SkillDefinition<Me
       },
       { type: 'condition', condition: CONDITION.BLINDNESS, stacks: 1, duration: 5 },
 
-      {
-        type: 'strike',
-        coefficient: 1.5,
-        hits: 1,
-        name: 'Damage',
-        actorType: ACTOR.PLAYER,
-        weapon: 'utility'
-      }
+      { type: 'strike', coefficient: 1.5, hits: 1, name: 'Damage', actorType: ACTOR.PLAYER, weapon: 'utility' }
     ]
   },
   [ID.SAND_THROUGH_GLASS]: {
@@ -199,12 +141,7 @@ const MESMER_MIRAGE_SKILL_MECHANICS: Readonly<Record<SkillId, SkillDefinition<Me
     rechargeAnchor: 'castStart',
     rechargeOffsetMs: 0,
     // Grant Mirage Cloak after the backward evade finishes, opening the ambush window.
-    tasks: [
-      {
-        type: 'mesmer.mirage.grant-cloak',
-        timingAnchor: 'castEnd'
-      }
-    ],
+    tasks: [{ type: 'mesmer.mirage.grant-cloak', timingAnchor: 'castEnd' }],
     castTimeMs: 560,
     effects: []
   },
@@ -216,12 +153,7 @@ const MESMER_MIRAGE_SKILL_MECHANICS: Readonly<Record<SkillId, SkillDefinition<Me
     skillFamily: 'Deception',
     cooldown: 20,
     shadowstepSkill: true,
-    tasks: [
-      {
-        type: 'mesmer.mirage.grant-cloak',
-        timingAnchor: 'castEnd'
-      }
-    ],
+    tasks: [{ type: 'mesmer.mirage.grant-cloak', timingAnchor: 'castEnd' }],
     castTimeMs: 0,
     effects: []
   },
@@ -238,20 +170,8 @@ const MESMER_MIRAGE_SKILL_MECHANICS: Readonly<Record<SkillId, SkillDefinition<Me
     cooldown: 20,
     castTimeMs: 0,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1,
-        hits: 1,
-        name: 'Damage',
-        actorType: ACTOR.PLAYER,
-        weapon: 'utility'
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.CONFUSION,
-        duration: 6,
-        stacks: 3
-      }
+      { type: 'strike', coefficient: 1, hits: 1, name: 'Damage', actorType: ACTOR.PLAYER, weapon: 'utility' },
+      { type: 'condition', condition: CONDITION.CONFUSION, duration: 6, stacks: 3 }
     ]
   }
 };
@@ -344,29 +264,14 @@ export const MESMER_MIRAGE_AMBUSH_SKILLS: Readonly<Record<string, MesmerAmbushAt
       hits: 2,
       atMs: 0,
       damageAtMs: 360,
-      conditions: [
-        {
-          type: 'condition',
-          condition: CONDITION.TORMENT,
-          duration: 3.5,
-          stacks: 3,
-          applications: 2
-        }
-      ]
+      conditions: [{ type: 'condition', condition: CONDITION.TORMENT, duration: 3.5, stacks: 3, applications: 2 }]
     },
     clone: {
       coefficient: 3.7,
       hits: 2,
       atMs: 0,
       castTimeMs: 1110,
-      conditions: [
-        {
-          type: 'condition',
-          condition: CONDITION.TORMENT,
-          duration: 4,
-          stacks: 1
-        }
-      ]
+      conditions: [{ type: 'condition', condition: CONDITION.TORMENT, duration: 4, stacks: 1 }]
     },
     castTimeMs: 520,
     // Released axes survive a cut. The next cast can start on the 480 ms tick or after full recovery.
@@ -390,18 +295,8 @@ export const MESMER_MIRAGE_AMBUSH_SKILLS: Readonly<Record<string, MesmerAmbushAt
       hits: 3,
       atMs: 0,
       conditions: [
-        {
-          type: 'condition',
-          condition: CONDITION.BLEEDING,
-          duration: 5,
-          stacks: 2
-        },
-        {
-          type: 'condition',
-          condition: CONDITION.TORMENT,
-          duration: 5,
-          stacks: 2
-        }
+        { type: 'condition', condition: CONDITION.BLEEDING, duration: 5, stacks: 2 },
+        { type: 'condition', condition: CONDITION.TORMENT, duration: 5, stacks: 2 }
       ]
     },
     clone: {
@@ -421,13 +316,7 @@ export const MESMER_MIRAGE_AMBUSH_SKILLS: Readonly<Record<string, MesmerAmbushAt
           stacks: 1,
           atMs: 80
         },
-        {
-          type: 'condition',
-          condition: CONDITION.TORMENT,
-          duration: 5,
-          stacks: 1,
-          atMs: 120
-        }
+        { type: 'condition', condition: CONDITION.TORMENT, duration: 5, stacks: 1, atMs: 120 }
       ]
     },
     castTimeMs: 600,
@@ -449,24 +338,10 @@ export const MESMER_MIRAGE_AMBUSH_SKILLS: Readonly<Record<string, MesmerAmbushAt
         { atMs: 520, coefficient: 3.1875 / 3 },
         { atMs: 680, coefficient: 3.1875 / 3 }
       ],
-      boons: [
-        {
-          type: 'boon',
-          boon: BOON.MIGHT,
-          duration: 5,
-          stacks: 2
-        }
-      ]
+      boons: [{ type: 'boon', boon: BOON.MIGHT, duration: 5, stacks: 2 }]
     },
-    clone: {
-      coefficient: 3.1875,
-      hits: 3,
-      atMs: 0
-    },
-    vulnerability: {
-      duration: 5,
-      stacks: 2
-    },
+    clone: { coefficient: 3.1875, hits: 3, atMs: 0 },
+    vulnerability: { duration: 5, stacks: 2 },
     castTimeMs: 960,
     // Each beam and its statuses survive only if they land before the channel is interrupted.
     interruptMode: 'per-packet',
@@ -482,24 +357,8 @@ export const MESMER_MIRAGE_AMBUSH_SKILLS: Readonly<Record<string, MesmerAmbushAt
     weapon: WEAPON.RIFLE,
     slot: 'Weapon_1',
     ambush: true,
-    player: {
-      coefficient: 2.6,
-      hits: 4,
-      atMs: 0,
-      boons: [
-        {
-          type: 'boon',
-          boon: BOON.VIGOR,
-          duration: 4,
-          stacks: 1
-        }
-      ]
-    },
-    clone: {
-      coefficient: 1.2,
-      hits: 4,
-      atMs: 0
-    },
+    player: { coefficient: 2.6, hits: 4, atMs: 0, boons: [{ type: 'boon', boon: BOON.VIGOR, duration: 4, stacks: 1 }] },
+    clone: { coefficient: 1.2, hits: 4, atMs: 0 },
     castTimeMs: 166.666666667,
     effects: [],
     effectVariants: playerAmbushEffects()
@@ -518,18 +377,8 @@ export const MESMER_MIRAGE_AMBUSH_SKILLS: Readonly<Record<string, MesmerAmbushAt
       hits: 5,
       atMs: 0,
       conditions: [
-        {
-          type: 'condition',
-          condition: CONDITION.CONFUSION,
-          duration: 4,
-          stacks: 2
-        },
-        {
-          type: 'condition',
-          condition: CONDITION.TORMENT,
-          duration: 4,
-          stacks: 3
-        }
+        { type: 'condition', condition: CONDITION.CONFUSION, duration: 4, stacks: 2 },
+        { type: 'condition', condition: CONDITION.TORMENT, duration: 4, stacks: 3 }
       ]
     },
     clone: {
@@ -537,18 +386,8 @@ export const MESMER_MIRAGE_AMBUSH_SKILLS: Readonly<Record<string, MesmerAmbushAt
       hits: 5,
       atMs: 0,
       conditions: [
-        {
-          type: 'condition',
-          condition: CONDITION.CONFUSION,
-          duration: 2,
-          stacks: 2
-        },
-        {
-          type: 'condition',
-          condition: CONDITION.TORMENT,
-          duration: 2,
-          stacks: 3
-        }
+        { type: 'condition', condition: CONDITION.CONFUSION, duration: 2, stacks: 2 },
+        { type: 'condition', condition: CONDITION.TORMENT, duration: 2, stacks: 3 }
       ]
     },
     castTimeMs: 1000,
@@ -568,15 +407,8 @@ export const MESMER_MIRAGE_AMBUSH_SKILLS: Readonly<Record<string, MesmerAmbushAt
       // Fractured Glass applies one strike and one Vulnerability stack at each measured packet.
       ticks: [400, 480, 520, 560, 640, 720, 760].map((atMs) => ({ atMs, coefficient: 3.15 / 7 }))
     },
-    clone: {
-      coefficient: 3.15,
-      hits: 7,
-      atMs: 0
-    },
-    vulnerability: {
-      duration: 6,
-      stacks: 1
-    },
+    clone: { coefficient: 3.15, hits: 7, atMs: 0 },
+    vulnerability: { duration: 6, stacks: 1 },
     castTimeMs: 880,
     interruptMode: 'per-packet',
     effects: [],
@@ -596,38 +428,13 @@ export const MESMER_MIRAGE_AMBUSH_SKILLS: Readonly<Record<string, MesmerAmbushAt
       hits: 1,
       atMs: 0,
       conditions: [
-        {
-          type: 'condition',
-          condition: CONDITION.BLEEDING,
-          duration: 10,
-          stacks: 1
-        },
-        {
-          type: 'condition',
-          condition: CONDITION.TORMENT,
-          duration: 10,
-          stacks: 1
-        },
-        {
-          type: 'condition',
-          condition: CONDITION.CONFUSION,
-          duration: 10,
-          stacks: 1
-        }
+        { type: 'condition', condition: CONDITION.BLEEDING, duration: 10, stacks: 1 },
+        { type: 'condition', condition: CONDITION.TORMENT, duration: 10, stacks: 1 },
+        { type: 'condition', condition: CONDITION.CONFUSION, duration: 10, stacks: 1 }
       ],
       boons: [
-        {
-          type: 'boon',
-          boon: BOON.MIGHT,
-          duration: 15,
-          stacks: 2
-        },
-        {
-          type: 'boon',
-          boon: BOON.FURY,
-          duration: 2,
-          stacks: 1
-        }
+        { type: 'boon', boon: BOON.MIGHT, duration: 15, stacks: 2 },
+        { type: 'boon', boon: BOON.FURY, duration: 2, stacks: 1 }
       ]
     },
     clone: {
@@ -635,38 +442,13 @@ export const MESMER_MIRAGE_AMBUSH_SKILLS: Readonly<Record<string, MesmerAmbushAt
       hits: 1,
       atMs: 0,
       conditions: [
-        {
-          type: 'condition',
-          condition: CONDITION.BLEEDING,
-          duration: 4,
-          stacks: 1
-        },
-        {
-          type: 'condition',
-          condition: CONDITION.TORMENT,
-          duration: 4,
-          stacks: 1
-        },
-        {
-          type: 'condition',
-          condition: CONDITION.CONFUSION,
-          duration: 3,
-          stacks: 1
-        }
+        { type: 'condition', condition: CONDITION.BLEEDING, duration: 4, stacks: 1 },
+        { type: 'condition', condition: CONDITION.TORMENT, duration: 4, stacks: 1 },
+        { type: 'condition', condition: CONDITION.CONFUSION, duration: 3, stacks: 1 }
       ],
       boons: [
-        {
-          type: 'boon',
-          boon: BOON.MIGHT,
-          duration: 15,
-          stacks: 2
-        },
-        {
-          type: 'boon',
-          boon: BOON.FURY,
-          duration: 2,
-          stacks: 1
-        }
+        { type: 'boon', boon: BOON.MIGHT, duration: 15, stacks: 2 },
+        { type: 'boon', boon: BOON.FURY, duration: 2, stacks: 1 }
       ]
     },
     castTimeMs: 720,
@@ -682,16 +464,8 @@ export const MESMER_MIRAGE_AMBUSH_SKILLS: Readonly<Record<string, MesmerAmbushAt
     weapon: WEAPON.SWORD,
     slot: 'Weapon_1',
     ambush: true,
-    player: {
-      coefficient: 3,
-      hits: 1,
-      atMs: 0
-    },
-    clone: {
-      coefficient: 3,
-      hits: 1,
-      atMs: 0
-    },
+    player: { coefficient: 3, hits: 1, atMs: 0 },
+    clone: { coefficient: 3, hits: 1, atMs: 0 },
     // Clone creation is a scheduled application, independent of the player strike landing.
     tasks: [{ type: 'mesmer.mirage.ambush-clone', timingAnchor: 'castEnd' }],
     castTimeMs: 500,
@@ -744,12 +518,7 @@ export const MESMER_MIRAGE_SKILLS: readonly MesmerSkill[] = Object.freeze([
     cooldown: 0,
     cost: { resource: 'endurance', amount: ENDURANCE.dodgeCost, spendOn: 'castCommit' },
     // Mirage dodge spends endurance, grants cloak, and resolves dodge-triggered traits at completion.
-    tasks: [
-      {
-        type: 'mesmer.mirage.dodge',
-        timingAnchor: 'castEnd'
-      }
-    ],
+    tasks: [{ type: 'mesmer.mirage.dodge', timingAnchor: 'castEnd' }],
     castTimeMs: 0,
     effects: []
   },
@@ -763,12 +532,7 @@ export const MESMER_MIRAGE_SKILLS: readonly MesmerSkill[] = Object.freeze([
     slot: 'Action',
     cooldown: 0,
     // Picking up the action consumes the available ground mirror at cast completion.
-    tasks: [
-      {
-        type: 'mesmer.mirage.pick-up-mirror',
-        timingAnchor: 'castEnd'
-      }
-    ],
+    tasks: [{ type: 'mesmer.mirage.pick-up-mirror', timingAnchor: 'castEnd' }],
     castTimeMs: 0,
     effects: []
   }

@@ -122,13 +122,7 @@ test('result summary details legitimate gaps and groups repeated missing-commit 
       ...effectFields(actions, 1, { policies: mesmerBuffPolicies(mesmerProfession.catalog) }),
 
       steps: [
-        {
-          rotationCommandIndex: 0,
-          skillName: 'Opening Skill',
-          start: 0,
-          end: 120,
-          activationId: 'cast:1'
-        },
+        { rotationCommandIndex: 0, skillName: 'Opening Skill', start: 0, end: 120, activationId: 'cast:1' },
         {
           rotationCommandIndex: 1,
           skillName: 'Interrupted Skill',
@@ -308,12 +302,7 @@ test('result summary includes kill time when target health is exhausted', () => 
   const defaults = defaultSimulationConfig();
   const result = simulateMesmer(
     [{ type: 'cast', skillId: 69311 }],
-    defaultSimulationConfig({
-      target: {
-        ...defaults.target,
-        health: 1
-      }
-    })
+    defaultSimulationConfig({ target: { ...defaults.target, health: 1 } })
   );
 
   assert.deepEqual(
@@ -385,10 +374,7 @@ for (const [specialization, kind, name, maximumStacks] of [
         )
       },
       100,
-      mesmerProfession.ui.effectPresentations({
-        specialization,
-        catalog: mesmerProfession.catalog
-      })
+      mesmerProfession.ui.effectPresentations({ specialization, catalog: mesmerProfession.catalog })
     );
 
     assert.equal(Math.max(...series.effects[name].map((point) => point.v)), maximumStacks);
@@ -396,10 +382,7 @@ for (const [specialization, kind, name, maximumStacks] of [
 }
 
 test('Continuum Shift is available only while Continuum Split is active', () => {
-  const config = defaultSimulationConfig({
-    specialization: 'Chronomancer',
-    initialResource: 3
-  });
+  const config = defaultSimulationConfig({ specialization: 'Chronomancer', initialResource: 3 });
   const split = simulateMesmer(['Continuum Split'], config);
 
   assert.equal(split.planningState.profession[STATE.CONTINUUM_ACTIVE], true);
@@ -414,10 +397,7 @@ test('expired Continuum Split is injected before the next rotation action', () =
   const rotation = ['Continuum Split', 62560, 62560, 62560];
   const result = simulateMesmer(
     rotation,
-    defaultSimulationConfig({
-      specialization: 'Chronomancer',
-      initialResource: 3
-    })
+    defaultSimulationConfig({ specialization: 'Chronomancer', initialResource: 3 })
   );
 
   const markers = professionTimelineMarkers(
@@ -435,10 +415,7 @@ test('manual Continuum Shift is not duplicated as an injected timeline marker', 
   const rotation = ['Continuum Split', 'Continuum Shift'];
   const result = simulateMesmer(
     rotation,
-    defaultSimulationConfig({
-      specialization: 'Chronomancer',
-      initialResource: 3
-    })
+    defaultSimulationConfig({ specialization: 'Chronomancer', initialResource: 3 })
   );
 
   assert.deepEqual(
@@ -508,25 +485,16 @@ test('a build can open combat on its second weapon set', () => {
     weaponSet2Primary: 'Scepter',
     weaponSet2Secondary: ''
   });
-  const onSetTwo = simulateMesmer([{ name: '__wait', waitMs: 1000 }], {
-    ...base,
-    startingWeaponSet: 2
-  });
+  const onSetTwo = simulateMesmer([{ name: '__wait', waitMs: 1000 }], { ...base, startingWeaponSet: 2 });
 
   assert.equal(onSetTwo.planningState.activeWeaponSet, 2);
 
   // Swapping from a set-two opener lands on set one, proving t=0 was set two.
-  const swappedFromTwo = simulateMesmer(['Swap Weapons'], {
-    ...base,
-    startingWeaponSet: 2
-  });
+  const swappedFromTwo = simulateMesmer(['Swap Weapons'], { ...base, startingWeaponSet: 2 });
 
   assert.equal(swappedFromTwo.planningState.activeWeaponSet, 1);
 
-  const onSetOne = simulateMesmer([{ name: '__wait', waitMs: 1000 }], {
-    ...base,
-    startingWeaponSet: 1
-  });
+  const onSetOne = simulateMesmer([{ name: '__wait', waitMs: 1000 }], { ...base, startingWeaponSet: 1 });
 
   assert.equal(onSetOne.planningState.activeWeaponSet, 1);
 });

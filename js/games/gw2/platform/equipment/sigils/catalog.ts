@@ -23,12 +23,6 @@ const CONDITION_SIGILS = new Set([
 ]);
 
 export const SIGIL_GROUPS = [
-  {
-    label: 'Power',
-    items: SIGIL_NAMES.filter((name) => !CONDITION_SIGILS.has(name))
-  },
-  {
-    label: 'Condition',
-    items: SIGIL_NAMES.filter((name) => CONDITION_SIGILS.has(name))
-  }
+  { label: 'Power', items: SIGIL_NAMES.filter((name) => !CONDITION_SIGILS.has(name)) },
+  { label: 'Condition', items: SIGIL_NAMES.filter((name) => CONDITION_SIGILS.has(name)) }
 ];

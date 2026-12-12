@@ -108,30 +108,10 @@ test('Mental Anguish uses explicit nested shatter eligibility', () => {
 // Shared traits retain their damage, boon, and resource contracts across Mesmer specializations.
 test('Maim the Disillusioned applies torment for defensive shatters', () => {
   const cases = [
-    {
-      specialization: 'Virtuoso',
-      skill: 'Bladesong Distortion',
-      initialResource: 5,
-      expectedStacks: 1
-    },
-    {
-      specialization: 'Core',
-      skill: 'Distortion',
-      initialResource: 3,
-      expectedStacks: 4
-    },
-    {
-      specialization: 'Chronomancer',
-      skill: 'Distortion',
-      initialResource: 3,
-      expectedStacks: 4
-    },
-    {
-      specialization: 'Mirage',
-      skill: 'Distortion',
-      initialResource: 3,
-      expectedStacks: 4
-    }
+    { specialization: 'Virtuoso', skill: 'Bladesong Distortion', initialResource: 5, expectedStacks: 1 },
+    { specialization: 'Core', skill: 'Distortion', initialResource: 3, expectedStacks: 4 },
+    { specialization: 'Chronomancer', skill: 'Distortion', initialResource: 3, expectedStacks: 4 },
+    { specialization: 'Mirage', skill: 'Distortion', initialResource: 3, expectedStacks: 4 }
   ];
 
   for (const testCase of cases) {
@@ -225,11 +205,7 @@ test('trait attacks trigger through their owning specialization and inherit play
 
   const timeBomb = simulateMesmer(
     ['Time Sink', { name: '__wait', waitMs: 5000 }],
-    defaultSimulationConfig({
-      specialization: 'Chronomancer',
-      selectedTraitIds: [TRAIT.TIME_BOMB],
-      initialResource: 1
-    })
+    defaultSimulationConfig({ specialization: 'Chronomancer', selectedTraitIds: [TRAIT.TIME_BOMB], initialResource: 1 })
   );
 
   assert.ok(hasAttack(timeBomb, 'Time Bomb'));
@@ -242,22 +218,12 @@ test("Egotism starts after the target falls below the Mesmer's health percentage
     primaryWeapon: 'Sword',
     secondaryWeapon: '',
     initialResource: 0,
-    boons: {
-      ...defaults.boons,
-      might: 0
-    },
-    target: {
-      ...defaults.target,
-      vulnerability: 0,
-      health: 3970000
-    }
+    boons: { ...defaults.boons, might: 0 },
+    target: { ...defaults.target, vulnerability: 0, health: 3970000 }
   });
   const rotation = ['Mind Slash', 'Mind Gash'];
   const base = simulateMesmer(rotation, config);
-  const egotism = simulateMesmer(rotation, {
-    ...config,
-    selectedTraitIds: [TRAIT.EGOTISM]
-  });
+  const egotism = simulateMesmer(rotation, { ...config, selectedTraitIds: [TRAIT.EGOTISM] });
   const strike = (result, name) =>
     result.resolvedEvents.find((event) => event.type === 'damage' && event.skillName === name).damage;
 
@@ -277,16 +243,8 @@ test('Master Fencer grants self and allied fury on critical hits with an eight-s
     ],
     defaultSimulationConfig({
       selectedTraitIds: [TRAIT.MASTER_FENCER],
-      attributeInputs: baseAttributeInputs({
-        ...defaults.attributeInputs.weaponSets[0].commonTotals,
-        precision: 2995
-      }),
-      boons: {
-        ...defaults.boons,
-        fury: false,
-        quickness: false,
-        alacrity: false
-      },
+      attributeInputs: baseAttributeInputs({ ...defaults.attributeInputs.weaponSets[0].commonTotals, precision: 2995 }),
+      boons: { ...defaults.boons, fury: false, quickness: false, alacrity: false },
       allies: { count: 4, strikesPerSecond: 1 },
       sharePlayerBoonsWithSummons: true,
       randomness: { mode: 'stochastic', seed: 1 }
@@ -328,14 +286,8 @@ test('Master Fencer grants self and allied fury on critical hits with an eight-s
       specialization: 'Core',
       selectedTraitIds: [TRAIT.MASTER_FENCER],
       initialResource: 2,
-      attributeInputs: baseAttributeInputs({
-        ...defaults.attributeInputs.weaponSets[0].commonTotals,
-        precision: 2995
-      }),
-      boons: {
-        ...defaults.boons,
-        fury: false
-      },
+      attributeInputs: baseAttributeInputs({ ...defaults.attributeInputs.weaponSets[0].commonTotals, precision: 2995 }),
+      boons: { ...defaults.boons, fury: false },
       allies: { count: 2, strikesPerSecond: 1 },
       sharePlayerBoonsWithSummons: true,
       randomness: { mode: 'stochastic', seed: 1 }
@@ -356,14 +308,8 @@ test('Master Fencer grants self and allied fury on critical hits with an eight-s
     ['Flying Cutter'],
     defaultSimulationConfig({
       selectedTraitIds: [TRAIT.MASTER_FENCER],
-      attributeInputs: baseAttributeInputs({
-        ...defaults.attributeInputs.weaponSets[0].commonTotals,
-        precision: 2995
-      }),
-      boons: {
-        ...defaults.boons,
-        fury: false
-      },
+      attributeInputs: baseAttributeInputs({ ...defaults.attributeInputs.weaponSets[0].commonTotals, precision: 2995 }),
+      boons: { ...defaults.boons, fury: false },
       sharePlayerBoonsWithSummons: false,
       randomness: { mode: 'stochastic', seed: 1 }
     })
@@ -389,14 +335,8 @@ test('Sharper Images samples illusion criticals instead of accumulating expected
     initialResource: 0,
     primaryWeapon: 'Sword',
     secondaryWeapon: 'Pistol',
-    attributeInputs: baseAttributeInputs({
-      ...defaults.attributeInputs.weaponSets[0].commonTotals,
-      precision: 1945
-    }),
-    boons: {
-      ...defaults.boons,
-      fury: false
-    }
+    attributeInputs: baseAttributeInputs({ ...defaults.attributeInputs.weaponSets[0].commonTotals, precision: 1945 }),
+    boons: { ...defaults.boons, fury: false }
   });
   const result = simulateMesmer(['Phantasmal Duelist', { name: '__wait', waitMs: 4000 }], {
     ...config,
@@ -425,10 +365,7 @@ test('Egotism does not increase condition damage', () => {
         secondaryWeapon: '',
         initialResource: 0,
         selectedTraitIds: [TRAIT.SHARPER_IMAGES, ...selectedTraitIds],
-        target: {
-          ...defaults.target,
-          health: 3970000
-        }
+        target: { ...defaults.target, health: 3970000 }
       })
     );
   const bleeding = (result) => result.conditionBreakdown.find((entry) => entry.name === 'Bleeding')?.damage || 0;
@@ -445,14 +382,8 @@ test('Sharper Images procs exactly on seeded critical illusion hits', () => {
       initialResource: 0,
       primaryWeapon: 'Sword',
       secondaryWeapon: 'Pistol',
-      attributeInputs: baseAttributeInputs({
-        ...defaultSimulationConfig().stats,
-        precision: 2050
-      }),
-      boons: {
-        ...defaultSimulationConfig().boons,
-        fury: false
-      }
+      attributeInputs: baseAttributeInputs({ ...defaultSimulationConfig().stats, precision: 2050 }),
+      boons: { ...defaultSimulationConfig().boons, fury: false }
     });
     config.randomness = { mode: 'deterministic', seed };
     const result = simulateMesmer(['Phantasmal Duelist', { name: '__wait', waitMs: 2000 }], config);

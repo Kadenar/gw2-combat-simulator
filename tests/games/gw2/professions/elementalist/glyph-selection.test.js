@@ -71,12 +71,7 @@ test('a generic glyph follows a preceding swap and retains the accepted payload 
 });
 
 test('explicit glyph casts preserve attunement and equipment validation', () => {
-  const mismatch = runNative({
-    lines,
-    selectedSkillIds,
-    startAttunement: 'Fire',
-    rotation: ['Glyph of Storms (Air)']
-  });
+  const mismatch = runNative({ lines, selectedSkillIds, startAttunement: 'Fire', rotation: ['Glyph of Storms (Air)'] });
   assert.ok(mismatch.warnings.some((warning) => warning.message.includes('requires Air attunement')));
   const unequipped = runNative({ lines, startAttunement: 'Fire', rotation: ['Glyph of Storms'] });
   assert.ok(unequipped.warnings.some((warning) => warning.message.includes('not equipped')));
@@ -235,13 +230,7 @@ test('palette display, click, drag and modified activation retain generic input 
   assert.equal(app.build.rotation.at(-1).skillId, ID.GLYPH_OF_STORMS);
   const lengthBeforeDrop = app.build.rotation.length;
   prepareCursorPreviewFixture(app);
-  dispatchPaletteAction(app, {
-    type: 'drop',
-    name: displayed.name,
-    skillId: view.skillId,
-    anchor: null,
-    index: 0
-  });
+  dispatchPaletteAction(app, { type: 'drop', name: displayed.name, skillId: view.skillId, anchor: null, index: 0 });
   assert.equal(app.build.rotation.length, lengthBeforeDrop + 1);
   assert.equal(app.build.rotation[0].skillId, ID.GLYPH_OF_STORMS);
 });
@@ -308,11 +297,7 @@ test('invalid projected attunements leave selector tiles usable from the saved b
   const { app } = createNativeApp({ lines, selectedSkillIds, startAttunement: 'Air' });
   for (const primary of ['', 'invalid']) {
     const projected = app.profession.ui.paletteSelectedSlotSkills(
-      {
-        catalog: app.activeCatalog,
-        build: app.build,
-        professionState: { [STATE.PRIMARY_ATTUNEMENT]: primary }
-      },
+      { catalog: app.activeCatalog, build: app.build, professionState: { [STATE.PRIMARY_ATTUNEMENT]: primary } },
       [app.activeCatalog.skillsById.get(ID.GLYPH_OF_STORMS)]
     );
     assert.equal(projected[0].id, ID.GLYPH_OF_STORMS_AIR);

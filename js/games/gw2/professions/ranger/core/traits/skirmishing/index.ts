@@ -199,15 +199,7 @@ export const trappersExpertise = defineTrait({
   balance: {
     durationMultiplier: 1.6,
     coefficientMultiplier: 1.66,
-    effects: [
-      {
-        name: CONDITION.CRIPPLED,
-        type: 'condition',
-        condition: CONDITION.CRIPPLED,
-        duration: 3,
-        stacks: 1
-      }
-    ]
+    effects: [{ name: CONDITION.CRIPPLED, type: 'condition', condition: CONDITION.CRIPPLED, duration: 3, stacks: 1 }]
   },
   // Traps extend their base conditions, with Flame Trap retaining its separate balance field.
   modifierRules: [
@@ -237,18 +229,13 @@ export const trappersExpertise = defineTrait({
 /** Owns Fang and Claw's live tuning and trait behavior. */
 export const fangAndClaw = defineTrait({
   id: TRAIT.FANG_AND_CLAW,
-  balance: {
-    attributeBonuses: { precision: 420, ferocity: 450 }
-  }
+  balance: { attributeBonuses: { precision: 420, ferocity: 450 } }
 });
 
 /** Owns Strider's Strength's live tuning and trait behavior. */
 export const stridersStrength = defineTrait({
   id: TRAIT.STRIDERS_STRENGTH,
-  balance: {
-    conditionalAttributeBonuses: { power: 240 },
-    attributeBonuses: { power: 120 }
-  },
+  balance: { conditionalAttributeBonuses: { power: 240 }, attributeBonuses: { power: 120 } },
   attributes: ({ balanceContext: profileContext, loadout, weaponSet }) => {
     const weapons = weaponSet === 2 ? loadout.alternateWeapons : loadout.weapons;
     return {
@@ -273,10 +260,7 @@ export const stridersStrength = defineTrait({
 /** Owns Vicious Quarry's live tuning and trait behavior. */
 export const viciousQuarry = defineTrait({
   id: TRAIT.VICIOUS_QUARRY,
-  balance: {
-    criticalChance: 0.15,
-    attributeBonuses: { ferocity: 250 }
-  },
+  balance: { criticalChance: 0.15, attributeBonuses: { ferocity: 250 } },
   attributes: ({ balanceContext: profileContext, loadout }) => {
     return {
       attributeEffects: [

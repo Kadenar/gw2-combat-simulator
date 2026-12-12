@@ -24,11 +24,7 @@ function weaverBuild(traits) {
 
 test('Elements of Rage exposes Unravel as Weaver F5', () => {
   const build = weaverBuild('1-1-1');
-  const context = {
-    specialization: 'Weaver',
-    build,
-    catalog: elementalistProfession.catalog
-  };
+  const context = { specialization: 'Weaver', build, catalog: elementalistProfession.catalog };
   const paletteGroup = paletteView(elementalistProfession, context).find(
     (group) => group.id === 'elementalist-weaver-unravel'
   );
@@ -40,11 +36,7 @@ test('Elements of Rage exposes Unravel as Weaver F5', () => {
 
 test('Weaver hides Unravel without Elements of Rage', () => {
   const build = weaverBuild('1-1-2');
-  const context = {
-    specialization: 'Weaver',
-    build,
-    catalog: elementalistProfession.catalog
-  };
+  const context = { specialization: 'Weaver', build, catalog: elementalistProfession.catalog };
 
   assert.equal(
     paletteView(elementalistProfession, context).some((group) => group.id === 'elementalist-weaver-unravel'),
@@ -53,34 +45,19 @@ test('Weaver hides Unravel without Elements of Rage', () => {
 });
 
 test('Weaver exposes primary and secondary starting attunements', () => {
-  const build = {
-    ...weaverBuild('1-1-1'),
-    startAttunement: 'Water',
-    secondaryAttunement: 'Earth'
-  };
+  const build = { ...weaverBuild('1-1-1'), startAttunement: 'Water', secondaryAttunement: 'Earth' };
   const controls = elementalistProfession.ui.startControls({
     specialization: 'Weaver',
     build,
-    professionState: {
-      [STATE.PRIMARY_ATTUNEMENT]: 'Air',
-      [STATE.SECONDARY_ATTUNEMENT]: 'Fire'
-    },
+    professionState: { [STATE.PRIMARY_ATTUNEMENT]: 'Air', [STATE.SECONDARY_ATTUNEMENT]: 'Fire' },
     catalog: elementalistProfession.catalog
   });
 
   assert.deepEqual(
     controls.map(({ label, buildKey, value }) => ({ label, buildKey, value })),
     [
-      {
-        label: 'Primary attunement',
-        buildKey: 'startAttunement',
-        value: 'Water'
-      },
-      {
-        label: 'Secondary attunement',
-        buildKey: 'secondaryAttunement',
-        value: 'Earth'
-      }
+      { label: 'Primary attunement', buildKey: 'startAttunement', value: 'Water' },
+      { label: 'Secondary attunement', buildKey: 'secondaryAttunement', value: 'Earth' }
     ]
   );
   assert.deepEqual(
@@ -224,12 +201,7 @@ test('Weaver active state reads Elements of Rage at the inspected rotation point
 
   assert.deepEqual(snapshot(before), []);
   assert.deepEqual(snapshot(active), [
-    {
-      id: 'elements-of-rage',
-      label: 'Elements of Rage',
-      value: '5.0s',
-      title: 'Time remaining in Elements of Rage'
-    }
+    { id: 'elements-of-rage', label: 'Elements of Rage', value: '5.0s', title: 'Time remaining in Elements of Rage' }
   ]);
   assert.deepEqual(snapshot(expired), []);
 });
@@ -249,18 +221,8 @@ test('Weaver active state shows remaining Weave Self and Perfect Weave time', ()
   assert.deepEqual(
     snapshot.filter(({ id }) => id === 'weave-self' || id === 'perfect-weave'),
     [
-      {
-        id: 'weave-self',
-        label: 'Weave Self',
-        value: '9.3s',
-        title: 'Time remaining in Weave Self'
-      },
-      {
-        id: 'perfect-weave',
-        label: 'Perfect Weave',
-        value: '5.3s',
-        title: 'Time remaining in Perfect Weave'
-      }
+      { id: 'weave-self', label: 'Weave Self', value: '9.3s', title: 'Time remaining in Weave Self' },
+      { id: 'perfect-weave', label: 'Perfect Weave', value: '5.3s', title: 'Time remaining in Perfect Weave' }
     ]
   );
 

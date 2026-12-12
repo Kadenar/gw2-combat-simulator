@@ -38,12 +38,7 @@ export function comboCombatMetadata(event: Readonly<Record<string, unknown>>): R
 }
 
 type ComboOutcome =
-  | {
-      readonly kind: 'aura';
-      readonly name: string;
-      readonly aura: string;
-      readonly duration: number;
-    }
+  | { readonly kind: 'aura'; readonly name: string; readonly aura: string; readonly duration: number }
   | {
       readonly kind: 'boon';
       readonly name: string;
@@ -58,11 +53,7 @@ type ComboOutcome =
       readonly stacks: number;
       readonly duration: number;
     }
-  | {
-      readonly kind: 'control';
-      readonly name: string;
-      readonly control: string;
-    }
+  | { readonly kind: 'control'; readonly name: string; readonly control: string }
   | {
       readonly kind: 'life-steal';
       readonly name: string;
@@ -70,19 +61,9 @@ type ComboOutcome =
       readonly flatStrikeBase: number;
       readonly flatStrikePowerCoeff: number;
     }
-  | {
-      readonly kind: 'cleanse';
-      readonly name: string;
-    }
-  | {
-      readonly kind: 'healing';
-      readonly name: string;
-    }
-  | {
-      readonly kind: typeof STATUS.STEALTH;
-      readonly name: string;
-      readonly duration: number;
-    };
+  | { readonly kind: 'cleanse'; readonly name: string }
+  | { readonly kind: 'healing'; readonly name: string }
+  | { readonly kind: typeof STATUS.STEALTH; readonly name: string; readonly duration: number };
 
 interface ComboDefinition {
   readonly fieldType: ComboFieldType;
@@ -95,25 +76,13 @@ const aura = (name: string, duration: number): ComboOutcome =>
 const boon = (name: string, boonName: BoonId, stacks: number, duration: number): ComboOutcome =>
   Object.freeze({ kind: 'boon', name, boon: boonName, stacks, duration });
 const condition = (name: string, conditionName: string, stacks: number, duration: number): ComboOutcome =>
-  Object.freeze({
-    kind: 'condition',
-    name,
-    condition: conditionName,
-    stacks,
-    duration
-  });
+  Object.freeze({ kind: 'condition', name, condition: conditionName, stacks, duration });
 const cleanse = (name: string): ComboOutcome => Object.freeze({ kind: 'cleanse', name });
 const stealth = (name: string): ComboOutcome => Object.freeze({ kind: STATUS.STEALTH, name, duration: 3 });
 // Healing combos retain their identity for proc handling; player health is fixed at full.
 const healing = (name: string): ComboOutcome => Object.freeze({ kind: 'healing', name });
 const lifeSteal = (name: string, flatStrikeBase: number, icon?: string): ComboOutcome =>
-  Object.freeze({
-    kind: 'life-steal',
-    name,
-    icon,
-    flatStrikeBase,
-    flatStrikePowerCoeff: 0.03
-  });
+  Object.freeze({ kind: 'life-steal', name, icon, flatStrikeBase, flatStrikePowerCoeff: 0.03 });
 
 const definitions: readonly ComboDefinition[] = [
   { fieldType: COMBO_FIELD.DARK, finisherType: COMBO_FINISHER.BLAST, outcome: aura(AURA.DARK, 3) },
@@ -134,16 +103,8 @@ const definitions: readonly ComboDefinition[] = [
       'https://render.guildwars2.com/file/D4347C52157B040943051D7E09DEAD7AF63D4378/156662.png'
     )
   },
-  {
-    fieldType: COMBO_FIELD.ETHEREAL,
-    finisherType: COMBO_FINISHER.BLAST,
-    outcome: aura(AURA.CHAOS, 3)
-  },
-  {
-    fieldType: COMBO_FIELD.ETHEREAL,
-    finisherType: COMBO_FINISHER.LEAP,
-    outcome: aura(AURA.CHAOS, 5)
-  },
+  { fieldType: COMBO_FIELD.ETHEREAL, finisherType: COMBO_FINISHER.BLAST, outcome: aura(AURA.CHAOS, 3) },
+  { fieldType: COMBO_FIELD.ETHEREAL, finisherType: COMBO_FINISHER.LEAP, outcome: aura(AURA.CHAOS, 5) },
   {
     fieldType: COMBO_FIELD.ETHEREAL,
     finisherType: COMBO_FINISHER.PROJECTILE,
@@ -154,11 +115,7 @@ const definitions: readonly ComboDefinition[] = [
     finisherType: COMBO_FINISHER.WHIRL,
     outcome: condition('Confounding Bolts', CONDITION.CONFUSION, 1, 5)
   },
-  {
-    fieldType: COMBO_FIELD.FIRE,
-    finisherType: COMBO_FINISHER.BLAST,
-    outcome: boon('Area Might', BOON.MIGHT, 3, 20)
-  },
+  { fieldType: COMBO_FIELD.FIRE, finisherType: COMBO_FINISHER.BLAST, outcome: boon('Area Might', BOON.MIGHT, 3, 20) },
   { fieldType: COMBO_FIELD.FIRE, finisherType: COMBO_FINISHER.LEAP, outcome: aura(AURA.FIRE, 5) },
   {
     fieldType: COMBO_FIELD.FIRE,
@@ -182,22 +139,10 @@ const definitions: readonly ComboDefinition[] = [
     finisherType: COMBO_FINISHER.WHIRL,
     outcome: condition('Chilling Bolts', CONDITION.CHILLED, 1, 1)
   },
-  {
-    fieldType: COMBO_FIELD.LIGHT,
-    finisherType: COMBO_FINISHER.BLAST,
-    outcome: cleanse('Area Cleanse')
-  },
+  { fieldType: COMBO_FIELD.LIGHT, finisherType: COMBO_FINISHER.BLAST, outcome: cleanse('Area Cleanse') },
   { fieldType: COMBO_FIELD.LIGHT, finisherType: COMBO_FINISHER.LEAP, outcome: aura(AURA.LIGHT, 5) },
-  {
-    fieldType: COMBO_FIELD.LIGHT,
-    finisherType: COMBO_FINISHER.PROJECTILE,
-    outcome: cleanse('Cleanse')
-  },
-  {
-    fieldType: COMBO_FIELD.LIGHT,
-    finisherType: COMBO_FINISHER.WHIRL,
-    outcome: cleanse('Cleansing Bolts')
-  },
+  { fieldType: COMBO_FIELD.LIGHT, finisherType: COMBO_FINISHER.PROJECTILE, outcome: cleanse('Cleanse') },
+  { fieldType: COMBO_FIELD.LIGHT, finisherType: COMBO_FINISHER.WHIRL, outcome: cleanse('Cleansing Bolts') },
   {
     fieldType: COMBO_FIELD.LIGHTNING,
     finisherType: COMBO_FINISHER.BLAST,
@@ -206,11 +151,7 @@ const definitions: readonly ComboDefinition[] = [
   {
     fieldType: COMBO_FIELD.LIGHTNING,
     finisherType: COMBO_FINISHER.LEAP,
-    outcome: Object.freeze({
-      kind: 'control',
-      name: 'Dazing Strike',
-      control: CONTROL.DAZE
-    })
+    outcome: Object.freeze({ kind: 'control', name: 'Dazing Strike', control: CONTROL.DAZE })
   },
   {
     fieldType: COMBO_FIELD.LIGHTNING,
@@ -242,11 +183,7 @@ const definitions: readonly ComboDefinition[] = [
     finisherType: COMBO_FINISHER.WHIRL,
     outcome: condition('Poison Bolts', CONDITION.POISONED, 1, 2)
   },
-  {
-    fieldType: COMBO_FIELD.SMOKE,
-    finisherType: COMBO_FINISHER.BLAST,
-    outcome: stealth('Area Stealth')
-  },
+  { fieldType: COMBO_FIELD.SMOKE, finisherType: COMBO_FINISHER.BLAST, outcome: stealth('Area Stealth') },
   { fieldType: COMBO_FIELD.SMOKE, finisherType: COMBO_FINISHER.LEAP, outcome: stealth('Stealth') },
   {
     fieldType: COMBO_FIELD.SMOKE,
@@ -270,16 +207,8 @@ const definitions: readonly ComboDefinition[] = [
       duration: 3
     })
   },
-  {
-    fieldType: COMBO_FIELD.WATER,
-    finisherType: COMBO_FINISHER.BLAST,
-    outcome: healing('Area Healing')
-  },
-  {
-    fieldType: COMBO_FIELD.WATER,
-    finisherType: COMBO_FINISHER.LEAP,
-    outcome: healing('Healing')
-  },
+  { fieldType: COMBO_FIELD.WATER, finisherType: COMBO_FINISHER.BLAST, outcome: healing('Area Healing') },
+  { fieldType: COMBO_FIELD.WATER, finisherType: COMBO_FINISHER.LEAP, outcome: healing('Healing') },
   {
     fieldType: COMBO_FIELD.WATER,
     finisherType: COMBO_FINISHER.PROJECTILE,
@@ -414,11 +343,7 @@ export function comboOutcomeRequests(combo: ComboEvent): readonly (PacketEmissio
           profile: { id: `combo:${combo.fieldType}:${combo.finisherType}`, name: outcome.name },
           at: combo.at,
           // Keep the finisher's source for actor-specific scaling; a distinct sourceId separates combo coverage.
-          attribution: {
-            ...base,
-            sourceId: `combo:${combo.fieldType}:${combo.finisherType}`,
-            skillName: outcome.name
-          },
+          attribution: { ...base, sourceId: `combo:${combo.fieldType}:${combo.finisherType}`, skillName: outcome.name },
           durationContext: combo,
           effects: [
             {

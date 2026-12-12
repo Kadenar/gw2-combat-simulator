@@ -35,10 +35,7 @@ interface ComboState {
 
 /** One run retains historical fields; registration and observations never share mutable packets with callers. */
 export function createGw2ComboController() {
-  const state: ComboState = {
-    fields: new Map(),
-    handledAttemptIds: new Set()
-  };
+  const state: ComboState = { fields: new Map(), handledAttemptIds: new Set() };
   return Object.freeze({
     register(event: ComboFieldEvent): void {
       state.fields.set(event.fieldId, cloneData(event));

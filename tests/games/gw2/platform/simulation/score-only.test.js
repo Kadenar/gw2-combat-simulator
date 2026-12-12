@@ -93,13 +93,7 @@ test('combo and aura handlers skip score report rows while preserving state and 
       })
     });
     const combo = { type: 'combo', at: 1 };
-    const aura = {
-      type: 'aura',
-      at: 1,
-      aura: 'Fire Aura',
-      duration: 4,
-      skillName: 'Fixture Aura'
-    };
+    const aura = { type: 'aura', at: 1, aura: 'Fire Aura', duration: 4, skillName: 'Fixture Aura' };
 
     handlers.combo(context, combo);
     handlers.aura(context, aura);
@@ -180,10 +174,7 @@ test('output modes omit unused report collections while preserving combat facts'
           { type: 'condition', at: 0.1, condition: 'Burning', stacks: 1, duration: 1 }
         ])
           runtime.effects.emit({ kind: 'packet', event: { ...origin, ...payload } });
-        runtime.effects.emit({
-          kind: 'announcement',
-          announcement: { type: 'trait', name: 'Fixture proc', at: 0 }
-        });
+        runtime.effects.emit({ kind: 'announcement', announcement: { type: 'trait', name: 'Fixture proc', at: 0 } });
       }
     });
     const runtime = observedRuntime(result);
@@ -348,11 +339,7 @@ test('Ranger retains live pet condition applications across swaps', async () => 
   const { detailed } = await parity(
     'ranger',
     ['Rending Pounce', { name: '__wait', waitMs: 2000 }, 'Swap Pets', { name: '__wait', waitMs: 2000 }],
-    {
-      primaryWeapon: 'Axe',
-      selectedPet: 'Lynx',
-      selectedPet2: 'Tiger'
-    },
+    { primaryWeapon: 'Axe', selectedPet: 'Lynx', selectedPet2: 'Tiger' },
     undefined,
     simulateGw2
   );

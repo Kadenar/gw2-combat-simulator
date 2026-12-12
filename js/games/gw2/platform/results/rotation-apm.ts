@@ -46,11 +46,7 @@ function peakApm(trace: InputTrace, seconds: number): RotationApmPeak | null {
 
 /** Manual counts come from accepted inputs; executed events supply autoattack and animation occupancy details. */
 export function rotationApm(
-  executed: {
-    steps: readonly SimulationStep[];
-    events: readonly Gw2ResolverEvent[];
-    inputTrace: InputTrace;
-  },
+  executed: { steps: readonly SimulationStep[]; events: readonly Gw2ResolverEvent[]; inputTrace: InputTrace },
   commands: readonly RotationCommand[],
   catalog: CanonicalCatalog
 ): RotationApm {

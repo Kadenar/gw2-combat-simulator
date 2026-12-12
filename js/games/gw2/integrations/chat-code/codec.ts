@@ -99,10 +99,7 @@ export function decodeGw2BuildTemplate(chatCode: string): DecodedGw2BuildTemplat
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
   const specializations = [0, 1, 2].map((index) => {
     const offset = 2 + index * 2;
-    return Object.freeze({
-      id: bytes[offset],
-      traits: traits(bytes[offset + 1])
-    });
+    return Object.freeze({ id: bytes[offset], traits: traits(bytes[offset + 1]) });
   });
   const skillPaletteIds = Array.from({ length: 10 }, (_, index) => uint16(view, 8 + index * 2));
   let offset = FIXED_LENGTH;
@@ -226,10 +223,7 @@ export function resolveGw2BuildTemplate(
   {
     catalog,
     expectedProfession
-  }: {
-    readonly catalog: CanonicalCatalog;
-    readonly expectedProfession: Gw2BuildTemplateProfessionIdentity;
-  }
+  }: { readonly catalog: CanonicalCatalog; readonly expectedProfession: Gw2BuildTemplateProfessionIdentity }
 ): ResolvedGw2BuildTemplate {
   const professionData = GW2_BUILD_TEMPLATE_PROFESSIONS[decoded.professionCode];
 

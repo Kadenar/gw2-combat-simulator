@@ -63,13 +63,7 @@ export const ENGINEER_PROFESSION_SKILLS_SKILL_MECHANICS: Readonly<Record<number,
         damageKind: 'explosion',
         skillName: 'Mine Field'
       },
-      {
-        type: 'condition',
-        condition: CONDITION.CRIPPLED,
-        stacks: 1,
-        duration: 2.5,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'condition', condition: CONDITION.CRIPPLED, stacks: 1, duration: 2.5, actorType: ACTOR.PLAYER }
     ]
   },
   [ID.REGENERATING_MIST]: {
@@ -82,14 +76,7 @@ export const ENGINEER_PROFESSION_SKILLS_SKILL_MECHANICS: Readonly<Record<number,
     toolbeltParentId: ID.HEALING_TURRET,
     mechanicSlot: 1,
     castTimeMs: 400,
-    comboFields: [
-      {
-        ownerId: 'engineer',
-        fieldType: COMBO_FIELD.WATER,
-        duration: 1,
-        startAnchor: 'castEnd'
-      }
-    ],
+    comboFields: [{ ownerId: 'engineer', fieldType: COMBO_FIELD.WATER, duration: 1, startAnchor: 'castEnd' }],
     effects: [
       {
         type: 'boon',
@@ -122,11 +109,7 @@ export const ENGINEER_PROFESSION_SKILLS_SKILL_MECHANICS: Readonly<Record<number,
         weapon: 'Profession mechanic',
         actorType: ACTOR.PLAYER
       },
-      {
-        type: 'control',
-        actorType: ACTOR.PLAYER,
-        controlKind: CONTROL.DAZE
-      }
+      { type: 'control', actorType: ACTOR.PLAYER, controlKind: CONTROL.DAZE }
     ])
   },
   [ID.MED_PACK_DROP]: {

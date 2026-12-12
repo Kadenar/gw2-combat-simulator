@@ -19,15 +19,7 @@ export const RANGER_CORE_TURTLE_PET_SKILL_MECHANICS: Readonly<Record<number, Ski
     cooldown: 0,
     castTimeMs: RANGER_PET_SKILL_TIMINGS[ID.TURTLE_JADE_CANNON]!.castTimeMs,
     quicknessCastTimeMs: RANGER_PET_SKILL_TIMINGS[ID.TURTLE_JADE_CANNON]!.quicknessCastTimeMs,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 0.53,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON,
-        projectile: true
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 0.53, source: 'ranger-pet', actorType: ACTOR.SUMMON, projectile: true }]
   }),
   // Natural Heavy Shot uses wiki PvE effects; the selected pet profile supplies its measured action cadence.
   [ID.TURTLE_HEAVY_SHOT]: definePetSkill({
@@ -40,19 +32,8 @@ export const RANGER_CORE_TURTLE_PET_SKILL_MECHANICS: Readonly<Record<number, Ski
     castTimeMs: RANGER_PET_SKILL_TIMINGS[ID.TURTLE_HEAVY_SHOT]!.castTimeMs,
     quicknessCastTimeMs: RANGER_PET_SKILL_TIMINGS[ID.TURTLE_HEAVY_SHOT]!.quicknessCastTimeMs,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON,
-        projectile: true
-      },
-      {
-        type: 'control',
-        controlKind: CONTROL.DAZE,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      }
+      { type: 'strike', coefficient: 1, source: 'ranger-pet', actorType: ACTOR.SUMMON, projectile: true },
+      { type: 'control', controlKind: CONTROL.DAZE, source: 'ranger-pet', actorType: ACTOR.SUMMON }
     ]
   }),
   // Natural Slam uses wiki PvE effects; the selected pet profile supplies its measured action cadence.
@@ -66,18 +47,8 @@ export const RANGER_CORE_TURTLE_PET_SKILL_MECHANICS: Readonly<Record<number, Ski
     castTimeMs: RANGER_PET_SKILL_TIMINGS[ID.TURTLE_SLAM]!.castTimeMs,
     quicknessCastTimeMs: RANGER_PET_SKILL_TIMINGS[ID.TURTLE_SLAM]!.quicknessCastTimeMs,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 0.1,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      },
-      {
-        type: 'control',
-        controlKind: CONTROL.LAUNCH,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      }
+      { type: 'strike', coefficient: 0.1, source: 'ranger-pet', actorType: ACTOR.SUMMON },
+      { type: 'control', controlKind: CONTROL.LAUNCH, source: 'ranger-pet', actorType: ACTOR.SUMMON }
     ]
   }),
   [ID.HUNKER_DOWN]: definePetSkill({

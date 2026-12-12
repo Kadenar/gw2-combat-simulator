@@ -49,10 +49,7 @@ test('stealth entry and exits honor selected linger and venom grants without rep
                     // The landed hit, rather than admission, now owns the exit rewards.
                     reactThiefStealthBreakingStrike(
                       runtime,
-                      thiefHit(runtime.time, {
-                        skillId: ID.BACKSTAB,
-                        activationId: 'test-attack'
-                      })
+                      thiefHit(runtime.time, { skillId: ID.BACKSTAB, activationId: 'test-attack' })
                     );
                   }
                 ]

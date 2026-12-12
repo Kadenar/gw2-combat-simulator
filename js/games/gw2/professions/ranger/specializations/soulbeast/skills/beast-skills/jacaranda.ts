@@ -16,14 +16,7 @@ export const SOULBEAST_JACARANDA_BEAST_SKILL_MECHANICS: Readonly<Record<number, 
     cooldown: 20,
     beastmodeSkill: true,
     castTimeMs: 0,
-    effects: [
-      {
-        type: 'boon',
-        boon: BOON.REGENERATION,
-        duration: 5,
-        stacks: 1
-      }
-    ]
+    effects: [{ type: 'boon', boon: BOON.REGENERATION, duration: 5, stacks: 1 }]
   },
   [ID.CALL_LIGHTNING_ID_43788]: {
     name: 'Call Lightning',
@@ -34,18 +27,8 @@ export const SOULBEAST_JACARANDA_BEAST_SKILL_MECHANICS: Readonly<Record<number, 
     beastmodeSkill: true,
     castTimeMs: 0,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 2.5,
-        hits: 5,
-        atMs: 0
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.VULNERABILITY,
-        stacks: 5,
-        duration: 6
-      }
+      { type: 'strike', coefficient: 2.5, hits: 5, atMs: 0 },
+      { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 5, duration: 6 }
     ]
   }
 };

@@ -329,11 +329,7 @@ test('required profile fields fail contextually and selected catalogs cannot fal
 });
 
 test('patched resource caps and zero recurrence survive initialization and presentation', () => {
-  const edits = {
-    [TRAIT.PURITY_OF_WORD]: {
-      fields: { maximumStacks: { from: 8, to: 2 }, pulseInterval: 0 }
-    }
-  };
+  const edits = { [TRAIT.PURITY_OF_WORD]: { fields: { maximumStacks: { from: 8, to: 2 }, pulseInterval: 0 } } };
   const result = run(edits, 'Firebrand', [
     'Tome of Justice',
     'Chapter 1: Searing Spell',
@@ -399,19 +395,12 @@ test('deleted Justice Burning preserves the Willbender cycle trigger and its sur
     id: 'justice-removal',
     label: 'Justice removal',
     professions: {
-      guardian: {
-        skills: {
-          [SKILL.JUSTICE]: { sideEffects: { justice: remove('condition', 'Burning (active)') } }
-        }
-      }
+      guardian: { skills: { [SKILL.JUSTICE]: { sideEffects: { justice: remove('condition', 'Burning (active)') } } } }
     }
   });
   const result = runGuardian(
     [{ type: 'wait', durationMs: 2000 }],
-    {
-      specialization: 'Willbender',
-      patchId: 'justice-removal'
-    },
+    { specialization: 'Willbender', patchId: 'justice-removal' },
     {
       profession,
       extend,
@@ -469,10 +458,7 @@ test('Dragonhunter passive Crippled depends on emitted Burning and each survivin
     });
     const result = runGuardian(
       [{ type: 'wait', durationMs: 2000 }],
-      {
-        specialization: 'Dragonhunter',
-        patchId: 'passive-removal'
-      },
+      { specialization: 'Dragonhunter', patchId: 'passive-removal' },
       {
         profession,
         initialize(runtime) {

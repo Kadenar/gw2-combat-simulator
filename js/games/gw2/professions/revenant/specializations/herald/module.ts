@@ -43,11 +43,7 @@ export const heraldModule = defineNativeModule({
 
     if (legend === undefined) return [];
 
-    return [
-      {
-        uncappedBoonDuration: legend === LEGEND.DRAGON ? 20 : 0
-      }
-    ];
+    return [{ uncappedBoonDuration: legend === LEGEND.DRAGON ? 20 : 0 }];
   },
   hooks: orderEliteCastRewards(heraldHooks),
   presentation: heraldUi

@@ -18,14 +18,7 @@ export const SOULBEAST_ROCK_GAZELLE_BEAST_SKILL_MECHANICS: Readonly<Record<numbe
     // The supplied Gazelle log places Kick's impact before its recovery ends.
     castTimeMs: 480,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 0.94,
-        hits: 1,
-        atMs: 320,
-        timingAnchor: 'castStart',
-        timingScale: 'fixed'
-      },
+      { type: 'strike', coefficient: 0.94, hits: 1, atMs: 320, timingAnchor: 'castStart', timingScale: 'fixed' },
       {
         type: 'condition',
         condition: CONDITION.VULNERABILITY,

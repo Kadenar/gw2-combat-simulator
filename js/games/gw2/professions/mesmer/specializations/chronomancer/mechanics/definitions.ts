@@ -64,12 +64,8 @@ export const MESMER_CHRONOMANCER_PHANTASM_ATTACK_TIMINGS: Readonly<
     // Bountiful Blades retains both measured repeat attacks and clone conversions independently.
     repeatSpawnAtMsByEntity: [5120, 5160],
     repeatDamageTicksByEntity: [
-      {
-        'One berserker': [{ atMs: 3160 }, { atMs: 3320 }, { atMs: 3400 }, { atMs: 3520 }]
-      },
-      {
-        'One berserker': [{ atMs: 3320 }, { atMs: 3440 }, { atMs: 3560 }, { atMs: 3680 }]
-      }
+      { 'One berserker': [{ atMs: 3160 }, { atMs: 3320 }, { atMs: 3400 }, { atMs: 3520 }] },
+      { 'One berserker': [{ atMs: 3320 }, { atMs: 3440 }, { atMs: 3560 }, { atMs: 3680 }] }
     ]
   },
   [ID.PHANTASMAL_DISENCHANTER]: {
@@ -94,18 +90,9 @@ export const MESMER_CHRONOMANCER_PHANTASM_ATTACK_TIMINGS: Readonly<
       ]
     }
   },
-  [ID.PHANTASMAL_DEFENDER]: {
-    repeatDamageAtMs: 8560,
-    repeatSpawnAtMs: 9270
-  },
-  [ID.ECHO_OF_MEMORY]: {
-    repeatDamageAtMs: 2960,
-    repeatSpawnAtMs: 3710
-  },
-  [ID.PHANTASMAL_SHARPSHOOTER]: {
-    repeatDamageAtMs: 2600,
-    repeatSpawnAtMs: 2600
-  },
+  [ID.PHANTASMAL_DEFENDER]: { repeatDamageAtMs: 8560, repeatSpawnAtMs: 9270 },
+  [ID.ECHO_OF_MEMORY]: { repeatDamageAtMs: 2960, repeatSpawnAtMs: 3710 },
+  [ID.PHANTASMAL_SHARPSHOOTER]: { repeatDamageAtMs: 2600, repeatSpawnAtMs: 2600 },
   [ID.PHANTASMAL_LANCER]: {
     // Clarity Chronophantasma agents can stagger despite spawning together; representative
     // per-entity offsets were repeat damage [3120, 3320] and final conversion [4000, 4160].

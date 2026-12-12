@@ -18,10 +18,7 @@ export const RANGER_CORE_WARHORN_SKILL_MECHANICS: Readonly<Record<number, SkillD
     castTimeMs: 1240,
     // Share timing defaults while preserving each packet, effect order, and local schedule.
     effects: impactEffects({ timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        ticks: huntersCallHitTimes.map((atMs) => ({ atMs, coefficient: 0.15 }))
-      },
+      { type: 'strike', ticks: huntersCallHitTimes.map((atMs) => ({ atMs, coefficient: 0.15 })) },
       {
         type: 'condition',
         // Each bird hit adds its own stack so Vulnerability builds over the attack sequence.
@@ -60,16 +57,8 @@ export const RANGER_CORE_WARHORN_SKILL_MECHANICS: Readonly<Record<number, SkillD
         stacks: 1,
         audience: { recipients: RECIPIENT.PARTY, maximumRecipients: 5 }
       },
-      {
-        type: 'condition',
-        condition: CONDITION.WEAKNESS,
-        stacks: 1,
-        duration: 5
-      },
-      {
-        type: 'control',
-        controlKind: CONTROL.DAZE
-      }
+      { type: 'condition', condition: CONDITION.WEAKNESS, stacks: 1, duration: 5 },
+      { type: 'control', controlKind: CONTROL.DAZE }
     ]
   }
 };

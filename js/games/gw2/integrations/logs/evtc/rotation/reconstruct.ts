@@ -141,11 +141,7 @@ function applyObservedInterruptTiming(
       (packets.observedCommittedDelayedPacket || falseZeroDurationCancellation || observedAtomicCompletion)
     ) {
       // Proven packets override a false stop marker so replay retains the complete cast and its damage.
-      return {
-        ...action,
-        replayCastEnd: action.start + runtimeDuration,
-        replayInterruptMs: undefined
-      };
+      return { ...action, replayCastEnd: action.start + runtimeDuration, replayInterruptMs: undefined };
     }
 
     if (interruptMs != null) {
@@ -205,20 +201,12 @@ function resolveAction(
 ): ResolvedAction {
   if (action.rawName === 'Swap Weapons') {
     const skill = findNamedRotationSkill(profile.weaponSwap.name, catalog, profile);
-    return {
-      ...action,
-      skill,
-      ...skillIdentity(skill, profile.weaponSwap)
-    };
+    return { ...action, skill, ...skillIdentity(skill, profile.weaponSwap) };
   }
 
   if (isDodgeName(action.rawName) && action.canonicalSkillId == null) {
     const skill = findNamedRotationSkill(profile.dodge.name, catalog, profile);
-    return {
-      ...action,
-      skill,
-      ...skillIdentity(skill, profile.dodge)
-    };
+    return { ...action, skill, ...skillIdentity(skill, profile.dodge) };
   }
 
   const skill = recordedActionSkill(action, { catalog, profile });
@@ -391,17 +379,19 @@ function reconstructWithProfile(
   return {
     parserId: `${profile.professionId}:${profile.specializationId}`,
     player,
-    sourceActions: sourceActions.filter(inEncounter).map((action) => ({
-      startMs: action.start,
-      durationMs: action.end - action.start,
-      rawSkillId: action.rawSkillId,
-      status: action.status,
-      metadataAccurate: action.metadataAccurate,
-      acceleration: action.acceleration,
-      savedDurationMs: action.savedDurationMs,
-      eiRule: action.eiRule,
-      castOrigin: action.castOrigin
-    })),
+    sourceActions: sourceActions
+      .filter(inEncounter)
+      .map((action) => ({
+        startMs: action.start,
+        durationMs: action.end - action.start,
+        rawSkillId: action.rawSkillId,
+        status: action.status,
+        metadataAccurate: action.metadataAccurate,
+        acceleration: action.acceleration,
+        savedDurationMs: action.savedDurationMs,
+        eiRule: action.eiRule,
+        castOrigin: action.castOrigin
+      })),
     combatStartTimestampMs: Math.max(0, combatStart - origin),
     actions,
     rotation: buildRotation(resolved, origin, combatStart),

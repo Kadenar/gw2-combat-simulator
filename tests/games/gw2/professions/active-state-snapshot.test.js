@@ -155,13 +155,7 @@ test('filtered public windows remain deeply detached from their live owners', ()
 
   const config = { specialization: 'Bladesworn' };
   const bladesworn = warriorProfession.runtimeFor(config).createState(config);
-  const cartridge = {
-    startedAt: 1,
-    expiresAt: 7,
-    damageBonus: 0.15,
-    burningDuration: 3,
-    supercharged: false
-  };
+  const cartridge = { startedAt: 1, expiresAt: 7, damageBonus: 0.15, burningDuration: 3, supercharged: false };
   bladesworn.specialization.state.overchargedCartridgeWindows = [cartridge];
   const bladeswornProjection = projectObservedState(warriorProfession, { profession: bladesworn, time: 5 });
   assert.deepEqual(bladeswornProjection[STATE.OVERCHARGED_CARTRIDGE_WINDOWS], [cartridge]);

@@ -148,12 +148,7 @@ test('form, creature, shade, Blight, and weapon-spell producers are selected by 
       const native = necromancerProfession.runtimeFor(config);
       const result = observeGw2Runtime({
         config,
-        profession: enabled
-          ? native
-          : {
-              ...native,
-              catalog: withSkill(native.catalog, skillId, { sideEffects: [] })
-            },
+        profession: enabled ? native : { ...native, catalog: withSkill(native.catalog, skillId, { sideEffects: [] }) },
         rotation: [...preparation, skillId, { type: 'wait', durationMs: 1000 }]
       });
       assert.deepEqual(result.warnings, [], `${specialization}: ${skillId}`);
@@ -176,10 +171,7 @@ test('Haunt grants Gluttony-scaled life force only through its selected accepted
           : skill.effects;
     const result = observeGw2Runtime({
       config,
-      profession: {
-        ...native,
-        catalog: withSkill(native.catalog, ID.HAUNT, { effects })
-      },
+      profession: { ...native, catalog: withSkill(native.catalog, ID.HAUNT, { effects }) },
       rotation: [
         ID.SUMMON_SHADOW_FIEND,
         { type: 'cast', skillId: ID.HAUNT, offTarget: mode === 'missed' },
@@ -204,10 +196,7 @@ test('Scourge declared costs retain vitality scaling and interrupted acceptance 
       const native = necromancerProfession.runtimeFor(config);
       const result = observeGw2Runtime({
         config,
-        profession: {
-          ...native,
-          catalog: withSkill(native.catalog, ID.NEFARIOUS_FAVOR, { castTimeMs: 1000 })
-        },
+        profession: { ...native, catalog: withSkill(native.catalog, ID.NEFARIOUS_FAVOR, { castTimeMs: 1000 }) },
         rotation: [{ type: 'cast', skillId: ID.NEFARIOUS_FAVOR, interruptAfterMs: 100 }]
       });
       const core = observedRuntime(result).profession.core;

@@ -280,8 +280,5 @@ export interface Gw2RuntimeStateLike {
     'activeTargetKey' | 'remainingHealthFraction' | 'maximumHealth' | 'remainingHealth'
   >;
   readonly conditionState?: ReadonlyMap<string, Gw2RuntimeConditionEntry>;
-  readonly totals?: {
-    readonly strike?: number;
-    readonly condition?: number;
-  };
+  readonly totals?: { readonly strike?: number; readonly condition?: number };
 }

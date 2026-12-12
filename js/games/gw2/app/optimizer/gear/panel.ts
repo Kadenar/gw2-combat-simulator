@@ -677,10 +677,7 @@ export function renderGearOptimizer(app: ProfessionAppState): void {
     preview.dataset.request = previewRequest;
     preview.dataset.revision = String(app.analysis.state.buildRevision);
     panel.dataset.selectedKey = 'equipped';
-    renderOptimizerPreview(preview, app, {
-      build: app.build,
-      patch: app.patch
-    });
+    renderOptimizerPreview(preview, app, { build: app.build, patch: app.patch });
   }
 
   const status =

@@ -157,9 +157,7 @@ export function createBoonGenerationCollector(retainHistory: boolean, window: ()
       // Compact score state after each accepted event; old receipts cannot affect future extension eligibility.
       if (!retainHistory)
         for (const [kind, applications] of boons) {
-          const pool = durationStackState(applications, event.at, {
-            maximum: durationStackingBoonCapSeconds(kind)
-          });
+          const pool = durationStackState(applications, event.at, { maximum: durationStackingBoonCapSeconds(kind) });
 
           // A zero-second pool can still receive a later extension at this same timestamp.
           if (pool.active && pool.remaining === 0) continue;
@@ -285,11 +283,7 @@ export function projectedPartyEffects(generation: ReturnType<typeof buildBoonGen
 
       const pool = duration ? canonicalTime(Math.max(0, remaining - Math.max(0, at - previousTime))) : 0;
       const state = duration
-        ? {
-            ...template,
-            source,
-            windows: pool > 0 ? [{ stacks: 1, expiresAt: gw2Time(at + pool) }] : []
-          }
+        ? { ...template, source, windows: pool > 0 ? [{ stacks: 1, expiresAt: gw2Time(at + pool) }] : [] }
         : observeBuffState(kind, live, at, policy, recipientId);
       recorder.capture(at, [{ ...state, origin: 'party-projection' }], scope);
     }

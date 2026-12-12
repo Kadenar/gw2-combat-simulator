@@ -17,16 +17,7 @@ export const WARRIOR_WEAPONS_MACE_SKILL_MECHANICS: Readonly<Record<number, Skill
     autoattack: true,
     // Ordinary repeatable attack; excluded from player-input metrics.
     castTimeMs: 440,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 0.8,
-        hits: 1,
-        atMs: 360,
-        timingAnchor: 'castStart',
-        timingScale: 'fixed'
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 0.8, hits: 1, atMs: 360, timingAnchor: 'castStart', timingScale: 'fixed' }]
   },
   [ID.MACE_BASH]: {
     name: 'Mace Bash',
@@ -38,16 +29,7 @@ export const WARRIOR_WEAPONS_MACE_SKILL_MECHANICS: Readonly<Record<number, Skill
     autoattack: true,
     // Ordinary repeatable attack; excluded from player-input metrics.
     castTimeMs: 600,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 0.8,
-        hits: 1,
-        atMs: 440,
-        timingAnchor: 'castStart',
-        timingScale: 'fixed'
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 0.8, hits: 1, atMs: 440, timingAnchor: 'castStart', timingScale: 'fixed' }]
   },
   [ID.PULVERIZE]: {
     name: 'Pulverize',
@@ -61,17 +43,8 @@ export const WARRIOR_WEAPONS_MACE_SKILL_MECHANICS: Readonly<Record<number, Skill
     castTimeMs: 920,
     // Share impact timing while preserving independent payloads and declaration order.
     effects: impactEffects({ atMs: 520, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        coefficient: 1.6,
-        hits: 1
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.WEAKNESS,
-        stacks: 1,
-        duration: 5
-      }
+      { type: 'strike', coefficient: 1.6, hits: 1 },
+      { type: 'condition', condition: CONDITION.WEAKNESS, stacks: 1, duration: 5 }
     ])
   },
   [ID.COUNTERBLOW]: {
@@ -105,17 +78,8 @@ export const WARRIOR_WEAPONS_MACE_SKILL_MECHANICS: Readonly<Record<number, Skill
     castTimeMs: 480,
     // Share impact timing while preserving independent payloads and declaration order.
     effects: impactEffects({ atMs: 440, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        coefficient: 2,
-        hits: 1
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.VULNERABILITY,
-        stacks: 5,
-        duration: 8
-      }
+      { type: 'strike', coefficient: 2, hits: 1 },
+      { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 5, duration: 8 }
     ]),
     // Acceptance consumes the follow-up even if its attack is canceled.
     sideEffects: [
@@ -133,15 +97,8 @@ export const WARRIOR_WEAPONS_MACE_SKILL_MECHANICS: Readonly<Record<number, Skill
     castTimeMs: 440,
     // Share impact timing while preserving independent payloads and declaration order.
     effects: impactEffects({ atMs: 200, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        coefficient: 0.4,
-        hits: 1
-      },
-      {
-        type: 'control',
-        controlKind: CONTROL.DAZE
-      }
+      { type: 'strike', coefficient: 0.4, hits: 1 },
+      { type: 'control', controlKind: CONTROL.DAZE }
     ])
   },
   [ID.CRUSHING_BLOW]: {
@@ -158,22 +115,9 @@ export const WARRIOR_WEAPONS_MACE_SKILL_MECHANICS: Readonly<Record<number, Skill
     dualWieldInterruptCommitMs: 360,
     // Share impact timing while preserving independent payloads and declaration order.
     effects: impactEffects({ atMs: 440, timingAnchor: 'castStart', timingScale: 'cast' }, [
-      {
-        type: 'strike',
-        coefficient: 2.25
-      },
-      {
-        type: 'boon',
-        boon: BOON.MIGHT,
-        duration: 6,
-        stacks: 5
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.VULNERABILITY,
-        stacks: 10,
-        duration: 6
-      }
+      { type: 'strike', coefficient: 2.25 },
+      { type: 'boon', boon: BOON.MIGHT, duration: 6, stacks: 5 },
+      { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 10, duration: 6 }
     ])
   },
   [ID.TREMOR]: {
@@ -193,19 +137,9 @@ export const WARRIOR_WEAPONS_MACE_SKILL_MECHANICS: Readonly<Record<number, Skill
       {
         type: 'strike',
         ticks: [440, 520].map((atMs) => ({ atMs, coefficient: 1.25 })),
-        comboFinishers: [
-          {
-            ownerId: 'warrior',
-            finisherType: COMBO_FINISHER.PROJECTILE,
-            chance: 1
-          }
-        ]
+        comboFinishers: [{ ownerId: 'warrior', finisherType: COMBO_FINISHER.PROJECTILE, chance: 1 }]
       },
-      {
-        type: 'control',
-        atMs: 440,
-        controlKind: CONTROL.KNOCKDOWN
-      }
+      { type: 'control', atMs: 440, controlKind: CONTROL.KNOCKDOWN }
     ]),
     sideEffects: [{ on: 'castCommit', do: { type: 'rechargeReset', skillIds: [ID.CRUSHING_BLOW] } }]
   }
@@ -218,6 +152,7 @@ const counterblowActions: RuntimeHooks<WarriorRuntimeState, WarriorSkill>['sideE
 };
 
 /** Registers Counterblow actions with the Core hook assembly. */
-export const counterblowLifecycle = {
-  sideEffectHandlers: counterblowActions
-} satisfies RuntimeHooks<WarriorRuntimeState, WarriorSkill>;
+export const counterblowLifecycle = { sideEffectHandlers: counterblowActions } satisfies RuntimeHooks<
+  WarriorRuntimeState,
+  WarriorSkill
+>;

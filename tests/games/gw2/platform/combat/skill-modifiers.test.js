@@ -17,12 +17,7 @@ const bonus = (id, factor) => ({ id, label: id, target: 'strikeDamage', operatio
 const strike = (modifiers) => ({ type: 'strike', coefficient: 1, ...(modifiers ? { modifiers } : {}) });
 const skill = (id, modifiers = [], effects = [strike()]) => ({ id, name: `Skill ${id}`, modifiers, effects });
 const moduleFor = (skills, modifiers) =>
-  defineNativeModule({
-    id: 'Core',
-    data: { skills: skills },
-    state: { create: () => ({}) },
-    modifiers
-  });
+  defineNativeModule({ id: 'Core', data: { skills: skills }, state: { create: () => ({}) }, modifiers });
 
 // References and damage contributors receive canonical skill names, preserving deliberate rule-specific labels.
 test('skill-owned modifier labels follow their owner unless explicitly named', () => {
@@ -63,14 +58,7 @@ function packet(owner, effect, baseEvent = {}) {
 test('skill and effect bonuses use shared buckets while excluding sibling effects and other skills', () => {
   const owner = skill(1, [bonus('whole-skill', 2)], [strike(), strike([bonus('one-effect', 1.5)])]);
   const core = moduleFor([owner, skill(2)], {
-    modifierRules: [
-      {
-        id: 'shared-additive',
-        target: 'strikeDamage',
-        operation: 'damage-additive',
-        amount: 0.1
-      }
-    ]
+    modifierRules: [{ id: 'shared-additive', target: 'strikeDamage', operation: 'damage-additive', amount: 0.1 }]
   });
   const hooks = createModifierHooks({ rules: core.modifiers.modifierRules });
   const damageContributors = [];
@@ -133,13 +121,7 @@ test('catalog validation rejects malformed intrinsic modifiers and registration 
   assert.throws(
     () =>
       normalizeSkillEffects([
-        {
-          type: 'condition',
-          condition: 'Burning',
-          stacks: 1,
-          duration: 1,
-          modifiers: [bonus('bad', 1.5)]
-        }
+        { type: 'condition', condition: 'Burning', stacks: 1, duration: 1, modifiers: [bonus('bad', 1.5)] }
       ]),
     /invalid for a condition effect/
   );
@@ -292,27 +274,13 @@ test('base-duration modifiers preserve live predicates, scalar order, and packet
         stacks: 1,
         duration: 2,
         modifiers: [
-          {
-            id: 'effect-duration',
-            target: 'conditionBaseDuration',
-            operation: 'add',
-            amount: 0.25,
-            order: 2
-          }
+          { id: 'effect-duration', target: 'conditionBaseDuration', operation: 'add', amount: 0.25, order: 2 }
         ]
       }
     ]
   );
   const core = moduleFor([owner, skill(2)], {
-    modifierRules: [
-      {
-        id: 'shared-duration',
-        target: 'conditionBaseDuration',
-        operation: 'add',
-        amount: 0.5,
-        order: 0
-      }
-    ]
+    modifierRules: [{ id: 'shared-duration', target: 'conditionBaseDuration', operation: 'add', amount: 0.5, order: 0 }]
   });
   const profession = defineNativeProfession({ id: 'duration-hooks', name: 'Duration hooks', modules: [core] });
   const hooks = profession.runtimeFor({});
@@ -393,10 +361,7 @@ test('intrinsic base duration reaches condition resolution before the ordinary d
       { type: 'cast', skillId: 2 },
       { type: 'wait', durationMs: 15000 }
     ],
-    {
-      attributeInputs: baseAttributeInputs({ expertise: 3000 }),
-      target: { armor: 1000, conditions: {} }
-    }
+    { attributeInputs: baseAttributeInputs({ expertise: 3000 }), target: { armor: 1000, conditions: {} } }
   );
   assert.deepEqual(result.warnings, []);
   const applications = result.resolvedEvents.filter((event) => event.type === 'condition');
@@ -617,10 +582,7 @@ test('skill and effect condition duration preserve the cap separately from base 
       { type: 'cast', skillId: 2 },
       { type: 'wait', durationMs: 8000 }
     ],
-    {
-      attributeInputs: baseAttributeInputs({ expertise: 0 }),
-      target: { armor: 1000, conditions: {} }
-    }
+    { attributeInputs: baseAttributeInputs({ expertise: 0 }), target: { armor: 1000, conditions: {} } }
   );
   assert.deepEqual(result.warnings, []);
   for (const [name, duration] of [

@@ -26,12 +26,7 @@ const COMMON_BOOLEAN_ASSUMPTION_DEFAULTS: Readonly<Record<string, boolean>> = Ob
  * Standard target assumptions; player health is always 100% and is not configurable.
  */
 export const STANDARD_POSITION_ASSUMPTION_CONTROLS: ReadonlyArray<ProfessionAssumptionControl> = Object.freeze([
-  Object.freeze({
-    key: 'targetDefiant',
-    label: 'Defiant target',
-    type: 'boolean',
-    defaultValue: true
-  })
+  Object.freeze({ key: 'targetDefiant', label: 'Defiant target', type: 'boolean', defaultValue: true })
 ]);
 
 /** Standard target-size choice for professions whose packet counts depend on the target hitbox. */
@@ -67,9 +62,7 @@ function normalizedControl(control: ProfessionAssumptionControlInput): Professio
     defaultValue: control.defaultValue,
     ...(control.section ? { section: String(control.section) } : {}),
     ...(normalizedSpecializations(control.specializations)
-      ? {
-          specializations: normalizedSpecializations(control.specializations)
-        }
+      ? { specializations: normalizedSpecializations(control.specializations) }
       : {})
   };
 
@@ -103,17 +96,10 @@ function normalizedControl(control: ProfessionAssumptionControlInput): Professio
       throw new TypeError(`Assumption control ${key} needs select options.`);
     }
 
-    return Object.freeze({
-      ...common,
-      type,
-      options
-    });
+    return Object.freeze({ ...common, type, options });
   }
 
-  return Object.freeze({
-    ...common,
-    type
-  });
+  return Object.freeze({ ...common, type });
 }
 
 /**

@@ -106,20 +106,8 @@ export const AMALGAM_EVOLVED_STATE_SKILL_MECHANICS: Readonly<Record<string, Skil
         name: 'Liquid State',
         actorType: ACTOR.PLAYER
       },
-      {
-        type: 'condition',
-        condition: CONDITION.POISONED,
-        stacks: 4,
-        duration: 12,
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.CRIPPLED,
-        stacks: 4,
-        duration: 1,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'condition', condition: CONDITION.POISONED, stacks: 4, duration: 12, actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.CRIPPLED, stacks: 4, duration: 1, actorType: ACTOR.PLAYER }
     ]
   },
   [ID.FLUX_STATE]: {
@@ -134,14 +122,7 @@ export const AMALGAM_EVOLVED_STATE_SKILL_MECHANICS: Readonly<Record<string, Skil
     interruptCommitMs: 600,
     // Once committed, the initial impact and persistent field keep their cast-start schedule after interruption.
     effects: impactEffects({ timingAnchor: 'castStart', timingScale: 'fixed', persistsAfterInterrupt: true }, [
-      {
-        type: 'strike',
-        atMs: 520,
-        coefficient: 2,
-        hits: 1,
-        name: 'Flux State - Packet 1',
-        actorType: ACTOR.PLAYER
-      },
+      { type: 'strike', atMs: 520, coefficient: 2, hits: 1, name: 'Flux State - Packet 1', actorType: ACTOR.PLAYER },
       {
         type: 'strike',
         ticks: FLUX_STATE_FIELD_TICK_OFFSETS_MS.map((atMs) => ({ atMs, coefficient: 9 / 12 })),
@@ -158,12 +139,7 @@ export const AMALGAM_EVOLVED_STATE_SKILL_MECHANICS: Readonly<Record<string, Skil
         })),
         actorType: ACTOR.PLAYER
       },
-      {
-        type: 'control',
-        atMs: 520,
-        actorType: ACTOR.PLAYER,
-        controlKind: CONTROL.PULL
-      }
+      { type: 'control', atMs: 520, actorType: ACTOR.PLAYER, controlKind: CONTROL.PULL }
     ])
   },
   [ID.SOLID_STATE]: {
@@ -175,24 +151,9 @@ export const AMALGAM_EVOLVED_STATE_SKILL_MECHANICS: Readonly<Record<string, Skil
     cooldown: 25,
     castTimeMs: 520,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 3,
-        hits: 1,
-        name: 'Solid State',
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'control',
-        actorType: ACTOR.PLAYER,
-        controlKind: CONTROL.STUN
-      },
-      {
-        type: 'boon',
-        boon: BOON.STABILITY,
-        duration: 5,
-        stacks: 5
-      }
+      { type: 'strike', coefficient: 3, hits: 1, name: 'Solid State', actorType: ACTOR.PLAYER },
+      { type: 'control', actorType: ACTOR.PLAYER, controlKind: CONTROL.STUN },
+      { type: 'boon', boon: BOON.STABILITY, duration: 5, stacks: 5 }
     ]
   },
   [ID.LOCKED_ID_77107]: {

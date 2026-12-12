@@ -629,13 +629,7 @@ export function weaponPaletteRows(
       row.skills
     );
     // Profession grouping changes labels and contents; shared rows retain weapon-set identity and placement.
-    return groups == null
-      ? [row]
-      : groups.map((group) => ({
-          ...row,
-          label: group.label,
-          skills: [...group.skills]
-        }));
+    return groups == null ? [row] : groups.map((group) => ({ ...row, label: group.label, skills: [...group.skills] }));
   });
 }
 
@@ -938,10 +932,7 @@ export function paletteSkillGroups(input: PaletteInput, paletteContext: PaletteC
       if (tiles.every((skill) => /^Profession_[1-7]$/.test(String(skill.slot))))
         tiles.sort((left, right) => String(left.slot).localeCompare(String(right.slot)));
 
-      return {
-        ...group,
-        skills: tiles
-      };
+      return { ...group, skills: tiles };
     });
   const renderedProfessionGroups = renderGroups(professionGroups);
   const loadoutHotkeys = rotationLoadoutHotkeyActions(
@@ -950,10 +941,7 @@ export function paletteSkillGroups(input: PaletteInput, paletteContext: PaletteC
   );
   const renderedLoadoutGroups = renderGroups(loadoutGroups).map((group) => ({
     ...group,
-    skills: group.skills.map((skill) => ({
-      ...skill,
-      hotkeyAction: loadoutHotkeys.get(Number(skill.id)) || ''
-    }))
+    skills: group.skills.map((skill) => ({ ...skill, hotkeyAction: loadoutHotkeys.get(Number(skill.id)) || '' }))
   }));
   return { renderedProfessionGroups, renderedLoadoutGroups };
 }
@@ -1108,11 +1096,7 @@ export function projectPalette(input: PaletteInput) {
     ? {
         skills: customLayout.skills.map(({ skill, referenceOnly }) =>
           referenceOnly
-            ? {
-                ...paletteSkillView(input, skill, { resources, paletteContext }),
-                draggable: false,
-                hotkeyAction: ''
-              }
+            ? { ...paletteSkillView(input, skill, { resources, paletteContext }), draggable: false, hotkeyAction: '' }
             : weaponTile(skill, activeWeaponSet)
         ),
         render: customLayout.render

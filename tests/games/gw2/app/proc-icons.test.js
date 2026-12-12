@@ -64,52 +64,20 @@ test('damage result rows reuse the icons shown for generated procs', () => {
         patchComparison: null,
         results: {
           procSteps: [
-            {
-              type: 'sigil_proc',
-              skill: 'Sigil of Earth',
-              sourceSkill: 'Bladecall',
-              icon: earthIcon
-            },
-            {
-              type: 'food_proc',
-              skill: 'Nourishment',
-              sourceSkill: 'Bladecall',
-              icon: nourishmentIcon
-            },
-            {
-              type: 'trait_proc',
-              skill: 'Phantasmal Blades',
-              sourceSkill: 'Phantasmal Lancer'
-            },
-            {
-              type: 'trait_proc',
-              skill: 'Meltdown',
-              sourceSkill: 'Devouring Cut',
-              icon: meltdownIcon
-            },
-            {
-              type: 'trait_proc',
-              skill: 'Lightning Rod',
-              sourceSkill: 'Gust'
-            }
+            { type: 'sigil_proc', skill: 'Sigil of Earth', sourceSkill: 'Bladecall', icon: earthIcon },
+            { type: 'food_proc', skill: 'Nourishment', sourceSkill: 'Bladecall', icon: nourishmentIcon },
+            { type: 'trait_proc', skill: 'Phantasmal Blades', sourceSkill: 'Phantasmal Lancer' },
+            { type: 'trait_proc', skill: 'Meltdown', sourceSkill: 'Devouring Cut', icon: meltdownIcon },
+            { type: 'trait_proc', skill: 'Lightning Rod', sourceSkill: 'Gust' }
           ]
         }
       }
     },
-    patch: patchSelectionFixture({
-      skillsById: new Map([[123, { icon: 'gust.png' }]]),
-      skills: []
-    }),
+    patch: patchSelectionFixture({ skillsById: new Map([[123, { icon: 'gust.png' }]]), skills: [] }),
     attributeData: {
       activeTraits: [
-        {
-          name: 'Phantasmal Blades',
-          icon: phantasmalBladesIcon
-        },
-        {
-          name: 'Lightning Rod',
-          icon: lightningRodIcon
-        }
+        { name: 'Phantasmal Blades', icon: phantasmalBladesIcon },
+        { name: 'Lightning Rod', icon: lightningRodIcon }
       ]
     },
 

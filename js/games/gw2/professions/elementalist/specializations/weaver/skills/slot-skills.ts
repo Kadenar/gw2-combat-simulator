@@ -144,12 +144,7 @@ export const WEAVER_SLOT_SKILL_MECHANICS: Readonly<Record<number, SkillDefinitio
     cooldown: 0,
     skillFamily: 'Stance',
     // Tailored Victory consumes the Perfect Weave flip window when it completes.
-    tasks: [
-      {
-        type: 'elementalist.weaver.consume-perfect-weave',
-        timingAnchor: 'castCommit'
-      }
-    ],
+    tasks: [{ type: 'elementalist.weaver.consume-perfect-weave', timingAnchor: 'castCommit' }],
     castTimeMs: 560,
     effects: impactEffects({ atMs: 0, timingAnchor: 'castStart', timingScale: 'cast' }, [
       { type: 'strike', coefficient: 0.75, canCrit: true },

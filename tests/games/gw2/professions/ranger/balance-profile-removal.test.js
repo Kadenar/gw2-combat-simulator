@@ -333,10 +333,7 @@ test('pet recharge consumes patched Pack Alpha and Crippling Anguish values', ()
   for (const quickness of [false, true]) {
     const result = runRanger(
       [{ type: 'combat-start' }, wait(6000)],
-      {
-        selectedPet: 'Fanged Iboga',
-        selectedTraitIds: [TRAIT.PACK_ALPHA]
-      },
+      { selectedPet: 'Fanged Iboga', selectedTraitIds: [TRAIT.PACK_ALPHA] },
       {
         extend: (native) => ({
           catalog: applySkillPatch(

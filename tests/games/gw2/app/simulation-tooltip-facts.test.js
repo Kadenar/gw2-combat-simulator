@@ -25,12 +25,7 @@ const context = {
 
 // Aura facts must follow the selected payload while preserving duration validation.
 test('aura facts expose selected durations', () => {
-  const aura = {
-    type: 'aura',
-    name: 'Chaos Aura',
-    aura: 'Chaos Aura',
-    duration: 4
-  };
+  const aura = { type: 'aura', name: 'Chaos Aura', aura: 'Chaos Aura', duration: 4 };
 
   for (const duration of [4, 7]) {
     const model = simulationEffectFacts([{ ...aura, duration }]);

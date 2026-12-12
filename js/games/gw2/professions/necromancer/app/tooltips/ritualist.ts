@@ -192,13 +192,7 @@ export const ritualistTooltips = {
           const base = weaponSpellGrant(skill, false);
           const empowered = weaponSpellGrant(skill, true);
           return base && empowered
-            ? [
-                {
-                  name: skill.name,
-                  icon: skill.icon,
-                  detail: `${base.allied} → ${empowered.allied} charges per ally`
-                }
-              ]
+            ? [{ name: skill.name, icon: skill.icon, detail: `${base.allied} → ${empowered.allied} charges per ally` }]
             : [];
         })
     ),

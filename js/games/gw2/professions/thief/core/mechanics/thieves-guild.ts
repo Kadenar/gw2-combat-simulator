@@ -58,11 +58,7 @@ export function createThievesGuildHooks(
 
     const core = runtime.profession.core;
     const expiresAt = gw2Time(cast.start + skillNumber(cast.skill, 'duration'));
-    core.activeThievesGuild = {
-      ownerId: `${cast.id}:thieves-guild`,
-      expiresAt,
-      started: false
-    };
+    core.activeThievesGuild = { ownerId: `${cast.id}:thieves-guild`, expiresAt, started: false };
     runtime.schedule(THIEF_GUILD_EXPIRY, expiresAt, { ownerId: core.activeThievesGuild.ownerId });
     startThievesGuild(runtime);
   }

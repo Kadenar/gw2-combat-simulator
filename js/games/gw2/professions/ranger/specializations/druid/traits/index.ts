@@ -53,10 +53,7 @@ export const naturalMenderPassive = definePeriodicTask<RangerRuntime>({
 /** Owns Natural Mender's live tuning and trait behavior. */
 const naturalMender = defineTrait({
   id: TRAIT.NATURAL_MENDER,
-  balance: {
-    pulseInterval: 3,
-    resourceGain: 8
-  },
+  balance: { pulseInterval: 3, resourceGain: 8 },
   triggers: [
     onTriggerPoint(rangerInitialized, {
       run(runtime) {
@@ -104,9 +101,7 @@ const naturalBalance = defineTrait({
 /** Owns Grace of the Land's live tuning and trait behavior. */
 const graceOfTheLand = defineTrait({
   id: TRAIT.GRACE_OF_THE_LAND,
-  balance: {
-    effects: [{ name: BOON.ALACRITY, type: 'boon', boon: BOON.ALACRITY, duration: 1, stacks: 1 }]
-  }
+  balance: { effects: [{ name: BOON.ALACRITY, type: 'boon', boon: BOON.ALACRITY, duration: 1, stacks: 1 }] }
 });
 
 /** Each successful player-owned water blast plants a seed; its bloom survives leaving Avatar. */
@@ -149,21 +144,9 @@ const eclipse = defineTrait({
   balance: {
     coefficientMultiplier: 2,
     effects: [
-      {
-        name: 'Cosmic Ray',
-        type: 'condition',
-        condition: CONDITION.VULNERABILITY,
-        duration: 8,
-        stacks: 1
-      },
+      { name: 'Cosmic Ray', type: 'condition', condition: CONDITION.VULNERABILITY, duration: 8, stacks: 1 },
       { name: 'Seed of Life', type: 'condition', condition: CONDITION.POISONED, duration: 6, stacks: 3 },
-      {
-        name: 'Lunar Impact',
-        type: 'condition',
-        condition: CONDITION.IMMOBILIZED,
-        duration: 3,
-        stacks: 1
-      },
+      { name: 'Lunar Impact', type: 'condition', condition: CONDITION.IMMOBILIZED, duration: 3, stacks: 1 },
       { name: 'Rejuvenating Tides', type: 'condition', condition: CONDITION.CHILLED, duration: 2, stacks: 1 },
       { name: 'Natural Convergence', type: 'condition', condition: CONDITION.BURNING, duration: 4, stacks: 1 },
       {

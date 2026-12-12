@@ -95,13 +95,8 @@ function relicHarness(name) {
   const procs = [];
   const conditions = [];
   const queued = [];
-  const ctx = {
-    relic,
-    config: {}
-  };
-  const helpers = {
-    activeConditionStackCount: () => 0
-  };
+  const ctx = { relic, config: {} };
+  const helpers = { activeConditionStackCount: () => 0 };
   ctx.effects = captureEffectEmissions({
     announce: ({ announcement: a }) =>
       procs.push({

@@ -60,10 +60,7 @@ function tickAttributionHtml(
 export interface HitTimelineLayout {
   readonly groups: readonly (readonly SkillHit[])[];
   readonly cssWidth: number;
-  readonly pad: {
-    readonly top: number;
-    readonly left: number;
-  };
+  readonly pad: { readonly top: number; readonly left: number };
   readonly plotWidth: number;
   readonly plotHeight: number;
 }
@@ -122,12 +119,7 @@ export function drawHitTimeline(
   context.setTransform(dpr, 0, 0, dpr, 0, 0);
   context.clearRect(0, 0, cssWidth, height);
 
-  const pad = {
-    top: label ? 18 : 10,
-    right: HIT_TIMELINE_PAD.right,
-    bottom: 46,
-    left: HIT_TIMELINE_PAD.left
-  };
+  const pad = { top: label ? 18 : 10, right: HIT_TIMELINE_PAD.right, bottom: 46, left: HIT_TIMELINE_PAD.left };
   const plotWidth = Math.max(1, cssWidth - pad.left - pad.right);
   const plotHeight = height - pad.top - pad.bottom;
   context.font = '10px sans-serif';
@@ -327,12 +319,7 @@ function mountHitTimelineLane(
       detail.querySelector('canvas'),
       detailHits.map((hit) => ({ ...hit, t: hit.t - start })),
       duration,
-      {
-        color,
-        label: detailLabel,
-        timeOffsetMs: timeOffsetMs + start,
-        groupHits: false
-      }
+      { color, label: detailLabel, timeOffsetMs: timeOffsetMs + start, groupHits: false }
     );
   };
 
@@ -433,13 +420,7 @@ function mountHitTimelineLane(
   const redraw = (): void => {
     if (ACTIVE_HIT_TIMELINE_MOUNTS.get(container)?.token !== mountToken) return;
 
-    layout = drawHitTimeline(canvas, hits, resolvedDuration, {
-      height,
-      color,
-      label,
-      emptyText,
-      timeOffsetMs
-    });
+    layout = drawHitTimeline(canvas, hits, resolvedDuration, { height, color, label, emptyText, timeOffsetMs });
 
     if (!layout || !controls) return;
 

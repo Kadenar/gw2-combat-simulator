@@ -19,10 +19,7 @@ export interface TimelineCastOrdinal {
 
 export interface TimelineRow {
   readonly weaponSet: number;
-  readonly skills: Array<{
-    readonly entry: RotationCommand;
-    readonly index: number;
-  }>;
+  readonly skills: Array<{ readonly entry: RotationCommand; readonly index: number }>;
 }
 
 export interface TimelineDeadTimeMarker {
@@ -44,10 +41,7 @@ export interface TimelineDeadTimeOptions {
 
 interface TimelineDeadTimeStep extends SimulationStep {
   readonly type?: unknown;
-  readonly partialFill?: {
-    readonly startMs?: unknown;
-    readonly durationMs?: unknown;
-  };
+  readonly partialFill?: { readonly startMs?: unknown; readonly durationMs?: unknown };
 }
 
 /** Preserves millisecond timing in cast details so short waits are not displayed as rounded centiseconds. */
@@ -260,13 +254,7 @@ export function timelineDeadTimeMarkers(
       // Wait commands are known idle intervals. Keep them in the occupancy
       // union to suppress duplicate gap markers, but report their full shape.
       if (includeExplicitWaits && !isSkill && end > start) {
-        explicitWaitMarkers.push({
-          insertionIndex,
-          start,
-          end,
-          durationMs: end - start,
-          reason: 'explicit-wait'
-        });
+        explicitWaitMarkers.push({ insertionIndex, start, end, durationMs: end - start, reason: 'explicit-wait' });
       }
     }
 
@@ -365,12 +353,7 @@ export function timelineDeadTimeMarkers(
     const durationMs = next.start - previous.end;
 
     if (durationMs > 0 && previousContainsSkill && futureContainsSkill[index]) {
-      markers.push({
-        insertionIndex: next.insertionIndex,
-        start: previous.end,
-        end: next.start,
-        durationMs
-      });
+      markers.push({ insertionIndex: next.insertionIndex, start: previous.end, end: next.start, durationMs });
     }
 
     previousContainsSkill ||= next.containsSkill;
@@ -540,12 +523,7 @@ function timelineRows(
     ) => string | null | undefined;
   } = {}
 ): TimelineRow[] {
-  const rows: TimelineRow[] = [
-    {
-      weaponSet: startingWeaponSet,
-      skills: []
-    }
-  ];
+  const rows: TimelineRow[] = [{ weaponSet: startingWeaponSet, skills: [] }];
   let weaponSet = startingWeaponSet;
   // Keep transformation state locally to split rows; rendered rows need only their set and commands.
   let weaponLine: string | null = startingWeaponLine;
@@ -554,14 +532,7 @@ function timelineRows(
     const swapsWeaponSet = isWeaponSwap(entry, index);
     // Supply the source rotation index so callers can apply simulated
     // transitions that occur immediately after this authored entry.
-    const nextWeaponLine = weaponLineTransition(
-      entry,
-      {
-        weaponSet,
-        weaponLine
-      },
-      index
-    );
+    const nextWeaponLine = weaponLineTransition(entry, { weaponSet, weaponLine }, index);
     const changesWeaponLine = nextWeaponLine !== undefined;
 
     if (!swapsWeaponSet && !changesWeaponLine) return;
@@ -653,11 +624,7 @@ function matchingProcTimelineMarkers(
       const proc = activations[0] as Gw2ProcStep;
       // A proc at cast start belongs after that cast. Later procs are placed
       // immediately before the next command that has not started yet.
-      return {
-        ...proc,
-        insertionIndex: procMarkerInsertionIndex(steps, proc.start, rotationLength),
-        activations
-      };
+      return { ...proc, insertionIndex: procMarkerInsertionIndex(steps, proc.start, rotationLength), activations };
     })
     .sort((left, right) => left.start - right.start);
 }
@@ -938,11 +905,7 @@ export function timelineItem(command: RotationCommand): TimelineItem {
     return { ...command, command, name: '__wait' };
   }
 
-  return {
-    ...command,
-    command,
-    name: rotationEntryName(command)
-  };
+  return { ...command, command, name: rotationEntryName(command) };
 }
 
 /** Prevents a newly changed rotation from displaying timings produced for the previous build revision. */

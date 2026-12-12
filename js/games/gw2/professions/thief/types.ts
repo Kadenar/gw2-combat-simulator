@@ -139,9 +139,7 @@ export interface ThiefSkill
   readonly summonAttack?: ThiefSummonAttack;
 }
 
-export type ThiefSimulationEvent = SimulationEvent & {
-  readonly deadeyeMaliceSnapshot?: number;
-};
+export type ThiefSimulationEvent = SimulationEvent & { readonly deadeyeMaliceSnapshot?: number };
 
 export type ThiefResolverEvent = Gw2ResolverEvent & {
   readonly application?: ThiefResolverEvent;

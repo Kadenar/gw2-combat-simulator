@@ -34,10 +34,7 @@ export function createProfessionBuildCodec<TBuild extends Gw2CanonicalBuild>({
   return createGw2BuildCodec<TBuild>({
     ...options,
     normalizeExtra(build, context) {
-      const normalized = {
-        ...build,
-        assumptions: normalizeProfessionAssumptions(build.assumptions, controls)
-      };
+      const normalized = { ...build, assumptions: normalizeProfessionAssumptions(build.assumptions, controls) };
       return normalizeExtra ? normalizeExtra(normalized, context) : normalized;
     },
     validateExtra(build) {

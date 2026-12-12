@@ -9,26 +9,14 @@ export const NOURISHMENT_ICON = new URL('@images/wiki/nourishment-food.png', imp
 
 const FOOD_CATALOG = {
   Power: {
-    'Plate of Jerk Poultry': {
-      isConverted: true,
-      stats: { Power: 150 },
-      durations: {}
-    },
-    'Plate of Truffle Steak': {
-      isConverted: true,
-      stats: { Power: 100, Precision: 70 },
-      durations: {}
-    },
+    'Plate of Jerk Poultry': { isConverted: true, stats: { Power: 150 }, durations: {} },
+    'Plate of Truffle Steak': { isConverted: true, stats: { Power: 100, Precision: 70 }, durations: {} },
     'Bowl of Sweet and Spicy Butternut Squash Soup': {
       isConverted: true,
       stats: { Power: 100, Ferocity: 70 },
       durations: {}
     },
-    'Bowl of Sawgill Mushroom Risotto': {
-      isConverted: true,
-      stats: { Precision: 150 },
-      durations: {}
-    },
+    'Bowl of Sawgill Mushroom Risotto': { isConverted: true, stats: { Precision: 150 }, durations: {} },
     'Bowl of Curry Butternut Squash Soup': {
       isConverted: true,
       stats: { Ferocity: 70, Precision: 100 },
@@ -38,25 +26,13 @@ const FOOD_CATALOG = {
       isConverted: true,
       stats: { Power: 100, Precision: 70 },
       durations: {},
-      proc: {
-        type: 'critStrike',
-        chance: 0.66,
-        icdMs: 2000,
-        flatDamage: 325,
-        name: 'Nourishment'
-      }
+      proc: { type: 'critStrike', chance: 0.66, icdMs: 2000, flatDamage: 325, name: 'Nourishment' }
     },
     'Cilantro Lime Sous-Vide Steak': {
       isConverted: true,
       stats: { Power: 100, Ferocity: 70 },
       durations: {},
-      proc: {
-        type: 'critStrike',
-        chance: 0.66,
-        icdMs: 2000,
-        flatDamage: 325,
-        name: 'Nourishment'
-      }
+      proc: { type: 'critStrike', chance: 0.66, icdMs: 2000, flatDamage: 325, name: 'Nourishment' }
     }
   },
   Condition: {
@@ -70,35 +46,13 @@ const FOOD_CATALOG = {
         chance: 0.4,
         icdMs: 1000,
         name: 'Ghost Pepper Popper',
-        dayEffect: {
-          type: 'boon',
-          boon: BOON.MIGHT,
-          stacks: 1,
-          duration: 5
-        },
-        nightEffect: {
-          type: 'condition',
-          name: CONDITION.CHILLED,
-          stacks: 1,
-          duration: 1
-        }
+        dayEffect: { type: 'boon', boon: BOON.MIGHT, stacks: 1, duration: 5 },
+        nightEffect: { type: 'condition', name: CONDITION.CHILLED, stacks: 1, duration: 1 }
       }
     },
-    'Plate of Beef Rendang': {
-      isConverted: true,
-      stats: { 'Condition Damage': 100, Expertise: 70 },
-      durations: {}
-    },
-    'Rare Veggie Pizza': {
-      isConverted: true,
-      stats: { 'Condition Damage': 70, Expertise: 100 },
-      durations: {}
-    },
-    'Fishy Rice Bowl': {
-      isConverted: true,
-      stats: { 'Condition Damage': 70 },
-      durations: { 'Burning Duration': 15 }
-    },
+    'Plate of Beef Rendang': { isConverted: true, stats: { 'Condition Damage': 100, Expertise: 70 }, durations: {} },
+    'Rare Veggie Pizza': { isConverted: true, stats: { 'Condition Damage': 70, Expertise: 100 }, durations: {} },
+    'Fishy Rice Bowl': { isConverted: true, stats: { 'Condition Damage': 70 }, durations: { 'Burning Duration': 15 } },
     'Bowl of Kimchi Tofu Stew': {
       isConverted: true,
       stats: { 'Condition Damage': 70 },
@@ -123,88 +77,44 @@ const FOOD_CATALOG = {
       isConverted: true,
       stats: { 'Condition Damage': 100, Expertise: 70 },
       durations: {},
-      proc: {
-        type: 'critStrike',
-        chance: 0.66,
-        icdMs: 2000,
-        flatDamage: 325,
-        name: 'Nourishment'
-      }
+      proc: { type: 'critStrike', chance: 0.66, icdMs: 2000, flatDamage: 325, name: 'Nourishment' }
     },
     'Salsa-Topped Veggie Flatbread': {
       isConverted: true,
       stats: { 'Condition Damage': 70, Expertise: 100 },
       durations: {},
-      proc: {
-        type: 'critStrike',
-        chance: 0.66,
-        icdMs: 2000,
-        flatDamage: 325,
-        name: 'Nourishment'
-      }
+      proc: { type: 'critStrike', chance: 0.66, icdMs: 2000, flatDamage: 325, name: 'Nourishment' }
     }
   },
   Hybrid: {
-    'Plate of Fire Flank Steak': {
-      isConverted: true,
-      stats: { Power: 100, 'Condition Damage': 70 },
-      durations: {}
-    },
+    'Plate of Fire Flank Steak': { isConverted: true, stats: { Power: 100, 'Condition Damage': 70 }, durations: {} },
     'Bowl of Fancy Potato and Leek Soup': {
       isConverted: true,
       stats: { Precision: 100, 'Condition Damage': 70 },
       durations: {}
     },
-    'Bowl of Truffle Risotto': {
-      isConverted: true,
-      stats: { Precision: 70, 'Condition Damage': 100 },
-      durations: {}
-    },
+    'Bowl of Truffle Risotto': { isConverted: true, stats: { Precision: 70, 'Condition Damage': 100 }, durations: {} },
     'Bowl of Sweet and Spicy Beans': {
       isConverted: true,
       stats: { Power: 70, 'Condition Damage': 100 },
       durations: {}
     },
-    'Bowl of Fire Meat Chili': {
-      isConverted: true,
-      stats: { Precision: 70 },
-      durations: { 'Burning Duration': 15 }
-    }
+    'Bowl of Fire Meat Chili': { isConverted: true, stats: { Precision: 70 }, durations: { 'Burning Duration': 15 } }
   },
   Concentration: {
-    'Soul Pastry': {
-      isConverted: true,
-      stats: { Power: 70, Concentration: 100 },
-      durations: {}
-    },
-    'Plate of Eggs Benedict': {
-      isConverted: true,
-      stats: { Expertise: 70, Concentration: 100 },
-      durations: {}
-    },
+    'Soul Pastry': { isConverted: true, stats: { Power: 70, Concentration: 100 }, durations: {} },
+    'Plate of Eggs Benedict': { isConverted: true, stats: { Expertise: 70, Concentration: 100 }, durations: {} },
     'Plate of Beef Carpaccio with Salsa Garnish': {
       isConverted: true,
       stats: { Power: 70, Concentration: 100 },
       durations: {},
-      proc: {
-        type: 'critStrike',
-        chance: 0.66,
-        icdMs: 2000,
-        flatDamage: 325,
-        name: 'Nourishment'
-      }
+      proc: { type: 'critStrike', chance: 0.66, icdMs: 2000, flatDamage: 325, name: 'Nourishment' }
     },
     'Salsa Eggs Benedict': {
       isConverted: true,
       stats: { Expertise: 70, Concentration: 100 },
       durations: {},
-      proc: {
-        type: 'critStrike',
-        chance: 0.66,
-        icdMs: 2000,
-        flatDamage: 325,
-        name: 'Nourishment'
-      }
+      proc: { type: 'critStrike', chance: 0.66, icdMs: 2000, flatDamage: 325, name: 'Nourishment' }
     }
   },
   // All-attribute food grants healing power alongside the eight other attributes.
@@ -246,13 +156,7 @@ const FOOD_CATALOG = {
         'Healing Power': 45
       },
       durations: {},
-      proc: {
-        type: 'critStrike',
-        chance: 0.66,
-        icdMs: 2000,
-        flatDamage: 325,
-        name: 'Nourishment'
-      }
+      proc: { type: 'critStrike', chance: 0.66, icdMs: 2000, flatDamage: 325, name: 'Nourishment' }
     }
   }
 };
@@ -261,7 +165,4 @@ export const FOOD_DATA = Object.fromEntries(Object.values(FOOD_CATALOG).flatMap(
 
 export const FOOD_NAMES = [...Object.keys(FOOD_DATA)].sort((a, b) => a.localeCompare(b));
 
-export const FOOD_GROUPS = Object.entries(FOOD_CATALOG).map(([label, foods]) => ({
-  label,
-  items: Object.keys(foods)
-}));
+export const FOOD_GROUPS = Object.entries(FOOD_CATALOG).map(([label, foods]) => ({ label, items: Object.keys(foods) }));

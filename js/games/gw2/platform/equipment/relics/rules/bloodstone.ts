@@ -21,9 +21,7 @@ const VOLATILITY_TRIGGER_STACKS = 4;
 export const bloodstone = defineRelic({
   buffPolicies: [{ kind: 'bloodstone-fervor', name: 'Relic of Bloodstone', maximumStacks: 1 }],
   damagePayload: emitDamagePayload,
-  createState: () => ({
-    refreshedStacks: { count: 0, expiresAt: 0 }
-  }),
+  createState: () => ({ refreshedStacks: { count: 0, expiresAt: 0 } }),
   combo(ctx, state, event) {
     // The shared combo reaction now reaches leap finishers for Steamshrieker; Bloodstone remains blast-only.
     if (event.finisherType !== COMBO_FINISHER.BLAST) return;

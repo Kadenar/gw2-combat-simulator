@@ -100,10 +100,7 @@ export function createThiefCoreState(
     // Starting axes persist through setup; combat entry starts their ordinary ten-second recall window.
     spinningAxes: Array.from(
       { length: boundedInteger(config.initialSpinningAxes, 0, 0, MAXIMUM_SPINNING_AXES) },
-      () => ({
-        skillId: ID.SPINNING_AXE,
-        expiresAt: Infinity
-      })
+      () => ({ skillId: ID.SPINNING_AXE, expiresAt: Infinity })
     ),
     outboundAxes: [],
     venomChargeBatches: {},

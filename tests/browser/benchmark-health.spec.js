@@ -192,20 +192,22 @@ test('health pins and highlights stay linked across the chart, table, filters, a
     await expect(point).not.toHaveClass(/is-health-active/);
   });
   await test.step('unpinning ends emphasis instead of refocusing the point', async () => {
-    const builds = await chart.locator('[data-health-point]').evaluateAll((points) =>
-      [
-        ...new Map(
-          points.map((point) => [
-            point.dataset.healthSeries,
-            {
-              key: point.dataset.healthSeries,
-              name: point.dataset.healthName,
-              label: point.getAttribute('aria-label')
-            }
-          ])
-        ).values()
-      ].slice(0, 2)
-    );
+    const builds = await chart
+      .locator('[data-health-point]')
+      .evaluateAll((points) =>
+        [
+          ...new Map(
+            points.map((point) => [
+              point.dataset.healthSeries,
+              {
+                key: point.dataset.healthSeries,
+                name: point.dataset.healthName,
+                label: point.getAttribute('aria-label')
+              }
+            ])
+          ).values()
+        ].slice(0, 2)
+      );
     for (const build of builds) {
       await chart.getByRole('button', { name: build.label, exact: true }).focus();
       await page.keyboard.press('Enter');
@@ -213,17 +215,19 @@ test('health pins and highlights stay linked across the chart, table, filters, a
 
     await chart.getByRole('button', { name: `Unpin ${builds[0].name}`, exact: true }).click();
     await expect(chart.locator('.health-pin-label')).toHaveCount(1);
-    const removedMarks = await chart.locator('.health-line, [data-health-point]').evaluateAll(
-      (marks, key) =>
-        marks
-          .filter((mark) => mark.dataset.healthSeries === key)
-          .map((mark) => ({
-            active: mark.classList.contains('is-health-active'),
-            muted: mark.classList.contains('is-health-muted'),
-            focused: mark === document.activeElement
-          })),
-      builds[0].key
-    );
+    const removedMarks = await chart
+      .locator('.health-line, [data-health-point]')
+      .evaluateAll(
+        (marks, key) =>
+          marks
+            .filter((mark) => mark.dataset.healthSeries === key)
+            .map((mark) => ({
+              active: mark.classList.contains('is-health-active'),
+              muted: mark.classList.contains('is-health-muted'),
+              focused: mark === document.activeElement
+            })),
+        builds[0].key
+      );
     expect(removedMarks.length).toBeGreaterThan(0);
     for (const mark of removedMarks) expect(mark).toEqual({ active: false, muted: true, focused: false });
     await expect(chart.getByRole('button', { name: builds[1].label, exact: true })).toHaveAttribute(

@@ -48,13 +48,7 @@ test('timed-stack queries compare canonical instants and preserve unbounded prev
   assert.equal(consumeNewestStacks(expiries, 2, 0.600001).consumed, 1);
   assert.deepEqual(addTimedStacks([], 1, 0.137, Infinity, 1).expiries, [Infinity]);
   assert.deepEqual(
-    grantTimedStacks([], {
-      at: 0.137,
-      expiresAt: Infinity,
-      count: 1,
-      maximumStacks: 1,
-      retain: 'latest-expiry'
-    }),
+    grantTimedStacks([], { at: 0.137, expiresAt: Infinity, count: 1, maximumStacks: 1, retain: 'latest-expiry' }),
     [Infinity]
   );
 });
@@ -181,12 +175,7 @@ test('timestamped stack replacement excludes pending and expired applications fr
   const granted = grantTimedStackApplications(
     entries,
     { at: 1, expiresAt: 5, source: 'new' },
-    {
-      at: 1,
-      count: 2,
-      maximumStacks: 2,
-      retain: 'replace-earliest'
-    }
+    { at: 1, count: 2, maximumStacks: 2, retain: 'replace-earliest' }
   );
   assert.deepEqual(granted, [survivor, { at: 1, expiresAt: 5, source: 'new' }, pending]);
   assert.equal(granted[0], survivor);
@@ -195,12 +184,7 @@ test('timestamped stack replacement excludes pending and expired applications fr
   const separate = grantTimedStackApplications(
     [],
     { at: 0.56, expiresAt: 0.56 + 0.04 },
-    {
-      at: 0.56,
-      count: 2,
-      maximumStacks: 2,
-      retain: 'replace-earliest'
-    }
+    { at: 0.56, count: 2, maximumStacks: 2, retain: 'replace-earliest' }
   );
   assert.deepEqual(separate, [
     { at: 0.56, expiresAt: 0.6 },

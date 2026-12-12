@@ -67,9 +67,7 @@ export interface EffectPatch extends EffectSelector {
   readonly durationReductionPerAffinity?: NumEdit;
   readonly damageIncreasePerStack?: NumEdit;
   readonly damagePerCoefficient?: NumEdit;
-  readonly audience?: {
-    readonly maximumRecipients?: NumEdit;
-  };
+  readonly audience?: { readonly maximumRecipients?: NumEdit };
 }
 
 export type ActionEffectPatchEdit = Pick<SkillPatchEdit, 'effects' | 'removeEffects' | 'addEffects'>;
@@ -626,20 +624,11 @@ function shorthandEffects(edit: SkillPatchEdit): EffectPatch[] {
   const effects = [...(edit.effects || [])];
 
   if (edit.coefficient != null) {
-    effects.push({
-      type: 'strike',
-      coefficient: edit.coefficient,
-      all: true
-    });
+    effects.push({ type: 'strike', coefficient: edit.coefficient, all: true });
   }
 
   for (const [condition, fields] of Object.entries(edit.conditions || {})) {
-    effects.push({
-      type: 'condition',
-      condition,
-      ...fields,
-      all: true
-    });
+    effects.push({ type: 'condition', condition, ...fields, all: true });
   }
 
   for (const [boon, fields] of Object.entries(edit.boons || {})) {
@@ -882,11 +871,7 @@ export function applySkillPatch(
   const replacementFor = (skill: Skill): Skill => replacements.get(skill) ?? skill;
   const skills = Object.freeze(catalog.skills.map(replacementFor));
   const skillsById = new Map([...catalog.skillsById].map(([id, skill]) => [id, replacementFor(skill)]));
-  const result = Object.freeze({
-    ...catalog,
-    skills,
-    skillsById
-  });
+  const result = Object.freeze({ ...catalog, skills, skillsById });
   // Added or patched reactions must satisfy the same grant and trigger contracts as the live catalog.
   validateCanonicalCatalog(result);
   return result;

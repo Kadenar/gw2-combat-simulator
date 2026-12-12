@@ -16,11 +16,7 @@ const scrapperConfig = Object.freeze({
 });
 
 function simulate(rotation) {
-  return runGw2Runtime({
-    profession: engineerProfession.runtimeFor(scrapperConfig),
-    rotation,
-    config: scrapperConfig
-  });
+  return runGw2Runtime({ profession: engineerProfession.runtimeFor(scrapperConfig), rotation, config: scrapperConfig });
 }
 
 test('Steamshrieker burns once for each affected Engineer blast or leap', () => {
@@ -58,18 +54,12 @@ test('Steamshrieker burns once for each affected Engineer blast or leap', () => 
 test('Steamshrieker proc rows use the relic icon before the triggering skill icon', () => {
   const app = {
     attributeData: { activeTraits: [] },
-    activeCatalog: {
-      skills: [{ name: 'Devastator', ...{ icon: 'wrong-trigger-icon.png' } }]
-    }
+    activeCatalog: { skills: [{ name: 'Devastator', ...{ icon: 'wrong-trigger-icon.png' } }] }
   };
 
   assert.ok(RELIC_DATA.Steamshrieker.icon);
   assert.equal(
-    resolveProcIcon(app, {
-      type: 'relic_proc',
-      skill: 'Relic of Steamshrieker',
-      sourceSkill: 'Devastator'
-    }),
+    resolveProcIcon(app, { type: 'relic_proc', skill: 'Relic of Steamshrieker', sourceSkill: 'Devastator' }),
     RELIC_DATA.Steamshrieker.icon
   );
 });

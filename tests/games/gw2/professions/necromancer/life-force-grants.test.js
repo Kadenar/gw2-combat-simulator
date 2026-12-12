@@ -106,9 +106,7 @@ test('patched Innervate grants once on commit independently of hostile output', 
   const native = necromancerProfession.runtimeFor(config);
   const run = (percent, offTarget) => {
     const catalog = applySkillPatch(native.catalog, {
-      skills: {
-        [ID.INNERVATE_ANGUISH]: { resourceGrants: { innervate: { percent } } }
-      }
+      skills: { [ID.INNERVATE_ANGUISH]: { resourceGrants: { innervate: { percent } } } }
     });
     const result = observeGw2Runtime({
       profession: { ...native, catalog },
@@ -136,9 +134,7 @@ test('life-force declarations reject malformed tuning, duplicate ids, and wrong 
       () =>
         applySkillPatch(catalog, {
           skills: {
-            [ID.FEAST_OF_CORRUPTION]: {
-              effects: [{ type: 'strike', resourceGrants: { 'life-force': fields } }]
-            }
+            [ID.FEAST_OF_CORRUPTION]: { effects: [{ type: 'strike', resourceGrants: { 'life-force': fields } }] }
           }
         }),
       /finite|integer|does not expose/
@@ -147,9 +143,7 @@ test('life-force declarations reject malformed tuning, duplicate ids, and wrong 
     () =>
       applySkillPatch(catalog, {
         skills: {
-          [ID.FEAST_OF_CORRUPTION]: {
-            effects: [{ type: 'strike', resourceGrants: { missing: { percent: 1 } } }]
-          }
+          [ID.FEAST_OF_CORRUPTION]: { effects: [{ type: 'strike', resourceGrants: { missing: { percent: 1 } } }] }
         }
       }),
     /no resource grant/

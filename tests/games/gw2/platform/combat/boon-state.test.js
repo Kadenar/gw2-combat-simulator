@@ -65,10 +65,7 @@ test('ordered intensity queries reuse expired history only for later instants', 
 function boonContext(events = []) {
   const history = events.map((event) => ({ source: 'fixture', sourceId: 'boon', actorType: 'player', ...event }));
   const timeline = createGw2TimelineIndex({ events: history });
-  return {
-    timeline,
-    effects: captureEffectEmissions({ submit: (event) => history.push(event) }).effects
-  };
+  return { timeline, effects: captureEffectEmissions({ submit: (event) => history.push(event) }).effects };
 }
 
 function activeFor(context, kind, at, audience, companionId) {

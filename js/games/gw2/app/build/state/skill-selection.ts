@@ -24,11 +24,7 @@ export function isSlotSkillSelectable(
 
   return (
     app.profession.ui.isSlotSkillSelectable?.(
-      {
-        build: app.build,
-        specialization,
-        catalog: app.activeCatalog
-      },
+      { build: app.build, specialization, catalog: app.activeCatalog },
       skill
     ) !== false
   );
@@ -46,11 +42,7 @@ export function availableSlotSkills(
       skill.type !== type ||
       !isSlotSkillSelectable(app, skill, spec) ||
       (skill.specialization && skill.specialization !== spec) ||
-      !app.adapter.isSkillAvailable(skill, {
-        catalog: app.activeCatalog,
-        build: app.build,
-        specialization: spec
-      })
+      !app.adapter.isSkillAvailable(skill, { catalog: app.activeCatalog, build: app.build, specialization: spec })
     ) {
       continue;
     }
@@ -118,13 +110,7 @@ export function normalizeSelectedSkills(app: SlotSelectionState): void {
     return;
   }
 
-  const slotTypes = {
-    Heal: 'Heal',
-    Utility1: 'Utility',
-    Utility2: 'Utility',
-    Utility3: 'Utility',
-    Elite: 'Elite'
-  };
+  const slotTypes = { Heal: 'Heal', Utility1: 'Utility', Utility2: 'Utility', Utility3: 'Utility', Elite: 'Elite' };
   // Repair duplicate picks and keep fallback choices from displacing skills equipped in later slots.
   const selected = new Set<SkillId | null>();
   for (const [slot, type] of Object.entries(slotTypes)) {
@@ -137,11 +123,7 @@ export function normalizeSelectedSkills(app: SlotSelectionState): void {
       current.type === type &&
       isSlotSkillSelectable(app, current, spec) &&
       (!current.specialization || current.specialization === spec) &&
-      app.adapter.isSkillAvailable(current, {
-        catalog: app.activeCatalog,
-        build: app.build,
-        specialization: spec
-      });
+      app.adapter.isSkillAvailable(current, { catalog: app.activeCatalog, build: app.build, specialization: spec });
 
     if (!allowed) {
       app.build.selectedSkillIds[slot] =
@@ -151,11 +133,7 @@ export function normalizeSelectedSkills(app: SlotSelectionState): void {
             !Object.values(app.build.selectedSkillIds).includes(skill.id) &&
             isSlotSkillSelectable(app, skill, spec) &&
             (!skill.specialization || skill.specialization === spec) &&
-            app.adapter.isSkillAvailable(skill, {
-              catalog: app.activeCatalog,
-              build: app.build,
-              specialization: spec
-            })
+            app.adapter.isSkillAvailable(skill, { catalog: app.activeCatalog, build: app.build, specialization: spec })
         )?.id ?? null;
     }
 

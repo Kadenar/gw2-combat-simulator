@@ -96,13 +96,7 @@ test('Poison Volley intrinsic duration edits preserve the duration cap', () => {
     const profession = withPatchPreview(rangerProfession, {
       id: 'shortbow-duration',
       label: 'Shortbow duration',
-      professions: {
-        ranger: {
-          skills: {
-            [ID.POISON_VOLLEY]: { fields: { durationExtension } }
-          }
-        }
-      }
+      professions: { ranger: { skills: { [ID.POISON_VOLLEY]: { fields: { durationExtension } } } } }
     });
     const result = runRanger(
       [ID.CROSSFIRE, ID.POISON_VOLLEY, { type: 'wait', durationMs: 1000 }],

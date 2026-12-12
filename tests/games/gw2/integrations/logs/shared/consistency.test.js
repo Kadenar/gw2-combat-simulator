@@ -113,10 +113,7 @@ test('both importers exclude Proc records even when report metadata does not mar
       {
         name: 'Fixture',
         profession: 'Mesmer',
-        rotation: skills.map(({ id }, index) => ({
-          id,
-          skills: [{ castTime: 1000 + index * 1000, duration: 400 }]
-        }))
+        rotation: skills.map(({ id }, index) => ({ id, skills: [{ castTime: 1000 + index * 1000, duration: 400 }] }))
       }
     ],
     phases: [{ start: 1000, end: 3000, name: 'Full Fight' }],
@@ -380,11 +377,7 @@ test('both importers place tied weapon casts on the correct side of an attunemen
 
           const result = runElementalist(
             imported.rotation,
-            defaultSimulationConfig({
-              specialization: 'Core',
-              primaryWeapon: 'Scepter',
-              startAttunement: 'Fire'
-            }),
+            defaultSimulationConfig({ specialization: 'Core', primaryWeapon: 'Scepter', startAttunement: 'Fire' }),
             { profession: elementalistProfession }
           );
           assert.equal(
@@ -418,10 +411,7 @@ test('dps.report omits the synthetic Dual attunement tied to Unravel', () => {
         }
       ],
       phases: [{ start: 1000, end: 2000, name: 'Full Fight' }],
-      skillMap: {
-        s41166: { name: 'Dual Water Attunement', isSwap: true },
-        s80231: { name: 'Unravel' }
-      }
+      skillMap: { s41166: { name: 'Dual Water Attunement', isSwap: true }, s80231: { name: 'Unravel' } }
     },
     elementalistCatalog
   );
@@ -450,10 +440,7 @@ test('dps.report omits the Unravel Dual attunement recorded a millisecond before
         }
       ],
       phases: [{ start: 999, end: 2000, name: 'Full Fight' }],
-      skillMap: {
-        s41166: { name: 'Dual Water Attunement', isSwap: true },
-        s80231: { name: 'Unravel' }
-      }
+      skillMap: { s41166: { name: 'Dual Water Attunement', isSwap: true }, s80231: { name: 'Unravel' } }
     },
     elementalistCatalog
   );
@@ -495,10 +482,7 @@ test('both importers order tied legend swaps before weapon swaps without reversi
         {
           players: [{ name: 'Fixture', profession: 'Renegade', rotation }],
           phases: [{ start: 1000, end: 2000, name: 'Full Fight' }],
-          skillMap: {
-            s65001: { name: 'Weapon Swap', isSwap: true },
-            s28134: { name: 'Legendary Assassin Stance' }
-          }
+          skillMap: { s65001: { name: 'Weapon Swap', isSwap: true }, s28134: { name: 'Legendary Assassin Stance' } }
         },
         revenantCatalog
       );
@@ -706,10 +690,7 @@ test('the shared player selector applies explicit matching and evidence ties con
   assert.equal(selectRotationPlayer(players).status, 'selection-required');
   assert.deepEqual(
     selectRotationPlayer(players, (player) => player.id === 'b'),
-    {
-      status: 'selected',
-      player: players[1]
-    }
+    { status: 'selected', player: players[1] }
   );
   assert.equal(selectRotationPlayer(players, (player) => player.id === 'missing').status, 'player-not-found');
 });

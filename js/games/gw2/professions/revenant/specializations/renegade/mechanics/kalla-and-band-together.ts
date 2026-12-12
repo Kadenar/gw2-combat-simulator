@@ -18,9 +18,7 @@ import { grantTimedStackApplications } from '#kernel/resources/timed-stacks.js';
 
 /** Counts started, unexpired Fervor applications consistently for grants, modifiers, and siphons. */
 export function activeKallasFervorStacks(
-  state: {
-    readonly kallasFervor?: readonly Readonly<RenegadeState['kallasFervor'][number]>[];
-  },
+  state: { readonly kallasFervor?: readonly Readonly<RenegadeState['kallasFervor'][number]>[] },
   at: number,
   maximumStacks: number
 ): number {

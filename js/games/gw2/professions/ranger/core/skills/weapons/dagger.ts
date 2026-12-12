@@ -43,17 +43,8 @@ export const RANGER_CORE_DAGGER_SKILL_MECHANICS: Readonly<Record<number, SkillDe
     // Committing the opening strike preserves its effects and advances the dagger chain when interrupted.
     interruptCommitMs: 200,
     effects: [
-      {
-        type: 'condition',
-        condition: CONDITION.VULNERABILITY,
-        stacks: 1,
-        duration: 4
-      },
-      {
-        type: 'strike',
-        coefficient: 0.4,
-        hits: 1
-      }
+      { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 1, duration: 4 },
+      { type: 'strike', coefficient: 0.4, hits: 1 }
     ]
   },
   [ID.LEADING_SWIPE]: {
@@ -67,17 +58,8 @@ export const RANGER_CORE_DAGGER_SKILL_MECHANICS: Readonly<Record<number, SkillDe
     // Ordinary repeatable attack; excluded from player-input metrics.
     castTimeMs: 320,
     effects: [
-      {
-        type: 'condition',
-        condition: CONDITION.BLEEDING,
-        stacks: 1,
-        duration: 4
-      },
-      {
-        type: 'strike',
-        coefficient: 0.42,
-        hits: 1
-      }
+      { type: 'condition', condition: CONDITION.BLEEDING, stacks: 1, duration: 4 },
+      { type: 'strike', coefficient: 0.42, hits: 1 }
     ]
   },
   [ID.SERPENT_STAB]: {
@@ -92,17 +74,8 @@ export const RANGER_CORE_DAGGER_SKILL_MECHANICS: Readonly<Record<number, SkillDe
     castTimeMs: 280,
     interruptCommitMs: 200,
     effects: impactEffects({ atMs: 200, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'condition',
-        condition: CONDITION.POISONED,
-        stacks: 1,
-        duration: 4
-      },
-      {
-        type: 'strike',
-        coefficient: 0.44,
-        hits: 1
-      }
+      { type: 'condition', condition: CONDITION.POISONED, stacks: 1, duration: 4 },
+      { type: 'strike', coefficient: 0.44, hits: 1 }
     ])
   },
   [ID.DEADLY_DELIVERY]: {
@@ -120,29 +93,10 @@ export const RANGER_CORE_DAGGER_SKILL_MECHANICS: Readonly<Record<number, SkillDe
     retainsCastLockoutAfterInterrupt: true,
     interruptLockoutReleaseMs: 400,
     effects: impactEffects({ atMs: 280, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'condition',
-        condition: CONDITION.VULNERABILITY,
-        stacks: 1,
-        duration: 4
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.BLEEDING,
-        stacks: 1,
-        duration: 4
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.POISONED,
-        stacks: 1,
-        duration: 4
-      },
-      {
-        type: 'strike',
-        coefficient: 0.88,
-        hits: 1
-      }
+      { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 1, duration: 4 },
+      { type: 'condition', condition: CONDITION.BLEEDING, stacks: 1, duration: 4 },
+      { type: 'condition', condition: CONDITION.POISONED, stacks: 1, duration: 4 },
+      { type: 'strike', coefficient: 0.88, hits: 1 }
     ])
   },
   [ID.DOUBLE_ARC]: {
@@ -157,18 +111,8 @@ export const RANGER_CORE_DAGGER_SKILL_MECHANICS: Readonly<Record<number, SkillDe
     cooldown: 6,
     castTimeMs: 600,
     effects: [
-      {
-        type: 'condition',
-        condition: CONDITION.BLEEDING,
-        stacks: 6,
-        duration: 6
-      },
-      {
-        type: 'strike',
-        coefficient: 1.6,
-        hits: 2,
-        atMs: 0
-      }
+      { type: 'condition', condition: CONDITION.BLEEDING, stacks: 6, duration: 6 },
+      { type: 'strike', coefficient: 1.6, hits: 2, atMs: 0 }
     ],
     // Arm subsequent qualifying hits only on semantic commitment.
     sideEffects: [
@@ -197,31 +141,11 @@ export const RANGER_CORE_DAGGER_SKILL_MECHANICS: Readonly<Record<number, SkillDe
         type: 'strike',
         coefficient: 2,
         hits: 1,
-        comboFinishers: [
-          {
-            ownerId: 'ranger',
-            finisherType: COMBO_FINISHER.LEAP
-          }
-        ]
+        comboFinishers: [{ ownerId: 'ranger', finisherType: COMBO_FINISHER.LEAP }]
       },
-      {
-        type: 'boon',
-        boon: BOON.QUICKNESS,
-        duration: 3,
-        stacks: 1
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.SLOW,
-        stacks: 1,
-        duration: 2
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.POISONED,
-        stacks: 4,
-        duration: 8
-      }
+      { type: 'boon', boon: BOON.QUICKNESS, duration: 3, stacks: 1 },
+      { type: 'condition', condition: CONDITION.SLOW, stacks: 1, duration: 2 },
+      { type: 'condition', condition: CONDITION.POISONED, stacks: 4, duration: 8 }
     ]
   },
   [ID.STALKERS_STRIKE]: {
@@ -279,12 +203,7 @@ export const RANGER_CORE_DAGGER_SKILL_MECHANICS: Readonly<Record<number, SkillDe
         coefficient: 0.6,
         hits: 1
       },
-      {
-        type: 'condition',
-        condition: CONDITION.POISONED,
-        stacks: 3,
-        duration: 8
-      }
+      { type: 'condition', condition: CONDITION.POISONED, stacks: 3, duration: 8 }
     ])
   },
   [ID.CRIPPLING_TALON]: {
@@ -306,25 +225,10 @@ export const RANGER_CORE_DAGGER_SKILL_MECHANICS: Readonly<Record<number, SkillDe
         projectile: true,
         coefficient: 0.9,
         hits: 1,
-        comboFinishers: [
-          {
-            ownerId: 'ranger',
-            finisherType: COMBO_FINISHER.PROJECTILE
-          }
-        ]
+        comboFinishers: [{ ownerId: 'ranger', finisherType: COMBO_FINISHER.PROJECTILE }]
       },
-      {
-        type: 'condition',
-        condition: CONDITION.BLEEDING,
-        stacks: 3,
-        duration: 6
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.CRIPPLED,
-        stacks: 1,
-        duration: 4
-      }
+      { type: 'condition', condition: CONDITION.BLEEDING, stacks: 3, duration: 6 },
+      { type: 'condition', condition: CONDITION.CRIPPLED, stacks: 1, duration: 4 }
     ])
   }
 };

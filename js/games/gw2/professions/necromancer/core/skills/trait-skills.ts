@@ -24,20 +24,8 @@ export const NECROMANCER_CORE_TRAIT_SKILLS: readonly Skill[] = [
         coefficient: 1.8,
         hits: 1
       },
-      {
-        name: CONDITION.POISONED,
-        type: 'condition',
-        condition: CONDITION.POISONED,
-        stacks: 2,
-        duration: 4
-      },
-      {
-        name: CONDITION.CHILLED,
-        type: 'condition',
-        condition: CONDITION.CHILLED,
-        stacks: 1,
-        duration: 2
-      }
+      { name: CONDITION.POISONED, type: 'condition', condition: CONDITION.POISONED, stacks: 2, duration: 4 },
+      { name: CONDITION.CHILLED, type: 'condition', condition: CONDITION.CHILLED, stacks: 1, duration: 2 }
     ]
   },
   {
@@ -59,23 +47,14 @@ export const NECROMANCER_CORE_TRAIT_SKILLS: readonly Skill[] = [
         coefficient: 0.33,
         hits: 1
       },
-      {
-        name: CONDITION.BLEEDING,
-        type: 'condition',
-        condition: CONDITION.BLEEDING,
-        stacks: 2,
-        duration: 8
-      },
+      { name: CONDITION.BLEEDING, type: 'condition', condition: CONDITION.BLEEDING, stacks: 2, duration: 8 },
       {
         name: BOON.REGENERATION,
         type: 'boon',
         boon: BOON.REGENERATION,
         stacks: 1,
         duration: 5,
-        audience: {
-          recipients: RECIPIENT.PARTY,
-          maximumRecipients: 5
-        }
+        audience: { recipients: RECIPIENT.PARTY, maximumRecipients: 5 }
       }
     ]
   },

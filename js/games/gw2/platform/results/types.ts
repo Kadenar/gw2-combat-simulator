@@ -167,10 +167,7 @@ export interface Gw2ResolverResult {
   /** Overridable procs the build could trigger, with this run's triggers and procs beside their chance. */
   readonly procRates: readonly import('#gw2/platform/results/proc-rate-observations.js').Gw2ProcRateObservation[];
   readonly warnings: Gw2SimulationDiagnostic[];
-  readonly randomness: {
-    mode: SimulationRandom['mode'];
-    seed: number;
-  };
+  readonly randomness: { mode: SimulationRandom['mode']; seed: number };
 }
 
 /** A detached timeline row for an executed announcement; rows never feed back into gameplay. */

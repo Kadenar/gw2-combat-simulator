@@ -83,15 +83,7 @@ function decodeXmlAttribute(value: string): string {
       }
     }
 
-    return (
-      {
-        '&quot;': '"',
-        '&apos;': "'",
-        '&amp;': '&',
-        '&lt;': '<',
-        '&gt;': '>'
-      }[entity.toLowerCase()] || entity
-    );
+    return { '&quot;': '"', '&apos;': "'", '&amp;': '&', '&lt;': '<', '&gt;': '>' }[entity.toLowerCase()] || entity;
   });
 }
 
@@ -230,10 +222,5 @@ export function parseGw2HotkeyBindingsXml(xml: string): InputBindingImportResult
     skipped.delete(action);
   }
 
-  return {
-    bindings,
-    bindingOptions,
-    importedActions: [...imported],
-    skippedActions: [...skipped]
-  };
+  return { bindings, bindingOptions, importedActions: [...imported], skippedActions: [...skipped] };
 }

@@ -84,9 +84,7 @@ test('Mesmer heal, Slow, and disable triggers respect selection and isolation', 
           specialization,
           undefined,
           { traitTriggers, selectedTraitIds: selected ? [trait] : [] },
-          {
-            timeline: [packet(cause(1, trigger))]
-          }
+          { timeline: [packet(cause(1, trigger))] }
         );
         assert.equal(proc(result, name), selected && traitTriggers);
       }
@@ -116,10 +114,7 @@ test('Bloodsong isolates counter admission while preserving selected Bleeding da
         mesmerProfession,
         'Virtuoso',
         undefined,
-        {
-          traitTriggers,
-          selectedTraitIds: selected ? [MT.BLOODSONG] : []
-        },
+        { traitTriggers, selectedTraitIds: selected ? [MT.BLOODSONG] : [] },
         { timeline: [packet(cause(1, { type: 'condition', condition: 'Bleeding', stacks: 6, duration: 1 }))] }
       );
       const active = selected && traitTriggers;
@@ -234,11 +229,7 @@ test('Natural Mender isolates startup and retains admitted astral renewal', () =
         rangerProfession,
         'Druid',
         [wait(3500)],
-        {
-          traitTriggers,
-          initialAstralForce: 0,
-          selectedTraitIds: [RT.NATURAL_MENDER]
-        },
+        { traitTriggers, initialAstralForce: 0, selectedTraitIds: [RT.NATURAL_MENDER] },
         {
           initialize(runtime) {
             if (admitted) {
@@ -363,12 +354,7 @@ test('Paragon combat entry and burst acceptance isolate motivation rewards', () 
       warriorProfession,
       'Paragon',
       [combat, W.EVISCERATE],
-      {
-        traitTriggers,
-        selectedTraitIds: [WT.RALLY_THE_VALIANT],
-        primaryWeapon: 'Axe',
-        initialResource: 30
-      },
+      { traitTriggers, selectedTraitIds: [WT.RALLY_THE_VALIANT], primaryWeapon: 'Axe', initialResource: 30 },
       {
         initialize(runtime) {
           state(runtime).activeRefrainId = W.CHANT_OF_ACTION;
@@ -387,9 +373,7 @@ test('Larcenous Torment isolates player-only resource and siphon rewards', () =>
         'Specter',
         undefined,
         { traitTriggers, selectedTraitIds: [TT.LARCENOUS_TORMENT], initialShadowForce: 0 },
-        {
-          timeline: [packet(cause(1, { type: 'condition', condition: 'Torment', stacks: 2, duration: 1, actorType }))]
-        }
+        { timeline: [packet(cause(1, { type: 'condition', condition: 'Torment', stacks: 2, duration: 1, actorType }))] }
       );
       const active = traitTriggers && actorType === 'player';
       assert.equal(runtime.resourceController.value('shadowForce'), active ? 1 : 0);

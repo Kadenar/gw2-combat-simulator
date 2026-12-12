@@ -15,13 +15,7 @@ export const GUARDIAN_WEAPONS_STAFF_SKILL_MECHANICS: Readonly<Record<number, Ski
     autoattack: true,
     // Ordinary repeatable attack; excluded from player-input metrics.
     castTimeMs: 360,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 0.65,
-        hits: 1
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 0.65, hits: 1 }]
   },
   [ID.SEEKING_JUDGMENT]: {
     name: 'Seeking Judgment',
@@ -33,13 +27,7 @@ export const GUARDIAN_WEAPONS_STAFF_SKILL_MECHANICS: Readonly<Record<number, Ski
     autoattack: true,
     // Ordinary repeatable attack; excluded from player-input metrics.
     castTimeMs: 360,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 0.9,
-        hits: 1
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 0.9, hits: 1 }]
   },
   [ID.SEARING_LIGHT]: {
     name: 'Searing Light',
@@ -51,13 +39,7 @@ export const GUARDIAN_WEAPONS_STAFF_SKILL_MECHANICS: Readonly<Record<number, Ski
     autoattack: true,
     // Ordinary repeatable attack; excluded from player-input metrics.
     castTimeMs: 360,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 0.75,
-        hits: 1
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 0.75, hits: 1 }]
   },
   [ID.HOLY_STRIKE]: {
     name: 'Holy Strike',
@@ -67,13 +49,7 @@ export const GUARDIAN_WEAPONS_STAFF_SKILL_MECHANICS: Readonly<Record<number, Ski
     slot: 'Weapon_2',
     cooldown: 8,
     castTimeMs: 520,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 1.8,
-        hits: 1
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 1.8, hits: 1 }]
   },
   [ID.SYMBOL_OF_SWIFTNESS]: {
     name: 'Symbol of Swiftness',

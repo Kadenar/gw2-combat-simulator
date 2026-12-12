@@ -21,9 +21,7 @@ for (const [specialization, trait, resource, maximum] of [
       { specialization, selectedTraitIds: [] },
       {
         catalog: (catalog) =>
-          applyBalanceProfilePatch(catalog, {
-            balanceProfiles: { [trait]: { fields: { maximumStacks: maximum } } }
-          })
+          applyBalanceProfilePatch(catalog, { balanceProfiles: { [trait]: { fields: { maximumStacks: maximum } } } })
       }
     );
     assert.deepEqual(result.warnings, []);
@@ -57,10 +55,7 @@ for (const removal of ['grant', 'payload']) {
   test(`Spider Venom ${removal} removal preserves independent recipient settlement`, () => {
     const result = runThief(
       [ID.SPIDER_VENOM, ID.HEARTSEEKER],
-      {
-        selectedSkillIds: [ID.SPIDER_VENOM],
-        allies: { count: 1, strikesPerSecond: 0.001 }
-      },
+      { selectedSkillIds: [ID.SPIDER_VENOM], allies: { count: 1, strikesPerSecond: 0.001 } },
       {
         catalog: (catalog) =>
           applySkillPatch(catalog, {
@@ -92,12 +87,7 @@ for (const removal of ['grant', 'payload']) {
 test('Malicious Ashen Torment survives final-strike removal and the landed channel spends malice', () => {
   const result = runThief(
     [ID.MALICIOUS_ASHEN_ASSAULT],
-    {
-      specialization: 'Deadeye',
-      primaryWeapon: 'Spear',
-      secondaryWeapon: '',
-      initialInitiative: 0
-    },
+    { specialization: 'Deadeye', primaryWeapon: 'Spear', secondaryWeapon: '', initialInitiative: 0 },
     {
       initialize(runtime) {
         runtime.profession.core.stealthUntil = 10;
@@ -129,9 +119,7 @@ test('Malicious Ashen Torment survives final-strike removal and the landed chann
 test('Guild actor strike removal preserves conditions and summon expiry', () => {
   const result = runThief(
     [ID.THIEVES_GUILD, { type: 'combat-start' }, { type: 'wait', durationMs: 1500 }],
-    {
-      selectedSkillIds: [ID.THIEVES_GUILD]
-    },
+    { selectedSkillIds: [ID.THIEVES_GUILD] },
     {
       catalog(catalog) {
         const skill = catalog.skillsById.get(ID.THIEVES_GUILD);

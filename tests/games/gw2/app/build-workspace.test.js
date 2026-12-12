@@ -103,10 +103,7 @@ test('saved legacy rotations load canonically from every persistence boundary', 
     assert.deepEqual(workspace.tabs[0].templateBuild.rotation, expected, profession);
     values.set(
       myBuildsStorageKey(adapter),
-      JSON.stringify({
-        version: 1,
-        builds: [{ id: 'saved', name: 'Saved', build: saved }]
-      })
+      JSON.stringify({ version: 1, builds: [{ id: 'saved', name: 'Saved', build: saved }] })
     );
     assert.deepEqual(loadMyBuilds(adapter)[0].build.rotation, expected, profession);
     const file = new File([JSON.stringify({ rotation })], 'saved-rotation.json', { type: 'application/json' });
@@ -192,10 +189,7 @@ function appFixture() {
       saveBuildWorkspace(this);
     }
   });
-  app.adapter = {
-    ...adapter,
-    captureAnalysis: (input) => captureAnalysisRequestSnapshot(input, adapter)
-  };
+  app.adapter = { ...adapter, captureAnalysis: (input) => captureAnalysisRequestSnapshot(input, adapter) };
   Object.defineProperty(app, 'activeCatalog', { get: () => app.patch.catalog });
   app.analysis = createAnalysisResultLifecycle(app, () => {});
   app.activateBuildTab = (tabId, workspace) => activateBuildTab(app, { tabId, workspace });

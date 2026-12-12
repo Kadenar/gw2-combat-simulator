@@ -56,10 +56,7 @@ export function vindicatorDodgeAutoRotationEntries(context: RevenantUiContext): 
   if (!autoattack) return [];
 
   return [
-    {
-      type: 'cast',
-      skillId: SHARED_SKILL_IDS.DODGE
-    },
+    { type: 'cast', skillId: SHARED_SKILL_IDS.DODGE },
     {
       type: 'cast',
       skillId: autoattack.id,

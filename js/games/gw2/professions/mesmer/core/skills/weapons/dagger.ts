@@ -25,18 +25,9 @@ export const MESMER_WEAPONS_DAGGER_SKILL_MECHANICS: Readonly<Record<number, Skil
       // A third landed projectile commits Cutter Burst even when Flying Cutter's remaining animation is interrupted.
       persistsAfterInterrupt: true,
       ticks: [
-        {
-          atMs: 200,
-          coefficient: 0.2
-        },
-        {
-          atMs: 240,
-          coefficient: 0.2
-        },
-        {
-          atMs: 400,
-          coefficient: 0.2
-        }
+        { atMs: 200, coefficient: 0.2 },
+        { atMs: 240, coefficient: 0.2 },
+        { atMs: 400, coefficient: 0.2 }
       ]
     },
     castTimeMs: 440,

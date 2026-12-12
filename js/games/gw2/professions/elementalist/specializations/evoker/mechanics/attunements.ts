@@ -110,13 +110,7 @@ export function reenterEvokerAttunement(
   element: ElementalistAttunement
 ): void {
   const at = cast.effectiveEnd;
-  queueElementalistTransition(context, {
-    kind: 'reentry',
-    at,
-    source: skill.name,
-    sourceId: skill.id,
-    to: element
-  });
+  queueElementalistTransition(context, { kind: 'reentry', at, source: skill.name, sourceId: skill.id, to: element });
   // Familiar entries share the profile claim only after compiled selection and isolation gates.
   const claimTrait = (_attunement: ElementalistAttunement, profileId: Skill['id']): boolean =>
     consumeEvokerAttunementTraitCooldown(context, at, profileId);

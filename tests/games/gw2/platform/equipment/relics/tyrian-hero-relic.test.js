@@ -126,14 +126,7 @@ test('Tyrian Hero requires a player cast with a known eligible skill identity', 
     const captured = captureEffectEmissions();
     relic.completed(
       { helpers: profession.catalog, effects: captured.effects },
-      {
-        type: 'action',
-        at: 0,
-        actorType: 'player',
-        skillId: 941000,
-        skillName: 'Shout',
-        ...overrides
-      }
+      { type: 'action', at: 0, actorType: 'player', skillId: 941000, skillName: 'Shout', ...overrides }
     );
     assert.deepEqual(captured.events, []);
     assert.deepEqual(captured.announcements, []);

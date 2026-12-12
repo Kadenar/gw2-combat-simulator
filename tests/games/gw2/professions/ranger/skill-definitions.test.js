@@ -37,9 +37,7 @@ test('Ranger activation declarations are the sole owners of their grants and tra
     const result = runRanger(
       [...prefix, skillId],
       { specialization, initialUntamedState: 'Pet' },
-      {
-        extend: (native) => ({ catalog: withSkill(native.catalog, skillId, { sideEffects: [], effects: [] }) })
-      }
+      { extend: (native) => ({ catalog: withSkill(native.catalog, skillId, { sideEffects: [], effects: [] }) }) }
     );
     assert.deepEqual(result.warnings, [], String(skillId));
     assert.equal(read(observedRuntime(result)), initial, String(skillId));
@@ -194,10 +192,7 @@ test('Galeshot pays attempted arrows and schedules Wind Force before the cast co
 test('merged Maul consumes the old charge and leaves one fresh charge after stance observers', () => {
   const result = runRanger(
     [ID.ONE_WOLF_PACK, ID.MAUL_SOULBEAST, wait(300)],
-    {
-      specialization: 'Soulbeast',
-      primaryWeapon: 'Greatsword'
-    },
+    { specialization: 'Soulbeast', primaryWeapon: 'Greatsword' },
     {
       initialize(runtime) {
         runtime.effects.emit({
@@ -268,10 +263,7 @@ test('Signet of the Wild evaluates readiness and preserves pet launch snapshots'
     for (const ready of [false, true]) {
       const context = {
         catalog: rangerCatalog,
-        config: {
-          selectedSkillIds: selected ? [12491] : [],
-          selectedTraitIds: []
-        },
+        config: { selectedSkillIds: selected ? [12491] : [], selectedTraitIds: [] },
         time: 0,
         timeline: { skillOnCooldownAt: () => !ready }
       };

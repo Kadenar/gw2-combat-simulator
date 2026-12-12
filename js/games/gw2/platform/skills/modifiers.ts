@@ -65,10 +65,7 @@ export function normalizeSkillModifiers(value: unknown, label: string): readonly
   normalizeModifierRules(value);
   return Object.freeze(
     value.map((rule) =>
-      Object.freeze({
-        ...rule,
-        ...(rule.parameters ? { parameters: Object.freeze({ ...rule.parameters }) } : {})
-      })
+      Object.freeze({ ...rule, ...(rule.parameters ? { parameters: Object.freeze({ ...rule.parameters }) } : {}) })
     )
   );
 }

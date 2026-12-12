@@ -138,9 +138,7 @@ const conduitLifecycle: RuntimeHooks<RevenantRuntimeState, RevenantSkill> = {
       if (context.kind === 'effect') gainAffinity(runtime, (context.skill.energyCost || 0) >= 25 ? 2 : 1);
     }
   },
-  tasks: {
-    [MESMER_RELEASE]: mesmerRelease
-  }
+  tasks: { [MESMER_RELEASE]: mesmerRelease }
 };
 
 /** Start upkeep contributions after Conduit's immediate completion rewards and form transitions. */

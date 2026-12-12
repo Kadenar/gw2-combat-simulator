@@ -137,10 +137,7 @@ test('Fulgor reapplication at expiry and after a gap preserves earned tails with
 test('Fulgor debuff damage ignores critical and control empowerments', () => {
   const result = run([cast(), wait(4000)], {
     initialize(runtime) {
-      Object.assign(runtime.profession.core, {
-        spearNextGuaranteedCritical: true,
-        spearNextControlHit: true
-      });
+      Object.assign(runtime.profession.core, { spearNextGuaranteedCritical: true, spearNextControlHit: true });
     }
   });
   assert.deepEqual(result.warnings, []);

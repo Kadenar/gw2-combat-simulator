@@ -291,10 +291,7 @@ test('Core and Luminary Justice use the selected hit threshold and preserve prog
         const skillId = specialization === 'Core' ? GUARDIAN_SKILL_IDS.JUSTICE : GUARDIAN_SKILL_IDS.RADIANT_JUSTICE;
         const result = runGuardian(
           [{ type: 'wait', durationMs: 2000 }],
-          {
-            specialization,
-            selectedTraitIds: permeating ? [GUARDIAN_TRAIT_IDS.PERMEATING_WRATH] : []
-          },
+          { specialization, selectedTraitIds: permeating ? [GUARDIAN_TRAIT_IDS.PERMEATING_WRATH] : [] },
           {
             initialize(runtime) {
               runtime.profession.core.justiceHitCount = threshold - 2;
@@ -588,10 +585,7 @@ test('Guardian palettes keep inactive tome and forge skills visible', () => {
   };
   const activeFirebrand = {
     ...inactiveFirebrand,
-    professionState: {
-      ...inactiveFirebrand.professionState,
-      [STATE.ACTIVE_TOME]: 'justice'
-    }
+    professionState: { ...inactiveFirebrand.professionState, [STATE.ACTIVE_TOME]: 'justice' }
   };
   const inactiveFirebrandGroups = guardianProfession.ui.paletteGroups(inactiveFirebrand);
   const activeFirebrandGroups = guardianProfession.ui.paletteGroups(activeFirebrand);

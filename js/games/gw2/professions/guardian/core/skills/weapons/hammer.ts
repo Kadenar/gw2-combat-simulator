@@ -14,13 +14,7 @@ export const GUARDIAN_WEAPONS_HAMMER_SKILL_MECHANICS: Readonly<Record<number, Sk
     autoattack: true,
     // Ordinary repeatable attack; excluded from player-input metrics.
     castTimeMs: 480,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 0.8,
-        hits: 1
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 0.8, hits: 1 }]
   },
   [ID.HAMMER_BASH]: {
     name: 'Hammer Bash',
@@ -32,13 +26,7 @@ export const GUARDIAN_WEAPONS_HAMMER_SKILL_MECHANICS: Readonly<Record<number, Sk
     autoattack: true,
     // Ordinary repeatable attack; excluded from player-input metrics.
     castTimeMs: 480,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 0.8,
-        hits: 1
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 0.8, hits: 1 }]
   },
   [ID.SYMBOL_OF_PROTECTION]: {
     name: 'Symbol of Protection',
@@ -53,14 +41,7 @@ export const GUARDIAN_WEAPONS_HAMMER_SKILL_MECHANICS: Readonly<Record<number, Sk
     // Author symbol identity independently of the skill's display text.
     tags: ['symbol'],
     castTimeMs: 520,
-    comboFields: [
-      {
-        ownerId: 'guardian',
-        fieldType: COMBO_FIELD.LIGHT,
-        duration: 2,
-        startAnchor: 'castEnd'
-      }
-    ],
+    comboFields: [{ ownerId: 'guardian', fieldType: COMBO_FIELD.LIGHT, duration: 2, startAnchor: 'castEnd' }],
     effects: [
       {
         type: 'strike',
@@ -96,12 +77,7 @@ export const GUARDIAN_WEAPONS_HAMMER_SKILL_MECHANICS: Readonly<Record<number, Sk
         type: 'strike',
         coefficient: 2.4,
         hits: 1,
-        comboFinishers: [
-          {
-            ownerId: 'guardian',
-            finisherType: COMBO_FINISHER.BLAST
-          }
-        ]
+        comboFinishers: [{ ownerId: 'guardian', finisherType: COMBO_FINISHER.BLAST }]
       }
     ]
   },
@@ -118,19 +94,9 @@ export const GUARDIAN_WEAPONS_HAMMER_SKILL_MECHANICS: Readonly<Record<number, Sk
         type: 'strike',
         coefficient: 2.5,
         hits: 1,
-        comboFinishers: [
-          {
-            ownerId: 'guardian',
-            finisherType: COMBO_FINISHER.BLAST
-          }
-        ]
+        comboFinishers: [{ ownerId: 'guardian', finisherType: COMBO_FINISHER.BLAST }]
       },
-      {
-        type: 'condition',
-        condition: CONDITION.CHILLED,
-        stacks: 1,
-        duration: 2.5
-      }
+      { type: 'condition', condition: CONDITION.CHILLED, stacks: 1, duration: 2.5 }
     ]
   },
   [ID.ZEALOTS_EMBRACE]: {
@@ -142,17 +108,8 @@ export const GUARDIAN_WEAPONS_HAMMER_SKILL_MECHANICS: Readonly<Record<number, Sk
     cooldown: 12,
     castTimeMs: 520,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 2.25,
-        hits: 1
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.IMMOBILIZED,
-        stacks: 1,
-        duration: 2
-      }
+      { type: 'strike', coefficient: 2.25, hits: 1 },
+      { type: 'condition', condition: CONDITION.IMMOBILIZED, stacks: 1, duration: 2 }
     ]
   },
   [ID.BANISH]: {
@@ -178,10 +135,7 @@ export const GUARDIAN_WEAPONS_HAMMER_SKILL_MECHANICS: Readonly<Record<number, Sk
         coefficient: 3,
         hits: 1
       },
-      {
-        type: 'control',
-        controlKind: CONTROL.LAUNCH
-      }
+      { type: 'control', controlKind: CONTROL.LAUNCH }
     ]
   },
   [ID.RING_OF_WARDING]: {
@@ -194,14 +148,7 @@ export const GUARDIAN_WEAPONS_HAMMER_SKILL_MECHANICS: Readonly<Record<number, Sk
     cooldown: 30,
     castTimeMs: 520,
     // Ring is represented only by the five-second Light field relevant to combo resolution.
-    comboFields: [
-      {
-        ownerId: 'guardian',
-        fieldType: COMBO_FIELD.LIGHT,
-        duration: 5,
-        startAnchor: 'castEnd'
-      }
-    ],
+    comboFields: [{ ownerId: 'guardian', fieldType: COMBO_FIELD.LIGHT, duration: 5, startAnchor: 'castEnd' }],
     effects: []
   }
 };

@@ -127,6 +127,7 @@ const tempestLightningJoltActions = {
 } satisfies NonNullable<RuntimeHooks<ElementalistRuntimeState, ElementalistSkill>['sideEffectHandlers']>;
 
 /** Registers Lightning Jolt delivery with the Tempest hook assembly. */
-export const tempestLightningJoltLifecycle = {
-  sideEffectHandlers: tempestLightningJoltActions
-} satisfies RuntimeHooks<ElementalistRuntimeState, ElementalistSkill>;
+export const tempestLightningJoltLifecycle = { sideEffectHandlers: tempestLightningJoltActions } satisfies RuntimeHooks<
+  ElementalistRuntimeState,
+  ElementalistSkill
+>;

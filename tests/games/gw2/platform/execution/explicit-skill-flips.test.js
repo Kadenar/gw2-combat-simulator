@@ -118,12 +118,7 @@ test('invalid flip declarations fail assembly instead of silently selecting a wi
   ])
     assert.throws(() => createCanonicalCatalog({ skills, skillFlips }), pattern);
   assert.throws(
-    () =>
-      createCanonicalCatalog({
-        skills,
-        autoattackChains: [[1, 2]],
-        skillFlips: [{ parentId: 1, followUpId: 2 }]
-      }),
+    () => createCanonicalCatalog({ skills, autoattackChains: [[1, 2]], skillFlips: [{ parentId: 1, followUpId: 2 }] }),
     /Autoattack chain members/
   );
 });

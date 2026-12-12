@@ -13,10 +13,7 @@ import type { WorkOwner } from '#kernel/execution/scheduling.js';
 
 /** Player events are the default; explicit summon metadata keeps ownership independent of display labels. */
 function ownership(actorType: SimulationActorType | undefined, summonKind: string | undefined) {
-  return {
-    actorType: actorType ?? (summonKind ? ACTOR.SUMMON : ACTOR.PLAYER),
-    ...(summonKind ? { summonKind } : {})
-  };
+  return { actorType: actorType ?? (summonKind ? ACTOR.SUMMON : ACTOR.PLAYER), ...(summonKind ? { summonKind } : {}) };
 }
 
 /** Removes authoring controls after they have been converted to standard helper arguments. */

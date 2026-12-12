@@ -77,10 +77,7 @@ test('Phase Retreat imports owned missile creations across Mesmer specialization
   }
 
   assert.deepEqual(
-    eiMesmerPhaseRetreat({
-      ...context,
-      profile: ROTATION_PROFILES.find((p) => p.professionId === 'thief')
-    }),
+    eiMesmerPhaseRetreat({ ...context, profile: ROTATION_PROFILES.find((p) => p.professionId === 'thief') }),
     []
   );
   const imported = reconstructEvtcRotation(fixture, mesmerCatalog);

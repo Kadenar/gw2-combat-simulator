@@ -86,9 +86,7 @@ test('mech inheritance tracks its own Might through grants, expiry and weapon ch
     engineerProfession,
     'Mechanist',
     ['No Scope', 'Energy Amplifier', 'Chemical Rounds', 'Mech Frame: Conductive Alloys'],
-    {
-      boons: { might: 24, fury: true, regeneration: true }
-    }
+    { boons: { might: 24, fury: true, regeneration: true } }
   );
   context.event = { type: 'damage', actorType: 'summon', metadata: { engineerMech: true } };
   const grants = [];

@@ -22,14 +22,7 @@ export const RANGER_CORE_FELINE_PET_SKILL_MECHANICS: Readonly<Record<number, Ski
     castTimeMs: RANGER_PET_SKILL_TIMINGS[ID.FELINE_PHASE_POUNCE]!.castTimeMs,
     quicknessCastTimeMs: RANGER_PET_SKILL_TIMINGS[ID.FELINE_PHASE_POUNCE]!.quicknessCastTimeMs,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1,
-        hits: 2,
-        atMs: 0,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      },
+      { type: 'strike', coefficient: 1, hits: 2, atMs: 0, source: 'ranger-pet', actorType: ACTOR.SUMMON },
       {
         type: 'condition',
         condition: CONDITION.BLEEDING,
@@ -69,14 +62,7 @@ export const RANGER_CORE_FELINE_PET_SKILL_MECHANICS: Readonly<Record<number, Ski
     cooldown: 20,
     quicknessCastTimeMs: 1000,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1,
-        hits: 2,
-        atMs: 0,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      },
+      { type: 'strike', coefficient: 1, hits: 2, atMs: 0, source: 'ranger-pet', actorType: ACTOR.SUMMON },
       {
         type: 'condition',
         condition: CONDITION.BLEEDING,
@@ -96,14 +82,7 @@ export const RANGER_CORE_FELINE_PET_SKILL_MECHANICS: Readonly<Record<number, Ski
     cooldown: 20,
     quicknessCastTimeMs: 1000,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1,
-        hits: 2,
-        atMs: 0,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      },
+      { type: 'strike', coefficient: 1, hits: 2, atMs: 0, source: 'ranger-pet', actorType: ACTOR.SUMMON },
       {
         type: 'condition',
         condition: CONDITION.CHILLED,
@@ -145,13 +124,7 @@ export const RANGER_CORE_FELINE_PET_SKILL_MECHANICS: Readonly<Record<number, Ski
         source: 'ranger-pet',
         actorType: ACTOR.SUMMON
       },
-      {
-        type: 'strike',
-        coefficient: 2,
-        hits: 1,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      }
+      { type: 'strike', coefficient: 2, hits: 1, source: 'ranger-pet', actorType: ACTOR.SUMMON }
     ])
   }),
   [ID.FELINE_SLASH]: definePetSkill({
@@ -185,12 +158,7 @@ export const RANGER_CORE_FELINE_PET_SKILL_MECHANICS: Readonly<Record<number, Ski
     castTimeMs: RANGER_PET_SKILL_TIMINGS[ID.FELINE_BITE]!.castTimeMs,
     quicknessCastTimeMs: RANGER_PET_SKILL_TIMINGS[ID.FELINE_BITE]!.quicknessCastTimeMs,
     effects: impactEffects({ atMs: 400, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        coefficient: 0.7,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      },
+      { type: 'strike', coefficient: 0.7, source: 'ranger-pet', actorType: ACTOR.SUMMON },
       {
         type: 'condition',
         condition: CONDITION.VULNERABILITY,
@@ -214,10 +182,7 @@ export const RANGER_CORE_FELINE_PET_SKILL_MECHANICS: Readonly<Record<number, Ski
     effects: impactEffects({ timingAnchor: 'castStart', timingScale: 'fixed' }, [
       {
         type: 'strike',
-        ticks: [360, 560].map((atMs) => ({
-          atMs,
-          coefficient: 0.4
-        })),
+        ticks: [360, 560].map((atMs) => ({ atMs, coefficient: 0.4 })),
         source: 'ranger-pet',
         actorType: ACTOR.SUMMON
       },
@@ -238,14 +203,7 @@ export const RANGER_CORE_FELINE_PET_SKILL_MECHANICS: Readonly<Record<number, Ski
     cooldown: 20,
     quicknessCastTimeMs: 500,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1,
-        hits: 2,
-        atMs: 0,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      },
+      { type: 'strike', coefficient: 1, hits: 2, atMs: 0, source: 'ranger-pet', actorType: ACTOR.SUMMON },
       {
         type: 'boon',
         audience: { recipients: RECIPIENT.PARTY, maximumRecipients: 5 },

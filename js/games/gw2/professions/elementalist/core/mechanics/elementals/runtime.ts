@@ -44,12 +44,8 @@ import type {
 function stepElemental(
   context: ElementalistRuntime,
   at: number,
-  state: {
-    summonGeneration: number;
-  }
-): {
-  at: number;
-} | null {
+  state: { summonGeneration: number }
+): { at: number } | null {
   const elemental = professionCoreState(context.profession).summonedElemental;
 
   if (
@@ -98,13 +94,7 @@ function scheduleElementalDecision(context: ElementalistRuntime, at: number): vo
 // Lifetime teardown: end of lifetime. Interrupts the in-flight action, clears all
 // elemental state, removes the command flip, and puts the glyph on its post-expiry
 // recharge so it can be re-summoned. Ignored if a newer summon already superseded it.
-function expireElemental(
-  context: ElementalistRuntime,
-  at: number,
-  captured: {
-    summonGeneration: number;
-  }
-): void {
+function expireElemental(context: ElementalistRuntime, at: number, captured: { summonGeneration: number }): void {
   const state = professionCoreState(context.profession);
   const elemental = state.summonedElemental;
 
@@ -268,9 +258,7 @@ const elementalistElementalTasks = {
     if (next) scheduleElementalDecision(context, next.at);
   },
   'elementalist.elemental-expire'(context: ElementalistRuntime, data: unknown): void {
-    const captured = data as {
-      summonGeneration: number;
-    };
+    const captured = data as { summonGeneration: number };
 
     if (captured.summonGeneration !== context.profession.core.summonedElemental.summonGeneration) return;
 

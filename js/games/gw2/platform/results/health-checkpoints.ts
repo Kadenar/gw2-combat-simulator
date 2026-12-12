@@ -35,11 +35,7 @@ export function createHealthCheckpointRecorder(config: Gw2Config) {
 
       const state = { totals: { strike: playerDamage }, environmentDamage };
       while (points.length < thresholds.length && targetHealthReached(config, state, thresholds[points.length])) {
-        points.push({
-          healthPercent: thresholds[points.length],
-          at,
-          playerDamage
-        });
+        points.push({ healthPercent: thresholds[points.length], at, playerDamage });
       }
 
       // Analysis groups simultaneous payouts, so earlier crossings at this time receive the same whole-hit total.

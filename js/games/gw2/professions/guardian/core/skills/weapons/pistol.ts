@@ -43,18 +43,8 @@ export const GUARDIAN_WEAPONS_PISTOL_SKILL_MECHANICS: Readonly<Record<number, Sk
     effects: impactEffects(
       { atMs: 360, timingAnchor: 'castStart', timingScale: 'fixed', persistsAfterInterrupt: true },
       [
-        {
-          type: 'strike',
-          coefficient: 0.6,
-          projectile: true
-        },
-        {
-          type: 'condition',
-          condition: CONDITION.BLEEDING,
-          stacks: 1,
-          duration: 8,
-          projectile: true
-        }
+        { type: 'strike', coefficient: 0.6, projectile: true },
+        { type: 'condition', condition: CONDITION.BLEEDING, stacks: 1, duration: 8, projectile: true }
       ]
     )
   },
@@ -70,13 +60,7 @@ export const GUARDIAN_WEAPONS_PISTOL_SKILL_MECHANICS: Readonly<Record<number, Sk
     interruptCommitMs: 960,
     // Share timing defaults while preserving each packet, effect order, and local schedule.
     effects: impactEffects({ timingAnchor: 'castStart', timingScale: 'fixed', persistsAfterInterrupt: true }, [
-      {
-        type: 'strike',
-        ticks: [280, 480, 640, 800, 960].map((atMs) => ({
-          atMs,
-          coefficient: 0.25
-        }))
-      },
+      { type: 'strike', ticks: [280, 480, 640, 800, 960].map((atMs) => ({ atMs, coefficient: 0.25 })) },
       // Each strike applies the same Burning packet at its impact time.
       ...[280, 480, 640, 800, 960].map((atMs) => ({
         type: 'condition' as const,
@@ -175,11 +159,7 @@ export const GUARDIAN_WEAPONS_PISTOL_SKILL_MECHANICS: Readonly<Record<number, Sk
     effects: impactEffects({ timingAnchor: 'castStart', timingScale: 'fixed' }, [
       {
         type: 'strike',
-        ticks: [280, 440, 640, 800, 960].map((atMs) => ({
-          atMs,
-          coefficient: 0.3,
-          projectile: true
-        }))
+        ticks: [280, 440, 640, 800, 960].map((atMs) => ({ atMs, coefficient: 0.3, projectile: true }))
       },
       {
         type: 'condition',
@@ -216,21 +196,9 @@ export const GUARDIAN_WEAPONS_PISTOL_SKILL_MECHANICS: Readonly<Record<number, Sk
     effects: impactEffects(
       { atMs: 640, timingAnchor: 'castStart', timingScale: 'fixed', persistsAfterInterrupt: true },
       [
-        {
-          type: 'strike',
-          coefficient: 3,
-          projectile: true
-        },
-        {
-          type: 'condition',
-          condition: CONDITION.BURNING,
-          stacks: 5,
-          duration: 6
-        },
-        {
-          type: 'control',
-          controlKind: CONTROL.STUN
-        }
+        { type: 'strike', coefficient: 3, projectile: true },
+        { type: 'condition', condition: CONDITION.BURNING, stacks: 5, duration: 6 },
+        { type: 'control', controlKind: CONTROL.STUN }
       ]
     )
   }

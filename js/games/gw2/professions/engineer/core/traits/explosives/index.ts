@@ -62,13 +62,7 @@ export const grenadier = defineTrait({
 /** Arms the next player strike after a dodge; the triggered skill owns its damage and recharge. */
 export const explosiveEntrance = defineTrait({
   id: TRAIT.EXPLOSIVE_ENTRANCE,
-  triggers: [
-    {
-      on: 'damage.resolved',
-      when: strikesWhileArmed,
-      run: fireExplosiveEntrance
-    }
-  ],
+  triggers: [{ on: 'damage.resolved', when: strikesWhileArmed, run: fireExplosiveEntrance }],
   // The queued dodge event rearms after the dodge's immediate rewards; rearming outlives selection checks.
   lifetime: { eventHandlers: { 'engineer.dodge': resetExplosiveEntrance } }
 });
@@ -143,10 +137,7 @@ export const shrapnel = defineTrait({
 
 export const aimAssistedRocket = defineTrait({
   id: TRAIT.AIM_ASSISTED_ROCKET,
-  balance: {
-    internalCooldown: 3,
-    maximumStacks: 5
-  },
+  balance: { internalCooldown: 3, maximumStacks: 5 },
   // Damage reactions require a strike; Air Blast separately supplies its accepted projectile opportunity. Accepted
   // projectile procs consume recharge and advance the cycle even if their payload is removed.
   triggers: [

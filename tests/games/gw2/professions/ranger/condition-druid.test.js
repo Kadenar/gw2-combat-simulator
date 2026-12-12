@@ -28,11 +28,7 @@ const baseConfig = Object.freeze({
     expertise: 1200,
     concentration: 750
   }),
-  target: {
-    armor: 2597,
-    defiant: true,
-    conditions: { Vulnerability: 25 }
-  }
+  target: { armor: 2597, defiant: true, conditions: { Vulnerability: 25 } }
 });
 
 function simulate(rotation, config = {}) {
@@ -193,9 +189,7 @@ test('precast Poisonous Cloud retains player ownership across combat entry and p
 });
 
 test('pet commands do not reserve the player cast lane', () => {
-  const result = simulate(['Poisonous Cloud', 'Instinctive Engage'], {
-    selectedPet: 'Carrion Devourer'
-  });
+  const result = simulate(['Poisonous Cloud', 'Instinctive Engage'], { selectedPet: 'Carrion Devourer' });
   const command = result.steps.find(({ skillName }) => skillName === 'Poisonous Cloud');
   const playerSkill = result.steps.find(({ skillName }) => skillName === 'Instinctive Engage');
 
@@ -298,9 +292,7 @@ test('Poison Master remains player-scaled and Poisonous Strikes inherits its att
 
   const poisonousStrikesWithPoisonMaster = simulate(
     [{ name: '__combat_start' }, 'Double Arc', { type: 'wait', durationMs: 8000 }],
-    {
-      selectedTraitIds: [TRAIT.POISON_MASTER]
-    }
+    { selectedTraitIds: [TRAIT.POISON_MASTER] }
   ).resolvedEvents.filter(
     (event) => event.type === 'condition' && event.sourceId === ID.DOUBLE_ARC && event.skillName === 'Poisonous Strikes'
   );
@@ -484,9 +476,7 @@ test('Druid Avatar traits grant alacrity, Eclipse conditions, and Blood Moon', (
     false
   );
 
-  const entangle = simulate(['Entangle', { type: 'wait', durationMs: 8000 }], {
-    selectedTraitIds: [TRAIT.BLOOD_MOON]
-  });
+  const entangle = simulate(['Entangle', { type: 'wait', durationMs: 8000 }], { selectedTraitIds: [TRAIT.BLOOD_MOON] });
   assert.ok(
     entangle.resolvedEvents.some((event) => event.sourceId === TRAIT.BLOOD_MOON && event.triggeredBy === 'Entangle')
   );

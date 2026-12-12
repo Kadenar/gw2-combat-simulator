@@ -170,6 +170,7 @@ const luminaryEffectTasks = {
 };
 
 /** Registers scheduled Luminary effect work with the Luminary hook assembly. */
-export const luminaryEffectLifecycle = {
-  tasks: luminaryEffectTasks
-} satisfies RuntimeHooks<GuardianRuntimeState, GuardianSkill>;
+export const luminaryEffectLifecycle = { tasks: luminaryEffectTasks } satisfies RuntimeHooks<
+  GuardianRuntimeState,
+  GuardianSkill
+>;

@@ -21,9 +21,7 @@ export const thiefMobilityLifecycle: RuntimeHooks<ThiefRuntimeState, ThiefSkill>
 
     // Capture the accepted cost before the deferred task resolves its skill from the live catalog, as Core does.
     if (cast.skill.id === SKILL.SHADOW_SWAP)
-      deferThiefCompletion(runtime, MOBILITY_COMPLETE, cast, {
-        initiativeCost: thiefInitiativeCost(cast.skill)
-      });
+      deferThiefCompletion(runtime, MOBILITY_COMPLETE, cast, { initiativeCost: thiefInitiativeCost(cast.skill) });
   },
   tasks: {
     [MOBILITY_COMPLETE](runtime, data) {

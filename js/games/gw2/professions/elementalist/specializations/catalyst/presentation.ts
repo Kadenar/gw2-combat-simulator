@@ -81,13 +81,7 @@ function catalystStateSnapshot(
 
 /** Publishes Catalyst effect presentation from its active balance profile. */
 function catalystEffectPresentations(): ProfessionEffectPresentation[] {
-  return [
-    {
-      id: 'elementalist-elemental-empowerment',
-      kind: 'elemental empowerment',
-      name: 'Elemental Empowerment'
-    }
-  ];
+  return [{ id: 'elementalist-elemental-empowerment', kind: 'elemental empowerment', name: 'Elemental Empowerment' }];
 }
 
 /**

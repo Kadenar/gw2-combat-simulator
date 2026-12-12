@@ -80,27 +80,11 @@ export const ELEMENTALIST_CORE_TRAIT_SKILL_MECHANICS: Readonly<Record<number, Sk
         weaponStrengthProfileId: 'nonweapon.unequipped',
         coefficient: 0.5,
         comboFinishers: [
-          {
-            attemptGroup: 'effect:1:tick:1',
-            ownerId: 'elementalist',
-            finisherType: COMBO_FINISHER.BLAST
-          }
+          { attemptGroup: 'effect:1:tick:1', ownerId: 'elementalist', finisherType: COMBO_FINISHER.BLAST }
         ]
       },
-      {
-        type: 'condition',
-        actorType: ACTOR.PLAYER,
-        condition: CONDITION.BLEEDING,
-        stacks: 1,
-        duration: 20
-      },
-      {
-        type: 'condition',
-        actorType: ACTOR.PLAYER,
-        condition: CONDITION.CRIPPLED,
-        stacks: 1,
-        duration: 2
-      }
+      { type: 'condition', actorType: ACTOR.PLAYER, condition: CONDITION.BLEEDING, stacks: 1, duration: 20 },
+      { type: 'condition', actorType: ACTOR.PLAYER, condition: CONDITION.CRIPPLED, stacks: 1, duration: 2 }
     ])
   }
 };

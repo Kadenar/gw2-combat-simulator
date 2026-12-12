@@ -84,10 +84,7 @@ function beginSummonAction(
   skillId: number,
   skillName: string,
   animationEnd: number
-): Readonly<{
-  actionGeneration: number;
-  activationId: string;
-}> {
+): Readonly<{ actionGeneration: number; activationId: string }> {
   const elemental = professionCoreState(context.profession).summonedElemental;
   const element = elemental.element as ElementalKind;
   interruptCurrentAction(context, at);
@@ -111,10 +108,7 @@ function beginSummonAction(
       summonOwner: elementalistElementalCompanionId(elemental.summonGeneration)
     }
   });
-  return {
-    actionGeneration: elemental.actionGeneration,
-    activationId
-  };
+  return { actionGeneration: elemental.actionGeneration, activationId };
 }
 
 // Queues an IMPACT task (a single hit landing) stamped with the summon/action
@@ -123,10 +117,7 @@ function scheduleImpact(
   context: ElementalistRuntime,
   at: number,
   impact: ElementalImpact,
-  action: Readonly<{
-    actionGeneration: number;
-    activationId: string;
-  }>,
+  action: Readonly<{ actionGeneration: number; activationId: string }>,
   hitIndex = 1,
   priority = -20
 ): void {
@@ -240,9 +231,7 @@ function emitStrike(
   hitIndex: number,
   totalHits: number,
   coefficient = 1,
-  fields: {
-    readonly summonUsesEquipmentModifiers?: boolean;
-  } = {}
+  fields: { readonly summonUsesEquipmentModifiers?: boolean } = {}
 ): void {
   const elemental = professionCoreState(context.profession).summonedElemental;
   const element = elemental.element as ElementalKind;

@@ -100,12 +100,7 @@ export function buildThiefControl(
   skill: ThiefSkill | null,
   options: ThiefPacketAttribution & { readonly controlKind: ControlKind }
 ): SimulationEventBase {
-  return {
-    ...envelope(skill, options),
-    type: 'control',
-    at: gw2Time(options.at),
-    controlKind: options.controlKind
-  };
+  return { ...envelope(skill, options), type: 'control', at: gw2Time(options.at), controlKind: options.controlKind };
 }
 
 /** Builds one positive status with Thief attribution; the runtime defers a future one so its duration samples then. */

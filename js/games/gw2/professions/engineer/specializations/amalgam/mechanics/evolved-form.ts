@@ -146,11 +146,7 @@ export const evolvedFormLifecycle: RuntimeHooks<EngineerRuntimeState, EngineerSk
     },
     'engineer.morph-traits'(runtime, data) {
       const { skill } = (data as SkillTaskData<AmalgamSkill>).cast;
-      runtime.fireTrigger(amalgamMorphed, {
-        skill,
-        morphKind: skill.morphKind,
-        at: runtime.time
-      });
+      runtime.fireTrigger(amalgamMorphed, { skill, morphKind: skill.morphKind, at: runtime.time });
     }
   }
 };

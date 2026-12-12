@@ -52,11 +52,7 @@ const profession = defineTestProfession({
 });
 
 test('early death separates combat effects from later planned casts and cooldowns', () => {
-  const options = {
-    profession,
-    rotation: ['Opening', 'Later'],
-    config: { target: { health: 150 } }
-  };
+  const options = { profession, rotation: ['Opening', 'Later'], config: { target: { health: 150 } } };
   const result = simulateGw2(options);
   assert.equal(result.rotationEndTime, 2);
   assert.equal(result.observationEndTime, 2);

@@ -20,12 +20,7 @@ function run(rotation, overrides = {}, profession = warriorProfession, output = 
     target: { armor: 2597 },
     ...overrides
   };
-  return observeGw2Runtime({
-    profession: profession.runtimeFor(config),
-    config,
-    rotation,
-    output
-  });
+  return observeGw2Runtime({ profession: profession.runtimeFor(config), config, rotation, output });
 }
 
 test('Burst Mastery refunds a completed miss but cannot refund a canceled spend', () => {
@@ -76,13 +71,7 @@ test('critical burst reactions share the resolved outcome for resources and inde
   const profession = withPatchPreview(warriorProfession, {
     id: 'critical-live',
     label: 'Critical live',
-    professions: {
-      warrior: {
-        balanceProfiles: {
-          [TRAIT.BLOODLUST]: { fields: { procChance: 1 } }
-        }
-      }
-    }
+    professions: { warrior: { balanceProfiles: { [TRAIT.BLOODLUST]: { fields: { procChance: 1 } } } } }
   });
   const config = {
     patchId: 'critical-live',
@@ -150,13 +139,7 @@ test('accepted control shares Opportunist cooldown while independent control tra
   const profession = withPatchPreview(warriorProfession, {
     id: 'control-live',
     label: 'Control live',
-    professions: {
-      warrior: {
-        balanceProfiles: {
-          [TRAIT.OPPORTUNIST]: { fields: { internalCooldown: 100 } }
-        }
-      }
-    }
+    professions: { warrior: { balanceProfiles: { [TRAIT.OPPORTUNIST]: { fields: { internalCooldown: 100 } } } } }
   });
   const result = run(['Kick', 'Kick'], { ...config, patchId: 'control-live' }, profession);
   assert.deepEqual(result.warnings, []);
@@ -315,13 +298,7 @@ test('Reckless Dodge components resolve independently and removed strikes cannot
   const profession = withPatchPreview(warriorProfession, {
     id: 'reckless-live',
     label: 'Reckless live',
-    professions: {
-      warrior: {
-        balanceProfiles: {
-          [TRAIT.RECKLESS_DODGE]: { removeEffects: [{ type: 'strike' }] }
-        }
-      }
-    }
+    professions: { warrior: { balanceProfiles: { [TRAIT.RECKLESS_DODGE]: { removeEffects: [{ type: 'strike' }] } } } }
   });
   const removed = run(['Dodge'], { ...config, patchId: 'reckless-live' }, profession);
   assert.deepEqual(removed.warnings, []);
@@ -372,9 +349,7 @@ test('Combustive Shot component removal preserves independent conditions and zer
     label: 'Combustive live',
     professions: {
       warrior: {
-        skills: {
-          [ID.COMBUSTIVE_SHOT]: { removeEffects: [{ type: 'strike' }], fields: { pulseInterval: 0 } }
-        }
+        skills: { [ID.COMBUSTIVE_SHOT]: { removeEffects: [{ type: 'strike' }], fields: { pulseInterval: 0 } } }
       }
     }
   });
@@ -445,10 +420,7 @@ test('resource skills grant only on completion and their public state is detache
 });
 
 test('signet readiness rechecks successive actual pulses and recharge suppression preserves cadence', () => {
-  const result = run([{ type: 'combat-start' }, 'Eviscerate'], {
-    initialResource: 6,
-    selectedSkillIds: [14355]
-  });
+  const result = run([{ type: 'combat-start' }, 'Eviscerate'], { initialResource: 6, selectedSkillIds: [14355] });
   assert.deepEqual(result.warnings, []);
   assert.equal(result.steps.at(-1).start, 6000);
   assert.equal(result.planningState.profession[STATE.ADRENALINE].value, 1);

@@ -77,32 +77,14 @@ test('common modifier contributions use their canonical icons', () => {
     MODIFIER_EFFECT_ICONS.fury
   );
   assert.equal(
-    resultSkillIcon(app, {
-      id: 'Target:Vulnerability',
-      name: 'Vulnerability'
-    }),
+    resultSkillIcon(app, { id: 'Target:Vulnerability', name: 'Vulnerability' }),
     MODIFIER_EFFECT_ICONS.Vulnerability
   );
   assert.equal(resultSkillIcon(app, { id: 'Sigil:Force', name: 'Sigil of Force' }), SIGIL_DATA.Force.icon);
+  assert.equal(resultSkillIcon(app, { id: 'Sigil:Accuracy', name: 'Sigil of Accuracy' }), SIGIL_DATA.Accuracy.icon);
+  assert.equal(resultSkillIcon(app, { id: 'Food:Salsa Eggs Benedict', name: 'Food: Nourishment' }), NOURISHMENT_ICON);
   assert.equal(
-    resultSkillIcon(app, {
-      id: 'Sigil:Accuracy',
-      name: 'Sigil of Accuracy'
-    }),
-    SIGIL_DATA.Accuracy.icon
-  );
-  assert.equal(
-    resultSkillIcon(app, {
-      id: 'Food:Salsa Eggs Benedict',
-      name: 'Food: Nourishment'
-    }),
-    NOURISHMENT_ICON
-  );
-  assert.equal(
-    resultSkillIcon(app, {
-      id: 'Food:Ghost Pepper Popper',
-      name: 'Food: Ghost Pepper Popper'
-    }),
+    resultSkillIcon(app, { id: 'Food:Ghost Pepper Popper', name: 'Food: Ghost Pepper Popper' }),
     FOOD_DATA['Ghost Pepper Popper'].icon
   );
 });

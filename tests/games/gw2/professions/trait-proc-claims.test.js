@@ -57,18 +57,8 @@ const cases = [
     consumesRemoved: true,
     invoke: (r) => stageTrigger(appliedForce, 'buff.applied')(r, hit(r, { type: 'buff', kind: 'might' }))
   },
-  {
-    trait: E.MECH_ARMS_SINGLE_EDGE_CUTTERS,
-    key: 'singleEdgeCutters',
-    specialization: 'Mechanist',
-    invoke: mechStrike
-  },
-  {
-    trait: E.MECH_ARMS_HIGH_IMPACT_DRIVERS,
-    key: 'highImpactDrivers',
-    specialization: 'Mechanist',
-    invoke: mechStrike
-  }
+  { trait: E.MECH_ARMS_SINGLE_EDGE_CUTTERS, key: 'singleEdgeCutters', specialization: 'Mechanist', invoke: mechStrike },
+  { trait: E.MECH_ARMS_HIGH_IMPACT_DRIVERS, key: 'highImpactDrivers', specialization: 'Mechanist', invoke: mechStrike }
 ];
 
 // Selection differs between fixtures, never while an existing simulation or proc sequence is running.

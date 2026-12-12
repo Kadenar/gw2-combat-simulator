@@ -13,42 +13,15 @@ const ARCHETYPE_BEAST_SKILLS = Object.freeze({
 
 // Pets with the same basic attack and ordered specials share one repertoire.
 const SHARED_NATURAL_SKILLS = {
-  feline: {
-    basicSkillId: ID.FELINE_SLASH,
-    specialSkillIds: [ID.FELINE_BITE, ID.FELINE_MAUL]
-  },
-  porcine: {
-    basicSkillId: ID.PORCINE_JAB,
-    specialSkillIds: [ID.PORCINE_MAUL, ID.PORCINE_BRUTAL_CHARGE]
-  },
-  canine: {
-    basicSkillId: ID.CANINE_BITE,
-    specialSkillIds: [ID.CANINE_CRIPPLING_LEAP, ID.CANINE_BRUTAL_CHARGE]
-  },
-  ursine: {
-    basicSkillId: ID.URSINE_SLASH,
-    specialSkillIds: []
-  },
-  drake: {
-    basicSkillId: ID.DRAKE_BITE,
-    specialSkillIds: [ID.DRAKE_TAIL_SWIPE]
-  },
-  avian: {
-    basicSkillId: ID.BIRD_SLASH,
-    specialSkillIds: [ID.BIRD_SWOOP, ID.QUICKENING_SCREECH_PET]
-  },
-  moa: {
-    basicSkillId: ID.MOA_PECK,
-    specialSkillIds: [ID.MOA_FRENZIED_ATTACK]
-  },
-  spider: {
-    basicSkillId: ID.SPIT,
-    specialSkillIds: [ID.SPIDER_POISON_GAS, ID.SPIDER_ENTANGLING_WEB]
-  },
-  wyvern: {
-    basicSkillId: ID.WYVERN_WING_SWIPE,
-    specialSkillIds: [ID.WYVERN_TAIL_LASH, ID.WYVERN_WING_BUFFET]
-  }
+  feline: { basicSkillId: ID.FELINE_SLASH, specialSkillIds: [ID.FELINE_BITE, ID.FELINE_MAUL] },
+  porcine: { basicSkillId: ID.PORCINE_JAB, specialSkillIds: [ID.PORCINE_MAUL, ID.PORCINE_BRUTAL_CHARGE] },
+  canine: { basicSkillId: ID.CANINE_BITE, specialSkillIds: [ID.CANINE_CRIPPLING_LEAP, ID.CANINE_BRUTAL_CHARGE] },
+  ursine: { basicSkillId: ID.URSINE_SLASH, specialSkillIds: [] },
+  drake: { basicSkillId: ID.DRAKE_BITE, specialSkillIds: [ID.DRAKE_TAIL_SWIPE] },
+  avian: { basicSkillId: ID.BIRD_SLASH, specialSkillIds: [ID.BIRD_SWOOP, ID.QUICKENING_SCREECH_PET] },
+  moa: { basicSkillId: ID.MOA_PECK, specialSkillIds: [ID.MOA_FRENZIED_ATTACK] },
+  spider: { basicSkillId: ID.SPIT, specialSkillIds: [ID.SPIDER_POISON_GAS, ID.SPIDER_ENTANGLING_WEB] },
+  wyvern: { basicSkillId: ID.WYVERN_WING_SWIPE, specialSkillIds: [ID.WYVERN_TAIL_LASH, ID.WYVERN_WING_BUFFET] }
 } as const;
 
 const PETS = [

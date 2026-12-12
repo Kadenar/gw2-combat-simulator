@@ -22,20 +22,8 @@ export const REVENANT_WEAPONS_SWORD_SKILL_MECHANICS: Readonly<Record<number, Ski
     interruptCommitMs: 320,
     // Share one impact timing while preserving independent payloads and declaration order.
     effects: impactEffects({ atMs: 320, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        coefficient: 0.75,
-        hits: 1,
-        name: 'Preparation Thrust',
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.VULNERABILITY,
-        stacks: 1,
-        duration: 6,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'strike', coefficient: 0.75, hits: 1, name: 'Preparation Thrust', actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 1, duration: 6, actorType: ACTOR.PLAYER }
     ])
   },
   [ID.BRUTAL_BLADE]: {
@@ -52,20 +40,8 @@ export const REVENANT_WEAPONS_SWORD_SKILL_MECHANICS: Readonly<Record<number, Ski
     interruptCommitMs: 480,
     // Share one impact timing while preserving independent payloads and declaration order.
     effects: impactEffects({ atMs: 480, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        coefficient: 0.8,
-        hits: 1,
-        name: 'Brutal Blade',
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.VULNERABILITY,
-        stacks: 2,
-        duration: 6,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'strike', coefficient: 0.8, hits: 1, name: 'Brutal Blade', actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 2, duration: 6, actorType: ACTOR.PLAYER }
     ])
   },
   [ID.RIFT_SLASH]: {
@@ -150,21 +126,13 @@ export const REVENANT_WEAPONS_SWORD_SKILL_MECHANICS: Readonly<Record<number, Ski
     effects: [
       {
         type: 'strike',
-        ticks: [760, 1040, 1320, 1600, 1880].map((atMs) => ({
-          atMs,
-          coefficient: 3.9325 / 5
-        })),
+        ticks: [760, 1040, 1320, 1600, 1880].map((atMs) => ({ atMs, coefficient: 3.9325 / 5 })),
         name: 'Unrelenting Assault',
         actorType: ACTOR.PLAYER,
         timingAnchor: 'castStart',
         timingScale: 'fixed'
       },
-      {
-        type: 'boon',
-        boon: BOON.MIGHT,
-        duration: 8,
-        stacks: 1
-      }
+      { type: 'boon', boon: BOON.MIGHT, duration: 8, stacks: 1 }
     ]
   },
   [ID.SHACKLING_WAVE]: {
@@ -204,20 +172,8 @@ export const REVENANT_WEAPONS_SWORD_SKILL_MECHANICS: Readonly<Record<number, Ski
       },
       // Share one impact timing while preserving independent payloads and declaration order.
       ...impactEffects({ atMs: 640, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-        {
-          type: 'condition',
-          condition: CONDITION.IMMOBILIZED,
-          stacks: 1,
-          duration: 1,
-          actorType: ACTOR.PLAYER
-        },
-        {
-          type: 'condition',
-          condition: CONDITION.VULNERABILITY,
-          stacks: 8,
-          duration: 5,
-          actorType: ACTOR.PLAYER
-        }
+        { type: 'condition', condition: CONDITION.IMMOBILIZED, stacks: 1, duration: 1, actorType: ACTOR.PLAYER },
+        { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 8, duration: 5, actorType: ACTOR.PLAYER }
       ])
     ]
   },
@@ -238,12 +194,7 @@ export const REVENANT_WEAPONS_SWORD_SKILL_MECHANICS: Readonly<Record<number, Ski
     interruptCommitMs: 640,
     // Share timing defaults while preserving each packet, effect order, and local schedule.
     effects: impactEffects({ timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        ticks: [{ atMs: 320, coefficient: 0.45 }],
-        name: 'Deathstrike',
-        actorType: ACTOR.PLAYER
-      },
+      { type: 'strike', ticks: [{ atMs: 320, coefficient: 0.45 }], name: 'Deathstrike', actorType: ACTOR.PLAYER },
       {
         type: 'strike',
         ticks: [{ atMs: 600, coefficient: 2.67 }],
@@ -253,13 +204,7 @@ export const REVENANT_WEAPONS_SWORD_SKILL_MECHANICS: Readonly<Record<number, Ski
         sourceId: ID.DEATHSTRIKE_ID_28625,
         actorType: ACTOR.PLAYER
       },
-      {
-        type: 'boon',
-        boon: BOON.FURY,
-        duration: 8,
-        stacks: 1,
-        atMs: 320
-      }
+      { type: 'boon', boon: BOON.FURY, duration: 8, stacks: 1, atMs: 320 }
     ])
   },
   [ID.DEATHSTRIKE_ID_28625]: {

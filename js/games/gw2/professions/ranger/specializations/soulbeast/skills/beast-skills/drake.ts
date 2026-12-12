@@ -16,13 +16,7 @@ export const SOULBEAST_DRAKE_BEAST_SKILL_MECHANICS: Readonly<Record<number, Skil
     cooldown: 10,
     beastmodeSkill: true,
     castTimeMs: 0,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 1,
-        hits: 1
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 1, hits: 1 }]
   },
   [ID.TAIL_SWIPE]: {
     name: 'Tail Swipe',
@@ -33,17 +27,8 @@ export const SOULBEAST_DRAKE_BEAST_SKILL_MECHANICS: Readonly<Record<number, Skil
     beastmodeSkill: true,
     castTimeMs: 0,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1.3,
-        hits: 1
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.WEAKNESS,
-        stacks: 1,
-        duration: 5
-      }
+      { type: 'strike', coefficient: 1.3, hits: 1 },
+      { type: 'condition', condition: CONDITION.WEAKNESS, stacks: 1, duration: 5 }
     ]
   }
 };

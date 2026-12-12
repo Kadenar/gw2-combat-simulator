@@ -15,12 +15,6 @@ export const SOULBEAST_PHOENIX_BEAST_SKILL_MECHANICS: Readonly<Record<number, Sk
     cooldown: 15,
     beastmodeSkill: true,
     castTimeMs: 0,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 1.1,
-        hits: 1
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 1.1, hits: 1 }]
   }
 };

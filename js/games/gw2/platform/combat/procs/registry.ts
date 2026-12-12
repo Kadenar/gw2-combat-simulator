@@ -112,11 +112,7 @@ export function createProcRegistry(context: () => ProcRegistryContext): ProcRegi
         if (!Number.isFinite(work) || work < 0)
           throw new TypeError('Proc recharge work must be a finite non-negative number.');
 
-        const skill: Skill = {
-          id: profileId,
-          name: profile.name,
-          rechargeBuffAudience: RECIPIENT.SUMMONS
-        };
+        const skill: Skill = { id: profileId, name: profile.name, rechargeBuffAudience: RECIPIENT.SUMMONS };
         const timer: ProcTimer = { kind: 'work', skill, progress: { workAnchorAt: at, work, companionId } };
         // Validate projection before committing; subsequent reads incorporate later received-boon grants.
         project(timer);

@@ -59,9 +59,7 @@ interface ProfessionAssumptionControlBase {
 
 /** Validated control metadata keeps persistence logic independent from its UI renderer. */
 export type ProfessionAssumptionControl =
-  | (ProfessionAssumptionControlBase & {
-      readonly type: 'boolean';
-    })
+  | (ProfessionAssumptionControlBase & { readonly type: 'boolean' })
   | (ProfessionAssumptionControlBase & {
       readonly type: 'number';
       readonly minimum: number;

@@ -35,11 +35,7 @@ export const strikeTimeline = (ticks: readonly StrikeTick[], options: Partial<St
 export const conditionTimeline = (
   ticks: readonly ConditionTick[],
   options: Partial<ConditionEffect> = {}
-): ConditionEffect => ({
-  type: 'condition',
-  ticks,
-  ...withoutTimelineFields(options)
-});
+): ConditionEffect => ({ type: 'condition', ticks, ...withoutTimelineFields(options) });
 
 /**
  * Expands canonical strike fields; an explicit empty derived timeline emits nothing instead of inventing a hit.

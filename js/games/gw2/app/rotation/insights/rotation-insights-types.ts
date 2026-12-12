@@ -36,10 +36,7 @@ export interface RotationInsights {
   readonly runs: Readonly<
     Record<
       'current' | 'reference',
-      {
-        readonly windowDamage: number;
-        readonly warnings: readonly Gw2SimulationDiagnostic[];
-      }
+      { readonly windowDamage: number; readonly warnings: readonly Gw2SimulationDiagnostic[] }
     >
   >;
   readonly status: 'ready' | 'incompatible' | 'unavailable';

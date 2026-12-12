@@ -39,9 +39,7 @@ import { guardianVirtueReadyAt } from '#gw2/professions/guardian/virtue-readines
 
 /** The tome passive tracks the shared Justice hit counter; Righteous Flames keeps it through dormancy. */
 export function reactToTomeJusticeHit(context: GuardianVirtueContext, event: GuardianResolverEvent): void {
-  reactToJusticeHitWithOptions(context, event, {
-    retainsPassive: righteousFlamesRetainsTomePassive(context)
-  });
+  reactToJusticeHitWithOptions(context, event, { retainsPassive: righteousFlamesRetainsTomePassive(context) });
 }
 
 const COURAGE = 'guardian.firebrand.courage';
@@ -158,11 +156,7 @@ const firebrandTomePages: ResourcePolicy<GuardianRuntime> = {
   state: (runtime) => firebrandState.from(runtime.profession).tomePages,
   maximum: (runtime) => pageTuning(runtime).maximum,
   initial: (runtime) => pageTuning(runtime).initial,
-  recovery: (runtime) => ({
-    interval: pageTuning(runtime).interval,
-    amount: 1,
-    start: 'first-spend'
-  })
+  recovery: (runtime) => ({ interval: pageTuning(runtime).interval, amount: 1, start: 'first-spend' })
 };
 
 /** Completed Renewed Focus restores pages without moving their recovery phase. */

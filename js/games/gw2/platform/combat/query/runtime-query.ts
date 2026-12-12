@@ -15,9 +15,7 @@ import { boundedNumber, clamp } from '#kernel/core/numeric.js';
 
 interface SkillEventIdentity {
   readonly skillId?: SkillId | null;
-  readonly application?: {
-    readonly skillId?: SkillId | null;
-  };
+  readonly application?: { readonly skillId?: SkillId | null };
 }
 
 /** Resolve the packet's identity before its application or query context; an unknown ID never selects another skill. */

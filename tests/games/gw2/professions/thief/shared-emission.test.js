@@ -16,9 +16,7 @@ for (const [trait, point, skillId, name] of [
     for (const scenario of ['active', 'unselected', 'removed']) {
       const result = runThief(
         [{ type: 'wait', durationMs: 1100 }],
-        {
-          selectedTraitIds: scenario === 'unselected' ? [] : [trait]
-        },
+        { selectedTraitIds: scenario === 'unselected' ? [] : [trait] },
         {
           catalog: (catalog) =>
             scenario === 'removed'

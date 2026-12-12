@@ -75,26 +75,13 @@ test('target health breakpoints use environment damage for timing but player dam
     {
       dpsStartTime: 0.5,
       ...effectFields([{ type: 'damage', at: 0.5, damage: 100 }], 120),
-      environmentConditionBreakdown: [
-        {
-          name: 'Burning',
-          damageTicks: [{ at: 1, damage: 120 }]
-        }
-      ]
+      environmentConditionBreakdown: [{ name: 'Burning', damageTicks: [{ at: 1, damage: 120 }] }]
     },
     400,
     [50]
   );
 
-  assert.deepEqual(snapshots, [
-    {
-      healthPercent: 50,
-      at: 1,
-      elapsed: 0.5,
-      damage: 100,
-      dps: 200
-    }
-  ]);
+  assert.deepEqual(snapshots, [{ healthPercent: 50, at: 1, elapsed: 0.5, damage: 100, dps: 200 }]);
 });
 
 test('summary metrics separate player attribution from right-grouped target damage', () => {
@@ -152,9 +139,7 @@ test('summary metric disclosures stay open for internal clicks and dismiss on cl
   const outside = {};
   const clickedDetails = { open: true, contains: (target) => target === inside };
   const otherDetails = { open: true, contains: () => false };
-  const root = {
-    querySelectorAll: () => [clickedDetails, otherDetails]
-  };
+  const root = { querySelectorAll: () => [clickedDetails, otherDetails] };
 
   dismissResultMetricDetails(root, inside);
   assert.equal(clickedDetails.open, true);
@@ -166,10 +151,7 @@ test('summary metric disclosures stay open for internal clicks and dismiss on cl
 
 test('summary metric click-away dismissal binds before the native details click toggle', () => {
   const eventTypes = [];
-  const ownerDocument = {
-    addEventListener: (type) => eventTypes.push(type),
-    querySelectorAll: () => []
-  };
+  const ownerDocument = { addEventListener: (type) => eventTypes.push(type), querySelectorAll: () => [] };
   const container = { ...inertContainer(), ownerDocument };
 
   mountResultSummary(container, { metrics: [] });

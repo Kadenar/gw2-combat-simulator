@@ -41,12 +41,7 @@ export const MESMER_WEAPONS_SCEPTER_SKILL_MECHANICS: Readonly<Record<number, Ski
         timingAnchor: 'castStart',
         timingScale: 'fixed'
       },
-      {
-        type: 'condition',
-        condition: CONDITION.TORMENT,
-        duration: 4,
-        stacks: 1
-      }
+      { type: 'condition', condition: CONDITION.TORMENT, duration: 4, stacks: 1 }
     ]
   },
   [ID.ETHER_BLAST]: {
@@ -69,12 +64,7 @@ export const MESMER_WEAPONS_SCEPTER_SKILL_MECHANICS: Readonly<Record<number, Ski
         timingAnchor: 'castStart',
         timingScale: 'fixed'
       },
-      {
-        type: 'condition',
-        condition: CONDITION.TORMENT,
-        duration: 6,
-        stacks: 1
-      }
+      { type: 'condition', condition: CONDITION.TORMENT, duration: 6, stacks: 1 }
     ]
   },
   [ID.ETHER_CLONE]: {
@@ -150,12 +140,7 @@ export const MESMER_WEAPONS_SCEPTER_SKILL_MECHANICS: Readonly<Record<number, Ski
     weapon: 'Scepter',
     slot: 'Weapon_2',
     cooldown: 0,
-    resource: {
-      mode: 'add',
-      count: 1,
-      timingAnchor: 'castStart',
-      atMs: 360
-    },
+    resource: { mode: 'add', count: 1, timingAnchor: 'castStart', atMs: 360 },
     castTimeMs: 600,
     // The projectile and clone commit on the 360 ms Quickness frame, but weapon-swap cancellation retains the full cast lane.
     interruptCommitMs: 360,
@@ -178,12 +163,7 @@ export const MESMER_WEAPONS_SCEPTER_SKILL_MECHANICS: Readonly<Record<number, Ski
         actorType: ACTOR.PLAYER,
         weapon: WEAPON.SCEPTER.toLowerCase()
       },
-      {
-        type: 'condition',
-        condition: CONDITION.CONFUSION,
-        stacks: 5,
-        duration: 7
-      }
+      { type: 'condition', condition: CONDITION.CONFUSION, stacks: 5, duration: 7 }
     ]),
     sideEffects: [{ on: 'castCommit', do: { type: 'flipConsume', skillId: ID.COUNTERSPELL } }]
   },

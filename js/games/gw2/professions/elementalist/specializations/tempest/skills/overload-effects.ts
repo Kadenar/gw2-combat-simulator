@@ -12,20 +12,11 @@ import { ELEMENTALIST_SKILL_IDS as ID } from '#gw2/professions/elementalist/data
 
 // Payload builders keep each pulse's timing on its shared impact; finishers stay on the strike.
 function strike(coefficient: number, tick: Readonly<Record<string, unknown>> = {}): SkillEffect {
-  return {
-    type: 'strike',
-    coefficient,
-    ...tick
-  };
+  return { type: 'strike', coefficient, ...tick };
 }
 
 function condition(name: string, duration: number): SkillEffect {
-  return {
-    type: 'condition',
-    condition: name,
-    stacks: 1,
-    duration
-  };
+  return { type: 'condition', condition: name, stacks: 1, duration };
 }
 
 function boon(name: BoonId, stacks: number, duration: number): SkillEffect {

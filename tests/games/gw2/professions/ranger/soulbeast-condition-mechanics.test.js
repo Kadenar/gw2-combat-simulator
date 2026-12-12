@@ -13,10 +13,7 @@ const config = {
 
 // The merged charge must publish a disable so the ordinary trait reaction can grant its damage buff.
 test('Bumble activates Twice as Vicious through its knockdown', () => {
-  const result = runRanger([ID.BUMBLE, ID.CROSSFIRE], {
-    ...config,
-    selectedTraitIds: [TRAIT.TWICE_AS_VICIOUS]
-  });
+  const result = runRanger([ID.BUMBLE, ID.CROSSFIRE], { ...config, selectedTraitIds: [TRAIT.TWICE_AS_VICIOUS] });
   assert.deepEqual(result.warnings, []);
   const control = result.events.find((event) => event.type === 'control' && event.skillId === ID.BUMBLE);
   assert.equal(control.controlKind, 'knockdown');

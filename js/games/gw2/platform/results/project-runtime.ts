@@ -123,11 +123,7 @@ export function projectRuntimeResult<T extends object>(
     steps: cloneData(steps),
     inputTrace,
     rotationApm: rotationApm(
-      {
-        steps,
-        events: executed,
-        inputTrace
-      },
+      { steps, events: executed, inputTrace },
       execution.driver.cursor.commands,
       profession.catalog
     ),

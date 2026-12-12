@@ -88,9 +88,7 @@ export interface MesmerSkill
   readonly id: number;
   readonly ambush?: boolean;
   /** Performance reward and the instruments it requires. */
-  readonly tale?: {
-    readonly name: string;
-  } &
+  readonly tale?: { readonly name: string } &
     // Performance rewards require either a named instrument or a minimum number of distinct instruments.
     (
       | { readonly instrument: string; readonly minimumInstruments?: never }

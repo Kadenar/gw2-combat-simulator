@@ -38,10 +38,7 @@ import type { MesmerRuntime } from '#gw2/professions/mesmer/types.js';
 import { advanceCounter } from '#kernel/resources/counters.js';
 
 /** Psychic Blades owns the specialization's baseline blade capacity. */
-const psychicBlades = defineTrait<MesmerSkill>({
-  id: TRAIT.PSYCHIC_BLADES,
-  balance: { maximumStacks: 5 }
-});
+const psychicBlades = defineTrait<MesmerSkill>({ id: TRAIT.PSYCHIC_BLADES, balance: { maximumStacks: 5 } });
 
 /** Deadly Blades shares patched tuning with its existing packet and resource boundaries. */
 const deadlyBlades = defineTrait<MesmerSkill>({
@@ -113,11 +110,7 @@ const jaggedMind = defineTrait<MesmerSkill>({
 /** Bloodsong shares patched tuning with its existing packet and resource boundaries. */
 export const bloodsong = defineTrait<MesmerSkill>({
   id: TRAIT.BLOODSONG,
-  balance: {
-    conditionDamageMultiplier: 1.25,
-    threshold: 5,
-    resourceGain: 1
-  },
+  balance: { conditionDamageMultiplier: 1.25, threshold: 5, resourceGain: 1 },
   modifierRules: [
     {
       id: 'mesmer.bloodsong',
@@ -236,16 +229,11 @@ const mentalFocus = defineTrait<MesmerSkill>({
 /** Sharpening Sorrow shares patched tuning with its existing packet and resource boundaries. */
 const sharpeningSorrow = defineTrait<MesmerSkill>({
   id: TRAIT.SHARPENING_SORROW,
-  balance: {
-    attributeBonuses: { expertise: 150 }
-  },
+  balance: { attributeBonuses: { expertise: 150 } },
   attributes: ({ balanceContext, loadout }) => ({
     // Fury gates the same named grant used by preview and tooltip consumers.
     attributeEffects: ownerAttributeEffects(requireBalanceProfile(balanceContext.catalog, TRAIT.SHARPENING_SORROW)).map(
-      (effect) => ({
-        ...effect,
-        enabled: loadout.assumptions.fury !== false
-      })
+      (effect) => ({ ...effect, enabled: loadout.assumptions.fury !== false })
     )
   })
 });
@@ -274,13 +262,7 @@ export const infiniteForgePassive = definePeriodicTask<MesmerRuntime>({
 /** Infinite Forge shares patched tuning with its existing packet and resource boundaries. */
 const infiniteForge = defineTrait<MesmerSkill>({
   id: TRAIT.INFINITE_FORGE,
-  balance: {
-    damageMultiplier: 1.07,
-    pulseInterval: 3,
-    threshold: 5,
-    playerStacks: 1,
-    resourceGain: 2
-  },
+  balance: { damageMultiplier: 1.07, pulseInterval: 3, threshold: 5, playerStacks: 1, resourceGain: 2 },
   modifierRules: [
     {
       id: 'mesmer.infinite-forge',
@@ -374,10 +356,7 @@ function resolveInfiniteForgeRefund(context: MesmerRuntime, resolution: MesmerSh
     balanceNumber(context.helpers, TRAIT.INFINITE_FORGE, 'resourceGain'),
     mesmerActivePrimaryWeapon(context),
     'Infinite Forge refund',
-    {
-      traitId: TRAIT.INFINITE_FORGE,
-      traitName: 'Infinite Forge'
-    }
+    { traitId: TRAIT.INFINITE_FORGE, traitName: 'Infinite Forge' }
   );
 }
 

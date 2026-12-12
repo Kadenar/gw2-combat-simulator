@@ -14,9 +14,7 @@ type MetadataValue<T extends MetadataKind> = T extends 'boolean'
       ? SkillId
       : string;
 
-export type MetadataFromFields<T extends MetadataFields> = {
-  readonly [K in keyof T]?: MetadataValue<T[K]>;
-};
+export type MetadataFromFields<T extends MetadataFields> = { readonly [K in keyof T]?: MetadataValue<T[K]> };
 
 /** Shared fields are interpreted by platform code or written by more than one profession family. */
 export const SHARED_METADATA_FIELDS = Object.freeze({

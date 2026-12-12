@@ -161,10 +161,7 @@ test('single builds, workspace tabs, reset targets, and My Builds are rewritten 
   );
   values.set(
     myBuildsStorageKey(adapter),
-    JSON.stringify({
-      version: 1,
-      builds: [{ id: 'saved', name: 'My build', build: saved }]
-    })
+    JSON.stringify({ version: 1, builds: [{ id: 'saved', name: 'My build', build: saved }] })
   );
   const expected = adapter.profession.createBuildDefaults().selectedSkillIds;
   assert.deepEqual(loadBuild(adapter).selectedSkillIds, expected);
@@ -189,17 +186,11 @@ test('failed legacy conversion preserves every original storage envelope and the
   values.set(adapter.storageKey, JSON.stringify(invalid));
   values.set(
     workspaceStorageKey(adapter),
-    JSON.stringify({
-      version: 1,
-      tabs: [{ id: 'tab', name: 'Tab', build: invalid }]
-    })
+    JSON.stringify({ version: 1, tabs: [{ id: 'tab', name: 'Tab', build: invalid }] })
   );
   values.set(
     myBuildsStorageKey(adapter),
-    JSON.stringify({
-      version: 1,
-      builds: [{ id: 'saved', name: 'Saved', build: invalid }]
-    })
+    JSON.stringify({ version: 1, builds: [{ id: 'saved', name: 'Saved', build: invalid }] })
   );
   const original = [...values];
   for (const load of [loadBuild, loadBuildWorkspace, loadMyBuilds])

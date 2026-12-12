@@ -32,7 +32,5 @@ export const scourgeState = defineProfessionSpecializationState('Scourge', creat
 /** Select public fields without mutating their owner; the planning observer detaches the result. */
 export function projectScourgePlanningState(input: Gw2PlanningStateInput<SpecializationRuntimeState>) {
   const state = scourgeState.from(input.profession);
-  return {
-    [STATE.SHADES]: state.shades
-  };
+  return { [STATE.SHADES]: state.shades };
 }

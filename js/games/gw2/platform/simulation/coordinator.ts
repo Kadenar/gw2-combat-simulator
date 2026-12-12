@@ -27,9 +27,7 @@ function isSharedPulseType(type: string): boolean {
 
 /** The coordinator is the sole clock authority and retains causal scope on the same stable event heap. */
 export function createExecutionCoordinator<T extends object>(getRuntime: () => Gw2Runtime<T>) {
-  const queue = new StableEventQueue<RuntimeQueueEntry>({
-    phaseFor: gw2ResolverPhase
-  });
+  const queue = new StableEventQueue<RuntimeQueueEntry>({ phaseFor: gw2ResolverPhase });
   // Resolution submits packets without acquiring access to internal work or the coordinator's dispatch frontier.
   const packets: Gw2EventQueue = {
     enqueue(event) {

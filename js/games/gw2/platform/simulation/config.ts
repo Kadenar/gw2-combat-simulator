@@ -51,10 +51,7 @@ export interface Gw2Config {
   /** Deterministic strike damage policy; stochastic trials always use rolled critical damage. */
   readonly criticalDamageMode?: Gw2CriticalDamageMode;
   /** Allied players sharing the encounter, for boon sharing and allied proc rules. */
-  readonly allies?: {
-    readonly count?: number;
-    readonly strikesPerSecond?: number;
-  };
+  readonly allies?: { readonly count?: number; readonly strikesPerSecond?: number };
   readonly professionAssumptions?: Readonly<ProfessionBuildAssumptions>;
   readonly target?: Gw2TargetConfig;
   /** Boss-owned health gates and squad assumptions, separate from the player build. */

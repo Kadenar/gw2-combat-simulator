@@ -10,10 +10,7 @@ import type { WarriorRuntime } from '#gw2/professions/warrior/types.js';
 export function spellbreakerBuffPolicies(source: BalanceProfileSource): BuffStatePolicy[] {
   return [
     { kind: 'magebane-tether', maximumStacks: 1 },
-    {
-      kind: 'attackers-insight',
-      maximumStacks: balanceNumber(source, TRAIT.ATTACKERS_INSIGHT, 'maximumStacks')
-    }
+    { kind: 'attackers-insight', maximumStacks: balanceNumber(source, TRAIT.ATTACKERS_INSIGHT, 'maximumStacks') }
   ];
 }
 

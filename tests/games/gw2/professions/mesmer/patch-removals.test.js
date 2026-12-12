@@ -84,10 +84,7 @@ test('Removing a clone shatter strike spends the clones without triggering Maim'
     { skills: { [id]: { sideEffects: { shatter: { removeEffects: [{ type: 'strike', name: '1 resources' }] } } } } },
     'Core',
     ['Mind Wrack'],
-    {
-      initialResource: 1,
-      selectedTraitIds: [TRAIT.MAIM_THE_DISILLUSIONED]
-    }
+    { initialResource: 1, selectedTraitIds: [TRAIT.MAIM_THE_DISILLUSIONED] }
   );
   assert.equal(
     result.events.some((event) => event.type === 'damage' && event.skillId === ID.MIND_WRACK),
@@ -191,13 +188,7 @@ for (const [specialization, trait, skill, attack] of [
 // The armed Time Bomb waits for its selected duration.
 test('Time Bomb explodes when its patched window ends', () => {
   const result = run(
-    {
-      balanceProfiles: {
-        [TRAIT.TIME_BOMB]: {
-          fields: { duration: 2 }
-        }
-      }
-    },
+    { balanceProfiles: { [TRAIT.TIME_BOMB]: { fields: { duration: 2 } } } },
     'Chronomancer',
     ['Time Sink', { type: 'wait', durationMs: 3000 }],
     { selectedTraitIds: [TRAIT.TIME_BOMB] }
@@ -213,12 +204,7 @@ test('Mirage player and clone strikes are removed independently of their conditi
       { skills: { [ID.CHAOS_VORTEX]: { removeEffects: [{ type: 'strike', name: `${source} attack` }] } } },
       'Mirage',
       ['Dodge / Mirage Cloak', 'Chaos Vortex', { type: 'wait', durationMs: 1000 }],
-      {
-        primaryWeapon: 'Staff',
-        secondaryWeapon: '',
-        initialResource: 1,
-        selectedTraitIds: [TRAIT.INFINITE_HORIZON]
-      }
+      { primaryWeapon: 'Staff', secondaryWeapon: '', initialResource: 1, selectedTraitIds: [TRAIT.INFINITE_HORIZON] }
     );
     const ambush = result.events.filter((event) => event.skillId === ID.CHAOS_VORTEX);
     assert.equal(
@@ -237,9 +223,7 @@ test('removed Split Surge strike preserves independent repeated boon and Vulnera
       secondaryWeapon: ''
     });
   const baseline = simulate({});
-  const removed = simulate({
-    [ID.SPLIT_SURGE]: { removeEffects: [{ type: 'strike', name: 'Player attack' }] }
-  });
+  const removed = simulate({ [ID.SPLIT_SURGE]: { removeEffects: [{ type: 'strike', name: 'Player attack' }] } });
   const statuses = (result) =>
     result.events
       .filter((event) => event.kind === 'might' || event.condition === 'Vulnerability')
@@ -321,10 +305,7 @@ test('removing Chronomancer boon preserves its sibling and clone refund', () => 
 
 // Core clones use the same fixed entity limit in simulation and presentation.
 test('fixed clone capacity is shared by simulation and presentation', () => {
-  const result = run({}, 'Core', ['Ether Bolt'], {
-    primaryWeapon: 'Scepter',
-    initialResource: 10
-  });
+  const result = run({}, 'Core', ['Ether Bolt'], { primaryWeapon: 'Scepter', initialResource: 10 });
   const maximum = mesmerCoreUi.resourceViews({ catalog: mesmerCatalog })[0].maximum;
   assert.equal(result.planningState.profession[STATE.RESOURCE], maximum);
 });
@@ -439,13 +420,7 @@ test('Removing a defensive shatter strike suppresses hit traits', () => {
       const patch = removed
         ? {
             skills: {
-              [skillId]: {
-                sideEffects: {
-                  shatter: {
-                    removeEffects: [{ type: 'strike', name: '2 resources' }]
-                  }
-                }
-              }
+              [skillId]: { sideEffects: { shatter: { removeEffects: [{ type: 'strike', name: '2 resources' }] } } }
             }
           }
         : {};

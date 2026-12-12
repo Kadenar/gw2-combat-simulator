@@ -438,10 +438,7 @@ test('Fresh Air consumes sampled criticals after scheduled strikes in RNG mode',
     startAttunement: 'Air',
     sigils: ['', ''],
     food: '',
-    assumptions: {
-      ...elementalistProfession.createBuildDefaults().assumptions,
-      simulationMode: 'stochastic'
-    }
+    assumptions: { ...elementalistProfession.createBuildDefaults().assumptions, simulationMode: 'stochastic' }
   });
   const procs = result.events.filter((event) => event.type === 'elementalist.fresh-air');
 
@@ -494,11 +491,7 @@ test('attunement swaps start labeled rotation timeline rows', () => {
   const rotation = ['Flame Uprising', 'Air Attunement', 'Lightning Strike', 'Water Attunement', 'Water Trident'];
   const build = { startAttunement: 'Fire' };
   const rows = timelineWeaponRows(rotation, {
-    startingWeaponLine: transition({
-      initial: true,
-      specialization: 'Core',
-      build
-    }),
+    startingWeaponLine: transition({ initial: true, specialization: 'Core', build }),
     isWeaponSwap: () => false,
     weaponLineTransition(entry, current) {
       const name = typeof entry === 'string' ? entry : entry.name;
@@ -521,16 +514,9 @@ test('attunement swaps start labeled rotation timeline rows', () => {
 
 test('Weaver attunement transitions split timeline rows', () => {
   const transition = elementalistProfession.ui.timelineWeaponLineTransition;
-  const build = {
-    startAttunement: 'Fire',
-    secondaryAttunement: 'Air'
-  };
+  const build = { startAttunement: 'Fire', secondaryAttunement: 'Air' };
   const rows = timelineWeaponRows(['Water Attunement', 'Air Attunement', 'Earth Attunement'], {
-    startingWeaponLine: transition({
-      initial: true,
-      specialization: 'Weaver',
-      build
-    }),
+    startingWeaponLine: transition({ initial: true, specialization: 'Weaver', build }),
     isWeaponSwap: () => false,
     weaponLineTransition(entry, current) {
       const name = typeof entry === 'string' ? entry : entry.name;
@@ -554,16 +540,9 @@ test('Weaver attunement transitions split timeline rows', () => {
 
 test('Unravel starts a fully attuned Weaver timeline row', () => {
   const transition = elementalistProfession.ui.timelineWeaponLineTransition;
-  const build = {
-    startAttunement: 'Air',
-    secondaryAttunement: 'Fire'
-  };
+  const build = { startAttunement: 'Air', secondaryAttunement: 'Fire' };
   const rows = timelineWeaponRows(['Pyro Vortex', 'Unravel', 'Polaric Leap'], {
-    startingWeaponLine: transition({
-      initial: true,
-      specialization: 'Weaver',
-      build
-    }),
+    startingWeaponLine: transition({ initial: true, specialization: 'Weaver', build }),
     isWeaponSwap: () => false,
     weaponLineTransition(entry, current) {
       const name = typeof entry === 'string' ? entry : entry.name;
@@ -757,20 +736,8 @@ test('weapon bar excludes dual attacks outside Weaver', () => {
   const dual = elementalistCatalog.skillsById.get(42271);
   const matches = elementalistProfession.weaponSkillMatchesSet;
 
-  assert.equal(
-    matches(dual, ['Sword', 'Warhorn'], {
-      specialization: 'Tempest',
-      build: {}
-    }),
-    false
-  );
-  assert.equal(
-    matches(dual, ['Sword', 'Warhorn'], {
-      specialization: 'Weaver',
-      build: {}
-    }),
-    true
-  );
+  assert.equal(matches(dual, ['Sword', 'Warhorn'], { specialization: 'Tempest', build: {} }), false);
+  assert.equal(matches(dual, ['Sword', 'Warhorn'], { specialization: 'Weaver', build: {} }), true);
 });
 
 test('starting attunement controls render primary and secondary selectors', () => {
@@ -795,9 +762,7 @@ test('starting attunement controls render primary and secondary selectors', () =
   const selector = { innerHTML: '', querySelectorAll: () => [] };
   const previousDocument = globalThis.document;
 
-  globalThis.document = {
-    getElementById: (id) => (id === 'start-att-selector' ? selector : null)
-  };
+  globalThis.document = { getElementById: (id) => (id === 'start-att-selector' ? selector : null) };
   try {
     renderStartResource(app);
   } finally {
@@ -980,12 +945,7 @@ test('Evoker layers familiar charges beside F5', () => {
     [STATE.FAMILIAR_CHARGES]: { value: 4, maximum: 6, unitsPerSecond: 0, updatedAt: 0 },
     [STATE.EMPOWERED_CHARGES]: { value: 2, maximum: 3, unitsPerSecond: 0, updatedAt: 0 }
   };
-  const context = {
-    build,
-    specialization: 'Evoker',
-    professionState,
-    catalog: elementalistCatalog
-  };
+  const context = { build, specialization: 'Evoker', professionState, catalog: elementalistCatalog };
   const familiar = elementalistProfession.ui
     .paletteGroups(context)
     .find((group) => group.id === 'elementalist-evoker-familiars');
@@ -1075,9 +1035,7 @@ test('Evoker renders stacked starting controls for basic and empowered charges',
   const selector = { innerHTML: '', querySelectorAll: () => [] };
   const previousDocument = globalThis.document;
 
-  globalThis.document = {
-    getElementById: (id) => (id === 'start-att-selector' ? selector : null)
-  };
+  globalThis.document = { getElementById: (id) => (id === 'start-att-selector' ? selector : null) };
   try {
     renderStartResource(app);
   } finally {
@@ -1136,10 +1094,7 @@ test('core attunements enforce and report their individual recharge', () => {
     lines: [['Fire'], ['Air'], ['Arcane']],
     rotation: [{ type: 'combat-start' }, 'Air Attunement', 'Water Attunement', 'Fire Attunement'],
     startAttunement: 'Fire',
-    assumptions: {
-      ...elementalistProfession.createBuildDefaults().assumptions,
-      alacrity: false
-    }
+    assumptions: { ...elementalistProfession.createBuildDefaults().assumptions, alacrity: false }
   });
   assert.deepEqual(result.warnings, []);
   assert.equal(result.planningState.profession[STATE.PRIMARY_ATTUNEMENT], 'Fire');
@@ -1200,10 +1155,7 @@ test('Unravel resets the current Weaver recharge, fully attunes for five seconds
     ],
     startAttunement: 'Fire',
     secondaryAttunement: 'Fire',
-    assumptions: {
-      ...elementalistProfession.createBuildDefaults().assumptions,
-      alacrity: false
-    }
+    assumptions: { ...elementalistProfession.createBuildDefaults().assumptions, alacrity: false }
   });
   const swaps = result.events.filter((event) => event.type === 'elementalist.attunement');
 

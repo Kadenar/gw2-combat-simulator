@@ -4,9 +4,7 @@ import { ENGINEER_TRAIT_IDS as TRAIT } from '#gw2/professions/engineer/data/ids.
 
 export const energyAmplifier = defineTrait({
   id: TRAIT.ENERGY_AMPLIFIER,
-  balance: {
-    attributeBonuses: { power: 250, healingPower: 250 }
-  },
+  balance: { attributeBonuses: { power: 250, healingPower: 250 } },
   attributes: ({ balanceContext: profileContext, loadout }) => {
     const engineerBuild = loadout;
     const energyAmplifierProfile = requireBalanceProfile(profileContext.catalog, TRAIT.ENERGY_AMPLIFIER);

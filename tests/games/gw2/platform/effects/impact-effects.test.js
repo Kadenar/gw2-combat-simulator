@@ -57,9 +57,7 @@ test('shared impacts preserve event order, local attribution and recipient owner
 // Grouping is authoring sugar: malformed timing and payloads still fail at the catalog boundary.
 test('shared impacts retain canonical catalog validation', () => {
   const load = (timing, effect = { type: 'condition', condition: 'Blindness', stacks: 1, duration: 1 }) =>
-    createCanonicalCatalog({
-      skills: [{ id: 1, name: 'Invalid impact', effects: impactEffects(timing, [effect]) }]
-    });
+    createCanonicalCatalog({ skills: [{ id: 1, name: 'Invalid impact', effects: impactEffects(timing, [effect]) }] });
   for (const atMs of [NaN, Infinity, -1]) {
     assert.throws(() => load({ atMs, timingAnchor: 'castStart' }), /atMs.*finite/);
   }

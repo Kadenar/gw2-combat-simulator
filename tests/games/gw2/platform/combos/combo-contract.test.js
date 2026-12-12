@@ -302,13 +302,7 @@ test('catalog combo field descriptors normalize and validate explicit metadata',
   });
 
   assert.deepEqual(skill.comboFields, [
-    {
-      ownerId: 'fixture',
-      fieldType: 'Fire',
-      duration: 4,
-      startMs: 0,
-      startAnchor: 'castStart'
-    }
+    { ownerId: 'fixture', fieldType: 'Fire', duration: 4, startMs: 0, startAnchor: 'castStart' }
   ]);
   assert.throws(
     () =>
@@ -340,11 +334,7 @@ test('combo declarations reject missing, blank, and non-string ownership before 
         () =>
           createCanonicalCatalog({
             balanceProfiles: [
-              {
-                id: 'fixture.profile',
-                name: 'Profile',
-                effects: [{ type: 'strike', coefficient: 1, ...metadata }]
-              }
+              { id: 'fixture.profile', name: 'Profile', effects: [{ type: 'strike', coefficient: 1, ...metadata }] }
             ]
           }),
         /profile=fixture.profile.*ownerId/

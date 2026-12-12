@@ -44,10 +44,7 @@ export const tempestTooltips = {
             ),
             ...(id === ID.OVERLOAD_AIR
               ? simulationEffectFacts(
-                  skillActionEffects(skill).map((effect) => ({
-                    ...effect,
-                    canCrit: false
-                  })),
+                  skillActionEffects(skill).map((effect) => ({ ...effect, canCrit: false })),
                   'additional completion strike; also copied by an active elemental'
                 ).facts
               : [])

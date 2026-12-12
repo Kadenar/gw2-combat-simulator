@@ -121,9 +121,7 @@ test('weapon palette families display one live autoattack or flip skill', () => 
     planning: {
       availability: {},
       profession: {
-        ...{
-          [STATE.AUTOATTACK_CHAINS]: { 1: 2 }
-        },
+        ...{ [STATE.AUTOATTACK_CHAINS]: { 1: 2 } },
         [STATE.AVAILABLE_FLIPS]: { 4: armSkillFlip({}, 0, 0, Infinity) }
       }
     }
@@ -265,10 +263,7 @@ test('weapon actions stay ordered beside the stacked weapon sets', () => {
     ),
     mirrorIcon
   );
-  const troubadour = {
-    ...mesmer,
-    specialization: 'Troubadour'
-  };
+  const troubadour = { ...mesmer, specialization: 'Troubadour' };
 
   assert.deepEqual(
     queryPaletteActions(troubadour).map((skill) => skill.name),
@@ -313,9 +308,7 @@ test('Engineer swap action changes from precombat equipment swapping to a live k
   const swapWeapons = engineer.activeCatalog.skillsById.get(-3);
 
   assert.equal(
-    engineer.adapter.isSkillAvailable(engineer.activeCatalog.skillsById.get(68079), {
-      specialization: 'Core'
-    }),
+    engineer.adapter.isSkillAvailable(engineer.activeCatalog.skillsById.get(68079), { specialization: 'Core' }),
     false
   );
   assert.equal(
@@ -357,28 +350,16 @@ test('Engineer swap action changes from precombat equipment swapping to a live k
     'https://render.guildwars2.com/file/' + '73600241FA662501C5D617719A7B4792F30B2846/2503622.png'
   );
   assert.equal(
-    resultSkillIcon(engineer, {
-      name: 'Mech trait strike',
-      skillId: 63185
-    }),
+    resultSkillIcon(engineer, { name: 'Mech trait strike', skillId: 63185 }),
     'https://render.guildwars2.com/file/' + '02DA2C9899B63DE522020824C67D05951F40CA4A/2503679.png'
   );
   assert.equal(
-    resultSkillIcon(engineer, {
-      name: 'Bloodstone Explosion',
-      sourceId: `relic.${RELIC_IDS.BLOODSTONE}`
-    }),
+    resultSkillIcon(engineer, { name: 'Bloodstone Explosion', sourceId: `relic.${RELIC_IDS.BLOODSTONE}` }),
     'https://render.guildwars2.com/file/' + 'A7327A7EDB4705EA05261110526D72AFEAF7DAB4/3629397.png'
   );
   engineer.analysis.state.results = {
     ...engineer.analysis.state.results,
-    procSteps: [
-      {
-        type: 'trait_proc',
-        skill: 'Orbital Command Strike',
-        sourceSkill: 'Shrapnel Grenade'
-      }
-    ]
+    procSteps: [{ type: 'trait_proc', skill: 'Orbital Command Strike', sourceSkill: 'Shrapnel Grenade' }]
   };
   assert.equal(
     resultSkillIcon(engineer, { name: 'Orbital Command Strike' }),
@@ -460,40 +441,14 @@ test('Firebrand mantra flips replace their selected skill-bar parent', async () 
 test('shared palettes reject supplemental effects from weapon and action rows', () => {
   const app = paletteInputFixture({
     planning: null,
-    build: {
-      weapons: ['Rifle', ''],
-      alternateWeapons: ['', '']
-    },
+    build: { weapons: ['Rifle', ''], alternateWeapons: ['', ''] },
     catalog: {
       weaponHands: new Map([['Rifle', '2h']]),
       skills: [
-        {
-          id: 1,
-          name: 'Rifle Shot',
-          type: 'Weapon',
-          slot: 'Weapon_1',
-          weapon: 'Rifle'
-        },
-        {
-          id: 2,
-          name: 'Temporary Bundle Shot',
-          type: 'Weapon',
-          slot: 'Weapon_1',
-          weapon: ''
-        },
-        {
-          id: 3,
-          name: 'Trait Proc',
-          type: 'Action',
-          slot: 'Action'
-        },
-        {
-          id: -3,
-          inputCategory: 'weapon-swap',
-          name: 'Swap Weapons',
-          type: 'Action',
-          slot: 'Action'
-        }
+        { id: 1, name: 'Rifle Shot', type: 'Weapon', slot: 'Weapon_1', weapon: 'Rifle' },
+        { id: 2, name: 'Temporary Bundle Shot', type: 'Weapon', slot: 'Weapon_1', weapon: '' },
+        { id: 3, name: 'Trait Proc', type: 'Action', slot: 'Action' },
+        { id: -3, inputCategory: 'weapon-swap', name: 'Swap Weapons', type: 'Action', slot: 'Action' }
       ]
     },
     specialization: 'Core',
@@ -525,14 +480,7 @@ test("weaponmaster palettes keep the active spec's weapon-skill variant", () => 
       weapon: 'Dagger',
       specialization: 'Troubadour'
     },
-    {
-      id: 69311,
-      name: 'Bladecall',
-      type: 'Weapon',
-      slot: 'Weapon_2',
-      weapon: 'Dagger',
-      specialization: ''
-    }
+    { id: 69311, name: 'Bladecall', type: 'Weapon', slot: 'Weapon_2', weapon: 'Dagger', specialization: '' }
   ];
   const makeApp = (specialization) =>
     paletteInputFixture({

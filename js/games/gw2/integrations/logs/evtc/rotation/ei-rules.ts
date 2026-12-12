@@ -3125,13 +3125,7 @@ export const EI_INSTANT_RULES: readonly EiInstantRule[] = [
     kind: 'buff-gain',
     rule: 'ThiefHelper.BuffGainCastFinder(Shadowstep)'
   },
-  {
-    profession: 'thief',
-    skillId: 13014,
-    signal: 13014,
-    kind: 'damage',
-    rule: 'ThiefHelper.DamageCastFinder(Mug)'
-  },
+  { profession: 'thief', skillId: 13014, signal: 13014, kind: 'damage', rule: 'ThiefHelper.DamageCastFinder(Mug)' },
   {
     profession: 'thief',
     skillId: 13015,

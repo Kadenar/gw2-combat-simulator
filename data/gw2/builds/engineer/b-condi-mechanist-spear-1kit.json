@@ -29,40 +29,16 @@
   "utility": "Potent Master Tuning Crystal",
   "jadeBotCore": true,
   "infusions": [
-    {
-      "stat": "Power",
-      "count": 0
-    },
-    {
-      "stat": "Precision",
-      "count": 0
-    },
-    {
-      "stat": "Condition Damage",
-      "count": 18
-    }
+    { "stat": "Power", "count": 0 },
+    { "stat": "Precision", "count": 0 },
+    { "stat": "Condition Damage", "count": 18 }
   ],
   "specializations": [
-    {
-      "name": "Explosives",
-      "traits": "3-1-2"
-    },
-    {
-      "name": "Firearms",
-      "traits": "1-2-3"
-    },
-    {
-      "name": "Mechanist",
-      "traits": "1-1-1"
-    }
+    { "name": "Explosives", "traits": "3-1-2" },
+    { "name": "Firearms", "traits": "1-2-3" },
+    { "name": "Mechanist", "traits": "1-1-1" }
   ],
-  "selectedSkillIds": {
-    "Heal": 63049,
-    "Utility1": 5805,
-    "Utility2": 63111,
-    "Utility3": 63113,
-    "Elite": 63095
-  },
+  "selectedSkillIds": { "Heal": 63049, "Utility1": 5805, "Utility2": 63111, "Utility3": 63113, "Elite": 63095 },
   "selectedMorphSkillIds": [76568, 76959, 76693],
   "assumptions": {
     "simulationMode": "deterministic",

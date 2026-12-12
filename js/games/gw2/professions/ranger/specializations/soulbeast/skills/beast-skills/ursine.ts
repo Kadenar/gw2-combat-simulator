@@ -25,12 +25,6 @@ export const SOULBEAST_URSINE_BEAST_SKILL_MECHANICS: Readonly<Record<number, Ski
     cooldown: 10,
     beastmodeSkill: true,
     castTimeMs: 0,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 1,
-        hits: 1
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 1, hits: 1 }]
   }
 };

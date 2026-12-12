@@ -24,9 +24,7 @@ function preview(shards, blight) {
     professions: {
       necromancer: {
         skills: { [SHARDS]: { fields: { maximumStacks: shards } } },
-        balanceProfiles: {
-          [BLIGHT]: { fields: { maximumStacks: blight } }
-        }
+        balanceProfiles: { [BLIGHT]: { fields: { maximumStacks: blight } } }
       }
     }
   });

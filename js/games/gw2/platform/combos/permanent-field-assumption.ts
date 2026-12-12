@@ -5,9 +5,7 @@ import { COMBO_FIELD_TYPES } from '#gw2/platform/combos/types.js';
 import { ACTOR, type ComboFieldType } from '#gw2/platform/constants.js';
 import type { Gw2Config } from '#gw2/platform/simulation/config.js';
 
-const PERMANENT_COMBO_FIELD_ASSUMPTION_KEYS = Object.freeze({
-  FIELD_TYPE: 'permanentComboField'
-});
+const PERMANENT_COMBO_FIELD_ASSUMPTION_KEYS = Object.freeze({ FIELD_TYPE: 'permanentComboField' });
 
 const NONE = 'none';
 

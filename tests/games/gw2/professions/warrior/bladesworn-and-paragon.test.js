@@ -29,20 +29,13 @@ const baseConfig = Object.freeze({
     expertise: 0,
     vitality: 1000
   }),
-  target: {
-    armor: 2597,
-    health: 3_970_000,
-    defiant: true,
-    conditions: { Vulnerability: 25 }
-  }
+  target: { armor: 2597, health: 3_970_000, defiant: true, conditions: { Vulnerability: 25 } }
 });
 
 const simulate = createObservedProfessionSimulator(warriorProfession, baseConfig);
 
 test('Bladesworn gates gunsaber and Dragon Slash state', () => {
-  const blocked = simulate('Bladesworn', [{ type: 'cast', skillId: 62966 }], {
-    initialResource: 100
-  });
+  const blocked = simulate('Bladesworn', [{ type: 'cast', skillId: 62966 }], { initialResource: 100 });
 
   assert.match(blocked.warnings[0].message, /Unsheathe the gunsaber/);
   assert.equal(blocked.planningState.profession[STATE.GUNSABER_ACTIVE], false);
@@ -58,9 +51,7 @@ test('Bladesworn gates gunsaber and Dragon Slash state', () => {
   const result = simulate(
     'Bladesworn',
     ['Unsheathe Gunsaber', { type: 'cast', skillId: 62966 }, 'Dragon Trigger', { type: 'cast', skillId: 62797 }],
-    {
-      initialResource: 100
-    }
+    { initialResource: 100 }
   );
 
   assert.deepEqual(result.warnings, []);
@@ -94,10 +85,7 @@ test('charging a Sharp Dragon Slash increases Burning at its impact', () => {
     const result = simulate(
       'Bladesworn',
       [ID.DRAGON_TRIGGER, { skillId: ID.DRAGON_SLASH_FORCE, releaseAtCharges: charges }],
-      {
-        initialResource: 100,
-        selectedTraitIds: [TRAIT.SHARP_AS_THE_WIND]
-      }
+      { initialResource: 100, selectedTraitIds: [TRAIT.SHARP_AS_THE_WIND] }
     );
     assert.deepEqual(result.warnings, []);
     const impact = result.events.find(
@@ -157,10 +145,7 @@ test('Leaving Dragon Trigger starts recharge at the exit timestamp', () => {
       const result = simulate(
         'Bladesworn',
         ['__combat_start', ID.DRAGON_TRIGGER, { type: 'wait', durationMs: 1000 }, exit],
-        {
-          initialResource: 100,
-          selectedTraitIds
-        }
+        { initialResource: 100, selectedTraitIds }
       );
       assert.deepEqual(result.warnings, []);
       assert.equal(result.planningState.profession[STATE.DRAGON_TRIGGER_ACTIVE], false);
@@ -184,10 +169,7 @@ test('Dragon Slash charge tiers drive adrenaline-spend traits', () => {
     const result = simulate(
       'Bladesworn',
       ['Dragon Trigger', { skillId: 62797, releaseAtCharges: charges }],
-      {
-        initialResource: 100,
-        selectedTraitIds: [TRAIT.BERSERKERS_POWER, TRAIT.BURST_PRECISION]
-      },
+      { initialResource: 100, selectedTraitIds: [TRAIT.BERSERKERS_POWER, TRAIT.BURST_PRECISION] },
       { kind: 'tail', durationMs: 1 }
     );
 
@@ -213,10 +195,7 @@ test('Dragon Slash charge tiers drive adrenaline-spend traits', () => {
 test('Brave Stride reads movement classification from elite skill slices', () => {
   const rotation = [ID.UNSHEATHE_GUNSABER, ID.BREAK_STEP];
   const baseline = simulate('Bladesworn', rotation, { initialResource: 20 });
-  const braveStride = simulate('Bladesworn', rotation, {
-    initialResource: 20,
-    selectedTraitIds: [TRAIT.BRAVE_STRIDE]
-  });
+  const braveStride = simulate('Bladesworn', rotation, { initialResource: 20, selectedTraitIds: [TRAIT.BRAVE_STRIDE] });
 
   assert.deepEqual(baseline.warnings, []);
   assert.deepEqual(braveStride.warnings, []);
@@ -226,9 +205,7 @@ test('Brave Stride reads movement classification from elite skill slices', () =>
   );
 
   const berserkerBaseline = simulate('Berserker', [ID.SUNDERING_LEAP]);
-  const berserkerBraveStride = simulate('Berserker', [ID.SUNDERING_LEAP], {
-    selectedTraitIds: [TRAIT.BRAVE_STRIDE]
-  });
+  const berserkerBraveStride = simulate('Berserker', [ID.SUNDERING_LEAP], { selectedTraitIds: [TRAIT.BRAVE_STRIDE] });
   assert.equal(
     berserkerBraveStride.planningState.profession[STATE.ADRENALINE].value -
       berserkerBaseline.planningState.profession[STATE.ADRENALINE].value,
@@ -294,10 +271,7 @@ test('Flow balance accounts for Stabilizer, entry spending, regeneration, and st
   const result = simulate(
     'Bladesworn',
     ['__combat_start', ID.FLOW_STABILIZER, ID.DRAGON_TRIGGER, ID.DRAGON_SLASH_FORCE],
-    {
-      initialResource: 0,
-      boons: { fury: true }
-    }
+    { initialResource: 0, boons: { fury: true } }
   );
   const entry = result.events.find((event) => event.reason === 'dragon trigger entry');
   const ticks = result.events.filter((event) => event.reason === DRAGON_TRIGGER_TICK_RESOURCE_REASON);
@@ -423,9 +397,7 @@ test('Flow Stabilizer, Tactical Reload, and adrenaline conversion drive Flow', (
   const stabilized = simulate(
     'Bladesworn',
     ['__combat_start', ID.FLOW_STABILIZER, { type: 'wait', durationMs: 8500 }],
-    {
-      initialResource: 0
-    }
+    { initialResource: 0 }
   );
   const unstabilized = simulate('Bladesworn', ['__combat_start', { type: 'wait', durationMs: 8500 }], {
     initialResource: 0
@@ -514,9 +486,7 @@ test('Flow Stabilizer, Tactical Reload, and adrenaline conversion drive Flow', (
     title: 'Positive Flow (5 stacks; time until the next temporary stack expires)'
   });
 
-  const firstCast = simulate('Bladesworn', ['__combat_start', ID.FLOW_STABILIZER], {
-    initialResource: 0
-  });
+  const firstCast = simulate('Bladesworn', ['__combat_start', ID.FLOW_STABILIZER], { initialResource: 0 });
   const castWithFury = simulate('Bladesworn', ['__combat_start', ID.FLOW_STABILIZER], {
     initialResource: 0,
     boons: { fury: true }
@@ -525,16 +495,12 @@ test('Flow Stabilizer, Tactical Reload, and adrenaline conversion drive Flow', (
   assert.equal(firstCast.planningState.profession[STATE.FLOW].value, 0);
   assert.equal(castWithFury.planningState.profession[STATE.FLOW].value, 15);
 
-  const converted = simulate('Bladesworn', ['__combat_start', ID.SIGNET_OF_FURY], {
-    initialResource: 0
-  });
+  const converted = simulate('Bladesworn', ['__combat_start', ID.SIGNET_OF_FURY], { initialResource: 0 });
 
   const idle = simulate(
     'Bladesworn',
     ['__combat_start', { type: 'wait', durationMs: converted.planningState.atSeconds * 1000 }],
-    {
-      initialResource: 0
-    }
+    { initialResource: 0 }
   );
   assert.ok(
     Math.abs(
@@ -550,9 +516,7 @@ test('Flow Stabilizer, Tactical Reload, and adrenaline conversion drive Flow', (
   const accelerated = simulate(
     'Bladesworn',
     ['__combat_start', ID.TACTICAL_RELOAD, ID.DRAGON_TRIGGER, ID.DRAGON_SLASH_FORCE],
-    {
-      initialResource: 100
-    }
+    { initialResource: 100 }
   );
 
   assert.deepEqual(accelerated.warnings, []);
@@ -719,9 +683,7 @@ test('Paragon weapon bursts spend one of three adrenaline bars', () => {
 });
 
 test('Paragon chants consume adrenaline and start a refrain', () => {
-  const result = simulate('Paragon', ['Chant of Action'], {
-    initialResource: 30
-  });
+  const result = simulate('Paragon', ['Chant of Action'], { initialResource: 30 });
 
   assert.deepEqual(result.warnings, []);
   assert.equal(result.planningState.profession[STATE.ADRENALINE].maximum, 30);
@@ -741,10 +703,7 @@ test('Paragon chant opening boons reach the caster and party', () => {
     [ID.CHANT_OF_RECUPERATION, ['vigor']],
     [ID.CHANT_OF_FREEDOM, ['stability']]
   ]) {
-    const result = simulate('Paragon', [skillId], {
-      initialResource: 10,
-      allies: { count: 4 }
-    });
+    const result = simulate('Paragon', [skillId], { initialResource: 10, allies: { count: 4 } });
     const boons = result.events.filter((event) => event.type === 'buff' && event.skillId === skillId);
 
     assert.deepEqual(result.warnings, []);
@@ -784,10 +743,7 @@ test('Paragon Action refrain boons reach the caster and party', () => {
 
 test('Rally the Valiant grants motivation when a burst starts', () => {
   const selectedTraitIds = [TRAIT.CALL_TO_ACTION, TRAIT.RALLY_THE_VALIANT];
-  const result = simulate('Paragon', ['__combat_start', 'Breaching Strike'], {
-    initialResource: 10,
-    selectedTraitIds
-  });
+  const result = simulate('Paragon', ['__combat_start', 'Breaching Strike'], { initialResource: 10, selectedTraitIds });
 
   assert.equal(result.planningState.profession[STATE.MOTIVATION].value, 8);
   assert.equal(
@@ -813,9 +769,7 @@ test('Signet active buffs ignore boon duration and mastery requires activation',
   const action = mastered.events.find((event) => event.type === 'action' && event.skillId === ID.SIGNET_OF_FURY);
   assert.equal(mastered.events.find((event) => event.kind === 'signet-mastery').at, action.endsAt);
 
-  const noAutomaticPrecast = simulate('Core', ['__combat_start'], {
-    selectedTraitIds: [TRAIT.SIGNET_MASTERY]
-  });
+  const noAutomaticPrecast = simulate('Core', ['__combat_start'], { selectedTraitIds: [TRAIT.SIGNET_MASTERY] });
 
   assert.equal(
     noAutomaticPrecast.events.some((event) => event.kind === 'signet-mastery'),
@@ -834,10 +788,7 @@ test('Signet of Rage suspends passive adrenaline until its cooldown ends', () =>
     [
       '__combat_start',
       ID.SIGNET_OF_RAGE,
-      {
-        type: 'wait',
-        durationMs: warriorCatalog.skillsById.get(ID.SIGNET_OF_RAGE).cooldown * 1000 + wait.durationMs
-      }
+      { type: 'wait', durationMs: warriorCatalog.skillsById.get(ID.SIGNET_OF_RAGE).cooldown * 1000 + wait.durationMs }
     ],
     config
   );
@@ -850,10 +801,7 @@ test('Signet of Rage suspends passive adrenaline until its cooldown ends', () =>
 });
 
 test('Lesser Signet of Might resolves after its triggering strike', () => {
-  const result = simulate('Core', ['Throw Bolas'], {
-    selectedTraitIds: [TRAIT.SIGNET_MASTERY],
-    target: { health: 1 }
-  });
+  const result = simulate('Core', ['Throw Bolas'], { selectedTraitIds: [TRAIT.SIGNET_MASTERY], target: { health: 1 } });
   const strike = result.events.find((event) => event.type === 'damage' && event.skillId === ID.THROW_BOLAS);
   const lesser = result.resolvedEvents.find((event) => event.skillName === 'Lesser Signet of Might');
 
@@ -873,10 +821,7 @@ test('Burst Precision duration follows the adrenaline stage', () => {
     [20, 2],
     [30, 4]
   ]) {
-    const result = simulate('Core', ['Eviscerate'], {
-      initialResource,
-      selectedTraitIds: [TRAIT.BURST_PRECISION]
-    });
+    const result = simulate('Core', ['Eviscerate'], { initialResource, selectedTraitIds: [TRAIT.BURST_PRECISION] });
 
     assert.deepEqual(result.warnings, []);
     assert.equal(result.events.find((event) => event.kind === 'burst-precision').duration, duration);
@@ -952,10 +897,7 @@ test("Berserker's Power retains applications beyond its visible stack cap", () =
     'Throw Bolas'
   ];
   const config = { initialResource: 30 };
-  const result = simulate('Core', rotation, {
-    ...config,
-    selectedTraitIds: [TRAIT.BERSERKERS_POWER]
-  });
+  const result = simulate('Core', rotation, { ...config, selectedTraitIds: [TRAIT.BERSERKERS_POWER] });
   const baseline = simulate('Core', rotation, config);
   const applications = result.events.filter((event) => event.kind === 'berserkers-power');
   const bolasHits = result.resolvedEvents.filter(

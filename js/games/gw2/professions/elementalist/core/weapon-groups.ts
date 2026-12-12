@@ -19,10 +19,5 @@ export function elementalistWeaponGroups(
 
   const order = (label: string) =>
     ATTUNEMENT_ORDER.includes(label) ? ATTUNEMENT_ORDER.indexOf(label) : Number.MAX_SAFE_INTEGER;
-  return [...groups]
-    .sort(([a], [b]) => order(a) - order(b))
-    .map(([label, skills]) => ({
-      label,
-      skills
-    }));
+  return [...groups].sort(([a], [b]) => order(a) - order(b)).map(([label, skills]) => ({ label, skills }));
 }

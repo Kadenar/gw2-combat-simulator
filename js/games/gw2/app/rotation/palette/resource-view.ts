@@ -279,13 +279,7 @@ function resourceStatusItemsHtml(definition: ProfessionResourceView): string {
  */
 export function activeResourceGroup(
   resources: readonly ProfessionResourceView[],
-  {
-    includeIds,
-    excludeIds
-  }: {
-    readonly includeIds?: readonly string[];
-    readonly excludeIds?: readonly string[];
-  } = {}
+  { includeIds, excludeIds }: { readonly includeIds?: readonly string[]; readonly excludeIds?: readonly string[] } = {}
 ): string {
   const included = includeIds ? new Set(includeIds.map(String)) : null;
   const excluded = new Set((excludeIds || []).map(String));

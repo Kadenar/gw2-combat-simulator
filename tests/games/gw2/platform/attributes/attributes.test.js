@@ -185,26 +185,14 @@ test('shared contribution comparisons accept a profession simulator', () => {
     {
       rotation: [],
       baselineDps: 100,
-      comparisons: [
-        {
-          modifier: { id: 'test', label: 'Test modifier' },
-          config: { dps: 80 }
-        }
-      ]
+      comparisons: [{ modifier: { id: 'test', label: 'Test modifier' }, config: { dps: 80 } }]
     },
     simulate
   );
 
   // The explicit baseline is reused; only the removed modifier requires simulation.
   assert.deepEqual(simulated, [{ dps: 80 }]);
-  assert.deepEqual(contributions, [
-    {
-      id: 'test',
-      name: 'Test modifier',
-      dpsIncrease: 20,
-      pctIncrease: 25
-    }
-  ]);
+  assert.deepEqual(contributions, [{ id: 'test', name: 'Test modifier', dpsIncrease: 20, pctIncrease: 25 }]);
 });
 
 // Explicit baselines must remain valid even when the comparison list is empty.
@@ -279,19 +267,9 @@ test('shared contribution comparisons omit deltas that render as zero', () => {
     ['tiny-negative', 'Tiny negative', 100.4],
     ['positive', 'Positive', 99.4],
     ['negative', 'Negative', 100.6]
-  ].map(([id, label, dps]) => ({
-    modifier: { id, label },
-    config: { dps }
-  }));
+  ].map(([id, label, dps]) => ({ modifier: { id, label }, config: { dps } }));
 
-  const contributions = calculateContributionComparisons(
-    {
-      rotation: [],
-      baselineDps: 100,
-      comparisons
-    },
-    simulate
-  );
+  const contributions = calculateContributionComparisons({ rotation: [], baselineDps: 100, comparisons }, simulate);
 
   assert.deepEqual(
     contributions.map((contribution) => contribution.id),
@@ -321,10 +299,7 @@ test('every Celestial slot grants equal Vitality and Healing Power', () => {
 
 test('a Celestial helm contributes Vitality and Healing Power before utility conversion', () => {
   // Isolate one item so missing gear stats cannot hide behind profession or upgrade bonuses.
-  const common = calculateCommonAttributes({
-    gear: { Helm: 'Celestial' },
-    utility: 'Magnanimous Tuning Crystal'
-  });
+  const common = calculateCommonAttributes({ gear: { Helm: 'Celestial' }, utility: 'Magnanimous Tuning Crystal' });
   const { attributes } = common;
   const resolved = resolveAttributeEffects(common.commonContext, []);
 
@@ -515,18 +490,8 @@ test('shared build finalization applies deltas and rebuilds derived stats', () =
     attributeSeed: attributeSeedFromCommon(common),
     activeTraits,
     reinforcedArmorStats: { Vitality: Math.round(common.commonContext.conversionPool.Vitality * 0.05) },
-    traitStats: {
-      Power: 10,
-      Precision: 21,
-      Ferocity: 15,
-      Concentration: 15,
-      Expertise: 15
-    },
-    traitDurations: {
-      'Boon Duration': 2,
-      'Condition Duration': 3,
-      'Burning Duration': 4
-    },
+    traitStats: { Power: 10, Precision: 21, Ferocity: 15, Concentration: 15, Expertise: 15 },
+    traitDurations: { 'Boon Duration': 2, 'Condition Duration': 3, 'Burning Duration': 4 },
     traitCriticalChance: 5
   });
 
@@ -675,9 +640,7 @@ test('modifier contributions compare the active build against each modifier remo
     build,
     attributeData: calcAttributes(build, []),
     attributeWeaponSet: 1,
-    activeCatalog: {
-      skills: []
-    }
+    activeCatalog: { skills: [] }
   };
   const contributions = mesmerAppAdapter.calculateModifierContributions(
     modifierContributionRequest(app, mesmerAppAdapter)
@@ -711,9 +674,7 @@ test('Accuracy comparisons remove its attribute and one-strike critical chance b
     build,
     attributeData,
     attributeWeaponSet: 1,
-    activeCatalog: {
-      skills: []
-    }
+    activeCatalog: { skills: [] }
   };
   const request = modifierContributionRequest(app, mesmerAppAdapter);
   const comparison = request.comparisons.find(({ modifier }) => modifier.id === 'Sigil:Accuracy');
@@ -742,9 +703,7 @@ test('food comparisons remove both nourishment procs and attribute bonuses', () 
     build,
     attributeData: calcAttributes(build, []),
     attributeWeaponSet: 1,
-    activeCatalog: {
-      skills: []
-    }
+    activeCatalog: { skills: [] }
   };
   const request = modifierContributionRequest(app, mesmerAppAdapter);
   const comparison = request.comparisons.find(({ modifier }) => modifier.id === `Food:${build.food}`);
@@ -775,9 +734,7 @@ test('interactive simulation leaves contribution passes to the background worker
     build,
     attributeData: calcAttributes(build, []),
     attributeWeaponSet: 1,
-    activeCatalog: {
-      skills: []
-    }
+    activeCatalog: { skills: [] }
   };
 
   const { result } = mesmerAppAdapter.calculateBaselineSimulation(

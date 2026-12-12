@@ -17,12 +17,7 @@ export const WARRIOR_WEAPONS_HAMMER_SKILL_MECHANICS: Readonly<Record<number, Ski
     // Ordinary repeatable attack; excluded from player-input metrics.
     castTimeMs: 480,
     effects: [
-      {
-        type: 'strike',
-        ticks: [{ atMs: 360, coefficient: 0.9 }],
-        timingAnchor: 'castStart',
-        timingScale: 'fixed'
-      }
+      { type: 'strike', ticks: [{ atMs: 360, coefficient: 0.9 }], timingAnchor: 'castStart', timingScale: 'fixed' }
     ]
   },
   [ID.HAMMER_BASH]: {
@@ -36,12 +31,7 @@ export const WARRIOR_WEAPONS_HAMMER_SKILL_MECHANICS: Readonly<Record<number, Ski
     // Ordinary repeatable attack; excluded from player-input metrics.
     castTimeMs: 640,
     effects: [
-      {
-        type: 'strike',
-        ticks: [{ atMs: 320, coefficient: 0.9 }],
-        timingAnchor: 'castStart',
-        timingScale: 'fixed'
-      }
+      { type: 'strike', ticks: [{ atMs: 320, coefficient: 0.9 }], timingAnchor: 'castStart', timingScale: 'fixed' }
     ]
   },
   [ID.HAMMER_SMASH]: {
@@ -56,12 +46,7 @@ export const WARRIOR_WEAPONS_HAMMER_SKILL_MECHANICS: Readonly<Record<number, Ski
     castTimeMs: 440,
     interruptCommitMs: 320,
     effects: [
-      {
-        type: 'strike',
-        ticks: [{ atMs: 320, coefficient: 1.2 }],
-        timingAnchor: 'castStart',
-        timingScale: 'fixed'
-      }
+      { type: 'strike', ticks: [{ atMs: 320, coefficient: 1.2 }], timingAnchor: 'castStart', timingScale: 'fixed' }
     ]
   },
   [ID.FIERCE_BLOW]: {
@@ -86,16 +71,8 @@ export const WARRIOR_WEAPONS_HAMMER_SKILL_MECHANICS: Readonly<Record<number, Ski
     ],
     // Share impact timing while preserving independent payloads and declaration order.
     effects: impactEffects({ atMs: 600, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        coefficient: 1.8
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.WEAKNESS,
-        stacks: 1,
-        duration: 4
-      }
+      { type: 'strike', coefficient: 1.8 },
+      { type: 'condition', condition: CONDITION.WEAKNESS, stacks: 1, duration: 4 }
     ])
   },
   [ID.HAMMER_SHOCK]: {
@@ -108,16 +85,8 @@ export const WARRIOR_WEAPONS_HAMMER_SKILL_MECHANICS: Readonly<Record<number, Ski
     castTimeMs: 600,
     // Share impact timing while preserving independent payloads and declaration order.
     effects: impactEffects({ atMs: 320, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        coefficient: 1.8
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.CRIPPLED,
-        stacks: 1,
-        duration: 7
-      }
+      { type: 'strike', coefficient: 1.8 },
+      { type: 'condition', condition: CONDITION.CRIPPLED, stacks: 1, duration: 7 }
     ])
   },
   [ID.STAGGERING_BLOW]: {
@@ -133,17 +102,9 @@ export const WARRIOR_WEAPONS_HAMMER_SKILL_MECHANICS: Readonly<Record<number, Ski
       {
         type: 'strike',
         coefficient: 1.5,
-        comboFinishers: [
-          {
-            ownerId: 'warrior',
-            finisherType: COMBO_FINISHER.WHIRL
-          }
-        ]
+        comboFinishers: [{ ownerId: 'warrior', finisherType: COMBO_FINISHER.WHIRL }]
       },
-      {
-        type: 'control',
-        controlKind: CONTROL.KNOCKBACK
-      }
+      { type: 'control', controlKind: CONTROL.KNOCKBACK }
     ])
   },
   [ID.BACKBREAKER]: {
@@ -157,14 +118,8 @@ export const WARRIOR_WEAPONS_HAMMER_SKILL_MECHANICS: Readonly<Record<number, Ski
     castTimeMs: 880,
     // Share impact timing while preserving independent payloads and declaration order.
     effects: impactEffects({ atMs: 680, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        coefficient: 2.25
-      },
-      {
-        type: 'control',
-        controlKind: CONTROL.KNOCKDOWN
-      }
+      { type: 'strike', coefficient: 2.25 },
+      { type: 'control', controlKind: CONTROL.KNOCKDOWN }
     ]),
     sideEffects: [{ on: 'castCommit', do: { type: 'rechargeReset', skillIds: [ID.FIERCE_BLOW] } }]
   }

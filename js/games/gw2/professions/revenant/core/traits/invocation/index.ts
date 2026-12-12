@@ -24,11 +24,7 @@ import { REVENANT_ELITE_INVOCATIONS } from '#gw2/professions/revenant/data/legen
 
 export const chargedMists = defineTrait({
   id: TRAIT.CHARGED_MISTS,
-  balance: {
-    resourceGain: 75,
-    threshold: 10,
-    effects: []
-  }
+  balance: { resourceGain: 75, threshold: 10, effects: [] }
 });
 
 export const ferociousAggression = defineTrait({
@@ -49,9 +45,7 @@ export const ferociousAggression = defineTrait({
 
 export const incensedResponse = defineTrait({
   id: TRAIT.INCENSED_RESPONSE,
-  balance: {
-    effects: [{ name: BOON.MIGHT, type: 'boon', boon: BOON.MIGHT, duration: 8, stacks: 5 }]
-  },
+  balance: { effects: [{ name: BOON.MIGHT, type: 'boon', boon: BOON.MIGHT, duration: 8, stacks: 5 }] },
   triggers: [
     {
       on: 'buff.applied',
@@ -76,9 +70,7 @@ export const incensedResponse = defineTrait({
 
 export const invokersRage = defineTrait({
   id: TRAIT.INVOKERS_RAGE,
-  balance: {
-    effects: [{ type: 'boon', boon: BOON.FURY, duration: 5, stacks: 1 }]
-  },
+  balance: { effects: [{ type: 'boon', boon: BOON.FURY, duration: 5, stacks: 1 }] },
   triggers: [onTriggerPoint(legendInvoked, { run: invokeInvokersRage })]
 });
 

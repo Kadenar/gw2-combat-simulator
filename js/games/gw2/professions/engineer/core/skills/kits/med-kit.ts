@@ -72,14 +72,7 @@ export const ENGINEER_MED_KIT_SKILL_MECHANICS: Readonly<Record<string, SkillDefi
     cooldown: 8,
     kitId: ID.MED_KIT,
     castTimeMs: 360,
-    effects: [
-      {
-        type: 'boon',
-        boon: BOON.REGENERATION,
-        duration: 3,
-        stacks: 1
-      }
-    ]
+    effects: [{ type: 'boon', boon: BOON.REGENERATION, duration: 3, stacks: 1 }]
   },
   [ID.CLEANSING_FIELD]: {
     name: 'Cleansing Field',
@@ -121,12 +114,7 @@ export const ENGINEER_MED_KIT_SKILL_MECHANICS: Readonly<Record<string, SkillDefi
     cooldown: 20,
     kitId: ID.MED_KIT,
     castTimeMs: 680,
-    comboFinishers: [
-      {
-        ownerId: 'engineer',
-        finisherType: COMBO_FINISHER.BLAST
-      }
-    ],
+    comboFinishers: [{ ownerId: 'engineer', finisherType: COMBO_FINISHER.BLAST }],
     effects: [
       {
         type: 'boon',

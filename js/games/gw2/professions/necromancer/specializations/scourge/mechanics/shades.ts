@@ -73,10 +73,7 @@ function shadeStrike(runtime: NecromancerRuntime, cast: RuntimeCast<NecromancerS
       name: 'Sand Shade - Strike',
       skillWeapon: 'Unequipped',
       coefficient: effectNumber(profile, strike, 'coefficient'),
-      metadata: {
-        necromancerShroudSkillOne: true,
-        ...shadeDhuumfireParameters(profile)
-      }
+      metadata: { necromancerShroudSkillOne: true, ...shadeDhuumfireParameters(profile) }
     });
 
     emissionRuntime.effects.emit({

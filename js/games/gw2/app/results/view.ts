@@ -217,10 +217,7 @@ export function createGw2SimulationViewModel(app: ProfessionAppState): Simulatio
     resolveSkillIcon: (row) => resultSkillIcon(app, row as ResultIconRow),
     placeholderIcon: PLACEHOLDER_ICON,
     skillBreakdownClassName: `${app.adapter?.id || 'simulation'}-skill-breakdown`,
-    sortState: {
-      column: app._skillSortCol,
-      direction: app._skillSortDir
-    },
+    sortState: { column: app._skillSortCol, direction: app._skillSortDir },
     onSortStateChange(nextState) {
       app._skillSortCol = nextState.column;
       app._skillSortDir = nextState.direction;

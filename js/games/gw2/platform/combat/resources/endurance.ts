@@ -47,10 +47,7 @@ function segmentSample(from: number, to: number): number {
 
 /** Shares self-Vigor history for recovery and readiness while professions retain their rate policy. */
 export function* vigorEnduranceIntervals(
-  context: {
-    readonly vigorWindows: () => readonly BoonWindow[];
-    readonly config: Pick<Gw2Config, 'boons'>;
-  },
+  context: { readonly vigorWindows: () => readonly BoonWindow[]; readonly config: Pick<Gw2Config, 'boons'> },
   start: number,
   end: number,
   rateAt: (vigor: boolean, at: number) => number,
@@ -131,11 +128,7 @@ export function spendEndurance(state: Readonly<ResourceClock>, amount: number, a
 
 /** Adds a non-negative endurance grant up to the supplied cap and anchors regeneration at the grant timestamp. */
 export function grantEndurance(state: Readonly<ResourceClock>, amount: number, at: number): ResourceClock {
-  return {
-    ...state,
-    value: grantCapped(state.value, amount, state.maximum),
-    updatedAt: Math.max(state.updatedAt, at)
-  };
+  return { ...state, value: grantCapped(state.value, amount, state.maximum), updatedAt: Math.max(state.updatedAt, at) };
 }
 
 /** Finds the fractional threshold before applying tick detection, so boon boundaries cannot change earned progress. */
@@ -194,11 +187,7 @@ export function enduranceIntervalsReadyAt(
 ): number | null {
   if (!resourceAtLeast(Math.max(0, state.maximum), cost)) return null;
 
-  let current = {
-    ...state,
-    value: cappedResource(state.value, state.maximum),
-    updatedAt: state.updatedAt
-  };
+  let current = { ...state, value: cappedResource(state.value, state.maximum), updatedAt: state.updatedAt };
   for (const interval of intervals) {
     const start = Math.max(current.updatedAt, interval.start);
 

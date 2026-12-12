@@ -14,12 +14,7 @@ const VIRTUOSO_MECHANIC_SKILLS = Object.freeze([
 ]);
 
 const VIRTUOSO_EFFECT_PRESENTATIONS: readonly ProfessionEffectPresentation[] = Object.freeze([
-  {
-    id: 'mesmer-deadly-blades',
-    kind: 'deadly-blades',
-    name: 'Deadly Blades',
-    color: '#e38a8a'
-  }
+  { id: 'mesmer-deadly-blades', kind: 'deadly-blades', name: 'Deadly Blades', color: '#e38a8a' }
 ]);
 
 export const virtuosoUi: MesmerUiSlice = Object.freeze({
@@ -33,9 +28,5 @@ export const virtuosoUi: MesmerUiSlice = Object.freeze({
   effectPresentations: () => [...VIRTUOSO_EFFECT_PRESENTATIONS],
   paletteGroups: (context: MesmerUiContext) => mesmerMechanicPaletteGroups(context, VIRTUOSO_MECHANIC_SKILLS, 'blades'),
   resourceViews: (context: MesmerUiContext) =>
-    mesmerResourceViews(context, {
-      id: 'blades',
-      singular: 'blade',
-      plural: 'blades'
-    })
+    mesmerResourceViews(context, { id: 'blades', singular: 'blade', plural: 'blades' })
 });

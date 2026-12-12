@@ -20,44 +20,17 @@ export const BERSERKER_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition<
     castTimeMs: 960,
     interruptCommitMs: 920,
     // Retain a field crossed during the leap even when it expires before landing.
-    comboFinishers: [
-      {
-        ownerId: 'warrior',
-        finisherType: COMBO_FINISHER.LEAP,
-        fieldSelectionAnchor: 'castStart'
-      }
-    ],
+    comboFinishers: [{ ownerId: 'warrior', finisherType: COMBO_FINISHER.LEAP, fieldSelectionAnchor: 'castStart' }],
     // Share impact timing while preserving independent payloads and declaration order.
     effects: impactEffects({ atMs: 840, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        coefficient: 2.5
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.CRIPPLED,
-        stacks: 1,
-        duration: 5
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.VULNERABILITY,
-        stacks: 10,
-        duration: 8
-      },
-      {
-        type: 'boon',
-        boon: BOON.AEGIS,
-        duration: 3,
-        stacks: 1
-      }
+      { type: 'strike', coefficient: 2.5 },
+      { type: 'condition', condition: CONDITION.CRIPPLED, stacks: 1, duration: 5 },
+      { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 10, duration: 8 },
+      { type: 'boon', boon: BOON.AEGIS, duration: 3, stacks: 1 }
     ]),
     sideEffects: [
       // Base duration combines with selected trait extensions in the mode owner.
-      {
-        on: 'castCommit',
-        do: { type: 'warrior.berserk-extension' }
-      },
+      { on: 'castCommit', do: { type: 'warrior.berserk-extension' } },
       {
         on: 'castCommit',
         do: {
@@ -83,21 +56,9 @@ export const BERSERKER_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition<
     castTimeMs: 500,
     skillWeapon: WEAPON.RIFLE,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 2.2,
-        hits: 1
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.BURNING,
-        stacks: 1,
-        duration: 10
-      },
-      {
-        type: 'control',
-        controlKind: CONTROL.DAZE
-      }
+      { type: 'strike', coefficient: 2.2, hits: 1 },
+      { type: 'condition', condition: CONDITION.BURNING, stacks: 1, duration: 10 },
+      { type: 'control', controlKind: CONTROL.DAZE }
     ]
   },
   [ID.SKULL_GRINDER]: {
@@ -113,33 +74,11 @@ export const BERSERKER_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition<
     castTimeMs: 333,
     skillWeapon: WEAPON.MACE,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1.5,
-        hits: 1
-      },
-      {
-        type: 'control',
-        controlKind: CONTROL.DAZE
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.BLEEDING,
-        stacks: 4,
-        duration: 8
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.CONFUSION,
-        stacks: 5,
-        duration: 3
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.CRIPPLED,
-        stacks: 1,
-        duration: 8
-      }
+      { type: 'strike', coefficient: 1.5, hits: 1 },
+      { type: 'control', controlKind: CONTROL.DAZE },
+      { type: 'condition', condition: CONDITION.BLEEDING, stacks: 4, duration: 8 },
+      { type: 'condition', condition: CONDITION.CONFUSION, stacks: 5, duration: 3 },
+      { type: 'condition', condition: CONDITION.CRIPPLED, stacks: 1, duration: 8 }
     ]
   },
   [ID.ARC_DIVIDER]: {
@@ -180,20 +119,10 @@ export const BERSERKER_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition<
     burst: true,
     primalBurst: true,
     castTimeMs: 360,
-    comboFields: [
-      {
-        ownerId: 'warrior',
-        fieldType: COMBO_FIELD.FIRE,
-        duration: 4,
-        startAnchor: 'castEnd'
-      }
-    ],
+    comboFields: [{ ownerId: 'warrior', fieldType: COMBO_FIELD.FIRE, duration: 4, startAnchor: 'castEnd' }],
     // Share timing defaults while preserving each packet, effect order, and local schedule.
     effects: impactEffects({ timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        ticks: [320, 2320, 4320].map((atMs) => ({ atMs, coefficient: 0.5 }))
-      },
+      { type: 'strike', ticks: [320, 2320, 4320].map((atMs) => ({ atMs, coefficient: 0.5 })) },
       {
         type: 'condition',
         ticks: [320, 2320, 4320].map((atMs) => ({ atMs, condition: CONDITION.BURNING, stacks: 1, duration: 3 }))
@@ -218,23 +147,12 @@ export const BERSERKER_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition<
         // Wild Blow always critically hits, regardless of precision.
         forceCrit: true
       },
-      {
-        type: 'control',
-        controlKind: CONTROL.DAZE
-      },
-      {
-        type: 'boon',
-        boon: BOON.FURY,
-        duration: 8,
-        stacks: 1
-      }
+      { type: 'control', controlKind: CONTROL.DAZE },
+      { type: 'boon', boon: BOON.FURY, duration: 8, stacks: 1 }
     ],
     sideEffects: [
       // Base duration combines with selected trait extensions in the mode owner.
-      {
-        on: 'castCommit',
-        do: { type: 'warrior.berserk-extension' }
-      },
+      { on: 'castCommit', do: { type: 'warrior.berserk-extension' } },
       {
         on: 'castCommit',
         do: {
@@ -259,29 +177,13 @@ export const BERSERKER_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition<
     castTimeMs: 520,
     // Share impact timing while preserving independent payloads and declaration order.
     effects: impactEffects({ atMs: 320, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        coefficient: 1.5
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.BLEEDING,
-        stacks: 4,
-        duration: 10
-      },
-      {
-        type: 'boon',
-        boon: BOON.STABILITY,
-        duration: 2,
-        stacks: 2
-      }
+      { type: 'strike', coefficient: 1.5 },
+      { type: 'condition', condition: CONDITION.BLEEDING, stacks: 4, duration: 10 },
+      { type: 'boon', boon: BOON.STABILITY, duration: 2, stacks: 2 }
     ]),
     sideEffects: [
       // Base duration combines with selected trait extensions in the mode owner.
-      {
-        on: 'castCommit',
-        do: { type: 'warrior.berserk-extension' }
-      },
+      { on: 'castCommit', do: { type: 'warrior.berserk-extension' } },
       {
         on: 'castCommit',
         do: {
@@ -342,10 +244,7 @@ export const BERSERKER_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition<
     // Reset live primal skills only after the completed heal's adrenaline grant.
     sideEffects: [
       // Base duration combines with selected trait extensions in the mode owner.
-      {
-        on: 'castCommit',
-        do: { type: 'warrior.berserk-extension' }
-      },
+      { on: 'castCommit', do: { type: 'warrior.berserk-extension' } },
       {
         on: 'castCommit',
         do: {
@@ -373,10 +272,7 @@ export const BERSERKER_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition<
     effects: [],
     sideEffects: [
       // Base duration combines with selected trait extensions in the mode owner.
-      {
-        on: 'castCommit',
-        do: { type: 'warrior.berserk-extension' }
-      },
+      { on: 'castCommit', do: { type: 'warrior.berserk-extension' } },
       {
         on: 'castCommit',
         do: {
@@ -406,21 +302,12 @@ export const BERSERKER_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition<
     interruptCommitMs: 760,
     // Share impact timing while preserving independent payloads and declaration order.
     effects: impactEffects({ atMs: 760, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        coefficient: 4.5
-      },
-      {
-        type: 'control',
-        controlKind: CONTROL.STUN
-      }
+      { type: 'strike', coefficient: 4.5 },
+      { type: 'control', controlKind: CONTROL.STUN }
     ]),
     sideEffects: [
       // Base duration combines with selected trait extensions in the mode owner.
-      {
-        on: 'castCommit',
-        do: { type: 'warrior.berserk-extension' }
-      },
+      { on: 'castCommit', do: { type: 'warrior.berserk-extension' } },
       {
         on: 'castCommit',
         do: {
@@ -451,10 +338,7 @@ export const BERSERKER_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition<
     interruptCommitMs: 1560,
     // Share timing defaults while preserving each packet, effect order, and local schedule.
     effects: impactEffects({ timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        ticks: [400, 640, 880, 1120, 1320, 1560].map((atMs) => ({ atMs, coefficient: 0.33 }))
-      },
+      { type: 'strike', ticks: [400, 640, 880, 1120, 1320, 1560].map((atMs) => ({ atMs, coefficient: 0.33 })) },
       {
         type: 'condition',
         ticks: [400, 640, 880, 1120, 1320, 1560].map((atMs) => ({
@@ -480,17 +364,8 @@ export const BERSERKER_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition<
     castTimeMs: 720,
     dualWieldCastTimeMs: 480,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 3,
-        hits: 1
-      },
-      {
-        type: 'boon',
-        boon: BOON.MIGHT,
-        duration: 5,
-        stacks: 5
-      }
+      { type: 'strike', coefficient: 3, hits: 1 },
+      { type: 'boon', boon: BOON.MIGHT, duration: 5, stacks: 5 }
     ]
   },
   [ID.RUPTURING_SMASH]: {
@@ -511,23 +386,10 @@ export const BERSERKER_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition<
         type: 'strike',
         coefficient: 2.75,
         hits: 1,
-        comboFinishers: [
-          {
-            ownerId: 'warrior',
-            finisherType: COMBO_FINISHER.BLAST
-          }
-        ]
+        comboFinishers: [{ ownerId: 'warrior', finisherType: COMBO_FINISHER.BLAST }]
       },
-      {
-        type: 'condition',
-        condition: CONDITION.IMMOBILIZED,
-        stacks: 1,
-        duration: 2
-      },
-      {
-        type: 'control',
-        controlKind: CONTROL.DAZE
-      }
+      { type: 'condition', condition: CONDITION.IMMOBILIZED, stacks: 1, duration: 2 },
+      { type: 'control', controlKind: CONTROL.DAZE }
     ]
   },
   [ID.SLICING_MAELSTROM]: {
@@ -553,13 +415,7 @@ export const BERSERKER_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition<
       }
     ],
     skillWeapon: WEAPON.DAGGER,
-    effects: [
-      {
-        type: 'strike',
-        coefficient: 2.5,
-        hits: 1
-      }
-    ]
+    effects: [{ type: 'strike', coefficient: 2.5, hits: 1 }]
   },
   [ID.RAMPART_SPLITTER]: {
     name: 'Rampart Splitter',
@@ -574,11 +430,7 @@ export const BERSERKER_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition<
     castTimeMs: 333,
     skillWeapon: WEAPON.STAFF,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1.5,
-        hits: 1
-      },
+      { type: 'strike', coefficient: 1.5, hits: 1 },
       {
         type: 'boon',
         audience: { recipients: RECIPIENT.PARTY, maximumRecipients: 5 },
@@ -607,31 +459,17 @@ export const BERSERKER_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition<
         type: 'strike',
         ticks: [
           { atMs: 240, coefficient: 0.75 },
-          {
-            atMs: 440,
-            coefficient: 0.75
-          },
+          { atMs: 440, coefficient: 0.75 },
           { atMs: 600, coefficient: 0.75 },
-          {
-            atMs: 800,
-            coefficient: 0.75
-          },
+          { atMs: 800, coefficient: 0.75 },
           { atMs: 960, coefficient: 0.75 },
-          {
-            atMs: 1160,
-            coefficient: 0.75
-          },
+          { atMs: 1160, coefficient: 0.75 },
           { atMs: 1280, coefficient: 0.75 }
         ],
         timingAnchor: 'castStart',
         timingScale: 'cast'
       },
-      {
-        type: 'condition',
-        condition: CONDITION.VULNERABILITY,
-        stacks: 2,
-        duration: 5
-      }
+      { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 2, duration: 5 }
     ]
   }
 };

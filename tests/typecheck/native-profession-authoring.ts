@@ -76,9 +76,7 @@ const core = defineNativeModule({
           when: (_runtime, event, details) => event.actorType === 'player' && Boolean(details.hitContext?.critEligible)
         }
       ],
-      hooks: {
-        modifyEffects: (_runtime, _cast, effects) => effects
-      },
+      hooks: { modifyEffects: (_runtime, _cast, effects) => effects },
       lifetime: {
         onCastCommit(runtime: MechanicContext<{ core: { coreValue: number } }>, cast) {
           runtime.profession.core.coreValue += cast.skill.id === 1 ? 1 : 0;
@@ -86,19 +84,12 @@ const core = defineNativeModule({
       },
       attributes: ({ balanceContext }) => ({
         attributeEffects: [
-          {
-            kind: 'flat',
-            to: 'Power',
-            amount: balanceContext.catalog.balanceProfiles.length,
-            feedsConversions: 'none'
-          }
+          { kind: 'flat', to: 'Power', amount: balanceContext.catalog.balanceProfiles.length, feedsConversions: 'none' }
         ]
       })
     })
   ],
-  state: {
-    create: () => ({ coreValue: 1, resolvedCoreValue: 2 })
-  },
+  state: { create: () => ({ coreValue: 1, resolvedCoreValue: 2 }) },
   hooks: {
     initialize(runtime: MechanicContext<{ core: { coreValue: number; resolvedCoreValue: number } }>) {
       // Hook callbacks consume the canonical state shape used by the family factory.
@@ -115,11 +106,7 @@ const elite = defineNativeModule({
   state: { create: () => ({ eliteValue: 'active' as const }) }
 });
 
-const profession = defineNativeProfession({
-  id: 'fixture',
-  name: 'Fixture',
-  modules: [core, elite]
-});
+const profession = defineNativeProfession({ id: 'fixture', name: 'Fixture', modules: [core, elite] });
 
 const applicationProfession = withPatchPreview(profession, null);
 
@@ -319,15 +306,7 @@ if (false) {
     state: { create: () => ({}) },
     // @ts-expect-error Modules no longer declare a separate execution or resolution engine.
     resolution: {
-      reactions: [
-        {
-          phase: 'scheduler',
-          eventType: 'damage',
-          id: 'invalid.phase',
-          order: 0,
-          handler: () => undefined
-        }
-      ]
+      reactions: [{ phase: 'scheduler', eventType: 'damage', id: 'invalid.phase', order: 0, handler: () => undefined }]
     }
   });
 

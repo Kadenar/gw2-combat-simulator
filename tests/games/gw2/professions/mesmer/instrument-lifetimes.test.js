@@ -48,11 +48,7 @@ function instrumentContext(traits = [TRAIT.FORTISSIMO]) {
   };
   const profession = mesmerProfession.resolveProfession(config);
   const events = [];
-  const state = {
-    time: 0,
-    activeWeaponSet: 1,
-    profession: profession.createState(config)
-  };
+  const state = { time: 0, activeWeaponSet: 1, profession: profession.createState(config) };
   const emit = (event) => {
     const result = { ...event, eventOrder: events.length };
     events.push(result);
@@ -218,14 +214,7 @@ test('shorter instrument replays replace their own window without reviving old b
   context.start = 7.341;
   const skill = { ...context.helpers.skillsById.get(ID.CRESCENDO), damageAtMs: 0 };
   troubadourHooks.tasks['mesmer.crescendo'](context, {
-    cast: {
-      skill,
-      start: 7.341,
-      fullEnd: 7.341,
-      effectiveEnd: 7.341,
-      command: {},
-      id: 'crescendo'
-    }
+    cast: { skill, start: 7.341, fullEnd: 7.341, effectiveEnd: 7.341, command: {}, id: 'crescendo' }
   });
   const strike = context.events.find((event) => event.skillId === ID.CRESCENDO);
   assert.ok(

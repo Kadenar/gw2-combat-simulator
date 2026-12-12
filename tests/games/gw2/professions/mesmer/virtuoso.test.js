@@ -32,19 +32,10 @@ test('Deadly Blades activates only after a completed Virtuoso Bladesong', () => 
 });
 
 test('Infinite Forge refunds two blades only after a completed five-blade Bladesong', () => {
-  const config = defaultSimulationConfig({
-    specialization: 'Virtuoso',
-    selectedTraitIds: [TRAIT.INFINITE_FORGE]
-  });
+  const config = defaultSimulationConfig({ specialization: 'Virtuoso', selectedTraitIds: [TRAIT.INFINITE_FORGE] });
   const observeRefund = (shatter) => [shatter, { name: '__wait', waitMs: 1000 }];
-  const fullShatter = simulateMesmer(observeRefund('Bladesong Harmony'), {
-    ...config,
-    initialResource: 5
-  });
-  const partialShatter = simulateMesmer(observeRefund('Bladesong Harmony'), {
-    ...config,
-    initialResource: 4
-  });
+  const fullShatter = simulateMesmer(observeRefund('Bladesong Harmony'), { ...config, initialResource: 5 });
+  const partialShatter = simulateMesmer(observeRefund('Bladesong Harmony'), { ...config, initialResource: 4 });
   const interruptedShatter = simulateMesmer(observeRefund({ name: 'Bladesong Harmony', interruptMs: 100 }), {
     ...config,
     initialResource: 5
@@ -64,10 +55,7 @@ test('Infinite Forge refunds two blades only after a completed five-blade Blades
 test('Cry of Pain improves every Bladesong Sorrow confusion packet', () => {
   const result = simulateMesmer(
     ['Bladesong Sorrow', { name: '__wait', waitMs: 2000 }],
-    defaultSimulationConfig({
-      selectedTraitIds: [TRAIT.CRY_OF_PAIN],
-      initialResource: 5
-    })
+    defaultSimulationConfig({ selectedTraitIds: [TRAIT.CRY_OF_PAIN], initialResource: 5 })
   );
   const confusion = result.resolvedEvents.filter(
     (event) => event.type === 'condition' && event.skillName === 'Bladesong Sorrow' && event.condition === 'Confusion'
@@ -85,10 +73,7 @@ test('Maim the Disillusioned follows each damaging Virtuoso bladesong hit', () =
   for (const skillName of skills) {
     const result = simulateMesmer(
       [skillName, { name: '__wait', waitMs: 5000 }],
-      defaultSimulationConfig({
-        selectedTraitIds: [TRAIT.MAIM_THE_DISILLUSIONED],
-        initialResource: 5
-      })
+      defaultSimulationConfig({ selectedTraitIds: [TRAIT.MAIM_THE_DISILLUSIONED], initialResource: 5 })
     );
     const hits = result.resolvedEvents.filter((event) => event.type === 'damage' && event.skillName === skillName);
     const hitTimes = hits.map((event) => Number(event.at.toFixed(3)));
@@ -186,17 +171,11 @@ test('Virtuoso cast-end blade spends retain their owning activation for the time
 test('Bloodsong needs real bleeding and does not treat blade hits as bleeding', () => {
   const withoutJaggedMind = simulateMesmer(
     ['Unstable Bladestorm', { name: '__wait', waitMs: 8000 }],
-    defaultSimulationConfig({
-      initialResource: 0,
-      selectedTraitIds: [TRAIT.BLOODSONG]
-    })
+    defaultSimulationConfig({ initialResource: 0, selectedTraitIds: [TRAIT.BLOODSONG] })
   );
   const withJaggedMind = simulateMesmer(
     ['Unstable Bladestorm', { name: '__wait', waitMs: 8000 }],
-    defaultSimulationConfig({
-      initialResource: 0,
-      selectedTraitIds: [TRAIT.BLOODSONG, TRAIT.JAGGED_MIND]
-    })
+    defaultSimulationConfig({ initialResource: 0, selectedTraitIds: [TRAIT.BLOODSONG, TRAIT.JAGGED_MIND] })
   );
 
   assert.equal(withoutJaggedMind.planningState.profession[STATE.BLADES].value, 0);
@@ -218,24 +197,14 @@ test('Mesmer critical traits consume the same seeded hit outcomes in both modes'
   const config = defaultSimulationConfig({
     specialization: 'Virtuoso',
     selectedTraitIds: [TRAIT.JAGGED_MIND, TRAIT.DEADLY_BLADES],
-    attributeInputs: baseAttributeInputs({
-      ...defaults.attributeInputs.weaponSets[0].commonTotals,
-      precision: 1945
-    }),
-    boons: {
-      ...defaults.boons,
-      fury: false
-    },
+    attributeInputs: baseAttributeInputs({ ...defaults.attributeInputs.weaponSets[0].commonTotals, precision: 1945 }),
+    boons: { ...defaults.boons, fury: false },
     sigilSets: [
       { names: [], strikeAdd: 0, conditionAdd: 0 },
       { names: [], strikeAdd: 0, conditionAdd: 0 }
     ]
   });
-  const run = (mode, seed = 37) =>
-    simulateMesmer(rotation, {
-      ...config,
-      randomness: { mode, seed }
-    });
+  const run = (mode, seed = 37) => simulateMesmer(rotation, { ...config, randomness: { mode, seed } });
 
   const stochastic = run('stochastic');
   const hits = stochastic.resolvedEvents.filter(
@@ -330,10 +299,7 @@ test('Geomancy crosses Bloodsong after four canonical trait bleeds', () => {
     defaultSimulationConfig({
       initialResource: 0,
       selectedTraitIds: [TRAIT.BLOODSONG, TRAIT.JAGGED_MIND],
-      attributeInputs: baseAttributeInputs({
-        ...defaults.attributeInputs.weaponSets[0].commonTotals,
-        precision: 4000
-      }),
+      attributeInputs: baseAttributeInputs({ ...defaults.attributeInputs.weaponSets[0].commonTotals, precision: 4000 }),
       sigilSets: [
         { names: [], strikeAdd: 0, conditionAdd: 0 },
         { names: ['Geomancy'], strikeAdd: 0, conditionAdd: 0 }

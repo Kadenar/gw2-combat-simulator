@@ -31,10 +31,7 @@ export function instrumentSkill(
         : Number(instrument.hits) > 0
           ? [{ name: 'Strike', type: 'strike' as const, coefficient: instrument.coefficient, hits: instrument.hits }]
           : []),
-      ...(instrument.conditions || []).map((status) => ({
-        ...status,
-        name: status.condition
-      }))
+      ...(instrument.conditions || []).map((status) => ({ ...status, name: status.condition }))
     ]
   };
 }

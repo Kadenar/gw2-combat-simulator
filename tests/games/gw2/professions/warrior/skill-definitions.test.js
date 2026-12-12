@@ -111,13 +111,7 @@ test('Dragon Roar packet removal preserves magazine spending and recharge', () =
   const family = withPatchPreview(warriorProfession, {
     id: patchId,
     label: 'Magazine owner',
-    professions: {
-      warrior: {
-        skills: {
-          [ID.DRAGONS_ROAR]: { removeEffects: [{ type: 'strike', name: 'Strike' }] }
-        }
-      }
-    }
+    professions: { warrior: { skills: { [ID.DRAGONS_ROAR]: { removeEffects: [{ type: 'strike', name: 'Strike' }] } } } }
   });
   const config = { specialization: 'Core', patchId, primaryWeapon: 'Axe', secondaryWeapon: 'Pistol' };
   const result = observeGw2Runtime({ profession: family.runtimeFor(config), config, rotation: [ID.DRAGONS_ROAR] });
@@ -137,11 +131,7 @@ test('signet passive attributes use selected skill fields and native readiness',
     id: patchId,
     label: 'Signet owner',
     professions: {
-      warrior: {
-        skills: {
-          [ID.SIGNET_OF_MIGHT]: { fields: { 'attributeBonuses.power': { from: 180, to: 240 } } }
-        }
-      }
+      warrior: { skills: { [ID.SIGNET_OF_MIGHT]: { fields: { 'attributeBonuses.power': { from: 180, to: 240 } } } } }
     }
   });
   const balanceContext = family.resolvePatch({ id: patchId }).balanceContext;

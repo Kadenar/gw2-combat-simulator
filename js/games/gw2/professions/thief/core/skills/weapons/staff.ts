@@ -27,11 +27,7 @@ export const THIEF_WEAPONS_STAFF_SKILL_MECHANICS: Readonly<Record<number, SkillD
         timingAnchor: 'castEnd',
         timingScale: 'fixed'
       },
-      {
-        type: 'control',
-        actorType: ACTOR.PLAYER,
-        controlKind: CONTROL.KNOCKDOWN
-      }
+      { type: 'control', actorType: ACTOR.PLAYER, controlKind: CONTROL.KNOCKDOWN }
     ]
   },
   [ID.STAFF_STRIKE]: {
@@ -87,19 +83,11 @@ export const THIEF_WEAPONS_STAFF_SKILL_MECHANICS: Readonly<Record<number, SkillD
     cooldown: 0,
     castTimeMs: 760,
     interruptMode: 'per-packet',
-    comboFinishers: [
-      {
-        ownerId: 'thief',
-        finisherType: COMBO_FINISHER.WHIRL
-      }
-    ],
+    comboFinishers: [{ ownerId: 'thief', finisherType: COMBO_FINISHER.WHIRL }],
     effects: [
       {
         type: 'strike',
-        ticks: [160, 320, 520, 680].map((atMs) => ({
-          atMs,
-          coefficient: 2.1 / 4
-        })),
+        ticks: [160, 320, 520, 680].map((atMs) => ({ atMs, coefficient: 2.1 / 4 })),
         name: 'Punishing Strikes',
         actorType: ACTOR.PLAYER,
         timingAnchor: 'castStart',
@@ -125,20 +113,12 @@ export const THIEF_WEAPONS_STAFF_SKILL_MECHANICS: Readonly<Record<number, SkillD
     cooldown: 0,
     castTimeMs: 720,
     interruptMode: 'per-packet',
-    comboFinishers: [
-      {
-        ownerId: 'thief',
-        finisherType: COMBO_FINISHER.WHIRL
-      }
-    ],
+    comboFinishers: [{ ownerId: 'thief', finisherType: COMBO_FINISHER.WHIRL }],
     // Share timing defaults while preserving each packet, effect order, and local schedule.
     effects: impactEffects({ timingAnchor: 'castStart', timingScale: 'cast' }, [
       {
         type: 'strike',
-        ticks: [120, 240, 320].map((atMs) => ({
-          atMs,
-          coefficient: 2.22 / 3
-        })),
+        ticks: [120, 240, 320].map((atMs) => ({ atMs, coefficient: 2.22 / 3 })),
         name: 'Weakening Whirl',
         actorType: ACTOR.PLAYER
       },
@@ -162,20 +142,8 @@ export const THIEF_WEAPONS_STAFF_SKILL_MECHANICS: Readonly<Record<number, SkillD
     cooldown: 0,
     castTimeMs: 200,
     effects: impactEffects({ atMs: 0, timingAnchor: 'castEnd', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        coefficient: 1,
-        hits: 1,
-        name: 'Debilitating Arc',
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.CRIPPLED,
-        stacks: 1,
-        duration: 6,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'strike', coefficient: 1, hits: 1, name: 'Debilitating Arc', actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.CRIPPLED, stacks: 1, duration: 6, actorType: ACTOR.PLAYER }
     ]),
     // Expose the follow-up on commitment; its declaration owns the window.
     sideEffects: [{ on: 'castCommit', do: { type: 'flipArm', skillId: ID.HELMET_BREAKER } }]
@@ -199,11 +167,7 @@ export const THIEF_WEAPONS_STAFF_SKILL_MECHANICS: Readonly<Record<number, SkillD
         timingAnchor: 'castEnd',
         timingScale: 'fixed'
       },
-      {
-        type: 'control',
-        actorType: ACTOR.PLAYER,
-        controlKind: CONTROL.DAZE
-      }
+      { type: 'control', actorType: ACTOR.PLAYER, controlKind: CONTROL.DAZE }
     ],
     // A committed follow-up consumes its window and restores the parent.
     sideEffects: [{ on: 'castCommit', do: { type: 'flipConsume', skillId: ID.HELMET_BREAKER } }]
@@ -221,22 +185,13 @@ export const THIEF_WEAPONS_STAFF_SKILL_MECHANICS: Readonly<Record<number, SkillD
     effects: [
       {
         type: 'strike',
-        ticks: [160, 360, 520].map((atMs) => ({
-          atMs,
-          coefficient: 1.8 / 3
-        })),
+        ticks: [160, 360, 520].map((atMs) => ({ atMs, coefficient: 1.8 / 3 })),
         name: 'Dust Strike',
         actorType: ACTOR.PLAYER,
         timingAnchor: 'castStart',
         timingScale: 'cast'
       },
-      {
-        type: 'condition',
-        condition: CONDITION.BLINDNESS,
-        stacks: 1,
-        duration: 1,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'condition', condition: CONDITION.BLINDNESS, stacks: 1, duration: 1, actorType: ACTOR.PLAYER }
     ]
   },
   [ID.VAULT]: {

@@ -23,14 +23,7 @@ export const REVENANT_DWARF_SKILL_MECHANICS: Readonly<Record<number, SkillDefini
     // The upkeep lifecycle owns drain and scheduling; this legend owns the pulse payload below.
     castTimeMs: 0,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 0.2,
-        hits: 1,
-        atMs: 0,
-        name: 'Vengeful Hammers',
-        actorType: ACTOR.EFFECT
-      }
+      { type: 'strike', coefficient: 0.2, hits: 1, atMs: 0, name: 'Vengeful Hammers', actorType: ACTOR.EFFECT }
     ],
     sideEffects: UPKEEP_ACTIVATION
   },
@@ -46,20 +39,8 @@ export const REVENANT_DWARF_SKILL_MECHANICS: Readonly<Record<number, SkillDefini
     castTimeMs: 360,
     // The live chain retains its strike and replaces Slow with Cripple; target distance is not simulated.
     effects: [
-      {
-        type: 'strike',
-        coefficient: 0.5,
-        hits: 1,
-        name: 'Forced Engagement',
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.CRIPPLED,
-        stacks: 1,
-        duration: 5,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'strike', coefficient: 0.5, hits: 1, name: 'Forced Engagement', actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.CRIPPLED, stacks: 1, duration: 5, actorType: ACTOR.PLAYER }
     ]
   },
   [ID.RELEASE_HAMMERS]: {
@@ -88,14 +69,7 @@ export const REVENANT_DWARF_SKILL_MECHANICS: Readonly<Record<number, SkillDefini
     legendId: 'LegendaryDwarf',
     castTimeMs: 680,
     energyPaidAt: 'castCommit',
-    effects: [
-      {
-        type: 'boon',
-        boon: BOON.RESOLUTION,
-        duration: 5,
-        stacks: 1
-      }
-    ]
+    effects: [{ type: 'boon', boon: BOON.RESOLUTION, duration: 5, stacks: 1 }]
   },
   [ID.RITE_OF_THE_GREAT_DWARF]: {
     name: 'Rite of the Great Dwarf',
@@ -120,20 +94,8 @@ export const REVENANT_DWARF_SKILL_MECHANICS: Readonly<Record<number, SkillDefini
     legendId: 'LegendaryDwarf',
     castTimeMs: 200,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1.5,
-        hits: 1,
-        name: 'Inspiring Reinforcement',
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.WEAKNESS,
-        stacks: 1,
-        duration: 6,
-        actorType: ACTOR.PLAYER
-      },
+      { type: 'strike', coefficient: 1.5, hits: 1, name: 'Inspiring Reinforcement', actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.WEAKNESS, stacks: 1, duration: 6, actorType: ACTOR.PLAYER },
       {
         type: 'boon',
         audience: { recipients: RECIPIENT.PARTY, maximumRecipients: 5 },

@@ -17,20 +17,10 @@ export const WARRIOR_WEAPONS_RIFLE_SKILL_MECHANICS: Readonly<Record<number, Skil
     // Ordinary repeatable attack; excluded from player-input metrics.
     castTimeMs: 600,
     // Rifle projectile finishers stay declarative so each emitted shot uses the shared combo scheduler.
-    comboFinishers: [
-      {
-        ownerId: 'warrior',
-        finisherType: COMBO_FINISHER.PROJECTILE,
-        chance: 0.2
-      }
-    ],
+    comboFinishers: [{ ownerId: 'warrior', finisherType: COMBO_FINISHER.PROJECTILE, chance: 0.2 }],
     // Share impact timing while preserving independent payloads and declaration order.
     effects: impactEffects({ atMs: 480, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        coefficient: 1,
-        hits: 1
-      },
+      { type: 'strike', coefficient: 1, hits: 1 },
       {
         type: 'boon',
         audience: { recipients: RECIPIENT.PARTY, maximumRecipients: 5 },
@@ -52,13 +42,7 @@ export const WARRIOR_WEAPONS_RIFLE_SKILL_MECHANICS: Readonly<Record<number, Skil
 
     castTimeMs: 1760,
     interruptMode: 'per-packet',
-    comboFinishers: [
-      {
-        ownerId: 'warrior',
-        finisherType: COMBO_FINISHER.PROJECTILE,
-        chance: 0.2
-      }
-    ],
+    comboFinishers: [{ ownerId: 'warrior', finisherType: COMBO_FINISHER.PROJECTILE, chance: 0.2 }],
     effects: [
       {
         type: 'strike',
@@ -88,24 +72,9 @@ export const WARRIOR_WEAPONS_RIFLE_SKILL_MECHANICS: Readonly<Record<number, Skil
     castTimeMs: 560,
     // Share impact timing while preserving independent payloads and declaration order.
     effects: impactEffects({ atMs: 480, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        coefficient: 1.6,
-        hits: 1,
-        damageKind: 'explosion'
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.CRIPPLED,
-        stacks: 1,
-        duration: 5
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.VULNERABILITY,
-        stacks: 10,
-        duration: 10
-      }
+      { type: 'strike', coefficient: 1.6, hits: 1, damageKind: 'explosion' },
+      { type: 'condition', condition: CONDITION.CRIPPLED, stacks: 1, duration: 5 },
+      { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 10, duration: 10 }
     ])
   },
   [ID.BRUTAL_SHOT]: {
@@ -121,31 +90,11 @@ export const WARRIOR_WEAPONS_RIFLE_SKILL_MECHANICS: Readonly<Record<number, Skil
     // Movement classification drives completed Brave Stride rewards.
     movementSkill: true,
     castTimeMs: 500,
-    comboFinishers: [
-      {
-        ownerId: 'warrior',
-        finisherType: COMBO_FINISHER.PROJECTILE,
-        chance: 1
-      }
-    ],
+    comboFinishers: [{ ownerId: 'warrior', finisherType: COMBO_FINISHER.PROJECTILE, chance: 1 }],
     effects: [
-      {
-        type: 'strike',
-        coefficient: 1,
-        hits: 1
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.IMMOBILIZED,
-        stacks: 1,
-        duration: 1.5
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.VULNERABILITY,
-        stacks: 8,
-        duration: 12
-      }
+      { type: 'strike', coefficient: 1, hits: 1 },
+      { type: 'condition', condition: CONDITION.IMMOBILIZED, stacks: 1, duration: 1.5 },
+      { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 8, duration: 12 }
     ]
   },
   [ID.RIFLE_BUTT]: {
@@ -159,15 +108,8 @@ export const WARRIOR_WEAPONS_RIFLE_SKILL_MECHANICS: Readonly<Record<number, Skil
     castTimeMs: 480,
     // Share impact timing while preserving independent payloads and declaration order.
     effects: impactEffects({ atMs: 440, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        coefficient: 1,
-        hits: 1
-      },
-      {
-        type: 'control',
-        controlKind: CONTROL.KNOCKBACK
-      }
+      { type: 'strike', coefficient: 1, hits: 1 },
+      { type: 'control', controlKind: CONTROL.KNOCKBACK }
     ]),
     // Completed strikes restock the live rifle catalog and reset its bursts.
     sideEffects: [{ on: 'castCommit', do: { type: 'warrior.rifle-restock' } }]

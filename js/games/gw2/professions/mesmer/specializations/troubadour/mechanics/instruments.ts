@@ -143,11 +143,7 @@ export function afterimageInstrumentAttack(
   for (const condition of data.conditions || [])
     buildMesmerConditions(context, skill.name, damageAt, condition, ownership.source, '', ownership).forEach(
       (packet) => {
-        context.effects.emit({
-          ...delivery,
-          kind: 'packet',
-          event: packet
-        });
+        context.effects.emit({ ...delivery, kind: 'packet', event: packet });
       }
     );
 
@@ -187,11 +183,7 @@ export function startTroubadourInstrument(
   const packet = buildMesmerPacket(
     replaceTroubadourInstrumentWindow(troubadourState.from(context.profession).instruments, instrument, at, expiresAt)
   );
-  context.effects.emit({
-    ...delivery,
-    kind: 'packet',
-    event: packet
-  });
+  context.effects.emit({ ...delivery, kind: 'packet', event: packet });
 }
 
 /** Spend notes once when playing begins so duration and on-use rewards share the same instrument state. */
@@ -204,9 +196,7 @@ function commitInstrument(
   delivery: EffectDelivery = {}
 ): void {
   at = gw2Time(at);
-  const spent = consumeMesmerResources(context, at, {
-    activationId: cast.id
-  });
+  const spent = consumeMesmerResources(context, at, { activationId: cast.id });
   const instrumentsProfile = requireBalanceProfile(context.helpers, TRAIT.WANDERING_MINSTREL);
   const baseDuration = balanceProfileNumber(instrumentsProfile, 'baseDuration');
   const durationPerNote = balanceProfileNumber(instrumentsProfile, 'durationPerTier');
@@ -227,11 +217,7 @@ function commitInstrument(
       name: skill.name,
       detail: `${data.instrument} playing for ${(baseDuration + spent * durationPerNote).toFixed(0)}s`
     });
-    context.effects.emit({
-      ...delivery,
-      kind: 'packet',
-      event: packet
-    });
+    context.effects.emit({ ...delivery, kind: 'packet', event: packet });
   }
 
   context.fireTrigger(troubadourInstrumentAnnounced, { spent, at });
@@ -265,17 +251,10 @@ export function resolveCrescendo(
       },
       {
         // Preserve the same snapshot for scalar and timeline strikes; the skill owns the damage calculation.
-        metadata: {
-          crescendoInstrumentCount: activeInstruments.size,
-          crescendoEffectiveness: effectiveness
-        }
+        metadata: { crescendoInstrumentCount: activeInstruments.size, crescendoEffectiveness: effectiveness }
       }
     ).forEach((packet) => {
-      context.effects.emit({
-        ...delivery,
-        kind: 'packet',
-        event: packet
-      });
+      context.effects.emit({ ...delivery, kind: 'packet', event: packet });
     });
 
   // Crescendo's single hit applies one Maim proc, independent of active instruments.

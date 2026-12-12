@@ -243,29 +243,14 @@ test('profession registry entries conform to the shared contracts', async () => 
     assert.equal(profession.validateBuild(migrated).valid, true);
     assert.equal(migrated.profession, entry.id);
     assert.deepEqual(profession.migrateBuild(migrated), migrated);
-    const oneWeaponSet = profession.migrateBuild({
-      ...defaults,
-      alternateWeapons: ['', ''],
-      startingWeaponSet: 2
-    });
+    const oneWeaponSet = profession.migrateBuild({ ...defaults, alternateWeapons: ['', ''], startingWeaponSet: 2 });
 
     assert.deepEqual(oneWeaponSet.alternateWeapons, ['', '']);
     assert.equal(oneWeaponSet.startingWeaponSet, 1);
     assert.equal(profession.validateBuild(oneWeaponSet).valid, true);
+    assert.throws(() => profession.migrateBuild({ ...defaults, profession: 'wrong-profession' }), /Cannot load/);
     assert.throws(
-      () =>
-        profession.migrateBuild({
-          ...defaults,
-          profession: 'wrong-profession'
-        }),
-      /Cannot load/
-    );
-    assert.throws(
-      () =>
-        profession.migrateBuild({
-          ...defaults,
-          schemaVersion: defaults.schemaVersion + 1
-        }),
+      () => profession.migrateBuild({ ...defaults, schemaVersion: defaults.schemaVersion + 1 }),
       /Unsupported build schema version/
     );
 
@@ -285,11 +270,7 @@ test('profession registry entries conform to the shared contracts', async () => 
       ].sort()
     );
     assert.equal(typeof result.planningState.profession, 'object');
-    const unknown = simulateGw2({
-      profession,
-      rotation: [{ type: 'cast', skillId: -999 }],
-      config: {}
-    });
+    const unknown = simulateGw2({ profession, rotation: [{ type: 'cast', skillId: -999 }], config: {} });
 
     assert.match(unknown.warnings.map(({ message }) => message).join(' '), /-999: Unknown skill/);
 
@@ -383,10 +364,7 @@ test('build validation reports malformed specializations across skill-loadout st
   for (const professionId of ['thief', 'revenant']) {
     const entry = professionRegistry.find(({ id }) => id === professionId);
     const profession = await entry.loadProfession();
-    const result = profession.validateBuild({
-      ...profession.createBuildDefaults(),
-      specializations: {}
-    });
+    const result = profession.validateBuild({ ...profession.createBuildDefaults(), specializations: {} });
 
     assert.equal(result.valid, false, professionId);
     assert.ok(result.errors.includes('specializations must be an array.'), professionId);
@@ -411,10 +389,7 @@ describe('native build codecs', () => {
         /Unsupported build schema version/
       );
       for (let version = 0; version <= defaults.schemaVersion; version += 1) {
-        const migrated = profession.migrateBuild({
-          ...defaults,
-          schemaVersion: version
-        });
+        const migrated = profession.migrateBuild({ ...defaults, schemaVersion: version });
 
         assert.equal(migrated.schemaVersion, defaults.schemaVersion, `${entry.id} v${version}`);
         assert.equal(profession.validateBuild(migrated).valid, true);
@@ -431,11 +406,7 @@ describe('native build codecs', () => {
 
     test(`${entry.id} sanitizes shared equipment fields`, async () => {
       const { profession, defaults } = await load();
-      const missingSigils = profession.migrateBuild({
-        ...defaults,
-        schemaVersion: 0,
-        weaponSigils: undefined
-      });
+      const missingSigils = profession.migrateBuild({ ...defaults, schemaVersion: 0, weaponSigils: undefined });
 
       assert.deepEqual(missingSigils.weaponSigils, defaults.weaponSigils);
 
@@ -468,10 +439,7 @@ describe('native build codecs', () => {
 
       if (twoHanded) {
         assert.deepEqual(
-          profession.migrateBuild({
-            ...defaults,
-            weapons: [twoHanded, defaults.weapons[1] || 'invalid']
-          }).weapons,
+          profession.migrateBuild({ ...defaults, weapons: [twoHanded, defaults.weapons[1] || 'invalid'] }).weapons,
           [twoHanded, '']
         );
       }
@@ -521,10 +489,7 @@ describe('native build codecs', () => {
 
       const duplicateUtility = {
         ...defaults,
-        selectedSkillIds: {
-          ...defaults.selectedSkillIds,
-          Utility2: defaults.selectedSkillIds.Utility1
-        }
+        selectedSkillIds: { ...defaults.selectedSkillIds, Utility2: defaults.selectedSkillIds.Utility1 }
       };
       const normalizedUtilities = profession.migrateBuild(duplicateUtility);
 
@@ -544,10 +509,7 @@ describe('native build codecs', () => {
 
       if (flip) {
         const slot = flip.type === 'Heal' ? 'Heal' : flip.type === 'Elite' ? 'Elite' : 'Utility1';
-        const withFlip = {
-          ...defaults,
-          selectedSkillIds: { ...defaults.selectedSkillIds, [slot]: flip.id }
-        };
+        const withFlip = { ...defaults, selectedSkillIds: { ...defaults.selectedSkillIds, [slot]: flip.id } };
 
         assert.equal(profession.validateBuild(withFlip).valid, false);
         assert.equal(profession.migrateBuild(withFlip).selectedSkillIds[slot], defaults.selectedSkillIds[slot]);

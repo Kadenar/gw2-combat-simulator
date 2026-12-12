@@ -48,12 +48,7 @@ import { activeBatchCount, refreshBatch } from '#kernel/resources/batch.js';
 /** Owns Empowering Auras tuning and its existing execution behavior. */
 const empoweringAuras = defineTrait({
   id: TRAIT.EMPOWERING_AURAS,
-  balance: {
-    maximumStacks: 5,
-    duration: 10,
-    damageIncreasePerStack: 0.01,
-    conditionDamageIncreasePerStack: 0.01
-  },
+  balance: { maximumStacks: 5, duration: 10, damageIncreasePerStack: 0.01, conditionDamageIncreasePerStack: 0.01 },
   // The trait balance owns the shared cap and independent damage rates; modifiers only apply them.
   modifierRules: [
     {
@@ -95,13 +90,7 @@ const elementalEpitome = defineTrait({
       aura('Water', AURA.FROST, 4),
       aura('Air', AURA.SHOCKING, 3),
       aura('Earth', AURA.MAGNETIC, 3),
-      {
-        type: 'buff',
-        name: 'Empowerment',
-        kind: 'elemental empowerment',
-        stacks: 1,
-        duration: 15
-      }
+      { type: 'buff', name: 'Empowerment', kind: 'elemental empowerment', stacks: 1, duration: 15 }
     ]
   },
   // Aura and combo admission share selection without sharing their independent eligibility rules.
@@ -181,13 +170,7 @@ export const viciousEmpowerment = defineTrait({
   balance: {
     internalCooldown: 0.25,
     effects: [
-      {
-        type: 'buff',
-        name: 'Empowerment',
-        kind: 'elemental empowerment',
-        stacks: 2,
-        duration: 15
-      },
+      { type: 'buff', name: 'Empowerment', kind: 'elemental empowerment', stacks: 2, duration: 15 },
       boon(BOON.MIGHT, BOON.MIGHT, 2, 10)
     ]
   },
@@ -205,10 +188,7 @@ const depthOfElements = defineTrait({
 /** Owns Energized Elements tuning and its existing execution behavior. */
 const energizedElements = defineTrait({
   id: TRAIT.ENERGIZED_ELEMENTS,
-  balance: {
-    resourceGain: 2,
-    effects: [boon(BOON.FURY, BOON.FURY, 1, 2)]
-  },
+  balance: { resourceGain: 2, effects: [boon(BOON.FURY, BOON.FURY, 1, 2)] },
   triggers: [
     onTriggerPoint(catalystTransitionObserved, {
       run: (runtime: ElementalistRuntime, input: ElementalistTransitionDelivery<ElementalistAttunementSwap>) => {
@@ -237,12 +217,7 @@ const spectacularSphere = defineTrait({
   ]
 });
 /** Owns Sphere Specialist tuning and its existing execution behavior. */
-const sphereSpecialist = defineTrait({
-  id: TRAIT.SPHERE_SPECIALIST,
-  balance: {
-    durationMultiplier: 1.5
-  }
-});
+const sphereSpecialist = defineTrait({ id: TRAIT.SPHERE_SPECIALIST, balance: { durationMultiplier: 1.5 } });
 
 /** Register catalyst traits in their existing execution order. */
 export const catalystTraits = [
@@ -409,10 +384,7 @@ function applyEpitomeAura(context: ElementalistRuntime, event: Gw2ResolverEvent)
       triggeredBy: resolverSourceSkill(event),
       priority: Number(event.priority || 0)
     },
-    transform: (packet) => ({
-      ...packet,
-      name: requireBalanceProfile(context.helpers, TRAIT.ELEMENTAL_EPITOME).name
-    })
+    transform: (packet) => ({ ...packet, name: requireBalanceProfile(context.helpers, TRAIT.ELEMENTAL_EPITOME).name })
   });
 }
 
@@ -534,10 +506,7 @@ function applyViciousEmpowerment(context: MechanicCombatContext, event: Gw2Resol
       triggeredBy: resolverSourceSkill(event),
       priority: Number(event.priority || 0)
     },
-    transform: (packet) => ({
-      ...packet,
-      name: requireBalanceProfile(context.helpers, TRAIT.VICIOUS_EMPOWERMENT).name
-    })
+    transform: (packet) => ({ ...packet, name: requireBalanceProfile(context.helpers, TRAIT.VICIOUS_EMPOWERMENT).name })
   });
 
   context.effects.emit({

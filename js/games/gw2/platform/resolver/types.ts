@@ -39,9 +39,7 @@ export interface Gw2ResolverStageDetails {
   'condition-tick.resolved': {
     readonly resolved: NonNullable<ReturnType<Gw2ConditionResolution['handleConditionTick']>>;
   };
-  'control.resolved': {
-    readonly activeConditionStackCount: Gw2ConditionResolution['activeConditionStackCount'];
-  };
+  'control.resolved': { readonly activeConditionStackCount: Gw2ConditionResolution['activeConditionStackCount'] };
 }
 
 export type Gw2ResolverStage = keyof Gw2ResolverStageDetails;

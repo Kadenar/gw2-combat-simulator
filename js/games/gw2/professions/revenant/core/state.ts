@@ -80,11 +80,7 @@ export function createRevenantCoreState(config: RevenantConfig): RevenantCoreSta
     activeUpkeeps: [],
     embracePulsePhaseMs: null,
     endurance: createResourceClock(ENDURANCE.maximum),
-    enchantedDaggers: {
-      count: 0,
-      expiresAt: 0,
-      readyAt: 0
-    },
+    enchantedDaggers: { count: 0, expiresAt: 0, readyAt: 0 },
     battleScars: [],
     crushingAbyss: [],
     combatBeganAt: null,

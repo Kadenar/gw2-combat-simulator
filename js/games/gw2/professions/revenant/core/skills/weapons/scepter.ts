@@ -127,10 +127,7 @@ export const REVENANT_WEAPONS_SCEPTER_SKILL_MECHANICS: Readonly<Record<number, S
     effects: [
       {
         type: 'strike',
-        ticks: Array.from({ length: 4 }, (_, index) => ({
-          atMs: 480 + index * 1000,
-          coefficient: 1.2 / 4
-        })),
+        ticks: Array.from({ length: 4 }, (_, index) => ({ atMs: 480 + index * 1000, coefficient: 1.2 / 4 })),
         name: 'Pulsing Damage',
         actorType: ACTOR.PLAYER,
         timingAnchor: 'castStart',
@@ -144,13 +141,7 @@ export const REVENANT_WEAPONS_SCEPTER_SKILL_MECHANICS: Readonly<Record<number, S
         name: 'Final Damage',
         actorType: ACTOR.PLAYER
       },
-      {
-        type: 'condition',
-        condition: CONDITION.WEAKNESS,
-        stacks: 1,
-        duration: 3,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'condition', condition: CONDITION.WEAKNESS, stacks: 1, duration: 3, actorType: ACTOR.PLAYER }
     ],
     // The Aura lifecycle pulses these effects as its payload, so the cast itself emits none.
     effectVariants: [{ when: () => true, transform: () => [] }],
@@ -194,27 +185,9 @@ export const REVENANT_WEAPONS_SCEPTER_SKILL_MECHANICS: Readonly<Record<number, S
     energyCost: 5,
     castTimeMs: 520,
     effects: [
-      {
-        type: 'condition',
-        condition: CONDITION.VULNERABILITY,
-        stacks: 1,
-        duration: 10,
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.CRIPPLED,
-        stacks: 1,
-        duration: 2,
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.SLOW,
-        stacks: 1,
-        duration: 1,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'condition', condition: CONDITION.VULNERABILITY, stacks: 1, duration: 10, actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.CRIPPLED, stacks: 1, duration: 2, actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.SLOW, stacks: 1, duration: 1, actorType: ACTOR.PLAYER }
     ],
     // This enemy tether offers cancellation and then a pull; ally-target boon payloads do not apply.
     sideEffects: [{ on: 'castCommit', do: { type: 'revenant.start-bond' } }]
@@ -273,10 +246,7 @@ function startRevenantBond(runtime: RevenantRuntime, cast: RuntimeCast<RevenantS
     availableAt: gw2Time(runtime.time + 1),
     expiresAt: matureAt
   });
-  const window = runtime.armFlip(ID.OTHERWORLDLY_ATTRACTION_ENEMY, {
-    availableAt: matureAt,
-    expiresAt
-  });
+  const window = runtime.armFlip(ID.OTHERWORLDLY_ATTRACTION_ENEMY, { availableAt: matureAt, expiresAt });
   runtime.schedule(REVENANT_BOND_EXPIRY, expiresAt, window.identity);
 }
 

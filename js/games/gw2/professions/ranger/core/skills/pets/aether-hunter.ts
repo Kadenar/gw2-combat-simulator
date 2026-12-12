@@ -96,13 +96,7 @@ export const RANGER_CORE_AETHER_HUNTER_PET_SKILL_MECHANICS: Readonly<Record<numb
     // Breach's launch accompanies its resurfacing strike before the pet can resume basic attacks.
     // Retain the API coefficient: the unquickened sample's lower damage does not isolate a scaling change.
     effects: impactEffects({ atMs: 880, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        coefficient: 0.7,
-        hits: 1,
-        source: 'ranger-pet',
-        actorType: ACTOR.SUMMON
-      },
+      { type: 'strike', coefficient: 0.7, hits: 1, source: 'ranger-pet', actorType: ACTOR.SUMMON },
       { type: 'control', controlKind: CONTROL.LAUNCH, source: 'ranger-pet', actorType: ACTOR.SUMMON }
     ])
   })

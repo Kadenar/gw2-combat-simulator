@@ -64,18 +64,12 @@ function createTempestApp(rotation = [], { tempestTraits = '1-1-2', alacrity = t
   const commands = rotation.map((entry) =>
     typeof entry === 'number'
       ? { type: 'wait', durationMs: entry }
-      : {
-          type: 'cast',
-          skillId: catalog.skills.find((candidate) => candidate.name === entry).id
-        }
+      : { type: 'cast', skillId: catalog.skills.find((candidate) => candidate.name === entry).id }
   );
   const defaults = elementalistProfession.createBuildDefaults();
   const build = elementalistAppAdapter.toApplicationBuild({
     ...defaults,
-    assumptions: {
-      ...defaults.assumptions,
-      alacrity
-    },
+    assumptions: { ...defaults.assumptions, alacrity },
     specializations: [
       { name: 'Fire', traits: '1-1-1' },
       { name: 'Air', traits: '1-1-1' },
@@ -113,9 +107,7 @@ function createTempestApp(rotation = [], { tempestTraits = '1-1-2', alacrity = t
         patch: elementalistAppAdapter.profession.resolvePatch({ id: app.patch.id ?? 'current' })
       })
       .simulationConfig(),
-    {
-      profession: elementalistProfession
-    }
+    { profession: elementalistProfession }
   );
 
   return app;
@@ -139,10 +131,7 @@ test('Tempest overload palette availability follows the active attunement', () =
   const air = catalog.skillsById.get(29719);
   const fire = catalog.skillsById.get(29706);
 
-  assert.deepEqual(paletteAvailability(capturePaletteInput(app), context, air), {
-    available: true,
-    message: ''
-  });
+  assert.deepEqual(paletteAvailability(capturePaletteInput(app), context, air), { available: true, message: '' });
   assert.deepEqual(paletteAvailability(capturePaletteInput(app), context, fire), {
     available: false,
     message: app.analysis.state.results.planningState.availability[fire.id].reason,

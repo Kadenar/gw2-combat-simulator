@@ -30,10 +30,7 @@ function run(specialization, rotation, { traitTriggers = true, ...config } = {},
   const result = runGuardian(
     rotation,
     { specialization, ...config },
-    {
-      ...options,
-      profession: { runtimeFor: (config) => guardianProfession.runtimeFor(config, { traitTriggers }) }
-    }
+    { ...options, profession: { runtimeFor: (config) => guardianProfession.runtimeFor(config, { traitTriggers }) } }
   );
   assert.deepEqual(result.warnings, []);
   return { result, runtime: observedRuntime(result) };
@@ -73,9 +70,7 @@ test('an explicitly admitted Swift Scholar refund completes in isolation after t
   const { result, runtime } = run(
     'Firebrand',
     [ID.TOME_OF_JUSTICE, cast('Chapter 1: Searing Spell')],
-    {
-      traitTriggers: false
-    },
+    { traitTriggers: false },
     {
       extend: (native) => ({
         onCastStart(runtime, cast) {
@@ -110,11 +105,7 @@ test('Legendary Lore selects only its tome boon, respects isolation and removal,
           const { result } = run(
             'Firebrand',
             [tome, cast(page)],
-            {
-              traitTriggers,
-              selectedTraitIds: selected ? [TRAIT.LEGENDARY_LORE] : [],
-              allies: { count: 2 }
-            },
+            { traitTriggers, selectedTraitIds: selected ? [TRAIT.LEGENDARY_LORE] : [], allies: { count: 2 } },
             {
               catalog: (catalog) =>
                 removed
@@ -185,11 +176,7 @@ test('every Guardian virtue owner grants shared rewards once, and dormant tome r
         const { result } = run(
           specialization,
           [id, ...(specialization === 'Firebrand' ? [ID.STOW_TOME, id] : []), wait(1000)],
-          {
-            traitTriggers,
-            selectedTraitIds: selected ? [TRAIT.INSPIRED_VIRTUE] : [],
-            allies: { count: 2 }
-          }
+          { traitTriggers, selectedTraitIds: selected ? [TRAIT.INSPIRED_VIRTUE] : [], allies: { count: 2 } }
         );
         const granted = buffs(result, 'Inspired Virtue');
         assert.equal(granted.length, Number(selected && traitTriggers), specialization);
@@ -270,10 +257,7 @@ test('Restorative Virtues isolates new reductions and always completes admitted 
     const { result } = run(
       'Willbender',
       [ID.CHAINS_OF_LIGHT],
-      {
-        traitTriggers,
-        selectedTraitIds: [TRAIT.RESTORATIVE_VIRTUES]
-      },
+      { traitTriggers, selectedTraitIds: [TRAIT.RESTORATIVE_VIRTUES] },
       {
         initialize(runtime) {
           state(runtime).justiceUntil = 10;
@@ -331,10 +315,7 @@ test('Luminary retains admitted aura delivery and consumes an old aura before it
     const { result, runtime } = run(
       'Luminary',
       [ID.RADIANT_JUSTICE],
-      {
-        traitTriggers,
-        selectedTraitIds: [TRAIT.JUSTICE_IS_BLIND, TRAIT.SOVEREIGN_OF_LIGHT]
-      },
+      { traitTriggers, selectedTraitIds: [TRAIT.JUSTICE_IS_BLIND, TRAIT.SOVEREIGN_OF_LIGHT] },
       {
         initialize(runtime) {
           state(runtime).lightAuraUntil = 10;
@@ -384,10 +365,7 @@ test('Core Resolution cadence starts only through enabled triggers and admitted 
       const { result } = run(
         'Core',
         [wait(3000)],
-        {
-          traitTriggers,
-          selectedTraitIds: [TRAIT.RIGHTEOUS_INSTINCTS]
-        },
+        { traitTriggers, selectedTraitIds: [TRAIT.RIGHTEOUS_INSTINCTS] },
         {
           initialize(runtime) {
             const event = cause(0, { type: 'buff', kind: 'resolution', duration: 2, stacks: 1 });

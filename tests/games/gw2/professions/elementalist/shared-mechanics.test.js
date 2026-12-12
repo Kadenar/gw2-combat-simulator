@@ -92,10 +92,7 @@ test('cooldown reset also resets native attunement recharge', () => {
     lines: [['Fire'], ['Air'], ['Arcane']],
     rotation: [{ type: 'combat-start' }, 'Air Attunement', { type: 'cooldown-reset' }, 'Fire Attunement'],
     startAttunement: 'Fire',
-    assumptions: {
-      ...elementalistProfession.createBuildDefaults().assumptions,
-      alacrity: false
-    }
+    assumptions: { ...elementalistProfession.createBuildDefaults().assumptions, alacrity: false }
   });
   const fire = result.steps.find((step) => step.skillName === 'Fire Attunement');
 
@@ -183,15 +180,7 @@ test('a concurrent attunement swap preserves the in-flight auto chain', () => {
   const airAttunement = elementalistCatalog.skillsById.get(5494);
   const result = runNative({
     lines: [['Fire'], ['Air'], ['Arcane']],
-    rotation: [
-      'Fire Strike',
-      {
-        type: 'cast',
-        skillId: airAttunement.id,
-        concurrentOffsetMs: 100
-      },
-      'Fire Swipe'
-    ],
+    rotation: ['Fire Strike', { type: 'cast', skillId: airAttunement.id, concurrentOffsetMs: 100 }, 'Fire Swipe'],
     startAttunement: 'Fire',
     weapons: ['Sword', 'Dagger']
   });
@@ -329,10 +318,7 @@ test('Aerial Agility cannot gain attunement carryover before or after its cast c
 test('rotation palette resolves equipped glyphs to the active attunement', () => {
   const build = elementalistAppAdapter.toApplicationBuild({
     ...elementalistProfession.createBuildDefaults(),
-    selectedSkillIds: {
-      ...elementalistProfession.createBuildDefaults().selectedSkillIds,
-      Utility2: 5734
-    }
+    selectedSkillIds: { ...elementalistProfession.createBuildDefaults().selectedSkillIds, Utility2: 5734 }
   });
   const app = paletteInputFixture({
     planning: { availability: {}, profession: { [STATE.PRIMARY_ATTUNEMENT]: 'Air' } },
@@ -753,9 +739,7 @@ test('Spear etching stages replace one another in the weapon palette', () => {
       .paletteWeaponSkills(
         {
           build: { weapons: ['Spear', ''] },
-          professionState: {
-            [STATE.ETCHINGS]: progress ? { 'Etching: Volcano': progress } : {}
-          }
+          professionState: { [STATE.ETCHINGS]: progress ? { 'Etching: Volcano': progress } : {} }
         },
         family
       )

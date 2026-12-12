@@ -52,10 +52,7 @@ for (const format of ['evtc', 'dps-report']) {
                   }
                 ],
                 phases: [{ start: 0, end: 4000, name: 'Full Fight', phaseType: 'Encounter' }],
-                skillMap: {
-                  s62895: { name: "Phantom's Onslaught" },
-                  s62713: { name: "Phantom's Onslaught (Hit)" }
-                }
+                skillMap: { s62895: { name: "Phantom's Onslaught" }, s62713: { name: "Phantom's Onslaught (Hit)" } }
               }),
               revenantCatalog
             );

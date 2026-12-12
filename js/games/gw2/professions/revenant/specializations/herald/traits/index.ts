@@ -37,10 +37,7 @@ import type { RevenantSkill } from '#gw2/professions/revenant/types.js';
 
 const COMPASSION = 'revenant.herald-elevated-compassion';
 
-const coreValue = defineTrait({
-  id: TRAIT.CORE_VALUE,
-  balance: { duration: 1 }
-});
+const coreValue = defineTrait({ id: TRAIT.CORE_VALUE, balance: { duration: 1 } });
 
 /** Retain consumed facets while allowing each facet's bonus to be tuned independently. */
 export const draconicEcho = defineTrait({
@@ -158,11 +155,7 @@ const forcefulPersistence = defineTrait<RevenantSkill>({
 
 const reinforcedPotency = defineTrait({
   id: TRAIT.REINFORCED_POTENCY,
-  balance: {
-    damagePerBoon: 0.02,
-    maximumBoons: 5,
-    attributeBonuses: { concentration: 240 }
-  },
+  balance: { damagePerBoon: 0.02, maximumBoons: 5, attributeBonuses: { concentration: 240 } },
   attributes: traitAttributeEffects(TRAIT.REINFORCED_POTENCY, [
     // This intrinsic Concentration is conversion-eligible, unlike the separate boon-dependent damage bonus.
     { kind: 'flat', to: 'Concentration', feedsConversions: 'all' }

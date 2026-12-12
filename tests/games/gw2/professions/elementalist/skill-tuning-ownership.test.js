@@ -74,10 +74,7 @@ test('Arcane Echo window and Ride the Lightning recharge factor read the selecte
   });
   const result = runElementalist(
     [{ type: 'wait', durationMs: 3000 }],
-    {
-      patchId: 'skill-tuning',
-      selectedTraitIds: []
-    },
+    { patchId: 'skill-tuning', selectedTraitIds: [] },
     {
       profession,
       timeline: [
@@ -208,10 +205,7 @@ test('nested attribute edits preserve sibling grants and isolate the base catalo
   assert.equal(authoringNumericFieldLabel(field), 'Precision bonus (points)');
   // Only attributes the skill actually grants are editable.
   assert.throws(
-    () =>
-      applySkillPatch(elementalistCatalog, {
-        skills: { [id]: { fields: { 'attributeBonuses.power': 100 } } }
-      }),
+    () => applySkillPatch(elementalistCatalog, { skills: { [id]: { fields: { 'attributeBonuses.power': 100 } } } }),
     /does not expose/
   );
   assert.throws(
@@ -235,9 +229,7 @@ test('etching charge requirements are not patchable skill tuning', () => {
   );
   assert.throws(
     () =>
-      applySkillPatch(elementalistCatalog, {
-        skills: { [skill.id]: { fields: { etchingCompletionThreshold: 5 } } }
-      }),
+      applySkillPatch(elementalistCatalog, { skills: { [skill.id]: { fields: { etchingCompletionThreshold: 5 } } } }),
     /unsupported patch field/
   );
 });

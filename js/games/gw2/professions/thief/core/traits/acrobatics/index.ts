@@ -27,10 +27,7 @@ import { THIEF_SKILL_IDS as SKILL, THIEF_TRAIT_IDS as TRAIT } from '#gw2/profess
 /** Owns Fluid Strikes tuning and behavior at the existing execution boundaries. */
 export const fluidStrikes = defineTrait({
   id: TRAIT.FLUID_STRIKES,
-  balance: {
-    damageIncrease: 0.1,
-    duration: 5
-  },
+  balance: { damageIncrease: 0.1, duration: 5 },
   modifierRules: [
     {
       order: 8,
@@ -76,10 +73,7 @@ export const swindlersEquilibrium = defineTrait({
 /** Owns Upper Hand tuning and behavior at the existing execution boundaries. */
 export const upperHand = defineTrait({
   id: TRAIT.UPPER_HAND,
-  balance: {
-    internalCooldown: 2,
-    resourceGain: 1
-  },
+  balance: { internalCooldown: 2, resourceGain: 1 },
   triggers: [
     onTriggerPoint(thiefCastCompleted, {
       when: (_runtime, { cast }: ThiefCastCompletion) => cast.skill.id === SHARED_SKILL_IDS.DODGE,

@@ -118,10 +118,7 @@ export const rightHandStrength = defineTrait({
 /** Owns Radiant Power's live tuning and trait behavior. */
 export const radiantPower = defineTrait({
   id: TRAIT.RADIANT_POWER,
-  balance: {
-    criticalChance: 0.1,
-    attributeBonuses: { ferocity: 150 }
-  },
+  balance: { criticalChance: 0.1, attributeBonuses: { ferocity: 150 } },
   attributes: traitAttributeEffects(TRAIT.RADIANT_POWER, [{ kind: 'flat', to: 'Ferocity', feedsConversions: 'none' }]),
   modifierRules: [
     {
@@ -138,12 +135,7 @@ export const radiantPower = defineTrait({
 /** Owns Radiant Fire's live tuning and trait behavior. */
 export const radiantFire = defineTrait({
   id: TRAIT.RADIANT_FIRE,
-  balance: {
-    conditionDurationBonus: 0.2,
-    rechargeMultiplier: 0.8,
-    durationMultiplier: 1.5,
-    maximumStacks: 2
-  },
+  balance: { conditionDurationBonus: 0.2, rechargeMultiplier: 0.8, durationMultiplier: 1.5, maximumStacks: 2 },
   attributes: ({ balanceContext }) => ({
     traitDurations: {
       'Burning Duration': 100 * balanceNumber(balanceContext.catalog, TRAIT.RADIANT_FIRE, 'conditionDurationBonus')
@@ -173,10 +165,7 @@ export const radiantFire = defineTrait({
 /** Owns Amplified Wrath's live tuning and trait behavior. */
 export const amplifiedWrath = defineTrait({
   id: TRAIT.AMPLIFIED_WRATH,
-  balance: {
-    conditionDamageMultiplier: 1.1,
-    durationMultiplier: 1.2
-  },
+  balance: { conditionDamageMultiplier: 1.1, durationMultiplier: 1.2 },
   modifierRules: [
     {
       // Justice's passive Burning has its own base-duration multiplier.
@@ -202,9 +191,7 @@ export const amplifiedWrath = defineTrait({
 /** Owns Perfect Inscriptions's live tuning and trait behavior. */
 export const perfectInscriptions = defineTrait({
   id: TRAIT.PERFECT_INSCRIPTIONS,
-  balance: {
-    attributeMultiplier: 1.2
-  }
+  balance: { attributeMultiplier: 1.2 }
 });
 
 /** Owns Justice is Blind's live tuning and trait behavior. */
@@ -212,13 +199,7 @@ export const justiceIsBlind = defineTrait({
   id: TRAIT.JUSTICE_IS_BLIND,
   balance: {
     effects: [
-      {
-        type: 'condition',
-        condition: CONDITION.BLINDNESS,
-        stacks: 1,
-        duration: 3,
-        name: 'Blind'
-      },
+      { type: 'condition', condition: CONDITION.BLINDNESS, stacks: 1, duration: 3, name: 'Blind' },
       // Every ready Justice activation admits this aura independently of the Blind component.
       { type: 'aura', name: AURA.LIGHT, aura: AURA.LIGHT, duration: 4 }
     ]

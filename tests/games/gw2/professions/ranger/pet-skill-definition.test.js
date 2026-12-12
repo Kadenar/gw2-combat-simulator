@@ -7,12 +7,7 @@ import { RANGER_CORE_PET_SKILL_MECHANICS } from '#gw2/professions/ranger/core/sk
 import { definePetSkill } from '#gw2/professions/ranger/core/skills/pets/pet-skill.js';
 
 test('pet declarations share independent actor recharge rules without changing authored payloads', () => {
-  const authored = Object.freeze({
-    name: 'Pet action',
-    icon: 'pet.png',
-    cooldown: 12,
-    effects: []
-  });
+  const authored = Object.freeze({ name: 'Pet action', icon: 'pet.png', cooldown: 12, effects: [] });
   const defined = definePetSkill(authored);
   assert.equal(defined.cooldown, authored.cooldown);
   assert.equal(defined.effects, authored.effects);

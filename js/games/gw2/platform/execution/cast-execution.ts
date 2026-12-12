@@ -411,9 +411,7 @@ export function createCastExecution<T extends object>(
       return {
         profile: skill,
         // Delivery owns activation identity so authored child strikes can share a separate roll per source.
-        cast: {
-          independentSourceStrike: effect.type === 'strike' && effect.independentSourceStrike === true
-        },
+        cast: { independentSourceStrike: effect.type === 'strike' && effect.independentSourceStrike === true },
         attribution: {
           ...attribution,
           source: effect.source || profession.id,

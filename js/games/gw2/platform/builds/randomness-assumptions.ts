@@ -9,10 +9,7 @@ import {
 
 type SimulationRandomnessAssumptions = Record<string, unknown>;
 
-const SIMULATION_RANDOMNESS_ASSUMPTION_KEYS = Object.freeze({
-  MODE: 'simulationMode',
-  SEED: 'simulationSeed'
-});
+const SIMULATION_RANDOMNESS_ASSUMPTION_KEYS = Object.freeze({ MODE: 'simulationMode', SEED: 'simulationSeed' });
 
 export const SIMULATION_RANDOMNESS_ASSUMPTION_CONTROLS: ReadonlyArray<ProfessionAssumptionControl> =
   createProfessionAssumptionControls([
@@ -23,14 +20,8 @@ export const SIMULATION_RANDOMNESS_ASSUMPTION_CONTROLS: ReadonlyArray<Profession
       defaultValue: DEFAULT_SIMULATION_RANDOMNESS.mode,
       section: 'simulation',
       options: [
-        {
-          value: SIMULATION_RANDOMNESS_MODES.DETERMINISTIC,
-          label: 'Deterministic seeded'
-        },
-        {
-          value: SIMULATION_RANDOMNESS_MODES.STOCHASTIC,
-          label: 'RNG distribution'
-        }
+        { value: SIMULATION_RANDOMNESS_MODES.DETERMINISTIC, label: 'Deterministic seeded' },
+        { value: SIMULATION_RANDOMNESS_MODES.STOCHASTIC, label: 'RNG distribution' }
       ]
     },
     // Persist the seed as a build assumption so shared builds reproduce the same proc rolls.

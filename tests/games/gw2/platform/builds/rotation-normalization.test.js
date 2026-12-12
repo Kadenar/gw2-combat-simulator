@@ -74,9 +74,7 @@ test('normalized commands migrate legacy cast options', () => {
   );
   assert.throws(
     () =>
-      normalizeRotation([{ skillId: 900002, doubleEdgeOutcome: 'random' }], testProfession.catalog, {
-        strict: true
-      }),
+      normalizeRotation([{ skillId: 900002, doubleEdgeOutcome: 'random' }], testProfession.catalog, { strict: true }),
     /either success or backfire/
   );
   assert.throws(

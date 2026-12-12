@@ -94,11 +94,7 @@ export const ELEMENTALIST_CORE_PISTOL_SKILL_MECHANICS: Readonly<Record<number, S
           type: 'strike',
           coefficient: 1,
           comboFinishers: [
-            {
-              attemptGroup: 'effect:1:tick:1',
-              ownerId: 'elementalist',
-              finisherType: COMBO_FINISHER.BLAST
-            }
+            { attemptGroup: 'effect:1:tick:1', ownerId: 'elementalist', finisherType: COMBO_FINISHER.BLAST }
           ]
         },
         { type: 'condition', condition: CONDITION.BURNING, stacks: 1, duration: 7 }
@@ -139,17 +135,7 @@ export const ELEMENTALIST_CORE_PISTOL_SKILL_MECHANICS: Readonly<Record<number, S
     skillFamily: 'Weapon skill',
     castTimeMs: 520,
     effects: [
-      {
-        type: 'strike',
-        ticks: [
-          {
-            atMs: 360,
-            coefficient: 0.4
-          }
-        ],
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      }
+      { type: 'strike', ticks: [{ atMs: 360, coefficient: 0.4 }], timingAnchor: 'castStart', timingScale: 'cast' }
     ]
   },
   // Five-shot channel with a Bleeding stack per shot; `per-packet` interruption keeps only the shots
@@ -215,13 +201,7 @@ export const ELEMENTALIST_CORE_PISTOL_SKILL_MECHANICS: Readonly<Record<number, S
     interruptCommitMs: 320,
     // Start the four-second ice field at release, independently of the projectile hit.
     comboFields: [
-      {
-        ownerId: 'elementalist',
-        fieldType: COMBO_FIELD.ICE,
-        duration: 4,
-        startAnchor: 'castStart',
-        startMs: 320
-      }
+      { ownerId: 'elementalist', fieldType: COMBO_FIELD.ICE, duration: 4, startAnchor: 'castStart', startMs: 320 }
     ],
     effects: impactEffects(
       { atMs: 360, timingAnchor: 'castStart', timingScale: 'cast', persistsAfterInterrupt: true },
@@ -326,12 +306,7 @@ export const ELEMENTALIST_CORE_PISTOL_SKILL_MECHANICS: Readonly<Record<number, S
           {
             atMs: 360,
             coefficient: 0,
-            comboFinishers: [
-              {
-                ownerId: 'elementalist',
-                finisherType: COMBO_FINISHER.LEAP
-              }
-            ]
+            comboFinishers: [{ ownerId: 'elementalist', finisherType: COMBO_FINISHER.LEAP }]
           }
         ],
         timingAnchor: 'castStart',
@@ -375,11 +350,7 @@ export const ELEMENTALIST_CORE_PISTOL_SKILL_MECHANICS: Readonly<Record<number, S
         type: 'strike',
         coefficient: 0,
         comboFinishers: [
-          {
-            attemptGroup: 'effect:1:tick:1',
-            ownerId: 'elementalist',
-            finisherType: COMBO_FINISHER.LEAP
-          }
+          { attemptGroup: 'effect:1:tick:1', ownerId: 'elementalist', finisherType: COMBO_FINISHER.LEAP }
         ]
       },
       { type: 'boon', boon: BOON.AEGIS, stacks: 1, duration: 3 }
@@ -463,11 +434,7 @@ export const ELEMENTALIST_CORE_PISTOL_SKILL_MECHANICS: Readonly<Record<number, S
           type: 'strike',
           coefficient: 0.44,
           comboFinishers: [
-            {
-              attemptGroup: 'effect:1:tick:1',
-              ownerId: 'elementalist',
-              finisherType: COMBO_FINISHER.PROJECTILE
-            }
+            { attemptGroup: 'effect:1:tick:1', ownerId: 'elementalist', finisherType: COMBO_FINISHER.PROJECTILE }
           ]
         },
         { type: 'condition', condition: CONDITION.BLEEDING, stacks: 5, duration: 8 },
@@ -492,12 +459,7 @@ export const ELEMENTALIST_CORE_PISTOL_SKILL_MECHANICS: Readonly<Record<number, S
     effects: [
       ...impactEffects({ atMs: 520, timingAnchor: 'castStart', timingScale: 'cast', persistsAfterInterrupt: true }, [
         { type: 'strike', coefficient: 0.2 },
-        {
-          type: 'condition',
-          condition: CONDITION.BURNING,
-          stacks: 2,
-          duration: 6
-        }
+        { type: 'condition', condition: CONDITION.BURNING, stacks: 2, duration: 6 }
       ]),
       ...impactEffects({ atMs: 600, timingAnchor: 'castStart', timingScale: 'cast', persistsAfterInterrupt: true }, [
         { type: 'strike', coefficient: 0.2 },

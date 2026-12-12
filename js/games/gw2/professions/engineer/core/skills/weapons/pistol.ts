@@ -18,13 +18,7 @@ export const ENGINEER_WEAPONS_PISTOL_SKILL_MECHANICS: Readonly<Record<number, Sk
     castTimeMs: 520,
     interruptCommitMs: 360,
     retainsCastLockoutAfterInterrupt: true,
-    comboFinishers: [
-      {
-        ownerId: 'engineer',
-        finisherType: COMBO_FINISHER.PROJECTILE,
-        chance: 0.2
-      }
-    ],
+    comboFinishers: [{ ownerId: 'engineer', finisherType: COMBO_FINISHER.PROJECTILE, chance: 0.2 }],
     // Share one impact timing while preserving independent payloads and declaration order.
     effects: impactEffects(
       { atMs: 400, timingAnchor: 'castStart', timingScale: 'fixed', persistsAfterInterrupt: true },
@@ -37,13 +31,7 @@ export const ENGINEER_WEAPONS_PISTOL_SKILL_MECHANICS: Readonly<Record<number, Sk
           actorType: ACTOR.PLAYER,
           projectile: true
         },
-        {
-          type: 'condition',
-          condition: CONDITION.BLEEDING,
-          stacks: 1,
-          duration: 6,
-          actorType: ACTOR.PLAYER
-        }
+        { type: 'condition', condition: CONDITION.BLEEDING, stacks: 1, duration: 6, actorType: ACTOR.PLAYER }
       ]
     )
   },
@@ -87,28 +75,9 @@ export const ENGINEER_WEAPONS_PISTOL_SKILL_MECHANICS: Readonly<Record<number, Sk
     cooldown: 12,
     castTimeMs: 320,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 0.4,
-        hits: 1,
-        name: 'Static Shot',
-        actorType: ACTOR.PLAYER,
-        projectile: true
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.CONFUSION,
-        stacks: 3,
-        duration: 5,
-        actorType: ACTOR.PLAYER
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.BLINDNESS,
-        stacks: 1,
-        duration: 3,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'strike', coefficient: 0.4, hits: 1, name: 'Static Shot', actorType: ACTOR.PLAYER, projectile: true },
+      { type: 'condition', condition: CONDITION.CONFUSION, stacks: 3, duration: 5, actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.BLINDNESS, stacks: 1, duration: 3, actorType: ACTOR.PLAYER }
     ]
   },
   [ID.BLOWTORCH]: {
@@ -125,21 +94,9 @@ export const ENGINEER_WEAPONS_PISTOL_SKILL_MECHANICS: Readonly<Record<number, Sk
     // Share one impact timing while preserving independent payloads and declaration order.
     effects: impactEffects({ atMs: 280, timingAnchor: 'castStart', timingScale: 'fixed' }, [
       // The flame and burning land before aftercast; scheduling at cast end drops committed shortened casts.
-      {
-        type: 'strike',
-        coefficient: 2,
-        hits: 1,
-        name: 'Maximum Damage',
-        actorType: ACTOR.PLAYER
-      },
+      { type: 'strike', coefficient: 2, hits: 1, name: 'Maximum Damage', actorType: ACTOR.PLAYER },
       // Each Burning stack is a separate application and can trigger its own relic check.
-      {
-        type: 'condition',
-        condition: CONDITION.BURNING,
-        stacks: 3,
-        duration: 4.5,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'condition', condition: CONDITION.BURNING, stacks: 3, duration: 4.5, actorType: ACTOR.PLAYER }
     ])
   },
   [ID.GLUE_SHOT]: {
@@ -151,21 +108,9 @@ export const ENGINEER_WEAPONS_PISTOL_SKILL_MECHANICS: Readonly<Record<number, Sk
     cooldown: 20,
     duration: 5,
     castTimeMs: 560,
-    comboFinishers: [
-      {
-        ownerId: 'engineer',
-        finisherType: COMBO_FINISHER.BLAST
-      }
-    ],
+    comboFinishers: [{ ownerId: 'engineer', finisherType: COMBO_FINISHER.BLAST }],
     effects: [
-      {
-        type: 'strike',
-        coefficient: 2.5,
-        hits: 1,
-        name: 'Glue Shot',
-        actorType: ACTOR.PLAYER,
-        projectile: true
-      },
+      { type: 'strike', coefficient: 2.5, hits: 1, name: 'Glue Shot', actorType: ACTOR.PLAYER, projectile: true },
       {
         type: 'condition',
         ticks: [
@@ -178,13 +123,7 @@ export const ENGINEER_WEAPONS_PISTOL_SKILL_MECHANICS: Readonly<Record<number, Sk
         timingScale: 'fixed',
         actorType: ACTOR.PLAYER
       },
-      {
-        type: 'condition',
-        condition: CONDITION.IMMOBILIZED,
-        stacks: 1,
-        duration: 1.5,
-        actorType: ACTOR.PLAYER
-      }
+      { type: 'condition', condition: CONDITION.IMMOBILIZED, stacks: 1, duration: 1.5, actorType: ACTOR.PLAYER }
     ]
   }
 };

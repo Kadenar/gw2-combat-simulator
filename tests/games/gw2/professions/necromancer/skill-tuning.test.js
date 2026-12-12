@@ -65,9 +65,7 @@ test('Dark Disciple owns patchable Blight capacity, growth cadence, and drain', 
   const native = necromancerProfession.runtimeFor(settings);
   const catalog = applyBalanceProfilePatch(native.catalog, {
     balanceProfiles: {
-      [TRAIT.DARK_DISCIPLE]: {
-        fields: { maximumStacks: 4, blightGain: 3, pulseInterval: 0.5, lifeForceDrain: 1 }
-      }
+      [TRAIT.DARK_DISCIPLE]: { fields: { maximumStacks: 4, blightGain: 3, pulseInterval: 0.5, lifeForceDrain: 1 } }
     }
   });
   const result = observeGw2Runtime({

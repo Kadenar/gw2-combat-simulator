@@ -22,18 +22,9 @@ interface VenomDefinition {
 }
 
 export const VENOMS: readonly VenomDefinition[] = Object.freeze([
-  {
-    skillId: ID.SPIDER_VENOM,
-    skillName: 'Spider Venom'
-  },
-  {
-    skillId: ID.SKALE_VENOM,
-    skillName: 'Skale Venom'
-  },
-  {
-    skillId: ID.DEVOURER_VENOM,
-    skillName: 'Devourer Venom'
-  }
+  { skillId: ID.SPIDER_VENOM, skillName: 'Spider Venom' },
+  { skillId: ID.SKALE_VENOM, skillName: 'Skale Venom' },
+  { skillId: ID.DEVOURER_VENOM, skillName: 'Devourer Venom' }
 ]);
 
 function venomForSkill(skillId: SkillId): VenomDefinition | undefined {
@@ -71,10 +62,7 @@ export function addVenomCharges(
     state.venomChargeBatches[skillId] ?? [],
     createChargeGrant(charges, at + duration),
     at,
-    {
-      order: 'earliest-expiry',
-      maximum: cap
-    }
+    { order: 'earliest-expiry', maximum: cap }
   );
 }
 

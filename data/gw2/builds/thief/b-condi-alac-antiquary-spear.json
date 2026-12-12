@@ -30,36 +30,15 @@
   "utility": "Potent Master Tuning Crystal",
   "jadeBotCore": true,
   "infusions": [
-    {
-      "stat": "Condition Damage",
-      "count": 18
-    },
-    {
-      "stat": "Power",
-      "count": 0
-    }
+    { "stat": "Condition Damage", "count": 18 },
+    { "stat": "Power", "count": 0 }
   ],
   "specializations": [
-    {
-      "name": "Deadly Arts",
-      "traits": "3-2-1"
-    },
-    {
-      "name": "Trickery",
-      "traits": "3-3-3"
-    },
-    {
-      "name": "Antiquary",
-      "traits": "3-2-2"
-    }
+    { "name": "Deadly Arts", "traits": "3-2-1" },
+    { "name": "Trickery", "traits": "3-3-3" },
+    { "name": "Antiquary", "traits": "3-2-2" }
   ],
-  "selectedSkillIds": {
-    "Heal": 13050,
-    "Utility1": 13037,
-    "Utility2": 13026,
-    "Utility3": 13028,
-    "Elite": 77255
-  },
+  "selectedSkillIds": { "Heal": 13050, "Utility1": 13037, "Utility2": 13026, "Utility3": 13028, "Elite": 77255 },
   "selectedDodge": "Dodge",
   "includeInfusions": true,
   "assumptions": {
@@ -67,11 +46,7 @@
     "simulationSeed": 1,
     "criticalDamageMode": "rolled",
     "permanentComboField": "none",
-    "fractal": {
-      "enabled": false,
-      "agonyResistance": 150,
-      "augmentation": "none"
-    },
+    "fractal": { "enabled": false, "agonyResistance": 150, "augmentation": "none" },
     "might": 25,
     "fury": true,
     "quickness": true,
@@ -107,11 +82,5 @@
   "initialPreSteal": 0,
   "initialShadowForce": 0,
   "initialThornsStacks": 0,
-  "transitionDelays": {
-    "weaponSwapMs": 0,
-    "forgeEntryMs": 0,
-    "forgeExitMs": 0,
-    "shroudEntryMs": 0,
-    "shroudExitMs": 0
-  }
+  "transitionDelays": { "weaponSwapMs": 0, "forgeEntryMs": 0, "forgeExitMs": 0, "shroudEntryMs": 0, "shroudExitMs": 0 }
 }

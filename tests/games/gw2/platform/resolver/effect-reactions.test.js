@@ -520,11 +520,7 @@ test('reaction registration revalidates referenced profile values', () => {
     { id: 'amount', name: 'Amount', resourceGain: 1, effects: [] }
   ]);
   const skill = catalog.skills[0];
-  const registry = createEffectReactions(catalog, {
-    hasHandler: () => false,
-    validate: () => {},
-    apply: () => {}
-  });
+  const registry = createEffectReactions(catalog, { hasHandler: () => false, validate: () => {}, apply: () => {} });
   registry.register(skill, skill.effects[0]);
   catalog.balanceProfilesById.set('amount', { ...catalog.balanceProfilesById.get('amount'), resourceGain: -1 });
   assert.throws(() => registry.register(skill, skill.effects[0]), /non-negative/);
@@ -544,10 +540,7 @@ test('resolved combo reactions retain finisher provenance, acceptance gates, and
           comboFinishers: [{ ownerId: 'fixture', finisherType: 'Projectile', chance }]
         }),
         // A sibling packet with the same skill identity must not borrow the first packet's reaction.
-        strike(undefined, {
-          atMs: 200,
-          comboFinishers: [{ ownerId: 'fixture', finisherType: 'Blast' }]
-        })
+        strike(undefined, { atMs: 200, comboFinishers: [{ ownerId: 'fixture', finisherType: 'Blast' }] })
       ],
       {
         skill: {

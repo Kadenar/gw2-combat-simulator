@@ -94,12 +94,7 @@ export const DRUID_BASE_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition
     canCastConcurrently: true,
     // The planted seed detonates later, including after the player releases Celestial Avatar.
     effects: impactEffects({ atMs: SEED_OF_LIFE_DETONATION_MS, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'condition',
-        condition: CONDITION.BLINDNESS,
-        stacks: 1,
-        duration: 4
-      }
+      { type: 'condition', condition: CONDITION.BLINDNESS, stacks: 1, duration: 4 }
     ])
   },
   [ID.LUNAR_IMPACT]: {
@@ -117,12 +112,7 @@ export const DRUID_BASE_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition
       {
         type: 'control',
         controlKind: CONTROL.DAZE,
-        comboFinishers: [
-          {
-            ownerId: 'ranger',
-            finisherType: COMBO_FINISHER.BLAST
-          }
-        ]
+        comboFinishers: [{ ownerId: 'ranger', finisherType: COMBO_FINISHER.BLAST }]
       }
     ])
   },
@@ -167,10 +157,7 @@ export const DRUID_BASE_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition
       {
         weaponStrengthProfileId: 'transform.celestial-avatar',
         type: 'strike',
-        ticks: [520, 1160, 1640].map((atMs) => ({
-          atMs,
-          coefficient: 0.75
-        }))
+        ticks: [520, 1160, 1640].map((atMs) => ({ atMs, coefficient: 0.75 }))
       },
       {
         weaponStrengthProfileId: 'transform.celestial-avatar',
@@ -180,12 +167,7 @@ export const DRUID_BASE_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition
       {
         type: 'condition',
         ticks: [520, 1160, 1640, 2040].flatMap((atMs) => [
-          {
-            atMs,
-            condition: CONDITION.CRIPPLED,
-            stacks: 1,
-            duration: 1
-          },
+          { atMs, condition: CONDITION.CRIPPLED, stacks: 1, duration: 1 },
           { atMs, condition: CONDITION.SLOW, stacks: 1, duration: 1 }
         ])
       },
@@ -202,12 +184,7 @@ export const DRUID_BASE_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition
         actorType: ACTOR.EFFECT,
         ownerActorType: ACTOR.PLAYER,
         canCrit: false,
-        ticks: [2640, 4160, 5680, 7200].map((atMs) => ({
-          atMs,
-          coefficient: 0,
-          flatDamage: 158,
-          canCrit: false
-        }))
+        ticks: [2640, 4160, 5680, 7200].map((atMs) => ({ atMs, coefficient: 0, flatDamage: 158, canCrit: false }))
       },
       {
         // Each Black Hole pulse immobilizes once; there is no additional pull to trigger Blood Moon.

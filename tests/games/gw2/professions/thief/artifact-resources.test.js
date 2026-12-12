@@ -46,10 +46,7 @@ test('Chak Shield refunds two paid weapon uses and preserves charges for free or
 test('Chak Shield caps stacked refunds at four and expired grants cannot fund weapon skills', () => {
   const result = runThief(
     ['Skritt Swipe', 'Chak Shield', 'Chak Shield', 'Chak Shield'],
-    {
-      specialization: 'Antiquary',
-      selectedTraitIds: [TRAIT.METICULOUS_CUSTODIAN]
-    },
+    { specialization: 'Antiquary', selectedTraitIds: [TRAIT.METICULOUS_CUSTODIAN] },
     {
       extend(native) {
         return {

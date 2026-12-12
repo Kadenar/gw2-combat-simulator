@@ -62,8 +62,6 @@ export const weaverHooks = composeRuntimeHooks<ElementalistRuntimeState, Element
       runtime.fireTrigger(weaverCastCompleted, { cast, dualAttunements });
       applyFerventStance(runtime, cast, dualAttunements);
     },
-    tasks: {
-      'elementalist.primordial-stance': primordialStancePulse
-    }
+    tasks: { 'elementalist.primordial-stance': primordialStancePulse }
   }
 ]);

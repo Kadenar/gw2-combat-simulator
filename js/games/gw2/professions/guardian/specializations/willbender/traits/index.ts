@@ -129,9 +129,7 @@ const restorativeVirtues = defineTrait({
     onTriggerPoint(willbenderVirtueOpened, {
       when: (_runtime, { virtue }: WillbenderVirtueBoundary) => virtue === 'resolve',
       run: (runtime: GuardianRuntime, { cause }: WillbenderVirtueBoundary) =>
-        grantVirtueBoon(runtime, TRAIT.RESTORATIVE_VIRTUES, BOON.VIGOR, cause, () => ({
-          recipients: RECIPIENT.SELF
-        }))
+        grantVirtueBoon(runtime, TRAIT.RESTORATIVE_VIRTUES, BOON.VIGOR, cause, () => ({ recipients: RECIPIENT.SELF }))
     }),
     onTriggerPoint(willbenderVirtueTriggered, {
       run: (runtime: GuardianRuntime, { cause }: WillbenderVirtueBoundary) => reduceWeapons(runtime, cause)
@@ -186,15 +184,11 @@ const holyReckoning = defineTrait({
     onTriggerPoint(willbenderVirtueOpened, {
       when: (_runtime, { virtue }: WillbenderVirtueBoundary) => virtue === 'justice',
       run: (runtime: GuardianRuntime, { cause }: WillbenderVirtueBoundary) =>
-        grantVirtueBoon(runtime, TRAIT.HOLY_RECKONING, BOON.FURY, cause, () => ({
-          recipients: RECIPIENT.SELF
-        }))
+        grantVirtueBoon(runtime, TRAIT.HOLY_RECKONING, BOON.FURY, cause, () => ({ recipients: RECIPIENT.SELF }))
     }),
     onTriggerPoint(willbenderVirtueTriggered, {
       run: (runtime: GuardianRuntime, { cause }: WillbenderVirtueBoundary) =>
-        grantVirtueBoon(runtime, TRAIT.HOLY_RECKONING, BOON.MIGHT, cause, () => ({
-          recipients: RECIPIENT.PARTY
-        }))
+        grantVirtueBoon(runtime, TRAIT.HOLY_RECKONING, BOON.MIGHT, cause, () => ({ recipients: RECIPIENT.PARTY }))
     })
   ]
 });
@@ -241,10 +235,7 @@ const phoenixProtocol = defineTrait({
 /** Only tagged flame strikes receive the multiplier; the panel bonus remains eligible for conversions. */
 const powerForPower = defineTrait({
   id: TRAIT.POWER_FOR_POWER,
-  balance: {
-    damageMultiplier: 3,
-    attributeBonuses: { power: 120 }
-  },
+  balance: { damageMultiplier: 3, attributeBonuses: { power: 120 } },
   attributes: traitAttributeEffects(TRAIT.POWER_FOR_POWER, [{ kind: 'flat', to: 'Power', feedsConversions: 'all' }]),
   modifierRules: [
     {
@@ -299,10 +290,7 @@ const searingPact = defineTrait({
 });
 
 /** Training owns the common trigger threshold; each virtue retains its independent live counter. */
-const willbenderTraining = defineTrait({
-  id: TRAIT.WILLBENDER_TRAINING,
-  balance: { threshold: 5 }
-});
+const willbenderTraining = defineTrait({ id: TRAIT.WILLBENDER_TRAINING, balance: { threshold: 5 } });
 
 export const willbenderTraits = [
   willbenderTraining,

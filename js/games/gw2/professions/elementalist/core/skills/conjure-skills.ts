@@ -32,17 +32,7 @@ export const ELEMENTALIST_CONJURE_SKILL_MECHANICS: Readonly<Record<number, Skill
     castTimeMs: 600,
     conjureSourceId: ID.CONJURE_FROST_BOW,
     effects: [
-      {
-        type: 'strike',
-        ticks: [
-          {
-            atMs: 560,
-            coefficient: 0.3
-          }
-        ],
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      }
+      { type: 'strike', ticks: [{ atMs: 560, coefficient: 0.3 }], timingAnchor: 'castStart', timingScale: 'cast' }
     ]
   },
   [ID.FROST_VOLLEY]: {
@@ -63,12 +53,7 @@ export const ELEMENTALIST_CONJURE_SKILL_MECHANICS: Readonly<Record<number, Skill
         ticks: [360, 680, 1000, 1320, 1640].map((atMs) => ({
           atMs,
           coefficient: 0.5,
-          comboFinishers: [
-            {
-              ownerId: 'elementalist',
-              finisherType: COMBO_FINISHER.PROJECTILE
-            }
-          ]
+          comboFinishers: [{ ownerId: 'elementalist', finisherType: COMBO_FINISHER.PROJECTILE }]
         }))
       },
       {
@@ -96,12 +81,7 @@ export const ELEMENTALIST_CONJURE_SKILL_MECHANICS: Readonly<Record<number, Skill
     conjureSourceId: ID.CONJURE_FROST_BOW,
     // Share timing defaults while preserving each packet, effect order, and local schedule.
     effects: impactEffects({ timingAnchor: 'castStart', timingScale: 'cast' }, [
-      {
-        type: 'strike',
-        coefficient: 1.75,
-        hits: 7,
-        atMs: 240
-      },
+      { type: 'strike', coefficient: 1.75, hits: 7, atMs: 240 },
       {
         type: 'condition',
         // Each projectile applies Chilled separately; author the shared payload once without merging applications.
@@ -156,12 +136,7 @@ export const ELEMENTALIST_CONJURE_SKILL_MECHANICS: Readonly<Record<number, Skill
           [
             1320, 1520, 1560, 1800, 1800, 2000, 2040, 2280, 2280, 2480, 2520, 2760, 2760, 2960, 3000, 3240, 3240, 3480,
             3720, 3960, 4240, 4480, 4720
-          ].map((atMs) => ({
-            atMs,
-            condition: CONDITION.BLEEDING,
-            stacks: 1,
-            duration: 3
-          }))
+          ].map((atMs) => ({ atMs, condition: CONDITION.BLEEDING, stacks: 1, duration: 3 }))
         )
       ])
     },
@@ -201,17 +176,7 @@ export const ELEMENTALIST_CONJURE_SKILL_MECHANICS: Readonly<Record<number, Skill
     castTimeMs: 480,
     conjureSourceId: ID.CONJURE_LIGHTNING_HAMMER,
     effects: [
-      {
-        type: 'strike',
-        ticks: [
-          {
-            atMs: 360,
-            coefficient: 1
-          }
-        ],
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      }
+      { type: 'strike', ticks: [{ atMs: 360, coefficient: 1 }], timingAnchor: 'castStart', timingScale: 'cast' }
     ]
   },
   [ID.STATIC_SWING]: {
@@ -228,17 +193,7 @@ export const ELEMENTALIST_CONJURE_SKILL_MECHANICS: Readonly<Record<number, Skill
     castTimeMs: 640,
     conjureSourceId: ID.CONJURE_LIGHTNING_HAMMER,
     effects: [
-      {
-        type: 'strike',
-        ticks: [
-          {
-            atMs: 320,
-            coefficient: 1
-          }
-        ],
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      }
+      { type: 'strike', ticks: [{ atMs: 320, coefficient: 1 }], timingAnchor: 'castStart', timingScale: 'cast' }
     ]
   },
   [ID.THUNDERCLAP]: {
@@ -259,20 +214,10 @@ export const ELEMENTALIST_CONJURE_SKILL_MECHANICS: Readonly<Record<number, Skill
         type: 'strike',
         coefficient: 1.5,
         comboFinishers: [
-          {
-            attemptGroup: 'effect:1:tick:1',
-            ownerId: 'elementalist',
-            finisherType: COMBO_FINISHER.BLAST
-          }
+          { attemptGroup: 'effect:1:tick:1', ownerId: 'elementalist', finisherType: COMBO_FINISHER.BLAST }
         ]
       },
-      {
-        type: 'condition',
-        condition: CONDITION.BLINDNESS,
-        stacks: 1,
-        duration: 3,
-        applications: 1
-      }
+      { type: 'condition', condition: CONDITION.BLINDNESS, stacks: 1, duration: 3, applications: 1 }
     ])
   },
   [ID.LIGHTNING_LEAP]: {
@@ -291,11 +236,7 @@ export const ELEMENTALIST_CONJURE_SKILL_MECHANICS: Readonly<Record<number, Skill
         type: 'strike',
         coefficient: 1,
         comboFinishers: [
-          {
-            attemptGroup: 'effect:1:tick:1',
-            ownerId: 'elementalist',
-            finisherType: COMBO_FINISHER.LEAP
-          }
+          { attemptGroup: 'effect:1:tick:1', ownerId: 'elementalist', finisherType: COMBO_FINISHER.LEAP }
         ]
       },
       { type: 'boon', boon: BOON.QUICKNESS, stacks: 1, duration: 3 }
@@ -372,14 +313,7 @@ export const ELEMENTALIST_CONJURE_SKILL_MECHANICS: Readonly<Record<number, Skill
     cooldown: 25,
     skillFamily: 'Weapon skill',
     castTimeMs: 760,
-    comboFields: [
-      {
-        ownerId: 'elementalist',
-        fieldType: COMBO_FIELD.LIGHTNING,
-        duration: 4,
-        startAnchor: 'castEnd'
-      }
-    ],
+    comboFields: [{ ownerId: 'elementalist', fieldType: COMBO_FIELD.LIGHTNING, duration: 4, startAnchor: 'castEnd' }],
     conjureSourceId: ID.CONJURE_LIGHTNING_HAMMER,
     effects: impactEffects({ atMs: 200, timingAnchor: 'castStart', timingScale: 'cast' }, [
       { type: 'strike', coefficient: 0.5, canCrit: true },

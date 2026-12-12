@@ -43,9 +43,7 @@ test('Forceful Greatsword and Blademaster read the selected recharge profile', (
 
 // Minimal rotations exercise activation contracts without depending on saved benchmark packets.
 test('cancelled Head Butt and Blood Reckoning cannot grant resources or reset a burst', () => {
-  const headButt = simulate('Berserker', [{ name: 'Head Butt', interruptMs: 100 }], {
-    selectedSkillIds: [30343]
-  });
+  const headButt = simulate('Berserker', [{ name: 'Head Butt', interruptMs: 100 }], { selectedSkillIds: [30343] });
   assert.deepEqual(headButt.warnings, []);
   assert.equal(
     headButt.events.some((event) => event.type === 'action' && event.cancelled),

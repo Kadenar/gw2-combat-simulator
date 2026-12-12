@@ -29,10 +29,7 @@ function activeState(result) {
 test('Purity of Word displays the projected countdown and full-pool label', () => {
   // Supply a projected clock directly so presentation checks do not repeat page-generation behavior.
   const pages = { value: 7, maximum: 8, interval: 10, nextAt: 7 };
-  const result = {
-    warnings: [],
-    planningState: { atSeconds: 2, profession: { [STATE.TOME_PAGES]: pages } }
-  };
+  const result = { warnings: [], planningState: { atSeconds: 2, profession: { [STATE.TOME_PAGES]: pages } } };
   const item = activeState(result)['firebrand-purity-of-word'];
   assert.equal(item.value, '5.0s');
   pages.value = pages.maximum;

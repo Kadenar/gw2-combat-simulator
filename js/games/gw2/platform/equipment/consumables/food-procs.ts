@@ -7,10 +7,7 @@ import type { Gw2ResolverRuntime } from '#gw2/platform/resolver/runtime-state.js
 
 type CriticalFoodEffect = (
   { readonly type: 'boon'; readonly boon: BoonId } | { readonly type: 'condition'; readonly name: string }
-) & {
-  readonly stacks: number;
-  readonly duration: number;
-};
+) & { readonly stacks: number; readonly duration: number };
 
 interface CriticalFoodProc {
   readonly foodId: string;

@@ -63,10 +63,7 @@ test('Mirage dodge spends 50 endurance and waits for continuous regeneration', (
     defaultSimulationConfig({
       specialization: 'Mirage',
       initialResource: 0,
-      boons: {
-        ...defaultSimulationConfig().boons,
-        vigor: false
-      }
+      boons: { ...defaultSimulationConfig().boons, vigor: false }
     })
   );
 
@@ -341,21 +338,14 @@ test('Mirage self-Might triggers Relic of Mistburn', () => {
       secondaryWeapon: '',
       initialResource: 0,
       relic: 'Mistburn',
-      boons: {
-        ...defaultSimulationConfig().boons,
-        might: 0
-      }
+      boons: { ...defaultSimulationConfig().boons, might: 0 }
     })
   );
   // Count the resolver-owned grant, not its scheduling prediction.
   const bonusMight = result.resolvedEvents.filter((event) => event.sourceId === `relic.${RELIC_IDS.MISTBURN}`);
 
   assert.deepEqual(
-    bonusMight.map((event) => ({
-      duration: event.duration,
-      stacks: event.stacks,
-      triggeredBy: event.triggeredBy
-    })),
+    bonusMight.map((event) => ({ duration: event.duration, stacks: event.stacks, triggeredBy: event.triggeredBy })),
     [{ duration: 8, stacks: 1, triggeredBy: 'Split Surge' }]
   );
 });
@@ -527,14 +517,8 @@ test('Self-Deception creates a clone only when another clone is active', () => {
     primaryWeapon: 'Axe',
     secondaryWeapon: 'Pistol'
   });
-  const activeClone = simulateMesmer(['Crystal Sands'], {
-    ...config,
-    initialResource: 1
-  });
-  const noClone = simulateMesmer(['Crystal Sands'], {
-    ...config,
-    initialResource: 0
-  });
+  const activeClone = simulateMesmer(['Crystal Sands'], { ...config, initialResource: 1 });
+  const noClone = simulateMesmer(['Crystal Sands'], { ...config, initialResource: 0 });
 
   assert.equal(activeClone.planningState.profession[STATE.RESOURCE], 2);
   assert.equal(noClone.planningState.profession[STATE.RESOURCE], 0);
@@ -560,10 +544,7 @@ test('Desert Distortion and Dune Cloak grant their shatter ambush windows', () =
       specialization: 'Mirage',
       selectedTraitIds: [TRAIT.DUNE_CLOAK],
       initialResource: 3,
-      boons: {
-        ...defaultSimulationConfig().boons,
-        alacrity: false
-      }
+      boons: { ...defaultSimulationConfig().boons, alacrity: false }
     })
   );
 
@@ -571,11 +552,7 @@ test('Desert Distortion and Dune Cloak grant their shatter ambush windows', () =
 
   const twoClones = simulateMesmer(
     ['Mind Wrack'],
-    defaultSimulationConfig({
-      specialization: 'Mirage',
-      selectedTraitIds: [TRAIT.DUNE_CLOAK],
-      initialResource: 2
-    })
+    defaultSimulationConfig({ specialization: 'Mirage', selectedTraitIds: [TRAIT.DUNE_CLOAK], initialResource: 2 })
   );
 
   assert.equal(twoClones.planningState.profession[STATE.AVAILABLE_AMBUSH], null);
@@ -614,11 +591,7 @@ test('Mirage support and cloak traits emit their current effects', () => {
 // Shatter rewards belong between the player's explosion and the explosions contributed by consumed clones.
 test('Phantom Pain strengthens clone shatter explosions after the player explosion', () => {
   const run = (selectedTraitIds) =>
-    simulateMesmer(['Mind Wrack'], {
-      specialization: 'Mirage',
-      initialResource: 3,
-      selectedTraitIds
-    });
+    simulateMesmer(['Mind Wrack'], { specialization: 'Mirage', initialResource: 3, selectedTraitIds });
   const baseline = run([]).resolvedEvents.filter((event) => event.type === 'damage' && event.skillId === ID.MIND_WRACK);
   const result = run([TRAIT.PHANTOM_PAIN]);
   const explosions = result.resolvedEvents.filter(
@@ -850,10 +823,7 @@ test("Nomad's Endurance grants vigor on shatter and uses it for damage", () => {
     primaryWeapon: 'Sword',
     secondaryWeapon: 'Sword',
     initialResource: 0,
-    boons: {
-      ...defaultSimulationConfig().boons,
-      vigor: false
-    }
+    boons: { ...defaultSimulationConfig().boons, vigor: false }
   });
   const without = simulateMesmer(['Mind Wrack', 'Mind Slash'], baseConfig);
   const withTrait = simulateMesmer(['Mind Wrack', 'Mind Slash'], {

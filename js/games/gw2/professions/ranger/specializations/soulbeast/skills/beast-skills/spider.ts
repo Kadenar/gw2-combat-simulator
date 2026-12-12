@@ -16,14 +16,7 @@ export const SOULBEAST_SPIDER_BEAST_SKILL_MECHANICS: Readonly<Record<number, Ski
     cooldown: 15,
     beastmodeSkill: true,
     castTimeMs: 0,
-    effects: [
-      {
-        type: 'condition',
-        condition: CONDITION.POISONED,
-        stacks: 1,
-        duration: 6
-      }
-    ]
+    effects: [{ type: 'condition', condition: CONDITION.POISONED, stacks: 1, duration: 6 }]
   },
   [ID.ENTANGLING_WEB]: {
     name: 'Entangling Web',
@@ -34,11 +27,7 @@ export const SOULBEAST_SPIDER_BEAST_SKILL_MECHANICS: Readonly<Record<number, Ski
     beastmodeSkill: true,
     castTimeMs: 0,
     effects: [
-      {
-        type: 'strike',
-        coefficient: 0.5,
-        hits: 1
-      },
+      { type: 'strike', coefficient: 0.5, hits: 1 },
       // The merged spider web immobilizes on impact (wiki: Entangling_Web_(soulbeast), PvE).
       { type: 'condition', condition: CONDITION.IMMOBILIZED, stacks: 1, duration: 3 }
     ]

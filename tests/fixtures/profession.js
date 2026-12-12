@@ -20,13 +20,7 @@ const catalog = createCanonicalCatalog({
       type: 'Utility',
       slot: 2,
       castTimeMs: 0,
-      effects: [
-        {
-          type: 'custom',
-          eventType: 'fixture.resource',
-          event: { amount: 1 }
-        }
-      ]
+      effects: [{ type: 'custom', eventType: 'fixture.resource', event: { amount: 1 } }]
     }
   ],
   weapons: ['Sword']

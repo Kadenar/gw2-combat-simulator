@@ -43,14 +43,8 @@ export const TEMPEST_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition<El
     effects: TEMPEST_OVERLOAD_EFFECTS[ID.OVERLOAD_FIRE],
     // Only a completed channel locks its attunement; Air also grants Jolt, and non-Water overloads add two etching credits.
     sideEffects: [
-      {
-        on: 'castCommit',
-        do: { type: 'elementalist.tempest.overload-lockout' }
-      },
-      {
-        on: 'castCommit',
-        do: { type: 'elementalist.tempest.etching-credits' }
-      }
+      { on: 'castCommit', do: { type: 'elementalist.tempest.overload-lockout' } },
+      { on: 'castCommit', do: { type: 'elementalist.tempest.etching-credits' } }
     ]
   },
   // Overload Water is modeled for its cast time, recharge, and trait triggers only: its healing
@@ -68,12 +62,7 @@ export const TEMPEST_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition<El
     castTimeMs: 2920,
     effects: TEMPEST_OVERLOAD_EFFECTS[ID.OVERLOAD_WATER],
     // Only a completed channel locks its attunement; Air also grants Jolt, and non-Water overloads add two etching credits.
-    sideEffects: [
-      {
-        on: 'castCommit',
-        do: { type: 'elementalist.tempest.overload-lockout' }
-      }
-    ]
+    sideEffects: [{ on: 'castCommit', do: { type: 'elementalist.tempest.overload-lockout' } }]
   },
   [ID.OVERLOAD_AIR]: {
     name: 'Overload Air',
@@ -88,21 +77,11 @@ export const TEMPEST_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition<El
     castTimeMs: 3200,
     // The channel commits before the remaining aftercast, retaining the storm and completion rewards.
     interruptCommitMs: 3140,
-    comboFields: [
-      {
-        ownerId: 'elementalist',
-        fieldType: COMBO_FIELD.LIGHTNING,
-        duration: 4,
-        startAnchor: 'castEnd'
-      }
-    ],
+    comboFields: [{ ownerId: 'elementalist', fieldType: COMBO_FIELD.LIGHTNING, duration: 4, startAnchor: 'castEnd' }],
     effects: TEMPEST_OVERLOAD_EFFECTS[ID.OVERLOAD_AIR],
     // Only a completed channel locks its attunement; Air also grants Jolt, and non-Water overloads add two etching credits.
     sideEffects: [
-      {
-        on: 'castCommit',
-        do: { type: 'elementalist.tempest.overload-lockout' }
-      },
+      { on: 'castCommit', do: { type: 'elementalist.tempest.overload-lockout' } },
       {
         on: 'castCommit',
         do: {
@@ -112,10 +91,7 @@ export const TEMPEST_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition<El
           effects: [{ name: 'Overload Air - Lightning Jolt', type: 'strike', coefficient: 1.32, hits: 1 }]
         }
       },
-      {
-        on: 'castCommit',
-        do: { type: 'elementalist.tempest.etching-credits' }
-      }
+      { on: 'castCommit', do: { type: 'elementalist.tempest.etching-credits' } }
     ]
   },
   [ID.OVERLOAD_EARTH]: {
@@ -132,14 +108,8 @@ export const TEMPEST_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition<El
     effects: TEMPEST_OVERLOAD_EFFECTS[ID.OVERLOAD_EARTH],
     // Only a completed channel locks its attunement; Air also grants Jolt, and non-Water overloads add two etching credits.
     sideEffects: [
-      {
-        on: 'castCommit',
-        do: { type: 'elementalist.tempest.overload-lockout' }
-      },
-      {
-        on: 'castCommit',
-        do: { type: 'elementalist.tempest.etching-credits' }
-      }
+      { on: 'castCommit', do: { type: 'elementalist.tempest.overload-lockout' } },
+      { on: 'castCommit', do: { type: 'elementalist.tempest.etching-credits' } }
     ]
   },
   [ID.WASH_THE_PAIN_AWAY]: {
@@ -169,12 +139,7 @@ export const TEMPEST_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition<El
     effects: impactEffects({ atMs: 0, timingAnchor: 'castStart', timingScale: 'cast' }, [
       { type: 'aura', aura: AURA.FIRE, duration: 4 },
       { type: 'strike', coefficient: 2.5 },
-      {
-        type: 'condition',
-        condition: CONDITION.BURNING,
-        stacks: 2,
-        duration: 4
-      },
+      { type: 'condition', condition: CONDITION.BURNING, stacks: 2, duration: 4 },
       {
         type: 'boon',
         boon: BOON.FURY,
@@ -229,11 +194,7 @@ export const TEMPEST_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition<El
           type: 'strike',
           coefficient: 0.75,
           comboFinishers: [
-            {
-              attemptGroup: 'effect:5:tick:1',
-              ownerId: 'elementalist',
-              finisherType: COMBO_FINISHER.BLAST
-            }
+            { attemptGroup: 'effect:5:tick:1', ownerId: 'elementalist', finisherType: COMBO_FINISHER.BLAST }
           ]
         },
         { type: 'condition', condition: CONDITION.IMMOBILIZED, stacks: 1, duration: 2 }

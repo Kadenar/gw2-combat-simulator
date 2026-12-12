@@ -64,12 +64,7 @@ export const WARRIOR_WEAPONS_DAGGER_SKILL_MECHANICS: Readonly<Record<number, Ski
       }
     ],
     effects: [
-      {
-        type: 'strike',
-        ticks: [{ atMs: 280, coefficient: 0.65 }],
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      }
+      { type: 'strike', ticks: [{ atMs: 280, coefficient: 0.65 }], timingAnchor: 'castStart', timingScale: 'cast' }
     ]
   },
   [ID.KEEN_STRIKE]: {
@@ -146,25 +141,11 @@ export const WARRIOR_WEAPONS_DAGGER_SKILL_MECHANICS: Readonly<Record<number, Ski
     castTimeMs: 840,
     // Aura Slicer ignores Quickness and Dual Wielding, so its observed timing stays fixed.
     interruptCommitMs: 760,
-    comboFinishers: [
-      {
-        ownerId: 'warrior',
-        finisherType: COMBO_FINISHER.LEAP,
-        fieldSelectionAnchor: 'castStart'
-      }
-    ],
+    comboFinishers: [{ ownerId: 'warrior', finisherType: COMBO_FINISHER.LEAP, fieldSelectionAnchor: 'castStart' }],
     // Share impact timing while preserving independent payloads and declaration order.
     effects: impactEffects({ atMs: 760, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        coefficient: 1.8
-      },
-      {
-        type: 'condition',
-        condition: CONDITION.SLOW,
-        stacks: 1,
-        duration: 1.5
-      }
+      { type: 'strike', coefficient: 1.8 },
+      { type: 'condition', condition: CONDITION.SLOW, stacks: 1, duration: 1.5 }
     ])
   },
   [ID.DISRUPTING_STAB]: {
@@ -181,14 +162,8 @@ export const WARRIOR_WEAPONS_DAGGER_SKILL_MECHANICS: Readonly<Record<number, Ski
     retainsCastLockoutAfterInterrupt: true,
     // Share impact timing while preserving independent payloads and declaration order.
     effects: impactEffects({ atMs: 160, timingAnchor: 'castStart', timingScale: 'cast' }, [
-      {
-        type: 'strike',
-        coefficient: 1.2
-      },
-      {
-        type: 'control',
-        controlKind: CONTROL.DAZE
-      }
+      { type: 'strike', coefficient: 1.2 },
+      { type: 'control', controlKind: CONTROL.DAZE }
     ])
   },
   [ID.WASTRELS_RUIN]: {
@@ -239,14 +214,8 @@ export const WARRIOR_WEAPONS_DAGGER_SKILL_MECHANICS: Readonly<Record<number, Ski
     interruptCommitMs: 440,
     // Damage and daze share the measured 80 ms recovery at both attack speeds.
     effects: impactEffects({ atMs: -80, timingAnchor: 'castEnd', timingScale: 'fixed' }, [
-      {
-        type: 'strike',
-        coefficient: 1.5
-      },
-      {
-        type: 'control',
-        controlKind: CONTROL.DAZE
-      }
+      { type: 'strike', coefficient: 1.5 },
+      { type: 'control', controlKind: CONTROL.DAZE }
     ])
   }
 };

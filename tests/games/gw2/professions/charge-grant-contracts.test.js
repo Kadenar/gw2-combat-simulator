@@ -362,9 +362,10 @@ test('Mistburn retains independent grants, spends newest first, and excludes its
   const react = (runtime, event) =>
     antiquaryResolverEventReactions.damage(runtime, { ...hit, at: runtime.time, ...event });
   const charges = (runtime) =>
-    activeBatches(runtime.profession.specialization.state.mistburn.grants, runtime.time, {
-      order: 'insertion'
-    }).reduce((sum, grant) => sum + grant.count, 0);
+    activeBatches(runtime.profession.specialization.state.mistburn.grants, runtime.time, { order: 'insertion' }).reduce(
+      (sum, grant) => sum + grant.count,
+      0
+    );
   const result = runThief(
     [
       'Skritt Swipe',

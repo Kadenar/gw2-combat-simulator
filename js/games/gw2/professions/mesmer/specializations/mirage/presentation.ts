@@ -17,18 +17,8 @@ const MIRAGE_MECHANIC_SKILLS = Object.freeze([ID.MIND_WRACK, ID.CRY_OF_FRUSTRATI
 /** Publishes Mirage-only timed effects and their chart limits. */
 function mirageEffectPresentations(): ProfessionEffectPresentation[] {
   return [
-    {
-      id: 'mesmer-phantom-pain',
-      kind: 'phantom-pain',
-      name: 'Phantom Pain',
-      color: '#df79bd'
-    },
-    {
-      id: 'mesmer-mirage-cloak',
-      kind: 'mirage-cloak',
-      name: 'Mirage Cloak',
-      color: '#d6b46b'
-    }
+    { id: 'mesmer-phantom-pain', kind: 'phantom-pain', name: 'Phantom Pain', color: '#df79bd' },
+    { id: 'mesmer-mirage-cloak', kind: 'mirage-cloak', name: 'Mirage Cloak', color: '#d6b46b' }
   ];
 }
 
@@ -48,11 +38,7 @@ export const mirageUi: MesmerUiSlice = Object.freeze({
   },
   paletteGroups: (context: MesmerUiContext) => mesmerMechanicPaletteGroups(context, MIRAGE_MECHANIC_SKILLS, 'clones'),
   resourceViews: (context: MesmerUiContext) => [
-    ...mesmerResourceViews(context, {
-      id: 'clones',
-      singular: 'clone',
-      plural: 'clones'
-    }),
+    ...mesmerResourceViews(context, { id: 'clones', singular: 'clone', plural: 'clones' }),
     // Reuse the shared endurance bar under Dodge while keeping clone pips above the shatters.
     {
       id: 'endurance',

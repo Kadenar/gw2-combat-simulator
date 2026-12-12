@@ -22,10 +22,7 @@ export const troubadourModule = defineNativeModule({
     metadataFields: TROUBADOUR_METADATA_FIELDS,
     skills: MESMER_TROUBADOUR_SKILLS
   }),
-  state: {
-    create: troubadourState.create,
-    project: projectTroubadourPlanningState
-  },
+  state: { create: troubadourState.create, project: projectTroubadourPlanningState },
   traitDefinitions: troubadourTraits,
   hooks: troubadourHooks,
   presentation: troubadourUi

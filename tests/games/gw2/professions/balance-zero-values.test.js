@@ -50,15 +50,10 @@ const runRuntimeObserved = ({ profession, config, rotation }) =>
 test('Guardian zero recharge multiplier makes the trait-adjusted skill immediately reusable', () => {
   const result = run(
     guardianProfession,
-    {
-      [GUARDIAN_TRAIT.ZEALOUS_BLADE]: { fields: { rechargeMultiplier: 0 } }
-    },
+    { [GUARDIAN_TRAIT.ZEALOUS_BLADE]: { fields: { rechargeMultiplier: 0 } } },
     'Core',
     ['Whirling Wrath', 'Whirling Wrath'],
-    {
-      primaryWeapon: 'Greatsword',
-      selectedTraitIds: [GUARDIAN_TRAIT.ZEALOUS_BLADE]
-    },
+    { primaryWeapon: 'Greatsword', selectedTraitIds: [GUARDIAN_TRAIT.ZEALOUS_BLADE] },
     runRuntime
   );
   assert.deepEqual(result.warnings, []);
@@ -71,15 +66,10 @@ test('Mesmer rejects zero status duration at the patch boundary', () => {
     () =>
       run(
         mesmerProfession,
-        {
-          [MESMER_TRAIT.ILLUSIONARY_MEMBRANE]: { effects: [{ type: 'buff', duration: 0 }] }
-        },
+        { [MESMER_TRAIT.ILLUSIONARY_MEMBRANE]: { effects: [{ type: 'buff', duration: 0 }] } },
         'Core',
         ['Cry of Frustration', { type: 'wait', durationMs: 1 }],
-        {
-          initialResource: 1,
-          selectedTraitIds: [MESMER_TRAIT.ILLUSIONARY_MEMBRANE]
-        }
+        { initialResource: 1, selectedTraitIds: [MESMER_TRAIT.ILLUSIONARY_MEMBRANE] }
       ),
     /positive duration/
   );
@@ -88,9 +78,7 @@ test('Mesmer rejects zero status duration at the patch boundary', () => {
 test('Harbinger zero Meltdown coefficient emits no strike damage', () => {
   const result = run(
     necromancerProfession,
-    {
-      [NECROMANCER_TRAIT.CASCADING_CORRUPTION]: { effects: [{ type: 'strike', coefficient: 0 }] }
-    },
+    { [NECROMANCER_TRAIT.CASCADING_CORRUPTION]: { effects: [{ type: 'strike', coefficient: 0 }] } },
     'Harbinger',
     // Keep the observation open for Meltdown's delayed explosion, even when its coefficient is zero.
     ['Elixir of Promise', { type: 'wait', durationMs: 1000 }],
@@ -123,9 +111,7 @@ test('Thief zero Quick Pockets gain matches a swap without the trait', () => {
   const baseline = run(thiefProfession, {}, 'Core', rotation, config, runRuntimeObserved);
   const zero = run(
     thiefProfession,
-    {
-      [THIEF_TRAIT.QUICK_POCKETS]: { fields: { resourceGain: 0 } }
-    },
+    { [THIEF_TRAIT.QUICK_POCKETS]: { fields: { resourceGain: 0 } } },
     'Core',
     rotation,
     { ...config, selectedTraitIds: [THIEF_TRAIT.QUICK_POCKETS] },
@@ -146,10 +132,7 @@ test('Zero periodic intervals disable signet pulses without stalling resource ad
     {},
     'Core',
     [{ type: 'wait', durationMs: 4000 }],
-    {
-      initialResource: 0,
-      selectedSkillIds: [10611, 21762]
-    },
+    { initialResource: 0, selectedSkillIds: [10611, 21762] },
     runRuntime,
     // Each equipped signet owns its passive scheduler interval.
     {

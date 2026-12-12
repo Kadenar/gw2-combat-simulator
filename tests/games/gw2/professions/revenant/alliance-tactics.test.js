@@ -225,9 +225,7 @@ test('Urn starvation removes its upkeep and release', () => {
   const result = run(
     ['__combat_start', 'Alliance Tactics', 'Urn of Saint Viktor', wait(3000)],
     { initialEnergy: 2 },
-    {
-      catalog: (catalog) => withSkill(catalog, SKILL.URN_OF_SAINT_VIKTOR, { upkeepCost: 7 })
-    }
+    { catalog: (catalog) => withSkill(catalog, SKILL.URN_OF_SAINT_VIKTOR, { upkeepCost: 7 }) }
   );
   assert.deepEqual(result.warnings, []);
   assert.deepEqual(result.planningState.profession[STATE.ACTIVE_UPKEEPS], []);
@@ -241,10 +239,7 @@ test('the palette, picker, and cast controls follow the selected catalog when Ku
     SKILL.TREE_SONG,
     { loadoutSkillId: SKILL.NOMADS_ADVANCE }
   );
-  const bar = {
-    id: 'LegendaryAlliance',
-    slots: { 'slot-7': SKILL.NOMADS_ADVANCE, 'slot-8': SKILL.SCAVENGER_BURST }
-  };
+  const bar = { id: 'LegendaryAlliance', slots: { 'slot-7': SKILL.NOMADS_ADVANCE, 'slot-8': SKILL.SCAVENGER_BURST } };
   for (const [selected, slot7, slot8] of [
     [catalog, SKILL.BATTLE_DANCE, SKILL.TREE_SONG],
     [swapped, SKILL.TREE_SONG, SKILL.BATTLE_DANCE]

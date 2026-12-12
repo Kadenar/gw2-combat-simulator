@@ -34,10 +34,7 @@ import type { MesmerRuntime } from '#gw2/professions/mesmer/types.js';
 /** Inflicting Slow refreshes one critical-damage bonus for the mesmer, clones, and phantasms. */
 const dangerTime = defineTrait<MesmerSkill>({
   id: TRAIT.DANGER_TIME,
-  balance: {
-    criticalDamage: 0.05,
-    duration: 10
-  },
+  balance: { criticalDamage: 0.05, duration: 10 },
   modifierRules: [
     {
       id: 'mesmer.danger-time',
@@ -89,9 +86,7 @@ const delayedReactions = defineTrait<MesmerSkill>({
 /** Flow of Time retains its active profile, selection, and original execution boundary. */
 const flowOfTime = defineTrait<MesmerSkill>({
   id: TRAIT.FLOW_OF_TIME,
-  balance: {
-    criticalChance: 0.15
-  },
+  balance: { criticalChance: 0.15 },
   attributes: ({ balanceContext, loadout, event }) => ({
     traitCriticalChance:
       loadout.assumptions.alacrity !== false &&
@@ -104,10 +99,7 @@ const flowOfTime = defineTrait<MesmerSkill>({
 /** Capture repeat tuning at summon acceptance, including the reduced duration of triggered conditions. */
 const chronophantasma = defineTrait<MesmerSkill>({
   id: TRAIT.CHRONOPHANTASMA,
-  balance: {
-    damageMultiplier: 1,
-    conditionDurationMultiplier: 0.5
-  },
+  balance: { damageMultiplier: 1, conditionDurationMultiplier: 0.5 },
   // Accepted repeat packets retain their captured bonus independently of later trait selection.
   modifierRules: [
     {
@@ -166,10 +158,7 @@ const timeCatchesUp = defineTrait<MesmerSkill>({
 /** Illusionary Reversion retains its active profile, selection, and original execution boundary. */
 const illusionaryReversion = defineTrait<MesmerSkill>({
   id: TRAIT.ILLUSIONARY_REVERSION,
-  balance: {
-    threshold: 3,
-    resourceGain: 1
-  },
+  balance: { threshold: 3, resourceGain: 1 },
   triggers: [
     onTriggerPoint(mesmerShatterCompleted, {
       run: (runtime: MesmerRuntime, input: TriggerPointInput<typeof mesmerShatterCompleted>) =>
@@ -326,10 +315,7 @@ function resolveIllusionaryReversion(context: MesmerRuntime, resolution: MesmerS
     balanceNumber(context.helpers, TRAIT.ILLUSIONARY_REVERSION, 'resourceGain'),
     mesmerActivePrimaryWeapon(context),
     'Illusionary Reversion',
-    {
-      traitId: TRAIT.ILLUSIONARY_REVERSION,
-      traitName: 'Illusionary Reversion'
-    }
+    { traitId: TRAIT.ILLUSIONARY_REVERSION, traitName: 'Illusionary Reversion' }
   );
 }
 

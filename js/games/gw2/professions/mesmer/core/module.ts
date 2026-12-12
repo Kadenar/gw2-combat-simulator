@@ -46,10 +46,7 @@ export const mesmerCoreModule = defineNativeModule({
     // Shared bundles retain Core ownership for catalog and runtime consumers.
     skills: [...MESMER_CORE_SKILLS, ...createFieryGreatswordSkills('mesmer')]
   }),
-  state: {
-    create: createMesmerCoreState,
-    project: projectMesmerCorePlanningState
-  },
+  state: { create: createMesmerCoreState, project: projectMesmerCorePlanningState },
   traitDefinitions: mesmerCoreTraits,
   attributes: mesmerPassiveAttributes,
   modifiers: mesmerCoreModifiers,

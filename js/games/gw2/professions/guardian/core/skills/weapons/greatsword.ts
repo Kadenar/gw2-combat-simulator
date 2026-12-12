@@ -42,12 +42,7 @@ export const GUARDIAN_WEAPONS_GREATSWORD_SKILL_MECHANICS: Readonly<Record<number
     interruptCommitMs: 400,
     retainsCastLockoutAfterInterrupt: true,
     effects: [
-      {
-        type: 'strike',
-        ticks: [{ atMs: 400, coefficient: 1.1 }],
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      }
+      { type: 'strike', ticks: [{ atMs: 400, coefficient: 1.1 }], timingAnchor: 'castStart', timingScale: 'cast' }
     ]
   },
   [ID.GREAT_SWORD_WRATHFUL_STRIKE]: {
@@ -65,12 +60,7 @@ export const GUARDIAN_WEAPONS_GREATSWORD_SKILL_MECHANICS: Readonly<Record<number
     interruptCommitMs: 480,
     retainsCastLockoutAfterInterrupt: true,
     effects: [
-      {
-        type: 'strike',
-        ticks: [{ atMs: 440, coefficient: 1.5 }],
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      }
+      { type: 'strike', ticks: [{ atMs: 440, coefficient: 1.5 }], timingAnchor: 'castStart', timingScale: 'cast' }
     ]
   },
   [ID.WHIRLING_WRATH]: {
@@ -91,10 +81,7 @@ export const GUARDIAN_WEAPONS_GREATSWORD_SKILL_MECHANICS: Readonly<Record<number
           { atMs: 480 + index * 160, coefficient: 0.35 },
           { atMs: 480 + index * 160, projectile: true, coefficient: 0.275 }
         ]).flat(),
-        {
-          timingAnchor: 'castStart',
-          timingScale: 'cast'
-        }
+        { timingAnchor: 'castStart', timingScale: 'cast' }
       )
     ]
   },
@@ -110,31 +97,16 @@ export const GUARDIAN_WEAPONS_GREATSWORD_SKILL_MECHANICS: Readonly<Record<number
     interruptCommitMs: 680,
     // Keep the landing strike and blind together, 80 ms before the animation ends.
     effects: impactEffects(
-      {
-        atMs: 640,
-        timingAnchor: 'castStart',
-        timingScale: 'cast',
-        persistsAfterInterrupt: true
-      },
+      { atMs: 640, timingAnchor: 'castStart', timingScale: 'cast', persistsAfterInterrupt: true },
       [
         {
           type: 'strike',
           coefficient: 2,
           hits: 1,
           // Leap of Faith only creates combo effects when this packet resolves through an active field.
-          comboFinishers: [
-            {
-              ownerId: 'guardian',
-              finisherType: COMBO_FINISHER.LEAP
-            }
-          ]
+          comboFinishers: [{ ownerId: 'guardian', finisherType: COMBO_FINISHER.LEAP }]
         },
-        {
-          type: 'condition',
-          condition: CONDITION.BLINDNESS,
-          stacks: 1,
-          duration: 3
-        }
+        { type: 'condition', condition: CONDITION.BLINDNESS, stacks: 1, duration: 3 }
       ]
     )
   },
@@ -213,12 +185,7 @@ export const GUARDIAN_WEAPONS_GREATSWORD_SKILL_MECHANICS: Readonly<Record<number
     castTimeMs: 480,
     interruptCommitMs: 440,
     effects: [
-      {
-        type: 'strike',
-        ticks: [{ atMs: 480, coefficient: 2.5 }],
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      },
+      { type: 'strike', ticks: [{ atMs: 480, coefficient: 2.5 }], timingAnchor: 'castStart', timingScale: 'cast' },
       {
         type: 'strike',
         ticks: Array.from({ length: 10 }, (_, index) => ({ atMs: 1000 + index * 1000, coefficient: 0 / 10 })),
@@ -246,12 +213,7 @@ export const GUARDIAN_WEAPONS_GREATSWORD_SKILL_MECHANICS: Readonly<Record<number
     cooldown: 0,
     castTimeMs: 520,
     // Binding Blade only tethers; its armed Pull flip owns the control event that can trigger control relics.
-    effects: [
-      {
-        type: 'control',
-        controlKind: CONTROL.PULL
-      }
-    ],
+    effects: [{ type: 'control', controlKind: CONTROL.PULL }],
     // A committed follow-up consumes its window and restores the parent.
     sideEffects: [{ on: 'castCommit', do: { type: 'flipConsume', skillId: ID.PULL } }]
   }

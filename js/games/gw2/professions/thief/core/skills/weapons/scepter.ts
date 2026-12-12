@@ -24,20 +24,8 @@ export const THIEF_WEAPONS_SCEPTER_SKILL_MECHANICS: Readonly<Record<number, Skil
     effects: impactEffects(
       { atMs: 520, timingAnchor: 'castStart', timingScale: 'fixed', persistsAfterInterrupt: true },
       [
-        {
-          type: 'strike',
-          coefficient: 0.33,
-          hits: 1,
-          name: 'Shadow Bolt',
-          actorType: ACTOR.PLAYER
-        },
-        {
-          type: 'condition',
-          condition: CONDITION.TORMENT,
-          stacks: 1,
-          duration: 4,
-          actorType: ACTOR.PLAYER
-        }
+        { type: 'strike', coefficient: 0.33, hits: 1, name: 'Shadow Bolt', actorType: ACTOR.PLAYER },
+        { type: 'condition', condition: CONDITION.TORMENT, stacks: 1, duration: 4, actorType: ACTOR.PLAYER }
       ]
     )
   },
@@ -151,12 +139,7 @@ export const THIEF_WEAPONS_SCEPTER_SKILL_MECHANICS: Readonly<Record<number, Skil
 
     cooldown: 0,
     castTimeMs: 600,
-    comboFinishers: [
-      {
-        ownerId: 'thief',
-        finisherType: COMBO_FINISHER.BLAST
-      }
-    ],
+    comboFinishers: [{ ownerId: 'thief', finisherType: COMBO_FINISHER.BLAST }],
     effects: [
       {
         type: 'strike',
@@ -198,10 +181,7 @@ export const THIEF_WEAPONS_SCEPTER_SKILL_MECHANICS: Readonly<Record<number, Skil
     effects: impactEffects({ timingAnchor: 'castStart', timingScale: 'cast' }, [
       {
         type: 'strike',
-        ticks: [320, 680, 1000].map((atMs) => ({
-          atMs,
-          coefficient: 1.35 / 3
-        })),
+        ticks: [320, 680, 1000].map((atMs) => ({ atMs, coefficient: 1.35 / 3 })),
         name: 'Triple Threat',
         actorType: ACTOR.PLAYER
       },
@@ -247,20 +227,8 @@ export const THIEF_WEAPONS_SCEPTER_SKILL_MECHANICS: Readonly<Record<number, Skil
         timingScale: 'cast'
       },
       ...impactEffects({ atMs: 440, timingAnchor: 'castStart', timingScale: 'cast' }, [
-        {
-          type: 'condition',
-          condition: CONDITION.CHILLED,
-          stacks: 1,
-          duration: 3,
-          actorType: ACTOR.PLAYER
-        },
-        {
-          type: 'condition',
-          condition: CONDITION.POISONED,
-          stacks: 1,
-          duration: 5,
-          actorType: ACTOR.PLAYER
-        }
+        { type: 'condition', condition: CONDITION.CHILLED, stacks: 1, duration: 3, actorType: ACTOR.PLAYER },
+        { type: 'condition', condition: CONDITION.POISONED, stacks: 1, duration: 5, actorType: ACTOR.PLAYER }
       ]),
       {
         type: 'condition',
@@ -294,30 +262,10 @@ export const THIEF_WEAPONS_SCEPTER_SKILL_MECHANICS: Readonly<Record<number, Skil
     // Commit the shot at 320 ms, preserving its impact and remaining cast lockout after interruption.
     interruptCommitMs: 320,
     retainsCastLockoutAfterInterrupt: true,
-    effects: impactEffects(
-      {
-        atMs: 0,
-        timingAnchor: 'castEnd',
-        timingScale: 'fixed',
-        persistsAfterInterrupt: true
-      },
-      [
-        {
-          type: 'strike',
-          coefficient: 0.33,
-          hits: 1,
-          name: 'Measured Shot',
-          actorType: ACTOR.PLAYER
-        },
-        {
-          type: 'condition',
-          condition: CONDITION.IMMOBILIZED,
-          stacks: 1,
-          duration: 1,
-          actorType: ACTOR.PLAYER
-        }
-      ]
-    ),
+    effects: impactEffects({ atMs: 0, timingAnchor: 'castEnd', timingScale: 'fixed', persistsAfterInterrupt: true }, [
+      { type: 'strike', coefficient: 0.33, hits: 1, name: 'Measured Shot', actorType: ACTOR.PLAYER },
+      { type: 'condition', condition: CONDITION.IMMOBILIZED, stacks: 1, duration: 1, actorType: ACTOR.PLAYER }
+    ]),
     // Expose the follow-up on commitment; its declaration owns the window.
     sideEffects: [{ on: 'castCommit', do: { type: 'flipArm', skillId: ID.ENDLESS_NIGHT } }]
   },
@@ -340,10 +288,7 @@ export const THIEF_WEAPONS_SCEPTER_SKILL_MECHANICS: Readonly<Record<number, Skil
     effects: impactEffects({ timingAnchor: 'castStart', timingScale: 'cast' }, [
       {
         type: 'strike',
-        ticks: [280, 560, 840, 1080, 1360, 1640, 1920].map((atMs) => ({
-          atMs,
-          coefficient: 2.31 / 7
-        })),
+        ticks: [280, 560, 840, 1080, 1360, 1640, 1920].map((atMs) => ({ atMs, coefficient: 2.31 / 7 })),
         name: 'Endless Night',
         actorType: ACTOR.PLAYER
       },

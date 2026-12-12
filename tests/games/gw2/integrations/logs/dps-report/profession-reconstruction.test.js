@@ -26,14 +26,7 @@ const skill = (id, name, extras = {}) => ({ id, name, ...extras });
 function reportFixture(profession, rotation, skillMap, end = 40_000) {
   return parseDpsReport({
     durationMS: end,
-    players: [
-      {
-        name: `Fixture ${profession}`,
-        account: 'Fixture.1234',
-        profession,
-        rotation
-      }
-    ],
+    players: [{ name: `Fixture ${profession}`, account: 'Fixture.1234', profession, rotation }],
     phases: [{ start: 0, end, name: 'Full Fight', phaseType: 'Encounter' }],
     skillMap
   });
@@ -165,10 +158,7 @@ test('Guardian sword animation segments import as one activation without merging
           ]
         }
       ],
-      {
-        s62525: { name: "Executioner's Calling" },
-        s62656: { name: "Executioner's Calling (Dual Strike)" }
-      }
+      { s62525: { name: "Executioner's Calling" }, s62656: { name: "Executioner's Calling (Dual Strike)" } }
     );
     const result = reconstructDpsReportRotation(report, guardianCatalog);
     assert.deepEqual(
@@ -610,10 +600,7 @@ test('collapses Rend animation rows into one Warrior cast', () => {
       { id: 80_247, skills: [{ castTime: 100, duration: 480, timeGained: 80 }] },
       { id: 80_224, skills: [{ castTime: 580, duration: 480, timeGained: 0 }] }
     ],
-    {
-      s80247: { name: 'Rend' },
-      s80224: { name: 'Rend' }
-    },
+    { s80247: { name: 'Rend' }, s80224: { name: 'Rend' } },
     2_000
   );
   const catalog = rotationCatalog([skill(80_247, 'Rend', { type: 'weapon', slot: 'weapon_3', castTimeMs: 960 })]);
@@ -739,12 +726,7 @@ test('normalizes Renegade warband variants and ignores generated Spear mine sign
   const catalog = rotationCatalog([
     skill(28287, 'Embrace the Darkness', { castTimeMs: 440, upkeepCost: 6 }),
     skill(72938, 'Abyssal Blitz', { type: 'weapon', weapon: 'Spear', castTimeMs: 520 }),
-    skill(73015, 'Abyssal Strike', {
-      type: 'weapon',
-      weapon: 'Spear',
-      slot: 'weapon_1',
-      castTimeMs: 480
-    }),
+    skill(73015, 'Abyssal Strike', { type: 'weapon', weapon: 'Spear', slot: 'weapon_1', castTimeMs: 480 }),
     skill(41220, "Darkrazor's Daring", { castTimeMs: 500 }),
     skill(72366, "Darkrazor's Daring", { castTimeMs: 0, rotationInputExcluded: true }),
     // A release is identified by its upkeep flip parent.
@@ -791,16 +773,8 @@ test('normalizes Power Herald split weapon animations and automatic upkeep relea
     skill(27107, 'Impossible Odds', { castTimeMs: 0, upkeepCost: 5 }),
     skill(28382, 'Relinquish Power', { castTimeMs: 0, flipParentId: 27107 }),
     skill(-4, 'Swap Legends', { castTimeMs: 0 }),
-    skill(62895, "Phantom's Onslaught", {
-      type: 'weapon',
-      weapon: 'Greatsword',
-      castTimeMs: 440
-    }),
-    skill(62713, "Phantom's Onslaught", {
-      type: 'weapon',
-      weapon: 'Greatsword',
-      castTimeMs: 440
-    })
+    skill(62895, "Phantom's Onslaught", { type: 'weapon', weapon: 'Greatsword', castTimeMs: 440 }),
+    skill(62713, "Phantom's Onslaught", { type: 'weapon', weapon: 'Greatsword', castTimeMs: 440 })
   ]);
 
   const result = reconstructDpsReportRotation(report, catalog);

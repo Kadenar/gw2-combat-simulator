@@ -77,12 +77,7 @@ export const EVOKER_FAMILIAR_SKILL_MECHANICS: Readonly<Record<number, SkillDefin
       { atMs: 1040, timingAnchor: 'castStart', timingScale: 'cast', persistsAfterInterrupt: true },
       [
         { type: 'strike', coefficient: 0.67, weaponStrengthProfileId: 'summon.weapon-type-1' },
-        {
-          type: 'condition',
-          condition: CONDITION.BURNING,
-          stacks: 2,
-          duration: 4.5
-        }
+        { type: 'condition', condition: CONDITION.BURNING, stacks: 2, duration: 4.5 }
       ]
     ),
     // Acceptance owns flip interruption; commitment applies the intrinsic bonus before settling this form's resources.
@@ -135,14 +130,7 @@ export const EVOKER_FAMILIAR_SKILL_MECHANICS: Readonly<Record<number, SkillDefin
     cooldown: 0,
     skillFamily: 'Familiar',
     castTimeMs: 360,
-    comboFields: [
-      {
-        ownerId: 'elementalist',
-        fieldType: COMBO_FIELD.WATER,
-        duration: 4,
-        startAnchor: 'castEnd'
-      }
-    ],
+    comboFields: [{ ownerId: 'elementalist', fieldType: COMBO_FIELD.WATER, duration: 4, startAnchor: 'castEnd' }],
     effects: [
       {
         type: 'control',
@@ -186,17 +174,7 @@ export const EVOKER_FAMILIAR_SKILL_MECHANICS: Readonly<Record<number, SkillDefin
       }
     ],
     effects: [
-      {
-        type: 'strike',
-        ticks: [
-          {
-            atMs: 520,
-            coefficient: 0.6
-          }
-        ],
-        timingAnchor: 'castStart',
-        timingScale: 'cast'
-      }
+      { type: 'strike', ticks: [{ atMs: 520, coefficient: 0.6 }], timingAnchor: 'castStart', timingScale: 'cast' }
     ],
     // Acceptance owns flip interruption; commitment applies the intrinsic bonus before settling this form's resources.
     sideEffects: [
@@ -318,11 +296,7 @@ export const EVOKER_FAMILIAR_SKILL_MECHANICS: Readonly<Record<number, SkillDefin
         coefficient: 0.7238,
         weaponStrengthProfileId: 'summon.weapon-type-1',
         comboFinishers: [
-          {
-            attemptGroup: 'effect:1:tick:1',
-            ownerId: 'elementalist',
-            finisherType: COMBO_FINISHER.BLAST
-          }
+          { attemptGroup: 'effect:1:tick:1', ownerId: 'elementalist', finisherType: COMBO_FINISHER.BLAST }
         ],
 
         canCrit: true

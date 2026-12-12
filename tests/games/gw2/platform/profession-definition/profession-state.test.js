@@ -41,10 +41,7 @@ test('profession snapshots flatten and deeply clone active runtime state', () =>
 test('profession-state reads require nested ownership and cannot cross specialization kinds', () => {
   const core = { resource: 10 };
   const specialization = { charge: 2 };
-  const runtime = {
-    core,
-    specialization: { kind: 'Example', state: specialization }
-  };
+  const runtime = { core, specialization: { kind: 'Example', state: specialization } };
 
   assert.equal(readProfessionCoreState(runtime), core);
   assert.deepEqual(readProfessionCoreState(core), {});

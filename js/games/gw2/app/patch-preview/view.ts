@@ -37,11 +37,7 @@ function skillDeltas(comparison: PatchComparison) {
   ] as const) {
     for (const row of skillBreakdownRows(result)) {
       const key = `${row.group}|${row.name}`;
-      const entry = rows.get(key) || {
-        name: row.name,
-        current: 0,
-        preview: 0
-      };
+      const entry = rows.get(key) || { name: row.name, current: 0, preview: 0 };
       entry[version] = row.dps;
       rows.set(key, entry);
     }

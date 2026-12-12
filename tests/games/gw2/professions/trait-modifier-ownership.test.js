@@ -77,9 +77,7 @@ test('shortbow duration extensions cannot recreate a removed condition', () => {
     label: 'Removed condition',
     professions: {
       ranger: {
-        skills: {
-          [RANGER_SKILL.CROSSFIRE]: { removeEffects: [{ type: 'condition', condition: 'Bleeding' }] }
-        }
+        skills: { [RANGER_SKILL.CROSSFIRE]: { removeEffects: [{ type: 'condition', condition: 'Bleeding' }] } }
       }
     }
   });
