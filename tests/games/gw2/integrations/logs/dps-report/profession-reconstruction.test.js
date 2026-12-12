@@ -179,6 +179,52 @@ test('Mirage imports distinguish a mirror pickup during a cast from a later dodg
   assert.equal(replay.planningState.profession[STATE.ENDURANCE].value, 50);
 });
 
+// A canceled restart still owns an activation and occupies the cast lane until the next input.
+test('Mirage imports replay a canceled Lacerating Chop after Imaginary Axes', () => {
+  const report = reportFixture(
+    'Mirage',
+    [
+      {
+        id: MESMER_SKILL.LACERATING_CHOP,
+        skills: [
+          { castTime: 0, duration: 440 },
+          { castTime: 1320, duration: 160, timeGained: -160 }
+        ]
+      },
+      { id: MESMER_SKILL.ETHEREAL_CHOP, skills: [{ castTime: 440, duration: 360, timeGained: 200 }] },
+      { id: MESMER_SKILL.ILLUSIONARY_AMBUSH, skills: [{ castTime: 720, duration: 0 }] },
+      { id: MESMER_SKILL.IMAGINARY_AXES, skills: [{ castTime: 800, duration: 520 }] },
+      { id: MESMER_SKILL.AXES_OF_SYMMETRY, skills: [{ castTime: 1480, duration: 1000 }] }
+    ],
+    {}
+  );
+  const imported = reconstructDpsReportRotation(report, mesmerCatalog);
+  const replay = simulateMesmer(imported.rotation, { specialization: 'Mirage', primaryWeapon: 'Axe' });
+  assert.deepEqual(replay.warnings, []);
+  const chop = replay.steps.find((step) => step.skillId === MESMER_SKILL.LACERATING_CHOP && step.interrupted);
+  assert.ok(chop?.cancelledBeforeCommit);
+  assert.equal(replay.steps.find((step) => step.skillId === MESMER_SKILL.AXES_OF_SYMMETRY).start, chop.end);
+});
+
+// A fresh chain and a continuation both leave the default ambush outcome intact.
+test('Mirage imports infer a reset only when the next attack restarts an unfinished chain', () => {
+  const { LACERATING_CHOP, ETHEREAL_CHOP, IMAGINARY_AXES, MIRROR_STRIKES } = MESMER_SKILL;
+  for (const [before, after] of [
+    [[], LACERATING_CHOP],
+    [[LACERATING_CHOP], ETHEREAL_CHOP],
+    [[LACERATING_CHOP, ETHEREAL_CHOP, MIRROR_STRIKES], LACERATING_CHOP]
+  ]) {
+    const inputs = [...before, IMAGINARY_AXES, after].map((id, i) => ({
+      id,
+      skills: [{ castTime: i * 1000, duration: 720 }]
+    }));
+    const imported = reconstructDpsReportRotation(reportFixture('Mirage', inputs, {}), mesmerCatalog);
+    const ambush = imported.rotation.find((command) => command.skillId === IMAGINARY_AXES);
+    assert.ok(ambush);
+    assert.equal(ambush.resetAutoattackChain, undefined);
+  }
+});
+
 test('Mirage imports use pickup evidence across phases only for the selected player', () => {
   const cloak = { id: -17, skills: [{ castTime: 2000, duration: 0 }] };
   const pickup = { id: -67, skills: [{ castTime: 500, duration: 0 }] };

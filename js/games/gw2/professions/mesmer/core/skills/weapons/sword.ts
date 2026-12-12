@@ -2,6 +2,7 @@
 import { ACTOR, COMBO_FINISHER, CONDITION, CONTROL, WEAPON } from '#gw2/platform/constants.js';
 import { impactEffects } from '#gw2/platform/effects/authoring.js';
 import type { SkillDefinition } from '#gw2/platform/skills/types.js';
+import { mesmerCloneSkillName } from '#gw2/professions/mesmer/core/mechanics/illusions/identity.js';
 import { MESMER_SKILL_IDS as ID } from '#gw2/professions/mesmer/data/ids.js';
 import type { MesmerSkill } from '#gw2/professions/mesmer/data/types.js';
 
@@ -132,7 +133,9 @@ export const MESMER_WEAPONS_SWORD_SKILL_MECHANICS: Readonly<Record<number, Skill
         hits: 1,
         atMs: 920,
         persistsAfterInterrupt: true,
-        name: 'Damage',
+        // The player creates the clone, which owns the leap strike.
+        name: mesmerCloneSkillName('Illusionary Leap'),
+        skillName: mesmerCloneSkillName('Illusionary Leap'),
         actorType: ACTOR.SUMMON,
         summonKind: 'clone',
         weapon: WEAPON.SWORD.toLowerCase()

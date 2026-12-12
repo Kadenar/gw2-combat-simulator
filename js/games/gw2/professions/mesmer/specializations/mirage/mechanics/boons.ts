@@ -1,7 +1,10 @@
 import { RECIPIENT } from '#gw2/platform/constants.js';
 import type { ProfileEmission } from '#gw2/platform/effects/emission.js';
 import type { BoonEffect } from '#gw2/platform/effects/types.js';
-import { mesmerCloneAttribution } from '#gw2/professions/mesmer/core/mechanics/illusions/identity.js';
+import {
+  mesmerCloneAttribution,
+  mesmerCloneSkillName
+} from '#gw2/professions/mesmer/core/mechanics/illusions/identity.js';
 
 /** One clone ambush profile owns its boon yield and shares spare recipient slots with living clones. */
 export function mirageCloneBoonRequest(
@@ -10,7 +13,7 @@ export function mirageCloneBoonRequest(
   skill: { id: number; name: string },
   cloneId: number
 ): ProfileEmission {
-  const sourceSkill = `${skill.name} - Clone`;
+  const sourceSkill = mesmerCloneSkillName(skill.name);
   return {
     kind: 'profile',
     profile: skill,

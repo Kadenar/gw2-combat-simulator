@@ -14,6 +14,14 @@ import type { MesmerSkill } from '#gw2/professions/mesmer/data/types.js';
 import { ambushSkill } from '#gw2/professions/mesmer/specializations/mirage/skills/ambush.js';
 import type { MesmerAmbushAttack } from '#gw2/professions/mesmer/types.js';
 
+// False Oasis checks Self-Deception before the heal finishes, so its task starts with the cast.
+export const falseOasisDeception = {
+  type: 'mesmer.mirage.oasis-deception',
+  atMs: 520,
+  timingAnchor: 'castStart',
+  timingScale: 'cast'
+} as const;
+
 const MESMER_MIRAGE_SKILL_MECHANICS: Readonly<Record<SkillId, SkillDefinition<MesmerSkill>>> = {
   [ID.LINGERING_THOUGHTS]: {
     name: 'Lingering Thoughts',
@@ -254,6 +262,8 @@ export const MESMER_MIRAGE_AMBUSH_SKILLS: Readonly<Record<string, MesmerAmbushAt
     name: 'Imaginary Axes',
     icon: 'https://render.guildwars2.com/file/38ED6AA595AEF00C0F704D0565DB7DD24B623850/1770513.png',
     id: ID.IMAGINARY_AXES,
+    // The player can restart the axe chain after this ambush or resume the pending swing.
+    resettableChainRoot: ID.LACERATING_CHOP,
     cooldown: 1,
     type: 'Weapon',
     weapon: WEAPON.AXE,
@@ -270,8 +280,11 @@ export const MESMER_MIRAGE_AMBUSH_SKILLS: Readonly<Record<string, MesmerAmbushAt
       coefficient: 3.7,
       hits: 2,
       atMs: 0,
-      castTimeMs: 1110,
-      conditions: [{ type: 'condition', condition: CONDITION.TORMENT, duration: 4, stacks: 1 }]
+      // The axes reach a nearby target while the clone is still casting.
+      castTimeMs: 1120,
+      damageAtMs: 480,
+      // Both axes land together. Each hit applies its own clone-owned torment.
+      conditions: [{ type: 'condition', condition: CONDITION.TORMENT, duration: 4, stacks: 1, applications: 2 }]
     },
     castTimeMs: 520,
     // Released axes survive a cut. The next cast can start on the 480 ms tick or after full recovery.
@@ -439,6 +452,8 @@ export const MESMER_MIRAGE_AMBUSH_SKILLS: Readonly<Record<string, MesmerAmbushAt
     },
     clone: {
       coefficient: 1.12,
+      castTimeMs: 1160,
+      damageAtMs: 1080,
       hits: 1,
       atMs: 0,
       conditions: [

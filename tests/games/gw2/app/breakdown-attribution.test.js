@@ -54,6 +54,42 @@ test('breakdown cast attribution excludes actions aimed away from the target', (
   }
 });
 
+// A shared skill ID must not give the player's cast time or count to independently attacking clones.
+test('clone rows combine strikes and conditions and count one cast per landed attack', () => {
+  const player = { name: 'Echo', sourceSkill: 'Echo', actorType: 'player', skillId: 1 };
+  const clone = {
+    name: 'Clone: Echo',
+    sourceSkill: 'Clone: Echo',
+    actorType: 'summon',
+    summonKind: 'clone',
+    skillId: 1
+  };
+  const condition = { ...clone, name: 'Clone: Echo - Malady' };
+  const rows = skillBreakdownRows({
+    events: [{ ...player, skillName: player.name, type: 'action', at: 0, endsAt: 1 }],
+    resolvedEvents: [
+      ...['a', 'b'].flatMap((summonOwner) =>
+        [1, 2].map((hitIndex) => ({ ...clone, type: 'damage', summonOwner, hitIndex }))
+      ),
+      { ...condition, type: 'condition', hitIndex: 1 },
+      { ...clone, type: 'damage', hitIndex: 1, offTarget: true }
+    ],
+    breakdown: [
+      { ...player, strikeDamage: 30, hits: 1 },
+      { ...clone, strikeDamage: 40, hits: 4 },
+      { ...condition, conditionDamage: 60 }
+    ],
+    dpsWindow: 3
+  });
+  assert.equal(rows.length, 2);
+  assert.equal(rows.find((row) => row.group === 'Player').casts, 1);
+  const entity = rows.find((row) => row.group === 'Entities');
+  assert.equal(entity.casts, 2);
+  assert.equal(entity.hits, 4);
+  assert.equal(entity.average, 50);
+  assert.equal(entity.dct, null);
+});
+
 // The condition composition uses resolved payouts, isolates owners, and shares the report's observation window.
 test('condition contributions combine skills within player and named entity ownership', () => {
   const condition = (entityName, name, damage, extra = {}) => ({

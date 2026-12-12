@@ -233,14 +233,19 @@ export function skillBreakdownRows(
 ): SkillBreakdownRow[] {
   // Attribute resolved proc damage to its trigger, retaining actual tick damage and the report's DPS window.
   const damageByTrigger = new Map<string, Map<string, number>>();
+  const cloneCasts = new Map<string, number>();
   const eventKey = (event: (typeof result.resolvedEvents)[number]) =>
     keyByIdentity.get(skillDamageIdentityKey({ ...event, parentSkill: event.parentSkillName }));
   for (const event of result.resolvedEvents || []) {
     if (event.type !== 'damage' && event.type !== 'condition') continue;
 
-    const key = keyByIdentity.get(skillDamageIdentityKey({ ...event, parentSkill: event.parentSkillName }));
+    const key = eventKey(event);
 
     if (!key) continue;
+
+    // Clones share the player's skill ID. Count each landed clone attack once across its strikes and conditions.
+    if (event.summonKind === 'clone' && event.type === 'damage' && event.hitIndex === 1 && !event.offTarget)
+      cloneCasts.set(key, (cloneCasts.get(key) ?? 0) + 1);
 
     if (!event.triggeredBy) continue;
 
@@ -298,6 +303,11 @@ export function skillBreakdownRows(
           event.traitId != null
         )
           return false;
+
+        if (event.summonKind === 'clone') {
+          const key = eventKey(event);
+          return key != null && cloneCasts.has(key);
+        }
 
         const entityName = event.actorType === ACTOR.SUMMON ? event.entityName || '' : '';
         return actionsById.has(actionKey(String(event.skillId ?? event.sourceId), entityName));
@@ -373,19 +383,20 @@ export function skillBreakdownRows(
       current.sourceId = sourceId;
     }
 
-    // Effect packets retain triggering skill IDs for lineage, but do not own the trigger's casts or occupied time.
-    if (actorType !== ACTOR.EFFECT) current.sourceSkills.add(sourceSkill);
+    // Derived effects and independent clone attacks never borrow the player's casts or occupied time.
+    const usesActions = actorType !== ACTOR.EFFECT && entry.summonKind !== 'clone';
+
+    if (usesActions) current.sourceSkills.add(sourceSkill);
 
     current.strike += Number(entry.strikeDamage || 0);
     current.condition += Number(entry.conditionDamage || 0);
     current.hits += Number(entry.hits || 0);
     current.critHits += Number(entry.critHits || 0);
     current.critEligibleHits += Number(entry.critEligibleHits || 0);
-    const contributionActions =
-      actorType === ACTOR.EFFECT
-        ? undefined
-        : (actionsById.get(actionKey(String(entry.skillId ?? entry.sourceId), entityName)) ??
-          actionsByEventName.get(actionKey(entry.name, entityName)));
+    const contributionActions = !usesActions
+      ? undefined
+      : (actionsById.get(actionKey(String(entry.skillId ?? entry.sourceId), entityName)) ??
+        actionsByEventName.get(actionKey(entry.name, entityName)));
     for (const action of contributionActions ?? []) current.fallbackActions.add(action);
     grouped.set(groupKey, current);
   }
@@ -405,7 +416,7 @@ export function skillBreakdownRows(
       : entry.parentSkill || procCount > 0
         ? new Set<SimulationEvent>()
         : entry.fallbackActions;
-    const casts = actions.size;
+    const casts = cloneCasts.get(skillBreakdownKey(entry.group, entry.name, entry.entityName)) ?? actions.size;
     const total = entry.strike + entry.condition;
     const castTime = [...actions].reduce(
       (sum, action) => sum + Math.max(0, Number(action.endsAt ?? action.at) - action.at),

@@ -117,7 +117,7 @@ test("Mirage Thrust retains player and clone skill identity and grants one Fence
     initialResource: 1,
     selectedTraitIds: [TRAIT.FENCERS_FINESSE, TRAIT.INFINITE_HORIZON]
   });
-  const hits = result.events.filter((event) => event.type === 'damage' && event.skillName === 'Mirage Thrust');
+  const hits = result.events.filter((event) => event.type === 'damage' && event.skillId === ID.MIRAGE_THRUST);
   assert.deepEqual(new Set(hits.map((event) => event.actorType)), new Set(['player', 'summon']));
   assert.ok(hits.every((event) => event.skillId === ID.MIRAGE_THRUST && event.sourceId === ID.MIRAGE_THRUST));
   const stacks = result.events.filter((event) => event.kind === 'fencer');

@@ -39,10 +39,10 @@ export const mirageInitialized = defineTriggerPoint<Record<string, never>>('mesm
   TRAIT.RIDDLE_OF_SAND
 ]);
 
-/** Deception rewards observe the committed cast and captured resource and weapon facts. */
-export const mirageCastCommitted = defineTriggerPoint<{
+/** Self-Deception checks the active clones and weapon when the skill triggers its reward. */
+export const mirageDeceptionActivated = defineTriggerPoint<{
   readonly cast: RuntimeCast<MesmerSkill>;
   readonly at: number;
   readonly currentResource: number;
   readonly weapon: string;
-}>('mesmer.mirage-cast-committed', [TRAIT.SELF_DECEPTION]);
+}>('mesmer.mirage-deception-activated', [TRAIT.SELF_DECEPTION]);

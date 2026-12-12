@@ -14,6 +14,33 @@ export const BLINK_OR_PHASE_RETREAT_ID = -27;
 /** Logs record Continuum Shift under its game ID. The catalog uses a synthetic ID for the same action. */
 export const CONTINUUM_SHIFT_GAME_ID = 30747;
 
+/** A return to Lacerating Chop after an ambush reveals a reset even when that Chop was canceled. */
+function resolveAxeChainResets(actions: RecordedLogAction[]): void {
+  let pending = false;
+  let ambush: number | null = null;
+  for (const [index, action] of actions.entries()) {
+    // Instant cloak sources and shatters can overlap either attack. Swaps end the sequence.
+    if (action.status === 'instant' && !action.isSwap) continue;
+
+    const id = action.canonicalSkillId ?? action.rawSkillId;
+
+    if (id === MESMER_SKILL_IDS.IMAGINARY_AXES) {
+      if (pending && action.status !== 'interrupted') ambush = index;
+
+      continue;
+    }
+
+    if (ambush != null && id === MESMER_SKILL_IDS.LACERATING_CHOP)
+      actions[ambush] = { ...actions[ambush], resetAutoattackChain: true };
+
+    ambush = null;
+    pending =
+      (id === MESMER_SKILL_IDS.LACERATING_CHOP && action.status !== 'interrupted') ||
+      id === MESMER_SKILL_IDS.ETHEREAL_CHOP ||
+      (id === MESMER_SKILL_IDS.MIRROR_STRIKES && action.status === 'interrupted');
+  }
+}
+
 /** Resolves represented Mesmer inputs and avoids replaying cloak gains as additional dodges. */
 export function normalizeMesmerLogActions(context: LogActionNormalizationContext): readonly RecordedLogAction[] {
   const config = context.professionConfig;
@@ -27,7 +54,7 @@ export function normalizeMesmerLogActions(context: LogActionNormalizationContext
     ) ||
       [config?.primaryWeapon, config?.weaponSet2Primary].includes('Staff'));
 
-  return context.recordedActions.flatMap((action) => {
+  const actions = context.recordedActions.flatMap((action) => {
     if (action.rawSkillId === BLINK_OR_PHASE_RETREAT_ID && action.canonicalSkillId == null && phaseRetreatOnly) {
       return [{ ...action, canonicalSkillId: MESMER_SKILL_IDS.PHASE_RETREAT, canonicalName: 'Phase Retreat' }];
     }
@@ -54,4 +81,8 @@ export function normalizeMesmerLogActions(context: LogActionNormalizationContext
     );
     return source ? [] : [action];
   });
+
+  if (context.profile.specializationId === 'mirage') resolveAxeChainResets(actions);
+
+  return actions;
 }

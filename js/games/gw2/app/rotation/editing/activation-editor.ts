@@ -36,7 +36,9 @@ export interface ActivationEditorOptions {
   readonly allowTargeting?: boolean;
   readonly offTarget?: boolean;
   readonly impactDelayMs?: number | null;
-  readonly onApply: (timingMs: number | null, targeting: ActivationTargeting) => void;
+  /** Omit the selector when the cast has no pending chain to preserve. */
+  readonly resetAutoattackChain?: boolean;
+  readonly onApply: (timingMs: number | null, targeting: ActivationTargeting, resetAutoattackChain?: boolean) => void;
 }
 
 /** Suggests the latest valid GW2 action tick before the cast completes. */
@@ -259,6 +261,18 @@ export function openActivationEditor(options: ActivationEditorOptions): Floating
     <div class="activation-editor-full-cast"></div>
     <div class="activation-editor-damage-commit"></div>
     ${
+      options.resetAutoattackChain == null
+        ? ''
+        : `
+    <div class="activation-editor-chain">
+      <div class="activation-editor-label">Autoattack chain</div>
+      <select class="activation-editor-select activation-editor-chain-mode" aria-label="Autoattack chain">
+        <option value="preserve">Preserve</option>
+        <option value="reset">Reset</option>
+      </select>
+    </div>`
+    }
+    ${
       options.allowTargeting
         ? `<div class="activation-editor-targeting">
       <div class="activation-editor-label">Target</div>
@@ -296,6 +310,7 @@ export function openActivationEditor(options: ActivationEditorOptions): Floating
   const targetImpact = editor.querySelector<HTMLElement>('.activation-editor-target-impact');
   const combatRelation = editor.querySelector<HTMLElement>('.activation-editor-combat-relation');
   const targetingMode = editor.querySelector<HTMLSelectElement>('.activation-editor-targeting-mode');
+  const chainMode = editor.querySelector<HTMLSelectElement>('.activation-editor-chain-mode');
   const impactDelayInput = editor.querySelector<HTMLInputElement>('.activation-editor-impact-delay');
   const impactDelayRow = editor.querySelector<HTMLElement>('.activation-editor-impact-delay-row');
   const warning = editor.querySelector<HTMLElement>('.activation-editor-warning');
@@ -328,6 +343,8 @@ export function openActivationEditor(options: ActivationEditorOptions): Floating
   icon.src = options.icon || '';
   icon.hidden = !options.icon;
   name.textContent = options.skillName;
+
+  if (chainMode) chainMode.value = options.resetAutoattackChain ? 'reset' : 'preserve';
 
   const fullCastMs = Math.round(Number(options.fullCastMs) || 0);
   const currentConfiguredMs = Number(configuredMs);
@@ -484,12 +501,13 @@ export function openActivationEditor(options: ActivationEditorOptions): Floating
 
   const applyChanges = (): void => {
     const targeting = readTargeting();
+    const resetChain = chainMode ? chainMode.value === 'reset' : undefined;
 
     if (!targeting) return;
 
     if (normalRadio.checked) {
       handle.close();
-      options.onApply(null, targeting);
+      options.onApply(null, targeting, resetChain);
       return;
     }
 
@@ -505,7 +523,7 @@ export function openActivationEditor(options: ActivationEditorOptions): Floating
     }
 
     handle.close();
-    options.onApply(validation.value, targeting);
+    options.onApply(validation.value, targeting, resetChain);
   };
 
   reset.addEventListener('click', () => {

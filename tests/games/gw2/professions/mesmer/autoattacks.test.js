@@ -310,7 +310,7 @@ test('Continuum Shift preserves live scepter progression and its latest expiry',
   }
 });
 
-test('Imaginary Axes preserves the axe auto chain but other skills reset it', () => {
+test('Imaginary Axes can continue the axe auto chain but other skills reset it', () => {
   const config = defaultSimulationConfig({
     specialization: 'Mirage',
     initialResource: 0,
@@ -336,6 +336,47 @@ test('Imaginary Axes preserves the axe auto chain but other skills reset it', ()
   );
   assert.equal(interrupted.planningState.profession[STATE.AUTOATTACK_CHAINS][ID.LACERATING_CHOP], ID.LACERATING_CHOP);
   assert.match(interrupted.warnings[0].message, /cast Lacerating Chop first/);
+});
+
+// The ambush settles the choice before the next swing, even if the player cancels that swing.
+test('canceling an axe restart after Imaginary Axes leaves Lacerating Chop ready', () => {
+  const config = { specialization: 'Mirage', primaryWeapon: 'Axe' };
+  const opening = [
+    'Lacerating Chop',
+    'Dodge / Mirage Cloak',
+    { type: 'cast', skillId: ID.IMAGINARY_AXES, resetAutoattackChain: true }
+  ];
+  const afterAmbush = simulateMesmer(opening, config);
+  assert.equal(afterAmbush.planningState.profession[STATE.AUTOATTACK_CHAINS][ID.LACERATING_CHOP], ID.LACERATING_CHOP);
+  const canceledChop = { type: 'cast', skillId: ID.LACERATING_CHOP, interruptAfterMs: 160 };
+  const restart = simulateMesmer([...opening, canceledChop], config);
+  assert.deepEqual(restart.warnings, []);
+  assert.equal(restart.planningState.profession[STATE.AUTOATTACK_CHAINS][ID.LACERATING_CHOP], ID.LACERATING_CHOP);
+
+  const retry = simulateMesmer([...opening, canceledChop, 'Lacerating Chop', 'Ethereal Chop'], config);
+  assert.deepEqual(retry.warnings, []);
+  assert.equal(retry.planningState.profession[STATE.AUTOATTACK_CHAINS][ID.LACERATING_CHOP], ID.MIRROR_STRIKES);
+});
+
+test('the next attack must match the selected axe chain outcome', () => {
+  const config = { specialization: 'Mirage', primaryWeapon: 'Axe' };
+  for (const [options, invalidAttack] of [
+    [{}, 'Lacerating Chop'],
+    [{ resetAutoattackChain: true, interruptAfterMs: 80 }, 'Lacerating Chop'],
+    [{ resetAutoattackChain: true }, 'Ethereal Chop']
+  ]) {
+    const result = simulateMesmer(
+      [
+        'Lacerating Chop',
+        'Dodge / Mirage Cloak',
+        { type: 'cast', skillId: ID.IMAGINARY_AXES, ...options },
+        invalidAttack
+      ],
+      config
+    );
+    assert.ok(result.steps.at(-1).invalid);
+    assert.equal(result.warnings.length, 1);
+  }
 });
 
 test('other auto chains reset on weapon skills and every chain resets on swap', () => {

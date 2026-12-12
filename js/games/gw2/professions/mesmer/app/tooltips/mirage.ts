@@ -1,3 +1,4 @@
+import { tooltipFactIcon } from '#gw2/app/shared/icons.js';
 import {
   fromProfile,
   outsideScopeTooltip,
@@ -17,10 +18,13 @@ import type { MesmerSkill } from '#gw2/professions/mesmer/data/types.js';
 import { mesmerSelectedAmbush } from '#gw2/professions/mesmer/specializations/mirage/mechanics/ambush.js';
 import { MESMER_MIRAGE_AMBUSH_SKILLS } from '#gw2/professions/mesmer/specializations/mirage/skills/index.js';
 
-const cloakFacts = (balanceContext: Parameters<DescribeSimulationTooltip>[0]) => [
-  profileFact(balanceContext, TRAIT.MIRAGE_CLOAK, 'duration', 'Mirage Cloak', tooltipSeconds),
-  profileFact(balanceContext, TRAIT.MIRAGE_CLOAK, 'durationPerTier', 'Ambush window', tooltipSeconds)
-];
+// Cloak and mirror timers share the standard duration icon even when the label names the effect.
+const durationIcon = tooltipFactIcon('Duration');
+const cloakFacts = (balanceContext: Parameters<DescribeSimulationTooltip>[0]) =>
+  [
+    profileFact(balanceContext, TRAIT.MIRAGE_CLOAK, 'duration', 'Mirage Cloak', tooltipSeconds),
+    profileFact(balanceContext, TRAIT.MIRAGE_CLOAK, 'durationPerTier', 'Ambush window', tooltipSeconds)
+  ].map((fact) => ({ ...fact, icon: durationIcon }));
 
 /** Describe mirage tooltips from the selected balance data. */
 export const mirageTooltips = {
@@ -94,11 +98,12 @@ export const mirageTooltips = {
                 (effect) => effect.type === 'buff'
               ),
               'mirror pickup window'
-            ).facts,
+            ).facts.map((fact) => ({ ...fact, icon: durationIcon })),
             ...((entity as MesmerSkill).tasks || [])
               .filter((trigger) => trigger.type === 'mesmer.mirage.create-mirror')
               .map((trigger) => ({
                 name: 'Mirror creation',
+                icon: durationIcon,
                 detail: `${trigger.count ?? 1} mirror${(trigger.count ?? 1) === 1 ? '' : 's'}${trigger.atMs == null ? '' : ` after ${tooltipSeconds(trigger.atMs / 1000)}`}`
               }))
           ]
@@ -109,7 +114,7 @@ export const mirageTooltips = {
       [ID.SAND_THROUGH_GLASS, ID.ILLUSIONARY_AMBUSH, ID.DODGE_MIRAGE_CLOAK].map((id) => [
         id,
         skillTooltip(
-          "Gain Mirage Cloak and open the ambush window. Cloak traits can grant boons and trigger existing clones' ambushes; Deceptive Evasion creates a clone when dodging.",
+          "Gain Mirage Cloak and open the ambush window. Cloak traits can grant boons and trigger existing clones' ambushes. Deceptive Evasion creates a clone when dodging.",
           cloakFacts
         )
       ])
@@ -140,7 +145,7 @@ export const mirageTooltips = {
     ),
     [TRAIT.SPEED_OF_SAND]: outsideScopeTooltip,
     [TRAIT.SELF_DECEPTION]: traitTooltip(
-      'Completing a deception skill while you have a clone creates an additional clone.',
+      'Using a deception skill while you have a clone creates another clone. False Oasis checks during the cast.',
       [['resourceGain', 'Clones created']]
     ),
     [TRAIT.RENEWING_OASIS]: traitTooltip('Gaining Mirage Cloak grants regeneration.'),

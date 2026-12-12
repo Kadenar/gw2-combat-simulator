@@ -139,7 +139,8 @@ export function createCastExecution<T extends object>(
       cast.skill,
       committed,
       interrupts,
-      profession.autoattackChainOverrides
+      profession.autoattackChainOverrides,
+      cast.command.resetAutoattackChain
     );
     profession.onAutoattackChainTransition?.(runtime.mechanics, cast, transition);
 

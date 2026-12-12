@@ -6,6 +6,7 @@ import { commitRotationEdit } from '#gw2/app/rotation/editing/commit.js';
 import { hasConfigurableDoubleEdgeOutcome } from '#gw2/app/rotation/editing/double-edge-editor.js';
 import { capturePaletteInput } from '#gw2/app/rotation/palette/input.js';
 import { dispatchPaletteAction, dispatchPaletteActivation } from '#gw2/app/rotation/palette/interactions.js';
+import { SHARED_STATE_IDS as STATE } from '#gw2/platform/results/state-ids.js';
 import { rangerCatalog } from '#gw2/professions/ranger/profession.js';
 import { THIEF_SKILL_IDS } from '#gw2/professions/thief/data/ids.js';
 import { thiefCatalog } from '#gw2/professions/thief/profession.js';
@@ -214,6 +215,28 @@ test('native activation uses the displayed face for its editor but inserts the c
   assert.equal(opened.skillName, displayed.name);
   opened.onApply(600);
   assert.deepEqual(app.build.rotation, [{ type: 'cast', skillId: input.id, interruptAfterMs: 600 }]);
+});
+
+// Only progress on the replacement's own chain gives the editor a choice to make.
+test('the activation editor offers a chain reset only for an active matching chain', () => {
+  const skill = { ...ordinary, resettableChainRoot: 20 };
+  for (const next of [undefined, 20, 21]) {
+    const { app } = actionApp([skill]);
+    app.analysis.state.results.planningState = { profession: { [STATE.AUTOATTACK_CHAINS]: { 20: next, 30: 31 } } };
+    let editor;
+    dispatchPaletteAction(
+      app,
+      { ...request('activate', skill), ctrlKey: true },
+      {
+        openActivation(options) {
+          editor = options;
+        }
+      }
+    );
+    assert.equal(editor.resetAutoattackChain, next === 21 ? false : undefined);
+    editor.onApply(null, {}, next === 21 ? true : undefined);
+    assert.equal(app.build.rotation.at(-1).resetAutoattackChain, next === 21 ? true : undefined);
+  }
 });
 
 // Editor defaults come from the displayed skill's authored choice, without inserting a command before Apply.

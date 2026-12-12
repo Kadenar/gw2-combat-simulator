@@ -39,25 +39,27 @@ test('condition-bearing clone autoattacks apply their damaging conditions', () =
     )
   );
 
+  // Shattering between the impacts must leave the returning bolt and its condition with the same clone.
   const staff = simulateMesmer(
-    ['Phase Retreat', { name: '__wait', waitMs: 2500 }],
+    ['Phase Retreat', { type: 'wait', durationMs: 2040 }, 'Mind Wrack', { type: 'wait', durationMs: 1000 }],
     defaultSimulationConfig({ specialization: 'Core', primaryWeapon: 'Staff', secondaryWeapon: '', initialResource: 0 })
   );
-  const staffConditions = staff.resolvedEvents.filter(
-    (event) => event.type === 'condition' && event.skillName === 'Clone: Winds of Chaos'
+  assert.deepEqual(staff.warnings, []);
+  const shatter = staff.events.find((event) => event.type === 'action' && event.skillId === ID.MIND_WRACK);
+  const bolt = staff.resolvedEvents.filter(
+    (event) => event.skillId === ID.WINDS_OF_CHAOS && event.summonKind === 'clone'
   );
-
-  assert.equal(staffConditions.length, 2);
-  assert.ok(staffConditions.some((event) => event.condition === 'Torment' && event.duration === 2));
-  assert.ok(staffConditions.some((event) => event.condition === 'Confusion' && event.duration === 2));
-  const staffHits = staff.resolvedEvents.filter(
-    (event) => event.type === 'damage' && event.skillName === 'Clone: Winds of Chaos'
-  );
-
-  assert.equal(
-    staffHits.reduce((sum, event) => sum + event.hits, 0),
-    2
-  );
+  const torment = bolt.find((event) => event.condition === 'Torment');
+  const confusion = bolt.find((event) => event.condition === 'Confusion');
+  assert.ok(torment.at < shatter.at && shatter.at < confusion.at);
+  assert.equal(confusion.summonOwner, torment.summonOwner);
+  for (const condition of [torment, confusion]) {
+    assert.ok(
+      bolt.some(
+        (event) => event.type === 'damage' && event.at === condition.at && event.summonOwner === condition.summonOwner
+      )
+    );
+  }
 
   const scepter = simulateMesmer(
     ['Mirror Images', { name: '__wait', waitMs: 2500 }],
@@ -94,7 +96,7 @@ test('axe clone attacks and Axes of Symmetry use cast-start snapshots', () => {
     (event) => event.type === 'damage' && event.name.includes('Axes of Symmetry') && event.source === 'Clone'
   );
   const cloneConfusion = existingClones.resolvedEvents.filter(
-    (event) => event.type === 'condition' && event.skillName === 'Axes of Symmetry' && event.source === 'Clone'
+    (event) => event.type === 'condition' && event.skillId === ID.AXES_OF_SYMMETRY && event.source === 'Clone'
   );
   assert.ok(cloneHits.length > 0);
   assert.equal(cloneConfusion.length, 2);

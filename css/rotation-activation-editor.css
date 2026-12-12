@@ -252,7 +252,8 @@
   white-space: pre-line;
 }
 
-/* Targeting is a separate decision from cast timing, so precasts get their own divided section. */
+/* Separate the chain and targeting choices from the cast timing controls. */
+.activation-editor-chain,
 .activation-editor-targeting {
   margin-top: 12px;
   padding-top: 11px;

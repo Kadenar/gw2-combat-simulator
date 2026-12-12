@@ -23,7 +23,8 @@ export interface AutoattackChainController {
     skill: Skill,
     committed: boolean,
     interrupts: boolean,
-    overrides?: readonly AutoattackChainOverride[]
+    overrides?: readonly AutoattackChainOverride[],
+    resetAutoattackChain?: boolean
   ): AutoattackChainTransitionResult;
 }
 
@@ -50,8 +51,13 @@ export function createAutoattackChainController(catalog: CanonicalCatalog): Auto
     mechanics,
     snapshot: () => Object.fromEntries(catalog.autoattackChains.map(([root]) => [root, read(root)])),
     availability: (skill: Skill) => autoattackChainAvailability(chains, catalog, skill),
-    advance: (skill: Skill, committed: boolean, interrupts: boolean, overrides?: readonly AutoattackChainOverride[]) =>
-      advanceAutoattackChains(chains, catalog, skill, committed, interrupts, overrides)
+    advance: (
+      skill: Skill,
+      committed: boolean,
+      interrupts: boolean,
+      overrides?: readonly AutoattackChainOverride[],
+      resetAutoattackChain = false
+    ) => advanceAutoattackChains(chains, catalog, skill, committed, interrupts, overrides, resetAutoattackChain)
   });
 }
 
@@ -174,7 +180,8 @@ function advanceAutoattackChains(
   skill: Skill,
   committed: boolean,
   interrupts: boolean,
-  overrides: readonly AutoattackChainOverride[] = []
+  overrides: readonly AutoattackChainOverride[] = [],
+  resetAutoattackChain = false
 ): AutoattackChainTransitionResult {
   const position = catalog.autoattackChainPositions.get(Number(skill.id));
   const castChainRootId = position?.rootSkillId ?? null;
@@ -191,9 +198,13 @@ function advanceAutoattackChains(
 
     const overrideContext: AutoattackChainContext = { chainRootId: root, interruptingSkill: skill };
     const override = matchingOverride(overrides, overrideContext);
-    // Skill type is irrelevant: only a nonzero cast whose damage lands by cast end
-    // interrupts the pending chain unless a profession declares a narrow exception.
-    const decision = override?.decision || (interrupts ? 'reset' : 'preserve');
+    // A replacement settles its chain before the next attack. Canceling it leaves the pending step intact.
+    const decision =
+      skill.resettableChainRoot === root
+        ? committed && resetAutoattackChain
+          ? 'reset'
+          : 'preserve'
+        : (override?.decision ?? (interrupts ? 'reset' : 'preserve'));
 
     if (decision === 'reset') delete chains[root];
 

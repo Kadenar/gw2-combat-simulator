@@ -17,7 +17,11 @@ import { professionCoreState } from '#gw2/platform/profession-definition/state.j
 import type { TriggerPointInput } from '#gw2/platform/profession-definition/trigger-points.js';
 import { balanceNumber, requireEffect, requireSkill } from '#gw2/platform/skills/balance-profiles.js';
 import { mesmerCastDelivery } from '#gw2/professions/mesmer/core/execution/cast-lifecycle.js';
-import { mesmerCloneAttribution } from '#gw2/professions/mesmer/core/mechanics/illusions/identity.js';
+import {
+  mesmerCloneAttribution,
+  mesmerCloneProjectileOwner,
+  mesmerCloneSkillName
+} from '#gw2/professions/mesmer/core/mechanics/illusions/identity.js';
 import type { MesmerClone } from '#gw2/professions/mesmer/core/mechanics/illusions/types.js';
 import {
   buildMesmerConditions,
@@ -30,16 +34,22 @@ import { MESMER_CORE_CLONE_ATTACKS } from '#gw2/professions/mesmer/core/skills/w
 import { MESMER_SKILL_IDS as ID, MESMER_TRAIT_IDS as TRAIT } from '#gw2/professions/mesmer/data/ids.js';
 import type { MesmerSkill } from '#gw2/professions/mesmer/data/types.js';
 import { createMesmerIllusionRewards, mesmerActivePrimaryWeapon } from '#gw2/professions/mesmer/family-resources.js';
-import { mesmerSelectedAmbush } from '#gw2/professions/mesmer/specializations/mirage/mechanics/ambush.js';
+import {
+  mesmerSelectedAmbush,
+  queueCloneProjectileAmbush,
+  startCloneProjectileAmbush,
+  type CloneProjectileAmbushRelease
+} from '#gw2/professions/mesmer/specializations/mirage/mechanics/ambush.js';
 import { mirageCloneBoonRequest } from '#gw2/professions/mesmer/specializations/mirage/mechanics/boons.js';
 import {
   mirageAmbushAccepted,
-  mirageCastCommitted,
   mirageCloakGranted,
   mirageCloneAmbushRequested,
+  mirageDeceptionActivated,
   mirageInitialized
 } from '#gw2/professions/mesmer/specializations/mirage/mechanics/trigger-points.js';
 import {
+  falseOasisDeception,
   isMirageAmbush,
   MESMER_MIRAGE_AMBUSH_SKILLS
 } from '#gw2/professions/mesmer/specializations/mirage/skills/index.js';
@@ -252,6 +262,11 @@ export function executeMirageCloneAmbushPackets(
   // Clones with the same weapon share a selected profile for this attack group. Each keeps its own packet owner.
   const ambushes = new Map<string, MesmerAmbushAttack>();
   for (const clone of clones) {
+    if (clone.actions) {
+      queueCloneProjectileAmbush(state, clone, at, delivery);
+      continue;
+    }
+
     const weapon = clone.weapon || activeWeapon;
     let ambush = ambushes.get(weapon);
 
@@ -264,59 +279,88 @@ export function executeMirageCloneAmbushPackets(
       ambushes.set(weapon, ambush);
     }
 
-    const attack = MESMER_CORE_CLONE_ATTACKS[weapon] || MESMER_CORE_CLONE_ATTACKS.Sword;
-    const attribution = mesmerCloneAttribution(clone.id);
-    // Keep catalog identity on summon packets so ownership, rather than a synthetic skill ID, separates actors.
-    const pseudo = { id: ambush.id, name: ambush.name, weapon, blade: false };
-    // Explicit summon ownership keeps clone ambush packets independent of their display labels.
-    const impactAt = gw2Time(at + (ambush.clone.castTimeMs || 0) / 1000);
-    // Clone ambushes use the weapon's authored control and retain summon ownership.
-    for (const effect of ambush.effects || []) {
-      if (effect.type !== 'control') continue;
+    emitCloneAmbush(state, clone.id, weapon, at, ambush, delivery);
+  }
+}
 
-      for (const application of materializeSkillEffectApplications({
-        skill: ambush,
-        effect,
-        start: at,
-        fullEnd: impactAt,
-        baseEvent: { ...attribution, sourceId: ambush.id, skillId: ambush.id, skillName: ambush.name }
-      })) {
-        const packet = buildMesmerPacket({ ...application.event, summonKind: 'clone' });
-        state.effects.emit({ ...delivery, kind: 'packet', event: packet });
-      }
+/** A released projectile retains the clone's attribution even if a shatter retires the clone during flight. */
+function releaseCloneProjectileAmbush(
+  state: MesmerRuntime,
+  { cloneId, skillId, start, until, delivery }: CloneProjectileAmbushRelease
+): void {
+  const clone = state.profession.core.clones.find((candidate) => candidate.id === cloneId);
+
+  if (clone?.actions?.ambushUntil !== until) return;
+
+  const ambush = mesmerSelectedAmbush(state.helpers, skillId);
+  emitCloneAmbush(state, cloneId, clone.weapon, start, ambush, {
+    ...delivery,
+    owner: mesmerCloneProjectileOwner(cloneId)
+  });
+}
+
+/** All clone ambushes apply their selected effects under the attacking clone's identity. */
+function emitCloneAmbush(
+  state: MesmerRuntime,
+  cloneId: number,
+  weapon: string,
+  at: number,
+  ambush: MesmerAmbushAttack,
+  delivery: EffectDelivery
+): void {
+  const attack = MESMER_CORE_CLONE_ATTACKS[weapon] || MESMER_CORE_CLONE_ATTACKS.Sword;
+  const attribution = mesmerCloneAttribution(cloneId);
+  // Keep catalog identity on summon packets so ownership, rather than a synthetic skill ID, separates actors.
+  const name = mesmerCloneSkillName(ambush.name);
+  const pseudo = { id: ambush.id, name, weapon, blade: false };
+  const impactAt = gw2Time(at + (ambush.clone.damageAtMs ?? ambush.clone.castTimeMs ?? 0) / 1000);
+
+  // Clone ambushes use the weapon's authored control and retain summon ownership.
+  for (const effect of ambush.effects || []) {
+    if (effect.type !== 'control') continue;
+
+    for (const application of materializeSkillEffectApplications({
+      skill: ambush,
+      effect,
+      start: at,
+      fullEnd: impactAt,
+      baseEvent: { ...attribution, sourceId: ambush.id, skillId: ambush.id, skillName: name }
+    })) {
+      const packet = buildMesmerPacket({ ...application.event, summonKind: 'clone' });
+      state.effects.emit({ ...delivery, kind: 'packet', event: packet });
     }
+  }
 
-    if (ambush.clone.type === 'strike')
-      buildMesmerStrikes(
-        state,
-        pseudo,
-        ambush.clone.ticks?.length ? at : impactAt,
-        {
-          ...(ambush.clone.ticks?.length
-            ? { ticks: ambush.clone.ticks, timingAnchor: 'castStart' as const, timingScale: 'fixed' as const }
-            : { ...ambush.clone, name: undefined, summonKind: undefined }),
-          source: attribution.source,
-          // Materialize clone strength as part of the strike so it cannot fall back to player weapon strength.
-          weaponStrength: attack.weaponStrength
-        },
-        { ...attribution, name: `${ambush.name} - Clone` }
-      ).forEach((packet) => {
-        state.effects.emit({ ...delivery, kind: 'packet', event: packet });
-      });
+  if (ambush.clone.type === 'strike')
+    buildMesmerStrikes(
+      state,
+      pseudo,
+      ambush.clone.ticks?.length ? at : impactAt,
+      {
+        ...(ambush.clone.ticks?.length
+          ? { ticks: ambush.clone.ticks, timingAnchor: 'castStart' as const, timingScale: 'fixed' as const }
+          : { ...ambush.clone, name: undefined, summonKind: undefined }),
+        source: attribution.source,
+        // Materialize clone strength as part of the strike so it cannot fall back to player weapon strength.
+        weaponStrength: attack.weaponStrength
+      },
+      attribution
+    ).forEach((packet) => {
+      state.effects.emit({ ...delivery, kind: 'packet', event: packet });
+    });
 
-    for (const condition of ambush.clone.conditions || []) {
-      buildMesmerConditions(state, `${ambush.name} - Clone`, impactAt, condition, attribution.source, '', {
-        ...attribution,
-        skillId: ambush.id
-      }).forEach((packet) => {
-        state.effects.emit({ ...delivery, kind: 'packet', event: packet });
-      });
-    }
+  for (const condition of ambush.clone.conditions || []) {
+    buildMesmerConditions(state, name, impactAt, condition, attribution.source, '', {
+      ...attribution,
+      skillId: ambush.id
+    }).forEach((packet) => {
+      state.effects.emit({ ...delivery, kind: 'packet', event: packet });
+    });
+  }
 
-    if (ambush.clone.boons?.length) {
-      // Emit the clone's complete boon yield together under its delivery owner.
-      state.effects.emit({ ...delivery, ...mirageCloneBoonRequest(impactAt, ambush.clone.boons, ambush, clone.id) });
-    }
+  if (ambush.clone.boons?.length) {
+    // Emit the clone's complete boon yield together under its delivery owner.
+    state.effects.emit({ ...delivery, ...mirageCloneBoonRequest(impactAt, ambush.clone.boons, ambush, cloneId) });
   }
 }
 
@@ -349,6 +393,16 @@ function resolveMirageMirror(runtime: MesmerRuntime, { cast, taskDefinition }: S
   createMirageMechanics(runtime).createMirrors(runtime.time, taskDefinition.count ?? 1);
 }
 
+/** Deceptions check the current clone count at their skill's activation point. */
+function triggerDeception(runtime: MesmerRuntime, cast: RuntimeCast<MesmerSkill>): void {
+  runtime.fireTrigger(mirageDeceptionActivated, {
+    cast,
+    at: runtime.time,
+    currentResource: professionCoreState(runtime.profession).clones.length,
+    weapon: mesmerActivePrimaryWeapon(runtime)
+  });
+}
+
 /** Keep ambush admission, mirror creation, and cloak tasks with the state transitions they govern. */
 export const mirageActionLifecycle: RuntimeHooks<MesmerRuntimeState, MesmerSkill> = {
   resolveInputControl(_context, skill) {
@@ -363,6 +417,12 @@ export const mirageActionLifecycle: RuntimeHooks<MesmerRuntimeState, MesmerSkill
   onCastStart(runtime, cast) {
     retireMirageCastWindows(runtime);
     mirageState.from(runtime.profession).ambushCastWindows.push({ start: cast.start, laneEnd: cast.laneEnd });
+
+    if (cast.skill.id === ID.FALSE_OASIS && hasTrait(runtime, TRAIT.SELF_DECEPTION)) {
+      const at = skillTaskAt(cast, falseOasisDeception, runtime.time);
+
+      if (at <= cast.effectiveEnd) runtime.scheduleForCast(falseOasisDeception.type, at, cast);
+    }
 
     if (cast.skill.ambush && !cast.cancelledBeforeCommit)
       createMirageMechanics(runtime).acceptPlayerAmbush(
@@ -385,12 +445,8 @@ export const mirageActionLifecycle: RuntimeHooks<MesmerRuntimeState, MesmerSkill
       });
     }
 
-    runtime.fireTrigger(mirageCastCommitted, {
-      cast,
-      at: runtime.time,
-      currentResource: professionCoreState(runtime.profession).clones.length,
-      weapon: mesmerActivePrimaryWeapon(runtime)
-    });
+    if (cast.skill.skillFamily === 'Deception' && cast.skill.id !== ID.FALSE_OASIS) triggerDeception(runtime, cast);
+
     registerMirageMirrors(runtime, cast);
   },
   onCastCancel(runtime, cast) {
@@ -399,6 +455,15 @@ export const mirageActionLifecycle: RuntimeHooks<MesmerRuntimeState, MesmerSkill
     state.pendingMirrors = state.pendingMirrors.filter((mirror) => mirror.activationId !== cast.id);
   },
   tasks: {
+    [falseOasisDeception.type](runtime, data) {
+      triggerDeception(runtime, (data as SkillTaskData<MesmerSkill>).cast);
+    },
+    'mesmer.mirage.start-clone-ambush'(runtime, data) {
+      startCloneProjectileAmbush(runtime, Number(data));
+    },
+    'mesmer.mirage.release-clone-ambush'(runtime, data) {
+      releaseCloneProjectileAmbush(runtime, data as CloneProjectileAmbushRelease);
+    },
     'mesmer.mirage.ambush-clone'(runtime, data) {
       const { cast } = data as SkillTaskData<MesmerSkill>;
       createMesmerIllusionRewards(runtime).queueResources(

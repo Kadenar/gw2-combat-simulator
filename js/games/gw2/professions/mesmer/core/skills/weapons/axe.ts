@@ -1,13 +1,16 @@
 /** Canonical Core mesmer skill definitions grouped by their GW2 owner. */
-import { gw2Time } from '#gw2/platform/combat/clock.js';
+import { GW2_TICK_MS, gw2Time } from '#gw2/platform/combat/clock.js';
 import { ACTOR, COMBO_FINISHER, CONDITION, WEAPON } from '#gw2/platform/constants.js';
 import type { RuntimeCast } from '#gw2/platform/execution/cast-contracts.js';
 import { professionCoreState } from '#gw2/platform/profession-definition/state.js';
 import type { SkillDefinition, SkillId } from '#gw2/platform/skills/types.js';
 import { mesmerCastDelivery } from '#gw2/professions/mesmer/core/execution/cast-lifecycle.js';
-import { mesmerCloneAttribution } from '#gw2/professions/mesmer/core/mechanics/illusions/identity.js';
+import {
+  mesmerCloneAttribution,
+  mesmerCloneSkillName
+} from '#gw2/professions/mesmer/core/mechanics/illusions/identity.js';
 import { buildMesmerConditions, buildMesmerStrikes } from '#gw2/professions/mesmer/core/mechanics/packets.js';
-import { axeCloneAttack } from '#gw2/professions/mesmer/core/skills/weapons/axe-clone.js';
+import { axeCloneAttack, axeCloneTiming } from '#gw2/professions/mesmer/core/skills/weapons/axe-clone.js';
 import { MESMER_SKILL_IDS as ID } from '#gw2/professions/mesmer/data/ids.js';
 import type { MesmerSkill } from '#gw2/professions/mesmer/data/types.js';
 import type { MesmerRuntime } from '#gw2/professions/mesmer/types.js';
@@ -142,44 +145,51 @@ export const MESMER_WEAPONS_AXE_SKILL_MECHANICS: Readonly<Record<number, SkillDe
 /** Snapshot ordinary Axe clones at acceptance; their own lifetime still cancels pending packets. */
 export function scheduleAxesClones(state: MesmerRuntime, cast: RuntimeCast<MesmerSkill>): void {
   const skill = cast.skill;
-  const at = cast.fullEnd,
-    castStart = cast.start;
+  const castStart = cast.start;
+  const name = mesmerCloneSkillName(skill.name);
+  // The clone receives the command on the next tick and continues its animation after the strike.
+  const start = gw2Time(castStart + GW2_TICK_MS / 1000);
+  const impactAt = gw2Time(start + axeCloneTiming.symmetryHitMs / 1000);
 
-  {
-    const delivery = mesmerCastDelivery(cast, skill);
-    const axeClones = professionCoreState(state.profession).clones.filter(
-      (clone) => clone.weapon === WEAPON.AXE && gw2Time(clone.createdAt) <= gw2Time(castStart)
-    );
-    for (const clone of axeClones) {
-      const attribution = mesmerCloneAttribution(clone.id);
-      const impactAt = at - 0.04;
-      buildMesmerStrikes(
-        state,
-        {
-          name: `${skill.name} - Clone`,
-          icon: 'https://render.guildwars2.com/file/516ED87B7FC703AC09DE924218CDB53D2FFF39C9/1770504.png',
-          id: ID.AXES_OF_SYMMETRY,
-          weapon: WEAPON.AXE,
-          blade: false
-        },
-        impactAt,
-        { coefficient: 1.75, hits: 1, weaponStrength: axeCloneAttack.weaponStrength },
-        { ...attribution, name: `${skill.name} - Clone` }
-      ).forEach((packet) => {
-        state.effects.emit({ ...delivery, kind: 'packet', event: packet });
-      });
-      buildMesmerConditions(
-        state,
-        skill.name,
-        impactAt,
-        { type: 'condition', condition: CONDITION.CONFUSION, duration: 6, stacks: 1 },
-        attribution.source,
-        `${skill.name} - Clone`,
-        { ...attribution, skillId: skill.id }
-      ).forEach((packet) => {
-        state.effects.emit({ ...delivery, kind: 'packet', event: packet });
-      });
+  const delivery = mesmerCastDelivery(cast, skill);
+  const axeClones = professionCoreState(state.profession).clones.filter(
+    (clone) => clone.weapon === WEAPON.AXE && gw2Time(clone.createdAt) <= gw2Time(castStart)
+  );
+  for (const clone of axeClones) {
+    if (clone.actions) {
+      // Symmetry cuts an active ambush. An ambush still waiting to start can follow it.
+      clone.actions.ambushUntil = 0;
+      clone.actions.symmetryUntil = gw2Time(start + axeCloneTiming.symmetryCastMs / 1000);
+      clone.actions.nextActionAt = gw2Time(clone.actions.symmetryUntil + axeCloneTiming.responseMs / 1000);
     }
+
+    const attribution = mesmerCloneAttribution(clone.id);
+    buildMesmerStrikes(
+      state,
+      {
+        name,
+        icon: 'https://render.guildwars2.com/file/516ED87B7FC703AC09DE924218CDB53D2FFF39C9/1770504.png',
+        id: ID.AXES_OF_SYMMETRY,
+        weapon: WEAPON.AXE,
+        blade: false
+      },
+      impactAt,
+      { coefficient: 1.75, hits: 1, weaponStrength: axeCloneAttack.weaponStrength },
+      attribution
+    ).forEach((packet) => {
+      state.effects.emit({ ...delivery, kind: 'packet', event: packet });
+    });
+    buildMesmerConditions(
+      state,
+      name,
+      impactAt,
+      { type: 'condition', condition: CONDITION.CONFUSION, duration: 6, stacks: 1 },
+      attribution.source,
+      '',
+      { ...attribution, skillId: skill.id }
+    ).forEach((packet) => {
+      state.effects.emit({ ...delivery, kind: 'packet', event: packet });
+    });
   }
 }
 

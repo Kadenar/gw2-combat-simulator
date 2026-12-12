@@ -32,12 +32,6 @@ export const mesmerProfession = defineNativeProfession({
         decision: 'preserve'
       },
       {
-        id: 'mesmer.imaginary-axes-preserves-axe',
-        chainRootIds: [ID.LACERATING_CHOP],
-        interruptingSkillIds: [ID.IMAGINARY_AXES],
-        decision: 'preserve'
-      },
-      {
         id: 'mesmer.long-nonweapon-casts-reset',
         when: ({ interruptingSkill }) =>
           interruptingSkill.type !== 'Weapon' &&

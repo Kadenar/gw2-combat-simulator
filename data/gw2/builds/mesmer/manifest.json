@@ -68,16 +68,16 @@
         "label": "Condition (Staff-Scepter/Pistol)",
         "build": "data/gw2/builds/mesmer/b-condi-chronomancer.json",
         "rotation": "data/gw2/rotations/mesmer/r-condi-chronomancer-bench.json",
-        "benchmarkDps": 41861,
+        "benchmarkDps": 41814,
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/mesmer/condition-chronomancer-staff-scepter-pistol",
         "upToDate": false,
         "benchmarkApm": 94.4,
         "benchmarkDpsByHealth": {
           "100-80": { "cumulative": 42534, "phase": 42534 },
-          "80-60": { "cumulative": 39407, "phase": 36706 },
-          "60-40": { "cumulative": 39935, "phase": 41075 },
-          "40-20": { "cumulative": 40390, "phase": 41826 },
-          "20-0": { "cumulative": 41861, "phase": 56319 }
+          "80-60": { "cumulative": 39381, "phase": 36658 },
+          "60-40": { "cumulative": 39877, "phase": 40946 },
+          "40-20": { "cumulative": 40337, "phase": 41790 },
+          "20-0": { "cumulative": 41814, "phase": 56332 }
         }
       }
     ]
@@ -89,15 +89,15 @@
         "label": "Power (Spear / Greatsword)",
         "build": "data/gw2/builds/mesmer/b-power-mirage-spear-greatsword.json",
         "rotation": "data/gw2/rotations/mesmer/r-power-mirage-spear-greatsword-bench.json",
-        "benchmarkDps": 40995,
+        "benchmarkDps": 41063,
         "upToDate": true,
         "benchmarkApm": 111.3,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 41839, "phase": 41839 },
-          "80-60": { "cumulative": 41174, "phase": 40488 },
-          "60-40": { "cumulative": 40384, "phase": 38888 },
-          "40-20": { "cumulative": 41754, "phase": 46477 },
-          "20-0": { "cumulative": 40995, "phase": 38247 }
+          "100-80": { "cumulative": 41824, "phase": 41824 },
+          "80-60": { "cumulative": 41175, "phase": 40505 },
+          "60-40": { "cumulative": 40425, "phase": 39007 },
+          "40-20": { "cumulative": 41796, "phase": 46521 },
+          "20-0": { "cumulative": 41063, "phase": 38409 }
         }
       },
       {
@@ -119,32 +119,32 @@
         "label": "Condition (Staff-Axe/Torch) - Dune Cloak",
         "build": "data/gw2/builds/mesmer/b-condi-mirage-dune-cloak.json",
         "rotation": "data/gw2/rotations/mesmer/r-condi-mirage-dune-cloak-bench.json",
-        "benchmarkDps": 40908,
+        "benchmarkDps": 40904,
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/mesmer/condition-mirage-dune-cloak-staff-axe-torch",
         "upToDate": true,
         "benchmarkApm": 105.9,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 40567, "phase": 40567 },
-          "80-60": { "cumulative": 41246, "phase": 41962 },
-          "60-40": { "cumulative": 40392, "phase": 38806 },
-          "40-20": { "cumulative": 40035, "phase": 38965 },
-          "20-0": { "cumulative": 40908, "phase": 45178 }
+          "100-80": { "cumulative": 40535, "phase": 40535 },
+          "80-60": { "cumulative": 41233, "phase": 41968 },
+          "60-40": { "cumulative": 40387, "phase": 38816 },
+          "40-20": { "cumulative": 40030, "phase": 38957 },
+          "20-0": { "cumulative": 40904, "phase": 45182 }
         }
       },
       {
         "label": "Condition (Staff-Axe/Torch) - Infinite Horizon + Oasis",
         "build": "data/gw2/builds/mesmer/b-condi-mirage-ih-oasis.json",
         "rotation": "data/gw2/rotations/mesmer/r-condi-mirage-ih-oasis-bench.json",
-        "benchmarkDps": 43629,
+        "benchmarkDps": 44375,
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/mesmer/condition-mirage-ih-oasis-staff-axe-torch",
         "upToDate": true,
         "benchmarkApm": 97.6,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 38716, "phase": 38716 },
-          "80-60": { "cumulative": 42303, "phase": 46734 },
-          "60-40": { "cumulative": 43485, "phase": 46126 },
-          "40-20": { "cumulative": 43875, "phase": 45067 },
-          "20-0": { "cumulative": 43629, "phase": 42596 }
+          "100-80": { "cumulative": 38780, "phase": 38780 },
+          "80-60": { "cumulative": 43274, "phase": 49172 },
+          "60-40": { "cumulative": 43670, "phase": 44484 },
+          "40-20": { "cumulative": 43808, "phase": 44238 },
+          "20-0": { "cumulative": 44375, "phase": 46734 }
         }
       }
     ]

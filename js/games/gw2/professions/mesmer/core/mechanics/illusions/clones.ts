@@ -1,8 +1,11 @@
 /** Clone creation, periodic attacks, and retirement share one lifetime owner. */
 import { gw2Time } from '#gw2/platform/combat/clock.js';
+import { WEAPON } from '#gw2/platform/constants.js';
 import {
   mesmerCloneAttribution,
-  mesmerCloneOwnerId
+  mesmerCloneOwnerId,
+  mesmerCloneProjectileOwner,
+  mesmerCloneSkillName
 } from '#gw2/professions/mesmer/core/mechanics/illusions/identity.js';
 import type {
   MesmerClone,
@@ -54,7 +57,15 @@ export function createMesmerClones(
 
     const clone: MesmerClone = { id: ++state.cloneSequence, createdAt: at, weapon, attackSequenceIndex: 0 };
     const attack = attackFor(clone);
-    scheduleAttack(runtime, clone, at + (attack.firstAttackDelay ?? sequenceStep(clone, attack).interval));
+    const step = sequenceStep(clone, attack);
+    const firstStart = gw2Time(at + (attack.firstAttackDelay ?? step.interval));
+
+    if (weapon === WEAPON.AXE || weapon === WEAPON.STAFF) {
+      clone.actions = { nextActionAt: firstStart, symmetryUntil: 0, ambushUntil: 0 };
+    }
+
+    // The clone owns the windup until it strikes or releases the projectile.
+    scheduleAttack(runtime, clone, firstStart + (step.windupMs ?? 0) / 1000);
     state.clones.push(clone);
     created.push(clone);
   }
@@ -77,38 +88,49 @@ export function dispatchMesmerCloneAttack(runtime: MesmerRuntime, cloneId: numbe
 
   if (!clone) return;
 
+  if (clone.actions) {
+    const windup = sequenceStep(clone, attackFor(clone)).windupMs ?? 0;
+    const earliestRelease = gw2Time(clone.actions.nextActionAt + windup / 1000);
+
+    // A canceled swing deals no damage. Its replacement needs a full windup after the command.
+    if (runtime.time < earliestRelease) {
+      scheduleAttack(runtime, clone, earliestRelease);
+      return;
+    }
+  }
+
   emitCloneAttack(runtime, clone, runtime.time);
   scheduleAttack(runtime, clone, runtime.time + sequenceStep(clone, attackFor(clone)).interval);
 }
 
 /** Packet ownership follows clone identity independently of display labels and triggering casts. */
-function emitCloneAttack(runtime: MesmerRuntime, clone: MesmerClone, at: number): void {
+function emitCloneAttack(runtime: MesmerRuntime, clone: MesmerClone, releaseAt: number): void {
   const attack = attackFor(clone);
   const step = sequenceStep(clone, attack);
-  const skillName = step.name || `${clone.weapon} Clone`;
+  const skillName = mesmerCloneSkillName(step.name);
   const cloneSkill = { id: step.id, name: skillName, weapon: clone.weapon, blade: false };
-  const impactAt = gw2Time(at + (step.damageAtMs || 0) / 1000);
   const attribution = mesmerCloneAttribution(clone.id);
+  const delivery = clone.weapon === WEAPON.STAFF ? { owner: mesmerCloneProjectileOwner(clone.id) } : {};
   buildMesmerStrikes(
     runtime,
     cloneSkill,
-    impactAt,
+    releaseAt,
     {
       ...(step.ticks?.length
         ? { ticks: step.ticks, timingAnchor: 'castStart' as const, timingScale: 'fixed' as const }
-        : { coefficient: step.coefficient, hits: step.hits, atMs: step.atMs }),
+        : { coefficient: step.coefficient, hits: step.hits }),
       weaponStrength: attack.weaponStrength
     },
     attribution
   ).forEach((packet) => {
-    runtime.effects.emit({ kind: 'packet', event: packet });
+    runtime.effects.emit({ ...delivery, kind: 'packet', event: packet });
   });
   for (const condition of step.conditions || []) {
-    buildMesmerConditions(runtime, skillName, impactAt, condition, attribution.source, '', {
+    buildMesmerConditions(runtime, skillName, releaseAt, condition, attribution.source, '', {
       ...attribution,
       skillId: step.id
     }).forEach((packet) => {
-      runtime.effects.emit({ kind: 'packet', event: packet });
+      runtime.effects.emit({ ...delivery, kind: 'packet', event: packet });
     });
   }
 

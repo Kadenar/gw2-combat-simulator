@@ -1,4 +1,5 @@
 /** Routes palette gestures to editors and complete rotation edits. */
+import { hasPendingAutoattack, type RotationProfessionState } from '#gw2/app/rotation/context.js';
 import { cursorPreviewReady } from '#gw2/app/rotation/cursor-preview.js';
 import { createRotationItem, resolveEntrySkill } from '#gw2/app/rotation/editing/actions.js';
 import { activationDamageCommitMs, openActivationEditor } from '#gw2/app/rotation/editing/activation-editor.js';
@@ -330,7 +331,15 @@ export function dispatchPaletteAction(
         quicknessCastMs: skill?.independentCast ? summonQuicknessCastTimeMs(skill) : undefined,
         suggestedInterruptMs,
         damageCommitMs: activationDamageCommitMs(skill),
-        onApply: (interruptMs) => insert(interruptMs == null ? {} : { interruptAfterMs: interruptMs })
+        // Ctrl opens the same chain choice as the timeline pencil at the selected insertion point.
+        resetAutoattackChain: hasPendingAutoattack(
+          skill?.resettableChainRoot,
+          context.professionState as RotationProfessionState
+        )
+          ? false
+          : undefined,
+        onApply: (interruptMs, _targeting, resetAutoattackChain) =>
+          insert({ interruptAfterMs: interruptMs, resetAutoattackChain })
       });
       return;
     }

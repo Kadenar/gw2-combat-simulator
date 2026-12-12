@@ -7,6 +7,7 @@ export interface RotationActionOptions {
   readonly impactDelayMs?: number | null;
   readonly concurrentOffsetMs?: number | null;
   readonly interruptAfterMs?: number | null;
+  readonly resetAutoattackChain?: boolean;
   readonly releaseAtCharges?: number | null;
   readonly releaseDelayMs?: number | null;
   readonly doubleEdgeOutcome?: 'success' | 'backfire' | null;

@@ -4,11 +4,10 @@ import type { Skill } from '#gw2/platform/skills/types.js';
 
 /** Encodes the adapter's resolved input and cancellation decision without interpreting source timing or evidence. */
 export function replayActionCommand(
-  action: Pick<CastCommand, 'skillId' | 'doubleEdgeOutcome' | 'releaseAtCharges' | 'releaseDelayMs'> & {
-    readonly rawSkillId: number;
-    readonly rawName: string;
-    readonly skill: Skill | null;
-  },
+  action: Pick<
+    CastCommand,
+    'skillId' | 'doubleEdgeOutcome' | 'releaseAtCharges' | 'releaseDelayMs' | 'resetAutoattackChain'
+  > & { readonly rawSkillId: number; readonly rawName: string; readonly skill: Skill | null },
   interruptMs: number | null
 ): CastCommand | CooldownResetCommand {
   if (isMushroomKingsBlessing(action)) return { type: 'cooldown-reset' };
@@ -23,6 +22,9 @@ export function replayActionCommand(
   if (interruptMs != null) command.interruptAfterMs = interruptMs;
 
   if (action.doubleEdgeOutcome != null) command.doubleEdgeOutcome = action.doubleEdgeOutcome;
+
+  // Record the chain outcome on the replacement. The next attack keeps its own interruption.
+  if (action.resetAutoattackChain) command.resetAutoattackChain = true;
 
   if (action.releaseAtCharges != null) command.releaseAtCharges = action.releaseAtCharges;
 

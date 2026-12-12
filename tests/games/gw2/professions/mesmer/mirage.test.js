@@ -3,6 +3,7 @@ import test from 'node:test';
 
 import { displayedWeaponSkills } from '#gw2/app/rotation/palette/model.js';
 import { baseAttributeInputs } from '#gw2/platform/attributes/inputs.js';
+import { GW2_TICK_MS } from '#gw2/platform/combat/clock.js';
 import { RELIC_IDS } from '#gw2/platform/equipment/relics/data.js';
 import { MESMER_SKILL_IDS as ID, MESMER_TRAIT_IDS as TRAIT } from '#gw2/professions/mesmer/data/ids.js';
 import { mesmerCatalog, mesmerProfession } from '#gw2/professions/mesmer/profession.js';
@@ -377,7 +378,7 @@ test('Riddle of Sand applies to the first ambush and refreshes on shatter', () =
 
 test('Infinite Horizon commands active clones to ambush when cloak is gained', () => {
   const result = simulateMesmer(
-    ['Dodge / Mirage Cloak'],
+    ['Dodge / Mirage Cloak', { type: 'wait', durationMs: 2000 }],
     defaultSimulationConfig({
       specialization: 'Mirage',
       selectedTraitIds: [TRAIT.INFINITE_HORIZON],
@@ -387,7 +388,7 @@ test('Infinite Horizon commands active clones to ambush when cloak is gained', (
     })
   );
   const cloneHits = result.resolvedEvents.filter(
-    (event) => event.type === 'damage' && event.skillName === 'Chaos Vortex' && event.source === 'Clone'
+    (event) => event.type === 'damage' && event.skillId === ID.CHAOS_VORTEX && event.source === 'Clone'
   );
 
   assert.equal(cloneHits.length, 3);
@@ -397,6 +398,53 @@ test('Infinite Horizon commands active clones to ambush when cloak is gained', (
     ),
     false
   );
+});
+
+// A dodge during False Oasis can reach the new clone before the heal finishes.
+test('False Oasis grants Self-Deception in time for a concurrent cloak', () => {
+  const run = (...steps) =>
+    simulateMesmer([...steps, { type: 'wait', durationMs: 2000 }], {
+      specialization: 'Mirage',
+      primaryWeapon: 'Staff',
+      initialResource: 1,
+      selectedSkillIds: [ID.FALSE_OASIS],
+      selectedTraitIds: [TRAIT.INFINITE_HORIZON, TRAIT.SELF_DECEPTION]
+    });
+  const result = run(ID.FALSE_OASIS, { type: 'cast', skillId: ID.DODGE_MIRAGE_CLOAK, concurrentOffsetMs: 760 });
+  assert.deepEqual(result.warnings, []);
+  assert.equal(result.planningState.profession[STATE.RESOURCE], 2);
+  const gain = result.events.find(
+    (event) => event.type === 'resource' && event.reason === 'Self-Deception: False Oasis'
+  );
+  assert.ok(
+    result.resolvedEvents.some(
+      (event) =>
+        event.type === 'damage' && event.skillId === ID.CHAOS_VORTEX && event.metadata.cloneId === gain.created[0].id
+    )
+  );
+
+  const interrupted = run({ name: 'False Oasis', interruptMs: 240 });
+  assert.deepEqual(interrupted.warnings, []);
+  assert.equal(interrupted.planningState.profession[STATE.RESOURCE], 1);
+});
+
+// Shattering stops a staff clone's windup. Its released bolt keeps the original clone's conditions.
+test('Chaos Vortex survives shatter only after launch', () => {
+  const run = (waitMs) =>
+    simulateMesmer(
+      ['Dodge / Mirage Cloak', { type: 'wait', durationMs: waitMs }, 'Mind Wrack', { type: 'wait', durationMs: 2000 }],
+      {
+        specialization: 'Mirage',
+        primaryWeapon: 'Staff',
+        initialResource: 1,
+        selectedTraitIds: [TRAIT.INFINITE_HORIZON]
+      }
+    ).resolvedEvents.filter((event) => event.skillId === ID.CHAOS_VORTEX && event.summonKind === 'clone');
+  assert.deepEqual(run(480), []);
+  const released = run(1200);
+  const hit = released.find((event) => event.type === 'damage');
+  assert.ok(hit);
+  assert.ok(released.some((event) => event.type === 'condition' && event.summonOwner === hit.summonOwner));
 });
 
 // Clone ambush damage must use the clone's own strength through shared effect materialization.
@@ -426,6 +474,119 @@ test('Infinite Horizon ambushes retain clone weapon strength in resolved damage'
       assert.equal(event.damage, Math.floor(event.coefficient * strength), `${weapon} clone damage`);
     }
   }
+});
+
+// A clone owns the torment from each axe it lands. Shattering before the ambush cancels both effects.
+test('Infinite Horizon pairs each axe hit with torment from the same clone', () => {
+  const ambush = (extra) =>
+    simulateMesmer(['Dodge / Mirage Cloak', ...extra, { type: 'wait', durationMs: 2000 }], {
+      specialization: 'Mirage',
+      primaryWeapon: 'Axe',
+      initialResource: 2,
+      selectedTraitIds: [TRAIT.INFINITE_HORIZON]
+    }).resolvedEvents.filter((event) => event.skillId === ID.IMAGINARY_AXES && event.summonKind === 'clone');
+  const landed = ambush([]);
+  const ownerAndImpact = (event) => [event.summonOwner, event.at];
+  const hits = landed.filter((event) => event.type === 'damage');
+  const torment = landed.filter((event) => event.type === 'condition' && event.condition === 'Torment');
+  assert.ok(hits.length > 0);
+  assert.deepEqual(torment.map(ownerAndImpact), hits.map(ownerAndImpact));
+  assert.deepEqual(ambush(['Mind Wrack']), []);
+
+  // Once the axes are airborne, consuming the clone cannot retract its strikes or their torment.
+  const inFlight = ambush([{ type: 'wait', durationMs: Math.round(hits[0].at * 1000) - GW2_TICK_MS }, 'Mind Wrack']);
+  assert.deepEqual(inFlight.map(ownerAndImpact), landed.map(ownerAndImpact));
+});
+
+// A cloak during the opening swing replaces that swing. A surviving clone resumes its autoattacks afterward.
+test('Imaginary Axes interrupts a pending clone Chop and releases the clone to attack again', () => {
+  const result = simulateMesmer(
+    [{ type: 'wait', durationMs: 1400 }, 'Dodge / Mirage Cloak', { type: 'wait', durationMs: 3000 }],
+    { specialization: 'Mirage', primaryWeapon: 'Axe', initialResource: 1, selectedTraitIds: [TRAIT.INFINITE_HORIZON] }
+  );
+  assert.deepEqual(result.warnings, []);
+  const cloneEvents = result.resolvedEvents.filter((event) => event.summonKind === 'clone');
+  const ambush = cloneEvents.find((event) => event.type === 'damage' && event.skillId === ID.IMAGINARY_AXES);
+  const chop = cloneEvents.find((event) => event.skillId === ID.LACERATING_CHOP);
+  assert.ok(ambush && chop);
+  assert.equal(chop.summonOwner, ambush.summonOwner);
+  assert.ok(chop.at > ambush.at);
+});
+
+// The new clones can ambush while the original clone recovers from its interrupted Chop.
+test('an interrupted axe clone recovers independently of idle clones', () => {
+  const result = simulateMesmer(
+    [
+      { type: 'wait', durationMs: 1400 },
+      'Mirror Images',
+      { type: 'wait', durationMs: 40 },
+      'Dodge / Mirage Cloak',
+      { type: 'wait', durationMs: 800 },
+      'Mind Wrack',
+      { type: 'wait', durationMs: 2000 }
+    ],
+    { specialization: 'Mirage', primaryWeapon: 'Axe', initialResource: 1, selectedTraitIds: [TRAIT.INFINITE_HORIZON] }
+  );
+  assert.deepEqual(result.warnings, []);
+  const created = result.events.find((event) => event.type === 'resource' && event.reason === 'Mirror Images').created;
+  const attacks = result.resolvedEvents.filter(
+    (event) => event.summonKind === 'clone' && event.skillId === ID.IMAGINARY_AXES
+  );
+  assert.ok(attacks.length > 0);
+  assert.deepEqual(new Set(attacks.map((event) => event.metadata.cloneId)), new Set(created.map((clone) => clone.id)));
+});
+
+// A clone already committed to Symmetry can use its queued ambush only if it survives the shatter.
+test('Axes of Symmetry defers an incoming ambush and interrupts a winding-up Chop', () => {
+  const run = (shatter) =>
+    simulateMesmer(
+      [
+        { type: 'wait', durationMs: 1400 },
+        ID.AXES_OF_SYMMETRY,
+        { type: 'cast', skillId: ID.DODGE_MIRAGE_CLOAK, concurrentOffsetMs: 400 },
+        { type: 'wait', durationMs: 400 },
+        ...(shatter ? ['Mind Wrack'] : []),
+        { type: 'wait', durationMs: 2800 }
+      ],
+      { specialization: 'Mirage', primaryWeapon: 'Axe', initialResource: 1, selectedTraitIds: [TRAIT.INFINITE_HORIZON] }
+    );
+  for (const shatter of [false, true]) {
+    const result = run(shatter);
+    assert.deepEqual(result.warnings, []);
+    const attacks = result.resolvedEvents.filter((event) => event.summonKind === 'clone' && event.type === 'damage');
+    const first = (id) => attacks.find((event) => event.skillId === id);
+    const symmetry = first(ID.AXES_OF_SYMMETRY);
+    const ambush = first(ID.IMAGINARY_AXES);
+    const chop = first(ID.LACERATING_CHOP);
+    assert.ok(symmetry);
+
+    if (shatter) {
+      assert.equal(ambush, undefined);
+      assert.equal(chop, undefined);
+    } else {
+      assert.ok(symmetry.at < ambush.at && ambush.at < chop.at);
+    }
+  }
+});
+
+// A second cloak replaces the unfinished ambush. Shattering during recovery must suppress both casts.
+test('an interrupted clone ambush cannot launch while the replacement is pending', () => {
+  const result = simulateMesmer(
+    [
+      'Dodge / Mirage Cloak',
+      { type: 'wait', durationMs: 320 },
+      'Dodge / Mirage Cloak',
+      { type: 'wait', durationMs: 1200 },
+      'Mind Wrack',
+      { type: 'wait', durationMs: 2000 }
+    ],
+    { specialization: 'Mirage', primaryWeapon: 'Axe', initialResource: 1, selectedTraitIds: [TRAIT.INFINITE_HORIZON] }
+  );
+  assert.deepEqual(result.warnings, []);
+  assert.equal(
+    result.resolvedEvents.some((event) => event.summonKind === 'clone' && event.skillId === ID.IMAGINARY_AXES),
+    false
+  );
 });
 
 // Two axe clones use the same attacks, so only the clone that received Might should deal more damage.
@@ -504,7 +665,7 @@ test('Deceptive Evasion clone immediately ambushes with Infinite Horizon', () =>
   assert.equal(result.planningState.profession[STATE.RESOURCE], 1);
   assert.ok(
     result.resolvedEvents.some(
-      (event) => event.type === 'damage' && event.skillName === 'Mirage Thrust' && event.source === 'Clone'
+      (event) => event.type === 'damage' && event.skillId === ID.MIRAGE_THRUST && event.source === 'Clone'
     )
   );
 });

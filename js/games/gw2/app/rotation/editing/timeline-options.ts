@@ -1,5 +1,5 @@
 /** Connects timeline gestures to complete edits while preserving captured-command guards. */
-import { cursorPreview } from '#gw2/app/rotation/context.js';
+import { cursorPreview, hasPendingAutoattack, professionPlanningState } from '#gw2/app/rotation/context.js';
 import { cursorPreviewReady } from '#gw2/app/rotation/cursor-preview.js';
 import { resolveEntryDisplaySkill, resolveEntrySkill } from '#gw2/app/rotation/editing/actions.js';
 import {
@@ -203,6 +203,10 @@ function editRotationActivation(app: ProfessionAppState, index: number, event?: 
 
   if (!anchor) return;
 
+  // Replay only the prefix before this cast. The selected outcome may have already cleared the chain.
+  const chainRoot = skill?.resettableChainRoot;
+  const canReset =
+    chainRoot != null && hasPendingAutoattack(chainRoot, professionPlanningState(cursorPreview(app).candidate(index)));
   openActivationEditor({
     anchor,
     skillName: isCombatStart ? 'Combat Start' : String(skill?.displayName || skill?.name),
@@ -245,16 +249,18 @@ function editRotationActivation(app: ProfessionAppState, index: number, event?: 
     allowTargeting,
     offTarget: item.offTarget === true,
     impactDelayMs: item.impactDelayMs ?? null,
-    onApply(timingMs, targeting) {
+    resetAutoattackChain: canReset && entry.type === 'cast' ? entry.resetAutoattackChain === true : undefined,
+    onApply(timingMs, targeting, resetAutoattackChain) {
       const currentEntry = app.build.rotation[index];
 
       if (currentEntry !== entry) return;
 
-      // Timing and targeting belong to the same cast command, so the pencil editor updates both together.
+      // Apply all visible choices together so Undo restores the previous cast.
       commitRotationEdit(app, {
         type: 'update',
         index,
         changes: {
+          ...(resetAutoattackChain == null ? {} : { resetAutoattackChain: resetAutoattackChain || undefined }),
           ...(behavior === 'concurrent'
             ? { concurrentOffsetMs: timingMs ?? undefined }
             : { interruptAfterMs: timingMs ?? undefined }),

@@ -180,6 +180,8 @@ export interface Skill extends CatalogEntity, SharedNumericSkillFields {
   /** Autoattack chain identity and one-based position, supplied by catalog assembly. */
   readonly chainRoot?: SkillId | null;
   readonly chainStep?: number | null;
+  /** This replacement preserves the named chain unless the cast requests a reset. */
+  readonly resettableChainRoot?: number;
   /** UI-only family key for skills that occupy one live combat-bar tile. */
   readonly paletteTileId?: SkillId | string;
   /** Stable fallback order within a UI-only tile family. */
@@ -337,5 +339,5 @@ export interface CatalogEntity {
 
 export interface CatalogLookup {
   /** Command validation reads skill capabilities by canonical identity. */
-  readonly skillsById?: ReadonlyMap<SkillId, CatalogEntity & Pick<Skill, 'rotationInputId'>>;
+  readonly skillsById?: ReadonlyMap<SkillId, CatalogEntity & Pick<Skill, 'rotationInputId' | 'resettableChainRoot'>>;
 }

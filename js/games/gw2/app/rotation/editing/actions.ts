@@ -103,6 +103,7 @@ export function createRotationItem(
     type: 'cast',
     skillId: skill?.rotationInputId ?? skill?.id ?? options.skillId ?? name,
     ...(options.offTarget === true ? { offTarget: true } : {}),
+    ...(options.resetAutoattackChain ? { resetAutoattackChain: true } : {}),
     ...(Number(options.impactDelayMs) > 0 ? { impactDelayMs: Number(options.impactDelayMs) } : {}),
     ...(options.concurrentOffsetMs == null ? {} : { concurrentOffsetMs: options.concurrentOffsetMs }),
     ...(interruptAfterMs == null ? {} : { interruptAfterMs }),

@@ -18,6 +18,14 @@ export interface RotationProfessionState extends Partial<Gw2SharedProfessionPlan
 
 const cursorPreviews = new WeakMap<ProfessionAppState, CursorPreview>();
 
+/** The chain has progress to lose only when the next attack differs from its root. */
+export function hasPendingAutoattack(root: number | undefined, state: RotationProfessionState): boolean {
+  if (root == null) return false;
+
+  const next = state[STATE.AUTOATTACK_CHAINS]?.[root];
+  return next != null && next !== root;
+}
+
 /** Shares one cursor preview per app so the palette, snapshots, and cast editors reuse captured inputs and results. */
 export function cursorPreview(app: ProfessionAppState): CursorPreview {
   let preview = cursorPreviews.get(app);

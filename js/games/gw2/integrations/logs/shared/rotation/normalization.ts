@@ -22,6 +22,7 @@ export interface RecordedRotationAction {
   /** Preserve an observed action inside another cast, such as an airborne Vindicator autoattack. */
   readonly concurrentTimeline?: boolean;
   readonly doubleEdgeOutcome?: 'success' | 'backfire';
+  readonly resetAutoattackChain?: boolean;
   readonly releaseAtCharges?: number;
   readonly releaseDelayMs?: number;
   readonly canonicalSkillId?: number;

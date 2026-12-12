@@ -228,6 +228,13 @@ export function validateCanonicalCatalog(catalog: CanonicalCatalog): void {
 
   const ids = new Set();
   for (const skill of catalog?.skills || []) {
+    // A cast may reset only a declared chain, never an arbitrary skill or a later step.
+    if (
+      skill.resettableChainRoot != null &&
+      catalog.autoattackChainPositions.get(skill.resettableChainRoot)?.index !== 0
+    )
+      throw new TypeError(`Skill ${skill.id} references an invalid autoattack chain root.`);
+
     if (skill.id === undefined || skill.id === null || ids.has(skill.id)) {
       throw new Error(`Duplicate or missing skill id: ${skill.id}`);
     }

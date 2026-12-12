@@ -10,6 +10,14 @@ export interface MesmerClone {
   weapon: string;
   /** Initialized before the clone enters the live list, including clones with a single attack. */
   attackSequenceIndex: number;
+  /** Each clone accepts commands independently of the player's cast and the other clones. */
+  actions?: {
+    /** A queued ambush takes this slot before the clone can resume its autoattack. */
+    nextActionAt: number;
+    symmetryUntil: number;
+    ambushUntil: number;
+    queuedAmbush?: { expires: number; delivery: EffectDelivery };
+  };
 }
 
 export interface MesmerPhantasmPolicy {
@@ -63,11 +71,11 @@ export interface MesmerIllusionRewards {
 export interface MesmerCloneAttackStep {
   /** Stable source skill for clone packets; names remain presentation only. */
   readonly id: SkillId;
-  readonly name?: string;
+  readonly name: string;
   readonly coefficient?: number;
   readonly hits?: number;
-  readonly atMs?: number;
-  readonly damageAtMs?: number;
+  /** Commands can cancel the attack until the clone strikes or releases a projectile. */
+  readonly windupMs?: number;
   readonly ticks?: readonly StrikeTick[];
   readonly interval: number;
   readonly conditions?: readonly ConditionEffect[];

@@ -25,9 +25,9 @@ import {
 } from '#gw2/professions/mesmer/specializations/mirage/mechanics/cloak-and-ambushes.js';
 import {
   mirageAmbushAccepted,
-  mirageCastCommitted,
   mirageCloakGranted,
   mirageCloneAmbushRequested,
+  mirageDeceptionActivated,
   mirageInitialized,
   mirageResourcesGained
 } from '#gw2/professions/mesmer/specializations/mirage/mechanics/trigger-points.js';
@@ -186,13 +186,13 @@ const infiniteHorizon = defineTrait<MesmerSkill>({
   ]
 });
 
-/** Self-Deception owns tuning consumed at the ordered cloak, ambush, or shatter boundary. */
+/** The activating Deception determines when Self-Deception checks for an existing clone. */
 const selfDeception = defineTrait<MesmerSkill>({
   id: TRAIT.SELF_DECEPTION,
   balance: { resourceGain: 1 },
   triggers: [
-    onTriggerPoint(mirageCastCommitted, {
-      run: (runtime, input: TriggerPointInput<typeof mirageCastCommitted>) => selfDeceptionCommitted(runtime, input)
+    onTriggerPoint(mirageDeceptionActivated, {
+      run: (runtime, input: TriggerPointInput<typeof mirageDeceptionActivated>) => activateSelfDeception(runtime, input)
     })
   ]
 });
@@ -421,14 +421,14 @@ function initializeRiddle(state: MesmerRuntime): void {
     );
 }
 
-/** Preserve self deception at its accepted mechanic boundary. */
-function selfDeceptionCommitted(
+/** Self-Deception requires an existing clone when the Deception activates. */
+function activateSelfDeception(
   state: MesmerRuntime,
-  { cast, at, currentResource, weapon }: TriggerPointInput<typeof mirageCastCommitted>
+  { cast, at, currentResource, weapon }: TriggerPointInput<typeof mirageDeceptionActivated>
 ): void {
   const skill = cast.skill;
 
-  if (skill.skillFamily === 'Deception' && currentResource > 0) {
+  if (currentResource > 0) {
     createMesmerIllusionRewards(state).queueResources(
       at,
       balanceNumber(state.helpers, TRAIT.SELF_DECEPTION, 'resourceGain'),
