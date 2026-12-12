@@ -143,6 +143,86 @@ test('Mirage source matching uses numeric identity and the strict server window 
   }
 });
 
+// Both actions grant an ambush, but only the dodge spends endurance.
+test('Mirage imports distinguish a mirror pickup during a cast from a later dodge', () => {
+  const report = reportFixture(
+    'Mirage',
+    [
+      { id: MESMER_SKILL.CRYSTAL_SANDS, skills: [{ castTime: 0, duration: 400 }] },
+      { id: MESMER_SKILL.WINDS_OF_CHAOS, skills: [{ castTime: 1200, duration: 760 }] },
+      {
+        id: -17,
+        skills: [
+          { castTime: 1605, duration: 0 },
+          { castTime: 3000, duration: 0 }
+        ]
+      },
+      { id: -67, skills: [{ castTime: 1600, duration: 0 }] }
+    ],
+    { 's-67': { name: 'Localized pickup', isNotAccurate: true }, 's-17': { name: 'Localized cloak' } }
+  );
+  const professionConfig = {
+    specialization: 'Mirage',
+    primaryWeapon: 'Staff',
+    selectedTraitIds: [MESMER_TRAIT.INFINITE_HORIZON],
+    selectedSkillIds: [MESMER_SKILL.CRYSTAL_SANDS]
+  };
+  const imported = reconstructDpsReportRotation(report, mesmerCatalog, { professionConfig });
+  const pickup = imported.actions.find((action) => action.rawSkillId === -67);
+  assert.equal(pickup.skillId, MESMER_SKILL.PICK_UP_MIRAGE_MIRROR);
+  assert.equal(pickup.metadataAccurate, false);
+  assert.ok(imported.sourceActions.some((action) => action.rawSkillId === -17 && action.startMs === 1605));
+  assert.ok(!imported.warnings.some((warning) => warning.includes('could not be matched')));
+  const replay = simulateMesmer(imported.rotation, professionConfig);
+  assert.deepEqual(replay.warnings, []);
+  assert.equal(replay.steps.find((step) => step.skillId === MESMER_SKILL.PICK_UP_MIRAGE_MIRROR).start, 1600);
+  assert.equal(replay.planningState.profession[STATE.ENDURANCE].value, 50);
+});
+
+test('Mirage imports use pickup evidence across phases only for the selected player', () => {
+  const cloak = { id: -17, skills: [{ castTime: 2000, duration: 0 }] };
+  const pickup = { id: -67, skills: [{ castTime: 500, duration: 0 }] };
+  const report = reportFixture('Mirage', [cloak, pickup], {});
+  report.players.push({ name: 'Other', profession: 'Mirage', rotation: [cloak] });
+  report.phases.push({ name: 'Later', start: 1000, end: 4000 });
+  const professionConfig = {
+    selectedTraitIds: [MESMER_TRAIT.INFINITE_HORIZON],
+    selectedSkillIds: [MESMER_SKILL.FALSE_OASIS]
+  };
+  const options = { professionConfig, phaseIndex: 1, playerIndex: 0 };
+  const result = reconstructDpsReportRotation(report, mesmerCatalog, options);
+  assert.equal(result.actions[0].skillId, MESMER_SKILL.DODGE_MIRAGE_CLOAK);
+  assert.ok(!result.rotation.some((command) => command.skillId === MESMER_SKILL.PICK_UP_MIRAGE_MIRROR));
+  const other = reconstructDpsReportRotation(report, mesmerCatalog, { ...options, playerIndex: 1 });
+  assert.ok(other.warnings.some((warning) => warning.includes('could not be matched')));
+  assert.ok(!other.rotation.some((command) => command.skillId === MESMER_SKILL.DODGE_MIRAGE_CLOAK));
+});
+
+test('Mirage imports keep explicit pickups but leave ambiguous cloak sources unresolved', () => {
+  const report = reportFixture(
+    'Mirage',
+    [
+      { id: -67, skills: [{ castTime: 0, duration: 0 }] },
+      { id: -17, skills: [{ castTime: 1200, duration: 0 }] }
+    ],
+    {}
+  );
+  const selectedTraitIds = [MESMER_TRAIT.INFINITE_HORIZON];
+  for (const professionConfig of [
+    undefined,
+    { selectedTraitIds },
+    { selectedSkillIds: [MESMER_SKILL.FALSE_OASIS] },
+    { selectedTraitIds, selectedSkillIds: [MESMER_SKILL.ILLUSIONARY_AMBUSH] },
+    { selectedTraitIds, selectedSkillIds: [MESMER_SKILL.SAND_THROUGH_GLASS] },
+    { selectedTraitIds: [MESMER_TRAIT.DUNE_CLOAK], selectedSkillIds: [MESMER_SKILL.FALSE_OASIS] }
+  ]) {
+    const imported = reconstructDpsReportRotation(report, mesmerCatalog, { professionConfig });
+    assert.ok(imported.rotation.some((command) => command.skillId === MESMER_SKILL.PICK_UP_MIRAGE_MIRROR));
+    assert.ok(!imported.rotation.some((command) => command.skillId === MESMER_SKILL.DODGE_MIRAGE_CLOAK));
+    assert.ok(imported.warnings.some((warning) => warning.includes('could not be matched')));
+  }
+});
+
 test('Guardian sword animation segments import as one activation without merging an unpaired follow-up', () => {
   // Weaponmaster and Willbender imports share the same composite; missing opener evidence stays unmodified.
   for (const profession of ['Guardian', 'Willbender']) {

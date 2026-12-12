@@ -1,7 +1,8 @@
 import { DpsReportError } from '#gw2/integrations/logs/dps-report/errors.js';
 import {
   applyDpsReportProfessionEvidence,
-  dpsReportSourceGroups
+  dpsReportSourceGroups,
+  normalizeDpsReportProfessionActions
 } from '#gw2/integrations/logs/dps-report/rotation/professions/index.js';
 import type {
   DpsReportCast,
@@ -32,9 +33,7 @@ import {
 } from '#gw2/integrations/logs/shared/rotation/model.js';
 import type { RotationActionStatus } from '#gw2/integrations/logs/shared/rotation/model.js';
 import type { RecordedLogAction, ResolvedLogAction } from '#gw2/integrations/logs/shared/rotation/normalization.js';
-import { normalizeLogProfessionActions } from '#gw2/integrations/logs/shared/rotation/professions/index.js';
 import { BLINK_OR_PHASE_RETREAT_ID } from '#gw2/integrations/logs/shared/rotation/professions/mesmer.js';
-import { alignConduitHazeCombatOffset } from '#gw2/integrations/logs/shared/rotation/professions/revenant/conduit.js';
 import {
   findRotationProfile,
   ROTATION_PROFILES,
@@ -331,17 +330,11 @@ function reconstructDpsReportWithProfile(
   const sourceGroups = dpsReportSourceGroups(player, profile, catalog);
   const decoded = recordedActions(report, phase, sourceGroups);
   const recorded = applyDpsReportProfessionEvidence(decoded, player, profile, catalog);
-  const professionActions = normalizeLogProfessionActions({
-    profile,
-    catalog,
-    recordedActions: recorded,
-    professionConfig: options.professionConfig
-  });
-  // EI also drops a Haze launch that ended before logging; restore its offset so combat entry stays on the first hit.
-  const combatAligned =
-    profile.specializationId === 'conduit'
-      ? alignConduitHazeCombatOffset(professionActions, catalog, phase.start)
-      : professionActions;
+  const combatAligned = normalizeDpsReportProfessionActions(
+    { profile, catalog, recordedActions: recorded, professionConfig: options.professionConfig },
+    player,
+    phase.start
+  );
   const resolveSkill = createRotationSkillResolver({
     profile,
     catalog,

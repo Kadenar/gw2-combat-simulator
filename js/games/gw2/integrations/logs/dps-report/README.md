@@ -19,9 +19,10 @@ Blink. The importer preserves the original row, timestamp, and accuracy flags an
 review. With missing build selections, Blink equipped, or no Staff evidence, the marker remains unresolved and receives
 the ordinary unsupported-action warning.
 
-Mirage Cloak gains coincident with recorded shatters or cloak-granting Deceptions replay through those skills without
-adding a dodge. Other cloak gains use the ordinary unsupported-action handling. Importing EVTC provides raw buff,
-teleport and mirror damage evidence to identify their source inputs.
+Mirage imports replay explicit mirror shatters as pickups. A coincident cloak gain adds no extra dodge to a pickup,
+shatter or cloak-granting Deception. The [Mirage importer](rotation/professions/mirage.ts) infers other dodges when the
+player's report distinguishes pickups and the selected build rules out competing cloak sources. Ambiguous gains remain
+unmatched. Raw EVTC provides additional buff, teleport and mirror damage evidence.
 
 Core Ranger, Druid, Untamed, and Galeshot use supported commandable skills from the selected player's owned pet
 rotations, including F2, subject to the specialization's command eligibility. When pet animations exist for a skill,

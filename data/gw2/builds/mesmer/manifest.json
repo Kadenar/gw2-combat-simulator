@@ -130,6 +130,22 @@
           "40-20": { "cumulative": 40035, "phase": 38965 },
           "20-0": { "cumulative": 40908, "phase": 45178 }
         }
+      },
+      {
+        "label": "Condition (Staff-Axe/Torch) - Infinite Horizon + Oasis",
+        "build": "data/gw2/builds/mesmer/b-condi-mirage-ih-oasis.json",
+        "rotation": "data/gw2/rotations/mesmer/r-condi-mirage-ih-oasis-bench.json",
+        "benchmarkDps": 43629,
+        "snowCrowsUrl": "https://snowcrows.com/builds/raids/mesmer/condition-mirage-ih-oasis-staff-axe-torch",
+        "upToDate": true,
+        "benchmarkApm": 97.6,
+        "benchmarkDpsByHealth": {
+          "100-80": { "cumulative": 38716, "phase": 38716 },
+          "80-60": { "cumulative": 42303, "phase": 46734 },
+          "60-40": { "cumulative": 43485, "phase": 46126 },
+          "40-20": { "cumulative": 43875, "phase": 45067 },
+          "20-0": { "cumulative": 43629, "phase": 42596 }
+        }
       }
     ]
   },
