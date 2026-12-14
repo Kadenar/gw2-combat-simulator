@@ -144,7 +144,8 @@ export const ENGINEER_WEAPONS_HAMMER_SKILL_MECHANICS: Readonly<Record<number, Sk
     weapon: 'Hammer',
     slot: 'Weapon_5',
     cooldown: 20,
-    castTimeMs: 520,
+    castTimeMs: 560,
+    interruptCommitMs: 520,
     comboFields: [
       {
         ownerId: 'engineer',
@@ -154,9 +155,8 @@ export const ENGINEER_WEAPONS_HAMMER_SKILL_MECHANICS: Readonly<Record<number, Sk
         inclusiveExpiry: true
       }
     ],
-    // Share timing defaults while preserving each packet, effect order, and local schedule.
     effects: [
-      ...impactEffects({ timingAnchor: 'castEnd', timingScale: 'fixed' }, [
+      ...impactEffects({ timingAnchor: 'castEnd', timingScale: 'fixed', persistsAfterInterrupt: true }, [
         {
           type: 'strike',
           ticks: Array.from({ length: 5 }, (_, index) => ({ atMs: 1000 + index * 1000, coefficient: 4 / 5 })),
@@ -180,6 +180,7 @@ export const ENGINEER_WEAPONS_HAMMER_SKILL_MECHANICS: Readonly<Record<number, Sk
         atMs: 760,
         timingAnchor: 'castStart',
         timingScale: 'fixed',
+        persistsAfterInterrupt: true,
         controlKind: CONTROL.STUN
       }
     ]
