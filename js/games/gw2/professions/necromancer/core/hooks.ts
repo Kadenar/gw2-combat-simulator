@@ -18,7 +18,7 @@ import {
   resolveNecromancerSkillConditions,
   resolveNecromancerTransfer,
   resolvePlagueSignetTransfer,
-  scheduleBloodIsPowerLaunch,
+  scheduleCorruptionLaunch,
   scheduleDevouringDarkness
 } from '#gw2/professions/necromancer/core/mechanics/condition-management.js';
 import {
@@ -162,8 +162,8 @@ const coreLifecycle: RuntimeHooks<NecromancerRuntimeState, NecromancerSkill> = {
     'necromancer.corruption'(runtime, context) {
       if (context.kind === 'cast') completeNecromancerCorruption(runtime, context.cast);
     },
-    'necromancer.blood-is-power-launch'(runtime, context) {
-      if (context.kind === 'cast') scheduleBloodIsPowerLaunch(runtime, context.cast);
+    'necromancer.corruption-launch'(runtime, context) {
+      if (context.kind === 'cast') scheduleCorruptionLaunch(runtime, context.cast);
     },
     'necromancer.signet-transfer'(runtime, context) {
       if (context.kind === 'cast') resolvePlagueSignetTransfer(runtime, context.cast);

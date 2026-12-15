@@ -122,7 +122,7 @@ export const NECROMANCER_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, Sk
       }
     ],
     // Opening application owns self-conditions and Might so concurrent transfers can use them during the aftercast.
-    sideEffects: [{ on: 'castStart', do: { type: 'necromancer.blood-is-power-launch' } }]
+    sideEffects: [{ on: 'castStart', do: { type: 'necromancer.corruption-launch' } }]
   },
   // Wells use their EVTC-observed Quickness packet schedule for every damage and condition pulse.
   [ID.WELL_OF_CORRUPTION]: {
@@ -603,9 +603,24 @@ export const NECROMANCER_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, Sk
     skillFamily: 'Corruption',
     cooldown: 30,
     castTimeMs: 600,
+    // The field opens before the aftercast ends. Once placed, it keeps pulsing independently.
+    interruptCommitMs: 480,
+    comboFields: [
+      {
+        ownerId: 'necromancer',
+        fieldType: COMBO_FIELD.POISON,
+        duration: 8,
+        startAnchor: 'castStart',
+        startMs: 480,
+        inclusiveExpiry: true
+      }
+    ],
     effects: [
-      { type: 'condition', condition: CONDITION.POISONED, stacks: 4, duration: 2 },
-      // Corruption completion owns self-conditions and boons independently of hostile impacts.
+      ...impactEffects({ atMs: 480, timingAnchor: 'castStart', timingScale: 'fixed', persistsAfterInterrupt: true }, [
+        { type: 'condition', condition: CONDITION.POISONED, stacks: 4, duration: 2, applications: 5, intervalMs: 2000 },
+        { type: 'condition', condition: CONDITION.WEAKNESS, stacks: 1, duration: 3, applications: 5, intervalMs: 2000 }
+      ]),
+      // The caster takes Weakness only once, even if the cloud misses the target.
       {
         name: 'Self Weakness',
         type: 'condition',
@@ -621,8 +636,8 @@ export const NECROMANCER_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, Sk
         transform: (_runtime, _cast, effects) => effects.filter((effect) => !isCorruptionCompletionEffect(effect))
       }
     ],
-    // The skill owns this transaction; its shared helper retains state and lifetime rules.
-    sideEffects: [{ on: 'castCommit', do: { type: 'necromancer.corruption' } }]
+    // A transfer during the aftercast can already consume the caster's conditions.
+    sideEffects: [{ on: 'castStart', do: { type: 'necromancer.corruption-launch' } }]
   },
   [ID.SIGNET_OF_VAMPIRISM]: {
     name: 'Signet of Vampirism',

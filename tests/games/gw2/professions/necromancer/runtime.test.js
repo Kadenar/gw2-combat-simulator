@@ -729,6 +729,26 @@ test('corruption skill effects apply self conditions once and honor trait select
   }
 });
 
+// A transfer during the aftercast consumes the initial Weakness before the next cloud pulse.
+test('Plague Signet can transfer Corrosive Poison Cloud weakness during the aftercast', () => {
+  const result = simulate([
+    cast(ID.CORROSIVE_POISON_CLOUD),
+    cast(ID.PLAGUE_SIGNET, { concurrentOffsetMs: 520 }),
+    wait(2000)
+  ]);
+  assert.deepEqual(result.warnings, []);
+  const transfer = result.resolvedEvents.find(
+    (event) => event.type === 'condition' && event.skillId === ID.PLAGUE_SIGNET
+  );
+  assert.equal(transfer?.condition, 'Weakness');
+  assert.deepEqual(result.planningState.profession[STATE.SELF_CONDITIONS], []);
+
+  const field = result.events.find((event) => event.type === 'combo_field');
+  const poison = result.resolvedEvents.find((event) => event.type === 'condition' && event.condition === 'Poisoned');
+  assert.equal(field.at, poison.at);
+  assert.ok(field.at < transfer.at);
+});
+
 test('ordinary transfers move all applications of the oldest distinct types with remaining duration', () => {
   const profession = withSelfConditions(base, [
     { condition: 'Bleeding' },

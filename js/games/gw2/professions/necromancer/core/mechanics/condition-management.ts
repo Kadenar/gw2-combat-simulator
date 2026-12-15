@@ -2,7 +2,7 @@
 import { hasTrait } from '#gw2/platform/builds/selected-traits.js';
 import { gw2Time } from '#gw2/platform/combat/clock.js';
 import { ACTOR, RECIPIENT } from '#gw2/platform/constants.js';
-import { effectFirstAtMs } from '#gw2/platform/effects/authoring.js';
+import { effectFirstAt } from '#gw2/platform/effects/materializer.js';
 import { buildResolverCondition, buildResolverStrike } from '#gw2/platform/effects/packet-builders.js';
 import type { SkillEffect } from '#gw2/platform/effects/types.js';
 import type { Gw2ResolverEvent } from '#gw2/platform/events/resolver-event.js';
@@ -151,7 +151,7 @@ export function transfer(
   return selected.length;
 }
 
-/** Corruption self-conditions and boons share completion timing, independently of hostile skill packets. */
+/** Corruption self-conditions and boons apply once even when hostile effects miss or repeat. */
 export function isCorruptionCompletionEffect(effect: SkillEffect): boolean {
   return (effect.type === 'condition' && effect.target === RECIPIENT.SELF) || effect.type === 'boon';
 }
@@ -258,16 +258,17 @@ export function completeNecromancerCorruption(runtime: NecromancerRuntime, cast:
   corruption(runtime, { skillId: cast.skill.id, activationId: cast.id });
 }
 
-/** Blood Is Power applies local effects at launch, before its aftercast, without depending on target acceptance. */
-export function scheduleBloodIsPowerLaunch(runtime: NecromancerRuntime, cast: RuntimeCast<NecromancerSkill>): void {
-  const first = cast.skill.effects?.find((effect) => effect.type === 'strike');
-  const timing = first && scaleCastBoundTiming(cast, cast.skill, first);
-  const launchAt = timing?.type === 'strike' ? gw2Time(cast.start + (effectFirstAtMs(timing) ?? 0) / 1000) : null;
+/** Use the opening strike or condition to time local effects before any target delay or aftercast. */
+export function scheduleCorruptionLaunch(runtime: NecromancerRuntime, cast: RuntimeCast<NecromancerSkill>): void {
+  const first = cast.skill.effects?.find((effect) => !isCorruptionCompletionEffect(effect));
+  const launchAt = first
+    ? gw2Time(effectFirstAt(cast.start, cast.fullEnd, scaleCastBoundTiming(cast, cast.skill, first)))
+    : null;
 
   if (launchAt != null && launchAt <= cast.effectiveEnd)
     // Self-conditions must exist before the same-time hit can consume Plague Sending's armed transfer.
     runtime.schedule(CORRUPTION, launchAt, { skillId: cast.skill.id, activationId: cast.id }, undefined, -1);
-  // Removing the strike must not remove a successfully committed cast's independent self-conditions or boons.
+  // A patch can remove every hostile effect while leaving the cast's self-conditions or boons intact.
   else if (!cast.cancelledBeforeCommit)
     runtime.schedule(CORRUPTION, cast.effectiveEnd, { skillId: cast.skill.id, activationId: cast.id });
 }
