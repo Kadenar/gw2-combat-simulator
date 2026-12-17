@@ -44,6 +44,8 @@ export const SHARED_SKILL_FIELDS = defineFields(
     cooldown: numberField({ unit: 'seconds', patch: 'primary' }),
     rechargeReduction: numberField({ unit: 'seconds', patch: 'primary' }),
     rechargeOffsetMs: numberField({ unit: 'milliseconds', runtimeOnly: true }),
+    /** Latest time after cast start that recharge can begin, even if the aftercast continues. */
+    rechargeStartLimitMs: numberField({ unit: 'milliseconds', runtimeOnly: true }),
     /** Fraction of the accepted interval to the recharge anchor, before any fixed offset. */
     rechargeProgress: numberField({ maximum: 1, runtimeOnly: true }),
     ammo: numberField({ patch: 'primary' }),

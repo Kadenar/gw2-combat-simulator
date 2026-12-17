@@ -607,6 +607,23 @@ test('declared recharge progress scales the accepted anchor and validates its ra
     );
 });
 
+// A fixed recharge boundary excludes the remaining aftercast but still permits earlier recharge on a cut.
+test('a recharge start limit preserves earlier cooldown eligibility', () => {
+  const selected = withSkill(catalog, 991009, {
+    castTimeMs: 1000,
+    interruptMode: 'per-packet',
+    rechargeStartLimitMs: 400
+  });
+  for (const [interruptAfterMs, readyAtMs] of [
+    [undefined, 8400],
+    [800, 8400],
+    [200, 8200]
+  ]) {
+    const result = run({ catalog: selected }, [cast(991009, { interruptAfterMs }), cast(991009)]);
+    assert.equal(result.steps[1].start, readyAtMs, String(interruptAfterMs));
+  }
+});
+
 // Early recharge advances cooldown eligibility relative to effective cast end, clamped to cast start.
 test('before-cast-end recharge advances eligibility and clamps to cast start', () => {
   const selected = withSkill(catalog, 991009, {

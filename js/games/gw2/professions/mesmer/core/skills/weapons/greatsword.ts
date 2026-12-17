@@ -41,7 +41,9 @@ export const MESMER_WEAPONS_GREATSWORD_SKILL_MECHANICS: Readonly<Record<number, 
     cooldown: 5,
     resource: { mode: 'add', count: 1, timingAnchor: 'castStart', atMs: 560 },
     blade: true,
-    castTimeMs: 600,
+    // The final 120 ms of aftercast can be interrupted and do not delay recharge.
+    castTimeMs: 720,
+    rechargeStartLimitMs: 600,
     // The projectile commits before the animation ends; its bounces and clone survive a later interrupt.
     interruptCommitMs: 560,
     effects: [

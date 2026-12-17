@@ -267,10 +267,15 @@ export function createCastExecution<T extends object>(
     const rechargeOffset = (skill.rechargeOffsetMs ?? 0) / 1000;
     // Reserve the selected skill's declarative recharge anchor once so completion uses the accepted value.
     // Early recharge follows the effective cast end, including interruptions.
-    const rechargeStart =
+    let rechargeStart =
       start +
       (skill.rechargeAnchor === 'castStart' ? 0 : effectiveEnd - start) * (skill.rechargeProgress ?? 1) +
       (skill.rechargeAnchor === 'beforeCastEnd' ? -rechargeOffset : rechargeOffset);
+
+    // A long aftercast can overlap recharge. An earlier interrupt still starts recharge at the cut.
+    if (skill.rechargeStartLimitMs != null) {
+      rechargeStart = Math.min(rechargeStart, start + skill.rechargeStartLimitMs / 1000);
+    }
 
     if (!Number.isFinite(rechargeStart)) throw new RangeError('Recharge start must be finite.');
 
