@@ -36,6 +36,16 @@ test('new prefixes load in every gear slot and use ascended attribute budgets', 
     ],
     ["Knight's", "Berserker's", { Toughness: 'Power', Power: 'Precision', Precision: 'Ferocity' }],
     ["Harrier's", "Berserker's", { Power: 'Power', 'Healing Power': 'Precision', Concentration: 'Ferocity' }],
+    [
+      'Seraph',
+      "Plaguedoctor's",
+      {
+        Precision: 'Vitality',
+        'Condition Damage': 'Condition Damage',
+        'Healing Power': 'Healing Power',
+        Concentration: 'Concentration'
+      }
+    ],
     ['Valkyrie', "Berserker's", { Power: 'Power', Vitality: 'Precision', Ferocity: 'Ferocity' }]
   ]) {
     assert.ok(PREFIXES.includes(prefix));

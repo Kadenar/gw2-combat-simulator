@@ -478,6 +478,24 @@ export const GEAR_STATS = {
     Weapon2: { 'Condition Damage': 108, Vitality: 108, 'Healing Power': 59, Concentration: 59 },
     Weapon2H: { 'Condition Damage': 215, Vitality: 215, 'Healing Power': 118, Concentration: 118 }
   },
+  // Seraph uses the four-attribute ascended budget with Precision and Condition Damage as major attributes.
+  Seraph: {
+    Helm: { Precision: 54, 'Condition Damage': 54, 'Healing Power': 30, Concentration: 30 },
+    Shoulders: { Precision: 40, 'Condition Damage': 40, 'Healing Power': 22, Concentration: 22 },
+    Chest: { Precision: 121, 'Condition Damage': 121, 'Healing Power': 67, Concentration: 67 },
+    Gloves: { Precision: 40, 'Condition Damage': 40, 'Healing Power': 22, Concentration: 22 },
+    Leggins: { Precision: 81, 'Condition Damage': 81, 'Healing Power': 44, Concentration: 44 },
+    Boots: { Precision: 40, 'Condition Damage': 40, 'Healing Power': 22, Concentration: 22 },
+    Amulet: { Precision: 133, 'Condition Damage': 133, 'Healing Power': 71, Concentration: 71 },
+    Ring1: { Precision: 106, 'Condition Damage': 106, 'Healing Power': 56, Concentration: 56 },
+    Ring2: { Precision: 106, 'Condition Damage': 106, 'Healing Power': 56, Concentration: 56 },
+    Accessory1: { Precision: 92, 'Condition Damage': 92, 'Healing Power': 49, Concentration: 49 },
+    Accessory2: { Precision: 92, 'Condition Damage': 92, 'Healing Power': 49, Concentration: 49 },
+    Back: { Precision: 52, 'Condition Damage': 52, 'Healing Power': 27, Concentration: 27 },
+    Weapon1: { Precision: 108, 'Condition Damage': 108, 'Healing Power': 59, Concentration: 59 },
+    Weapon2: { Precision: 108, 'Condition Damage': 108, 'Healing Power': 59, Concentration: 59 },
+    Weapon2H: { Precision: 215, 'Condition Damage': 215, 'Healing Power': 118, Concentration: 118 }
+  },
   "Trailblazer's": {
     Helm: { Toughness: 54, Expertise: 30, 'Condition Damage': 54, Vitality: 30 },
     Shoulders: { Toughness: 40, Expertise: 22, 'Condition Damage': 40, Vitality: 22 },
