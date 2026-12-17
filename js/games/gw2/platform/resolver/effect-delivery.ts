@@ -14,7 +14,7 @@ import { fieldDescriptors, finisherDescriptors } from '#gw2/platform/combos/desc
 import type { Gw2ComboController } from '#gw2/platform/combos/resolution.js';
 import { produceRuntimeCombos } from '#gw2/platform/combos/runtime.js';
 import { prepareGw2ComboEvent } from '#gw2/platform/combos/validation.js';
-import { ACTOR } from '#gw2/platform/constants.js';
+import { ACTOR, BOON, type BoonId } from '#gw2/platform/constants.js';
 import { type AnnouncementEmission, type EffectDelivery } from '#gw2/platform/effects/emission.js';
 import { assertSimulationEvent, type MutablePacket, type SimulationEventBase } from '#gw2/platform/events/events.js';
 import type { PacketIdentity } from '#gw2/platform/events/identity.js';
@@ -40,6 +40,8 @@ import type { RuntimeExecution } from '#gw2/platform/simulation/run-contract.js'
 import type { Gw2Runtime } from '#gw2/platform/simulation/runtime-state.js';
 import type { RuntimeWork, WorkInput } from '#gw2/platform/simulation/work-contract.js';
 import { HandlerRegistry, OBSERVABLE_EVENT_HANDLER } from '#kernel/events/handler-registry.js';
+
+const OFF_TARGET_PRECAST_BOONS: readonly BoonId[] = Object.freeze([BOON.SWIFTNESS, BOON.AEGIS]);
 
 /** Derived copies cannot reuse the parent's declaration, including after serialization or deferral. */
 function withoutInheritedReaction(event: SimulationEventBase, cause?: EffectDelivery['cause']): SimulationEventBase {
@@ -94,6 +96,7 @@ export function createEffectDelivery<T extends object>(
   }
 
   const preparedCombos = new WeakSet<Gw2ResolverEvent>();
+  const offTargetPrecasts = new Set<string>();
   const packetDelivery = new WeakMap<Gw2ResolverEvent, EffectDelivery>();
   const deferredWeaponSets = new WeakMap<Gw2ResolverEvent, number>();
   let announcementOrder = 0;
@@ -160,6 +163,13 @@ export function createEffectDelivery<T extends object>(
       )
     );
 
+  function fromOffTargetPrecast(event: SimulationEventBase): boolean {
+    return (
+      (event.activationId != null && offTargetPrecasts.has(event.activationId)) ||
+      (event.offTarget === true && !runtime.engagement.preparationComplete())
+    );
+  }
+
   function submitEffect(
     input: SimulationEventBase,
     delivery: EffectDelivery & { settlement?: 'reaction' }
@@ -211,6 +221,23 @@ export function createEffectDelivery<T extends object>(
     }
 
     if (delivery.priority != null) mutable.priority = delivery.priority;
+
+    // Traits can omit targeting and pulses can outlast preparation. Both follow the originating cast.
+    if (
+      event.type === 'action' &&
+      event.offTarget === true &&
+      event.activationId &&
+      !runtime.engagement.preparationComplete()
+    )
+      offTargetPrecasts.add(event.activationId);
+
+    if ((event.type === 'buff' || event.type === 'boon_extension') && fromOffTargetPrecast(event)) {
+      if (isStandardBoon(event.kind) && !OFF_TARGET_PRECAST_BOONS.includes(event.kind))
+        return identify(assertSimulationEvent(event));
+
+      // Keep a multi-boon extension as one event so it triggers reactions and earns credit only once.
+      if (event.type === 'boon_extension' && !event.kind) mutable.extensionKinds = OFF_TARGET_PRECAST_BOONS;
+    }
 
     // Future boons and owned packets reserve identity now, then prepare from live application state.
     const owner = delivery.owner ?? profession.effectOwner?.(ownershipContext, event);
@@ -471,7 +498,7 @@ export function createEffectDelivery<T extends object>(
       if (precombat && event.type === 'damage' && !missesTarget(event) && runtime.encounter?.damageable !== false)
         runtime.relic.precombatStrike?.(runtime, event, skillForEvent(runtime.helpers, event));
 
-      // A missed impact can still finish a field and grant self effects; hostile combo outcomes retain its miss.
+      // A missed finisher can still grant an aura. Combo boons follow the finisher's targeting.
       if (runtime.deathTime == null && !preparedCombos.has(event))
         produceRuntimeCombos(runtime, profession.catalog, event);
 

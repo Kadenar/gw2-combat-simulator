@@ -4,10 +4,12 @@ import test from 'node:test';
 import { skillAuthoringReference } from '#gw2/integrations/patches/authoring/fields.js';
 import { applyBalanceProfilePatch, applySkillPatch } from '#gw2/integrations/patches/authoring/patches.js';
 import { baseAttributeInputs } from '#gw2/platform/attributes/inputs.js';
+import { createGw2TimelineIndex } from '#gw2/platform/combat-calculation/timeline-index.js';
 import { gw2Time } from '#gw2/platform/combat/clock.js';
 import { skillCostAvailability } from '#gw2/platform/execution/skill-cost.js';
 import { skillFlipReady, weaponFlipBlock, weaponFollowUpOpen } from '#gw2/platform/execution/skill-flips.js';
 import { compileProfessionRules } from '#gw2/platform/profession-definition/trigger-rules.js';
+import { buildBoonGeneration } from '#gw2/platform/results/boon-generation.js';
 import { runGw2Runtime } from '#gw2/platform/simulation/runtime.js';
 import { createCanonicalCatalog } from '#gw2/platform/skills/catalog.js';
 import { testProfession } from '#tests/fixtures/profession.js';
@@ -653,6 +655,105 @@ test('before-cast-end recharge advances eligibility and clamps to cast start', (
       () => createCanonicalCatalog({ skills: [{ id: 1, name: 'Invalid', rechargeOffsetMs }] }),
       /rechargeOffsetMs/
     );
+});
+
+test('only off-target casts before Combat Start skip Might', () => {
+  const localCatalog = withSkill(catalog, 991001, {
+    effects: [{ type: 'boon', boon: 'might', duration: 5, stacks: 1 }]
+  });
+  const offTarget = cast(991001, { offTarget: true });
+  // Command order distinguishes the precast from the in-combat cast even on the same tick.
+  const result = run({ catalog: localCatalog }, [
+    cast(991001),
+    offTarget,
+    { type: 'combat-start' },
+    offTarget,
+    wait(1000)
+  ]);
+  const actions = result.events.filter((event) => event.type === 'action');
+  assert.equal(actions.length, 3);
+  assert.deepEqual(
+    result.events.filter((event) => event.kind === 'might').map((event) => event.activationId),
+    [actions[0].activationId, actions[2].activationId]
+  );
+});
+
+test('off-target precasts keep Swiftness, Aegis and non-boon buffs', () => {
+  // One cast grants both kinds of effects so the filter must select individual grants.
+  const localCatalog = withSkill(catalog, 991001, {
+    effects: [
+      { type: 'boon', boon: 'fury', duration: 5 },
+      { type: 'boon', boon: 'swiftness', duration: 5 },
+      { type: 'boon', boon: 'aegis', duration: 5 },
+      { type: 'buff', kind: 'superspeed', duration: 5 }
+    ]
+  });
+  const result = run({ catalog: localCatalog }, [
+    cast(991001, { offTarget: true }),
+    wait(500),
+    { type: 'combat-start' }
+  ]);
+  const grants = result.events.filter((event) => event.type === 'buff').map((event) => event.kind);
+  assert.deepEqual(new Set(grants), new Set(['swiftness', 'aegis', 'superspeed']));
+});
+
+test('boon pulses after Combat Start still use the precast target', () => {
+  // Two casts of the same skill pulse on both sides of the marker. Only the on-target cast can grant Fury.
+  const localCatalog = withSkill(catalog, 991001, {
+    effects: [{ type: 'boon', boon: 'fury', duration: 2, applications: 2, intervalMs: 1000 }]
+  });
+  const result = run({ catalog: localCatalog }, [
+    cast(991001, { offTarget: true }),
+    cast(991001),
+    wait(500),
+    { type: 'combat-start' },
+    wait(1000)
+  ]);
+  const onTarget = result.events.find((event) => event.type === 'action' && !event.offTarget);
+  const grants = result.events.filter((event) => event.kind === 'fury');
+  assert.ok(grants.some((event) => event.at < result.combatStartTime));
+  assert.ok(grants.some((event) => event.at > result.combatStartTime));
+  assert.ok(grants.every((event) => event.activationId === onTarget.activationId));
+});
+
+test('off-target precasts extend only eligible boons in combat, replay and generation reports', () => {
+  const kinds = ['fury', 'swiftness', 'aegis'];
+  const grants = withSkill(catalog, 991001, { effects: kinds.map((boon) => ({ type: 'boon', boon, duration: 1 })) });
+
+  // Check after the original grants expire. A blanket extension must still respect its own exclusions.
+  for (const [scope, extended] of [
+    [{}, ['swiftness', 'aegis']],
+    [{ excludedKind: 'aegis' }, ['swiftness']],
+    [{ kind: 'aegis' }, ['aegis']],
+    [{ kind: 'fury' }, []]
+  ]) {
+    const localCatalog = withSkill(grants, 991009, {
+      effects: [{ type: 'custom', eventType: 'boon_extension', event: { ...scope, duration: 2 } }]
+    });
+    const result = run(
+      { catalog: localCatalog },
+      [cast(991001), wait(200), cast(991009, { offTarget: true }), { type: 'combat-start' }, wait(3000)],
+      [
+        {
+          at: 2,
+          run(runtime) {
+            assert.deepEqual(
+              kinds.filter((kind) => runtime.combat.activeBoonStacks(kind, runtime.time)),
+              extended
+            );
+          }
+        }
+      ]
+    );
+    const timeline = createGw2TimelineIndex({ events: result.resolvedEvents });
+    assert.deepEqual(
+      kinds.filter((kind) => timeline.buffStacksAt(kind, 2, 0, 1)),
+      extended
+    );
+    const { boons } = buildBoonGeneration(result.resolvedEvents, 0, 4);
+    for (const kind of kinds)
+      assert.equal(boons.get(kind).self.generatedStackSeconds, extended.includes(kind) ? 3 : 1, kind);
+  }
 });
 
 // Dynamic metadata is evaluated only for an accepted proc, once for all packets, after the ICD claim.

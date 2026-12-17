@@ -1,5 +1,5 @@
 /** Estimate repeated supply from complete observed yields, keeping each recipient and source independent. */
-import { isDurationStackingBoon } from '#gw2/platform/combat/boons.js';
+import { boonExtensionAppliesTo, isDurationStackingBoon } from '#gw2/platform/combat/boons.js';
 import { gw2BoonApplicationRecipients } from '#gw2/platform/combat/state/allied-players.js';
 import { RECIPIENT } from '#gw2/platform/constants.js';
 import type { SimulationEvent } from '#gw2/platform/events/events.js';
@@ -187,9 +187,7 @@ export function createSustainedBoonCollector() {
           };
 
           if (event.type === 'buff') include(event.kind ? kinds.get(event.kind.toLowerCase()) : undefined);
-          else
-            for (const [kind, samples] of kinds)
-              if ((!event.kind || event.kind === kind) && event.excludedKind !== kind) include(samples);
+          else for (const [kind, samples] of kinds) if (boonExtensionAppliesTo(event, kind)) include(samples);
         }
 
         // Simultaneous procs share a repeat boundary and sum their yields without zero-length intervals.

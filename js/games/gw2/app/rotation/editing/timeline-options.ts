@@ -156,7 +156,7 @@ function editRotationActivation(app: ProfessionAppState, index: number, event?: 
   }
 
   const isCombatStart = item.type === 'combat-start';
-  // Away-from-target and delayed-impact casts model precasts, so they apply only before the authored combat marker.
+  // Only casts before the rotation's Combat Start marker count as precasts.
   const combatStartIndex = app.build.rotation.findIndex((command) => command.type === 'combat-start');
   const isPrecast = item.type === 'cast' && combatStartIndex > index;
 
@@ -182,9 +182,6 @@ function editRotationActivation(app: ProfessionAppState, index: number, event?: 
     !isCombatStart && step?.activationId
       ? (timelineImpactOffsets([step], results?.events || []).get(step.activationId) ?? null)
       : null;
-  // Targeting only moves or suppresses hostile packets, so it is offered only for precasts that schedule some;
-  // reading the simulated activation also covers damage emitted by skill handlers rather than declared effects.
-  const allowTargeting = isPrecast && Boolean(impactOffsetsMs?.length);
   // Every skill shows its landing relative to combat entry, including casts after the marker.
   const combatStartAfterCastMs =
     item.type === 'cast' && step && results?.combatStartTime != null && Number.isFinite(results.combatStartTime)
@@ -246,7 +243,8 @@ function editRotationActivation(app: ProfessionAppState, index: number, event?: 
               : null;
           }
         : undefined,
-    allowTargeting,
+    // A precast can grant boons or launch a separate attack even when the cast itself has no hits.
+    allowTargeting: isPrecast,
     offTarget: item.offTarget === true,
     impactDelayMs: item.impactDelayMs ?? null,
     resetAutoattackChain: canReset && entry.type === 'cast' ? entry.resetAutoattackChain === true : undefined,
@@ -264,7 +262,7 @@ function editRotationActivation(app: ProfessionAppState, index: number, event?: 
           ...(behavior === 'concurrent'
             ? { concurrentOffsetMs: timingMs ?? undefined }
             : { interruptAfterMs: timingMs ?? undefined }),
-          ...(allowTargeting
+          ...(isPrecast
             ? { offTarget: targeting.offTarget ? true : undefined, impactDelayMs: targeting.impactDelayMs ?? undefined }
             : {})
         }

@@ -1,5 +1,10 @@
 import { gw2CooldownReadyAt } from '#gw2/platform/combat/action-tick.js';
-import { boonIntervalsFromWindows, prepareBoonWindows, type BoonWindow } from '#gw2/platform/combat/boons.js';
+import {
+  boonExtensionAppliesTo,
+  boonIntervalsFromWindows,
+  prepareBoonWindows,
+  type BoonWindow
+} from '#gw2/platform/combat/boons.js';
 import { GW2_TICK_MS } from '#gw2/platform/combat/clock.js';
 import { BOON, RECIPIENT } from '#gw2/platform/constants.js';
 import type { SimulationEvent } from '#gw2/platform/events/events.js';
@@ -23,8 +28,7 @@ export function createVigorWindowReader(events: readonly SimulationEvent[]): () 
 
       if (
         !event.cancelled &&
-        ((event.type === 'buff' && String(event.kind).toLowerCase() === kind) ||
-          (event.type === 'boon_extension' && (!event.kind || event.kind === kind) && event.excludedKind !== kind))
+        ((event.type === 'buff' && String(event.kind).toLowerCase() === kind) || boonExtensionAppliesTo(event, kind))
       ) {
         relevant.push(event);
         dirty = true;

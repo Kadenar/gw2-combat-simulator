@@ -194,7 +194,34 @@ test('precombat combo conditions and siphons cannot affect the target', () => {
   }
 });
 
-test('off-target combo packets suppress hostile outcomes while retaining beneficial Blast effects', () => {
+test('off-target precast blasts keep Swiftness but skip Might', () => {
+  // Both finishers succeed. Only the Lightning field grants a boon that survives the precast filter.
+  for (const fieldType of ['Fire', 'Lightning']) {
+    const profession = fixtureProfession((context) => {
+      context.effects.emit({ kind: 'packet', event: { ...boundaryField, fieldType } });
+      context.effects.emit({
+        kind: 'packet',
+        event: {
+          ...boundaryHit,
+          offTarget: true,
+          comboFinishers: [{ ownerId: 'combo-fixture', finisherType: 'Blast' }]
+        }
+      });
+    });
+    const result = simulateGw2({
+      profession,
+      rotation: [{ type: 'wait', durationMs: 2000 }, '__combat_start'],
+      config: boundaryConfig
+    });
+    assert.ok(result.resolvedEvents.some((event) => event.type === 'combo'));
+    assert.deepEqual(
+      result.events.filter((event) => event.type === 'buff').map((event) => event.kind),
+      fieldType === 'Lightning' ? ['swiftness'] : []
+    );
+  }
+});
+
+test('without a Combat Start marker off-target combos keep Blast boons and skip hostile effects', () => {
   for (const finisherType of ['Projectile', 'Blast']) {
     const profession = fixtureProfession((context) => {
       context.effects.emit({ kind: 'packet', event: boundaryField });

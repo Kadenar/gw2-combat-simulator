@@ -14,7 +14,7 @@ import type { CatalogEntity, CatalogLookup, SkillId } from '#gw2/platform/skills
 export interface CastCommand {
   readonly type: 'cast';
   readonly skillId: SkillId;
-  /** Casts normally but prevents this activation's hostile packets from reaching the target. */
+  /** The cast misses. An off-target precast can grant or extend only Swiftness and Aegis. */
   readonly offTarget?: boolean;
   /** Casts normally but lands this activation's hostile packets later, as when a precast travels from range. */
   readonly impactDelayMs?: number;

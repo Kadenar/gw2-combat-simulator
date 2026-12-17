@@ -2,6 +2,7 @@
 import {
   advanceDurationStack,
   applyBoonExtension,
+  boonExtensionAppliesTo,
   durationStackingBoonCapSeconds,
   durationStackState,
   isDurationStackingBoon,
@@ -134,7 +135,7 @@ export function createBoonGenerationCollector(retainHistory: boolean, window: ()
         if (index > 0 && event.extensionAudience !== 'all') continue;
 
         for (const [kind, applications] of boons) {
-          if ((event.kind && event.kind !== kind) || event.excludedKind === kind) continue;
+          if (!boonExtensionAppliesTo(event, kind)) continue;
 
           const stacks = isDurationStackingBoon(kind)
             ? Number(

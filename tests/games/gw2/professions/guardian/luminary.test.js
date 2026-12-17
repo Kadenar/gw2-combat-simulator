@@ -1108,13 +1108,14 @@ test('Luminary stances apply modifiers, combos, delayed damage, and control', ()
   );
 });
 
-test('off-target Luminary precasts retain setup without damaging the target', () => {
+test('off-target Luminary precasts retain setup without granting boons or damaging the target', () => {
   const result = createObservedProfessionSimulator(guardianProfession, { ...config, specialization: 'Luminary' })(
     undefined,
     [
       'Enter Radiant Forge',
       { name: 'Luminous Staff', offTarget: true },
       { name: 'Dazzling Hammer', offTarget: true },
+      { type: 'combat-start' },
       { type: 'wait', durationMs: 4000 }
     ]
   );
@@ -1128,10 +1129,10 @@ test('off-target Luminary precasts retain setup without damaging the target', ()
     result.resolvedEvents.some((event) => event.name === 'Sovereign of Light'),
     false
   );
+  // The staff stays off target even when its later pulses fall inside combat.
   assert.equal(
-    result.events.filter((event) => event.kind === 'resolution' && event.skillId === GUARDIAN_SKILL_IDS.LUMINOUS_STAFF)
-      .length,
-    4
+    result.events.some((event) => event.kind === 'resolution' && event.skillId === GUARDIAN_SKILL_IDS.LUMINOUS_STAFF),
+    false
   );
   assert.equal(result.planningState.profession[STATE.RADIANT_WEAPON], 'hammer');
   assert.ok(result.planningState.profession[STATE.LIGHT_AURA_UNTIL] > 0);

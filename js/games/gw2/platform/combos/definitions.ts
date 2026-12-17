@@ -23,7 +23,7 @@ import type { SkillId } from '#gw2/platform/skills/types.js';
 const COMBO_COMBAT_METADATA_FIELDS = Object.freeze([
   // Combo conditions inherit the finisher's row unless the outcome owns a separate row.
   'damageBreakdownName',
-  // A missed finisher can still grant self effects, but its hostile outcomes must also miss.
+  // Combo hits and boon grants follow the finisher's targeting.
   'offTarget'
 ]);
 

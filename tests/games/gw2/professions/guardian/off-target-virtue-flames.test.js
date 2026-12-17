@@ -56,6 +56,18 @@ test('off-target virtue flames cannot trigger Searing Pact conditions', () => {
   }
 });
 
+test('only on-target Resolve precasts grant Vigor from Restorative Virtues', () => {
+  // The trait runs when Resolve opens, before the independent flames can hit.
+  for (const offTarget of [false, true]) {
+    const result = run([{ name: 'Flowing Resolve', offTarget }, { name: '__combat_start' }, wait]);
+    assert.deepEqual(result.warnings, []);
+    assert.equal(
+      result.events.some((event) => event.type === 'buff' && event.kind === 'vigor'),
+      !offTarget
+    );
+  }
+});
+
 test('an on-target Resolve cast does not make a previous off-target field start hitting', () => {
   const r = run([{ name: 'Flowing Resolve', offTarget: true }, { name: '__combat_start' }, 'Flowing Resolve', wait]);
   // Only the accepted field can contribute executed ticks, even after a later cast hits.

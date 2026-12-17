@@ -7,7 +7,7 @@ import { mountFloatingEditor, type FloatingEditorHandle } from '#ui/rotation/edi
 
 const DEFAULT_IMPACT_DELAY_MS = 1000;
 
-/** How a precast's hostile packets reach the target: normally, later by a travel delay, or not at all. */
+/** Casting off target skips hits and most boons. A delay moves only the hits. */
 export interface ActivationTargeting {
   readonly offTarget: boolean;
   readonly impactDelayMs: number | null;
@@ -277,9 +277,9 @@ export function openActivationEditor(options: ActivationEditorOptions): Floating
         ? `<div class="activation-editor-targeting">
       <div class="activation-editor-label">Target</div>
       <select class="activation-editor-select activation-editor-targeting-mode" aria-label="Target">
-        <option value="on-target">Hits the target</option>
-        <option value="delayed">Hits the target after a delay</option>
-        <option value="off-target">Misses (cast away from target)</option>
+        <option value="on-target">On target</option>
+        ${options.impactOffsetsMs?.length || options.impactDelayMs ? '<option value="delayed">On target after a delay</option>' : ''}
+        <option value="off-target">Off target</option>
       </select>
       <div class="activation-editor-input-row activation-editor-impact-delay-row">
         <span>Delay</span>
@@ -393,10 +393,11 @@ export function openActivationEditor(options: ActivationEditorOptions): Floating
     combatRelation.hidden = true;
     combatRelation.classList.remove('is-ignored');
 
-    if (baseImpactOffsetsMs == null) {
+    if (selectedTargeting() === 'off-target') {
+      targetImpact.textContent =
+        'This precast misses. It can grant or extend only Swiftness and Aegis, even after Combat Start.';
+    } else if (baseImpactOffsetsMs == null) {
       targetImpact.textContent = options.targetImpactDetails || '';
-    } else if (selectedTargeting() === 'off-target') {
-      targetImpact.textContent = 'No hits reach the target.';
     } else {
       const delayMs = previewImpactDelayMs();
       const impactOffsetsMs = baseImpactOffsetsMs.map((offset) => offset + delayMs);

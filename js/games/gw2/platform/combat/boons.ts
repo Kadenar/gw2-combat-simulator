@@ -526,6 +526,17 @@ export function consumeBoonStack(
   );
 }
 
+/** Live effects, replay and reports must extend the same boons for a given cast and audience. */
+export function boonExtensionAppliesTo(event: SimulationEvent, kind: string): boolean {
+  return (
+    event.type === 'boon_extension' &&
+    isStandardBoon(kind) &&
+    (!event.kind || event.kind === kind) &&
+    event.excludedKind !== kind &&
+    (!event.extensionKinds || event.extensionKinds.includes(kind))
+  );
+}
+
 /** Apply extensions at their own timestamp, keeping past observations and other recipients unchanged. */
 export function applyBoonExtension(boons: Map<string, Gw2TimedBuffApplication[]>, event: SimulationEvent): void {
   event = normalizeBoonDuration(gw2Event(event));
@@ -534,7 +545,7 @@ export function applyBoonExtension(boons: Map<string, Gw2TimedBuffApplication[]>
   if (!(duration > 0)) return;
 
   for (const [kind, applications] of boons) {
-    if (!isStandardBoon(kind) || (event.kind && event.kind !== kind) || event.excludedKind === kind) continue;
+    if (!boonExtensionAppliesTo(event, kind)) continue;
 
     const all = event.extensionAudience === 'all';
 
@@ -618,8 +629,7 @@ export function timedBuffApplicationsAt(
   const applicationsByKind = new Map<string, Gw2TimedBuffApplication[]>();
   const through = time === Infinity ? Infinity : canonicalTime(time);
   const includes = (event: SimulationEvent): boolean =>
-    ((event.type === 'buff' && String(event.kind).toLowerCase() === kind) ||
-      (event.type === 'boon_extension' && (!event.kind || event.kind === kind) && event.excludedKind !== kind)) &&
+    ((event.type === 'buff' && String(event.kind).toLowerCase() === kind) || boonExtensionAppliesTo(event, kind)) &&
     event.at <= through;
   // Executed facts are already canonical and ordered by actual application, including priority and nested reactions.
   // Stream that history without allocating or sorting a replay copy; unsorted scheduled input still needs ordering.

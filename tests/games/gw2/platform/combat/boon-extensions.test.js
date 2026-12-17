@@ -322,7 +322,7 @@ function extend(profession, events, at) {
       details: { hitContext: { critEligible: true, critical: { chance: 1, didCrit: true, furyActive: true } } }
     });
   } else {
-    liveEffects.extend({ at, duration: 2 });
+    liveEffects.extend({ type: 'boon_extension', at, duration: 2 });
   }
 
   return liveEffects.queries.boonApplications('fury');

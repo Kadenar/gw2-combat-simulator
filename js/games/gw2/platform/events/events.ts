@@ -5,6 +5,7 @@ import {
   ACTOR,
   ACTOR_TYPES,
   RECIPIENT,
+  type BoonId,
   type EffectRecipientScope,
   type SimulationActorType
 } from '#gw2/platform/constants.js';
@@ -348,6 +349,8 @@ interface BuffEvent extends SimulationEventBase<'buff'> {
 interface BoonExtensionEvent extends SimulationEventBase<'boon_extension'> {
   readonly duration: number;
   readonly extensionAudience?: typeof RECIPIENT.SELF | 'all';
+  /** A single extension can affect several boons even when targeting limits which ones qualify. */
+  readonly extensionKinds?: readonly BoonId[];
   readonly excludedKind?: string;
 }
 

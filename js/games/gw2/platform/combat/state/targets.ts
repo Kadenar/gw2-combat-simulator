@@ -36,7 +36,7 @@ export function isPrecombatTargetEffect(event: SimulationEvent): boolean {
   return event.type !== 'control' && isHostileTargetEvent(event);
 }
 
-/** Suppresses enemy-facing packets from a cast aimed away while retaining its setup and self effects. */
+/** Only hostile effects can miss. Effect delivery checks off-target precast boons separately. */
 export function missesTarget(event: SimulationEvent): boolean {
   return event.offTarget === true && isHostileTargetEvent(event);
 }
