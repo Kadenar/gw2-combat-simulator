@@ -42,15 +42,18 @@ test('Head Butt consumes Martial Cadence Stability, blocks its self-stun, and cl
   assert.equal(observedRuntime(cancelled).cursor.selfStunUntil, 0);
 });
 
-test('Head Butt can consume Stability granted by its own Stalwart Strength proc', () => {
-  const result = simulate(undefined, ['Head Butt'], { selectedTraitIds: [TRAIT.STALWART_STRENGTH] });
-  assert.deepEqual(result.warnings, []);
-  assert.ok(
-    result.resolvedEvents.some((event) => event.sourceId === TRAIT.STALWART_STRENGTH && event.kind === 'stability')
-  );
-  assert.equal(planningBuffAt(result.planningState, 'stability'), null);
-  assert.equal(observedRuntime(result).cursor.selfStunUntil, 0);
-});
+for (const [name, trait] of [
+  ['Stalwart Strength', TRAIT.STALWART_STRENGTH],
+  ['Brave Stride', TRAIT.BRAVE_STRIDE]
+]) {
+  test(`Head Butt consumes Stability from ${name} to block its own self-stun`, () => {
+    const result = simulate(undefined, ['Head Butt'], { selectedTraitIds: [trait] });
+    assert.deepEqual(result.warnings, []);
+    assert.ok(result.resolvedEvents.some((event) => event.sourceId === trait && event.kind === 'stability'));
+    assert.equal(observedRuntime(result).cursor.selfStunUntil, 0);
+    assert.equal(planningBuffAt(result.planningState, 'stability'), null);
+  });
+}
 
 test('Head Butt self-stuns without Stability and leaves configured permanent Stability available', () => {
   const unprotected = simulate(undefined, ['Head Butt']);

@@ -395,6 +395,8 @@ function braveStrideCommit(runtime: WarriorRuntime, cast: RuntimeCast<WarriorSki
       if (selectedEffect)
         emitTraitProfile(runtime, TRAIT.BRAVE_STRIDE, TRAIT.BRAVE_STRIDE, undefined, {
           at: runtime.time,
+          // Apply Stability before Head Butt checks for a stack to block its self-stun.
+          settlement: 'reaction',
           attribution: {
             source: 'Trait',
             sourceId: TRAIT.BRAVE_STRIDE,
