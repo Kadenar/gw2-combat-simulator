@@ -7,6 +7,7 @@ import { requireSkillAction } from '#gw2/platform/effects/actions.js';
 import { impactEffects, strikeEffectCoefficient, strikeEffectTicks } from '#gw2/platform/effects/authoring.js';
 import { effectFirstAt } from '#gw2/platform/effects/materializer.js';
 import type { SkillEffect } from '#gw2/platform/effects/types.js';
+import type { SimulationEventBase } from '#gw2/platform/events/events.js';
 import type { RuntimeCast } from '#gw2/platform/execution/cast-contracts.js';
 import { scaleCastBoundTiming } from '#gw2/platform/execution/cast-timing.js';
 import type { RuntimeHooks } from '#gw2/platform/profession-definition/runtime-hooks.js';
@@ -213,13 +214,27 @@ export const GUARDIAN_WEAPONS_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Ski
     rechargeOffsetMs: 0,
     ammoCastLockout: 2,
     ammoLockoutOffsetMs: 240,
+    // Alacrity shortens charge reuse, but the damage lockout runs for two seconds after a landed strike.
+    internalCooldown: 2,
     castTimeMs: 440,
     // Helio occupies the action lane for at most 440 ms, but collision or a
     // queued cancel can release it on any action tick from 240 ms onward.
     interruptCommitMs: 240,
     // Grant Resolution with the charge's collision strike.
     effects: impactEffects({ atMs: 240, timingAnchor: 'castStart', timingScale: 'cast' }, [
-      { type: 'strike', coefficient: 1.5 },
+      {
+        type: 'strike',
+        coefficient: 1.5,
+        reactions: [
+          {
+            on: 'damage.resolved',
+            actor: ACTOR.PLAYER,
+            packets: 'each',
+            when: (_runtime, { details }) => details.hitContext.damage > 0,
+            do: [{ type: 'guardian.helio-rush-lockout' }]
+          }
+        ]
+      },
       {
         type: 'boon',
         audience: { recipients: RECIPIENT.PARTY, affectsSelf: false, maximumRecipients: 5 },
@@ -413,6 +428,9 @@ export const GUARDIAN_WEAPONS_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Ski
 };
 
 const guardianSpearActions: RuntimeHooks<GuardianRuntimeState, GuardianSkill>['sideEffectHandlers'] = {
+  'guardian.helio-rush-lockout'(runtime, { skill }) {
+    runtime.procs.setDeadline(skill.id, runtime.time + skillNumber(skill, 'internalCooldown'));
+  },
   'guardian.spear-illumination'(runtime, context) {
     if (context.kind === 'cast') completeSpearIllumination(runtime, context.cast, false);
   },
@@ -421,8 +439,22 @@ const guardianSpearActions: RuntimeHooks<GuardianRuntimeState, GuardianSkill>['s
   }
 };
 
+/** Only the dash strike can be blocked. The cast still spends ammo and grants its usual boons. */
+function isHelioRushStrike(event: SimulationEventBase): boolean {
+  return event.type === 'damage' && event.sourceId === ID.HELIO_RUSH && !event.offTarget;
+}
+
 /** Registers spear actions with the Core hook assembly. */
 export const guardianSpearLifecycle = {
+  // Bind the strike to its activation so delayed impacts check the lockout in landing order.
+  effectOwner(_context, event) {
+    if (isHelioRushStrike(event) && event.activationId) return { id: event.activationId, generation: 0 };
+  },
+  prepareEvent(runtime, event) {
+    if (isHelioRushStrike(event) && event.at < runtime.procs.deadline(ID.HELIO_RUSH)) return null;
+
+    return event;
+  },
   // Seed the native charge before an isolated spear activation so its normal effect selection owns the bonus.
   prepareDamageState(runtime, selectedSkill, inputs) {
     if (selectedSkill?.weapon !== WEAPON.SPEAR || !inputs.illuminated) return;

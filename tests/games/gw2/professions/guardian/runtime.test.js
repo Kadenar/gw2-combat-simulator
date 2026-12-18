@@ -1019,6 +1019,45 @@ test('spear captures illumination before expiry and enhances existing impacts wi
   );
 });
 
+// Alacrity can make the second charge available while the first hit still blocks damage.
+test('an early Helio Rush spends ammo and grants Resolution without triggering another hit', () => {
+  const result = run([ID.HELIO_RUSH, ID.HELIO_RUSH], { primaryWeapon: 'Spear', allies: { count: 1 } });
+  assert.deepEqual(result.warnings, []);
+  const [first, second] = result.steps;
+  const events = result.resolvedEvents.filter((event) => event.skillId === ID.HELIO_RUSH);
+  assert.ok(events.some((event) => event.activationId === first.activationId && event.damage > 0));
+  assert.ok(events.some((event) => event.activationId === second.activationId && event.kind === 'resolution'));
+  assert.ok(!events.some((event) => event.activationId === second.activationId && event.type === 'damage'));
+  assert.equal(core(result).justiceHitCount, 1);
+  assert.equal(observedRuntime(result).cooldownController.readAmmo(ID.HELIO_RUSH).charges, 0);
+});
+
+test('Helio Rush checks the two-second window in impact order and ignores missed charges', () => {
+  const config = { primaryWeapon: 'Spear' };
+  const rush = { skillId: ID.HELIO_RUSH };
+  const hits = (result) => {
+    assert.deepEqual(result.warnings, []);
+    return result.resolvedEvents
+      .filter((event) => event.skillId === ID.HELIO_RUSH && event.damage > 0)
+      .map((event) => event.activationId);
+  };
+
+  const missed = run([{ ...rush, offTarget: true }, rush], config);
+  assert.deepEqual(hits(missed), [missed.steps[1].activationId]);
+
+  // Delay the first charge past the second so only the earlier impact can deal damage.
+  const delayed = run([{ ...rush, impactDelayMs: 2400 }, rush, wait(1000)], config);
+  assert.deepEqual(hits(delayed), [delayed.steps[1].activationId]);
+
+  // Keep the casts identical and move only the second impact across the lockout boundary.
+  const gap = missed.steps[1].start - missed.steps[0].start;
+  const pair = (intervalMs) => run([rush, { ...rush, impactDelayMs: intervalMs - gap }, wait(500)], config);
+  const early = pair(1960);
+  assert.deepEqual(hits(early), [early.steps[0].activationId]);
+  const boundary = pair(2000);
+  assert.deepEqual(hits(boundary), [boundary.steps[0].activationId, boundary.steps[1].activationId]);
+});
+
 // A spent grant can retain its deadline; only live charges may enhance a cast.
 test('spear ignores spent grants and replaces them with exactly one charge', () => {
   const result = run(
