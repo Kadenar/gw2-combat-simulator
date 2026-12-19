@@ -26,6 +26,7 @@ import {
 import type { Skill } from '#gw2/platform/skills/types.js';
 import { setElementalistAttunementReadyAt } from '#gw2/professions/elementalist/core/mechanics/attunement-cooldowns.js';
 import { queueElementalistTransition } from '#gw2/professions/elementalist/core/mechanics/attunement-transition.js';
+import { auraBoonOptions } from '#gw2/professions/elementalist/core/mechanics/auras.js';
 import { combatStarted, elementalistAnnouncement } from '#gw2/professions/elementalist/core/mechanics/effects.js';
 import { primaryAttunement } from '#gw2/professions/elementalist/core/mechanics/modifier-queries.js';
 import {
@@ -419,22 +420,10 @@ function applyLightningRod(context: ElementalistRuntime, event: SimulationEvent)
     );
 }
 
-/** Grants resolver-side Zephyr's Boon effects for one classified aura event. */
+/** Grant both boons to everyone who received the aura. */
 function applyResolverZephyrsBoon(context: MechanicCombatContext, event: Gw2ResolverEvent): void {
-  // The profile owns both aura boons; one emission preserves their authored order and live duration policy.
-  emitTraitProfile(context, TRAIT.ZEPHYRS_BOON, TRAIT.ZEPHYRS_BOON, undefined, {
-    at: event.at,
-    fullEnd: event.at,
-    durationContext: event,
-    effects: (effect) => effect.type === 'boon',
-    attribution: {
-      actorType: ACTOR.PLAYER,
-      skillName: requireBalanceProfile(context.helpers, TRAIT.ZEPHYRS_BOON).name,
-      triggeredBy: resolverSourceSkill(event),
-      priority: Number(event.priority || 0)
-    },
-    transform: (packet) => ({ ...packet, name: requireBalanceProfile(context.helpers, TRAIT.ZEPHYRS_BOON).name })
-  });
+  const trait = TRAIT.ZEPHYRS_BOON;
+  emitTraitProfile(context, trait, trait, undefined, auraBoonOptions(context, event, trait));
 }
 
 /** Materializes Raging Storm after its registered critical-hit reaction succeeds. */

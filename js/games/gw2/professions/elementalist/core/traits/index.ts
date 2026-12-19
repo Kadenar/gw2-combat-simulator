@@ -50,6 +50,7 @@ import {
   aquamancersTraining,
   flowLikeWater,
   piercingShards,
+  powerfulAura,
   soothingIce,
   soothingPower
 } from '#gw2/professions/elementalist/core/traits/water/index.js';
@@ -89,6 +90,7 @@ export const elementalistCoreTraits = [
   writtenInStone,
   soothingIce,
   aquamancersTraining,
+  powerfulAura,
   soothingPower,
   flowLikeWater,
   piercingShards,

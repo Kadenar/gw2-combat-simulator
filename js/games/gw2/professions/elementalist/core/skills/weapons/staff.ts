@@ -241,7 +241,7 @@ export const ELEMENTALIST_CORE_STAFF_SKILL_MECHANICS: Readonly<Record<number, Sk
     ],
     effects: []
   },
-  // Opening the ice field grants an aura; enemies remaining in it receive recurring Chill.
+  // The ice field grants Frost Aura to the party when it opens and chills enemies inside.
   [ID.FROZEN_GROUNDS]: {
     name: 'Frozen Grounds',
     icon: 'https://render.guildwars2.com/file/5EE193655A445A5E9ED31EE7121E01C0B113907E/103217.png',
@@ -269,7 +269,15 @@ export const ELEMENTALIST_CORE_STAFF_SKILL_MECHANICS: Readonly<Record<number, Sk
         timingAnchor: 'castStart',
         timingScale: 'cast'
       },
-      { type: 'aura', aura: AURA.FROST, duration: 3, atMs: 160, timingAnchor: 'castStart', timingScale: 'cast' }
+      {
+        type: 'aura',
+        aura: AURA.FROST,
+        duration: 3,
+        audience: { recipients: RECIPIENT.PARTY, maximumRecipients: 5 },
+        atMs: 160,
+        timingAnchor: 'castStart',
+        timingScale: 'cast'
+      }
     ]
   },
   [ID.HEALING_RAIN]: {

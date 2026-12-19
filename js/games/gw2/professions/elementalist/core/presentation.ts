@@ -5,7 +5,7 @@
  */
 import { selectedSkillIdSet } from '#gw2/platform/builds/selected-skills.js';
 import { buffDeadlineActive } from '#gw2/platform/combat/buff-expiry.js';
-import { CONDITION, WEAPON } from '#gw2/platform/constants.js';
+import { AURA, CONDITION, WEAPON } from '#gw2/platform/constants.js';
 import type { SimulationEvent } from '#gw2/platform/events/events.js';
 import { readProfessionCoreState } from '#gw2/platform/profession-definition/state.js';
 import type {
@@ -329,13 +329,26 @@ function eventLogRow(
     };
   }
 
+  // Show shared copies on the original grant so the log never suggests a second personal aura.
+  if (
+    event.type === 'buff' &&
+    event.resolvedAudience?.includesSelf === false &&
+    Object.values(AURA).some((aura) => aura.toLowerCase() === event.kind)
+  )
+    return null;
+
   if (event.type === 'aura') {
-    return {
-      type: event.type,
-      description: `${String(event.aura)} from ${String(event.skillName)}`,
-      className: 'buff',
-      order: 25
-    };
+    // A summoned elemental can receive a spare slot even in a solo run.
+    const players = event.resolvedAudience?.alliedPlayerCount ?? 0;
+    const recipients = [];
+
+    if (players) recipients.push(`${players} allied ${players === 1 ? 'player' : 'players'}`);
+
+    if (event.resolvedAudience?.includesSummons) recipients.push('your elemental');
+
+    const source = event.skillName && event.skillName !== event.aura ? ` from ${event.skillName}` : '';
+    const shared = recipients.length ? ` shared with ${recipients.join(' and ')}` : '';
+    return { type: event.type, description: `${String(event.aura)}${source}${shared}`, className: 'buff', order: 25 };
   }
 
   if (

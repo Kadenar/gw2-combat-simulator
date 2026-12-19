@@ -18,7 +18,7 @@ import {
   requireEffect
 } from '#gw2/platform/skills/balance-profiles.js';
 import type { Skill } from '#gw2/platform/skills/types.js';
-import { applyElementalistAura } from '#gw2/professions/elementalist/core/mechanics/auras.js';
+import { applyElementalistAura, auraBoonOptions } from '#gw2/professions/elementalist/core/mechanics/auras.js';
 import { elementalistEventSkill } from '#gw2/professions/elementalist/core/mechanics/effects.js';
 import {
   activeElementalistBuffs,
@@ -339,8 +339,10 @@ export const tempestTraits = [
   elementalBastion
 ];
 
-/** Aura acceptance refreshes the selected damage window before the later boon listeners. */
+/** Only a personal aura refreshes the caster's damage bonus. */
 function applyTempestuousAria(context: ElementalistResolverContext, { cause: event }: ElementalistReaction): void {
+  if (event.resolvedAudience?.includesSelf === false) return;
+
   const tempestuousAriaProfile = requireBalanceProfile(context.helpers, TRAIT.TEMPESTUOUS_ARIA);
   const extension = balanceProfileNumber(tempestuousAriaProfile, 'durationExtension');
   const maximum = balanceProfileNumber(tempestuousAriaProfile, 'maximumStacks');
@@ -398,19 +400,9 @@ function applyTempestAuraBoons(
   traitId: number,
   trait: 'Invigorating Torrents' | 'Elemental Bastion'
 ): void {
-  // Aura acceptance chooses the owner; shared materialization supplies the surviving boon package.
+  // Each aura grants one set of boons to its recipients and announces the trait once.
   const emitted = emitTraitProfile(context, traitId, traitId, undefined, {
-    at: event.at,
-    fullEnd: event.at,
-    durationContext: event,
-    effects: (effect) => effect.type === 'boon',
-    attribution: {
-      actorType: ACTOR.PLAYER,
-      skillName: requireBalanceProfile(context.helpers, traitId).name,
-      triggeredBy: resolverSourceSkill(event),
-      priority: Number(event.priority || 0)
-    },
-    transform: (packet) => ({ ...packet, name: requireBalanceProfile(context.helpers, traitId).name }),
+    ...auraBoonOptions(context, event, traitId),
     receipt: true
   });
 

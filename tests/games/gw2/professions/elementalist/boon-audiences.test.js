@@ -3,12 +3,16 @@ import test from 'node:test';
 
 import { baseAttributeInputs } from '#gw2/platform/attributes/inputs.js';
 import { buildBoonGeneration } from '#gw2/platform/results/boon-generation.js';
+import { effectStateAt } from '#gw2/platform/results/effect-report.js';
 import {
   ELEMENTALIST_SKILL_IDS as ID,
   ELEMENTALIST_TRAIT_IDS as TRAIT
 } from '#gw2/professions/elementalist/data/ids.js';
 import { elementalistCatalog } from '#gw2/professions/elementalist/profession.js';
+import { withProfile } from '#tests/helpers/catalog-overrides.js';
+import { cast, wait } from '#tests/helpers/commands.js';
 import { runElementalist } from '#tests/helpers/elementalist-simulation.js';
+import { observedRuntime } from '#tests/helpers/observed-runtime.js';
 
 // Minimal casts exercise authored audiences through real emission and reporting, including solo projections.
 const cases = [
@@ -163,6 +167,146 @@ for (const scenario of cases) {
     }
   });
 }
+
+// The same aura drives live party applications and the hypothetical ally in solo boon reports.
+test('Powerful Aura shares Frost Aura and its trait boons once per recipient', () => {
+  for (const count of [0, 4]) {
+    for (const shared of [false, true]) {
+      const result = runElementalist([{ type: 'combat-start' }, cast(ID.FROST_AURA), wait(6000)], {
+        specialization: 'Tempest',
+        startAttunement: 'Water',
+        primaryWeapon: 'Dagger',
+        secondaryWeapon: 'Dagger',
+        allies: { count },
+        selectedTraitIds: [
+          TRAIT.ELEMENTAL_BASTION,
+          TRAIT.INVIGORATING_TORRENTS,
+          TRAIT.ZEPHYRS_BOON,
+          ...(shared ? [TRAIT.POWERFUL_AURA] : [])
+        ]
+      });
+      assert.deepEqual(result.warnings, []);
+      const auras = result.resolvedEvents.filter((event) => event.type === 'aura');
+      assert.equal(auras.length, 1);
+      const [aura] = auras;
+      assert.equal(aura.resolvedAudience.includesSelf, true);
+      assert.equal(aura.resolvedAudience.alliedPlayerCount, shared ? count : 0);
+      for (const kind of ['alacrity', 'regeneration', 'vigor', 'fury', 'swiftness']) {
+        const boons = result.resolvedEvents.filter((event) => event.type === 'buff' && event.kind === kind);
+        assert.equal(boons.length, 1, kind);
+        assert.deepEqual(boons[0].resolvedAudience, aura.resolvedAudience);
+        const { self, ally } = result.boonGeneration.boons[kind];
+        assert.ok(self.generatedStackSeconds > 0);
+        assert.equal(ally.generatedStackSeconds, shared ? self.generatedStackSeconds : 0, kind);
+      }
+    }
+  }
+});
+
+// The caster and allied players take priority over the elemental for both the aura and its boons.
+test('Powerful Aura shares Fire Aura and alacrity with a summoned elemental only when a slot is free', () => {
+  for (const count of [3, 4]) {
+    const result = runElementalist(
+      [{ type: 'combat-start' }, cast(ID.GLYPH_OF_ELEMENTALS), cast(ID.FIRE_SHIELD), wait(1500)],
+      {
+        specialization: 'Tempest',
+        startAttunement: 'Fire',
+        primaryWeapon: 'Scepter',
+        secondaryWeapon: 'Focus',
+        allies: { count },
+        selectedSkillIds: [ID.GLYPH_OF_ELEMENTALS],
+        selectedTraitIds: [TRAIT.POWERFUL_AURA, TRAIT.ELEMENTAL_BASTION]
+      }
+    );
+    assert.deepEqual(result.warnings, []);
+    const aura = result.resolvedEvents.find((event) => event.type === 'aura');
+    const alacrity = result.resolvedEvents.find((event) => event.kind === 'alacrity');
+    assert.equal(aura.resolvedAudience.includesSelf, true);
+    assert.equal(aura.resolvedAudience.alliedPlayerCount, count);
+    assert.equal(aura.resolvedAudience.includesSummons, count === 3);
+    assert.deepEqual(alacrity.resolvedAudience, aura.resolvedAudience);
+  }
+});
+
+// Transmuting the personal aura must leave the ally's separate duration intact.
+test('Powerful Aura keeps the allied copy until its own expiry without granting alacrity by itself', () => {
+  const result = runElementalist(
+    [{ type: 'combat-start' }, cast(ID.FROST_AURA), cast(ID.TRANSMUTE_FROST), wait(4000)],
+    {
+      specialization: 'Tempest',
+      startAttunement: 'Water',
+      primaryWeapon: 'Dagger',
+      secondaryWeapon: 'Dagger',
+      allies: { count: 1 },
+      selectedTraitIds: [TRAIT.POWERFUL_AURA]
+    },
+    { catalog: (catalog) => withProfile(catalog, TRAIT.POWERFUL_AURA, { duration: 2 }) }
+  );
+  assert.deepEqual(result.warnings, []);
+  assert.deepEqual(observedRuntime(result).profession.core.activeAuras, []);
+  const report = result.effectReport;
+  const copy = report.tracks.find((track) => track.recipient === 'ally:1' && track.kind === 'frost aura');
+  assert.ok(copy);
+  assert.equal(effectStateAt(report, copy, 1).count, 1);
+  assert.equal(effectStateAt(report, copy, 3).count, 0);
+  assert.equal(result.boonGeneration.boons.alacrity, undefined);
+});
+
+// A heal can grant a personal boon and an aura in the same trait activation. Share only the aura's rewards.
+test('Powerful Aura shares Soothing Ice aura rewards and leaves its direct regeneration personal', () => {
+  const result = runElementalist([{ type: 'combat-start' }, cast(ID.GLYPH_OF_ELEMENTAL_HARMONY), wait(2000)], {
+    specialization: 'Tempest',
+    allies: { count: 2 },
+    selectedSkillIds: [ID.GLYPH_OF_ELEMENTAL_HARMONY],
+    selectedTraitIds: [TRAIT.POWERFUL_AURA, TRAIT.SOOTHING_ICE, TRAIT.ELEMENTAL_SHIELDING, TRAIT.ELEMENTAL_BASTION]
+  });
+  assert.deepEqual(result.warnings, []);
+  const allies = (kind) =>
+    result.resolvedEvents.find((event) => event.kind === kind).resolvedAudience.alliedPlayerCount;
+  assert.equal(allies('alacrity'), 2);
+  assert.equal(allies('protection'), 2);
+  assert.equal(allies('regeneration'), 0);
+});
+
+// Ice blasts grant area auras directly, while leaps depend on Powerful Aura to reach allies.
+test('combo alacrity follows the finisher and Powerful Aura selection', () => {
+  for (const [skill, shared, allies] of [
+    [ID.FLAME_UPRISING, false, 0],
+    [ID.FLAME_UPRISING, true, 2],
+    [ID.ARCANE_WAVE, false, 2]
+  ]) {
+    const result = runElementalist([{ type: 'combat-start' }, cast(skill), wait(2000)], {
+      specialization: 'Tempest',
+      primaryWeapon: 'Sword',
+      secondaryWeapon: 'Dagger',
+      startAttunement: 'Fire',
+      allies: { count: 2 },
+      selectedSkillIds: [ID.ARCANE_WAVE],
+      professionAssumptions: { permanentComboField: 'Ice' },
+      selectedTraitIds: [TRAIT.ELEMENTAL_BASTION, ...(shared ? [TRAIT.POWERFUL_AURA] : [])]
+    });
+    assert.deepEqual(result.warnings, []);
+    const alacrity = result.resolvedEvents.find((event) => event.kind === 'alacrity');
+    assert.equal(alacrity.resolvedAudience.alliedPlayerCount, allies);
+  }
+});
+
+// A shout already shares its aura, so Powerful Aura must leave the original grant intact.
+test('Aftershock grants party alacrity once with or without Powerful Aura', () => {
+  for (const shared of [false, true]) {
+    const result = runElementalist([{ type: 'combat-start' }, cast(ID.AFTERSHOCK), wait(2000)], {
+      specialization: 'Tempest',
+      allies: { count: 4 },
+      selectedSkillIds: [ID.AFTERSHOCK],
+      selectedTraitIds: [TRAIT.ELEMENTAL_BASTION, ...(shared ? [TRAIT.POWERFUL_AURA] : [])]
+    });
+    assert.deepEqual(result.warnings, []);
+    const alacrity = result.resolvedEvents.filter((event) => event.kind === 'alacrity');
+    assert.equal(alacrity.length, 1);
+    assert.equal(alacrity[0].resolvedAudience.alliedPlayerCount, 4);
+    assert.equal(alacrity[0].resolvedAudience.includesSelf, true);
+  }
+});
 
 // Nearby-ally fixes must not broaden personal skill boons or bypass the Earth-specialized meditation gate.
 test('personal boons remain personal and Toad resistance still requires specialized Earth', () => {

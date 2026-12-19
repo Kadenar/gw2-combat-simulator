@@ -33,7 +33,9 @@ export const elementalistWaterTooltips = {
     [fromProfile(TRAIT.FLOW_LIKE_WATER, 'damageMultiplier', 'Strike damage', tooltipFactorChange)]
   ),
   [TRAIT.CLEANSING_WATER]: outsideScopeTooltip,
-  [TRAIT.POWERFUL_AURA]: outsideScopeTooltip,
+  [TRAIT.POWERFUL_AURA]: traitTooltip('Share auras you grant yourself with nearby allies.', [
+    ['duration', 'Shared aura duration', tooltipSeconds]
+  ]),
   [TRAIT.SOOTHING_POWER]: traitTooltip('Gain vitality. Healing is outside combat simulation scope.', [
     ['attributeBonuses.vitality', 'Vitality']
   ])

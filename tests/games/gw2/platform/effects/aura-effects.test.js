@@ -10,7 +10,8 @@ const { normalizeEffect } = createCatalogNormalizer(createCanonicalCatalog());
 
 // Supported aura declarations retain the granting activation and parent when becoming runtime events.
 test('aura effects materialize with their payload and causal ownership', () => {
-  const effect = normalizeEffect({ type: 'aura', aura: AURA.CHAOS, duration: 4 });
+  const audience = { recipients: 'party', maximumRecipients: 3 };
+  const effect = normalizeEffect({ type: 'aura', aura: AURA.CHAOS, duration: 4, audience });
   const source = { source: 'Trait', sourceId: 667, actorType: 'player', activationId: 'cast:1', parentEventOrder: 3 };
   const [{ event }] = materializeSkillEffectApplications({
     skill: { id: 667, name: 'Illusionary Membrane' },
@@ -22,6 +23,7 @@ test('aura effects materialize with their payload and causal ownership', () => {
   assert.equal(event.type, 'aura');
   assert.equal(event.aura, AURA.CHAOS);
   assert.equal(event.duration, 4);
+  assert.deepEqual(event.audience, audience);
   for (const [key, value] of Object.entries(source)) assert.equal(event[key], value);
 });
 
@@ -35,9 +37,15 @@ test('aura effects require a canonical name and positive finite duration', () =>
   for (const duration of [undefined, 0, -1, NaN, Infinity, '4'])
     assert.throws(() => normalizeEffect({ type: 'aura', aura: AURA.CHAOS, duration }), /duration/);
 
-  // Recipients are not simulated for auras, so an authored audience must not imply party sharing.
+  // Auras use the same recipient validation as the boons they trigger.
   assert.throws(
-    () => normalizeEffect({ type: 'aura', aura: AURA.CHAOS, duration: 4, audience: { recipients: 'party' } }),
-    /audience is only valid on boon and buff/
+    () =>
+      normalizeEffect({
+        type: 'aura',
+        aura: AURA.CHAOS,
+        duration: 4,
+        audience: { recipients: 'party', maximumRecipients: 0 }
+      }),
+    /maximumRecipients/
   );
 });

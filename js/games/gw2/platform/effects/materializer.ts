@@ -342,6 +342,9 @@ export function materializeSkillEffectApplications({
         totalApplications: count
       };
 
+      // Preserve native party grants so aura sharing cannot widen them a second time.
+      if (effect.type === 'aura' && effect.audience) event.audience = effect.audience;
+
       if (hasBaseMetadata || hasEffectMetadata) event.metadata = { ...baseEvent.metadata, ...effect.metadata };
 
       if (hasComboFinishers) event.comboFinishers = effect.comboFinishers;

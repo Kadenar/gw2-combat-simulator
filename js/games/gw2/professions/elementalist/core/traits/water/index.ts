@@ -1,7 +1,8 @@
+import { hasTrait } from '#gw2/platform/builds/selected-traits.js';
 import { MODIFIER_TARGET } from '#gw2/platform/combat/modifiers.js';
 import { targetConditionActive } from '#gw2/platform/combat/query/runtime-query.js';
 import { isGw2PlayerModifierOwnedEvent } from '#gw2/platform/combat/state/event-ownership.js';
-import { ACTOR, AURA, BOON, CONDITION } from '#gw2/platform/constants.js';
+import { ACTOR, AURA, BOON, CONDITION, RECIPIENT } from '#gw2/platform/constants.js';
 import { emitTraitProfile } from '#gw2/platform/profession-definition/trait-emission.js';
 import { defineTrait, traitAttributeEffects } from '#gw2/platform/profession-definition/traits.js';
 import { onTriggerPoint } from '#gw2/platform/profession-definition/trigger-rules.js';
@@ -43,6 +44,33 @@ export const aquamancersTraining = defineTrait<ElementalistSkill>({
       multiplier: { profile: TRAIT.AQUAMANCERS_TRAINING, field: 'rechargeMultiplier' }
     }
   ]
+});
+
+/** Count the caster toward the five recipients when sharing a personal aura. Area skills keep their own cap. */
+export const powerfulAura = defineTrait({
+  id: TRAIT.POWERFUL_AURA,
+  balance: { duration: 4 },
+  hooks: {
+    prepareEvent(runtime, event) {
+      if (
+        event.type !== 'aura' ||
+        event.actorType !== ACTOR.PLAYER ||
+        (event.audience && event.audience.recipients !== RECIPIENT.SELF) ||
+        event.audience?.affectsSelf === false ||
+        !hasTrait(runtime, TRAIT.POWERFUL_AURA)
+      )
+        return event;
+
+      return {
+        ...event,
+        audience: { recipients: RECIPIENT.PARTY, maximumRecipients: 5 },
+        metadata: {
+          ...event.metadata,
+          elementalistSharedAuraDuration: balanceNumber(runtime.helpers, TRAIT.POWERFUL_AURA, 'duration')
+        }
+      };
+    }
+  }
 });
 
 export const soothingPower = defineTrait({

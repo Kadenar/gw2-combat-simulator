@@ -76,8 +76,14 @@ const empoweringAuras = defineTrait({
       }
     }
   ],
-  // New aura rewards obey activation isolation; accepted stacks still retain their lifetime.
-  triggers: [{ on: 'aura.applied', run: applyEmpoweringAura }],
+  // Only auras the Catalyst receives can grant personal stacks.
+  triggers: [
+    {
+      on: 'aura.applied',
+      when: (_runtime, event) => event.resolvedAudience?.includesSelf !== false,
+      run: applyEmpoweringAura
+    }
+  ],
   lifetime: { reactions: { 'buff.applied': applyEmpoweringAurasBuff } }
 });
 /** Owns Elemental Epitome tuning and its existing execution behavior. */
@@ -95,7 +101,11 @@ const elementalEpitome = defineTrait({
   },
   // Aura and combo admission share selection without sharing their independent eligibility rules.
   triggers: [
-    { on: 'aura.applied', run: applyEpitomeAura },
+    {
+      on: 'aura.applied',
+      when: (_runtime, event) => event.resolvedAudience?.includesSelf !== false,
+      run: applyEpitomeAura
+    },
     { on: 'combo.resolved', run: applyEpitomeCombo }
   ]
 });

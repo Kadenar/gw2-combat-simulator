@@ -137,7 +137,7 @@ export const TEMPEST_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition<El
     // Custom: Applies Tempest shout trait effects; see `tempest/module.ts`.
 
     effects: impactEffects({ atMs: 0, timingAnchor: 'castStart', timingScale: 'cast' }, [
-      { type: 'aura', aura: AURA.FIRE, duration: 4 },
+      { type: 'aura', aura: AURA.FIRE, duration: 4, audience: { recipients: RECIPIENT.PARTY, maximumRecipients: 5 } },
       { type: 'strike', coefficient: 2.5 },
       { type: 'condition', condition: CONDITION.BURNING, stacks: 2, duration: 4 },
       {
@@ -168,7 +168,12 @@ export const TEMPEST_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition<El
     // Custom: Applies Tempest shout trait effects; see `tempest/module.ts`.
 
     effects: [
-      { type: 'aura', aura: AURA.MAGNETIC, duration: 4 },
+      {
+        type: 'aura',
+        aura: AURA.MAGNETIC,
+        duration: 4,
+        audience: { recipients: RECIPIENT.PARTY, maximumRecipients: 5 }
+      },
       ...impactEffects({ atMs: 200, timingAnchor: 'castStart', timingScale: 'cast' }, [
         { type: 'strike', coefficient: 0.75 },
         { type: 'condition', condition: CONDITION.CRIPPLED, stacks: 1, duration: 6 },

@@ -1,9 +1,10 @@
 import { gw2Time } from '#gw2/platform/combat/clock.js';
 import { gw2EffectExpiresAt } from '#gw2/platform/combat/effect-timing.js';
+import { gw2BuffApplicationRecipients } from '#gw2/platform/combat/state/allied-players.js';
 import { comboOutcomeRequests } from '#gw2/platform/combos/definitions.js';
 import type { Gw2ComboController } from '#gw2/platform/combos/resolution.js';
 import type { ComboFieldEvent, ComboFinisherEvent } from '#gw2/platform/combos/types.js';
-import { ACTOR, AURA, COMBO_FINISHER, CONDITION } from '#gw2/platform/constants.js';
+import { ACTOR, AURA, CONDITION } from '#gw2/platform/constants.js';
 import type { Gw2ResolverEvent } from '#gw2/platform/events/resolver-event.js';
 import type { Gw2ResolverRuntime } from '#gw2/platform/resolver/runtime-state.js';
 import type { Gw2ResolverEventHandlers, Gw2ResolverReactionRegistry } from '#gw2/platform/resolver/types.js';
@@ -15,8 +16,8 @@ const DARK_AURA_ICD = 1;
 function scheduleDarkAuraTorment(context: Gw2ResolverRuntime, aura: Gw2ResolverEvent): void {
   if (aura.aura !== AURA.DARK || context.config.professionAssumptions?.inDamagingField !== true) return;
 
-  // A blast grants the player an area aura even when a companion finishes the combo.
-  if (aura.actorType === ACTOR.SUMMON && aura.finisherType !== COMBO_FINISHER.BLAST) return;
+  // A companion's blast can include the player. Its personal aura cannot cause player retaliation.
+  if (!aura.resolvedAudience?.includesSelf) return;
 
   const expiresAt = gw2EffectExpiresAt(aura.at, aura.duration ?? 0);
   let at = Math.max(aura.at, context.procs.deadline(DARK_AURA_SOURCE));
@@ -73,6 +74,8 @@ export function createGw2ComboResolution({
     },
 
     aura(context: Gw2ResolverRuntime, event: Gw2ResolverEvent) {
+      // Resolve the whole group once so one aura triggers each selected trait only once.
+      Object.assign(event, { resolvedAudience: gw2BuffApplicationRecipients(context.config, event) });
       context.resolvedPackets.record(event);
 
       scheduleDarkAuraTorment(context, event);

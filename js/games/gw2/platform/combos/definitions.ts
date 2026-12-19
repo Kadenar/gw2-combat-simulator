@@ -371,7 +371,22 @@ export function comboOutcomeRequests(combo: ComboEvent): readonly (PacketEmissio
         fixedDuration: true
       });
     case 'aura':
-      return packets({ ...base, type: 'aura', aura: outcome.aura, duration: outcome.duration });
+      // Blasts grant an area aura. Leaps grant a personal aura that traits can share.
+      return packets({
+        ...base,
+        type: 'aura',
+        aura: outcome.aura,
+        duration: outcome.duration,
+        ...(combo.finisherType === COMBO_FINISHER.BLAST
+          ? {
+              audience: {
+                recipients: RECIPIENT.PARTY,
+                maximumRecipients: 5,
+                eligibleCompanionIds: combo.companionCandidates
+              }
+            }
+          : {})
+      });
     case 'condition':
       return packets({
         ...base,

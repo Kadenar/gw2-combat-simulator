@@ -34,7 +34,7 @@ export const elementalistEarthTooltips = {
       )
     ]
   ),
-  [TRAIT.ELEMENTAL_SHIELDING]: traitTooltip('Gaining an aura grants protection.'),
+  [TRAIT.ELEMENTAL_SHIELDING]: traitTooltip('Auras you grant also grant protection.'),
   [TRAIT.STRENGTH_OF_STONE]: traitTooltip(
     'Gain condition damage from toughness. Immobilizing the target inflicts bleeding.',
     [

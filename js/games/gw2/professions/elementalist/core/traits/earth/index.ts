@@ -19,7 +19,7 @@ import {
   requireEffect
 } from '#gw2/platform/skills/balance-profiles.js';
 import type { Skill } from '#gw2/platform/skills/types.js';
-import { applyElementalistAura } from '#gw2/professions/elementalist/core/mechanics/auras.js';
+import { applyElementalistAura, auraBoonOptions } from '#gw2/professions/elementalist/core/mechanics/auras.js';
 import { combatStarted } from '#gw2/professions/elementalist/core/mechanics/effects.js';
 import {
   attunementChanged,
@@ -279,21 +279,12 @@ function applyStrengthOfStone(context: ElementalistResolverContext, event: Gw2Re
   }
 }
 
-/** Grants resolver-side Elemental Shielding protection for one classified aura event. */
+/** Grant protection to the aura's recipients if the selected patch retains it. */
 function applyResolverElementalShielding(context: MechanicCombatContext, event: Gw2ResolverEvent): void {
-  // Named selection keeps removal and patched boon fields under the shared materializer.
-  emitTraitProfile(context, TRAIT.ELEMENTAL_SHIELDING, TRAIT.ELEMENTAL_SHIELDING, undefined, {
-    at: event.at,
-    fullEnd: event.at,
-    durationContext: event,
-    effect: { type: 'boon', name: BOON.PROTECTION },
-    attribution: {
-      actorType: ACTOR.PLAYER,
-      skillName: requireBalanceProfile(context.helpers, TRAIT.ELEMENTAL_SHIELDING).name,
-      triggeredBy: resolverSourceSkill(event),
-      priority: Number(event.priority || 0)
-    },
-    transform: (packet) => ({ ...packet, name: requireBalanceProfile(context.helpers, TRAIT.ELEMENTAL_SHIELDING).name })
+  const trait = TRAIT.ELEMENTAL_SHIELDING;
+  emitTraitProfile(context, trait, trait, undefined, {
+    ...auraBoonOptions(context, event, trait),
+    effect: { type: 'boon', name: BOON.PROTECTION }
   });
 }
 

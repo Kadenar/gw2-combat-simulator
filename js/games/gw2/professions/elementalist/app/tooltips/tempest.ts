@@ -76,7 +76,7 @@ export const tempestTooltips = {
       'shout might to party'
     ),
     [TRAIT.HARMONIOUS_CONDUIT]: traitTooltip('Beginning an overload grants swiftness and stability.'),
-    [TRAIT.INVIGORATING_TORRENTS]: traitTooltip('Gaining an aura grants vigor and regeneration.'),
+    [TRAIT.INVIGORATING_TORRENTS]: traitTooltip('Auras you grant also grant regeneration and vigor.'),
     [TRAIT.TRANSCENDENT_TEMPEST]: traitTooltip(
       'Singularities form sooner. Completing an overload grants a temporary strike- and condition-damage bonus.',
       [
@@ -90,7 +90,7 @@ export const tempestTooltips = {
       [['maximumStacks', 'Maximum alacrity applications']]
     ),
     [TRAIT.ELEMENTAL_BASTION]: traitTooltip(
-      'Gaining an aura grants alacrity. Healing is outside combat simulation scope.'
+      'Auras you grant also grant alacrity. Healing is outside combat simulation scope.'
     )
   }
 } satisfies ProfessionTooltips;

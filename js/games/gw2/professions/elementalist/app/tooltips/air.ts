@@ -25,7 +25,7 @@ export const elementalistAirTooltips = {
       ['rechargeMultiplier', 'Air skill recharge', tooltipFactorChange]
     ]
   ),
-  [TRAIT.ZEPHYRS_BOON]: traitTooltip('Gaining an aura grants fury and swiftness.'),
+  [TRAIT.ZEPHYRS_BOON]: traitTooltip('Auras you grant also grant fury and swiftness.'),
   [TRAIT.ONE_WITH_AIR]: traitTooltip('Entering Air grants superspeed.'),
   [TRAIT.FEROCIOUS_WINDS]: traitTooltip(
     'Gain ferocity based on precision. Bonuses from other attribute conversions do not count.',

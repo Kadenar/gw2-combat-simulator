@@ -383,9 +383,14 @@ export function createEffectNormalizer(vocabulary: CatalogVocabulary) {
 
     const audience = normalizeEffectAudience(normalizedEffect.audience);
 
-    // Only timed buffs resolve recipients; aura grants stay with their owner until aura sharing is simulated.
-    if (audience && normalizedEffect.type !== 'boon' && normalizedEffect.type !== 'buff') {
-      throw new TypeError('Skill effect audience is only valid on boon and buff effects.');
+    // Auras carry their recipients through to any boons they trigger.
+    if (
+      audience &&
+      normalizedEffect.type !== 'boon' &&
+      normalizedEffect.type !== 'buff' &&
+      normalizedEffect.type !== 'aura'
+    ) {
+      throw new TypeError('Skill effect audience is only valid on boon, buff, and aura effects.');
     }
 
     if (

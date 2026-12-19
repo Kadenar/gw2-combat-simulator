@@ -40,8 +40,7 @@ export function gw2AlliedPlayerAssumptions(config: Gw2AlliedPlayerConfig = {}): 
 }
 
 /**
- * Supplies concrete active companion candidates before canonical recipient
- * selection, including finishers whose generated Area boons resolve later.
+ * Supply active companions before buffs, auras and area combos select recipients.
  */
 export function prepareGw2BuffCompanionCandidates(
   event: SimulationEventBase,
@@ -51,7 +50,7 @@ export function prepareGw2BuffCompanionCandidates(
 
   if (event.type === 'combo_finisher') return { ...event, companionCandidates: candidates };
 
-  if (event.type !== 'buff' || event.resolvedAudience || !event.audience) return event;
+  if ((event.type !== 'buff' && event.type !== 'aura') || event.resolvedAudience || !event.audience) return event;
 
   const audience = normalizeEffectAudience(event.audience)!;
 

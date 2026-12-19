@@ -604,7 +604,7 @@ export function simulationEffectFacts(
       // Name the disable directly while retaining its application count and context.
       add(effect, effect.controlKind || 'Control', '');
     } else if (effect.type === 'aura') {
-      // Aura grants expose their authored duration; recipients are not authored because only the owner receives them.
+      // Show the skill's base duration and recipients before traits modify the grant.
       add(effect, effect.aura, `${tooltipDecimal(tooltipNumber(effect, 'duration'))}s`);
     } else if (effect.type === 'custom' && effect.eventType === 'resource') {
       add(

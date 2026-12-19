@@ -1,5 +1,6 @@
 import { timedEffectState, type EffectState } from '#gw2/platform/combat/effect-state.js';
 import type { BuffStatePolicy } from '#gw2/platform/combat/effect-state.js';
+import { AURA } from '#gw2/platform/constants.js';
 import type { MechanicQueriesOf } from '#gw2/platform/profession-definition/mechanic-context.js';
 import type { BalanceProfileSource } from '#gw2/platform/skills/balance-profiles.js';
 import {
@@ -20,10 +21,8 @@ export function elementalistBuffPolicies(source: BalanceProfileSource): BuffStat
     { kind: 'arcane-lightning', maximumStacks: 1 },
     { kind: 'bountiful-power-active', maximumStacks: 1 },
     { kind: 'fresh-air', maximumStacks: 1 },
-    { kind: 'fire aura', maximumStacks: 1 },
-    { kind: 'frost aura', maximumStacks: 1 },
-    { kind: 'shocking aura', maximumStacks: 1 },
-    { kind: 'magnetic aura', maximumStacks: 1 },
+    // Allies can receive any combo aura. Repeated grants of the same aura never stack.
+    ...Object.values(AURA).map((aura) => ({ kind: aura.toLowerCase(), maximumStacks: 1 })),
 
     { kind: 'hammer fire orb', maximumStacks: 1 },
     { kind: 'hammer water orb', maximumStacks: 1 },
