@@ -116,6 +116,14 @@ function tooltipAttribute(markup, name) {
   return value && JSON.parse(value.replaceAll('&quot;', '"'));
 }
 
+// A disambiguated article must not change the in-game name on the card.
+test('a skill can link to a different wiki title without changing the heading', () => {
+  const skill = { id: 'sample', name: 'Sample' };
+  const card = skillTooltipAttributes(skill, { description: '', facts: [], wikiPage: 'Sample (weapon)' });
+  assert.match(card, /data-wiki-name="Sample"/);
+  assert.match(card, /data-wiki-page="Sample \(weapon\)"/);
+});
+
 // Header costs follow the selected model without duplicating or consuming unrelated effect rows.
 test('initiative costs move to the heading and update with the selected skill model', () => {
   const skill = { id: 'fixture', name: 'Fixture' };
@@ -232,6 +240,25 @@ test('finisher facts combine attempts across skill, effect and tick declarations
     [projectile, certain, whirl].map((finisher) => chances.get(detail(finisher))),
     [3, 1, 2]
   );
+});
+
+// A trait can finish combos through a strike or one of its ticks, just like a cast skill.
+test('trait effects use the same finisher grouping as skill effects', () => {
+  const finisher = { finisherType: 'Blast' };
+  const profile = {
+    id: 'sample',
+    name: 'Sample',
+    effects: [
+      { type: 'strike', coefficient: 1, comboFinishers: [finisher] },
+      { type: 'strike', ticks: [{ atMs: 0, coefficient: 2, comboFinishers: [finisher] }] }
+    ]
+  };
+  const context = { catalog: { balanceProfilesById: new Map([[profile.id, profile]]) } };
+  const trait = describeSimulationTrait(context, profile, { traits: { [profile.id]: traitTooltip('') } });
+  const skill = describeSimulationSkill(context, profile, { traits: {} });
+  const grouped = (card) => card.facts.filter((fact) => fact.applications === 2);
+  assert.equal(grouped(trait).length, 1);
+  assert.deepEqual(grouped(trait), grouped(skill));
 });
 
 // Packet rows and conditional bonuses stay together within each skill effect group.

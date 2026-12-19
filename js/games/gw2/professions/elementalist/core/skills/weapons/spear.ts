@@ -302,6 +302,8 @@ export const ELEMENTALIST_CORE_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Sk
     // Ripple empowers the next qualifying spear recharge after completion.
     tasks: [{ type: 'elementalist.core.arm-spear-recharge', timingAnchor: 'castCommit' }],
     castTimeMs: 800,
+    // Ripple can cross a field without striking a target.
+    comboFinishers: [{ ownerId: 'elementalist', finisherType: COMBO_FINISHER.LEAP, fieldSelectionAnchor: 'castStart' }],
     effects: []
   },
   [ID.UNDERTOW]: {

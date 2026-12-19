@@ -42,6 +42,8 @@ export const HOLOSMITH_SLOT_SKILL_MECHANICS: Readonly<Record<string, HolosmithSk
     slot: 'Heal',
     cooldown: 20,
     castTimeMs: 520,
+    // The heal blasts the field even when Chill misses.
+    comboFinishers: [{ ownerId: 'engineer', finisherType: COMBO_FINISHER.BLAST }],
     effects: [{ type: 'condition', condition: CONDITION.CHILLED, stacks: 1, duration: 4, actorType: ACTOR.PLAYER }]
   },
   [ID.LAUNCH_WALL]: {

@@ -4,16 +4,20 @@ import {
   fromSkill,
   outsideScopeTooltip,
   simulationEffectFacts,
+  simulationFinisherFacts,
   skillFact,
   skillTooltip,
   tooltipFactorChange,
+  tooltipNumber,
   tooltipPercent,
   tooltipSeconds,
   traitTooltip,
+  type DescribeSimulationTooltip,
   type ProfessionTooltips
 } from '#gw2/app/shared/simulation-tooltip.js';
 import { CONTROL } from '#gw2/platform/constants.js';
 import { requireSkillAction, skillActionEffects } from '#gw2/platform/effects/actions.js';
+import type { Skill } from '#gw2/platform/skills/types.js';
 import { pistolSkillTooltip } from '#gw2/professions/elementalist/app/tooltips/pistol.js';
 import {
   ELEMENTALIST_SKILL_IDS as ID,
@@ -24,32 +28,29 @@ import { weaverDualAttunements } from '#gw2/professions/elementalist/specializat
 import { primordialStancePayload } from '#gw2/professions/elementalist/specializations/weaver/skills/slot-skills.js';
 import { WEAVER_SPEAR_BUFFS } from '#gw2/professions/elementalist/specializations/weaver/skills/weapons/spear.js';
 
+/** Separate immediate benefits from the damage and finishers triggered by the next hit. */
+const spearDualTooltip: DescribeSimulationTooltip<Skill, Skill> = (_context, skill) => {
+  const action = requireSkillAction(skill, 'additional-strike');
+  const grant = action.effects.find((effect) => effect.type === 'buff');
+  const immediate = simulationEffectFacts(skill.effects);
+
+  if (!grant) return { ...immediate, description: 'Refresh your primary attunement.' };
+
+  const followUp = simulationEffectFacts(
+    action.effects.filter((effect) => effect.type !== 'buff').map((effect) => ({ ...effect, name: undefined }))
+  );
+  return {
+    description: 'Refresh your primary attunement. One hit can trigger several different spear follow-ups.',
+    facts: [...immediate.facts, { name: 'Follow-up window', detail: tooltipSeconds(tooltipNumber(grant, 'duration')) }],
+    factSections: [{ label: 'On your next strike', facts: [...followUp.facts, ...simulationFinisherFacts(action)] }],
+    incomplete: immediate.incomplete || followUp.incomplete
+  };
+};
+
 /** Describe weaver tooltips from the selected balance data. */
 export const weaverTooltips = {
   skills: {
-    ...Object.fromEntries(
-      Object.keys(WEAVER_SPEAR_BUFFS).map((id) => [
-        id,
-        skillTooltip(
-          "Gain this skill's immediate effects and prepare a follow-up. Your next successful player strike consumes the buff and triggers the extra strike and conditions. One strike can trigger several different spear follow-ups.",
-          (_balanceContext, skill) => {
-            const action = requireSkillAction(skill, 'additional-strike');
-
-            // Keep the selected arming window separate from rewards that require a later hit.
-            return [
-              ...simulationEffectFacts(
-                action.effects.filter((effect) => effect.type === 'buff'),
-                'follow-up window'
-              ).facts,
-              ...simulationEffectFacts(
-                action.effects.filter((effect) => effect.type === 'strike' || effect.type === 'condition'),
-                'on the next qualifying strike'
-              ).facts
-            ];
-          }
-        )
-      ])
-    ),
+    ...Object.fromEntries(Object.keys(WEAVER_SPEAR_BUFFS).map((id) => [id, spearDualTooltip])),
     [ID.PRIMORDIAL_STANCE]: (balanceContext) => ({
       description:
         'Each pulse deals strike damage and applies a condition from each of your current primary and secondary attunements. Matching attunements apply that condition twice.',
@@ -114,7 +115,7 @@ export const weaverTooltips = {
       ])
     ),
     [ID.WEAVE_SELF]: skillTooltip(
-      `Begin Weave Self and rapidly cycle attunements; attunements recharge in ${WEAVE_SELF_ATTUNEMENT_RECHARGE_SECONDS} seconds while it is active. Fire increases condition damage; Air increases strike damage; Water increases boon duration. Visiting every element replaces these buffs with Perfect Weave and unlocks Tailored Victory. Recharge begins when Weave Self activates.`,
+      `Weave Self sets base attunement recharge to ${WEAVE_SELF_ATTUNEMENT_RECHARGE_SECONDS} seconds. Fire boosts condition damage, Air boosts strike damage and Water extends boons. Visit every element to replace these buffs with Perfect Weave and unlock Tailored Victory. Recharge begins when Weave Self activates.`,
       [
         fromSkill(ID.WEAVE_SELF, 'duration', 'Weave Self window', tooltipSeconds),
         fromSkill(ID.WEAVE_SELF, 'flipDuration', 'Perfect Weave window', tooltipSeconds),
@@ -181,9 +182,12 @@ export const weaverTooltips = {
       ]
     ),
     [TRAIT.WOVEN_STRIDE]: outsideScopeTooltip,
-    [TRAIT.FLOW_STATE]: traitTooltip("Reduce Weaver's attunement recharge and dual-attack recharge.", [
-      ['rechargeReduction', 'Attunement recharge removed', tooltipSeconds],
-      ['rechargeMultiplier', 'Dual-attack recharge', tooltipFactorChange]
-    ])
+    [TRAIT.FLOW_STATE]: traitTooltip(
+      'Reduce dual attack recharge. Outside Weave Self, also reduce attunement recharge.',
+      [
+        ['rechargeReduction', 'Attunement recharge removed', tooltipSeconds],
+        ['rechargeMultiplier', 'Dual-attack recharge', tooltipFactorChange]
+      ]
+    )
   }
 } satisfies ProfessionTooltips;

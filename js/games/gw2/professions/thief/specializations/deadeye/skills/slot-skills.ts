@@ -91,7 +91,9 @@ export const DEADEYE_SLOT_SKILLS: Readonly<Record<number, SkillDefinition<ThiefS
     slot: 'Heal',
     skillFamily: 'Cantrip',
     cooldown: 25,
-    castTimeMs: 0,
+    // The heal commits before the cantrip's recovery ends.
+    castTimeMs: 680,
+    interruptCommitMs: 520,
     effects: []
   },
   [ID.SHADOW_MELD]: {

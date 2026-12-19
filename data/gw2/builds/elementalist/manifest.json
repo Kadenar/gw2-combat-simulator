@@ -250,16 +250,16 @@
         "label": "Condition Alacrity (Pistol/Warhorn)",
         "build": "data/gw2/builds/elementalist/b-condi-alac-tempest-pistol.json",
         "rotation": "data/gw2/rotations/elementalist/r-condi-alac-tempest-pistol.json",
-        "benchmarkDps": 31614,
+        "benchmarkDps": 31696,
         "upToDate": true,
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/elementalist/condition-alacrity-tempest-pistol-warhorn",
         "benchmarkApm": 73.2,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 30415, "phase": 30415 },
-          "80-60": { "cumulative": 31500, "phase": 32676 },
-          "60-40": { "cumulative": 31920, "phase": 32778 },
-          "40-20": { "cumulative": 31937, "phase": 31988 },
-          "20-0": { "cumulative": 31614, "phase": 30100 }
+          "100-80": { "cumulative": 30494, "phase": 30494 },
+          "80-60": { "cumulative": 31618, "phase": 32837 },
+          "60-40": { "cumulative": 31934, "phase": 32594 },
+          "40-20": { "cumulative": 32055, "phase": 32423 },
+          "20-0": { "cumulative": 31696, "phase": 30105 }
         }
       },
       {
@@ -313,15 +313,15 @@
         "label": "Inferno Alacrity (Scepter/Focus)",
         "build": "data/gw2/builds/elementalist/b-inferno-alac-tempest.json",
         "rotation": "data/gw2/rotations/elementalist/r-inferno-alac-tempest.json",
-        "benchmarkDps": 35687,
+        "benchmarkDps": 35685,
         "upToDate": true,
         "benchmarkApm": 56.1,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 33711, "phase": 33711 },
-          "80-60": { "cumulative": 34666, "phase": 35707 },
-          "60-40": { "cumulative": 35361, "phase": 36858 },
-          "40-20": { "cumulative": 35292, "phase": 35085 },
-          "20-0": { "cumulative": 35687, "phase": 37453 }
+          "100-80": { "cumulative": 33192, "phase": 33192 },
+          "80-60": { "cumulative": 34596, "phase": 36128 },
+          "60-40": { "cumulative": 35491, "phase": 37419 },
+          "40-20": { "cumulative": 35323, "phase": 34834 },
+          "20-0": { "cumulative": 35685, "phase": 37299 }
         }
       }
     ]

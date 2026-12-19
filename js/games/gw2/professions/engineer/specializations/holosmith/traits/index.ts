@@ -114,7 +114,15 @@ const photonicBlastingModule = defineTrait({
   balance: {
     cooldown: 5,
     effects: [
-      { name: 'Photonic Blasting Module', type: 'strike', coefficient: 5, hits: 1 },
+      // Only the delayed explosion finishes a combo. Burning is a separate application.
+      {
+        name: 'Photonic Blasting Module',
+        type: 'strike',
+        coefficient: 5,
+        hits: 1,
+        damageKind: 'explosion',
+        comboFinishers: [{ ownerId: 'engineer', finisherType: COMBO_FINISHER.BLAST }]
+      },
       { name: CONDITION.BURNING, type: 'condition', condition: CONDITION.BURNING, stacks: 7, duration: 6 }
     ]
   },
@@ -295,20 +303,13 @@ function emitPhotonicBlastingModuleEffects(
   context: EngineerRuntime<HolosmithSkill>,
   { blastAt }: PhotonForgeTransition
 ): void {
-  // The blast owns the finisher; its following condition retains independent application ownership.
   emitTraitProfile(context, TRAIT.PHOTONIC_BLASTING_MODULE, TRAIT.PHOTONIC_BLASTING_MODULE, undefined, {
     at: blastAt!,
     skillWeaponFallback: 'Unequipped',
     attribution: { actorType: ACTOR.PLAYER, skillName: 'Photonic Blasting Module' },
     transform: (event) =>
       event.type === 'damage'
-        ? {
-            ...event,
-            name: 'Photonic Blasting Module',
-            canCrit: undefined,
-            damageKind: 'explosion',
-            comboFinishers: [{ ownerId: 'engineer', finisherType: COMBO_FINISHER.BLAST }]
-          }
+        ? { ...event, name: 'Photonic Blasting Module', canCrit: undefined }
         : {
             ...event,
             name: 'Photonic Blasting Module - Burning',

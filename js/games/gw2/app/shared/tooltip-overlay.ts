@@ -60,7 +60,7 @@ export function skillTooltipAttributes(
     wikiTooltipAttributes(
       skill.displayName || skill.name,
       description,
-      skill.displayName || skill.name,
+      tooltip.wikiPage || skill.displayName || skill.name,
       // Heading costs use the selected model and appear only once, beside the skill name.
       tooltip.facts.filter((fact) => fact !== recharge && fact !== resource && fact !== upkeep),
       tooltip.factTabs,

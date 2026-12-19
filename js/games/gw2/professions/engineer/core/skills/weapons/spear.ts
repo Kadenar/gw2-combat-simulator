@@ -95,6 +95,9 @@ export const ENGINEER_WEAPONS_SPEAR_SKILL_MECHANICS: Readonly<Record<number, Ski
     weapon: 'Spear',
     slot: 'Weapon_3',
     cooldown: 12,
+    // Charge from cast start, then keep the shot available for a separate firing window.
+    duration: 4,
+    flipDuration: 8,
     castTimeMs: 400,
     interruptCommitMs: 280,
     effects: [],

@@ -4,12 +4,13 @@ import test from 'node:test';
 import { rotationStateSnapshot } from '#gw2/app/rotation/state-snapshot/model.js';
 import { withPatchPreview } from '#gw2/integrations/patches/authoring/profession.js';
 import { timedEffectState } from '#gw2/platform/combat/effect-state.js';
+import { SHARED_SKILL_IDS } from '#gw2/platform/skills/shared-actions.js';
 import { elementalistProfession } from '#gw2/professions/elementalist/profession.js';
 import { engineerProfession } from '#gw2/professions/engineer/profession.js';
 import { guardianProfession } from '#gw2/professions/guardian/profession.js';
 import { mesmerProfession } from '#gw2/professions/mesmer/profession.js';
 import { necromancerProfession } from '#gw2/professions/necromancer/profession.js';
-import { RANGER_SKILL_IDS } from '#gw2/professions/ranger/data/ids.js';
+import { RANGER_SKILL_IDS, RANGER_TRAIT_IDS } from '#gw2/professions/ranger/data/ids.js';
 import { rangerProfession } from '#gw2/professions/ranger/profession.js';
 import { activateSoulbeastStance } from '#gw2/professions/ranger/specializations/soulbeast/skills/stance-skills.js';
 import { revenantProfession } from '#gw2/professions/revenant/profession.js';
@@ -513,6 +514,29 @@ test('Soulbeast countdown formats the accepted planning window and omits empty s
       assert.equal(stance.title, 'Time remaining in One Wolf Pack');
     }
   }
+});
+
+// Each dodge extends one timer, which disappears when the accumulated duration runs out.
+test('Ranger snapshots track Light on your Feet through extension and expiry', () => {
+  const timer = (rotation) => {
+    const result = runRanger(rotation, {
+      specialization: 'Druid',
+      selectedTraitIds: [RANGER_TRAIT_IDS.LIGHT_ON_YOUR_FEET]
+    });
+    assert.deepEqual(result.warnings, []);
+    const items = rangerProfession.ui.rotationStateSnapshot({
+      balanceContext: withPatchPreview(rangerProfession).resolvePatch().balanceContext,
+      specialization: 'Druid',
+      planningState: result.planningState
+    });
+    return items.find((item) => item.id === 'ranger-light-on-your-feet')?.value;
+  };
+
+  const dodge = SHARED_SKILL_IDS.DODGE;
+  const first = parseFloat(timer([dodge]));
+  const extended = parseFloat(timer([dodge, dodge]));
+  assert.ok(extended > first);
+  assert.equal(timer([dodge, dodge, { type: 'wait', durationMs: (extended + 1) * 1000 }]), undefined);
 });
 
 test('Soulbeast countdown waits for stance acceptance and disappears at expiry', () => {

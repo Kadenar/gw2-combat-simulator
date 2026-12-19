@@ -89,6 +89,19 @@ test('cancelled activations preserve armed bonuses and earn etching credit only 
   }
 });
 
+// Ripple has no damage packet, so its movement alone must finish the etching's field.
+test('Ripple leaps through a water etching without a strike', () => {
+  const result = runElementalist([ID.ETCHING_JO_KULHLAUP, ID.RIPPLE], {
+    specialization: 'Core',
+    primaryWeapon: 'Spear',
+    startAttunement: 'Water'
+  });
+  assert.deepEqual(result.warnings, []);
+  const combo = result.resolvedEvents.find((event) => event.type === 'combo' && event.sourceId === ID.RIPPLE);
+  assert.equal(combo?.fieldType, 'Water');
+  assert.equal(combo.finisherType, 'Leap');
+});
+
 const spearRelicConfig = {
   specialization: 'Core',
   primaryWeapon: 'Spear',

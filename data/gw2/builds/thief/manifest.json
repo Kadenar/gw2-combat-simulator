@@ -32,7 +32,7 @@
           "40-20": { "cumulative": 40428, "phase": 44664 },
           "20-0": { "cumulative": 42231, "phase": 51436 }
         },
-        "benchmarkApm": 114
+        "benchmarkApm": 113.4
       },
       {
         "label": "Power (Rifle + Dagger / Dagger)",

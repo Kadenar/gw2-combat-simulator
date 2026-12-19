@@ -131,7 +131,6 @@
     { "type": "cast", "skillId": 71965 },
     { "type": "cast", "skillId": 71852, "interruptAfterMs": 560 },
     { "type": "cast", "skillId": 45088 },
-    { "type": "wait", "durationMs": 680 },
     { "type": "cast", "skillId": 71967 },
     { "type": "cast", "skillId": 71967, "interruptAfterMs": 680 },
     { "type": "cast", "skillId": 42863 },

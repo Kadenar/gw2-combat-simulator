@@ -274,6 +274,8 @@ export const HOLOSMITH_PHOTON_FORGE_SKILL_MECHANICS: Readonly<Record<string, Hol
     // Custom: Adds skill heat and handles overheat transitions; see `holosmith/mechanics/photon-forge.ts`.
 
     castTimeMs: 520,
+    // Resolve the leap on landing, including fields crossed during the cast.
+    comboFinishers: [{ ownerId: 'engineer', finisherType: COMBO_FINISHER.LEAP, fieldSelectionAnchor: 'castStart' }],
     effects: [
       {
         weaponStrengthProfileId: 'transform.photon-forge',

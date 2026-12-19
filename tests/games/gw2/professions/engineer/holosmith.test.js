@@ -117,6 +117,33 @@ test('Holographic Shockwave guarantees a critical hit and blasts a fire field', 
   );
 });
 
+// Overheating on the leap leaves the heal and delayed explosion as separate blasts in the same field.
+test('Holo Leap, Coolant Blast and the overheat explosion each finish a fire combo', () => {
+  const result = runEngineer(
+    [
+      ID.BOMB_KIT,
+      ID.FIRE_BOMB,
+      ID.ENGAGE_PHOTON_FORGE,
+      { type: 'wait', durationMs: 1000 },
+      ID.HOLO_LEAP,
+      ID.COOLANT_BLAST,
+      { type: 'wait', durationMs: 2000 }
+    ],
+    {
+      specialization: 'Holosmith',
+      selectedSkillIds: [ID.BOMB_KIT, ID.COOLANT_BLAST],
+      initialHeat: 92,
+      selectedTraitIds: [TRAIT.PHOTONIC_BLASTING_MODULE]
+    }
+  );
+  assert.deepEqual(result.warnings, []);
+  const combos = result.resolvedEvents.filter((event) => event.type === 'combo' && event.fieldType === 'Fire');
+  const finishers = (source) => combos.filter((event) => event.sourceId === source).map((event) => event.finisherType);
+  assert.deepEqual(finishers(ID.HOLO_LEAP), ['Leap']);
+  assert.deepEqual(finishers(ID.COOLANT_BLAST), ['Blast']);
+  assert.deepEqual(finishers(TRAIT.PHOTONIC_BLASTING_MODULE), ['Blast']);
+});
+
 // Delayed packets cannot reserve charges ahead of earlier impacts or refill them through heat snapshots.
 test('Solar Focusing Lens enhances the earliest two interleaved impacts', () => {
   const result = simulate(

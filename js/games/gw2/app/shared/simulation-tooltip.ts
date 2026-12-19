@@ -43,6 +43,8 @@ export function tooltipHasTrait(
 
 export interface SimulationTooltip {
   readonly description: string;
+  /** Some skills share a display name with a different wiki article. */
+  readonly wikiPage?: string;
   readonly facts: readonly TooltipFact[];
   /** Related effects stay visible together, with their activation rule stated once per section. */
   readonly factSections?: readonly {
@@ -220,6 +222,7 @@ effectNames.set('fierce-as-fire', 'Fierce as Fire');
 effectNames.set('signet-mastery', 'Signet Mastery');
 effectNames.set('attackers-insight', "Attacker's Insight");
 effectNames.set('hunters-tactics', "Hunter's Tactics");
+effectNames.set('light-on-your-feet', 'Light on your Feet');
 effectNames.set('lesser-sic-em-pet', 'Lesser "Sic \'Em!" (pet)');
 effectNames.set('lesser-sic-em', 'Lesser "Sic \'Em!" (merged)');
 // Show the strike variant without repeating its owning skill or exposing its patch key.
@@ -331,9 +334,10 @@ export function traitTooltip(
   effectQualifier = ''
 ): DescribeSimulationTooltip {
   return (context, entity) => {
-    const effects = simulationEffectFacts(context.catalog.balanceProfilesById.get(entity.id)?.effects, effectQualifier);
+    const profile = context.catalog.balanceProfilesById.get(entity.id);
+    const effects = simulationEffectFacts(profile?.effects, effectQualifier);
     const custom = typeof facts === 'function' ? facts(context, entity.id) : resolveFacts(context, entity.id, facts);
-    return { ...effects, description, facts: [...custom, ...effects.facts] };
+    return { ...effects, description, facts: [...custom, ...effects.facts, ...simulationFinisherFacts(profile)] };
   };
 }
 
@@ -712,9 +716,14 @@ export function simulationComboFacts(skill: Skill, model: SimulationTooltip): To
     });
   }
 
+  return [...facts, ...simulationFinisherFacts(skill)];
+}
+
+/** A trait or delayed follow-up can own a finisher on its effect or on one strike within it. */
+export function simulationFinisherFacts(payload?: Pick<Skill, 'effects' | 'comboFinishers'>): TooltipFact[] {
   const comboFinishers = [
-    ...(skill.comboFinishers || []),
-    ...(skill.effects || []).flatMap((effect) => [
+    ...(payload?.comboFinishers || []),
+    ...(payload?.effects || []).flatMap((effect) => [
       ...(effect.comboFinishers || []),
       // Explicit strike packets can own finishers independently of their enclosing effect.
       ...(effect.type === 'strike' || effect.type === 'condition'
@@ -734,7 +743,7 @@ export function simulationComboFacts(skill: Skill, model: SimulationTooltip): To
     });
   }
 
-  return [...facts, ...finisherFacts.values()];
+  return [...finisherFacts.values()];
 }
 
 /** Generic skills describe only modeled payloads; profession functions supply conditional and skill-specific prose. */

@@ -13,6 +13,7 @@ import { CONDITION, CONTROL } from '#gw2/platform/constants.js';
 import { requireSkillAction } from '#gw2/platform/effects/actions.js';
 import { requireSkill } from '#gw2/platform/skills/balance-profiles.js';
 import { SHARED_SKILL_IDS } from '#gw2/platform/skills/shared-actions.js';
+import type { Skill } from '#gw2/platform/skills/types.js';
 import { engineerAlchemyTooltips } from '#gw2/professions/engineer/app/tooltips/alchemy.js';
 import { engineerExplosivesTooltips } from '#gw2/professions/engineer/app/tooltips/explosives.js';
 import { engineerFirearmsTooltips } from '#gw2/professions/engineer/app/tooltips/firearms.js';
@@ -58,55 +59,53 @@ const conduitSurgeTooltip: DescribeSimulationTooltip = (context) => ({
     skillFact(context, ID.CONDUIT_SURGE, 'duration', 'Focused duration', tooltipSeconds)
   ]
 });
+
+/** Each tab describes one target state. Keep charge scaling beside the condition it changes. */
+function spearTargetTabs(skill: Skill) {
+  const { effects } = requireSkillAction(skill, 'payload');
+  return [false, true].map((focused) => ({
+    label: focused ? 'Focused' : 'Unfocused',
+    facts: effects
+      .filter((effect) => effect.name?.startsWith('Focused ') === focused)
+      .flatMap((effect) => {
+        const { facts } = simulationEffectFacts([{ ...effect, name: undefined }]);
+
+        if (skill.id !== ID.ELECTRIC_ARTILLERY || effect.type !== 'condition') return facts;
+
+        if (effect.condition === CONDITION.BURNING) {
+          const bonus = tooltipNumber(skill, focused ? 'focusedBurningDurationPerCharge' : 'burningDurationPerCharge');
+          return facts.map((fact) => ({ ...fact, detail: `${fact.detail} + ${tooltipSeconds(bonus)} per charge` }));
+        }
+
+        if (effect.condition === CONDITION.VULNERABILITY) {
+          const cost = tooltipNumber(skill, focused ? 'focusedChargesPerVulnerability' : 'chargesPerVulnerability');
+          const group = cost === 1 ? 'charge' : `${cost} charges`;
+          return facts.map(({ stacks, ...fact }) => ({
+            ...fact,
+            detail: `${stacks} ${stacks === 1 ? 'stack' : 'stacks'} per ${group} · ${fact.detail} fixed`
+          }));
+        }
+
+        return facts;
+      })
+  }));
+}
+
 const lightningRodTooltip: DescribeSimulationTooltip = (context) => ({
-  description:
-    'Start a repeating strike sequence that builds charges and later unlocks Electric Artillery. Each pulse checks whether the target is Focused. Recasting replaces the sequence and clears previous charges.',
-  facts: [false, true].flatMap(
-    (focused) =>
-      simulationEffectFacts(
-        requireSkillAction(requireSkill(context.catalog, ID.LIGHTNING_ROD), 'payload').effects.filter(
-          (effect) => effect.name?.startsWith('Focused ') === focused
-        ),
-        focused ? 'per pulse while Focused' : 'per pulse without Focused'
-      ).facts
-  )
+  wikiPage: 'Lightning Rod (engineer spear skill)',
+  description: 'Each pulse strikes nearby foes and applies vulnerability. Each hit charges Electric Artillery.',
+  facts: [
+    skillFact(context, ID.LIGHTNING_ROD, 'duration', 'Electric Artillery ready after', tooltipSeconds),
+    skillFact(context, ID.LIGHTNING_ROD, 'flipDuration', 'Firing window', tooltipSeconds)
+  ],
+  factTabs: spearTargetTabs(requireSkill(context.catalog, ID.LIGHTNING_ROD))
 });
+
 const electricArtilleryTooltip: DescribeSimulationTooltip = (context) => ({
   description:
-    "Fire a projectile and consume Lightning Rod's remaining charges and follow-up. The attack uses your charge count at release and checks Focused on impact. Charges increase burning duration and vulnerability stacks. Vulnerability duration stays fixed.",
-  facts: [false, true].flatMap((focused) => {
-    const qualifier = focused ? 'while Focused' : 'without Focused';
-    return [
-      ...requireSkillAction(requireSkill(context.catalog, ID.ELECTRIC_ARTILLERY), 'payload')
-        .effects.filter((effect) => effect.name?.startsWith('Focused ') === focused)
-        .flatMap(
-          (effect) =>
-            simulationEffectFacts(
-              [effect],
-              qualifier +
-                (effect.type === 'condition' && effect.condition === CONDITION.VULNERABILITY
-                  ? ' · per complete charge group'
-                  : effect.type === 'condition' && effect.condition === CONDITION.BURNING
-                    ? ' · base duration before charges'
-                    : '')
-            ).facts
-        ),
-      skillFact(context, ID.ELECTRIC_ARTILLERY, 'maximumStacks', 'Maximum charges counted ' + qualifier),
-      skillFact(
-        context,
-        ID.ELECTRIC_ARTILLERY,
-        focused ? 'focusedChargesPerVulnerability' : 'chargesPerVulnerability',
-        'Charges per vulnerability group ' + qualifier
-      ),
-      skillFact(
-        context,
-        ID.ELECTRIC_ARTILLERY,
-        focused ? 'focusedBurningDurationPerCharge' : 'burningDurationPerCharge',
-        'Burning duration added per charge ' + qualifier,
-        tooltipSeconds
-      )
-    ];
-  })
+    'Hurl the rod, spending all charges on release. The shot checks whether the target is Focused on impact.',
+  facts: [skillFact(context, ID.ELECTRIC_ARTILLERY, 'maximumStacks', 'Maximum charges')],
+  factTabs: spearTargetTabs(requireSkill(context.catalog, ID.ELECTRIC_ARTILLERY))
 });
 
 const roilingSkiesTooltip: DescribeSimulationTooltip = skillTooltip(

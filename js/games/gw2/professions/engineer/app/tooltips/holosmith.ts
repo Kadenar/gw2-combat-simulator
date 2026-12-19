@@ -193,6 +193,7 @@ export const holosmithTooltips = {
           }
         ],
   skills: {
+    [ID.COOLANT_BLAST]: skillTooltip('Heal yourself and chill nearby foes.'),
     [ID.CAUTERIZE]: skillTooltip('Burn away conditions. Each removed condition burns you.'),
     [ID.OVERHEAT]: skillTooltip('Overheat at maximum heat. Photon Forge locks until you cool down.'),
     [ID.HOLOFORGE_OVERHEATED]: skillTooltip('Photon Forge is locked while you cool down.'),
@@ -369,7 +370,7 @@ export const holosmithTooltips = {
       ]
     ),
     [TRAIT.PHOTONIC_BLASTING_MODULE]: traitTooltip(
-      "When you overheat, explode to strike and burn nearby foes. Heat is retained after leaving Photon Forge and only dissipates after overheating. Laser's Edge continues to grant bonus damage as you cool.",
+      "Overheating triggers a delayed blast that strikes and burns nearby foes. You keep heat after leaving Photon Forge until you overheat. Laser's Edge still boosts damage as you cool.",
       [['cooldown', 'Overheat recharge', tooltipSeconds]]
     )
   }

@@ -559,7 +559,7 @@ test('Electric Artillery is unavailable until Lightning Rod creates its flip', (
   );
 });
 
-test('Lightning Rod exposes Electric Artillery after charging', () => {
+test('Lightning Rod shows Electric Artillery while charging and allows a shot when the countdown ends', () => {
   const charging = simulate('Amalgam', ['Lightning Rod'], { selectedMorphSkillIds: [76568, 76640, 76705] });
   const charged = simulate('Amalgam', ['Lightning Rod', { type: 'wait', durationMs: 4000 }], {
     selectedMorphSkillIds: [76568, 76640, 76705]
@@ -570,10 +570,12 @@ test('Lightning Rod exposes Electric Artillery after charging', () => {
   assert.equal(charging.planningState.availability[rod.id].ready, false);
   assert.equal(charging.planningState.availability[artillery.id].ready, false);
   assert.equal(charged.planningState.availability[artillery.id].ready, true);
-  assert.equal(
-    skillFlipVisible(charging.planningState.profession[STATE.AVAILABLE_FLIPS][artillery.id], charging.rotationEndTime),
-    false
-  );
+  const flip = charging.planningState.profession[STATE.AVAILABLE_FLIPS][artillery.id];
+  assert.ok(skillFlipVisible(flip, charging.rotationEndTime));
+  assert.equal(flip.availableAt, charging.steps[0].start / 1000 + 4);
+  assert.equal(charging.planningState.availability[artillery.id].retryAt, flip.availableAt);
+  assert.equal(skillFlipReady(flip, flip.availableAt), true);
+  assert.equal(skillFlipReady(flip, flip.expiresAt), false);
   assert.equal(
     skillFlipReady(charged.planningState.profession[STATE.AVAILABLE_FLIPS][artillery.id], charged.rotationEndTime),
     true

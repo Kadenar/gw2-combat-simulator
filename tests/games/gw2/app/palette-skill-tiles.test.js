@@ -177,6 +177,23 @@ test('same-name palette skills use their own cooldown and ammo identities', () =
   assert.equal(ready.ammo.current, 2);
 });
 
+// The charging face shows its own deadline even while the parent is still on cooldown.
+test('a visible follow-up counts down to its unlock relative to combat start', () => {
+  const root = { id: 990010, name: 'Root', type: 'Weapon', flipSkillId: 990011 };
+  const followUp = { id: 990011, name: 'Follow-up', type: 'Weapon', flipParentId: root.id };
+  const flip = armSkillFlip({}, followUp.id, 6, 12, 2);
+  const input = catalogInput([root, followUp], { flips: { [followUp.id]: flip } });
+  input.combatReferenceMs = 2000;
+  input.planning.atSeconds = 3;
+  input.planning.cooldownsBySkillId[root.id] = { remainingMs: 9000, readyAtMs: 12000 };
+  const [skill] = displayedSkillTiles(input, [root]);
+  const view = paletteSkillView(input, skill, { contextAvailable: false, contextRetryAt: flip.availableAt });
+  assert.equal(view.skillId, followUp.id);
+  assert.equal(view.cooldownLabel, '3.000s');
+  assert.match(view.castDetails, /Available at: 4\.000s/);
+  assert.equal(view.contextDisabled, false);
+});
+
 // Startup is unknown; once observed, a missing candidate is a contract failure rather than permission to insert.
 test('palette distinguishes startup, missing verdicts, and runtime retry boundaries', () => {
   const skill = { id: 990001, name: 'Candidate', type: 'Utility', effects: [] };

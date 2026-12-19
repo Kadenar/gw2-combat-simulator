@@ -55,26 +55,33 @@ test('attunement recharge applies trait reductions in order and stays free befor
     elementalistAttunementRechargeDuration(context, skill, 4, flowStateAttunementReduction(context.helpers, context)),
     1.92
   );
-  // Weave Self's two-second base still receives both selected traits: (2 * 0.85 - 1) / 1.25.
-  assert.ok(
-    Math.abs(
-      elementalistAttunementRechargeDuration(
-        context,
-        skill,
-        2,
-        flowStateAttunementReduction(context.helpers, context)
-      ) - 0.56
-    ) < 1e-12
-  );
   context.engagement = createCombatEngagement().query;
   assert.equal(
     elementalistAttunementRechargeDuration(context, skill, 4, flowStateAttunementReduction(context.helpers, context)),
     0
   );
-  assert.equal(
-    elementalistAttunementRechargeDuration(context, skill, 2, flowStateAttunementReduction(context.helpers, context)),
-    0
-  );
+  assert.equal(elementalistAttunementRechargeDuration(context, skill, 2), 0);
+});
+
+// Compare real swaps so the transition into Perfect Weave cannot change the recharge of the completing swap.
+test('Flow State reduces attunement recharge only outside Weave Self', () => {
+  const recharge = (swaps, flowState) => {
+    const result = runElementalist([{ type: 'combat-start' }, ID.WEAVE_SELF, ...swaps], {
+      specialization: 'Weaver',
+      startAttunement: 'Fire',
+      selectedTraitIds: [TRAIT.ELEMENTAL_ENCHANTMENT, ...(flowState ? [TRAIT.FLOW_STATE] : [])],
+      boons: { alacrity: true }
+    });
+    assert.deepEqual(result.warnings, []);
+    return result.planningState.cooldownsBySkillId[ID.FIRE_ATTUNEMENT].remainingMs;
+  };
+
+  const first = [ID.AIR_ATTUNEMENT];
+  const completing = [...first, ID.WATER_ATTUNEMENT, ID.EARTH_ATTUNEMENT];
+  const after = [...completing, ID.FIRE_ATTUNEMENT];
+  assert.equal(recharge(first, true), recharge(first, false));
+  assert.equal(recharge(completing, true), recharge(completing, false));
+  assert.ok(recharge(after, true) < recharge(after, false));
 });
 
 test('Elementalist build defaults and canonical builds normalize explicitly', () => {

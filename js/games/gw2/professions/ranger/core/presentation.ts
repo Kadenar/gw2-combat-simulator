@@ -13,6 +13,7 @@ import type {
   ProfessionResourceView,
   ProfessionSkillBarGroup
 } from '#gw2/platform/profession-presentation/types.js';
+import { planningBuffAt } from '#gw2/platform/results/result-queries.js';
 import { SHARED_SKILL_IDS } from '#gw2/platform/skills/shared-actions.js';
 import type { CanonicalCatalog, SkillId } from '#gw2/platform/skills/types.js';
 import { RANGER_ASSUMPTION_CONTROLS } from '#gw2/professions/ranger/build/assumptions.js';
@@ -327,6 +328,21 @@ export function bindRangerCoreUi(catalog: Readonly<CanonicalCatalog<RangerSkill>
       return groups;
     },
     updateSkillBarSelection: updateRangerCoreSelection,
+    // Use the buff at the cursor so each evade extends the same timer across Ranger specializations.
+    rotationStateSnapshot: ({ planningState }) => {
+      const buff = planningBuffAt(planningState, 'light-on-your-feet');
+
+      if (!buff) return [];
+
+      return [
+        {
+          id: 'ranger-light-on-your-feet',
+          label: 'Light on your Feet',
+          value: `${buff.remaining.toFixed(1)}s`,
+          title: 'Time remaining on Light on your Feet'
+        }
+      ];
+    },
     paletteGroups: (context: RangerUiContext) => {
       if (uiSpecialization(context) !== 'Core') return [];
 

@@ -37,13 +37,15 @@ const engineerSpearSideEffectHandlers: RuntimeHooks<EngineerRuntimeState, Engine
     runtime.cancelOwner({ id: 'engineer.lightning-rod', generation: state.lightningRodGeneration });
     const owner = { id: 'engineer.lightning-rod', generation: ++state.lightningRodGeneration };
     state.lightningRodChargeExpiries = [];
-    const readyAt = gw2Time(cast.start + 4.2);
-    runtime.armFlip(ID.ELECTRIC_ARTILLERY, { availableAt: readyAt, expiresAt: gw2Time(readyAt + 8) });
+    // Show the charging shot on commitment. Its deadline is independent of Lightning Rod's recharge.
+    const availableAt = gw2Time(cast.start + skillNumber(cast.skill, 'duration'));
+    const expiresAt = gw2Time(availableAt + skillNumber(cast.skill, 'flipDuration'));
+    runtime.armFlip(ID.ELECTRIC_ARTILLERY, { visibleAt: Math.min(runtime.time, availableAt), availableAt, expiresAt });
     // Start the pulse train from cast start. A longer windup must still commit before the rod can hit.
     const firstPulseAt = Math.max(cast.start + 0.56, runtime.time);
     for (let index = 0; index < 8; index++)
       runtime.scheduleForCast('engineer.rod-pulse', firstPulseAt + index * 0.52, cast, { index }, owner);
-    runtime.schedule('engineer.rod-expire', readyAt + 8, undefined, owner);
+    runtime.schedule('engineer.rod-expire', expiresAt, undefined, owner);
   },
   'engineer.conduit-surge'(runtime, context) {
     if (context.kind !== 'cast') throw new TypeError('Conduit Surge requires a cast trigger.');
@@ -363,7 +365,7 @@ export function engineerSpearAvailability(
   const artillery = context.flips[ID.ELECTRIC_ARTILLERY];
 
   if (skill.id === ID.ELECTRIC_ARTILLERY && !skillFlipReady(artillery, context.time)) {
-    // The stored window carries readiness even while its palette tile is hidden.
+    // A visible charging shot can be queued for its opening time.
     const retryAt = artillery?.availableAt || 0;
     return denyEngineerCast(
       skill,

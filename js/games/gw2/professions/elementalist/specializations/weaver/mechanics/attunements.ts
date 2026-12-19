@@ -118,16 +118,16 @@ export function completeDualAttunement(context: ElementalistRuntime, cast: Runti
 
   if (target) {
     const previous = core.primaryAttunement;
+    // The swap that completes Weave Self still uses its recharge. Flow State resumes on the next swap.
+    const weaving = buffDeadlineActive(state.weaveSelfUntil, at);
     state.secondaryAttunement = buffDeadlineActive(state.unravelUntil, at) ? target : previous;
     onAttunementComplete(context, cast, skill, target, {
       secondaryAttunement: state.secondaryAttunement,
       rechargeDuration: elementalistAttunementRechargeDuration(
         context,
         skill,
-        buffDeadlineActive(state.weaveSelfUntil, at)
-          ? WEAVE_SELF_ATTUNEMENT_RECHARGE_SECONDS
-          : WEAVER_DUAL_ATTUNEMENT_RECHARGE_SECONDS,
-        flowStateAttunementReduction(context.helpers, context)
+        weaving ? WEAVE_SELF_ATTUNEMENT_RECHARGE_SECONDS : WEAVER_DUAL_ATTUNEMENT_RECHARGE_SECONDS,
+        weaving ? 0 : flowStateAttunementReduction(context.helpers, context)
       )
     });
   }

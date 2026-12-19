@@ -842,6 +842,11 @@ export function paletteSkillView(
   const ammoDisplay = ammoDisplayView(ammo?.charges ?? maximumAmmo, maximumAmmo);
   // Show the cast lockout while disabled, then the next charge timer, with millisecond precision shared by tooltips.
   const displayedRemaining = remaining || Number(ammo?.remaining || 0);
+  // A visible flip with a matching retry time has a known unlock time. Resource checks can still move.
+  const chargingFlip =
+    !displayedRemaining &&
+    retryableContext &&
+    queryProfessionState(input)[STATE.AVAILABLE_FLIPS]?.[skill.id]?.availableAt === contextRetryAt;
   // Keep icon labels compact; tooltips distinguish known cooldownsBySkillId from the next resource or state check.
   const cooldownLabel = displayedRemaining
     ? `${(displayedRemaining / 1000).toFixed(3)}s`
@@ -854,6 +859,8 @@ export function paletteSkillView(
     (Boolean(skill.ambush) || Boolean(skill.stealthAttack) || Boolean(skill.unleashedAmbushSkill)) && !unavailable;
   const castTimeSeconds = Number(skill.castTimeMs || 0) / 1000;
   // Preserve millisecond precision for every duration and deadline in cast details.
+  const readyDetails = (at: number) =>
+    `Ready in: ${cooldownLabel}\nAvailable at: ${((at - input.combatReferenceMs) / 1000).toFixed(3)}s`;
   const castDetails = [
     // A palette entry has no activation yet; show both speeds instead of presenting the base as a live duration.
     skill.independentCast && castTimeSeconds > 0
@@ -868,9 +875,13 @@ export function paletteSkillView(
             displayedRemaining ? `\n${remaining ? 'Ready in' : 'Next charge in'}: ${cooldownLabel}` : ''
           }`
         : remaining
-          ? `Ready in: ${cooldownLabel}\nAvailable at: ${((readyAt - input.combatReferenceMs) / 1000).toFixed(3)}s`
+          ? readyDetails(readyAt)
           : 'Status: Available now',
-    contextRemaining ? `Availability rechecked in: ${(contextRemaining / 1000).toFixed(3)}s` : ''
+    chargingFlip
+      ? readyDetails(contextReadyAt)
+      : contextRemaining
+        ? `Availability rechecked in: ${(contextRemaining / 1000).toFixed(3)}s`
+        : ''
   ]
     .filter(Boolean)
     .join('\n');
