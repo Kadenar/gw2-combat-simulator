@@ -88,6 +88,8 @@ export function createSkillDamagePreview(
       health: 0,
       fixedHealthFraction: targetHealth ?? config.target?.startingHealthFraction ?? 1,
       ...(targetHealth == null ? {} : { startingHealthFraction: targetHealth }),
+      // Both skill damage and preview stats use the checkbox even when the saved target differs.
+      defiant: Boolean(values.targetDefiant),
       ...(values.targetMoving == null ? {} : { moving: Boolean(values.targetMoving) }),
       conditions: conditions as NonNullable<Gw2Config['target']>['conditions']
     }

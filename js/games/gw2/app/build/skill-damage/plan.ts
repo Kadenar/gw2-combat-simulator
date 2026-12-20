@@ -104,6 +104,14 @@ function sharedDamageControls(): PreviewControl[] {
       description: 'Fixed target health for conditional damage'
     },
     {
+      key: 'targetDefiant',
+      label: 'Defiant target',
+      group: 'Target conditions',
+      kind: 'special',
+      scope: ['damage'],
+      description: 'Counts as flanking or attacking from behind'
+    },
+    {
       key: 'condition:Vulnerability',
       label: CONDITION.VULNERABILITY,
       group: 'Target conditions',
@@ -207,20 +215,18 @@ export function simulationConfigValues(
   const assumptions = input.build.assumptions as Record<string, unknown> & {
     readonly targetConditions?: Readonly<Record<string, unknown>>;
   };
+  // Use the simulator's target defaults even when the build omits a target setting.
+  const config = input.adapter.createBuildContext(buildContextInput(input)).simulationConfig();
   const values: Record<string, unknown> = {};
   for (const control of controls) {
     if (control.kind === 'boon') values[control.key] = assumptions[control.key];
     else if (control.key === 'boonCount')
       values[control.key] = GW2_STANDARD_BOONS.filter((kind) => Boolean(assumptions[kind])).length;
     else if (control.kind === 'condition') values[control.key] = assumptions.targetConditions?.[control.field ?? ''];
-    else if (control.key === 'targetMoving') values[control.key] = assumptions.targetMoving;
-    else if (control.key === 'thornsStacks')
-      values[control.key] =
-        input.adapter.createBuildContext(buildContextInput(input)).simulationConfig().initialThornsStacks ?? 0;
-    else if (control.key === 'targetHealth')
-      values[control.key] =
-        (input.adapter.createBuildContext(buildContextInput(input)).simulationConfig().target?.startingHealthFraction ??
-          1) * 100;
+    else if (control.key === 'targetMoving') values[control.key] = config.target?.moving;
+    else if (control.key === 'targetDefiant') values[control.key] = config.target?.defiant;
+    else if (control.key === 'thornsStacks') values[control.key] = config.initialThornsStacks ?? 0;
+    else if (control.key === 'targetHealth') values[control.key] = (config.target?.startingHealthFraction ?? 1) * 100;
   }
 
   return normalizeAttributePreview(

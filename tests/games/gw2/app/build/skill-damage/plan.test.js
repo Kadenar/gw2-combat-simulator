@@ -457,6 +457,29 @@ test('previewing relic stacks updates the strike multiplier', async () => {
   assert.ok(multiplier(2) > multiplier(1));
 });
 
+// The preview can enable a skill bonus on an ordinary target or clear it on a defiant one.
+test('defiant target changes skill damage independently of the saved target', async () => {
+  const app = await headlessApp('ranger', 'data/gw2/builds/ranger/b-power-soulbeast-hammer-axe.json');
+  const controls = skillDamageControls(app);
+  const cleared = clearedValues(controls);
+  const strike = (values) => {
+    const { request } = createSkillDamagePlan(app, controls, values);
+    const occurrences = request.occurrences.filter((entry) => entry.name === 'Unleashed Wild Swing');
+    return evaluateSkillDamage({ ...request, occurrences }, app.profession).occurrences[0].measurement.strike;
+  };
+
+  app.build.assumptions.targetDefiant = false;
+  assert.equal(simulationConfigValues(app, controls).targetDefiant, 0);
+  const ordinary = strike(cleared);
+  assert.ok(strike({ ...cleared, targetDefiant: 1 }) > ordinary);
+  assert.equal(app.build.assumptions.targetDefiant, false);
+
+  app.build.assumptions.targetDefiant = true;
+  assert.equal(simulationConfigValues(app, controls).targetDefiant, 1);
+  assert.equal(strike(cleared), ordinary);
+  assert.equal(app.build.assumptions.targetDefiant, true);
+});
+
 // A procedural relic can apply Torment even when none of the profession's skill definitions do.
 test('target movement controls equipment Torment independently of skill declarations', async () => {
   const app = await headlessApp('guardian', 'data/gw2/builds/guardian/b-condi-firebrand.json');
