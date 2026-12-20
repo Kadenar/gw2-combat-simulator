@@ -4,6 +4,7 @@ import {
   outsideScopeTooltip,
   profileCooldown,
   profileFact,
+  simulationComboFacts,
   simulationEffectFacts,
   skillFact,
   skillTooltip,
@@ -20,10 +21,12 @@ import { RECIPIENT } from '#gw2/platform/constants.js';
 import { requireSkillAction } from '#gw2/platform/effects/actions.js';
 import type { SkillEffect } from '#gw2/platform/effects/types.js';
 import { requireEffect, requireSkill, skillNumber } from '#gw2/platform/skills/balance-profiles.js';
+import type { Skill } from '#gw2/platform/skills/types.js';
 import {
   ELEMENTALIST_SKILL_IDS as ID,
   ELEMENTALIST_TRAIT_IDS as TRAIT
 } from '#gw2/professions/elementalist/data/ids.js';
+import { electricEnchantment } from '#gw2/professions/elementalist/specializations/evoker/mechanics/electric-enchantment.js';
 import {
   elementalProcessionEffects,
   IGNITE_TIERS,
@@ -50,6 +53,18 @@ const familiarTooltip: DescribeSimulationTooltip = (context, entity) => {
     ]
   )(context, skill);
 };
+
+/** Both uses of Lightning Blitz earn the same charge when the hare hits a target. */
+function blitzEnchantmentFacts(skill: Skill) {
+  const action = requireSkillAction(skill, 'electric-enchantment');
+  const enchantment = requireEffect(skill, 'buff', 'Lightning Blitz Enchantment', action);
+  return enchantment
+    ? simulationEffectFacts(
+        [{ ...enchantment, name: electricEnchantment.name, icon: electricEnchantment.icon }],
+        `${skill.name} on hit`
+      ).facts
+    : [];
+}
 
 /** Describe evoker tooltips from the selected balance data. */
 export const evokerTooltips = {
@@ -109,11 +124,19 @@ export const evokerTooltips = {
         simulationEffectFacts(requireSkillAction(skill, 'earth-resistance').effects, 'only in Earth').facts
     ),
     [ID.ELEMENTAL_PROCESSION]: skillTooltip(
-      'Release the direct effects of all four empowered familiars as independent sequences. Trigger Altruistic Aspect when selected.',
+      'Summon all four empowered familiars. The toad blasts before the otter creates a water field. Trigger Altruistic Aspect when selected.',
+      // Read combo facts from the same familiar effects that Procession releases.
       (balanceContext) =>
-        elementalProcessionEffects(balanceContext.catalog.skillsById).flatMap(
-          ({ familiar, effects }) => simulationEffectFacts(effects, familiar.name).facts
-        )
+        elementalProcessionEffects(balanceContext.catalog.skillsById).flatMap(({ familiar, effects }) => {
+          const payload = simulationEffectFacts(effects, familiar.name);
+          return [
+            ...payload.facts,
+            ...simulationComboFacts({ ...familiar, effects }, payload),
+            ...(familiar.id === ID.LIGHTNING_BLITZ && effects.some((effect) => effect.type === 'strike')
+              ? blitzEnchantmentFacts(familiar)
+              : [])
+          ];
+        })
     ),
     [ID.IGNITE]: (balanceContext, entity) => {
       const familiar = balanceContext.catalog.skillsById.get(entity.id);
@@ -150,10 +173,8 @@ export const evokerTooltips = {
       (_balanceContext, skill) => simulationEffectFacts(requireSkillAction(skill, 'zap-window').effects).facts
     ),
     [ID.LIGHTNING_BLITZ]: skillTooltip(
-      'Spend your empowered familiar stacks and release the attack sequence. Gain an Electric Enchantment charge for additional familiar strikes.',
-      (_balanceContext, skill) =>
-        simulationEffectFacts(requireSkillAction(skill, 'electric-enchantment').effects, 'Electric Enchantment charges')
-          .facts
+      'Spend your empowered stacks to summon the hare. If it hits, gain Electric Enchantment when the attack ends.',
+      (_balanceContext, skill) => blitzEnchantmentFacts(skill)
     )
   },
   traits: {

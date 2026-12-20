@@ -130,7 +130,6 @@ export const EVOKER_FAMILIAR_SKILL_MECHANICS: Readonly<Record<number, SkillDefin
     cooldown: 0,
     skillFamily: 'Familiar',
     castTimeMs: 360,
-    comboFields: [{ ownerId: 'elementalist', fieldType: COMBO_FIELD.WATER, duration: 4, startAnchor: 'castEnd' }],
     effects: [
       {
         type: 'control',
@@ -138,7 +137,23 @@ export const EVOKER_FAMILIAR_SKILL_MECHANICS: Readonly<Record<number, SkillDefin
         applications: 1,
         timingAnchor: 'castStart',
         timingScale: 'cast',
-        controlKind: CONTROL.STUN
+        controlKind: CONTROL.STUN,
+        // Both F5 and Elemental Procession create the field when the water ball lands.
+        comboFields: [{ ownerId: 'elementalist', fieldType: COMBO_FIELD.WATER, duration: 4, startAnchor: 'event' }]
+      },
+      {
+        // The field grants Regeneration to nearby allies after each full second, including its last.
+        type: 'boon',
+        boon: BOON.REGENERATION,
+        stacks: 1,
+        duration: 2,
+        applications: 4,
+        atMs: 3200,
+        timingAnchor: 'castStart',
+        timingScale: 'cast',
+        intervalMs: 1000,
+        intervalTimingScale: 'fixed',
+        audience: { recipients: RECIPIENT.PARTY, maximumRecipients: 5 }
       }
     ],
     // Acceptance owns flip interruption; commitment applies the intrinsic bonus before settling this form's resources.
@@ -211,15 +226,8 @@ export const EVOKER_FAMILIAR_SKILL_MECHANICS: Readonly<Record<number, SkillDefin
         weaponStrengthProfileId: 'summon.weapon-type-1',
         ticks: [1120, 1360, 1600, 1840, 2080].map((atMs) => ({ atMs, coefficient: 0.122 }))
       },
-      {
-        type: 'condition',
-        ticks: [1120, 1360, 1600, 1840, 2080].map((atMs) => ({
-          atMs,
-          condition: CONDITION.WEAKNESS,
-          stacks: 1,
-          duration: 3
-        }))
-      }
+      // Only the opening strike applies Weakness; the follow-up strikes deal damage alone.
+      { type: 'condition', atMs: 1120, condition: CONDITION.WEAKNESS, stacks: 1, duration: 3 }
     ]),
     // Acceptance owns flip interruption; commitment applies the intrinsic bonus before settling this form's resources.
     sideEffects: [

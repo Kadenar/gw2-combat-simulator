@@ -351,7 +351,11 @@ test('Elemental Procession replays only surviving familiar payloads without fami
     const state = observedRuntime(result).profession.specialization.state;
     assert.equal(state.familiarCharges.value, 4);
     assert.equal(state.empoweredCharges.value, 2);
-    assert.deepEqual(state.electricEnchantmentGrants, []);
+    // The hare can earn its own charge. Procession must never trigger Galvanic Enchantment.
+    assert.deepEqual(
+      state.electricEnchantmentGrants.map((grant) => grant.traitId),
+      mode === 'removed' || mode === 'cancelled' ? [] : [undefined]
+    );
     assert.equal(
       result.resolvedEvents.some(
         (event) => event.type === 'buff' && ["Familiar's Prowess", "Familiar's Blessing"].includes(event.source)

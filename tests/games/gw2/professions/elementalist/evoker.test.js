@@ -663,6 +663,68 @@ test('Elemental Procession uses familiar weapon strength and lets Buoyant Deluge
   );
 });
 
+test('Elemental Procession blasts an existing field before the otter supplies one for a later blast', () => {
+  // Let Ring of Fire expire between the two blasts so each combo must select a different field.
+  const result = runElementalist(
+    [
+      { type: 'cast', skillId: ID.RING_OF_FIRE },
+      { type: 'cast', skillId: ID.ELEMENTAL_PROCESSION },
+      { type: 'wait', durationMs: 4600 },
+      { type: 'cast', skillId: ID.ARCANE_WAVE },
+      { type: 'wait', durationMs: 2000 }
+    ],
+    {
+      specialization: 'Evoker',
+      primaryWeapon: 'Dagger',
+      secondaryWeapon: 'Dagger',
+      startAttunement: 'Fire',
+      selectedSkillIds: [ID.ELEMENTAL_PROCESSION, ID.ARCANE_WAVE],
+      selectedTraitIds: []
+    }
+  );
+  assert.deepEqual(result.warnings, []);
+  const combos = result.events.filter((event) => event.type === 'combo');
+  const water = result.events.find((event) => event.type === 'combo_field' && event.skillId === ID.BUOYANT_DELUGE);
+  const impact = result.events.find((event) => event.type === 'control' && event.skillId === ID.BUOYANT_DELUGE);
+  assert.deepEqual(
+    combos.map((event) => [event.skillId, event.finisherType, event.fieldType, event.fieldSourceId]),
+    [
+      [ID.SEISMIC_IMPACT, 'Blast', 'Fire', ID.RING_OF_FIRE],
+      [ID.ARCANE_WAVE, 'Blast', 'Water', ID.BUOYANT_DELUGE]
+    ]
+  );
+  assert.equal(water.at, impact.at);
+  assert.ok(combos[0].at < water.at);
+  assert.equal(combos[0].activationId, water.activationId);
+});
+
+test('Buoyant Deluge only supplies a field for blasts after the water ball lands', () => {
+  // The first Arcane Wave lands during flight. The second can use the field even after the command has ended.
+  const result = runElementalist(
+    [
+      { type: 'cast', skillId: ID.BUOYANT_DELUGE },
+      { type: 'cast', skillId: ID.ARCANE_WAVE },
+      { type: 'wait', durationMs: 2700 },
+      { type: 'cast', skillId: ID.ARCANE_WAVE },
+      { type: 'wait', durationMs: 2000 }
+    ],
+    {
+      specialization: 'Evoker',
+      evokerElement: 'Water',
+      initialEvokerEmpowered: 3,
+      selectedSkillIds: [ID.ARCANE_WAVE],
+      selectedTraitIds: []
+    }
+  );
+  assert.deepEqual(result.warnings, []);
+  const blasts = result.events.filter((event) => event.type === 'combo_finisher' && event.skillId === ID.ARCANE_WAVE);
+  const water = result.events.find((event) => event.type === 'combo_field' && event.skillId === ID.BUOYANT_DELUGE);
+  assert.deepEqual(
+    blasts.map((event) => event.fieldId),
+    [null, water.fieldId]
+  );
+});
+
 test('Evasive Arcana does not grant Evoker familiar charges', () => {
   const result = runNative({
     lines: [['Fire'], ['Arcane', '1-1-1'], ['Evoker']],

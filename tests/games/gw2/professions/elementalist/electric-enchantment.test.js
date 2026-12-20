@@ -189,7 +189,8 @@ test('Lightning Blitz grants its intrinsic and selected trait charges only after
       {
         catalog: (catalog) =>
           withSkill(catalog, ID.LIGHTNING_BLITZ, {
-            effects: [],
+            // A hit qualifies the intrinsic charge before the synthetic completion deadline.
+            effects: [{ type: 'strike', coefficient: 1, atMs: 0 }],
             sideEffects: catalog.skillsById
               .get(ID.LIGHTNING_BLITZ)
               .sideEffects.map((rule) =>
@@ -217,6 +218,37 @@ test('Lightning Blitz grants its intrinsic and selected trait charges only after
     assert.equal(grants[0].traitId, undefined);
 
     if (selected) assert.equal(grants[1].traitId, TRAIT.GALVANIC_ENCHANTMENT);
+  }
+});
+
+test('Lightning Blitz only arms the next strike if the hare hits, directly or through Procession', () => {
+  // Repeated hits on one foe earn a single charge. The hare cannot spend it during its own attack.
+  for (const skillId of [ID.LIGHTNING_BLITZ, ID.ELEMENTAL_PROCESSION]) {
+    for (const offTarget of [false, true]) {
+      const result = runElementalist(
+        [
+          { type: 'cast', skillId, ...(offTarget ? { offTarget } : { impactDelayMs: 1600 }) },
+          { type: 'wait', durationMs: 5600 },
+          { type: 'cast', skillId: ID.ARCANE_WAVE },
+          { type: 'wait', durationMs: 2000 }
+        ],
+        {
+          ...config,
+          evokerElement: 'Air',
+          initialEvokerEmpowered: 3,
+          selectedSkillIds: [ID.ELEMENTAL_PROCESSION, ID.ARCANE_WAVE]
+        }
+      );
+      assert.deepEqual(result.warnings, []);
+      const arcs = result.resolvedEvents.filter(
+        (event) => event.type === 'damage' && event.sourceId === 'elementalist.electric-enchantment'
+      );
+      assert.deepEqual(
+        arcs.map((event) => event.skillId),
+        offTarget ? [] : [ID.ARCANE_WAVE]
+      );
+      assert.deepEqual(evokerState.from(observedRuntime(result).profession).electricEnchantmentGrants, []);
+    }
   }
 });
 

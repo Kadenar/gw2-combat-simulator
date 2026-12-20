@@ -2,15 +2,14 @@
  * Own familiar admission, replacement, resources, and settlement so callers only install the lifecycle.
  * A basic familiar spends the full charge bar for one empowered stack; at maximum stacks, the flip spends them all.
  */
-import { ACTOR, RECIPIENT } from '#gw2/platform/constants.js';
+import { ACTOR, BOON, RECIPIENT } from '#gw2/platform/constants.js';
 import { requireSkillAction, type ActionContext, type SideEffectAction } from '#gw2/platform/effects/actions.js';
 import type { SkillEffect } from '#gw2/platform/effects/types.js';
 import { denyCast, retryCast, type AvailabilityResult } from '#gw2/platform/execution/availability.js';
 import type { RuntimeCast, SkillTaskData } from '#gw2/platform/execution/cast-contracts.js';
-import { castRelativeEffectTimingScale, GW2_QUICKNESS_ACTION_RATE } from '#gw2/platform/execution/cast-timing.js';
 import type { MechanicQueriesOf } from '#gw2/platform/profession-definition/mechanic-context.js';
 import type { RuntimeHooks } from '#gw2/platform/profession-definition/runtime-hooks.js';
-import { effectNumber, requireEffect, skillNumber } from '#gw2/platform/skills/balance-profiles.js';
+import { effectNumber, requireEffect, requireSkill, skillNumber } from '#gw2/platform/skills/balance-profiles.js';
 import type { Skill, SkillId } from '#gw2/platform/skills/types.js';
 import { elementalistBuffRequest } from '#gw2/professions/elementalist/core/events.js';
 import { ELEMENTALIST_SKILL_IDS as ID } from '#gw2/professions/elementalist/data/ids.js';
@@ -48,6 +47,7 @@ interface FamiliarChargeGain {
 }
 
 interface FamiliarExecution {
+  lightningBlitzHits: Set<string>;
   lastEmpoweredFamiliarByBasic: Record<string, { skillId: SkillId; activationId: string; start: number } | null>;
   cancelledFamiliarActivations: Record<string, boolean>;
   activeFamiliarCast: { reservationId: string; endsAt: number; resetsCharges: boolean } | null;
@@ -63,6 +63,7 @@ function familiarExecution(state: EvokerState): FamiliarExecution {
 
   if (!execution) {
     execution = {
+      lightningBlitzHits: new Set(),
       lastEmpoweredFamiliarByBasic: {},
       cancelledFamiliarActivations: {},
       activeFamiliarCast: null,
@@ -75,40 +76,49 @@ function familiarExecution(state: EvokerState): FamiliarExecution {
   return execution;
 }
 
-// Replay all four empowered familiar effects with their native F5 strength so balance patches propagate here.
+// A delayed attack moves the hare's charge with its strikes while the F5 command keeps its own trait timing.
+function scheduleBlitzEnchantment(
+  context: ElementalistRuntime,
+  cast: RuntimeCast<ElementalistSkill>,
+  at: number
+): void {
+  context.scheduleForCast(
+    'elementalist.evoker.blitz-enchantment',
+    at + (cast.command.impactDelayMs ?? 0) / 1000,
+    cast,
+    {},
+    undefined,
+    -101
+  );
+}
+
+// The meditation owns the activation. Each familiar supplies its effects at its own impact.
 function releaseElementalProcession(
   context: ElementalistRuntime,
   cast: RuntimeCast<ElementalistSkill>,
   sourceSkill: Skill
 ): void {
   for (const { familiar, effects } of elementalProcessionEffects(context.helpers.skillsById)) {
-    for (const effect of effects) {
-      // Procession preserves the familiar's unquickened timing and each surviving packet's representation.
-      const runtimeCastMs = Math.max(0, (familiar.castTimeMs || 0) * GW2_QUICKNESS_ACTION_RATE);
-      const scale = effect.timingScale === 'cast' ? castRelativeEffectTimingScale(familiar, runtimeCastMs) : 1;
-      context.effects.emit({
-        kind: 'profile',
-        profile: familiar,
-        effects: [effect],
-        at: 0,
-        fullEnd: 0,
-        cast: { activationId: cast.id, skillId: cast.skill.id, offTarget: cast.command.offTarget },
-        attribution: {
-          source: familiar.name,
-          sourceId: familiar.id,
-          actorType: ACTOR.PLAYER,
-          triggeredBy: sourceSkill.name,
-          skillId: familiar.id,
-          skillName: familiar.name
-        },
-        transform: (event) => ({
-          ...event,
-          at: cast.effectiveEnd + event.at * scale,
-          ...(event.type === 'damage' ? { skillWeapon: 'Profession mechanic' } : {})
-        })
-      });
-    }
+    context.effects.emit({
+      kind: 'profile',
+      profile: familiar,
+      effects,
+      at: cast.effectiveEnd + (cast.command.impactDelayMs ?? 0) / 1000,
+      skillWeaponFallback: 'Profession mechanic',
+      cast: { activationId: cast.id, skillId: cast.skill.id, offTarget: cast.command.offTarget },
+      attribution: {
+        source: familiar.name,
+        sourceId: familiar.id,
+        actorType: ACTOR.PLAYER,
+        triggeredBy: sourceSkill.name,
+        skillId: familiar.id,
+        skillName: familiar.name
+      }
+    });
   }
+
+  // The hare finishes one tick after its last Procession strike. Settle its charge before tied player hits.
+  scheduleBlitzEnchantment(context, cast, cast.effectiveEnd + 3.6);
 }
 
 /**
@@ -143,24 +153,8 @@ function scheduleEvokerSkillCommit(
 const evokerSkillCommitTasks: NonNullable<RuntimeHooks<ElementalistRuntimeState, ElementalistSkill>['tasks']> = {
   'elementalist.evoker.complete-familiar'(context, data) {
     const { cast } = data as SkillTaskData<ElementalistSkill>;
-    const skill = cast.skill;
-    // Each committed command retains its deferred grant; a later familiar command does not suppress it.
+    // Only F5 commands trigger familiar traits. Procession schedules the hare's intrinsic charge separately.
     context.fireTrigger(familiarAttackCompleted, { cast });
-
-    if (skill.id !== ID.LIGHTNING_BLITZ) return;
-
-    const at = context.time;
-    // The selected skill owns the grant; shared enchantment state still owns expiry and consumption.
-    const action = requireSkillAction(skill, 'electric-enchantment');
-    const enchantment = requireEffect(skill, 'buff', 'Lightning Blitz Enchantment', action);
-
-    if (enchantment)
-      grantElectricEnchantments(context, {
-        at,
-        stacks: effectNumber(skill, enchantment, 'stacks'),
-        duration: enchantment.duration,
-        skill
-      });
   },
   'elementalist.evoker.zap'(context, data) {
     const { cast } = data as SkillTaskData<ElementalistSkill>;
@@ -533,7 +527,17 @@ function modifyFamiliarEffects(
   cast: RuntimeCast<ElementalistSkill>,
   effects: readonly SkillEffect[]
 ): readonly SkillEffect[] {
-  return familiarExecution(evokerState.from(context.profession)).cancelledFamiliarActivations[cast.id] ? [] : effects;
+  if (familiarExecution(evokerState.from(context.profession)).cancelledFamiliarActivations[cast.id]) return [];
+
+  // The engine delays hostile effects. Move the otter's party pulses with its delayed field too.
+  if (cast.skill.id !== ID.BUOYANT_DELUGE || !cast.command.impactDelayMs) return effects;
+
+  const delay = cast.command.impactDelayMs;
+  return effects.map((effect) =>
+    effect.type === 'boon' && effect.boon === BOON.REGENERATION
+      ? { ...effect, atMs: (effect.atMs ?? 0) + delay }
+      : effect
+  );
 }
 
 /** Convert basic charges and gate the empowered flip using the selected patch's familiar delay. */
@@ -562,11 +566,19 @@ function settleBasicFamiliar(context: ElementalistRuntime, cast: RuntimeCast<Ele
 export const evokerFamiliarLifecycle = {
   resources: { familiarCharges: familiarChargePolicy, empoweredCharges: empoweredChargePolicy },
   availability,
+  reactions: {
+    // The simulator has one target. Any successful Blitz strike earns one grant for that activation.
+    'damage.resolved'(runtime, event) {
+      if (event.sourceId === ID.LIGHTNING_BLITZ && event.activationId)
+        familiarExecution(evokerState.from(runtime.profession)).lightningBlitzHits.add(event.activationId);
+    }
+  },
   // Familiar packets keep cancellable cast ownership without recursively resubmitting during preparation.
   effectOwner(runtime, event) {
     if (
       runtime.skillFor(event.skillId ?? event.sourceId)?.skillFamily === 'Familiar' &&
-      ['damage', 'condition', 'control'].includes(event.type)
+      (['damage', 'condition', 'control'].includes(event.type) ||
+        (event.skillId === ID.BUOYANT_DELUGE && event.kind === BOON.REGENERATION))
     )
       return { id: String(event.activationId), generation: 0 };
 
@@ -579,14 +591,10 @@ export const evokerFamiliarLifecycle = {
         throw new TypeError('Familiar completion requires a cast and its completion delay.');
 
       // Finish before tied impacts or replacement commands; player Quickness does not shorten the familiar action.
-      runtime.scheduleForCast(
-        action.type,
-        Math.max(runtime.time, context.cast.start + action.amount),
-        context.cast,
-        {},
-        undefined,
-        -101
-      );
+      const at = Math.max(runtime.time, context.cast.start + action.amount);
+      runtime.scheduleForCast(action.type, at, context.cast, {}, undefined, -101);
+
+      if (context.skill.id === ID.LIGHTNING_BLITZ) scheduleBlitzEnchantment(runtime, context.cast, at);
     },
     'elementalist.evoker.begin-familiar'(runtime, context) {
       if (context.kind !== 'cast') throw new TypeError('Familiar activation requires a cast trigger.');
@@ -625,6 +633,24 @@ export const evokerFamiliarLifecycle = {
   },
   tasks: {
     ...evokerSkillCommitTasks,
+    // Consume the hit record once, after all strikes, so the hare cannot spend its own reward.
+    'elementalist.evoker.blitz-enchantment'(context, data) {
+      const { cast } = data as SkillTaskData<ElementalistSkill>;
+
+      if (!familiarExecution(evokerState.from(context.profession)).lightningBlitzHits.delete(cast.id)) return;
+
+      const skill = requireSkill(context.helpers, ID.LIGHTNING_BLITZ);
+      const action = requireSkillAction(skill, 'electric-enchantment');
+      const enchantment = requireEffect(skill, 'buff', 'Lightning Blitz Enchantment', action);
+
+      if (enchantment)
+        grantElectricEnchantments(context, {
+          at: context.time,
+          stacks: effectNumber(skill, enchantment, 'stacks'),
+          duration: enchantment.duration,
+          skill
+        });
+    },
     'elementalist.evoker.finish-commit'(runtime, data) {
       const { cast } = data as SkillTaskData<ElementalistSkill>;
 

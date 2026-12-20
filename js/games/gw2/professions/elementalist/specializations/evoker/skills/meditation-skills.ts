@@ -174,7 +174,7 @@ export const EVOKER_MEDITATION_SKILL_MECHANICS: Readonly<Record<number, SkillDef
     // Custom: Applies Altruistic Aspect after the meditation effects; see `evoker/module.ts`.
 
     effects: [],
-    // Replay the four empowered familiars' offensive payloads without spending charges or granting enchantments.
+    // The familiars supply their attacks, Regeneration and Electric Enchantment without spending F5 charges.
     sideEffects: [{ on: 'castCommit', do: { type: 'elementalist.evoker.release-elemental-procession' } }]
   },
   [ID.REJUVENATE]: {

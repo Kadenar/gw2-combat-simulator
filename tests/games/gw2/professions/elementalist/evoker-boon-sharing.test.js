@@ -5,7 +5,10 @@ import { CONTROL } from '#gw2/platform/constants.js';
 import { buildBoonGeneration, projectedPartyEffects } from '#gw2/platform/results/boon-generation.js';
 import { effectStateAt } from '#gw2/platform/results/effect-report.js';
 import { requireEffect } from '#gw2/platform/skills/balance-profiles.js';
-import { ELEMENTALIST_TRAIT_IDS as TRAIT } from '#gw2/professions/elementalist/data/ids.js';
+import {
+  ELEMENTALIST_SKILL_IDS as ID,
+  ELEMENTALIST_TRAIT_IDS as TRAIT
+} from '#gw2/professions/elementalist/data/ids.js';
 import { elementalistCatalog } from '#gw2/professions/elementalist/profession.js';
 import { runElementalist } from '#tests/helpers/elementalist-simulation.js';
 
@@ -98,6 +101,41 @@ for (const [name, boon] of [
     assert.equal(after.ally.generatedStackSeconds - (before?.ally.generatedStackSeconds ?? 0), duration);
   });
 }
+
+test('Buoyant Deluge grants party Regeneration after landing even if the stun misses', () => {
+  // The otter supplies the boon in both casts without requiring a familiar trait or an enemy target.
+  for (const skillId of [ID.BUOYANT_DELUGE, ID.ELEMENTAL_PROCESSION]) {
+    const result = runElementalist(
+      [
+        {
+          type: 'cast',
+          skillId,
+          ...(skillId === ID.ELEMENTAL_PROCESSION ? { offTarget: true } : { impactDelayMs: 2000 })
+        },
+        { type: 'wait', durationMs: 8000 }
+      ],
+      {
+        specialization: 'Evoker',
+        evokerElement: 'Water',
+        initialEvokerEmpowered: 3,
+        selectedSkillIds: [ID.ELEMENTAL_PROCESSION],
+        selectedTraitIds: [],
+        allies: { count: 4 }
+      }
+    );
+    assert.deepEqual(result.warnings, []);
+    const field = result.events.find((event) => event.type === 'combo_field' && event.skillId === ID.BUOYANT_DELUGE);
+    const grants = result.resolvedEvents.filter((event) => event.type === 'buff' && event.kind === 'regeneration');
+    assert.ok(grants.length > 0);
+    for (const grant of grants) {
+      assert.equal(grant.skillId, ID.BUOYANT_DELUGE);
+      assert.equal(grant.activationId, field.activationId);
+      assert.ok(grant.at > field.at && grant.at <= field.expiresAt);
+      assert.equal(grant.resolvedAudience.includesSelf, true);
+      assert.equal(grant.resolvedAudience.alliedPlayerCount, 4);
+    }
+  }
+});
 
 // Protection belongs to Seismic Impact itself and reaches the party even without a target or boon-granting traits.
 test('Seismic Impact grants party Protection off target', () => {

@@ -512,31 +512,31 @@
         "build": "data/gw2/builds/elementalist/b-power-evoker-hare.json",
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/elementalist/power-evoker-scepter-dagger",
         "rotation": "data/gw2/rotations/elementalist/r-power-evoker-hare.json",
-        "benchmarkDps": 41575,
+        "benchmarkDps": 41541,
         "upToDate": true,
         "benchmarkApm": 146.6,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 45622, "phase": 45622 },
-          "80-60": { "cumulative": 39523, "phase": 34847 },
-          "60-40": { "cumulative": 40127, "phase": 41392 },
-          "40-20": { "cumulative": 40860, "phase": 43243 },
-          "20-0": { "cumulative": 41575, "phase": 44829 }
+          "100-80": { "cumulative": 45551, "phase": 45551 },
+          "80-60": { "cumulative": 39492, "phase": 34847 },
+          "60-40": { "cumulative": 39883, "phase": 40684 },
+          "40-20": { "cumulative": 40819, "phase": 43958 },
+          "20-0": { "cumulative": 41541, "phase": 44830 }
         }
       },
       {
         "label": "Power Quickness Hare (Scepter/Dagger)",
         "build": "data/gw2/builds/elementalist/b-power-quick-evoker-hare.json",
         "rotation": "data/gw2/rotations/elementalist/r-power-quick-evoker-hare.json",
-        "benchmarkDps": 32487,
+        "benchmarkDps": 32463,
         "upToDate": false,
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/elementalist/power-quickness-evoker-scepter-dagger",
         "benchmarkApm": 138.5,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 33474, "phase": 33474 },
-          "80-60": { "cumulative": 32065, "phase": 30780 },
-          "60-40": { "cumulative": 32380, "phase": 33030 },
-          "40-20": { "cumulative": 32196, "phase": 31645 },
-          "20-0": { "cumulative": 32487, "phase": 35668 }
+          "100-80": { "cumulative": 33163, "phase": 33163 },
+          "80-60": { "cumulative": 32042, "phase": 30997 },
+          "60-40": { "cumulative": 32343, "phase": 32961 },
+          "40-20": { "cumulative": 32169, "phase": 31650 },
+          "20-0": { "cumulative": 32463, "phase": 35668 }
         }
       },
       {
@@ -544,15 +544,15 @@
         "build": "data/gw2/builds/elementalist/b-power-alac-evoker-toad.json",
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/elementalist/power-alacrity-evoker-scepter-dagger",
         "rotation": "data/gw2/rotations/elementalist/r-power-alac-evoker-toad.json",
-        "benchmarkDps": 34564,
+        "benchmarkDps": 34742,
         "upToDate": true,
         "benchmarkApm": 124.3,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 38814, "phase": 38814 },
-          "80-60": { "cumulative": 34919, "phase": 31701 },
-          "60-40": { "cumulative": 34594, "phase": 33965 },
-          "40-20": { "cumulative": 34314, "phase": 33500 },
-          "20-0": { "cumulative": 34564, "phase": 35609 }
+          "100-80": { "cumulative": 39047, "phase": 39047 },
+          "80-60": { "cumulative": 35025, "phase": 31701 },
+          "60-40": { "cumulative": 34732, "phase": 34159 },
+          "40-20": { "cumulative": 34384, "phase": 33391 },
+          "20-0": { "cumulative": 34742, "phase": 36273 }
         }
       },
       {
