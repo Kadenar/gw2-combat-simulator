@@ -1,7 +1,7 @@
 /** Canonical Core ranger skill definitions grouped by their GW2 owner. */
 import { MODIFIER_TARGET } from '#gw2/platform/combat/modifiers.js';
 import { targetConditionCount } from '#gw2/platform/combat/query/runtime-query.js';
-import { BOON, CONDITION, CONTROL } from '#gw2/platform/constants.js';
+import { BOON, COMBO_FINISHER, CONDITION, CONTROL } from '#gw2/platform/constants.js';
 import { impactEffects } from '#gw2/platform/effects/authoring.js';
 import type { RuntimeCast } from '#gw2/platform/execution/cast-contracts.js';
 import type { RuntimeHooks } from '#gw2/platform/profession-definition/runtime-hooks.js';
@@ -231,7 +231,8 @@ export const RANGER_CORE_HAMMER_SKILL_MECHANICS: Readonly<Record<number, SkillDe
     castTimeMs: 960,
     interruptCommitMs: 800,
     effects: impactEffects({ atMs: 800, timingAnchor: 'castStart', timingScale: 'fixed' }, [
-      { type: 'strike', coefficient: 2.3 },
+      // Attach the blast to the strike so it resolves once at impact alongside both boons.
+      { type: 'strike', coefficient: 2.3, comboFinishers: [{ ownerId: 'ranger', finisherType: COMBO_FINISHER.BLAST }] },
       { type: 'boon', boon: BOON.MIGHT, duration: 6.5, stacks: 6 },
       { type: 'boon', boon: BOON.FURY, duration: 6.5, stacks: 1 }
     ])
