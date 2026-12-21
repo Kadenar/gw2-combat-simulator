@@ -41,7 +41,7 @@ export interface GearOptimizerSelections {
   minAlacrityOvercapPercent?: number;
 }
 
-// Overcap constrains generated supply to one hypothetical ally after combat has completed.
+// Overcap uses the rate one ally would receive if the observed casts kept repeating.
 export const OPTIMIZER_OVERCAP_REQUIREMENTS = {
   minQuicknessOvercapPercent: 'Minimum quickness overcap (%)',
   minAlacrityOvercapPercent: 'Minimum alacrity overcap (%)'
@@ -123,7 +123,7 @@ type OptimizerResultScore = Pick<
   | 'deathTime'
   | 'lastHitTime'
   | 'warnings'
-  | 'boonCoverage'
+  | 'sustainedAllyCoverage'
 >;
 
 export type OptimizerScore = OptimizerResultScore & { readonly rankingDps: number };
@@ -545,7 +545,7 @@ export function createOptimizerEvaluator(space: OptimizerSpace, adapter: Optimiz
       profession: adapter.profession,
       rotation: request.build.rotation,
       config: prepare(equipment),
-      collectBoonCoverage: true,
+      collectSustainedBoonCoverage: true,
       observationPolicy: { kind: 'rotation' }
     });
   const score = (equipment: OptimizerEquipment): OptimizerResultScore | null => {
@@ -557,8 +557,8 @@ export function createOptimizerEvaluator(space: OptimizerSpace, adapter: Optimiz
       profession: adapter.profession,
       rotation: request.build.rotation,
       config,
-      // Result rows always show generation; score mode retains only compact quickness/alacrity accounting.
-      collectBoonCoverage: true,
+      // Unconstrained results also show sustained coverage, without a chart for every candidate.
+      collectSustainedBoonCoverage: true,
       observationPolicy: { kind: 'rotation' },
       output: 'score'
     });
@@ -567,14 +567,15 @@ export function createOptimizerEvaluator(space: OptimizerSpace, adapter: Optimiz
   return { prepare, evaluate, score };
 }
 
-/** An unset minimum disables its check; zero still requires full generated coverage. */
+/** An explicit zero requires full sustained coverage. Missing or incomplete samples cannot qualify. */
 export function meetsOptimizerOvercapRequirements(
-  score: Pick<OptimizerScore, 'boonCoverage'>,
+  score: Pick<OptimizerScore, 'sustainedAllyCoverage'>,
   limits: GearOptimizerSelections
 ): boolean {
   return (['quickness', 'alacrity'] as const).every((kind) => {
     const minimum = kind === 'quickness' ? limits.minQuicknessOvercapPercent : limits.minAlacrityOvercapPercent;
-    return minimum === undefined || (score.boonCoverage?.[kind].allyPercent ?? -Infinity) >= 100 + minimum;
+    const coverage = score.sustainedAllyCoverage?.[kind];
+    return minimum === undefined || (coverage != null && coverage >= 100 + minimum);
   });
 }
 
@@ -596,7 +597,7 @@ export function optimizerScore(result: OptimizerResultScore): OptimizerScore {
     deathTime,
     lastHitTime,
     warnings,
-    boonCoverage
+    sustainedAllyCoverage
   } = result;
 
   if (
@@ -618,15 +619,13 @@ export function optimizerScore(result: OptimizerResultScore): OptimizerScore {
     throw new TypeError('Optimizer simulation produced a non-finite score.');
 
   if (
-    boonCoverage &&
-    Object.values(boonCoverage).some((coverage) =>
-      Object.values(coverage).some((value) => typeof value !== 'number' || !Number.isFinite(value) || value < 0)
-    )
+    sustainedAllyCoverage &&
+    Object.values(sustainedAllyCoverage).some((value) => value !== null && (!Number.isFinite(value) || value < 0))
   )
-    throw new TypeError('Optimizer simulation produced invalid boon coverage.');
+    throw new TypeError('Optimizer simulation produced invalid sustained boon coverage.');
 
   return {
-    ...(boonCoverage ? { boonCoverage: structuredClone(boonCoverage) } : {}),
+    ...(sustainedAllyCoverage ? { sustainedAllyCoverage: { ...sustainedAllyCoverage } } : {}),
     dps,
     totalDamage,
     effectiveDamage,

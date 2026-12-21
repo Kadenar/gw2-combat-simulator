@@ -38,45 +38,15 @@ export interface BoonCoverage {
   readonly alacrity: { readonly selfPercent: number; readonly allyPercent: number };
 }
 
-interface GenerationWindow {
-  readonly start: number | null;
-  readonly end: number;
-}
+/** A missing repeat rate is distinct from zero ally supply. */
+export type SustainedAllyCoverage = Readonly<Record<keyof BoonCoverage, number | null>>;
 
-/** Share audience and extension accounting while score collection keeps only two bounded duration pools. */
-export function createBoonGenerationCollector(retainHistory: boolean, window: () => GenerationWindow) {
-  const sustained = retainHistory ? createSustainedBoonCollector() : null;
+/** Replay accepted grants and extensions against one history per recipient. Only in-window supply earns credit. */
+function createBoonGenerationCollector(start: number, end: number) {
+  const sustained = createSustainedBoonCollector();
   const recipients = [new Map<string, Gw2TimedBuffApplication[]>(), new Map<string, Gw2TimedBuffApplication[]>()];
-  const totals = new Map<string, BoonGenerationByAudience>();
-  const pending = new Map<string, [number, number]>();
-  let pendingAt = -Infinity;
-  let knownStart: number | null = null;
-  const empty = (kind: string): BoonGenerationByAudience => ({
-    intensityStacking: kind === BOON.MIGHT || kind === BOON.STABILITY,
-    self: { generatedStackSeconds: 0 },
-    ally: { generatedStackSeconds: 0 }
-  });
-  // Delay credit until the timestamp settles so first damage and target death can establish either boundary.
-  function flush({ start, end }: GenerationWindow): void {
-    if (knownStart === null && start !== null) {
-      knownStart = start;
-
-      if (start > 0) for (const kind of totals.keys()) totals.set(kind, empty(kind));
-    }
-
-    if (pendingAt >= (start ?? 0) && pendingAt < end) {
-      for (const [kind, amounts] of pending) {
-        const previous = totals.get(kind) ?? empty(kind);
-        totals.set(kind, {
-          intensityStacking: previous.intensityStacking,
-          self: { generatedStackSeconds: previous.self.generatedStackSeconds + amounts[0] },
-          ally: { generatedStackSeconds: previous.ally.generatedStackSeconds + amounts[1] }
-        });
-      }
-    }
-
-    pending.clear();
-  }
+  // Self and ally stack-seconds per boon. A boon granted only before the window is still listed with zero credit.
+  const totals = new Map<string, [number, number]>();
 
   function record(input: SimulationEvent): void {
     if (
@@ -87,32 +57,27 @@ export function createBoonGenerationCollector(retainHistory: boolean, window: ()
       return;
 
     const event = normalizeBoonDuration(gw2Event(input));
-    const bounds = window();
 
-    if (event.at >= bounds.end) return;
+    if (event.at >= end) return;
 
-    sustained?.observe(event);
-
-    if (event.at !== pendingAt) {
-      flush(bounds);
-      pendingAt = event.at;
-    }
+    sustained.observe(event);
+    // Grants before combat entry still decide which boons a later extension can lengthen.
+    const credited = event.at >= start;
 
     for (const [index, boons] of recipients.entries()) {
       const credit = (kind: string, amount: number): void => {
-        sustained?.credit(event, kind, index, amount);
+        sustained.credit(event, kind, index, amount);
+        const values = totals.get(kind) ?? [0, 0];
 
-        if (!totals.has(kind)) totals.set(kind, empty(kind));
+        if (credited) values[index] += amount;
 
-        const values = pending.get(kind) ?? [0, 0];
-        values[index] += amount;
-        pending.set(kind, values);
+        totals.set(kind, values);
       };
 
       if (event.type === 'buff') {
         const kind = event.kind;
 
-        if (!isStandardBoon(kind) || (!retainHistory && kind !== 'quickness' && kind !== 'alacrity')) continue;
+        if (!isStandardBoon(kind)) continue;
 
         // Party grants contribute once even when live allies are absent or the native recipient cap is small.
         // Named grants count only for ally 1 so per-player procs cannot multiply the hypothetical ally's supply.
@@ -154,63 +119,68 @@ export function createBoonGenerationCollector(retainHistory: boolean, window: ()
 
         applyBoonExtension(boons, { ...event, extensionAudience: RECIPIENT.SELF });
       }
-
-      // Compact score state after each accepted event; old receipts cannot affect future extension eligibility.
-      if (!retainHistory)
-        for (const [kind, applications] of boons) {
-          const pool = durationStackState(applications, event.at, { maximum: durationStackingBoonCapSeconds(kind) });
-
-          // A zero-second pool can still receive a later extension at this same timestamp.
-          if (pool.active && pool.remaining === 0) continue;
-
-          const duration = pool.remaining;
-          boons.set(
-            kind,
-            duration > 0
-              ? [
-                  {
-                    at: event.at,
-                    expiresAt: gw2Time(event.at + duration),
-                    duration,
-                    stacks: 1,
-                    resolvedAudience: applications[0]!.resolvedAudience
-                  }
-                ]
-              : []
-          );
-        }
     }
   }
 
   return {
     record,
-    expect: (event: SimulationEvent, rejected: boolean) => sustained?.expect(event, rejected),
-    finish(start: number, end: number) {
-      flush({ start, end });
+    expect: (event: SimulationEvent, rejected: boolean) => sustained.expect(event, rejected),
+    finish() {
+      const boons = new Map<string, BoonGenerationByAudience>();
+      for (const [kind, [self, ally]] of totals)
+        boons.set(kind, {
+          intensityStacking: kind === BOON.MIGHT || kind === BOON.STABILITY,
+          self: { generatedStackSeconds: self },
+          ally: { generatedStackSeconds: ally }
+        });
       return {
-        boons: totals as ReadonlyMap<string, BoonGenerationByAudience>,
-        sustained: sustained?.finish(start, end) ?? {},
+        boons: boons as ReadonlyMap<string, BoonGenerationByAudience>,
+        sustained: sustained.finish(start, end),
         allyApplications: recipients[1]! as ReadonlyMap<string, readonly Gw2TimedBuffApplication[]>
       };
     }
   };
 }
 
-/** Track planned applications for detailed reports. Rejected ones complete their batch share with zero duration. */
-export function createBoonGenerationReport() {
+/** Score runs need only the grants and extensions that can affect the two support boons. */
+function affectsSupportBoons(event: SimulationEvent): boolean {
+  return event.type === 'buff'
+    ? event.kind === BOON.QUICKNESS || event.kind === BOON.ALACRITY
+    : boonExtensionAppliesTo(event, BOON.QUICKNESS) || boonExtensionAppliesTo(event, BOON.ALACRITY);
+}
+
+/** Reuse the resolved history for charts. Scores retain only the applications needed to estimate repeated supply. */
+export function createBoonGenerationReport(scope: 'all' | 'support' = 'all') {
   const rejectedByApplication = new Map<SimulationEvent, boolean>();
+  const applications: SimulationEvent[] | null = scope === 'support' ? [] : null;
   return {
+    // Charts replay the resolved history, so only support-scope scores keep their own copy.
+    record(event: SimulationEvent): void {
+      if (applications && affectsSupportBoons(event)) applications.push(event);
+    },
     plan(event: SimulationEvent, rejected: boolean): void {
-      if (event.boonGeneration && (event.type === 'buff' || event.type === 'boon_extension'))
-        rejectedByApplication.set(event, rejected);
+      if (!event.boonGeneration || (event.type !== 'buff' && event.type !== 'boon_extension')) return;
+
+      if (applications && !affectsSupportBoons(event)) return;
+
+      // Rejected applications complete their share of the planned batch with zero duration.
+      rejectedByApplication.set(event, rejected);
     },
     reject(event: SimulationEvent): void {
       if (rejectedByApplication.has(event)) rejectedByApplication.set(event, true);
     },
     project(events: readonly SimulationEvent[], start: number, end: number) {
-      return buildBoonGeneration(events, start, end, rejectedByApplication);
+      return buildBoonGeneration(applications ?? events, start, end, rejectedByApplication);
     }
   };
+}
+
+/** Preserve null for incomplete sources so an optimizer minimum cannot accept a partial estimate. */
+export function sustainedAllyCoverage(
+  sustained: ReturnType<typeof buildBoonGeneration>['sustained']
+): SustainedAllyCoverage {
+  const percent = (kind: string) => (sustained[kind] ? sustained[kind].ally.percent : 0);
+  return { quickness: percent('quickness'), alacrity: percent('alacrity') };
 }
 
 /** Register planned applications before replaying resolved grants and extensions in causal order. */
@@ -220,13 +190,13 @@ export function buildBoonGeneration(
   end: number,
   applications: Iterable<readonly [event: SimulationEvent, rejected: boolean]> = []
 ) {
-  const collector = createBoonGenerationCollector(true, () => ({ start, end }));
+  const collector = createBoonGenerationCollector(start, end);
   for (const [event, rejected] of applications) collector.expect(event, rejected);
   const ordered = [...events].sort(
     (left, right) => left.at - right.at || (eventCausalOrder(left) ?? 0) - (eventCausalOrder(right) ?? 0)
   );
   for (const event of ordered) collector.record(event);
-  return collector.finish(start, end);
+  return collector.finish();
 }
 
 /** Use the DPS window as denominator while combat entry controls which applications receive credit. */

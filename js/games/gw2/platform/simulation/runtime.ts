@@ -53,7 +53,7 @@ import type {
   Gw2ResolverReactionRegistry,
   Gw2ResolverStageDetails
 } from '#gw2/platform/resolver/types.js';
-import { createBoonGenerationCollector, createBoonGenerationReport } from '#gw2/platform/results/boon-generation.js';
+import { createBoonGenerationReport } from '#gw2/platform/results/boon-generation.js';
 import { createDamageReportRecorder } from '#gw2/platform/results/damage-report.js';
 import { EffectRecorder } from '#gw2/platform/results/effect-report.js';
 import { captureRuntimeEffects } from '#gw2/platform/results/observe-effects.js';
@@ -115,7 +115,7 @@ export function runRuntime<T extends object>(
     combatStartTime,
     output = 'detailed',
     collectChartData = true,
-    collectBoonCoverage = false,
+    collectSustainedBoonCoverage = false,
     damageDiagnostics = false,
     execution,
     onPhase
@@ -254,10 +254,14 @@ export function runRuntime<T extends object>(
   const expansionBudget = createEffectExpansionBudget();
   const conditions = createGw2ConditionResolution({ config, reactions, expansionBudget });
   const detailedCharts = output === 'detailed' && collectChartData;
-  const boonReport = detailedCharts ? createBoonGenerationReport() : null;
+  const boonReport = detailedCharts
+    ? createBoonGenerationReport()
+    : collectSustainedBoonCoverage
+      ? createBoonGenerationReport('support')
+      : null;
   // Emission owns transport; profession hooks select payloads and keep their gameplay rules.
   const effects = createEffectEmissionService({
-    // Sustained reports need lineage; ordinary score coverage uses only resolved boon durations.
+    // Both charts and sustained scores group grants by the activation that produced them.
     collectBoonLineage: boonReport !== null,
     dropUnobservedAnnouncements: output === 'score',
     // The retained action supplies one anchor for start, completion, and delayed cast grants.
@@ -288,12 +292,6 @@ export function runRuntime<T extends object>(
     ownsEffect,
     effectRecorder,
     boonReport,
-    boonGeneration: collectBoonCoverage
-      ? createBoonGenerationCollector(false, () => ({
-          start: runtime.engagement.explicit ? runtime.engagement.startTime : runtime.firstHitTime,
-          end: runtime.deathTime ?? runtime.horizon ?? Infinity
-        }))
-      : null,
     damageRecorder: damageReport?.observer ?? null,
     // Batch explanations retain proc observations without enabling damage breakdowns or chart histories.
     procRecorder: output === 'detailed' || output === 'observations' ? new ProcStepRecorder(effectRecorder) : null,
@@ -619,6 +617,7 @@ export function runRuntime<T extends object>(
   onPhase?.('execution', reportingStarted - started);
   const result = projectRuntimeResult(runtime, profession, execution, {
     output,
+    collectSustainedBoonCoverage,
     executed,
     projectDamageReport: damageReport?.project,
     damageCompletionTime

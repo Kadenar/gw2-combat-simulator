@@ -38,7 +38,7 @@ function handleBuff(
     // Retain actual applications, including trait-generated boons, for effects charts.
     ctx.resolvedPackets.record(event);
 
-    ctx.boonGeneration?.record(event);
+    ctx.boonReport?.record(event);
   });
 
   // Reactions see the committed application at its accepted timestamp.
@@ -80,7 +80,7 @@ export function createGw2ResolverEventHandlers({
       handleBuff(ctx, event, reactions, liveEffects);
     },
     boon_extension(ctx, event) {
-      ctx.boonGeneration?.record(event);
+      ctx.boonReport?.record(event);
       liveEffects.extend(event);
 
       ctx.resolvedPackets.record(event);

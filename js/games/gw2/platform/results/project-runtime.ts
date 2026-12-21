@@ -5,6 +5,7 @@ import { sharedBundleAvailability } from '#gw2/platform/equipment/rotation-grant
 import type { Gw2ResolverEvent } from '#gw2/platform/events/resolver-event.js';
 import type { RuntimeProfession } from '#gw2/platform/profession-definition/runtime-contract.js';
 import { projectBatchObservations } from '#gw2/platform/results/batch-observations.js';
+import { sustainedAllyCoverage } from '#gw2/platform/results/boon-generation.js';
 import { buildCombatResult, buildSimulationScore } from '#gw2/platform/results/combat-result.js';
 import type { DamageReportProjection } from '#gw2/platform/results/damage-report.js';
 import { locateDiagnostics } from '#gw2/platform/results/diagnostics.js';
@@ -29,11 +30,13 @@ export function projectRuntimeResult<T extends object>(
   execution: RuntimeExecution<T>,
   {
     output,
+    collectSustainedBoonCoverage,
     executed,
     damageCompletionTime,
     projectDamageReport
   }: {
     output: Gw2Runtime<T>['output'];
+    collectSustainedBoonCoverage: boolean;
     executed: Gw2ResolverEvent[];
     damageCompletionTime?: () => number;
     projectDamageReport?: (dpsWindow: number) => DamageReportProjection;
@@ -51,7 +54,17 @@ export function projectRuntimeResult<T extends object>(
     };
   }
 
-  const score = buildSimulationScore(runtime, runtime.rotationEndTime);
+  const base = buildSimulationScore(runtime, runtime.rotationEndTime);
+  // A detailed finalist and its chart share one projection over the same combat window.
+  const generation = runtime.boonReport?.project(
+    runtime.resolved,
+    base.combatStartTime ?? base.dpsStartTime,
+    base.combatEndTime
+  );
+  const score =
+    collectSustainedBoonCoverage && generation
+      ? { ...base, sustainedAllyCoverage: sustainedAllyCoverage(generation.sustained) }
+      : base;
 
   if (output === 'score') {
     return score;
@@ -112,7 +125,13 @@ export function projectRuntimeResult<T extends object>(
     runtime.engagement.startTime ?? 0,
     runtime.rotationEndTime
   );
-  const combat = buildCombatResult(runtime, score, executed, projectDamageReport(score.dpsWindow));
+  const combat = buildCombatResult(
+    runtime,
+    score,
+    executed,
+    projectDamageReport(score.dpsWindow),
+    runtime.effectRecorder ? generation : undefined
+  );
   const result = {
     ...combat,
     ...(runtime.encounter ? { encounter: runtime.encounter.result(score.combatEndTime) } : {}),

@@ -6,7 +6,6 @@ import { baseAttributeInputs } from '#gw2/platform/attributes/inputs.js';
 import { buffApplicationStacks, timedBuffApplicationsAt } from '#gw2/platform/combat/boons.js';
 import {
   buildBoonGeneration,
-  createBoonGenerationCollector,
   generatedBoonCoverage,
   projectedPartyEffects
 } from '#gw2/platform/results/boon-generation.js';
@@ -30,7 +29,7 @@ const extension = (at, duration, options = {}) => ({
   ...options
 });
 
-test('compact generation preserves capped extension eligibility, preparation, and causal order', () => {
+test('generation preserves capped extension eligibility, preparation, and causal order', () => {
   const events = [
     grant(0, 30),
     grant(1, 30),
@@ -44,46 +43,37 @@ test('compact generation preserves capped extension eligibility, preparation, an
     grant(37, 20, { kind: 'fury' }),
     grant(40, 100)
   ];
-  const compact = createBoonGenerationCollector(false, () => ({ start: 3, end: 40 }));
-  for (const event of events) compact.record(event);
-  const result = compact.finish(3, 40);
-  const detailed = buildBoonGeneration(events, 3, 40);
-  assert.deepEqual(result.boons.get('quickness'), detailed.boons.get('quickness'));
+  const result = buildBoonGeneration(events, 3, 40);
   assert.equal(result.boons.get('quickness').ally.generatedStackSeconds, 6);
-  assert.equal(result.boons.has('fury'), false);
-  assert.ok([...result.allyApplications.values()].every((history) => history.length <= 1));
   assert.deepEqual(generatedBoonCoverage(result.boons, 0).quickness, { selfPercent: 0, allyPercent: 0 });
 });
 
 const profession = defineTestProfession({ id: 'generation-window', name: 'Generation window' });
 
 // A deadline stays live through its timestamp, so even cleanup-time extensions there extend the same boon.
-test('extensions at the exact deadline receive credit in live state, replay, and compact accounting', () => {
+test('extensions at the exact deadline receive credit in live state and replay', () => {
   for (const kind of ['quickness', 'might']) {
     const config = {};
     const native = profession.runtimeFor(config);
     const packet = (event) => ({ source: 'Fixture', sourceId: 'fixture', actorType: 'player', ...event });
-    const run = (output) =>
-      observeGw2Runtime({
-        profession: {
-          ...native,
-          tasks: {
-            ...native.tasks,
-            'fixture.cleanup-extension'(runtime) {
-              runtime.effects.emit({ kind: 'packet', event: packet(extension(3, 2, { kind })) });
-            }
+    const detailed = observeGw2Runtime({
+      profession: {
+        ...native,
+        tasks: {
+          ...native.tasks,
+          'fixture.cleanup-extension'(runtime) {
+            runtime.effects.emit({ kind: 'packet', event: packet(extension(3, 2, { kind })) });
           }
-        },
-        config,
-        output,
-        rotation: ['__combat_start', { type: 'wait', durationMs: 4000 }],
-        engineInitialize(runtime) {
-          for (const event of [grant(0, 1, { kind }), grant(1, 1, { kind: 'alacrity' }), extension(1, 2, { kind })])
-            runtime.effects.emit({ kind: 'packet', event: packet(event) });
-          runtime.mechanics.scheduleExpiry('fixture.cleanup-extension', 3);
         }
-      });
-    const detailed = run('detailed');
+      },
+      config,
+      rotation: ['__combat_start', { type: 'wait', durationMs: 4000 }],
+      engineInitialize(runtime) {
+        for (const event of [grant(0, 1, { kind }), grant(1, 1, { kind: 'alacrity' }), extension(1, 2, { kind })])
+          runtime.effects.emit({ kind: 'packet', event: packet(event) });
+        runtime.mechanics.scheduleExpiry('fixture.cleanup-extension', 3);
+      }
+    });
     const replay = buildBoonGeneration(detailed.resolvedEvents, 0, 4);
     assert.equal(replay.boons.get(kind).self.generatedStackSeconds, 5);
     assert.equal(replay.boons.get(kind).ally.generatedStackSeconds, 5);
@@ -93,8 +83,6 @@ test('extensions at the exact deadline receive credit in live state, replay, and
       assert.equal(buffApplicationStacks(applications, kind, at, 25), 1);
       assert.equal(live.stacks(kind, at, 25), 1);
     }
-
-    if (kind === 'quickness') assert.deepEqual(run('score').boonCoverage, detailed.boonCoverage);
 
     assert.deepEqual(detailed.warnings, []);
   }
@@ -124,58 +112,45 @@ for (const audienceField of ['audience', 'resolvedAudience']) {
       namedGrant(2, 4, 10),
       extension(5, 2)
     ];
-    for (const retainHistory of [false, true]) {
-      const collector = createBoonGenerationCollector(retainHistory, () => ({ start: 0, end: 10 }));
-      for (const event of events) collector.record(event);
-      const result = collector.finish(0, 10);
-      assert.deepEqual(result.boons.get('quickness'), {
-        intensityStacking: false,
-        self: { generatedStackSeconds: 0 },
-        ally: { generatedStackSeconds: 3 }
-      });
-    }
+    assert.deepEqual(buildBoonGeneration(events, 0, 10).boons.get('quickness'), {
+      intensityStacking: false,
+      self: { generatedStackSeconds: 0 },
+      ally: { generatedStackSeconds: 3 }
+    });
   });
 }
 
 // Distinct combat, damage, and observation clocks expose accidental credit for preparation or the end boundary.
 for (const explicit of [false, true]) {
   for (const targetDeath of [false, true]) {
-    test(`output modes agree with ${explicit ? 'explicit' : 'implicit'} entry and ${targetDeath ? 'target death' : 'observation end'}`, () => {
-      const run = (output, collectBoonCoverage = true) =>
-        observeGw2Runtime({
-          profession: profession.runtimeFor({}),
-          output,
-          collectBoonCoverage,
-          config: {
-            attributeInputs: baseAttributeInputs({ concentration: 1500 }),
-            ...(targetDeath ? { target: { health: 1 } } : {})
-          },
-          rotation: [
-            { type: 'wait', durationMs: 2000 },
-            ...(explicit ? [{ type: 'combat-start' }] : []),
-            { type: 'wait', durationMs: 6000 }
-          ],
-          engineInitialize(runtime) {
-            for (const event of [
-              grant(0, 5),
-              extension(2, 2),
-              grant(3, 2),
-              grant(4, 3),
-              { type: 'damage', at: 4, coefficient: 1, weaponStrengthProfileId: 'weapon.axe' },
-              extension(6, 2),
-              grant(8, 100)
-            ])
-              runtime.effects.emit({
-                kind: 'packet',
-                event: { source: 'Fixture', sourceId: 'fixture', actorType: 'player', ...event }
-              });
-          }
-        });
-      const detailed = run('detailed');
-      const score = run('score');
-      // Batch consumers can request generated coverage without enabling chart or breakdown collectors.
-      const observations = run('observations');
-      const unconstrained = run('score', false);
+    test(`generation window follows ${explicit ? 'explicit' : 'implicit'} entry and ${targetDeath ? 'target death' : 'observation end'}`, () => {
+      const detailed = observeGw2Runtime({
+        profession: profession.runtimeFor({}),
+        config: {
+          attributeInputs: baseAttributeInputs({ concentration: 1500 }),
+          ...(targetDeath ? { target: { health: 1 } } : {})
+        },
+        rotation: [
+          { type: 'wait', durationMs: 2000 },
+          ...(explicit ? [{ type: 'combat-start' }] : []),
+          { type: 'wait', durationMs: 6000 }
+        ],
+        engineInitialize(runtime) {
+          for (const event of [
+            grant(0, 5),
+            extension(2, 2),
+            grant(3, 2),
+            grant(4, 3),
+            { type: 'damage', at: 4, coefficient: 1, weaponStrengthProfileId: 'weapon.axe' },
+            extension(6, 2),
+            grant(8, 100)
+          ])
+            runtime.effects.emit({
+              kind: 'packet',
+              event: { source: 'Fixture', sourceId: 'fixture', actorType: 'player', ...event }
+            });
+        }
+      });
       const start = detailed.combatStartTime ?? detailed.dpsStartTime;
       const replay = buildBoonGeneration(detailed.resolvedEvents, start, detailed.combatEndTime);
       assert.deepEqual(detailed.boonGeneration.boons, Object.fromEntries(replay.boons));
@@ -183,26 +158,15 @@ for (const explicit of [false, true]) {
         detailed.effectReport.tracks.filter((track) => track.origin === 'party-projection'),
         projectedPartyEffects(replay, detailed.combatEndTime).tracks
       );
-      assert.deepEqual(score.boonCoverage, generatedBoonCoverage(replay.boons, detailed.dpsWindow));
-      assert.deepEqual(score.boonCoverage, detailed.boonCoverage);
-      assert.deepEqual(observations.boonCoverage, detailed.boonCoverage);
-      assert.equal(observedRuntime(observations).effectRecorder, null);
-      assert.equal(score.dpsStartTime, 4);
-      assert.equal(score.combatStartTime, explicit ? 2 : 4);
-      assert.equal(score.combatEndTime, targetDeath ? 4 : 8);
+      assert.equal(detailed.dpsStartTime, 4);
+      assert.equal(detailed.combatStartTime, explicit ? 2 : 4);
+      assert.equal(detailed.combatEndTime, targetDeath ? 4 : 8);
 
-      if (!targetDeath) assert.equal(score.boonCoverage.quickness.allyPercent, explicit ? 350 : 200);
-
-      assert.equal(score.dps, unconstrained.dps);
-      assert.equal(unconstrained.boonCoverage, undefined);
-      assert.equal(observedRuntime(unconstrained).boonGeneration, null);
-      assert.deepEqual(observedRuntime(score).resolved, []);
+      if (!targetDeath)
+        assert.equal(
+          generatedBoonCoverage(replay.boons, detailed.dpsWindow).quickness.allyPercent,
+          explicit ? 350 : 200
+        );
     });
   }
 }
-
-test('damage-free runs use the reporting fallback window without losing earlier generation', () => {
-  const collector = createBoonGenerationCollector(false, () => ({ start: null, end: 10 }));
-  for (const event of [grant(0, 2), grant(3, 2), grant(9, 20)]) collector.record(event);
-  assert.equal(collector.finish(0, 10).boons.get('quickness').ally.generatedStackSeconds, 24);
-});

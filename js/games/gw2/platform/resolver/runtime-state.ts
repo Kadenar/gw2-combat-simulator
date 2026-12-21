@@ -19,10 +19,7 @@ import {
   type ResolvedPacketWriter
 } from '#gw2/platform/resolver/resolved-packet-history.js';
 import type { Gw2EventQueue, Gw2ResolverHelpers } from '#gw2/platform/resolver/types.js';
-import type {
-  createBoonGenerationCollector,
-  createBoonGenerationReport
-} from '#gw2/platform/results/boon-generation.js';
+import type { createBoonGenerationReport } from '#gw2/platform/results/boon-generation.js';
 import type { DamageReportObserver } from '#gw2/platform/results/damage-report.js';
 import type { Gw2SimulationDiagnostic } from '#gw2/platform/results/diagnostics.js';
 import type { EffectReportObserver } from '#gw2/platform/results/effect-report.js';
@@ -43,7 +40,6 @@ export function createGw2ResolverRuntimeState({
   output = 'detailed',
   ownsEffect,
   effectRecorder = null,
-  boonGeneration = null,
   boonReport = null,
   procRecorder = null,
   damageRecorder = null,
@@ -80,7 +76,6 @@ export function createGw2ResolverRuntimeState({
     output,
     // Damage previews retain resolved packets without constructing chart histories.
     effectRecorder,
-    boonGeneration,
     boonReport,
     // Timeline proc rows are an optional observer; resolution only announces executed procs.
     procRecorder,
@@ -150,7 +145,6 @@ export function createGw2ResolverRuntimeState({
 export interface Gw2ResolverRuntime {
   encounter?: import('#gw2/platform/combat/state/encounter.js').EncounterController;
   readonly combat: MechanicCombatServices;
-  readonly boonGeneration: ReturnType<typeof createBoonGenerationCollector> | null;
   readonly boonReport: ReturnType<typeof createBoonGenerationReport> | null;
   readonly effectRecorder: EffectReportObserver | null;
   readonly procRecorder: ProcStepObserver | null;
@@ -196,7 +190,6 @@ interface CreateGw2ResolverRuntimeStateOptions {
   readonly liveEffects: LiveEffects;
   readonly combo: Gw2ComboController;
   readonly engagement?: CombatEngagementQueries;
-  readonly boonGeneration?: ReturnType<typeof createBoonGenerationCollector> | null;
   readonly boonReport?: Gw2ResolverRuntime['boonReport'];
   readonly effectRecorder?: EffectReportObserver | null;
   readonly procRecorder?: ProcStepObserver | null;

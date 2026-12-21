@@ -2,7 +2,7 @@
 import { playerDamageTotal } from '#gw2/platform/combat/state/target-health.js';
 import type { Gw2ResolverEvent } from '#gw2/platform/events/resolver-event.js';
 import type { Gw2ResolverRuntime } from '#gw2/platform/resolver/runtime-state.js';
-import { generatedBoonCoverage, projectedPartyEffects } from '#gw2/platform/results/boon-generation.js';
+import { projectedPartyEffects, type buildBoonGeneration } from '#gw2/platform/results/boon-generation.js';
 import { projectCombatObservations } from '#gw2/platform/results/combat-observations.js';
 import type { DamageReportProjection } from '#gw2/platform/results/damage-report.js';
 import { uniqueDiagnostics } from '#gw2/platform/results/diagnostics.js';
@@ -54,18 +54,7 @@ export function buildSimulationScore(ctx: Gw2ResolverRuntime, rotationEndTime: n
     conditionDamage: ctx.totals.condition,
     environmentDamage: ctx.environmentDamage,
     environmentDps: environmentDamagePerSecond(ctx.environmentDamage),
-    warnings: uniqueDiagnostics(ctx.warnings),
-    ...(ctx.boonGeneration
-      ? {
-          boonCoverage: generatedBoonCoverage(
-            ctx.boonGeneration.finish(
-              hasExplicitCombatStart ? explicitCombatStart : (ctx.firstHitTime ?? dpsStart),
-              effectiveEnd
-            ).boons,
-            dpsWindow
-          )
-        }
-      : {})
+    warnings: uniqueDiagnostics(ctx.warnings)
   };
   return score;
 }
@@ -75,13 +64,13 @@ export function buildCombatResult(
   ctx: Gw2ResolverRuntime,
   score: Gw2SimulationScore,
   events: readonly Gw2ResolverEvent[],
-  damageReport: DamageReportProjection
+  damageReport: DamageReportProjection,
+  generation?: ReturnType<typeof buildBoonGeneration>
 ): Gw2ResolverResult {
   const effectiveEnd = score.combatEndTime;
   const { output, ...numeric } = score;
   const effectiveEvents = events.filter((event) => event.at <= effectiveEnd);
   // Editor-only runs retain combat facts but skip both live histories and expensive hypothetical party projection.
-  const generation = ctx.boonReport?.project(ctx.resolved, score.combatStartTime ?? score.dpsStartTime, effectiveEnd);
   const effectReport = ctx.effectRecorder?.finish(effectiveEnd);
   const partyReport = generation ? projectedPartyEffects(generation, effectiveEnd) : null;
   // Recorder reports already own detached snapshots; copy only fields still owned by the live resolver.

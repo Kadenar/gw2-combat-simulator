@@ -52,8 +52,7 @@ export interface RuntimeOptions<T extends object> {
   readonly combatStartTime?: number;
   readonly output?: 'detailed' | 'score' | 'observations';
   readonly collectChartData?: boolean;
-  /** Collect quickness and alacrity supply for optional optimizer constraints. */
-  readonly collectBoonCoverage?: boolean;
+  readonly collectSustainedBoonCoverage?: boolean;
   readonly damageDiagnostics?: boolean;
   readonly onPhase?: Gw2SimulationOptions['onPhase'];
 }

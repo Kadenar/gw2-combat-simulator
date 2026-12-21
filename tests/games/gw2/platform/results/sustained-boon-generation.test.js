@@ -236,8 +236,8 @@ test('cap waste and the final activation remain in generation, timeline, and upt
 
 const profession = defineTestProfession({ id: 'sustained-fixture', name: 'Sustained fixture' });
 
-// Reporting policy must not change combat or optimizer coverage, even when transforms copy old lineage.
-test('only detailed chart runs retain boon lineage while score coverage remains available', () => {
+// Reporting policy must not change combat, even when transforms copy old lineage.
+test('only detailed chart runs retain boon lineage unless sustained coverage is requested', () => {
   const runs = [
     {},
     { output: 'detailed', collectChartData: false },
@@ -248,7 +248,6 @@ test('only detailed chart runs retain boon lineage while score coverage remains 
     const result = observeGw2Runtime({
       profession: profession.runtimeFor({}),
       config: {},
-      collectBoonCoverage: true,
       ...options,
       rotation: [{ type: 'combat-start' }, { type: 'wait', durationMs: 30000 }],
       engineInitialize(runtime) {
@@ -275,10 +274,50 @@ test('only detailed chart runs retain boon lineage while score coverage remains 
     return result;
   });
   for (const result of runs.slice(1)) assert.equal(result.dps, runs[0].dps);
-  for (const result of runs.slice(1, 3)) assert.deepEqual(result.boonCoverage, runs[0].boonCoverage);
   assert.equal(runs[0].boonGeneration.sustained.quickness.ally.percent, 25);
-  assert.equal(runs[0].boonCoverage.quickness.allyPercent, (10 / 30) * 100);
   assert.equal(runs[1].boonGeneration, null);
+  for (const result of runs) assert.equal(result.sustainedAllyCoverage, undefined);
+});
+
+// An extension contributes to the ally rate. A separate one-off source leaves Quickness incomplete.
+test('sustained scores match chart estimates for extensions and incomplete sources without chart histories', () => {
+  const run = (options) =>
+    observeGw2Runtime({
+      profession: profession.runtimeFor({}),
+      config: {},
+      collectSustainedBoonCoverage: true,
+      ...options,
+      rotation: [{ type: 'combat-start' }, { type: 'wait', durationMs: 15000 }],
+      engineInitialize(runtime) {
+        const emit = (at, id, effects) =>
+          runtime.effects.emit({
+            kind: 'profile',
+            at,
+            profile: { id, name: id },
+            attribution: { source: id, sourceId: id, actorType: 'player' },
+            effects
+          });
+        const grant = (boon) => ({ type: 'boon', boon, duration: 5, audience: { recipients: 'party' } });
+        for (const at of [0, 10]) {
+          emit(at, 'repeated', [grant('alacrity'), grant('quickness'), grant('fury')]);
+          emit(at + 1, 'extension', [
+            { type: 'custom', eventType: 'boon_extension', event: { duration: 2, extensionAudience: 'all' } }
+          ]);
+        }
+
+        emit(2, 'opener', [grant('quickness')]);
+      }
+    });
+  const detailed = run({});
+  const { alacrity, quickness } = detailed.boonGeneration.sustained;
+  assert.equal(alacrity.ally.percent, 70);
+  assert.equal(quickness.ally.status, 'incomplete');
+  assert.deepEqual(detailed.sustainedAllyCoverage, { quickness: null, alacrity: alacrity.ally.percent });
+  for (const options of [{ output: 'score' }, { output: 'observations' }, { collectChartData: false }]) {
+    const result = run(options);
+    assert.deepEqual(result.sustainedAllyCoverage, detailed.sustainedAllyCoverage);
+    assert.ok(!result.boonGeneration && !result.effectReport);
+  }
 });
 
 // Classify transformed packets while preserving the full planned yield for either submission order.
@@ -337,7 +376,6 @@ test('cast lineage combines sibling effects and excludes an unfinished final pul
   const result = observeGw2Runtime({
     profession: family.runtimeFor({}),
     config: {},
-    collectBoonCoverage: true,
     rotation: [
       { type: 'combat-start' },
       ...[20000, 20000, 5000].flatMap((durationMs) => [
@@ -350,7 +388,6 @@ test('cast lineage combines sibling effects and excludes an unfinished final pul
   assert.equal(result.boonGeneration.sustained.alacrity.ally.intervals, 2);
   assert.equal(result.boonGeneration.sustained.alacrity.ally.sources.length, 1);
   assert.equal(result.boonGeneration.boons.alacrity.ally.generatedStackSeconds, 13);
-  assert.equal(result.boonCoverage.alacrity.allyPercent, (13 / 45) * 100);
 });
 
 test('cast-start, completion, and delayed grants share the accepted activation anchor', () => {
@@ -602,7 +639,7 @@ test('runtime profiles retain actual modified yields and independent recurring t
     observeGw2Runtime({
       profession: profession.runtimeFor({}),
       collectChartData,
-      collectBoonCoverage: true,
+      collectSustainedBoonCoverage: true,
       config: { attributeInputs: baseAttributeInputs({ concentration: 1500 }) },
       rotation: [{ type: 'combat-start' }, { type: 'wait', durationMs: 45000 }],
       engineInitialize(runtime) {
@@ -632,7 +669,7 @@ test('runtime profiles retain actual modified yields and independent recurring t
     });
   const result = run(true);
   const plain = run(false);
-  assert.deepEqual(result.boonCoverage, plain.boonCoverage);
+  assert.deepEqual(plain.sustainedAllyCoverage, result.sustainedAllyCoverage);
   assert.equal(result.dps, plain.dps);
   assert.equal(result.boonGeneration.sustained.quickness.ally.percent, 40);
   assert.equal(result.boonGeneration.sustained.quickness.ally.intervals, 2);

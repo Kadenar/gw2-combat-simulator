@@ -37,6 +37,7 @@ import {
 import { RUNE_DATA, RUNE_NAMES } from '#gw2/platform/equipment/gear/runes.js';
 import { SIGIL_NAMES } from '#gw2/platform/equipment/sigils/catalog.js';
 import { normalizeTransitionDelays } from '#gw2/platform/execution/transition-lockouts.js';
+import { GUARDIAN_SKILL_IDS } from '#gw2/professions/guardian/data/ids.js';
 import { NECROMANCER_SKILL_IDS } from '#gw2/professions/necromancer/data/ids.js';
 import { runOrdinaryOptimizer } from '#tests/helpers/gear-optimizer.js';
 import { withTestPreviewAdapter } from '#tests/helpers/patch-preview.js';
@@ -1009,14 +1010,15 @@ test('optimizer requirements validate numeric bounds and reject inverted toughne
 });
 
 // Supply constraints run after combat; blank and zero have deliberately different meanings.
-test('overcap requirements use inclusive ally coverage without limiting overcap to 100 percent', () => {
+test('overcap requirements use inclusive sustained ally coverage and require a complete estimate', () => {
   for (const key of ['minQuicknessOvercapPercent', 'minAlacrityOvercapPercent'])
     assert.doesNotThrow(() => request({ [key]: 250 }));
-  const score = {
-    boonCoverage: { quickness: { selfPercent: 900, allyPercent: 120 }, alacrity: { selfPercent: 0, allyPercent: 100 } }
-  };
+  const score = { sustainedAllyCoverage: { quickness: 120, alacrity: 100 } };
   assert.equal(meetsOptimizerOvercapRequirements({}, {}), true);
   assert.equal(meetsOptimizerOvercapRequirements({}, { minQuicknessOvercapPercent: 0 }), false);
+  const incomplete = { sustainedAllyCoverage: { quickness: null, alacrity: 100 } };
+  assert.equal(meetsOptimizerOvercapRequirements(incomplete, { minQuicknessOvercapPercent: 0 }), false);
+  assert.equal(meetsOptimizerOvercapRequirements(incomplete, { minAlacrityOvercapPercent: 0 }), true);
   assert.equal(
     meetsOptimizerOvercapRequirements(score, { minQuicknessOvercapPercent: 20, minAlacrityOvercapPercent: 0 }),
     true
@@ -1027,9 +1029,9 @@ test('overcap requirements use inclusive ally coverage without limiting overcap 
     () =>
       verifyOptimizerScore(score, {
         ...score,
-        boonCoverage: { ...score.boonCoverage, quickness: { selfPercent: 900, allyPercent: 119 } }
+        sustainedAllyCoverage: { ...score.sustainedAllyCoverage, quickness: 119 }
       }),
-    /boonCoverage/
+    /sustainedAllyCoverage/
   );
 });
 
@@ -1037,32 +1039,50 @@ test('overcap requirements use inclusive ally coverage without limiting overcap 
 test('overcap filters before winner cutoffs and detailed finalist verification', async () => {
   const guardian = await loadProfessionAppAdapter('guardian');
   const defaults = guardian.profession.createBuildDefaults();
+  // Strength adds Power to a strike rotation. Firebrand trades that Power for Quickness Duration.
   const build = guardian.toApplicationBuild({
     ...defaults,
     weapons: ['Greatsword', ''],
-    rune: 'Fireworks',
-    selectedSkillIds: { ...defaults.selectedSkillIds, Elite: 29965 },
-    rotation: [{ type: 'combat-start' }, '"Feel My Wrath!"', 'Strike', { type: 'wait', durationMs: 1500 }]
+    rune: 'Strength',
+    specializations: [
+      { name: 'Zeal', traits: '1-1-1' },
+      { name: 'Radiance', traits: '1-1-1' },
+      { name: 'Firebrand', traits: '1-1-1' }
+    ],
+    selectedSkillIds: { ...defaults.selectedSkillIds, Utility1: GUARDIAN_SKILL_IDS.MANTRA_OF_POTENCE },
+    // Two casts complete one repeat interval, so both runes produce a sustained estimate.
+    rotation: [{ type: 'combat-start' }, 'Potent Haste', 'Potent Haste', 'Strike', { type: 'wait', durationMs: 500 }]
   });
-  const captured = captureGearOptimizerRequest(
-    {
-      build,
-      adapter: guardian,
-      contentId: guardian.id,
-      analysis: { state: { buildRevision: 0 } },
-      patch: guardian.profession.resolvePatch({ id: 'current' })
-    },
-    { rune: ['Firebrand', 'Fireworks'], minQuicknessOvercapPercent: 160 }
+  const app = {
+    build,
+    adapter: guardian,
+    contentId: guardian.id,
+    analysis: { state: { buildRevision: 0 } },
+    patch: guardian.profession.resolvePatch({ id: 'current' })
+  };
+  const rune = ['Firebrand', 'Strength'];
+  const probe = createOptimizerEvaluator(
+    createOptimizerSpace(captureGearOptimizerRequest(app, { rune }), guardian),
+    guardian
   );
+  const [support, baseline] = rune.map((name) =>
+    optimizerScore(probe.evaluate({ ...optimizerEquipment(build), rune: name }))
+  );
+  const rate = (score) => score.sustainedAllyCoverage.quickness;
+  assert.ok(baseline.dps > support.dps);
+  assert.ok(rate(support) > rate(baseline));
+  // A minimum between the measured rates keeps the test independent of skill and rune tuning.
+  const captured = captureGearOptimizerRequest(app, {
+    rune,
+    minQuicknessOvercapPercent: (rate(support) + rate(baseline)) / 2 - 100
+  });
+  assert.equal(meetsOptimizerOvercapRequirements(baseline, captured.selections), false);
   for (const create of [createGroupedOptimizer, createFastOptimizer]) {
     const job = create({ ...captured, limit: 1 }, guardian);
-    const baseline = job.evaluator.evaluate(build);
-    assert.equal(meetsOptimizerOvercapRequirements(baseline, captured.selections), false);
     const result = job.evaluateRange(0n, job.space.count);
     assert.equal(result.winners.length, 1);
     const winner = result.winners[0];
     assert.equal(winner.equipment.rune, 'Firebrand');
-    assert.ok(baseline.dps > winner.score.dps);
     assert.ok(
       Object.values(result.groups)
         .flat()

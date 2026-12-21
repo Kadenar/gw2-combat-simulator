@@ -61,10 +61,11 @@ test('boon previews use the selected equipment and captured rotation without app
   assert.ok(chart.series.alliedEffects.quickness.some((point) => point.v > 0));
   assert.ok(chart.series.alliedEffects.alacrity.every((point) => point.v === 0));
 
-  // Unconstrained searches supply row percentages without collecting a detailed timeline for each candidate.
+  // One cast generates duration but cannot establish how frequently the source repeats.
   const evaluator = createOptimizerEvaluator(createOptimizerSpace(request, adapter), adapter);
   const score = evaluator.score(equipment);
-  assert.deepEqual(score.boonCoverage, chart.coverage);
+  assert.equal(score.sustainedAllyCoverage.quickness, null);
+  assert.equal(score.sustainedAllyCoverage.alacrity, 0);
   assert.equal(score.effectReport, undefined);
 
   // Mutating the live build must not alter a historical result's preview.
@@ -78,6 +79,28 @@ test('boon previews use the selected equipment and captured rotation without app
   assert.deepEqual(request, original);
   assert.deepEqual(build, live);
   assert.deepEqual(equipment, optimizerEquipment(request.build));
+});
+
+test('optimizer scores match the ally sustained estimate in the chart even without an overcap minimum', () => {
+  const { request } = fixture();
+  const rotation = [
+    ...request.build.rotation,
+    { type: 'wait', durationMs: 30000 },
+    { type: 'cast', skillId: GUARDIAN_SKILL_IDS.FEEL_MY_WRATH },
+    { type: 'wait', durationMs: 1000 }
+  ];
+  const repeated = { ...request, build: { ...request.build, rotation } };
+  const equipment = optimizerEquipment(repeated.build);
+  const chart = calculateOptimizerBoonChart(repeated, equipment, adapter);
+  const evaluator = createOptimizerEvaluator(createOptimizerSpace(repeated, adapter), adapter);
+  const score = evaluator.score(equipment);
+  const estimate = chart.series.sustainedBoonGeneration.quickness;
+  assert.ok(estimate.ally.percent > 0);
+  assert.notEqual(estimate.ally.percent, estimate.self.percent);
+  assert.notEqual(estimate.ally.percent, chart.coverage.quickness.allyPercent);
+  assert.equal(score.sustainedAllyCoverage.quickness, estimate.ally.percent);
+  assert.deepEqual(score.sustainedAllyCoverage, evaluator.evaluate(equipment).sustainedAllyCoverage);
+  assert.equal(score.boonGeneration, undefined);
 });
 
 test('ally chart mounting omits unrelated panels and exposes disposal for overlay cleanup', () => {

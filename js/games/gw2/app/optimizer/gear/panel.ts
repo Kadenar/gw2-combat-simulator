@@ -304,15 +304,20 @@ function renderResultsTable(
         )
       )
     ].join('');
-    // Generated boons share one compact line, with each percentage opening the optional chart.
+    // Keep the chart accessible when the rotation grants a boon but lacks a complete repeat interval.
     const coverage = (['quickness', 'alacrity'] as const)
       .flatMap((kind) => {
-        const measured = candidate.score.boonCoverage?.[kind].allyPercent;
+        const measured = candidate.score.sustainedAllyCoverage?.[kind];
 
-        if (measured === undefined || measured <= 0) return [];
+        if (measured === undefined || measured === 0) return [];
 
+        const value = measured === null ? 'Unavailable' : `${measured.toFixed(2)}%`;
+        const title =
+          measured === null
+            ? 'Each source needs a complete interval between uses. View the ally boon chart.'
+            : 'Projected ally coverage if these casts keep repeating. View the boon chart.';
         return [
-          `<button type="button" class="optimizer-boon-link" data-boon-preview aria-haspopup="dialog" title="View boon duration generated for allies as a percentage of benchmark duration">${kind === 'quickness' ? 'Quickness' : 'Alacrity'} ${measured.toFixed(2)}%</button>`
+          `<button type="button" class="optimizer-boon-link" data-boon-preview aria-haspopup="dialog" title="${title}">Sustained ${kind === 'quickness' ? 'Quickness' : 'Alacrity'} ${value}</button>`
         ];
       })
       .join('');
@@ -648,7 +653,7 @@ export function renderGearOptimizer(app: ProfessionAppState): void {
       )}
       <details class="optimizer-constraints"><summary><span>Constraints</span><span class="optimizer-constraint-list" data-role="optimizer-constraints"></span></summary>
         <div class="optimizer-constraint-body">
-          <fieldset><legend>Requirements</legend><div class="optimizer-requirements"><div class="optimizer-requirement-grid">${requirementFields(false)}</div><div class="optimizer-requirement-grid optimizer-overcap-requirements">${requirementFields(true)}</div><p class="optimizer-overcap-help">generated seconds / benchmark seconds &gt;= 1 + minimum overcap / 100</p></div></fieldset>
+          <fieldset><legend>Requirements</legend><div class="optimizer-requirements"><div class="optimizer-requirement-grid">${requirementFields(false)}</div><div class="optimizer-requirement-grid optimizer-overcap-requirements">${requirementFields(true)}</div><p class="optimizer-overcap-help">Sustained ally coverage must reach 100% plus the minimum overcap.</p></div></fieldset>
           <fieldset><legend>Forced slots</legend><div class="optimizer-field-grid">${forcedFields}</div><button type="button" data-clear-forced-slots>Clear forced slots</button></fieldset>
         </div>
       </details></div>`;

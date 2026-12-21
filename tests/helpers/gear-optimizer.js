@@ -24,7 +24,7 @@ export function runOrdinaryOptimizer(request, adapter) {
         profession: adapter.profession,
         rotation: request.build.rotation,
         config,
-        collectBoonCoverage: true,
+        collectSustainedBoonCoverage: true,
         observationPolicy: { kind: 'rotation' }
       })
     );

@@ -1,4 +1,4 @@
-/** Completed simulations retain progress and warnings even when generated coverage rejects their gear. */
+/** Count completed simulations and their warnings even when sustained coverage falls below the minimum. */
 import {
   createOptimizerResultGroups,
   optimizerEquipmentIdentity,
