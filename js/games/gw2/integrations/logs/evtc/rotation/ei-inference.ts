@@ -75,6 +75,16 @@ export function eiInstantActions(context: EvtcProfessionReconstructionContext): 
           (rule.kind !== 'effect-dst' || ![60, 79].includes(e.event.stateChange)) &&
           (rule.relatedHit == null || hasRelatedHit(rule.relatedHit, e.event.time)) &&
           (rule.absentRelatedHits ?? []).every((skillId) => !hasRelatedHit(skillId, e.event.time)) &&
+          // EI IntersectsActualCastWindow: inclusive bounds widened by the 10 ms server delay, using the actual end.
+          (rule.absentAnimatedCast == null ||
+            !context.evidence
+              .animationsFor(caster(e.event))
+              .some(
+                (cast) =>
+                  cast.rawSkillId === rule.absentAnimatedCast &&
+                  e.event.time >= cast.start - 10 &&
+                  cast.end + 10 >= e.event.time
+              )) &&
           // EI FindRelatedEvents(GetBuffRemoveAllData(...)) checks a strict 10 ms window across all actors.
           (rule.relatedBuffRemoval == null ||
             (eventsBySkill.get(rule.relatedBuffRemoval) ?? []).some(

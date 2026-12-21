@@ -56,6 +56,11 @@ export interface EiInstantRule {
   readonly relatedBuffRemoval?: number;
   /** Buff-give checkers may distinguish self trait grants by duration while accepting grants to other agents. */
   readonly selfAppliedDuration?: number;
+  /**
+   * Effect rules: EI's `CombatData.IsCasting` rejects a visual inside the caster's own animation of this skill, so the
+   * decoded animation remains the only input for an ordinary cast.
+   */
+  readonly absentAnimatedCast?: number;
 }
 
 export const EI_INSTANT_RULES: readonly EiInstantRule[] = [
@@ -3063,6 +3068,48 @@ export const EI_INSTANT_RULES: readonly EiInstantRule[] = [
     signal: 'B63D192DED78B1489DDB6E742D603CE5',
     kind: 'effect',
     rule: 'RenegadeHelper.EffectCastFinder(OrdersFromAbove)'
+  },
+  // Band Together casts have no animation. The summon visual identifies them unless the base skill's own animation,
+  // which emits the same visual, is in progress.
+  {
+    profession: 'revenant',
+    specialization: 'renegade',
+    skillId: 72389,
+    signal: '72FC15613B4B2C44A1906617998859F9',
+    kind: 'effect',
+    rule: 'RenegadeHelper.BandTogetherCastFinder(BreakrazorsBastionSkillEnhanced)',
+    name: "Breakrazor's Bastion",
+    absentAnimatedCast: 45686
+  },
+  {
+    profession: 'revenant',
+    specialization: 'renegade',
+    skillId: 72363,
+    signal: '71B04F91F9B3DF4A8954059FCFAD630E',
+    kind: 'effect',
+    rule: 'RenegadeHelper.BandTogetherCastFinder(RazorclawsRageSkillEnhanced)',
+    name: "Razorclaw's Rage",
+    absentAnimatedCast: 42949
+  },
+  {
+    profession: 'revenant',
+    specialization: 'renegade',
+    skillId: 72366,
+    signal: 'C8FDB04E59C1034CABEFBECE470AA1BC',
+    kind: 'effect',
+    rule: 'RenegadeHelper.BandTogetherCastFinder(DarkrazorsDaringSkillEnhanced)',
+    name: "Darkrazor's Daring",
+    absentAnimatedCast: 41220
+  },
+  {
+    profession: 'revenant',
+    specialization: 'renegade',
+    skillId: 72359,
+    signal: 'E725FC2FD486A84EBEAC403DB4DA30DE',
+    kind: 'effect',
+    rule: 'RenegadeHelper.BandTogetherCastFinder(IcerazorsIreSkillEnhanced)',
+    name: "Icerazor's Ire",
+    absentAnimatedCast: 40485
   },
   {
     profession: 'revenant',
