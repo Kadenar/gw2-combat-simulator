@@ -36,9 +36,9 @@ import type { MesmerSkill } from '#gw2/professions/mesmer/data/types.js';
 import { createMesmerIllusionRewards, mesmerActivePrimaryWeapon } from '#gw2/professions/mesmer/family-resources.js';
 import {
   mesmerSelectedAmbush,
-  queueCloneProjectileAmbush,
-  startCloneProjectileAmbush,
-  type CloneProjectileAmbushRelease
+  queueCloneAmbush,
+  startCloneAmbush,
+  type CloneAmbushRelease
 } from '#gw2/professions/mesmer/specializations/mirage/mechanics/ambush.js';
 import { mirageCloneBoonRequest } from '#gw2/professions/mesmer/specializations/mirage/mechanics/boons.js';
 import {
@@ -254,43 +254,22 @@ export const mirageEndurance: EndurancePolicy<MesmerRuntime> = {
   regenerationRate: (_context, vigor) => enduranceRegenerationRate(vigor)
 };
 
-/** Materialize admitted clone ambushes under their captured weapon and clone ownership. */
-export function executeMirageCloneAmbushPackets(
+/** Command each admitted clone to ambush with the weapon it copied. */
+export function commandMirageCloneAmbushes(
   state: MesmerRuntime,
-  { at, clones, weapon: activeWeapon, delivery }: TriggerPointInput<typeof mirageCloneAmbushRequested>
+  { at, clones, delivery }: Omit<TriggerPointInput<typeof mirageCloneAmbushRequested>, 'weapon'>
 ): void {
-  // Clones with the same weapon share a selected profile for this attack group. Each keeps its own packet owner.
-  const ambushes = new Map<string, MesmerAmbushAttack>();
-  for (const clone of clones) {
-    if (clone.actions) {
-      queueCloneProjectileAmbush(state, clone, at, delivery);
-      continue;
-    }
-
-    const weapon = clone.weapon || activeWeapon;
-    let ambush = ambushes.get(weapon);
-
-    if (!ambush) {
-      const definition = MESMER_MIRAGE_AMBUSH_SKILLS[weapon];
-
-      if (!definition) continue;
-
-      ambush = mesmerSelectedAmbush(state.helpers, definition.id);
-      ambushes.set(weapon, ambush);
-    }
-
-    emitCloneAmbush(state, clone.id, weapon, at, ambush, delivery);
-  }
+  for (const clone of clones) queueCloneAmbush(state, clone, at, delivery);
 }
 
-/** A released projectile retains the clone's attribution even if a shatter retires the clone during flight. */
-function releaseCloneProjectileAmbush(
+/** A released attack retains the clone's attribution even if a shatter retires the clone before it lands. */
+function releaseCloneAmbush(
   state: MesmerRuntime,
-  { cloneId, skillId, start, until, delivery }: CloneProjectileAmbushRelease
+  { cloneId, skillId, start, until, delivery }: CloneAmbushRelease
 ): void {
   const clone = state.profession.core.clones.find((candidate) => candidate.id === cloneId);
 
-  if (clone?.actions?.ambushUntil !== until) return;
+  if (clone?.actions.ambushUntil !== until) return;
 
   const ambush = mesmerSelectedAmbush(state.helpers, skillId);
   emitCloneAmbush(state, cloneId, clone.weapon, start, ambush, {
@@ -437,10 +416,9 @@ export const mirageActionLifecycle: RuntimeHooks<MesmerRuntimeState, MesmerSkill
 
     // Existing clones receive Illusionary Ambush before Self-Deception can replace the oldest clone.
     if (cast.skill.id === ID.ILLUSIONARY_AMBUSH && !hasTrait(runtime, TRAIT.INFINITE_HORIZON)) {
-      executeMirageCloneAmbushPackets(runtime, {
+      commandMirageCloneAmbushes(runtime, {
         at: runtime.time,
         clones: [...professionCoreState(runtime.profession).clones],
-        weapon: mesmerActivePrimaryWeapon(runtime),
         delivery: mesmerCastDelivery(cast, cast.skill)
       });
     }
@@ -459,10 +437,10 @@ export const mirageActionLifecycle: RuntimeHooks<MesmerRuntimeState, MesmerSkill
       triggerDeception(runtime, (data as SkillTaskData<MesmerSkill>).cast);
     },
     'mesmer.mirage.start-clone-ambush'(runtime, data) {
-      startCloneProjectileAmbush(runtime, Number(data));
+      startCloneAmbush(runtime, Number(data));
     },
     'mesmer.mirage.release-clone-ambush'(runtime, data) {
-      releaseCloneProjectileAmbush(runtime, data as CloneProjectileAmbushRelease);
+      releaseCloneAmbush(runtime, data as CloneAmbushRelease);
     },
     'mesmer.mirage.ambush-clone'(runtime, data) {
       const { cast } = data as SkillTaskData<MesmerSkill>;

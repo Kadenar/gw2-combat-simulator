@@ -5,8 +5,10 @@ import { displayedWeaponSkills } from '#gw2/app/rotation/palette/model.js';
 import { baseAttributeInputs } from '#gw2/platform/attributes/inputs.js';
 import { GW2_TICK_MS } from '#gw2/platform/combat/clock.js';
 import { RELIC_IDS } from '#gw2/platform/equipment/relics/data.js';
+import { MESMER_CORE_CLONE_ATTACKS } from '#gw2/professions/mesmer/core/skills/weapons/clone-attacks.js';
 import { MESMER_SKILL_IDS as ID, MESMER_TRAIT_IDS as TRAIT } from '#gw2/professions/mesmer/data/ids.js';
 import { mesmerCatalog, mesmerProfession } from '#gw2/professions/mesmer/profession.js';
+import { MESMER_MIRAGE_AMBUSH_SKILLS } from '#gw2/professions/mesmer/specializations/mirage/skills/index.js';
 import { PROFESSION_STATE_IDS as STATE } from '#gw2/professions/state-ids.js';
 import { defaultSimulationConfig } from '#tests/helpers/fixture-harness-core.js';
 import { createDefaultConfig, runMesmer, simulateMesmer } from '#tests/helpers/mesmer-simulation.js';
@@ -513,6 +515,49 @@ test('Imaginary Axes interrupts a pending clone Chop and releases the clone to a
   assert.ok(chop.at > ambush.at);
 });
 
+// Every clone has one action at a time, so a cloak takes the place of its unfinished swing or ambush.
+test('clones of every ambush weapon cancel the action a cloak interrupts', () => {
+  for (const [weapon, { id }] of Object.entries(MESMER_MIRAGE_AMBUSH_SKILLS)) {
+    const attack = MESMER_CORE_CLONE_ATTACKS[weapon];
+    const cloneStrikes = (waitBefore, extra = []) => {
+      const result = simulateMesmer(
+        [
+          ...(waitBefore ? [{ type: 'wait', durationMs: waitBefore }] : []),
+          'Dodge / Mirage Cloak',
+          ...extra,
+          { type: 'wait', durationMs: 6000 }
+        ],
+        {
+          specialization: 'Mirage',
+          primaryWeapon: weapon,
+          initialResource: 1,
+          selectedTraitIds: [TRAIT.INFINITE_HORIZON]
+        }
+      );
+      assert.deepEqual(result.warnings, []);
+      return result.resolvedEvents.filter((event) => event.summonKind === 'clone' && event.type === 'damage');
+    };
+
+    // The cloak arrives one tick into the opening swing. That swing never lands, and swings resume after the ambush.
+    const swingStart = Math.round(attack.firstAttackDelay * 1000);
+    const strikes = cloneStrikes(swingStart + GW2_TICK_MS);
+    const lastAmbush = strikes.findLastIndex((event) => event.skillId === id);
+    assert.ok(lastAmbush >= 0, `${weapon} clone ambushes`);
+    assert.ok(
+      strikes.slice(0, lastAmbush).every((event) => event.skillId === id),
+      `${weapon} swing is cancelled`
+    );
+    assert.ok(lastAmbush < strikes.length - 1, `${weapon} clone resumes its autoattack`);
+
+    // A second cloak during the ambush windup restarts the ambush instead of adding another.
+    const ambushes = (list) => list.filter((event) => event.skillId === id);
+    const single = ambushes(cloneStrikes(0));
+    const restarted = ambushes(cloneStrikes(0, [{ type: 'wait', durationMs: 200 }, 'Dodge / Mirage Cloak']));
+    assert.equal(restarted.length, single.length, `${weapon} ambush is replaced`);
+    assert.ok(restarted[0].at > single[0].at, `${weapon} replacement lands later`);
+  }
+});
+
 // The new clones can ambush while the original clone recovers from its interrupted Chop.
 test('an interrupted axe clone recovers independently of idle clones', () => {
   const result = simulateMesmer(
@@ -650,9 +695,9 @@ test('Chaos Vortex selects clone boon recipients when its boon packet lands', ()
   assert.ok(boons.every((event) => event.resolvedAudience.companionIds.includes('mesmer.clone:1')));
 });
 
-test('Deceptive Evasion clone immediately ambushes with Infinite Horizon', () => {
+test('Deceptive Evasion clone ambushes with Infinite Horizon', () => {
   const result = simulateMesmer(
-    ['Dodge / Mirage Cloak'],
+    ['Dodge / Mirage Cloak', { type: 'wait', durationMs: 2000 }],
     defaultSimulationConfig({
       specialization: 'Mirage',
       selectedTraitIds: [TRAIT.DECEPTIVE_EVASION, TRAIT.INFINITE_HORIZON],

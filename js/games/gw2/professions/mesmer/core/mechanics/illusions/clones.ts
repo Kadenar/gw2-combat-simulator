@@ -55,14 +55,17 @@ export function createMesmerClones(
       if (replaced) retireClone(runtime, replaced);
     }
 
-    const clone: MesmerClone = { id: ++state.cloneSequence, createdAt: at, weapon, attackSequenceIndex: 0 };
+    const clone: MesmerClone = {
+      id: ++state.cloneSequence,
+      createdAt: at,
+      weapon,
+      attackSequenceIndex: 0,
+      actions: { nextActionAt: at, symmetryUntil: 0, ambushUntil: 0 }
+    };
     const attack = attackFor(clone);
     const step = sequenceStep(clone, attack);
     const firstStart = gw2Time(at + (attack.firstAttackDelay ?? step.interval));
-
-    if (weapon === WEAPON.AXE || weapon === WEAPON.STAFF) {
-      clone.actions = { nextActionAt: firstStart, symmetryUntil: 0, ambushUntil: 0 };
-    }
+    clone.actions.nextActionAt = firstStart;
 
     // The clone owns the windup until it strikes or releases the projectile.
     scheduleAttack(runtime, clone, firstStart + (step.windupMs ?? 0) / 1000);
@@ -88,15 +91,13 @@ export function dispatchMesmerCloneAttack(runtime: MesmerRuntime, cloneId: numbe
 
   if (!clone) return;
 
-  if (clone.actions) {
-    const windup = sequenceStep(clone, attackFor(clone)).windupMs ?? 0;
-    const earliestRelease = gw2Time(clone.actions.nextActionAt + windup / 1000);
+  const windup = sequenceStep(clone, attackFor(clone)).windupMs ?? 0;
+  const earliestRelease = gw2Time(clone.actions.nextActionAt + windup / 1000);
 
-    // A canceled swing deals no damage. Its replacement needs a full windup after the command.
-    if (runtime.time < earliestRelease) {
-      scheduleAttack(runtime, clone, earliestRelease);
-      return;
-    }
+  // A canceled swing deals no damage. Its replacement needs a full windup after the command.
+  if (runtime.time < earliestRelease) {
+    scheduleAttack(runtime, clone, earliestRelease);
+    return;
   }
 
   emitCloneAttack(runtime, clone, runtime.time);

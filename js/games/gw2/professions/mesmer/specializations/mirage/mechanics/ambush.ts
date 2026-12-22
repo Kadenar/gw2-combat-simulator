@@ -9,22 +9,22 @@ import type { SkillId } from '#gw2/platform/skills/types.js';
 import { mesmerCloneOwnerId } from '#gw2/professions/mesmer/core/mechanics/illusions/identity.js';
 import type { MesmerClone } from '#gw2/professions/mesmer/core/mechanics/illusions/types.js';
 import { axeCloneTiming } from '#gw2/professions/mesmer/core/skills/weapons/axe-clone.js';
-import { MESMER_SKILL_IDS as ID, MESMER_TRAIT_IDS as TRAIT } from '#gw2/professions/mesmer/data/ids.js';
+import { MESMER_TRAIT_IDS as TRAIT } from '#gw2/professions/mesmer/data/ids.js';
+import { MESMER_MIRAGE_AMBUSH_SKILLS } from '#gw2/professions/mesmer/specializations/mirage/skills/index.js';
 import type { MesmerAmbushAttack, MesmerRuntime } from '#gw2/professions/mesmer/types.js';
 
-// Delays describe the clone's current action. Projectile travel and animation recovery run independently.
-function cloneAmbushTiming(weapon: string) {
-  return weapon === WEAPON.STAFF
-    ? { skill: ID.CHAOS_VORTEX, responseMs: 160, releaseMs: 1000, recoveryMs: 80 }
-    : {
-        skill: ID.IMAGINARY_AXES,
-        responseMs: axeCloneTiming.responseMs,
-        releaseMs: 440,
-        recoveryMs: axeCloneTiming.responseMs
-      };
-}
+// Logged dagger, axe, and staff clones share these delays between a cloak and their ambush. The remaining weapons reuse them.
+const CLONE_RESPONSE_MS = { idle: 160, attacking: 560, ambushing: 1080 } as const;
+const CLONE_AMBUSH_RECOVERY_MS = 80;
 
-export interface CloneProjectileAmbushRelease {
+// The clone releases these projectiles before they land. Other ambushes strike as they release.
+const CLONE_AMBUSH_TRAVEL_MS: Readonly<Record<string, number>> = {
+  [WEAPON.AXE]: 40,
+  [WEAPON.DAGGER]: 40,
+  [WEAPON.STAFF]: 80
+};
+
+export interface CloneAmbushRelease {
   readonly skillId: number;
   readonly cloneId: number;
   readonly delivery: EffectDelivery;
@@ -33,16 +33,16 @@ export interface CloneProjectileAmbushRelease {
 }
 
 /** Cloak cancels an autoattack or another ambush. A clone finishing Symmetry keeps one pending command. */
-export function queueCloneProjectileAmbush(
+export function queueCloneAmbush(
   runtime: MesmerRuntime,
   clone: MesmerClone,
   at: number,
   delivery: EffectDelivery
 ): void {
+  // Weapons without an ambush keep autoattacking.
+  if (!MESMER_MIRAGE_AMBUSH_SKILLS[clone.weapon]) return;
+
   const actions = clone.actions;
-
-  if (!actions) return;
-
   const queued = actions.queuedAmbush;
   const expires = gw2Time(at + balanceNumber(runtime.helpers, TRAIT.MIRAGE_CLOAK, 'durationPerTier'));
   actions.queuedAmbush = { expires, delivery };
@@ -50,8 +50,13 @@ export function queueCloneProjectileAmbush(
   if (queued) return;
 
   // Interrupting a swing takes longer than responding from idle. Replacing an ambush also delays the next launch.
-  const timing = cloneAmbushTiming(clone.weapon);
-  const responseMs = at < actions.ambushUntil ? 1080 : at >= actions.nextActionAt ? 560 : timing.responseMs;
+  const idleMs = clone.weapon === WEAPON.AXE ? axeCloneTiming.responseMs : CLONE_RESPONSE_MS.idle;
+  const responseMs =
+    at < actions.ambushUntil
+      ? CLONE_RESPONSE_MS.ambushing
+      : at >= actions.nextActionAt
+        ? CLONE_RESPONSE_MS.attacking
+        : idleMs;
   actions.ambushUntil = 0;
   actions.nextActionAt = gw2Time(Math.max(at, actions.symmetryUntil) + responseMs / 1000);
   runtime.schedule('mesmer.mirage.start-clone-ambush', actions.nextActionAt, clone.id, {
@@ -60,11 +65,11 @@ export function queueCloneProjectileAmbush(
   });
 }
 
-/** A later Symmetry command can delay a queued ambush. Only the owner can launch its projectile. */
-export function startCloneProjectileAmbush(runtime: MesmerRuntime, cloneId: number): void {
+/** A later Symmetry command can delay a queued ambush. Only the owner can start its ambush. */
+export function startCloneAmbush(runtime: MesmerRuntime, cloneId: number): void {
   const clone = runtime.profession.core.clones.find((candidate) => candidate.id === cloneId);
 
-  if (!clone?.actions) return;
+  if (!clone) return;
 
   const actions = clone.actions;
 
@@ -83,13 +88,15 @@ export function startCloneProjectileAmbush(runtime: MesmerRuntime, cloneId: numb
 
   if (start >= expires) return;
 
-  const timing = cloneAmbushTiming(clone.weapon);
-  const ambush = requireSkill(runtime.helpers, timing.skill) as MesmerAmbushAttack;
-  const until = gw2Time(start + ambush.clone.castTimeMs! / 1000);
+  const skillId = MESMER_MIRAGE_AMBUSH_SKILLS[clone.weapon].id;
+  const { castTimeMs, damageAtMs } = (requireSkill(runtime.helpers, skillId) as MesmerAmbushAttack).clone;
+  const until = gw2Time(start + castTimeMs! / 1000);
+  const recoveryMs = clone.weapon === WEAPON.AXE ? axeCloneTiming.responseMs : CLONE_AMBUSH_RECOVERY_MS;
   actions.ambushUntil = until;
-  actions.nextActionAt = gw2Time(until + timing.recoveryMs / 1000);
-  const release: CloneProjectileAmbushRelease = { cloneId, skillId: timing.skill, delivery, start, until };
-  runtime.schedule('mesmer.mirage.release-clone-ambush', gw2Time(start + timing.releaseMs / 1000), release, owner);
+  actions.nextActionAt = gw2Time(until + recoveryMs / 1000);
+  const release: CloneAmbushRelease = { cloneId, skillId, delivery, start, until };
+  const releaseMs = (damageAtMs ?? castTimeMs!) - (CLONE_AMBUSH_TRAVEL_MS[clone.weapon] ?? 0);
+  runtime.schedule('mesmer.mirage.release-clone-ambush', gw2Time(start + releaseMs / 1000), release, owner);
 }
 
 // Merge Mirage skill status effects into the base skill while preserving

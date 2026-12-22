@@ -479,30 +479,38 @@ test('Infinite Horizon clone gains include exact cloak expiry but reject later g
   const context = lifetimeContext([TRAIT.INFINITE_HORIZON]);
   const controller = createMirageMechanics(context);
   const state = context.profession.specialization.state;
-  const ambushes = () => context.events.filter((event) => event.type === 'damage' && event.metadata?.cloneId === 1);
+  const commands = () =>
+    context.events.filter((event) => event.type === 'proc' && event.sourceId === TRAIT.INFINITE_HORIZON).length;
   const gain = (at) =>
     context.fireTrigger(mirageResourcesGained, {
       gain: {
         at,
         cause: { traitId: TRAIT.DECEPTIVE_EVASION },
-        createdClones: [{ id: 1, weapon: 'Sword', createdAt: 0, attackSequenceIndex: 0 }]
+        createdClones: [
+          {
+            id: 1,
+            weapon: 'Sword',
+            createdAt: 0,
+            attackSequenceIndex: 0,
+            actions: { nextActionAt: 0, symmetryUntil: 0, ambushUntil: 0 }
+          }
+        ]
       }
     });
   gain(0);
-  assert.equal(ambushes().length, 0);
+  assert.equal(commands(), 0);
   controller.grantMirageCloak(0.1 + 0.201, 'test');
   assert.equal(state.cloneAmbushUntil, 1.08);
   gain(1.04);
-  const first = ambushes().length;
-  assert.ok(first > 0);
+  assert.equal(commands(), 1);
   gain(1.051);
-  assert.equal(ambushes().length, 2 * first);
+  assert.equal(commands(), 2);
   gain(1.12);
-  assert.equal(ambushes().length, 2 * first);
+  assert.equal(commands(), 2);
   controller.grantMirageCloak(1.051, 'refresh');
   assert.equal(state.cloneAmbushUntil, 1.84);
   gain(1.12);
-  assert.equal(ambushes().length, 3 * first);
+  assert.equal(commands(), 3);
 });
 
 // Committed gains invoke the injected reaction once and ambush only the clones created by that transaction.
@@ -515,19 +523,22 @@ test('Infinite Horizon reacts once per qualifying resource transaction across co
     createMirageMechanics(context).grantMirageCloak(1, 'test');
     const procs = () =>
       context.events.filter((event) => event.type === 'proc' && event.sourceId === TRAIT.INFINITE_HORIZON);
+    const clones = () => context.profession.core.clones;
     const ambushCloneIds = () =>
-      new Set(context.events.filter((event) => event.type === 'damage').map((event) => event.metadata?.cloneId));
-    const firstClonePackets = () =>
-      context.events.filter((event) => event.type === 'damage' && event.metadata?.cloneId === 1);
+      new Set(
+        clones()
+          .filter((clone) => clone.actions.queuedAmbush)
+          .map((clone) => clone.id)
+      );
 
     createMesmerIllusionRewards(context).gainResources(1.1, 1, 'Sword', 'test', cause);
     assert.equal(procs().length, 1);
     assert.deepEqual(ambushCloneIds(), new Set([1]));
-    const firstAmbush = firstClonePackets();
+    const firstAmbush = clones()[0].actions.queuedAmbush;
     createMesmerIllusionRewards({ ...context }).gainResources(1.2, 1, 'Sword', 'test', cause);
     assert.equal(procs().length, 2);
     assert.deepEqual(ambushCloneIds(), new Set([1, 2]));
-    assert.deepEqual(firstClonePackets(), firstAmbush);
+    assert.equal(clones()[0].actions.queuedAmbush, firstAmbush);
 
     createMesmerIllusionRewards(context).gainResources(1.3, 1, 'Sword', 'unrelated gain', {
       sourceSkillId: ID.ILLUSIONARY_AMBUSH

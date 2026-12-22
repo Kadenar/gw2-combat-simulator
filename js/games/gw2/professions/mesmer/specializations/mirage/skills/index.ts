@@ -315,11 +315,12 @@ export const MESMER_MIRAGE_AMBUSH_SKILLS: Readonly<Record<string, MesmerAmbushAt
     clone: {
       // Clone blades land after their windup; shattering the owner cancels unreleased damage and conditions.
       ticks: [
-        { atMs: 880, coefficient: 1 },
-        { atMs: 960, coefficient: 1 },
-        { atMs: 1000, coefficient: 1 }
+        { atMs: 760, coefficient: 1 },
+        { atMs: 840, coefficient: 1 },
+        { atMs: 880, coefficient: 1 }
       ],
-      castTimeMs: 880,
+      castTimeMs: 1560,
+      damageAtMs: 760,
       conditions: [
         {
           type: 'condition',
@@ -353,7 +354,16 @@ export const MESMER_MIRAGE_AMBUSH_SKILLS: Readonly<Record<string, MesmerAmbushAt
       ],
       boons: [{ type: 'boon', boon: BOON.MIGHT, duration: 5, stacks: 2 }]
     },
-    clone: { coefficient: 3.1875, hits: 3, atMs: 0 },
+    // Clones attack without Quickness. No log records this ambush, so it runs at 1.5 times the player's timing.
+    clone: {
+      ticks: [
+        { atMs: 560, coefficient: 3.1875 / 3 },
+        { atMs: 800, coefficient: 3.1875 / 3 },
+        { atMs: 1040, coefficient: 3.1875 / 3 }
+      ],
+      castTimeMs: 1440,
+      damageAtMs: 560
+    },
     vulnerability: { duration: 5, stacks: 2 },
     castTimeMs: 960,
     // Each beam and its statuses survive only if they land before the channel is interrupted.
@@ -371,7 +381,8 @@ export const MESMER_MIRAGE_AMBUSH_SKILLS: Readonly<Record<string, MesmerAmbushAt
     slot: 'Weapon_1',
     ambush: true,
     player: { coefficient: 2.6, hits: 4, atMs: 0, boons: [{ type: 'boon', boon: BOON.VIGOR, duration: 4, stacks: 1 }] },
-    clone: { coefficient: 1.2, hits: 4, atMs: 0 },
+    // No log records this ambush, so the clone runs at 1.5 times the player's timing.
+    clone: { coefficient: 1.2, hits: 4, atMs: 0, castTimeMs: 240 },
     castTimeMs: 166.666666667,
     effects: [],
     effectVariants: playerAmbushEffects()
@@ -398,6 +409,8 @@ export const MESMER_MIRAGE_AMBUSH_SKILLS: Readonly<Record<string, MesmerAmbushAt
       coefficient: 3.75,
       hits: 5,
       atMs: 0,
+      // No log records this ambush, so the clone runs at 1.5 times the player's timing.
+      castTimeMs: 1520,
       conditions: [
         { type: 'condition', condition: CONDITION.CONFUSION, duration: 2, stacks: 2 },
         { type: 'condition', condition: CONDITION.TORMENT, duration: 2, stacks: 3 }
@@ -420,7 +433,12 @@ export const MESMER_MIRAGE_AMBUSH_SKILLS: Readonly<Record<string, MesmerAmbushAt
       // Fractured Glass applies one strike and one Vulnerability stack at each measured packet.
       ticks: [400, 480, 520, 560, 640, 720, 760].map((atMs) => ({ atMs, coefficient: 3.15 / 7 }))
     },
-    clone: { coefficient: 3.15, hits: 7, atMs: 0 },
+    // No log records this ambush, so the clone runs at 1.5 times the player's timing.
+    clone: {
+      ticks: [600, 720, 800, 840, 960, 1080, 1160].map((atMs) => ({ atMs, coefficient: 3.15 / 7 })),
+      castTimeMs: 1320,
+      damageAtMs: 600
+    },
     vulnerability: { duration: 6, stacks: 1 },
     castTimeMs: 880,
     interruptMode: 'per-packet',
@@ -480,7 +498,8 @@ export const MESMER_MIRAGE_AMBUSH_SKILLS: Readonly<Record<string, MesmerAmbushAt
     slot: 'Weapon_1',
     ambush: true,
     player: { coefficient: 3, hits: 1, atMs: 0 },
-    clone: { coefficient: 3, hits: 1, atMs: 0 },
+    // No log records this ambush, so the clone runs at 1.5 times the player's timing.
+    clone: { coefficient: 3, hits: 1, atMs: 0, castTimeMs: 760 },
     // Clone creation is a scheduled application, independent of the player strike landing.
     tasks: [{ type: 'mesmer.mirage.ambush-clone', timingAnchor: 'castEnd' }],
     castTimeMs: 500,

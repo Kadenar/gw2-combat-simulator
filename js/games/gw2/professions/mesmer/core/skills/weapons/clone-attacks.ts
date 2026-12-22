@@ -9,8 +9,8 @@ const daggerCloneAttack = {
   name: 'Flying Cutter',
   coefficient: 0.5,
   hits: 1,
-  // Include the clone's startup and projectile travel before its first impact.
-  firstAttackDelay: 1.56,
+  firstAttackDelay: 1.08,
+  windupMs: 480,
   interval: 1.6,
   weaponStrength: 26.5
 } satisfies MesmerCloneAttack;
@@ -20,10 +20,12 @@ const greatswordCloneAttack = {
   id: ID.SPATIAL_SURGE,
   name: 'Spatial Surge',
   firstAttackDelay: 1.14,
+  // A command can cancel the beam until its first hit. The later hits follow from that release.
+  windupMs: 520,
   ticks: [
-    { atMs: 520, coefficient: 0.8 / 3 },
-    { atMs: 760, coefficient: 0.8 / 3 },
-    { atMs: 1000, coefficient: 0.8 / 3 }
+    { atMs: 0, coefficient: 0.8 / 3 },
+    { atMs: 240, coefficient: 0.8 / 3 },
+    { atMs: 480, coefficient: 0.8 / 3 }
   ],
   interval: 3.44,
   weaponStrength: 26.5
@@ -35,6 +37,9 @@ const rifleCloneAttack = {
   name: 'Friendly Fire',
   coefficient: 0.5,
   hits: 1,
+  // No log records a rifle clone's animation, so its windup matches the dagger clone's.
+  firstAttackDelay: 0.72,
+  windupMs: 480,
   interval: 1.2,
   weaponStrength: 26.5
 } satisfies MesmerCloneAttack;
@@ -45,6 +50,8 @@ const scepterCloneAttack = {
   name: 'Ether Bolt',
   coefficient: 0.5,
   hits: 1,
+  firstAttackDelay: 1.4,
+  windupMs: 600,
   interval: 2,
   weaponStrength: 34,
   conditions: [{ type: 'condition', condition: CONDITION.TORMENT, duration: 4, stacks: 1 }]
@@ -54,16 +61,17 @@ const scepterCloneAttack = {
 const spearCloneAttack = {
   weaponStrength: 26.3,
   // Clone startup and the pause before restarting the chain prevent excess Sharper Images procs.
-  firstAttackDelay: 1.68,
+  firstAttackDelay: 1.16,
   sequence: [
-    { id: ID.PSYCUT, name: 'Psycut', coefficient: 1, hits: 1, interval: 1.64 },
-    { id: ID.PSYSTRIKE, name: 'Psystrike', coefficient: 1, hits: 1, interval: 0.64 },
+    { id: ID.PSYCUT, name: 'Psycut', coefficient: 1, hits: 1, windupMs: 520, interval: 1.64 },
+    { id: ID.PSYSTRIKE, name: 'Psystrike', coefficient: 1, hits: 1, windupMs: 560, interval: 0.64 },
     {
       id: ID.MIND_PIERCE,
       name: 'Mind Pierce',
       // The clone finisher retains the clone's basic strike strength, unlike the player's finisher.
       coefficient: 1,
       hits: 1,
+      windupMs: 760,
       interval: 0.92
     }
   ]
@@ -89,11 +97,11 @@ const staffCloneAttack = {
 /** Sword clones retain their own attack strength, payloads, and cadence independently of player attacks. */
 const swordCloneAttack = {
   weaponStrength: 20.5,
-  firstAttackDelay: 2.48,
+  firstAttackDelay: 2.2,
   sequence: [
-    { id: ID.MIND_SLASH, name: 'Mind Slash', coefficient: 0.75, hits: 1, interval: 0.8266666666666667 },
-    { id: ID.MIND_GASH, name: 'Mind Gash', coefficient: 0.75, hits: 1, interval: 0.8266666666666667 },
-    { id: ID.MIND_STAB, name: 'Mind Stab', coefficient: 0.12, hits: 1, interval: 0.8266666666666667 }
+    { id: ID.MIND_SLASH, name: 'Mind Slash', coefficient: 0.75, hits: 1, windupMs: 280, interval: 0.8266666666666667 },
+    { id: ID.MIND_GASH, name: 'Mind Gash', coefficient: 0.75, hits: 1, windupMs: 440, interval: 0.8266666666666667 },
+    { id: ID.MIND_STAB, name: 'Mind Stab', coefficient: 0.12, hits: 1, windupMs: 520, interval: 0.8266666666666667 }
   ]
 } satisfies MesmerCloneAttack;
 

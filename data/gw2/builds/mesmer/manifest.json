@@ -89,15 +89,15 @@
         "label": "Power (Spear / Greatsword)",
         "build": "data/gw2/builds/mesmer/b-power-mirage-spear-greatsword.json",
         "rotation": "data/gw2/rotations/mesmer/r-power-mirage-spear-greatsword-bench.json",
-        "benchmarkDps": 41063,
+        "benchmarkDps": 40795,
         "upToDate": true,
         "benchmarkApm": 111.3,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 41824, "phase": 41824 },
-          "80-60": { "cumulative": 41175, "phase": 40505 },
-          "60-40": { "cumulative": 40425, "phase": 39007 },
-          "40-20": { "cumulative": 41796, "phase": 46521 },
-          "20-0": { "cumulative": 41063, "phase": 38409 }
+          "100-80": { "cumulative": 41269, "phase": 41269 },
+          "80-60": { "cumulative": 40534, "phase": 39800 },
+          "60-40": { "cumulative": 40746, "phase": 41165 },
+          "40-20": { "cumulative": 40995, "phase": 41788 },
+          "20-0": { "cumulative": 40795, "phase": 40012 }
         }
       },
       {
@@ -105,13 +105,13 @@
         "build": "data/gw2/builds/mesmer/b-power-mirage-spear-dagger-sword.json",
         "rotation": "data/gw2/rotations/mesmer/r-power-mirage-spear-dagger-sword-bench.json",
         "upToDate": true,
-        "benchmarkDps": 42827,
+        "benchmarkDps": 42813,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 42075, "phase": 42075 },
-          "80-60": { "cumulative": 41915, "phase": 41757 },
-          "60-40": { "cumulative": 41718, "phase": 41337 },
-          "40-20": { "cumulative": 41288, "phase": 40012 },
-          "20-0": { "cumulative": 42827, "phase": 50215 }
+          "100-80": { "cumulative": 42037, "phase": 42037 },
+          "80-60": { "cumulative": 41875, "phase": 41714 },
+          "60-40": { "cumulative": 41688, "phase": 41325 },
+          "40-20": { "cumulative": 41284, "phase": 40085 },
+          "20-0": { "cumulative": 42813, "phase": 50151 }
         },
         "benchmarkApm": 110.1
       },

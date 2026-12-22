@@ -98,12 +98,19 @@ test('Lancer consumes Clarity before preparation and never reuses another activa
 test('Axe variants retain acceptance snapshots versus live pre-cast clone selection', () => {
   const strikes = [],
     conditions = [];
+  const axeClone = (id, createdAt) => ({
+    id,
+    weapon: 'Axe',
+    createdAt,
+    attackSequenceIndex: 0,
+    actions: { nextActionAt: createdAt, symmetryUntil: 0, ambushUntil: 0 }
+  });
   const runtime = {
     time: 2,
     config: { primaryWeapon: 'Axe' },
     activeWeaponSet: 1,
     helpers: mesmerCatalog,
-    profession: { core: { clones: [{ id: 1, weapon: 'Axe', createdAt: 0, attackSequenceIndex: 0 }] } }
+    profession: { core: { clones: [axeClone(1, 0)] } }
   };
   runtime.effects = captureEffectEmissions({
     now: () => runtime.time,
@@ -121,10 +128,7 @@ test('Axe variants retain acceptance snapshots versus live pre-cast clone select
     command: {}
   };
   scheduleAxesClones(runtime, cast);
-  runtime.profession.core.clones.push(
-    { id: 2, weapon: 'Axe', createdAt: 1, attackSequenceIndex: 0 },
-    { id: 3, weapon: 'Axe', createdAt: 1.1, attackSequenceIndex: 0 }
-  );
+  runtime.profession.core.clones.push(axeClone(2, 1), axeClone(3, 1.1));
   completeAxesConfusion(runtime, { ...cast, skill: mesmerCatalog.skillsById.get(ID.AXES_OF_SYMMETRY_NON_MIRAGE) });
   assert.deepEqual(
     strikes.map((event) => event.metadata.cloneId),

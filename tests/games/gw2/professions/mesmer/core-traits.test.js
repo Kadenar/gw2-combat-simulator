@@ -110,7 +110,7 @@ test('Master Fencer only claims its strict ICD on a sampled critical hit', () =>
 
 // Catalog identity must let player ambush hits reach traits without counting clone ambushes as player hits.
 test("Mirage Thrust retains player and clone skill identity and grants one Fencer's Finesse stack", () => {
-  const result = simulateMesmer(['Dodge / Mirage Cloak', 'Mirage Thrust', { type: 'wait', durationMs: 1 }], {
+  const result = simulateMesmer(['Dodge / Mirage Cloak', 'Mirage Thrust', { type: 'wait', durationMs: 1000 }], {
     specialization: 'Mirage',
     primaryWeapon: 'Sword',
     secondaryWeapon: 'Focus',

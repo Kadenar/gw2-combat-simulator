@@ -11,7 +11,7 @@ export interface MesmerClone {
   /** Initialized before the clone enters the live list, including clones with a single attack. */
   attackSequenceIndex: number;
   /** Each clone accepts commands independently of the player's cast and the other clones. */
-  actions?: {
+  readonly actions: {
     /** A queued ambush takes this slot before the clone can resume its autoattack. */
     nextActionAt: number;
     symmetryUntil: number;

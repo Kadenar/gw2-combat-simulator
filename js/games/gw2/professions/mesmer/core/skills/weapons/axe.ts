@@ -156,12 +156,10 @@ export function scheduleAxesClones(state: MesmerRuntime, cast: RuntimeCast<Mesme
     (clone) => clone.weapon === WEAPON.AXE && gw2Time(clone.createdAt) <= gw2Time(castStart)
   );
   for (const clone of axeClones) {
-    if (clone.actions) {
-      // Symmetry cuts an active ambush. An ambush still waiting to start can follow it.
-      clone.actions.ambushUntil = 0;
-      clone.actions.symmetryUntil = gw2Time(start + axeCloneTiming.symmetryCastMs / 1000);
-      clone.actions.nextActionAt = gw2Time(clone.actions.symmetryUntil + axeCloneTiming.responseMs / 1000);
-    }
+    // Symmetry cuts an active ambush. An ambush still waiting to start can follow it.
+    clone.actions.ambushUntil = 0;
+    clone.actions.symmetryUntil = gw2Time(start + axeCloneTiming.symmetryCastMs / 1000);
+    clone.actions.nextActionAt = gw2Time(clone.actions.symmetryUntil + axeCloneTiming.responseMs / 1000);
 
     const attribution = mesmerCloneAttribution(clone.id);
     buildMesmerStrikes(
