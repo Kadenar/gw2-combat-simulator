@@ -16,11 +16,11 @@ function synchronizeHammerRecharge(runtime: RangerRuntime, cast: RuntimeCast<Ran
   for (const id of pair || []) runtime.cooldownController.copy(cast.skill.id, id);
 }
 
-/** Commit and cancellation both synchronize the recharge already started by the runtime. */
-export const hammerLifecycle = {
-  onCastCommit: synchronizeHammerRecharge,
-  onCastCancel: synchronizeHammerRecharge
-} satisfies RuntimeHooks<RangerRuntimeState, RangerSkill>;
+/** Commit synchronizes the recharge already started by the runtime. */
+export const hammerLifecycle = { onCastCommit: synchronizeHammerRecharge } satisfies RuntimeHooks<
+  RangerRuntimeState,
+  RangerSkill
+>;
 
 // Share adjacent impact timing while preserving local payloads, attribution, and independent timelines.
 export const RANGER_CORE_HAMMER_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition>> = {

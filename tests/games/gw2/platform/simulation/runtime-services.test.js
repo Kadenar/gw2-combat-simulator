@@ -875,6 +875,36 @@ test('rejected and cancelled commands preserve recharge entitlements', () => {
   assert.equal(result.warnings.length, 1);
 });
 
+// Only the committed cut spends the skill, so the recast after an early cut starts immediately.
+test('a cast cut before it commits leaves its recharge and ammunition untouched', () => {
+  for (const ammo of [undefined, 1]) {
+    for (const [interruptAfterMs, ready] of [
+      [400, true],
+      [800, false]
+    ]) {
+      const core = defineNativeModule({
+        id: 'Core',
+        data: {
+          skills: skills.map((skill) =>
+            skill.id === 991002 ? { ...skill, cooldown: 20, ammo, interruptCommitMs: 800 } : skill
+          ),
+          weapons: ['Sword']
+        },
+        state: { create: () => ({}) }
+      });
+      const result = observeGw2Runtime({
+        profession: defineNativeProfession({ id: 'cut', name: 'Cut', modules: [core] }).runtimeFor({
+          specialization: 'Core'
+        }),
+        config,
+        rotation: [{ ...cast(991002), interruptAfterMs }, cast(991002)]
+      });
+      const [cut, recast] = result.steps;
+      assert.equal(recast.start === cut.end, ready);
+    }
+  }
+});
+
 test('score mode retains execution facts for queries while omitting presentation collections', () => {
   const context = observedRuntime(run([cast(991003), cast(991001), wait(1000)], { output: 'score' }));
   assert.ok(context.history.some((event) => event.type === 'buff'));

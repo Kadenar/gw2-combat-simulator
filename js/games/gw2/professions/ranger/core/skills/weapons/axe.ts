@@ -202,13 +202,12 @@ function synchronizePathOfScarsRecharge(runtime: RangerRuntime, cast: RuntimeCas
   runtime.cooldownController.copy(cast.skill.id, ID.PATH_OF_SCARS_MAX_RANGE);
 }
 
-/** Winter's Bite arms its merged follow-up on commit; Path of Scars shares recharge across commit and cancel. */
+/** Winter's Bite arms its merged follow-up on commit; Path of Scars shares recharge between its variants. */
 export const axeLifecycle = {
   sideEffectHandlers: {
     'ranger.winter-bite'(runtime) {
       runtime.profession.core.winterBiteReady = true;
     }
   },
-  onCastCommit: synchronizePathOfScarsRecharge,
-  onCastCancel: synchronizePathOfScarsRecharge
+  onCastCommit: synchronizePathOfScarsRecharge
 } satisfies RuntimeHooks<RangerRuntimeState, RangerSkill>;

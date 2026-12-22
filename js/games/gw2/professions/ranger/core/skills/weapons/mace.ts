@@ -210,7 +210,6 @@ export const rangerForceOfNatureModifier: Gw2ModifierRule = {
 export const maceLifecycle = {
   // A reset earned at impact must survive the triggering cast's later recharge commitment.
   onCastCommit: preserveMaceImpactReset,
-  onCastCancel: preserveMaceImpactReset,
   buffPolicies: () => [
     { kind: NATURES_STRENGTH, name: "Nature's Strength", maximumStacks: 5 },
     { kind: FORCE_OF_NATURE, name: 'Force of Nature', maximumStacks: 1 },

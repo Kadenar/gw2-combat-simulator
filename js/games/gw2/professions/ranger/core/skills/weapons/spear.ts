@@ -329,12 +329,11 @@ function consumeSpearOpportunity(runtime: RangerRuntime): void {
   endStealth(state, runtime.time);
 }
 
-/** Hunter's Prowess and stealth attacks share one flip ledger; paired attacks share recharge on commit and cancel. */
+/** Hunter's Prowess and stealth attacks share one flip ledger; paired attacks share recharge. */
 export const spearLifecycle = {
   sideEffectHandlers: {
     'ranger.hunters-prowess': armHuntersProwess,
     'ranger.spear-opportunity': consumeSpearOpportunity
   },
-  onCastCommit: synchronizeSpearRecharge,
-  onCastCancel: synchronizeSpearRecharge
+  onCastCommit: synchronizeSpearRecharge
 } satisfies RuntimeHooks<RangerRuntimeState, RangerSkill>;

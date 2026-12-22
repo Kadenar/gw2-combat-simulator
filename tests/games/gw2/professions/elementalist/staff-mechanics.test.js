@@ -150,26 +150,3 @@ test('meteor damage falls only on landed hits and stops at its configured floor'
   const seeded = () => createSimulationRandom({ mode: 'stochastic', seed: 79 });
   assert.deepEqual(select(0.5, seeded()), select(0.5, seeded()));
 });
-
-test('early Meteor Shower cancellation replaces normal recharge with a fixed cooldown', () => {
-  for (const alacrity of [false, true]) {
-    let readyAt;
-    const result = runElementalist(
-      [cast(ID.METEOR_SHOWER, { interruptAfterMs: 400 }), wait(5000)],
-      { primaryWeapon: 'Staff', startAttunement: 'Fire', selectedTraitIds: [], boons: { alacrity } },
-      {
-        probes: [
-          [
-            1,
-            (runtime) => {
-              readyAt = runtime.cooldownController.readyAt(ID.METEOR_SHOWER);
-            }
-          ]
-        ]
-      }
-    );
-    assert.deepEqual(result.warnings, []);
-    const cancellation = result.steps.find((step) => step.skillId === ID.METEOR_SHOWER);
-    assert.equal(readyAt, cancellation.end / 1000 + 4);
-  }
-});

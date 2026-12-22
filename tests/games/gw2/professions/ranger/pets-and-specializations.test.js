@@ -1072,16 +1072,6 @@ test('Untamed Hammer previews and availability follow initial and live states fo
   }
 });
 
-test('Cancelled Hammer casts also share their recharge with the other variant', () => {
-  const result = simulate('Untamed', [{ type: 'cast', skillId: ID.WILD_SWING, interruptMs: 1 }], {
-    primaryWeapon: 'Hammer'
-  });
-  assert.deepEqual(result.warnings, []);
-  const cooldowns = result.planningState.cooldownsBySkillId;
-  assert.ok(cooldowns[ID.WILD_SWING].readyAtMs > 0);
-  assert.equal(cooldowns[ID.WILD_SWING].readyAtMs, cooldowns[ID.UNLEASHED_WILD_SWING].readyAtMs);
-});
-
 test('Untamed exposes and executes all three natural pet commands only with the ranger unleashed', () => {
   const commands = [ID.FELINE_BITE, ID.FURIOUS_POUNCE, ID.FELINE_MAUL];
   const config = { selectedPet: 'Tiger', initialUntamedState: 'Ranger' };

@@ -661,7 +661,8 @@ test('Artillery Slash spends captured rounds once and successful ammunition trai
     selectedTraitIds: [TRAIT.FIERCE_AS_FIRE]
   });
   assert.deepEqual(canceled.warnings, []);
-  assert.equal(observedRuntime(canceled).cooldownController.readAmmo(ID.ARTILLERY_SLASH).charges, 0);
+  const magazine = observedRuntime(canceled).cooldownController.readAmmo(ID.ARTILLERY_SLASH);
+  assert.equal(magazine.charges, magazine.maximum);
   assert.equal(canceled.totalDamage, 0);
   assert.equal(
     canceled.events.some((event) => event.sourceId === TRAIT.FIERCE_AS_FIRE),

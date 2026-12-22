@@ -503,14 +503,10 @@ function restartThiefInfiltratorsSignet(runtime: ThiefRuntime): void {
   infiltratorsSignetPassive.restart(runtime, nextInfiltratorsSignetPulse(runtime));
 }
 
-/** The signet owns its passive cadence across activation, cancellation, and cooldown resets. */
+/** The signet owns its passive cadence across activation and cooldown resets. */
 export const infiltratorsSignetLifecycle = {
   ...infiltratorsSignetPassive.hooks,
   initialize: restartThiefInfiltratorsSignet,
   sideEffectHandlers: { 'thief.restart-signet': restartThiefInfiltratorsSignet },
-  onCastCancel(runtime, cast) {
-    // Restart only after the cancelled signet's recharge has settled.
-    if (cast.skill.id === ID.INFILTRATORS_SIGNET) restartThiefInfiltratorsSignet(runtime);
-  },
   onCooldownReset: restartThiefInfiltratorsSignet
 } satisfies RuntimeHooks<ThiefRuntimeState, ThiefSkill>;

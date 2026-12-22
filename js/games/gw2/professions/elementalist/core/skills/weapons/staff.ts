@@ -172,7 +172,6 @@ export const ELEMENTALIST_CORE_STAFF_SKILL_MECHANICS: Readonly<Record<number, Sk
     cooldown: 30,
     skillFamily: 'Weapon skill',
     castTimeMs: 2840,
-    meteorCancelCooldown: 4,
     meteorSmallTargetHitChance: 0.25,
     meteorDamageReductionPerHit: 0.1,
     meteorMinimumDamageFactor: 0.2,

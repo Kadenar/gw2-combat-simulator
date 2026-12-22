@@ -3,7 +3,6 @@ import { defineFields, numberField } from '#gw2/platform/skills/field-specs.js';
 /** Core Elementalist skill fields consumed by its weapon and summon mechanics. */
 export const ELEMENTALIST_CORE_SKILL_FIELDS = defineFields(
   {
-    meteorCancelCooldown: numberField({ unit: 'seconds', patch: 'advanced' }),
     // A point target covers one quarter of the shower area; stochastic runs sample each committed impact.
     meteorSmallTargetHitChance: numberField({ unit: 'probability', maximum: 1, patch: 'advanced' }),
     meteorDamageReductionPerHit: numberField({ unit: 'fraction', maximum: 1, patch: 'primary' }),

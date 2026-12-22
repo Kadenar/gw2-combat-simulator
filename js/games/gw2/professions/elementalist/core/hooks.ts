@@ -39,7 +39,6 @@ import {
   beginElementalistSpearCast,
   elementalistSpearLifecycle
 } from '#gw2/professions/elementalist/core/mechanics/spear.js';
-import { elementalistStaffLifecycle } from '#gw2/professions/elementalist/core/mechanics/staff.js';
 import {
   auraAccepted,
   controlAccepted,
@@ -134,6 +133,5 @@ export const elementalistCoreHooks = composeRuntimeHooks<ElementalistRuntimeStat
   elementalistRockBarrierLifecycle,
   elementalistHammerOrbLifecycle,
   elementalistPistolLifecycle,
-  elementalistStaffLifecycle,
   elementalistSpearLifecycle
 ]);

@@ -567,7 +567,7 @@ test("Dragon's Roar consumes its captured rounds on accepted uses", () => {
     { secondaryWeapon: 'Pistol' }
   );
   assert.deepEqual(cancelled.warnings, []);
-  assert.equal(cancelled.planningState.ammoBySkillId[ID.DRAGONS_ROAR].charges, 0);
+  assert.ok(cancelled.planningState.ammoBySkillId[ID.DRAGONS_ROAR].charges > 0);
   assert.equal(
     cancelled.resolvedEvents.some((event) => event.type === 'damage'),
     false

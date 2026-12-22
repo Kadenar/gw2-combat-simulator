@@ -3,14 +3,8 @@ import { strikeEffectTicks } from '#gw2/platform/effects/authoring.js';
 import type { SkillEffect, StrikeTick } from '#gw2/platform/effects/types.js';
 import type { RuntimeCast } from '#gw2/platform/execution/cast-contracts.js';
 import { cancelledBeforeEffectCommit } from '#gw2/platform/execution/cast-effects.js';
-import type { RuntimeHooks } from '#gw2/platform/profession-definition/runtime-hooks.js';
 import { skillNumber } from '#gw2/platform/skills/balance-profiles.js';
-import { ELEMENTALIST_SKILL_IDS as ID } from '#gw2/professions/elementalist/data/ids.js';
-import type {
-  ElementalistRuntime,
-  ElementalistRuntimeState,
-  ElementalistSkill
-} from '#gw2/professions/elementalist/types.js';
+import type { ElementalistRuntime, ElementalistSkill } from '#gw2/professions/elementalist/types.js';
 import { clamp } from '#kernel/core/numeric.js';
 
 /** Missed or uncommitted impacts do not consume falloff, and each activation owns its hit sequence. */
@@ -64,15 +58,3 @@ export function selectMeteorShowerImpacts(
     return ticks ? [{ ...effect, ticks }] : [];
   });
 }
-
-/** Cancelling before any meteor commits replaces normal recharge with the fixed cancellation cooldown. */
-export const elementalistStaffLifecycle = {
-  onCastCancel(runtime, cast) {
-    if (cast.skill.id !== ID.METEOR_SHOWER) return;
-
-    runtime.cooldownController.setReadyAt(
-      cast.skill.id,
-      runtime.time + skillNumber(cast.skill, 'meteorCancelCooldown')
-    );
-  }
-} satisfies RuntimeHooks<ElementalistRuntimeState, ElementalistSkill>;

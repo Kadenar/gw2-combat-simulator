@@ -29,7 +29,7 @@ test('Written in Stone grants the aura belonging to the completed signet', () =>
 });
 
 // Sample live precision across activation and recovery so the passive cannot drift from the shared cooldown owner.
-test('Signet of Fire precision follows recharge and resets unless Written in Stone preserves it', () => {
+test('Signet of Fire precision follows recharge and resets unless the cast is cut or Written in Stone preserves it', () => {
   for (const traited of [false, true]) {
     for (const interrupted of [false, true]) {
       for (const reset of [false, true]) {
@@ -59,7 +59,7 @@ test('Signet of Fire precision follows recharge and resets unless Written in Sto
         assert.deepEqual(result.warnings, []);
         assert.deepEqual(
           samples,
-          [1180, 1180, traited ? 1180 : 1000, 1180],
+          [1180, 1180, traited || interrupted ? 1180 : 1000, 1180],
           JSON.stringify({ traited, interrupted, reset })
         );
       }

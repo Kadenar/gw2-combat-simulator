@@ -92,11 +92,11 @@ export function createCastExecution<T extends object>(
 
     if (!inFlight.get(cast.skill.id)?.size) inFlight.delete(cast.skill.id);
 
-    if (cast.usesAmmo) {
+    if (cast.usesAmmo && !cast.cancelledBeforeCommit) {
       cooldownController.spendAmmo(cast.skill, cast.rechargeStart, cast.rechargeWork);
       const lockoutStart = gw2Time(cast.rechargeStart + (cast.skill.ammoLockoutOffsetMs ?? 0) / 1000);
       cooldownController.setAmmoLockout(cast.skill, cast.ammoLockoutWork, lockoutStart);
-    } else if (cast.rechargeWork > 0 && cast.skill.rechargeOwner == null)
+    } else if (!cast.cancelledBeforeCommit && cast.rechargeWork > 0 && cast.skill.rechargeOwner == null)
       cooldownController.startRecharge(cast.skill, cast.rechargeStart, cast.rechargeWork, cast.rechargeCompanionId);
 
     const cancelled = cast.cancelledBeforeCommit;
@@ -260,9 +260,8 @@ export function createCastExecution<T extends object>(
     const missingInterruptCommit =
       interrupted && skill.interruptMode !== 'per-packet' && interruptCommitCutoffs(skill).length === 0;
     const baseWork = rechargeWorkFor(skill);
-    const rechargeWork = cancelled
-      ? baseWork
-      : (profession.reserveRecharge?.(runtime.mechanics, skill, baseWork) ?? baseWork);
+    // A cast cut before it commits does nothing, so it neither recharges nor spends one-shot recharge benefits.
+    const rechargeWork = cancelled ? 0 : (profession.reserveRecharge?.(runtime.mechanics, skill, baseWork) ?? baseWork);
     const usesAmmo = cooldownController.ensureAmmo(skill);
     const rechargeOffset = (skill.rechargeOffsetMs ?? 0) / 1000;
     // Reserve the selected skill's declarative recharge anchor once so completion uses the accepted value.
