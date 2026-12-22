@@ -97,6 +97,17 @@ export function createStrikePacketMatcher(
           }));
         })
       : [];
+    // A recast can land hits where the cut cast would have landed its own. Those hits do not prove the cut cast fired.
+    const belongsToRecast = (time: number): boolean =>
+      context.recordedActions.some(
+        (other) =>
+          other.rawSkillId === action.rawSkillId &&
+          other.start > action.start &&
+          packets.some(
+            (packet) =>
+              packet.timingExplicit && Math.abs(time - other.start - packet.offsetMs) <= EFFECT_PACKET_TOLERANCE_MS
+          )
+      );
     const used = new Set<number>();
     // Used events count matched packets; explicit timing is checked only for those matches.
     let matchedTimingsExplicit = true;
@@ -136,7 +147,8 @@ export function createStrikePacketMatcher(
         observedAfterInterrupt &&
         packet.persistsAfterInterrupt &&
         packet.interruptCommitMs != null &&
-        replayInterruptMs < packet.interruptCommitMs
+        replayInterruptMs < packet.interruptCommitMs &&
+        !belongsToRecast(match.event.time)
       )
         observedCommittedDelayedPacket = true;
     }

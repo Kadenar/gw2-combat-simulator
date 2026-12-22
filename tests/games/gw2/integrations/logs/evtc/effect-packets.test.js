@@ -4,6 +4,51 @@ import test from 'node:test';
 import { createStrikePacketMatcher } from '#gw2/integrations/logs/evtc/rotation/effect-packets.js';
 import { event, EVTC_FIXTURE_PLAYER, log } from '#tests/helpers/evtc-fixture.js';
 
+// A field recast can pulse at times when the cut cast would also have pulsed. Only the cut cast's own hit proves it fired.
+test('hits from a recast do not prove that the cut cast committed', () => {
+  const skill = {
+    id: 1,
+    name: 'Fixture Field',
+    castTimeMs: 500,
+    interruptCommitMs: 300,
+    effects: [
+      {
+        type: 'strike',
+        ticks: [300, 1300, 2300].map((atMs) => ({ atMs, coefficient: 1 })),
+        timingAnchor: 'castStart',
+        timingScale: 'fixed',
+        persistsAfterInterrupt: true
+      }
+    ]
+  };
+  const action = (start, duration, status, eventIndex) => ({
+    rawSkillId: 1,
+    rawName: skill.name,
+    start,
+    end: start + duration,
+    eventIndex,
+    status
+  });
+  const cut = action(1000, 200, 'reduced', 0);
+  const recast = action(2000, 500, 'completed', 1);
+  for (const [hits, committed] of [
+    [[2300, 3300, 4300], false],
+    [[1300, 2300, 3300, 4300], true]
+  ]) {
+    const match = createStrikePacketMatcher({
+      catalog: { skills: [skill], skillsById: new Map([[1, skill]]) },
+      profile: { professionId: 'mesmer', specializationName: 'Mirage', skillNameAliases: {}, skillIdAliases: {} },
+      playerAddress: EVTC_FIXTURE_PLAYER,
+      recordedActions: [cut, recast],
+      log: log({
+        skills: [{ id: 1, name: skill.name }],
+        events: hits.map((time) => event({ time, skillId: 1, value: 10 }))
+      })
+    });
+    assert.equal(match(cut).observedCommittedDelayedPacket, committed);
+  }
+});
+
 // Reconstruction must retain authored packet evidence for false-stop recovery, even when skills transform effects.
 test('packet matching retains observed evidence for skills with acceptance transforms', () => {
   for (const transformed of [false, true]) {

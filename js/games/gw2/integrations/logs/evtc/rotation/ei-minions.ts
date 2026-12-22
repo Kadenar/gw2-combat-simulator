@@ -50,6 +50,9 @@ function samePosition(a: ParsedEvtcEvent, b: ParsedEvtcEvent, plane: 'xy' | 'xyz
   return (left[0] - right[0]) ** 2 + (left[1] - right[1]) ** 2 + heightDifference ** 2 < 1e-6;
 }
 
+// A clone's marker and shatter visual can land in neighboring server updates, so allow one 40 ms action tick.
+const CLONE_SHATTER_VISUAL_WINDOW_MS = 40;
+
 /** EI MesmerHelper excludes clone shatter visuals and distinguishes Mind Wrack from Distortion and its ammo variant. */
 export function eiMesmerShatters(context: EvtcProfessionReconstructionContext): EvtcRecordedRotationAction[] {
   const { log, profile, playerAddress } = context;
@@ -72,7 +75,10 @@ export function eiMesmerShatters(context: EvtcProfessionReconstructionContext): 
 
       if (
         skillId == null ||
-        cloneEffects.some((e) => Math.abs(e.event.time - event.time) < 10 && samePosition(e.event, event, 'xyz'))
+        cloneEffects.some(
+          (e) =>
+            Math.abs(e.event.time - event.time) < CLONE_SHATTER_VISUAL_WINDOW_MS && samePosition(e.event, event, 'xyz')
+        )
       )
         return [];
 

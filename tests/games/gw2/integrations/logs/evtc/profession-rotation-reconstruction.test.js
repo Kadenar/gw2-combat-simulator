@@ -161,9 +161,10 @@ test('Cry of Frustration and Diversion reject same-caster clone visuals and unav
         eiMesmerShatters(context('mesmer', specialization, [...mappings, { ...visual, ...overrides }, ...extra]));
       assert.equal(find()[0]?.rawSkillId, skillId);
       assert.deepEqual(find([{ ...visual, skillId: 78 }]), []);
-      assert.deepEqual(find([{ ...visual, skillId: 78, time: 109 }]), []);
+      assert.deepEqual(find([{ ...visual, skillId: 78, time: 139 }]), []);
+      assert.deepEqual(find([{ ...visual, skillId: 78, time: 88 }]), []);
       assert.equal(find([{ ...visual, skillId: 78, target: visual.target + (1n << 32n) }])[0]?.rawSkillId, skillId);
-      assert.equal(find([{ ...visual, skillId: 78, time: 110 }])[0]?.rawSkillId, skillId);
+      assert.equal(find([{ ...visual, skillId: 78, time: 140 }])[0]?.rawSkillId, skillId);
       assert.equal(find([{ ...visual, skillId: 78, source: 0x9999n }])[0]?.rawSkillId, skillId);
       assert.deepEqual(find([], { source: 0x9999n }), []);
     }
