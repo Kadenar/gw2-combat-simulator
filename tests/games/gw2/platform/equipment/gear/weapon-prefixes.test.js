@@ -36,6 +36,7 @@ test('new prefixes load in every gear slot and use ascended attribute budgets', 
     ],
     ["Knight's", "Berserker's", { Toughness: 'Power', Power: 'Precision', Precision: 'Ferocity' }],
     ["Harrier's", "Berserker's", { Power: 'Power', 'Healing Power': 'Precision', Concentration: 'Ferocity' }],
+    ['Carrion', 'Sinister', { 'Condition Damage': 'Condition Damage', Power: 'Power', Vitality: 'Precision' }],
     [
       'Seraph',
       "Plaguedoctor's",
