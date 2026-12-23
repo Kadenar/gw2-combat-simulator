@@ -225,6 +225,23 @@ export const GEAR_STATS = {
     Weapon2: { Power: 90, Precision: 90, 'Condition Damage': 125 },
     Weapon2H: { Power: 179, Precision: 179, 'Condition Damage': 251 }
   },
+  Carrion: {
+    Helm: { 'Condition Damage': 63, Power: 45, Vitality: 45 },
+    Shoulders: { 'Condition Damage': 47, Power: 34, Vitality: 34 },
+    Chest: { 'Condition Damage': 141, Power: 101, Vitality: 101 },
+    Gloves: { 'Condition Damage': 47, Power: 34, Vitality: 34 },
+    Leggins: { 'Condition Damage': 94, Power: 67, Vitality: 67 },
+    Boots: { 'Condition Damage': 47, Power: 34, Vitality: 34 },
+    Amulet: { 'Condition Damage': 157, Power: 108, Vitality: 108 },
+    Ring1: { 'Condition Damage': 126, Power: 85, Vitality: 85 },
+    Ring2: { 'Condition Damage': 126, Power: 85, Vitality: 85 },
+    Accessory1: { 'Condition Damage': 110, Power: 74, Vitality: 74 },
+    Accessory2: { 'Condition Damage': 110, Power: 74, Vitality: 74 },
+    Back: { 'Condition Damage': 63, Power: 40, Vitality: 40 },
+    Weapon1: { 'Condition Damage': 125, Power: 90, Vitality: 90 },
+    Weapon2: { 'Condition Damage': 125, Power: 90, Vitality: 90 },
+    Weapon2H: { 'Condition Damage': 251, Power: 179, Vitality: 179 }
+  },
   Rabid: {
     Helm: { Toughness: 45, Precision: 45, 'Condition Damage': 63 },
     Shoulders: { Toughness: 34, Precision: 34, 'Condition Damage': 47 },
