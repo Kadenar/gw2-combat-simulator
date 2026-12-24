@@ -21,7 +21,7 @@ import { ENGINEER_TRAIT_IDS } from '#gw2/professions/engineer/data/ids.js';
 import { engineerCatalog } from '#gw2/professions/engineer/profession.js';
 import { createGuardianCoreState } from '#gw2/professions/guardian/core/state.js';
 import { guardianCatalog } from '#gw2/professions/guardian/profession.js';
-import { reactToAshesHit } from '#gw2/professions/guardian/specializations/firebrand/mechanics/ashes.js';
+import { grantAshes, reactToAshesHit } from '#gw2/professions/guardian/specializations/firebrand/mechanics/ashes.js';
 import { firebrandState } from '#gw2/professions/guardian/specializations/firebrand/state.js';
 import { mesmerControlAccepted } from '#gw2/professions/mesmer/core/mechanics/trigger-points.js';
 import { MESMER_TRAIT_IDS } from '#gw2/professions/mesmer/data/ids.js';
@@ -504,7 +504,6 @@ test('Magebane Tether admits a burst at its native recharge boundary', () => {
 
 test('Guardian charge procs stay blocked at the exact ICD boundary', () => {
   const state = firebrandState.create({ config: {}, catalog: guardianCatalog });
-  state.ashes.grants.push({ count: 2, expiresAt: 10 });
   state.ashes.readyAt = READY_AT;
   const { context, procs, conditions } = professionContext({
     id: 'guardian',
@@ -513,6 +512,16 @@ test('Guardian charge procs stay blocked at the exact ICD boundary', () => {
     specialization: state,
     kind: 'Firebrand'
   });
+  grantAshes(
+    { ...context, time: 0, scheduleExpiry() {} },
+    {
+      source: 'epilogue',
+      cause: { type: 'buff', at: 0 },
+      charges: 2,
+      lifetimeSeconds: 10,
+      recipients: { includesSelf: true, maximumAllies: 0 }
+    }
+  );
   const event = { type: 'damage', actorType: 'player', coefficient: 1, at: READY_AT };
 
   reactToAshesHit(context, event);
@@ -522,6 +531,7 @@ test('Guardian charge procs stay blocked at the exact ICD boundary', () => {
   reactToAshesHit(context, { ...event, at: AFTER_READY_AT });
   assert.equal(state.ashes.grants[0].count, 1);
   assert.equal(conditions.length, 1);
+  assert.equal(conditions[0].skillName, 'Epilogue: Ashes of the Just');
   assert.equal(procs.length, 1);
 });
 

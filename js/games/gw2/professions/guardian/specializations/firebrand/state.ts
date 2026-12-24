@@ -19,11 +19,14 @@ export interface AshesPool<T extends Batch = Batch> {
   readyAt: number;
 }
 
-export interface AlliedAshesGrant extends Batch {
+export interface AshesGrant extends Batch {
+  source: { priority: number; skillName: string; name: string; traitId?: string; proc?: ProcActivation };
+}
+
+export interface AlliedAshesGrant extends AshesGrant {
   cause: Gw2ResolverEvent | null;
   activationId?: string;
   triggeredBy?: string;
-  source: { priority: number; skillName: string; name: string; traitId?: string; proc?: ProcActivation };
 }
 
 export interface GuardianFirebrandState {
@@ -31,7 +34,7 @@ export interface GuardianFirebrandState {
   /** Tome activation suppresses passives independently of the skill cooldown controller. */
   tomeDormantReadyAt: Record<GuardianVirtue, number>;
   tomePages: DiscreteResourceClock;
-  ashes: AshesPool;
+  ashes: AshesPool<AshesGrant>;
   alliedAshes: Record<number, AshesPool<AlliedAshesGrant>>;
   swiftScholarTome: string;
   swiftScholarCount: number;
@@ -68,7 +71,10 @@ export function projectFirebrandPlanningState(input: Gw2PlanningStateInput<Speci
   return {
     [STATE.ACTIVE_TOME]: state.activeTome,
     [STATE.TOME_PAGES]: state.tomePages,
-    [STATE.ASHES]: state.ashes,
+    [STATE.ASHES]: {
+      readyAt: state.ashes.readyAt,
+      grants: state.ashes.grants.map(({ count, expiresAt }) => ({ count, expiresAt }))
+    },
     [STATE.VIRTUE_READY_AT]: state.tomeDormantReadyAt,
     [STATE.SWIFT_SCHOLAR_COUNT]: state.swiftScholarCount
   };
