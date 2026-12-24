@@ -590,7 +590,7 @@ test('Swoop can finish a Flame Trap only while its field is active', () => {
   );
 });
 
-test('Relic of the Eagle boosts the Ranger below half health without boosting pet strikes', () => {
+test('Relic of the Eagle excludes pet strikes and activates below 50% target health', () => {
   const hits = (relic, fixedHealthFraction) => {
     const result = simulate('Core', [ID.SLASH_ID_12474, wait(3000)], {
       relic,
@@ -604,6 +604,7 @@ test('Relic of the Eagle boosts the Ranger below half health without boosting pe
       pet: strikes.filter((event) => event.source === 'ranger-pet').map((event) => event.damage)
     };
   };
+
   const base = hits('', 0.49);
   const eagle = hits('Eagle', 0.49);
   assert.ok(base.pet.length > 0);
