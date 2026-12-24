@@ -21,6 +21,7 @@ import {
 import {
   firebrandState,
   type AlliedAshesGrant,
+  type AshesGrant,
   type AshesPool
 } from '#gw2/professions/guardian/specializations/firebrand/state.js';
 import type {
@@ -37,6 +38,8 @@ const ASHES = 'guardian.firebrand.ashes';
 
 const FIREBRAND_ASHES_EXPIRE = 'guardian.firebrand.ashes-expiry';
 
+const epilogueSource = { priority: 0, skillName: 'Epilogue: Ashes of the Just', name: 'Ashes of the Just' };
+
 interface AshesGrantAdmission {
   readonly buff: SkillEffect;
 }
@@ -45,6 +48,7 @@ interface AshesGrantRequest {
   readonly source: 'epilogue' | 'fervid-conviction';
   readonly cause: Gw2ResolverEvent;
   readonly charges: number;
+  readonly allyCharges?: number;
   readonly lifetimeSeconds: number;
   readonly recipients: { readonly includesSelf: boolean; readonly maximumAllies: number };
 }
@@ -64,27 +68,30 @@ export function resolveAshesGrantData(
 export function grantAshes(runtime: GuardianRuntime, request: AshesGrantRequest): void {
   const expiresAt = gw2EffectExpiresAt(runtime.time, request.lifetimeSeconds);
   const state = firebrandState.from(runtime.profession);
-  const batch = createBatch(request.charges, expiresAt);
   runtime.scheduleExpiry(FIREBRAND_ASHES_EXPIRE, expiresAt, undefined, { priority: 10 });
 
-  if (request.recipients.includesSelf) {
-    state.ashes.grants = appendBatch(state.ashes.grants, batch, runtime.time, { order: 'insertion' });
-  }
-
-  // Self-only grants never touch the allied controller.
-  if (request.recipients.maximumAllies <= 0) return;
-
+  // All personal and allied charges from one Swift Scholar refund share one trait activation.
   const source =
     request.source === 'epilogue'
-      ? { priority: 0, skillName: 'Epilogue: Ashes of the Just', name: 'Ashes of the Just' }
+      ? epilogueSource
       : {
           priority: 5,
           skillName: 'Fervid Conviction',
           name: 'Fervid Conviction',
           traitId: TRAIT.FERVID_CONVICTION,
-          // All allied burns from this grant count as one trait activation in the damage report.
           proc: runtime.effects.createProcActivation()
         };
+
+  if (request.recipients.includesSelf) {
+    const grant = { ...createBatch(request.charges, expiresAt), source };
+    state.ashes.grants = appendBatch(state.ashes.grants, grant, runtime.time, { order: 'insertion' });
+  }
+
+  const allyCharges = request.allyCharges ?? request.charges;
+
+  if (request.recipients.maximumAllies <= 0 || allyCharges <= 0) return;
+
+  const batch = createBatch(allyCharges, expiresAt);
   // One strike opportunity per ally spends the oldest live grant and credits its original source.
   runtime.alliedStrikes.registerRecipients(
     (allyIndex, cause) => {
@@ -144,9 +151,13 @@ function spendAshesCharge<T extends Batch>(
 }
 
 type AshesTrigger =
-  | { readonly kind: 'self'; readonly strike: GuardianResolverEvent; readonly icon?: string }
-  | { readonly kind: 'ally'; readonly grant: AlliedAshesGrant; readonly opportunity: AlliedStrikeOpportunity }
-  | { readonly kind: 'inspection'; readonly cause: Gw2ResolverEvent; readonly icon?: string };
+  | {
+      readonly kind: 'self';
+      readonly strike: GuardianResolverEvent;
+      readonly source: AshesGrant['source'];
+      readonly icon?: string;
+    }
+  | { readonly kind: 'ally'; readonly grant: AlliedAshesGrant; readonly opportunity: AlliedStrikeOpportunity };
 
 // Identity and payload construction are shared; causal fields remain trigger-specific.
 function buildAshesBurningPacket(resolved: ResolvedAshes, trigger: AshesTrigger): Gw2ResolverEvent {
@@ -179,13 +190,12 @@ function ashesTriggerAttribution(trigger: AshesTrigger) {
     };
   }
 
-  const event = trigger.kind === 'self' ? trigger.strike : trigger.cause;
+  const { strike: event, source } = trigger;
   return {
     at: event.at,
-    skillName: 'Epilogue: Ashes of the Just',
-    procType: 'profession' as const,
-    icon: trigger.icon,
-    name: 'Ashes of the Just - Burning',
+    skillName: source.skillName,
+    ...(source.traitId ? { traitId: source.traitId } : { procType: 'profession' as const, icon: trigger.icon }),
+    name: `${source.name} - Burning`,
     activationId: event.activationId,
     causalOrder: event.causalOrder ?? event.eventOrder
   };
@@ -201,31 +211,29 @@ export function reactToAshesHit(context: GuardianResolverContext, event: Guardia
     event.at
   );
 
-  if (spent) emitPersonalAshes(context, event, spent.resolved, 'self');
+  if (spent) emitPersonalAshes(context, event, spent.resolved, spent.grant.source);
 }
 
 /** Inspect a single selected charge without installing or consuming live charges. */
 export function emitAshesForInspection(context: GuardianResolverContext, event: GuardianResolverEvent): void {
   const resolved = resolveAshes({ catalog: context.helpers, traits: context.traits });
 
-  if (resolved) emitPersonalAshes(context, event, resolved, 'inspection');
+  if (resolved) emitPersonalAshes(context, event, resolved, epilogueSource);
 }
 
-/** Personal and inspection packets share payload and attribution, while allies keep ordinary controller delivery. */
+/** Credit the granting source while retaining the consuming strike's activation and reaction order. */
 function emitPersonalAshes(
   context: GuardianResolverContext,
   event: GuardianResolverEvent,
   resolved: ResolvedAshes,
-  kind: 'self' | 'inspection'
+  source: AshesGrant['source']
 ): void {
   const icon = context.helpers.skillsById.get(ID.ASHES_OF_THE_JUST)?.icon;
   context.effects.emit({
     kind: 'packet',
     settlement: 'reaction',
-    event: buildAshesBurningPacket(
-      resolved,
-      kind === 'self' ? { kind, strike: event, icon } : { kind, cause: event, icon }
-    )
+    proc: source.proc,
+    event: buildAshesBurningPacket(resolved, { kind: 'self', strike: event, source, icon })
   });
   context.effects.emit({
     kind: 'announcement',

@@ -60,6 +60,40 @@ function run({
 const burns = (result) =>
   result.resolvedEvents.filter((event) => event.type === 'condition' && event.sourceId === ashesBurningSkill.id);
 
+test('Fervid owns both personal burns and any allied burns from the same activation without an Epilogue cast', () => {
+  const rotation = [
+    ID.TOME_OF_JUSTICE,
+    ID.SEARING_SPELL,
+    ID.SEARING_SPELL,
+    ID.SEARING_SPELL,
+    wait(1000),
+    ID.SEARING_SPELL,
+    wait(1000),
+    ID.SEARING_SPELL,
+    wait(6000)
+  ];
+  for (const count of [0, 2]) {
+    const simulate = (selectedTraitIds) =>
+      runGuardian(rotation, { specialization: 'Firebrand', selectedTraitIds, allies: { count, strikesPerSecond: 2 } });
+    const result = simulate([TRAIT.FERVID_CONVICTION]);
+    assert.deepEqual(result.warnings, []);
+    const applications = burns(result);
+    assert.equal(applications.length, 2 + count);
+    assert.ok(applications.every((event) => event.traitId === TRAIT.FERVID_CONVICTION));
+    const rows = skillBreakdownRows(result);
+    assert.ok(!rows.some((row) => row.name === 'Epilogue: Ashes of the Just'));
+    const fervid = rows.find((row) => row.name === 'Fervid Conviction');
+    assert.equal(fervid.hits, 1);
+    assert.equal(fervid.casts, 0);
+    assert.equal(
+      fervid.total,
+      applications.reduce((total, event) => total + event.damage, 0)
+    );
+    // Shared Burning ticks round across applications. Compare the two reports at displayed DPS precision.
+    assert.equal(Math.round(fervid.dps), Math.round(result.dps - simulate([]).dps));
+  }
+});
+
 test('allies spending one Fervid grant report one proc while Epilogue keeps its cast', () => {
   const result = runGuardian(
     [ID.TOME_OF_JUSTICE, ID.ASHES_OF_THE_JUST, ID.SEARING_SPELL, ID.SEARING_SPELL, wait(3000)],

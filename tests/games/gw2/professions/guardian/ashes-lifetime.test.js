@@ -137,10 +137,17 @@ test('personal Ashes spend FIFO across grants with independent expiry and a shar
         [
           0.5,
           (runtime) =>
-            assert.deepEqual(runtime.profession.specialization.state.ashes.grants, [
-              { count: 1, expiresAt: gw2EffectExpiresAt(0.1, 5) },
-              { count: 2, expiresAt: gw2EffectExpiresAt(0.4, 1.2) }
-            ])
+            assert.deepEqual(
+              runtime.profession.specialization.state.ashes.grants.map(({ count, expiresAt, source }) => [
+                count,
+                expiresAt,
+                source.skillName
+              ]),
+              [
+                [1, gw2EffectExpiresAt(0.1, 5), 'Fervid Conviction'],
+                [2, gw2EffectExpiresAt(0.4, 1.2), 'Epilogue: Ashes of the Just']
+              ]
+            )
         ]
       ],
       initialize(runtime) {
@@ -149,8 +156,11 @@ test('personal Ashes spend FIFO across grants with independent expiry and a shar
     }
   );
   assert.deepEqual(
-    burns(result).map((event) => event.at),
-    [0.2, 1.4]
+    burns(result).map((event) => [event.at, event.skillName]),
+    [
+      [0.2, 'Fervid Conviction'],
+      [1.4, 'Fervid Conviction']
+    ]
   );
 });
 

@@ -13,6 +13,7 @@ import { rangerProfession } from '#gw2/professions/ranger/profession.js';
 import { wait } from '#tests/helpers/commands.js';
 import { createObservedProfessionSimulator, observedRuntime } from '#tests/helpers/observed-runtime.js';
 import { runRanger } from '#tests/helpers/ranger-simulation.js';
+import { assertFlooredDamageMultiplier } from '#tests/helpers/rounded-damage.js';
 
 const config = {
   primaryWeapon: 'Greatsword',
@@ -587,6 +588,28 @@ test('Swoop can finish a Flame Trap only while its field is active', () => {
     ),
     false
   );
+});
+
+test('Relic of the Eagle boosts the Ranger below half health without boosting pet strikes', () => {
+  const hits = (relic, fixedHealthFraction) => {
+    const result = simulate('Core', [ID.SLASH_ID_12474, wait(3000)], {
+      relic,
+      target: { ...config.target, fixedHealthFraction },
+      criticalDamageMode: 'averaged'
+    });
+    assert.deepEqual(result.warnings, []);
+    const strikes = result.resolvedEvents.filter((event) => event.type === 'damage');
+    return {
+      player: strikes.find((event) => event.actorType === 'player').damage,
+      pet: strikes.filter((event) => event.source === 'ranger-pet').map((event) => event.damage)
+    };
+  };
+  const base = hits('', 0.49);
+  const eagle = hits('Eagle', 0.49);
+  assert.ok(base.pet.length > 0);
+  assert.deepEqual(eagle.pet, base.pet);
+  assertFlooredDamageMultiplier(eagle.player, base.player, 1.1);
+  assert.deepEqual(hits('Eagle', 0.5), base);
 });
 
 test('Fang and Claw changes independent critical stats only for eligible pets', () => {
