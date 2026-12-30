@@ -19,7 +19,10 @@ import { SIGIL_GROUPS, SIGIL_NAMES } from '#gw2/platform/equipment/sigils/catalo
 test('equipment dropdown labels expose their effects without hover text', () => {
   assert.equal(prefixOptionLabel("Berserker's"), "Berserker's - Power, Precision, Ferocity");
   assert.equal(prefixOptionLabel("Berserker's", 'Helm'), "Berserker's - +63 Power, +45 Precision, +45 Ferocity");
+  assert.equal(prefixOptionLabel('Carrion', 'Weapon2H'), 'Carrion - +251 Condition Damage, +179 Power, +179 Vitality');
   assert.equal(runeOptionLabel('Scholar'), 'Scholar - +175 Power, +225 Ferocity');
+  assert.ok(RUNE_GROUPS.find((group) => group.label === 'Precision').items.includes('Ranger'));
+  assert.equal(runeOptionLabel('Ranger'), 'Ranger - +300 Precision, +100 Ferocity');
   assert.equal(sigilOptionLabel('Force'), 'Force - +5% strike damage');
   assert.equal(sigilOptionLabel('Strength'), 'Strength - Might for 10s on critical hit (1s CD)');
   assert.equal(sigilOptionLabel('Air'), 'Air - 1.1 coefficient strike on critical hit (3s CD)');
@@ -117,6 +120,7 @@ test('gear prefixes and sigils are sorted into Power and Condition groups', () =
     {
       label: 'Condition',
       items: [
+        'Carrion',
         'Celestial',
         'Dire',
         'Grieving',

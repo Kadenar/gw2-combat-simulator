@@ -109,20 +109,10 @@ function grantFervidAshes(runtime: GuardianRuntime, { cast }: { readonly cast: R
     source: 'fervid-conviction',
     cause: guardianCastCause(runtime, cast),
     charges: stacks,
+    allyCharges: balanceNumber(runtime.helpers, TRAIT.FERVID_CONVICTION, 'allyStacks'),
     lifetimeSeconds: duration,
-    recipients: { includesSelf: true, maximumAllies: 0 }
+    recipients: { includesSelf: true, maximumAllies: maximumTargets - 1 }
   });
-  // Self and allies share expiry and ownership, but receive separate charge counts.
-  const allyStacks = balanceNumber(runtime.helpers, TRAIT.FERVID_CONVICTION, 'allyStacks');
-
-  if (allyStacks > 0)
-    grantAshes(runtime, {
-      source: 'fervid-conviction',
-      cause: guardianCastCause(runtime, cast),
-      charges: allyStacks,
-      lifetimeSeconds: duration,
-      recipients: { includesSelf: false, maximumAllies: maximumTargets - 1 }
-    });
 
   runtime.effects.emit({
     kind: 'announcement',

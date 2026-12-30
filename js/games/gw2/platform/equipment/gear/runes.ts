@@ -14,6 +14,7 @@ export const RUNE_DATA = {
   Infiltration: { stats: { Power: 175, Precision: 225 }, durations: {} },
   Thief: { stats: { Precision: 300, 'Condition Damage': 100 }, durations: {} },
   Eagle: { stats: { Precision: 175, Ferocity: 225 }, durations: {} },
+  Ranger: { stats: { Precision: 300, Ferocity: 100 }, durations: {} },
   Golemancer: { stats: { Precision: 100, Ferocity: 300 }, durations: {} },
   // ── Condition ──
   Trapper: { stats: { 'Condition Damage': 300 }, durations: { 'Condition Duration': 15 } },
@@ -106,7 +107,7 @@ export const RUNE_NAMES = [...Object.keys(RUNE_DATA)].sort((a, b) => a.localeCom
 
 export const RUNE_GROUPS = [
   { label: 'Power', items: ['Dragonhunter', 'Scholar', 'Mesmer'] },
-  { label: 'Precision', items: ['Deadeye', 'Infiltration', 'Thief', 'Eagle', 'Golemancer'] },
+  { label: 'Precision', items: ['Deadeye', 'Infiltration', 'Thief', 'Eagle', 'Ranger', 'Golemancer'] },
   { label: 'Condition', items: ['Trapper', 'Krait', 'Balthazar', 'Perplexity', 'Thorns', 'Afflicted', 'Tormenting'] },
   {
     label: 'Hybrid',

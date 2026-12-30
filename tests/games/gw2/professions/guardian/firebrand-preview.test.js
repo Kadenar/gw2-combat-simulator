@@ -14,7 +14,10 @@ import {
 } from '#gw2/professions/guardian/data/ids.js';
 import { guardianProfession } from '#gw2/professions/guardian/profession.js';
 import { resolveAshes } from '#gw2/professions/guardian/specializations/firebrand/ashes-tuning.js';
-import { emitAshesForInspection } from '#gw2/professions/guardian/specializations/firebrand/mechanics/ashes.js';
+import {
+  emitAshesForInspection,
+  grantAshes
+} from '#gw2/professions/guardian/specializations/firebrand/mechanics/ashes.js';
 import { firebrandControlAccepted } from '#gw2/professions/guardian/specializations/firebrand/mechanics/trigger-points.js';
 import { ashesBurningSkill } from '#gw2/professions/guardian/specializations/firebrand/skills/tome-skills.js';
 import { PROFESSION_STATE_IDS as STATE } from '#gw2/professions/state-ids.js';
@@ -326,7 +329,14 @@ test('Ashes inspection retains passive payload tuning with trait producers disab
       {
         at: 0.01,
         run(runtime) {
-          runtime.profession.specialization.state.ashes = { grants: [{ count: 7, expiresAt: 9 }], readyAt: 3 };
+          grantAshes(runtime, {
+            source: 'fervid-conviction',
+            cause: { type: 'buff', at: runtime.time },
+            charges: 7,
+            lifetimeSeconds: 9,
+            recipients: { includesSelf: true, maximumAllies: 0 }
+          });
+          runtime.profession.specialization.state.ashes.readyAt = 3;
           before = structuredClone(runtime.profession.specialization.state.ashes);
           emitAshesForInspection(runtime, { type: 'damage', at: runtime.time, activationId: 'inspection' });
           after = structuredClone(runtime.profession.specialization.state.ashes);
@@ -336,6 +346,8 @@ test('Ashes inspection retains passive payload tuning with trait producers disab
   });
   assert.deepEqual(after, before);
   const burn = result.resolvedEvents.find((event) => event.sourceId === 'guardian.ashes-of-the-just');
+  assert.equal(burn.skillName, 'Epilogue: Ashes of the Just');
+  assert.equal(burn.traitId, undefined);
   assert.equal(burn.duration, 4);
   assert.equal(
     result.resolvedEvents

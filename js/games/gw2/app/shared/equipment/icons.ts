@@ -86,6 +86,7 @@ export const EQUIPMENT_ICONS: Readonly<Record<string, string>> = {
   Pack: 'https://render.guildwars2.com/file/FEF77764F24C0548271F29337268970C092DA5D3/220717.png',
   Perplexity: 'https://render.guildwars2.com/file/F67A922A4624470EBAD493920DC1EE2616769E9D/619716.png',
   Rage: 'https://render.guildwars2.com/file/5F65FDA9D721B6BA5654E5ED29A42B01C04DF2DA/220719.png',
+  Ranger: 'https://render.guildwars2.com/file/74190770191950B5CD9439B93B487816959E9D3B/220729.png',
   Renegade: 'https://render.guildwars2.com/file/6701DC14A246E241E006A54D04206F01997ED8B9/1766391.png',
   Scholar: 'https://render.guildwars2.com/file/4378ABC0415950DAC6A05C76920392D72E242EC2/220736.png',
   Strength: 'https://render.guildwars2.com/file/F33F44776DFCB0D75B48005904E3C75456C4F5FA/220644.png',
