@@ -20,6 +20,7 @@ const pages = [
   'warrior.html'
 ];
 const runtimeAssets = [
+  path.join('data', 'gw2', 'api', 'v1', 'builds.json'),
   path.join('data', 'gw2', 'builds', 'elementalist', 'manifest.json'),
   path.join('data', 'gw2', 'rotations', 'elementalist', 'r-power-tempest-sword.json')
 ];

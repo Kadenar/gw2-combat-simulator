@@ -22,7 +22,6 @@
         "label": "Power (Rifle + Dagger / Pistol)",
         "build": "data/gw2/builds/thief/b-power-deadeye-rifle-dagger-pistol.json",
         "rotation": "data/gw2/rotations/thief/r-power-deadeye-rifle-dagger-pistol-bench.json",
-        "snowCrowsUrl": "https://snowcrows.com/builds/raids/thief/power-deadeye-m7-rifle-dagger-dagger",
         "upToDate": false,
         "benchmarkDps": 42231,
         "benchmarkDpsByHealth": {

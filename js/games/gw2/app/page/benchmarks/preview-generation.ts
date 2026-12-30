@@ -1,7 +1,46 @@
 import type { ProfessionSpecialization } from '#gw2/app/build/types.js';
+import { hasBenchmarkApm, type Benchmark } from '#gw2/app/page/benchmarks/model.js';
 import type { BenchmarkPreviewData, PreviewIcon } from '#gw2/app/page/benchmarks/preview-data.js';
 import type { BuildContextModule } from '#gw2/build-context/types.js';
+import { ATTRIBUTE_NAMES } from '#gw2/platform/attributes/inputs.js';
+import { normalizeTransitionDelays } from '#gw2/platform/execution/transition-lockouts.js';
 import type { CatalogEntity } from '#gw2/platform/skills/types.js';
+
+const publishedAttributes = {
+  ...ATTRIBUTE_NAMES,
+  criticalChancePercent: 'Critical Chance',
+  criticalDamagePercent: 'Critical Damage',
+  boonDurationPercent: 'Boon Duration',
+  conditionDurationPercent: 'Condition Duration'
+};
+
+/** Pair the saved benchmark with current starting-set totals, before temporary combat effects. */
+export function createBenchmarkStats(adapter: BuildContextModule, candidate: unknown, row: Benchmark) {
+  const build = adapter.toApplicationBuild(candidate);
+  const context = adapter.createBuildContext({
+    build,
+    patch: adapter.profession.resolvePatch({ id: 'current' }),
+    transitionDelays: normalizeTransitionDelays(undefined),
+    conditionTickOffsetMs: 0
+  });
+  const startingWeaponSet = build.startingWeaponSet === 2 ? 2 : 1;
+  const { attributes } = context.attributes(startingWeaponSet);
+  return {
+    benchmarkDps: row.benchmarkDps,
+    benchmarkApm: hasBenchmarkApm(row) ? row.benchmarkApm : null,
+    upToDate: row.upToDate !== false,
+    startingWeaponSet,
+    attributes: Object.fromEntries(
+      Object.entries(publishedAttributes).map(([key, name]) => {
+        const value = attributes[name]?.final;
+
+        if (!Number.isFinite(value)) throw new Error(`Invalid ${name} for ${row.build}`);
+
+        return [key, value];
+      })
+    )
+  };
+}
 
 function displayIcon(entity: CatalogEntity | undefined, name: string): PreviewIcon {
   return { name, ...(typeof entity?.icon === 'string' ? { icon: entity.icon } : {}) };

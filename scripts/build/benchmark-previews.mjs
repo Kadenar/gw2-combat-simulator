@@ -2,6 +2,8 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { createServer } from 'vite';
 
+const buildIndexPath = 'data/gw2/api/v1/builds.json';
+
 /** Evaluate source modules server-side so generation never relies on stale compiled dist modules. */
 export async function createPreviewGenerator(root) {
   const runner = await createServer({
@@ -27,22 +29,25 @@ export async function createPreviewGenerator(root) {
     async generate(requestedPath) {
       const { professionRegistry } = await runner.ssrLoadModule('/js/games/gw2/profession-registry.ts');
       const { readBenchmarks } = await runner.ssrLoadModule('/js/games/gw2/app/page/benchmarks/model.ts');
-      const { createBenchmarkPreview } = await runner.ssrLoadModule(
+      const { createBenchmarkPreview, createBenchmarkStats } = await runner.ssrLoadModule(
         '/js/games/gw2/app/page/benchmarks/preview-generation.ts'
       );
       const { benchmarkPreviewPath, validateBenchmarkPreview } = await runner.ssrLoadModule(
         '/js/games/gw2/app/page/benchmarks/preview-data.ts'
       );
       const assets = new Map();
+      const indexOnly = requestedPath === buildIndexPath;
+      const previewPath = indexOnly ? undefined : requestedPath;
+      const builds = new Map();
       for (const entry of professionRegistry) {
-        // Dev requests load only the requested profession and a manifest-listed build.
-        if (requestedPath && !requestedPath.startsWith(`data/gw2/benchmark-previews/${entry.id}/`)) continue;
+        // Individual preview requests skip the cross-profession index.
+        if (previewPath && !previewPath.startsWith(`data/gw2/benchmark-previews/${entry.id}/`)) continue;
 
         const manifest = JSON.parse(
           await readFile(path.join(root, 'data/gw2/builds', entry.id, 'manifest.json'), 'utf8')
         );
         const rows = readBenchmarks(entry, manifest).filter(
-          (row) => !requestedPath || benchmarkPreviewPath(row.build) === requestedPath
+          (row) => !previewPath || benchmarkPreviewPath(row.build) === previewPath
         );
 
         if (!rows.length) continue;
@@ -50,22 +55,38 @@ export async function createPreviewGenerator(root) {
         const adapter = await entry.loadBuildContext();
         for (const row of rows) {
           const fileName = benchmarkPreviewPath(row.build);
+          const includePreview = !indexOnly && !assets.has(fileName);
+          const url = previewPath ? undefined : row.snowCrowsUrl;
 
-          if (assets.has(fileName)) continue;
+          if (!includePreview && !url) continue;
 
           const candidate = JSON.parse(await readFile(path.join(root, row.build), 'utf8'));
-          const preview = createBenchmarkPreview(adapter, candidate, row.build);
-          validateBenchmarkPreview(preview, row.build);
-          assets.set(fileName, JSON.stringify(preview));
+
+          // Rotations can share a build file, but each Snow Crows page must identify one benchmark.
+          if (url) {
+            if (!/^https:\/\/snowcrows\.com\/builds\//.test(url)) throw new Error(`Invalid Snow Crows URL: ${url}`);
+
+            if (builds.has(url)) throw new Error(`Duplicate Snow Crows URL: ${url}`);
+
+            builds.set(url, createBenchmarkStats(adapter, candidate, row));
+          }
+
+          if (includePreview) {
+            const preview = createBenchmarkPreview(adapter, candidate, row.build);
+            validateBenchmarkPreview(preview, row.build);
+            assets.set(fileName, JSON.stringify(preview));
+          }
         }
       }
+
+      if (!previewPath) assets.set(buildIndexPath, JSON.stringify(Object.fromEntries(builds)));
 
       return assets;
     }
   };
 }
 
-/** Build every production preview, but defer dev generation until a preview is requested. */
+/** Publish previews and the Snow Crows index together. Generate only the requested asset in development. */
 export function benchmarkPreviews() {
   let root;
   let closeGenerator;
@@ -94,7 +115,7 @@ export function benchmarkPreviews() {
       let timer;
 
       // Share concurrent requests and serialize SSR work; retry if an edit overtakes generation.
-      async function preview(pathname) {
+      async function loadAsset(pathname) {
         while (!closed) {
           const requestedGeneration = generation;
           let result = assets.get(pathname);
@@ -133,7 +154,7 @@ export function benchmarkPreviews() {
 
         if (!/^(data\/gw2\/builds\/|js\/(games\/gw2|kernel|ui|browser)\/)/.test(relative)) return;
 
-        // Invalidate immediately, but do no generation until another preview request arrives.
+        // Refresh both the index and individual previews on their next request.
         generation += 1;
         assets.clear();
         clearTimeout(timer);
@@ -147,25 +168,26 @@ export function benchmarkPreviews() {
       server.watcher.on('all', onChange);
       server.middlewares.use(async (request, response, next) => {
         const pathname = new URL(request.url ?? '/', 'http://local').pathname.slice(1);
+        const isIndex = pathname === buildIndexPath;
 
-        if (!pathname.startsWith('data/gw2/benchmark-previews/')) return next();
+        if (!isIndex && !pathname.startsWith('data/gw2/benchmark-previews/')) return next();
 
         response.setHeader('Content-Type', 'application/json; charset=utf-8');
         response.setHeader('Cache-Control', 'no-store');
 
-        if (!/^data\/gw2\/benchmark-previews\/[a-z]+\/[a-zA-Z0-9_-]+\.json$/.test(pathname)) {
+        if (!isIndex && !/^data\/gw2\/benchmark-previews\/[a-z]+\/[a-zA-Z0-9_-]+\.json$/.test(pathname)) {
           response.statusCode = 404;
           return response.end(JSON.stringify({ error: 'Benchmark preview unavailable' }));
         }
 
         try {
-          const source = await preview(pathname);
+          const source = await loadAsset(pathname);
           response.statusCode = source === undefined ? 404 : 200;
           response.end(source ?? JSON.stringify({ error: 'Benchmark preview unavailable' }));
         } catch (error) {
-          server.config.logger.error(`Benchmark preview generation failed: ${error.message}`);
+          server.config.logger.error(`Failed to generate ${pathname}: ${error.message}`);
           response.statusCode = 500;
-          response.end(JSON.stringify({ error: 'Benchmark preview generation failed' }));
+          response.end(JSON.stringify({ error: 'Benchmark generation failed' }));
         }
       });
       // Vite closes plugin resources even when used in middleware mode without an HTTP listener.

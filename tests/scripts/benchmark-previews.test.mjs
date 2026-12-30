@@ -7,21 +7,31 @@ import test from 'node:test';
 
 import { readBenchmarks } from '#gw2/app/page/benchmarks/model.js';
 import { benchmarkPreviewPath, validateBenchmarkPreview } from '#gw2/app/page/benchmarks/preview-data.js';
+import { createBenchmarkStats } from '#gw2/app/page/benchmarks/preview-generation.js';
+import { calculateCommonAttributes } from '#gw2/platform/attributes/calculation.js';
 import { professionRegistry } from '#gw2/profession-registry.js';
 
 import { benchmarkPreviews, createPreviewGenerator } from '../../scripts/build/benchmark-previews.mjs';
 
-// Every listed benchmark, including outdated entries and shared build files, must have a deployable preview.
-test('preview generation covers the manifests using source modules', async () => {
+const buildIndexPath = 'data/gw2/api/v1/builds.json';
+
+// All benchmarks get previews. Only linked presets belong in the Snow Crows index.
+test('site generation covers the manifest previews and Snow Crows URLs', async () => {
   const root = process.cwd();
   const generator = await createPreviewGenerator(root);
   try {
     const assets = await generator.generate();
-    const expected = new Set();
+    const expected = new Set([buildIndexPath]);
+    const builds = JSON.parse(assets.get(buildIndexPath));
+    const urls = new Set();
     for (const entry of professionRegistry) {
       const manifest = JSON.parse(
         await readFile(path.join(root, 'data/gw2/builds', entry.id, 'manifest.json'), 'utf8')
       );
+      for (const { presets } of manifest) {
+        for (const { snowCrowsUrl } of presets) if (snowCrowsUrl) urls.add(snowCrowsUrl);
+      }
+
       for (const row of readBenchmarks(entry, manifest)) {
         const assetPath = benchmarkPreviewPath(row.build);
         expected.add(assetPath);
@@ -32,9 +42,34 @@ test('preview generation covers the manifests using source modules', async () =>
     }
 
     assert.deepEqual(new Set(assets.keys()), expected);
+    assert.deepEqual(new Set(Object.keys(builds)), urls);
   } finally {
     await generator.close();
   }
+});
+
+// The public record uses the selected set's final totals and keeps zero APM distinct from missing data.
+test('benchmark stats select the starting weapon set and preserve zero APM', () => {
+  const build = { startingWeaponSet: 2, alternateWeaponPrefixes: ["Viper's"] };
+  const adapter = {
+    toApplicationBuild: (candidate) => candidate,
+    profession: { resolvePatch: ({ id }) => id },
+    createBuildContext: ({ patch }) => {
+      assert.equal(patch, 'current');
+      return { attributes: (weaponSet) => calculateCommonAttributes(build, { weaponSet }) };
+    }
+  };
+  const row = { benchmarkDps: 123, benchmarkApm: 0, upToDate: false };
+  const stats = createBenchmarkStats(adapter, build, row);
+  assert.equal(stats.startingWeaponSet, 2);
+  assert.equal(
+    stats.attributes.conditionDamage,
+    calculateCommonAttributes(build, { weaponSet: 2 }).attributes['Condition Damage'].final
+  );
+  assert.equal(stats.benchmarkDps, row.benchmarkDps);
+  assert.equal(stats.benchmarkApm, 0);
+  assert.equal(stats.upToDate, false);
+  assert.equal(createBenchmarkStats(adapter, build, { benchmarkDps: 123 }).benchmarkApm, null);
 });
 
 // A long-lived dev generator must reread presets and invalidate loaded source dependencies between refreshes.
@@ -46,7 +81,8 @@ test('preview refreshes pick up preset edits, source edits, and removed manifest
       export const professionRegistry = [{ id: 'revenant', loadBuildContext: async () => ({ name }) }];`,
     'js/games/gw2/name.ts': `export const name = 'Original';`,
     'js/games/gw2/app/page/benchmarks/model.ts': `export const readBenchmarks = (_entry, manifest) => manifest;`,
-    'js/games/gw2/app/page/benchmarks/preview-generation.ts': `export const createBenchmarkPreview = (adapter, candidate, build) => ({
+    'js/games/gw2/app/page/benchmarks/preview-generation.ts': `export const createBenchmarkStats = (_adapter, _candidate, row) => ({ benchmarkApm: row.benchmarkApm });
+      export const createBenchmarkPreview = (adapter, candidate, build) => ({
       build, equipment: [{ label: adapter.name, value: candidate.weapon }], specializations: [], skills: []
     });`,
     'js/games/gw2/app/page/benchmarks/preview-data.ts': await readFile(
@@ -70,8 +106,21 @@ test('preview refreshes pick up preset edits, source edits, and removed manifest
     await writeFile(path.join(root, 'js/games/gw2/name.ts'), `export const name = 'Updated';`);
     generator.invalidate();
     assert.deepEqual(await equipment(), [{ label: 'Updated', value: 'Sword' }]);
-    await writeFile(path.join(root, 'data/gw2/builds/revenant/manifest.json'), '[]');
-    assert.equal((await generator.generate()).size, 0);
+    // Sharing a build file must not hide a duplicate key or merge rotations from different pages.
+    const manifest = path.join(root, 'data/gw2/builds/revenant/manifest.json');
+    const row = { build, snowCrowsUrl: 'https://snowcrows.com/builds/one', benchmarkApm: 10 };
+    const other = { build, snowCrowsUrl: 'https://snowcrows.com/builds/two', benchmarkApm: 20 };
+    await writeFile(manifest, JSON.stringify([row, other]));
+    const index = await generator.generate(buildIndexPath);
+    assert.deepEqual([...index.keys()], [buildIndexPath]);
+    assert.deepEqual(JSON.parse(index.get(buildIndexPath)), {
+      [row.snowCrowsUrl]: { benchmarkApm: 10 },
+      [other.snowCrowsUrl]: { benchmarkApm: 20 }
+    });
+    await writeFile(manifest, JSON.stringify([row, row]));
+    await assert.rejects(generator.generate(), /Duplicate Snow Crows URL/);
+    await writeFile(manifest, '[]');
+    assert.deepEqual(await generator.generate(), new Map([[buildIndexPath, '{}']]));
   } finally {
     await generator?.close();
     await rm(root, { recursive: true, force: true });
