@@ -244,6 +244,18 @@ test('waits ignore overlappable companion commands, which still extend the rotat
   assert.equal(result.rotationEndTime, 1.52);
 });
 
+// A wait can end between queued events. Later companion work belongs to the report and explicit observations.
+test('rotation planning stops at the player wait while the companion continues', () => {
+  const rotation = [cast(990010), wait(400)];
+  const profession = fixture({ projectPlanningState: ({ profession }) => ({ completed: profession.completed }) });
+  const preview = run(rotation, { profession });
+  const extended = run(rotation, { profession, observation: { kind: 'tail', durationMs: 400 } });
+  assert.equal(preview.planningState.atSeconds, 0.4);
+  assert.equal(preview.planningState.profession.completed.length, 0);
+  assert.equal(extended.planningState.atSeconds, extended.observationEndTime);
+  assert.equal(extended.planningState.profession.completed.length, 1);
+});
+
 // Reporting follows the activation identity after deferral without retiming the player's command reservations.
 test('companion steps report executed animations instead of queued reservations', () => {
   const result = run([cast(990005), cast(990003), wait(2000)], {

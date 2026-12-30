@@ -3,11 +3,38 @@ import test from 'node:test';
 
 import { RANGER_SKILL_IDS as ID, RANGER_TRAIT_IDS as TRAIT } from '#gw2/professions/ranger/data/ids.js';
 import { withSkill } from '#tests/helpers/catalog-overrides.js';
+import { cast, wait } from '#tests/helpers/commands.js';
 import { observedRuntime } from '#tests/helpers/observed-runtime.js';
 import { runRanger } from '#tests/helpers/ranger-simulation.js';
 
-// Variants add only their selected live boon, preserving independently authored hostile effects.
-test('Exploding Spores variants retain base packets and honor boon removal', () => {
+// Unleash can change while planting or after planting, before the delayed detonation.
+test('Exploding Spores selects its boon from the unleash owner at planting', () => {
+  for (const [initialUntamedState, transfer, before, after] of [
+    ['Ranger', ID.UNLEASH_PET, 'might', 'protection'],
+    ['Pet', ID.UNLEASH_RANGER, 'protection', 'might']
+  ]) {
+    for (const [offset, expected] of [
+      [160, after],
+      [400, before]
+    ]) {
+      const result = runRanger([ID.EXPLODING_SPORES, cast(transfer, { concurrentOffsetMs: offset }), wait(2000)], {
+        specialization: 'Untamed',
+        initialUntamedState
+      });
+      assert.deepEqual(result.warnings, []);
+      const boons = result.resolvedEvents.filter(
+        (event) => event.type === 'buff' && event.sourceId === ID.EXPLODING_SPORES
+      );
+      assert.deepEqual(
+        boons.map((event) => event.kind),
+        [expected]
+      );
+    }
+  }
+});
+
+// Removing the selected boon leaves the hostile effects intact and cannot grant the other boon.
+test('Exploding Spores respects boon removal without changing its attacks', () => {
   for (const unleashed of [true, false]) {
     for (const removed of [true, false]) {
       const kind = unleashed ? 'might' : 'protection';
@@ -36,12 +63,12 @@ test('Exploding Spores variants retain base packets and honor boon removal', () 
       );
       assert.deepEqual(result.warnings, []);
       const events = result.events.filter((event) => event.skillId === ID.EXPLODING_SPORES);
-      const boons = events.filter((event) => event.type === 'buff' && event.kind === kind);
+      const boons = events.filter((event) => event.type === 'buff');
       assert.equal(boons.length, removed ? 0 : 1);
 
       if (!removed) {
+        assert.equal(boons[0].kind, kind);
         assert.equal(boons[0].duration, 7);
-        assert.equal(boons[0].at, result.steps[0].end / 1000);
       }
 
       assert.ok(events.some((event) => event.type === 'damage'));

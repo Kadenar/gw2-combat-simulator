@@ -66,7 +66,8 @@ export const RANGER_CORE_SWORD_SKILL_MECHANICS: Readonly<Record<number, SkillDef
       {
         type: 'boon',
         boon: BOON.MIGHT,
-        duration: 5,
+        // The pet's Might stacks expire ten seconds after the hit, including outside Strength of the Pack.
+        duration: 10,
         stacks: 1,
         audience: { recipients: RECIPIENT.SUMMONS, affectsSelf: false, maximumRecipients: 1 }
       }

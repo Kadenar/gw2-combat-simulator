@@ -80,10 +80,15 @@ export function combatDeadTimeMarkers(
 /** Timeline geometry, summary, and insights share the same interpretation of observed occupied time. */
 export function presentedTimelineSteps(result: Gw2SimulationResult, source: TimelineOccupancySource) {
   const spends = mechanicResourceSpends(result);
-  return (result.steps || []).map((step) => {
+  return (result.steps || []).flatMap((step) => {
+    const skill = step.skillId == null ? undefined : source.context.catalog?.skillsById.get(step.skillId);
+
+    // Companion animations keep their timeline tiles but leave the player free to act.
+    if (skill?.independentCast) return [];
+
     const partialFill = source.ui.timelineOccupiedInterval({
       ...source.context,
-      skill: step.skillId == null ? undefined : source.context.catalog?.skillsById.get(step.skillId),
+      skill,
       step,
       spend: spends.get(step.rotationCommandIndex)
     });

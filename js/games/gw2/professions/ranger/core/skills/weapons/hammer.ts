@@ -22,6 +22,9 @@ export const hammerLifecycle = { onCastCommit: synchronizeHammerRecharge } satis
   RangerSkill
 >;
 
+// Both versions start recharging when the opening smash hands off to the leap.
+const SMASH_LEAP_START_MS = 240;
+
 // Share adjacent impact timing while preserving local payloads, attribution, and independent timelines.
 export const RANGER_CORE_HAMMER_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition>> = {
   [ID.HAMMER_STRIKE]: {
@@ -115,9 +118,10 @@ export const RANGER_CORE_HAMMER_SKILL_MECHANICS: Readonly<Record<number, SkillDe
     slot: 'Weapon_3',
     cooldown: 12,
     castTimeMs: 960,
-    interruptCommitMs: 240,
+    rechargeStartLimitMs: SMASH_LEAP_START_MS,
+    interruptCommitMs: SMASH_LEAP_START_MS,
     effects: [
-      ...impactEffects({ atMs: 240, timingAnchor: 'castStart', timingScale: 'fixed' }, [
+      ...impactEffects({ atMs: SMASH_LEAP_START_MS, timingAnchor: 'castStart', timingScale: 'fixed' }, [
         { type: 'strike', coefficient: 0.4 },
         { type: 'control', controlKind: CONTROL.DAZE }
       ]),
@@ -135,10 +139,11 @@ export const RANGER_CORE_HAMMER_SKILL_MECHANICS: Readonly<Record<number, SkillDe
     slot: 'Weapon_3',
     cooldown: 12,
     castTimeMs: 960,
+    rechargeStartLimitMs: SMASH_LEAP_START_MS,
     // Keep the opening impact when cancelled between hits; the follow-up requires reaching its own packet.
     interruptMode: 'per-packet',
     effects: [
-      ...impactEffects({ atMs: 240, timingAnchor: 'castStart', timingScale: 'fixed' }, [
+      ...impactEffects({ atMs: SMASH_LEAP_START_MS, timingAnchor: 'castStart', timingScale: 'fixed' }, [
         { type: 'strike', coefficient: 0.75 },
         { type: 'condition', condition: CONDITION.BLINDNESS, stacks: 1, duration: 2 }
       ]),

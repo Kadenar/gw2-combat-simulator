@@ -6,7 +6,6 @@ import {
 } from '#gw2/platform/combat/stealth.js';
 import { ACTOR, RECIPIENT } from '#gw2/platform/constants.js';
 import { composeRuntimeHooks, type RuntimeHooks } from '#gw2/platform/profession-definition/runtime-hooks.js';
-import { skillNumber } from '#gw2/platform/skills/balance-profiles.js';
 import { SHARED_SKILL_IDS } from '#gw2/platform/skills/shared-actions.js';
 import { rangerBuffPolicies } from '#gw2/professions/ranger/core/effect-state.js';
 import { buildRangerPacket } from '#gw2/professions/ranger/core/events.js';
@@ -19,7 +18,9 @@ import {
   beastSkillUsed,
   buffApplied,
   castCompleted,
+  commandApplied,
   criticalResolved,
+  mergedCommandApplied,
   petSwapped,
   rangerInitialized,
   weaponSwapped
@@ -58,21 +59,9 @@ const coreLifecycle: RuntimeHooks<RangerRuntimeState, RangerSkill> = {
   buffPolicies: rangerBuffPolicies,
   sideEffectHandlers: {
     'ranger.strength-of-the-pack'(runtime, context) {
-      runtime.effects.emit({
-        kind: 'packet',
-        event: buildRangerPacket(
-          {
-            at: runtime.time,
-            skillId: context.skill.id,
-            skillName: context.skill.name,
-            kind: 'strength-of-the-pack',
-            duration: skillNumber(context.skill, 'duration'),
-            stacks: 1
-          },
-          'buff'
-        )
-      });
-      // Bind the damage grant to the current pet, or to the player when cast in Beastmode.
+      if (context.kind !== 'effect') return;
+
+      // Bind the bonus and copy boons when the command lands, before recovery ends.
       const pet = runtime.profession.core.pet;
       const merged = rangerMerged(runtime.profession);
 
@@ -85,7 +74,7 @@ const coreLifecycle: RuntimeHooks<RangerRuntimeState, RangerSkill> = {
               skillId: context.skill.id,
               skillName: context.skill.name,
               kind: merged ? 'strength-of-the-pack-merged' : 'strength-of-the-pack-pet',
-              duration: skillNumber(context.skill, 'duration'),
+              duration: context.trigger.event.duration,
               stacks: 1,
               audience: merged
                 ? { recipients: RECIPIENT.SELF }
@@ -99,6 +88,11 @@ const coreLifecycle: RuntimeHooks<RangerRuntimeState, RangerSkill> = {
             'buff'
           )
         });
+
+      const input = { skill: context.skill, at: runtime.time };
+
+      if (merged) runtime.fireTrigger(mergedCommandApplied, input);
+      else runtime.fireTrigger(commandApplied, input);
     },
     'ranger.paralyzing-venom'(runtime, context) {
       if (context.kind === 'effect') armParalyzingVenom(runtime, context.trigger.event);

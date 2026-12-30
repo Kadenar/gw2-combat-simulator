@@ -1,9 +1,43 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
+import { combatDeadTimeMarkers } from '#gw2/app/rotation/timeline/occupancy.js';
 import { RANGER_SKILL_IDS as ID } from '#gw2/professions/ranger/data/ids.js';
-import { wait } from '#tests/helpers/commands.js';
+import { rangerProfession } from '#gw2/professions/ranger/profession.js';
+import { withSkill } from '#tests/helpers/catalog-overrides.js';
+import { cast, wait } from '#tests/helpers/commands.js';
 import { runRanger } from '#tests/helpers/ranger-simulation.js';
+import { professionTimelineSource } from '#tests/helpers/timeline-presentation.js';
+
+// The pet keeps attacking while the player waits for a weapon skill to recharge.
+for (const [mode, timing] of [
+  ['normal', {}],
+  ['concurrent', { concurrentOffsetMs: 120 }]
+]) {
+  test(`Untamed ${mode} F2 preserves player cooldowns and idle time`, () => {
+    const run = (...commands) =>
+      runRanger(
+        ['__combat_start', ID.POUNCE, ...commands],
+        { specialization: 'Untamed', initialUntamedState: 'Ranger', primaryWeapon: 'Sword', selectedPet: 'Hawk' },
+        { catalog: (catalog) => withSkill(catalog, ID.POUNCE, { cooldown: 0.8 }) }
+      );
+    const command = cast(ID.LACERATING_SLASH, timing);
+    const baseline = run().planningState;
+    const preview = run(command);
+    assert.deepEqual(preview.warnings, []);
+    assert.equal(preview.planningState.atSeconds, baseline.atSeconds);
+    assert.deepEqual(preview.planningState.cooldownsBySkillId[ID.POUNCE], baseline.cooldownsBySkillId[ID.POUNCE]);
+    assert.ok(preview.planningState.cooldownsBySkillId[ID.LACERATING_SLASH].remainingMs > 0);
+    assert.ok(preview.rotationEndTime > preview.planningState.atSeconds);
+
+    const result = run(command, ID.POUNCE);
+    assert.deepEqual(result.warnings, []);
+    const gaps = combatDeadTimeMarkers(result, professionTimelineSource(rangerProfession, 'Untamed'));
+    assert.equal(gaps.length, 1);
+    assert.equal(gaps[0].start, baseline.atSeconds * 1000);
+    assert.equal(gaps[0].end, baseline.cooldownsBySkillId[ID.POUNCE].readyAtMs);
+  });
+}
 
 for (const specialization of ['Core', 'Druid', 'Galeshot', 'Soulbeast', 'Untamed']) {
   // Commands take priority before the AI opener, during its windup, and after its impact.

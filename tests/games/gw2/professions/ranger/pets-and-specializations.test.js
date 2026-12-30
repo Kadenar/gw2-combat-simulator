@@ -1018,7 +1018,7 @@ test('Untamed Hammer variants follow unleash state instead of build selections',
 
   assert.deepEqual(result.warnings, []);
   assert.equal(result.planningState.profession[STATE.RANGER_UNLEASHED], false);
-  assert.equal(result.planningState.profession[STATE.AMBUSH_READY_UNTIL] > 0, true);
+  assert.equal(result.planningState.profession[STATE.AMBUSH_READY_UNTIL], 0);
   assert.equal(result.totalDamage > 0, true);
 
   const standardWhileUnleashed = simulate('Untamed', ['Unleash Ranger', 'Wild Swing'], { primaryWeapon: 'Hammer' });
@@ -1034,6 +1034,26 @@ test('Untamed Hammer variants follow unleash state instead of build selections',
   });
 
   assert.deepEqual(druidSelected.warnings, []);
+});
+
+// The initial hit starts the shared recharge, so the leap already counts toward the next use.
+test('Overbearing Smash recharges during its follow-up leap in either unleash state', () => {
+  for (const [initialUntamedState, skillId] of [
+    ['Pet', ID.OVERBEARING_SMASH],
+    ['Ranger', ID.UNLEASHED_OVERBEARING_SMASH]
+  ]) {
+    const result = runRanger(
+      [skillId],
+      { specialization: 'Untamed', primaryWeapon: 'Hammer', initialUntamedState },
+      { catalog: (catalog) => withSkill(catalog, skillId, { cooldown: 2, rechargeIgnoresAlacrity: true }) }
+    );
+    assert.deepEqual(result.warnings, []);
+    const smash = result.resolvedEvents.find((event) => event.type === 'damage' && event.sourceId === skillId);
+    assert.ok(smash);
+    const readyAtMs = Math.round((smash.at + 2) * 1000);
+    assert.equal(result.planningState.cooldownsBySkillId[ID.OVERBEARING_SMASH].readyAtMs, readyAtMs);
+    assert.equal(result.planningState.cooldownsBySkillId[ID.UNLEASHED_OVERBEARING_SMASH].readyAtMs, readyAtMs);
+  }
 });
 
 test('Untamed Hammer pairs retain recharge across unleash transfers in both directions', () => {
@@ -1298,8 +1318,8 @@ test('Untamed starts in the selected unleashed state', () => {
   assert.equal(availability(ranger.planningState, ID.UNLEASH_PET), true);
 });
 
-// Both forms share readiness and the ambush grant cannot refresh until its own cooldown ends.
-test('Unleash forms share recharge and respect the ambush cooldown', () => {
+// Both directions use the same toggle cooldown even when the ambush is ready.
+test('Unleash Pet and Unleash Ranger share recharge', () => {
   const result = simulate('Untamed', ['Unleash Pet', 'Unleash Ranger'], {
     initialUntamedState: 'Ranger',
     boons: { alacrity: true }
@@ -1311,22 +1331,17 @@ test('Unleash forms share recharge and respect the ambush cooldown', () => {
   const cooldowns = observedRuntime(result).cooldownController;
   assert.ok(cooldowns.readyAt(ID.UNLEASH_RANGER) > unleashSteps[1].start / 1000);
   assert.equal(cooldowns.readyAt(ID.UNLEASH_RANGER), cooldowns.readyAt(ID.UNLEASH_PET));
-  const grantedUntil = result.planningState.profession[STATE.AMBUSH_READY_UNTIL];
-  assert.ok(grantedUntil > 0);
+});
 
-  const suppressed = simulate('Untamed', ['Unleash Pet', 'Unleash Ranger', 'Unleash Pet', 'Unleash Ranger'], {
-    initialUntamedState: 'Ranger'
-  });
-
-  assert.equal(suppressed.planningState.profession[STATE.AMBUSH_READY_UNTIL], grantedUntil);
-
-  const refreshed = simulate(
-    'Untamed',
-    ['Unleash Pet', 'Unleash Ranger', 'Unleash Pet', { type: 'wait', durationMs: 8001 }, 'Unleash Ranger'],
-    { initialUntamedState: 'Ranger' }
+// Return before the original window expires and try the ambush after that first window closes.
+test('Returning unleash to the ranger renews a skipped ambush', () => {
+  const config = { specialization: 'Untamed', primaryWeapon: 'Hammer', initialUntamedState: 'Pet' };
+  const result = runRanger(
+    [ID.UNLEASH_RANGER, ID.UNLEASH_PET, ID.UNLEASH_RANGER, { type: 'wait', durationMs: 3000 }, ID.RELENTLESS_WHIRL],
+    config
   );
-
-  assert.ok(refreshed.planningState.profession[STATE.AMBUSH_READY_UNTIL] > grantedUntil);
+  assert.deepEqual(result.warnings, []);
+  assert.ok(result.steps.some((step) => step.skillId === ID.RELENTLESS_WHIRL && !step.invalid));
 });
 
 // Both ambushes trigger a separate damage row for their trait siphon.

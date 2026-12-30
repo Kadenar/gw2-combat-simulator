@@ -144,8 +144,10 @@ export function timelineRowsView(
   const formatTime = (timeMs: number): string => formatTimelineTime(timeMs, combatReferenceMs, 3);
   const occupancySource = { ui: app.profession.ui, context: { build, catalog: app.activeCatalog, specialization } };
   const targetImpacts = timelineTargetImpactDetails(resultSteps, results?.events || [], formatTime);
+  // Both idle gaps and forced recovery use the player's occupied intervals.
+  const playerSteps = results ? presentedTimelineSteps(results, occupancySource) : resultSteps;
   const deadTimes = timelineDeadTimeMarkers(
-    results ? presentedTimelineSteps(results, occupancySource) : resultSteps,
+    playerSteps,
     results?.resolvedEvents || [],
     // The authored Wait tile already represents its own duration. Overlay only
     // idle time beyond that shape so the timeline does not render it twice.
@@ -157,7 +159,7 @@ export function timelineRowsView(
   );
   const deadTimesByIndex = new Map<number, typeof deadTimes>();
   const transitionDelays = timelineTransitionDelayMarkers(
-    resultSteps,
+    playerSteps,
     results?.events || [],
     Number(results?.planningState?.atSeconds || 0) * 1000
   );

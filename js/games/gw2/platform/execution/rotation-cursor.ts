@@ -33,9 +33,19 @@ export class RotationCursor {
     return Object.freeze({ skillId: command.skillId, charges: command.releaseAtCharges });
   }
 
-  /** Lane completion remains a wake after the final command; recurring combat work cannot extend it. */
+  /** The player can plan the next skill while any companion action continues. */
+  playerEndTime(): number {
+    return Math.max(this.serialReadyAt, this.blockingEnd, this.waitUntil);
+  }
+
+  /** A Wait also joins companion commands that cannot overlap each other. */
+  private waitStartTime(): number {
+    return Math.max(this.playerEndTime(), this.independentReadyAt);
+  }
+
+  /** Combat reporting still includes the companion's final action. */
   endTime(): number {
-    return Math.max(this.serialReadyAt, this.blockingEnd, this.independentReadyAt, this.overlappingEnd, this.waitUntil);
+    return Math.max(this.waitStartTime(), this.overlappingEnd);
   }
 
   /** A forced encounter pause defers commands and their overlaps without inserting a user-authored wait. */
@@ -76,9 +86,7 @@ export class RotationCursor {
     ) {
       at = Math.max(at, this.previousCastStart + command.concurrentOffsetMs / 1000);
     } else if (command?.type === 'wait') {
-      // A Wait idles the player: it follows the player's lanes and any companion cast that cannot overlap, but never
-      // an overlappable companion command still animating beside the player.
-      at = Math.max(at, this.serialReadyAt, this.blockingEnd, this.independentReadyAt);
+      at = Math.max(at, this.waitStartTime());
     } else at = Math.max(at, this.endTime());
 
     this.requestedAt = gw2Time(Math.max(at, this.deferredUntil));

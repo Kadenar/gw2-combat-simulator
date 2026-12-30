@@ -23,6 +23,8 @@ export const RANGER_CORE_AVIAN_PET_SKILL_MECHANICS: Readonly<Record<number, Skil
     effects: impactEffects({ timingAnchor: 'castStart', timingScale: 'fixed' }, [
       {
         type: 'strike',
+        // Both contacts share the bird's weapon roll for this attack.
+        weaponStrengthProfileId: 'summon.weapon-type-2',
         ticks: [280, 360].map((atMs) => ({ atMs, coefficient: 0.38 })),
         source: 'ranger-pet',
         actorType: ACTOR.SUMMON
@@ -42,6 +44,7 @@ export const RANGER_CORE_AVIAN_PET_SKILL_MECHANICS: Readonly<Record<number, Skil
     effects: impactEffects({ atMs: 520, timingAnchor: 'castStart', timingScale: 'fixed' }, [
       {
         type: 'strike',
+        weaponStrengthProfileId: 'summon.weapon-type-2',
         coefficient: 0.66,
         source: 'ranger-pet',
         actorType: ACTOR.SUMMON,
@@ -142,6 +145,8 @@ export const RANGER_CORE_AVIAN_PET_SKILL_MECHANICS: Readonly<Record<number, Skil
     effects: impactEffects({ timingAnchor: 'castStart', timingScale: 'fixed' }, [
       {
         type: 'strike',
+        // The Hawk's beast skill uses the same weapon range as its unleashed commands.
+        weaponStrengthProfileId: 'summon.weapon-type-1',
         ticks: [280, 360].map((atMs) => ({ atMs, coefficient: 1 })),
         source: 'ranger-pet',
         actorType: ACTOR.SUMMON

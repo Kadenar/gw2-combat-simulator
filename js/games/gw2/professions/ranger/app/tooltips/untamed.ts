@@ -43,7 +43,7 @@ export const untamedTooltips = {
       "Unleash yourself and restore your pet's ordinary commands. Open a temporary unleashed-ambush window when the shared ambush cooldown is ready.",
       [
         fromProfile(TRAIT.UNLEASHED_POWER, 'duration', 'Ambush window', tooltipSeconds),
-        fromProfile(TRAIT.UNLEASHED_POWER, 'internalCooldown', 'Ambush grant cooldown', tooltipSeconds)
+        fromProfile(TRAIT.UNLEASHED_POWER, 'internalCooldown', 'Ambush cooldown', tooltipSeconds)
       ]
     ),
     [ID.UNLEASH_PET]: skillTooltip(
@@ -51,7 +51,7 @@ export const untamedTooltips = {
     ),
     ...Object.fromEntries(UNTAMED_AMBUSH_SKILL_IDS.map((id) => [id, ambushTooltip])),
     [ID.EXPLODING_SPORES]: skillTooltip(
-      'Strike, poison, and control the target. Gain might if you were unleashed at cast start, or protection if your pet was unleashed.'
+      'Plant spores that strike, poison, and knock down the target. When planted, gain might if you are unleashed or protection if your pet is unleashed.'
     ),
     [ID.VENOMOUS_OUTBURST]: skillTooltip(
       'Your unleashed pet strikes and poisons its target. A defiant target also gains vulnerability.',

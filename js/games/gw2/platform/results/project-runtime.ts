@@ -21,7 +21,33 @@ import type {
 } from '#gw2/platform/results/types.js';
 import type { DamageRuntimeResult, RuntimeExecution } from '#gw2/platform/simulation/run-contract.js';
 import type { Gw2Runtime } from '#gw2/platform/simulation/runtime-state.js';
+import type { SkillId } from '#gw2/platform/skills/types.js';
 import { cloneData } from '#kernel/core/clone.js';
+
+/** Read cooldowns, effects and availability at the same settled instant. */
+export function projectRuntimePlanningState<T extends object>(
+  runtime: Gw2Runtime<T>,
+  profession: RuntimeProfession<T>,
+  pendingRecharges?: ReadonlyMap<SkillId, number>
+) {
+  return planningState(
+    { ...runtime, combatActive: runtime.engagement.active, catalog: profession.catalog, pendingRecharges },
+    profession.projectPlanningState,
+    (skill) => {
+      const shared = sharedBundleAvailability(runtime, skill);
+
+      if (shared) return shared;
+
+      const resolved = profession.resolveCastSkill?.(runtime.mechanicQueries, skill) ?? skill;
+      return (
+        profession.availability?.(runtime.mechanicQueries, resolved, { type: 'cast', skillId: resolved.id }) ?? {
+          ready: true
+        }
+      );
+    },
+    observeRuntimeEffects(runtime, profession)
+  );
+}
 
 /** Project settled combat and planning facts without dispatching work or advancing time. */
 export function projectRuntimeResult<T extends object>(
@@ -32,12 +58,14 @@ export function projectRuntimeResult<T extends object>(
     output,
     collectSustainedBoonCoverage,
     executed,
+    playerState,
     damageCompletionTime,
     projectDamageReport
   }: {
     output: Gw2Runtime<T>['output'];
     collectSustainedBoonCoverage: boolean;
     executed: Gw2ResolverEvent[];
+    playerState?: Gw2SimulationResult['planningState'];
     damageCompletionTime?: () => number;
     projectDamageReport?: (dpsWindow: number) => DamageReportProjection;
   }
@@ -146,23 +174,7 @@ export function projectRuntimeResult<T extends object>(
       execution.driver.cursor.commands,
       profession.catalog
     ),
-    planningState: planningState(
-      { ...runtime, combatActive: runtime.engagement.active, catalog: profession.catalog },
-      profession.projectPlanningState,
-      (skill) => {
-        const shared = sharedBundleAvailability(runtime, skill);
-
-        if (shared) return shared;
-
-        const resolved = profession.resolveCastSkill?.(runtime.mechanicQueries, skill) ?? skill;
-        return (
-          profession.availability?.(runtime.mechanicQueries, resolved, { type: 'cast', skillId: resolved.id }) ?? {
-            ready: true
-          }
-        );
-      },
-      observeRuntimeEffects(runtime, profession)
-    )
+    planningState: playerState ?? projectRuntimePlanningState(runtime, profession)
   };
   return result;
 }

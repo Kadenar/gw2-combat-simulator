@@ -12,7 +12,13 @@ import type { RangerResolverContext } from '#gw2/professions/ranger/types.js';
 
 /** Dispatch qualifying hits in their established trait/skill order so queued effects and charge use stay stable. */
 export function reactToRangerCoreDamage(context: RangerResolverContext, event: Gw2ResolverEvent): void {
-  if (!(Number(event.coefficient) > 0) || event.actorType === ACTOR.EFFECT) return;
+  if (!(Number(event.coefficient) > 0)) return;
+
+  // Equipment strikes can grant Might without retriggering ordinary attack traits.
+  if (event.actorType === ACTOR.EFFECT) {
+    triggerStrengthOfThePack(context, event);
+    return;
+  }
 
   context.fireTrigger(strike, { event });
   triggerPoisonousStrikes(context, event);

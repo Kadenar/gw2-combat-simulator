@@ -7,13 +7,23 @@ import { impactEffects } from '#gw2/platform/effects/authoring.js';
 import { composeSkillDefinitions } from '#gw2/platform/skills/compose-definitions.js';
 import type { SkillDefinition } from '#gw2/platform/skills/types.js';
 import { RANGER_SKILL_IDS as ID } from '#gw2/professions/ranger/data/ids.js';
-import { UNTAMED_WEAPON_AMBUSH_MECHANICS } from '#gw2/professions/ranger/specializations/untamed/skills/weapon-ambushes.js';
-import { untamedState } from '#gw2/professions/ranger/specializations/untamed/state.js';
-import { naturalFortitudeAmbushEffect } from '#gw2/professions/ranger/specializations/untamed/traits/behavior.js';
+import {
+  ambush,
+  UNTAMED_WEAPON_AMBUSH_MECHANICS
+} from '#gw2/professions/ranger/specializations/untamed/skills/weapon-ambushes.js';
 import type { RangerSkill } from '#gw2/professions/ranger/types.js';
 
 // Both Unleash actions replace the same F5 tile as control passes between pet and ranger.
 const UNLEASH_PALETTE_TILE = 'ranger-untamed-unleash';
+
+// The first swing spends the ambush. The last launches a spore that survives a cut to the remaining animation.
+const WHIRL_FIRST_SWING_MS = 360;
+const WHIRL_LAST_SWING_MS = 1480;
+const WHIRL_SPORE = { persistsAfterInterrupt: true, interruptCommitMs: WHIRL_LAST_SWING_MS } as const;
+
+// The unleash boon appears before the shortest observed cast that still detonated.
+const SPORES_PLANT_MS = 280;
+const SPORES_DETONATION = { atMs: 1640, persistsAfterInterrupt: true } as const;
 
 // Share adjacent impact timing while preserving local payloads, attribution, and independent timelines.
 export const UNTAMED_BASE_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition<RangerSkill>>> =
@@ -85,28 +95,27 @@ export const UNTAMED_BASE_SKILL_MECHANICS: Readonly<Record<number, SkillDefiniti
       skillFamily: 'Cantrip',
       cooldown: 25,
       castTimeMs: 480,
-      // Share timing defaults while preserving each packet, effect order, and local schedule.
+      interruptCommitMs: 400,
       effects: impactEffects({ timingAnchor: 'castStart', timingScale: 'fixed' }, [
-        { type: 'strike', coefficient: 0.583 * 6, hits: 6, atMs: 1640 },
+        { type: 'strike', coefficient: 0.583 * 6, hits: 6, ...SPORES_DETONATION },
         {
           type: 'condition',
+          persistsAfterInterrupt: true,
           ticks: Array.from({ length: 6 }, () => ({
-            atMs: 1640,
+            atMs: SPORES_DETONATION.atMs,
             condition: CONDITION.POISONED,
             stacks: 1,
             duration: 5
           }))
         },
-        // Capture unleash at acceptance while leaving each branch independently patchable/removable.
+        // Both boons stay independently patchable. The live unleash state selects one at planting.
         {
           name: 'Ranger unleashed Might',
           type: 'boon',
           boon: BOON.MIGHT,
           stacks: 8,
           duration: 10,
-          timingAnchor: 'castEnd',
-          atMs: 0,
-          when: (runtime) => untamedState.from(runtime.profession).rangerUnleashed
+          atMs: SPORES_PLANT_MS
         },
         {
           name: 'Pet unleashed Protection',
@@ -114,11 +123,9 @@ export const UNTAMED_BASE_SKILL_MECHANICS: Readonly<Record<number, SkillDefiniti
           boon: BOON.PROTECTION,
           stacks: 1,
           duration: 4,
-          timingAnchor: 'castEnd',
-          atMs: 0,
-          when: (runtime) => !untamedState.from(runtime.profession).rangerUnleashed
+          atMs: SPORES_PLANT_MS
         },
-        { type: 'control', atMs: 1640, controlKind: CONTROL.KNOCKDOWN }
+        { type: 'control', ...SPORES_DETONATION, controlKind: CONTROL.KNOCKDOWN }
       ])
     },
     [ID.FORESTS_FORTIFICATION]: {
@@ -212,7 +219,8 @@ export const UNTAMED_BASE_SKILL_MECHANICS: Readonly<Record<number, SkillDefiniti
       slot: 'Heal',
       skillFamily: 'Cantrip',
       cooldown: 30,
-      castTimeMs: 500,
+      // Include the recovery so a replay does not insert an idle wait after the heal.
+      castTimeMs: 760,
       effects: []
     },
     [ID.UNLEASH_PET]: {
@@ -238,12 +246,11 @@ export const UNTAMED_BASE_SKILL_MECHANICS: Readonly<Record<number, SkillDefiniti
       slot: 'Weapon_1',
       unleashedAmbushSkill: true,
       cooldown: 0,
-      castTimeMs: 1560,
-      interruptMode: 'per-packet',
-      effects: [
+      interruptCommitMs: WHIRL_FIRST_SWING_MS,
+      ...ambush(1560, WHIRL_FIRST_SWING_MS, [
         {
           type: 'strike',
-          ticks: [360, 640, 920, 1200, 1480].map((atMs) => ({ atMs, coefficient: 1 })),
+          ticks: [WHIRL_FIRST_SWING_MS, 640, 920, 1200, WHIRL_LAST_SWING_MS].map((atMs) => ({ atMs, coefficient: 1 })),
           timingAnchor: 'castStart',
           timingScale: 'cast'
         },
@@ -252,12 +259,13 @@ export const UNTAMED_BASE_SKILL_MECHANICS: Readonly<Record<number, SkillDefiniti
           boon: BOON.STABILITY,
           duration: 3,
           stacks: 2,
-          atMs: 360,
+          atMs: WHIRL_FIRST_SWING_MS,
           timingAnchor: 'castStart',
           timingScale: 'fixed'
         },
         ...impactEffects({ atMs: 1720, timingAnchor: 'castStart', timingScale: 'fixed' }, [
           {
+            ...WHIRL_SPORE,
             type: 'strike',
             sourceId: ID.EXPLODING_SPORE,
             independentSourceStrike: true,
@@ -271,6 +279,7 @@ export const UNTAMED_BASE_SKILL_MECHANICS: Readonly<Record<number, SkillDefiniti
             parentSkillName: 'Relentless Whirl'
           },
           {
+            ...WHIRL_SPORE,
             type: 'condition',
             sourceId: ID.EXPLODING_SPORE,
             name: 'Exploding Spore - Poisoned',
@@ -281,11 +290,8 @@ export const UNTAMED_BASE_SKILL_MECHANICS: Readonly<Record<number, SkillDefiniti
             skillName: 'Exploding Spore',
             parentSkillName: 'Relentless Whirl'
           }
-        ]),
-        naturalFortitudeAmbushEffect(360)
-      ],
-      // Transfers require commitment; ambush attempts spend their opportunity even on cancellation.
-      sideEffects: [{ on: 'castStart', do: { type: 'ranger.ambush-consume' } }]
+        ])
+      ])
     },
     [ID.DEFT_STRIKE]: {
       name: 'Deft Strike',
@@ -295,8 +301,7 @@ export const UNTAMED_BASE_SKILL_MECHANICS: Readonly<Record<number, SkillDefiniti
       slot: 'Weapon_1',
       unleashedAmbushSkill: true,
       cooldown: 0,
-      castTimeMs: 960,
-      effects: [
+      ...ambush(960, 800, [
         ...impactEffects({ atMs: 800, timingAnchor: 'castStart', timingScale: 'fixed' }, [
           { type: 'strike', coefficient: 3 },
           { type: 'control', controlKind: CONTROL.DAZE }
@@ -323,10 +328,7 @@ export const UNTAMED_BASE_SKILL_MECHANICS: Readonly<Record<number, SkillDefiniti
             skillName: 'Exploding Spore',
             parentSkillName: 'Deft Strike'
           }
-        ]),
-        naturalFortitudeAmbushEffect(800)
-      ],
-      // Transfers require commitment; ambush attempts spend their opportunity even on cancellation.
-      sideEffects: [{ on: 'castStart', do: { type: 'ranger.ambush-consume' } }]
+        ])
+      ])
     }
   });

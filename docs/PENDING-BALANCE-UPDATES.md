@@ -35,14 +35,6 @@ Current limitations are recorded in the [Core tooltips](../js/games/gw2/professi
       [Ritualist skills](../js/games/gw2/professions/necromancer/specializations/ritualist/skills/index.ts). This golem
       log does not resolve the disabled, non-defiant target case above.
 
-## Ranger
-
-- [ ] **Untamed benchmark rotations.** Original recorded rotations are preserved. The new pet cooldowns cause four
-      unavailable-ambush warnings in power Hawk/Beastmastery Hammer-Sword/Axe and one in condition Quickness
-      Axe/Dagger-Dagger/Torch. Updated benchmark recordings are needed; do not insert waits or otherwise rewrite these
-      rotations to clear warnings. Both presets remain marked not up to date in the
-      [Ranger manifest](../data/gw2/builds/ranger/manifest.json).
-
 ## Revenant
 
 - [ ] **Friend of the Luxons.** Confirm damage stacking and refresh behavior against combat logs. See

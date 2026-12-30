@@ -39,8 +39,8 @@ function spore(parentSkillName: string): SkillEffect[] {
   ]);
 }
 
-/** Each accepted ambush spends its window; only its first impact receives Natural Fortitude. */
-function ambush(
+/** The first strike starts Unleashed Power recharge and delivers Natural Fortitude, even during a channel. */
+export function ambush(
   castTimeMs: number,
   firstHitMs: number,
   effects: readonly SkillEffect[],
@@ -48,6 +48,7 @@ function ambush(
 ): Partial<SkillDefinition<RangerSkill>> {
   return {
     castTimeMs,
+    rechargeStartLimitMs: firstHitMs,
     ...(timing.interruptCommitMs == null ? {} : { interruptCommitMs: timing.interruptCommitMs }),
     // Launched projectiles and their first-hit siphon outlive cancellation of the remaining animation.
     effects: [...effects, naturalFortitudeAmbushEffect(firstHitMs)].map((effect) =>

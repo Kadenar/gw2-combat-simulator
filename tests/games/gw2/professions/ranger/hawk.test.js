@@ -9,6 +9,28 @@ import { runRanger } from '#tests/helpers/ranger-simulation.js';
 
 const hawk = { selectedPet: 'Hawk', specialization: 'Untamed', initialUntamedState: 'Ranger' };
 
+// Repeated contacts share one roll per attack, even when a beast command replaces the pet's basic attack.
+test('Hawk commands and basic attacks roll their own weapon strength', () => {
+  const result = runRanger(['__combat_start', wait(1200), ID.LACERATING_SLASH, wait(4000)], {
+    ...hawk,
+    randomness: { mode: 'stochastic', seed: 7 }
+  });
+  assert.deepEqual(result.warnings, []);
+  const hits = result.resolvedEvents.filter((event) => event.type === 'damage' && event.actorType === 'summon');
+  const basic = hits.find((event) => event.skillId === ID.BIRD_SLASH);
+  const command = hits.find((event) => event.skillId === ID.LACERATING_SLASH);
+  assert.ok(basic && command);
+  assert.notEqual(command.weaponStrengthProfileId, basic.weaponStrengthProfileId);
+  for (const attack of [basic, command]) {
+    assert.equal(attack.weaponStrengthSampled, true);
+    assert.ok(
+      hits
+        .filter((event) => event.activationId === attack.activationId)
+        .every((event) => event.resolvedWeaponStrength === attack.resolvedWeaponStrength)
+    );
+  }
+});
+
 // Untamed keeps its automatic lane on Slash and reserves the measured recovery after each explicit command.
 test('Untamed Hawk reserves special skills for commands without overlapping its AI attacks', () => {
   const idle = runRanger(['__combat_start', wait(12000)], hawk);

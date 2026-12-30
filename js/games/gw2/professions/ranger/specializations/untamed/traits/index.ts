@@ -33,7 +33,7 @@ import {
   VOW_OF_THE_UNTAMED
 } from '#gw2/professions/ranger/specializations/untamed/effect-state.js';
 import {
-  grantAmbush,
+  resetAmbush,
   untamedStrike,
   untamedUnleashed
 } from '#gw2/professions/ranger/specializations/untamed/mechanics/unleash-effects.js';
@@ -105,22 +105,13 @@ const letLoose = defineTrait({
     {
       on: 'castCommit',
       run(runtime, cast) {
-        const state = untamedState.from(runtime.profession);
-
+        // The swap has its own cooldown. The new ambush starts Unleashed Power recharge on its first strike.
         if (
           cast.skill.id === SHARED_SKILL_IDS.SWAP_WEAPONS &&
           runtime.engagement.active &&
           runtime.procs.claim(TRAIT.LET_LOOSE, 'ranger.untamed.letLoose', runtime.time)
-        ) {
-          // An immediate swap ambush spends the refreshed grant's cooldown, preventing intervening toggles from rearming it.
-          runtime.procs.setDeadline('ranger.untamed.unleashedPower', 0);
-
-          if (
-            state.rangerUnleashed &&
-            runtime.procs.claim(TRAIT.UNLEASHED_POWER, 'ranger.untamed.unleashedPower', runtime.time)
-          )
-            grantAmbush(runtime);
-        }
+        )
+          resetAmbush(runtime);
       }
     },
 

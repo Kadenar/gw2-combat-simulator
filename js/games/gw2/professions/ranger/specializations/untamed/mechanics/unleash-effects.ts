@@ -1,5 +1,6 @@
 import { gw2Time } from '#gw2/platform/combat/clock.js';
-import { ACTOR } from '#gw2/platform/constants.js';
+import { isInternalCooldownReady } from '#gw2/platform/combat/procs/registry.js';
+import { ACTOR, BOON } from '#gw2/platform/constants.js';
 import type { Gw2ResolverEvent } from '#gw2/platform/events/resolver-event.js';
 import type { AvailabilityResult } from '#gw2/platform/execution/availability.js';
 import { denySkillCast as deny } from '#gw2/platform/execution/availability.js';
@@ -52,10 +53,38 @@ export function untamedCastAvailability(
   return { ready: true };
 }
 
-/** Each ambush window expires only its own grant, preserving the independent grant cooldown. */
-export function grantAmbush(runtime: RangerRuntime): void {
+const UNLEASHED_POWER = 'ranger.untamed.unleashedPower';
+
+/** Let Loose replaces the current window and clears recharge even when the pet holds unleash. */
+export function resetAmbush(runtime: RangerRuntime): void {
   const state = untamedState.from(runtime.profession);
+  runtime.procs.setDeadline(UNLEASHED_POWER, 0);
+  state.ambushReadyUntil = 0;
+  state.ambushCastId = null;
+
+  if (state.rangerUnleashed) grantAmbush(runtime);
+}
+
+/** Each return to the ranger opens a fresh window unless an ambush is in progress or recharging. */
+function grantAmbush(runtime: RangerRuntime): void {
+  const state = untamedState.from(runtime.profession);
+
+  if (state.ambushCastId || !isInternalCooldownReady(runtime.time, runtime.procs.deadline(UNLEASHED_POWER))) return;
+
   state.ambushReadyUntil = gw2Time(runtime.time + balanceNumber(runtime.helpers, TRAIT.UNLEASHED_POWER, 'duration'));
+}
+
+/** Commit the first strike's recharge time unless Let Loose has already replaced this ambush. */
+function finishAmbush(runtime: RangerRuntime, cast: RuntimeCast<RangerSkill>): void {
+  if (!cast.skill.unleashedAmbushSkill) return;
+
+  const state = untamedState.from(runtime.profession);
+
+  if (state.ambushCastId !== cast.id) return;
+
+  state.ambushCastId = null;
+
+  if (!cast.cancelledBeforeCommit) runtime.procs.claim(TRAIT.UNLEASHED_POWER, UNLEASHED_POWER, cast.rechargeStart);
 }
 
 /** Accepted player and pet strikes advance cross-buffs before player-only ambush rewards. */
@@ -69,16 +98,17 @@ export const untamedUnleashed = defineTriggerPoint<{ readonly skill: RangerSkill
   TRAIT.BIORHYTHM
 ]);
 
-/** Both toggles share fixed recharge; only an eligible transfer to Ranger claims a new ambush. */
+/** Giving unleash to the pet closes an unused ambush window without spending its cooldown. */
 function unleash(runtime: RangerRuntime, cast: RuntimeCast<RangerSkill>, rangerUnleashed: boolean): void {
-  untamedState.from(runtime.profession).rangerUnleashed = rangerUnleashed;
+  const state = untamedState.from(runtime.profession);
+  state.rangerUnleashed = rangerUnleashed;
   const readyAt = gw2Time(cast.start + skillNumber(cast.skill, 'cooldown'));
   // Both directions share one ready time; changing the visible toggle must not allow an immediate transfer back.
   runtime.cooldownController.setReadyAt(ID.UNLEASH_RANGER, readyAt);
   runtime.cooldownController.setReadyAt(ID.UNLEASH_PET, readyAt);
 
-  if (rangerUnleashed && runtime.procs.claim(TRAIT.UNLEASHED_POWER, 'ranger.untamed.unleashedPower', runtime.time))
-    grantAmbush(runtime);
+  if (rangerUnleashed) grantAmbush(runtime);
+  else state.ambushReadyUntil = 0;
 
   runtime.fireTrigger(untamedUnleashed, { skill: cast.skill });
 }
@@ -100,8 +130,12 @@ const unleashActions: NonNullable<RuntimeHooks<RangerRuntimeState, RangerSkill>[
       }
     });
   },
-  'ranger.ambush-consume'(runtime) {
-    untamedState.from(runtime.profession).ambushReadyUntil = 0;
+  'ranger.ambush-consume'(runtime, context) {
+    if (context.kind !== 'cast') return;
+
+    const state = untamedState.from(runtime.profession);
+    state.ambushReadyUntil = 0;
+    state.ambushCastId = context.cast.id;
   },
   'ranger.unleash-ranger'(runtime, context) {
     if (context.kind === 'cast') unleash(runtime, context.cast, true);
@@ -127,6 +161,17 @@ function reactToUntamedStrike(context: RangerRuntime, event: Gw2ResolverEvent): 
 /** Unleash transitions, ambush availability, and the ordered strike trigger share one owner. */
 export const untamedUnleashLifecycle = {
   availability: untamedCastAvailability,
+  prepareEvent(runtime, event) {
+    // A transfer during the windup changes the planting boon. Later transfers cannot change it.
+    if (event.type !== 'buff' || event.sourceId !== ID.EXPLODING_SPORES) return event;
+
+    if (event.kind !== BOON.MIGHT && event.kind !== BOON.PROTECTION) return event;
+
+    const boon = untamedState.from(runtime.profession).rangerUnleashed ? BOON.MIGHT : BOON.PROTECTION;
+    return event.kind === boon ? event : null;
+  },
+  onCastCommit: finishAmbush,
+  onCastCancel: finishAmbush,
   sideEffectHandlers: unleashActions,
   reactions: { 'damage.resolved': reactToUntamedStrike }
 } satisfies RuntimeHooks<RangerRuntimeState, RangerSkill>;

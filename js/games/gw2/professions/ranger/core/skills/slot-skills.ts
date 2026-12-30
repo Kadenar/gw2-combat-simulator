@@ -35,6 +35,9 @@ import { appendBatch, consumeBatchFromList } from '#kernel/resources/batch-list.
 /** All spirit slams and their first shakes share this delay after the summoning cast completes. */
 const RANGER_SPIRIT_SLAM_DELAY_MS = 920;
 
+// The command takes effect before the ranger finishes recovering. Its boons and strike rewards start together.
+const PACK_ACTIVATION_MS = 680;
+
 /** Identify slam packets so Nature's Vengeance repeats neither summon rewards nor boon shakes. */
 function spiritSlam(effects: readonly SkillEffect[]): SkillEffect[] {
   return impactEffects(
@@ -314,19 +317,7 @@ export const RANGER_CORE_SLOT_SKILL_MECHANICS: Readonly<Record<number, SkillDefi
     cooldown: 60,
     skillFamily: 'Command',
     castTimeMs: 840,
-    interruptCommitMs: 800,
-    // Opening the command window owns the Might emitted by later qualifying strikes.
-    sideEffects: [
-      {
-        on: 'castCommit',
-        do: {
-          type: 'ranger.strength-of-the-pack',
-          id: 'triggered-might',
-          effects: [{ name: BOON.MIGHT, type: 'boon', boon: BOON.MIGHT, duration: 8, stacks: 1 }]
-        }
-      }
-    ],
-    duration: 10,
+    interruptCommitMs: PACK_ACTIVATION_MS,
     // Paired November 10 logs isolate a 25% pet bonus and a 10% merged-player bonus at 25 Might.
     modifiers: [
       {
@@ -347,7 +338,7 @@ export const RANGER_CORE_SLOT_SKILL_MECHANICS: Readonly<Record<number, SkillDefi
           isGw2PlayerModifierOwnedEvent(context.event) && activeBuff(context, 'strength-of-the-pack-merged')
       }
     ],
-    effects: [
+    effects: impactEffects({ atMs: PACK_ACTIVATION_MS, timingAnchor: 'castStart', timingScale: 'cast' }, [
       {
         type: 'boon',
         boon: BOON.FURY,
@@ -368,8 +359,28 @@ export const RANGER_CORE_SLOT_SKILL_MECHANICS: Readonly<Record<number, SkillDefi
         duration: 12,
         stacks: 1,
         audience: { recipients: RECIPIENT.SUMMONS, maximumRecipients: 2 }
+      },
+      {
+        type: 'buff',
+        kind: 'strength-of-the-pack',
+        duration: 10,
+        stacks: 1,
+        reactions: [
+          {
+            on: 'buff.applied',
+            actor: ACTOR.PLAYER,
+            packets: 'first',
+            do: [
+              {
+                type: 'ranger.strength-of-the-pack',
+                id: 'triggered-might',
+                effects: [{ name: BOON.MIGHT, type: 'boon', boon: BOON.MIGHT, duration: 10, stacks: 1 }]
+              }
+            ]
+          }
+        ]
       }
-    ]
+    ])
   },
   [ID.SHARPENING_STONE]: {
     name: 'Sharpening Stone',
@@ -810,7 +821,8 @@ export const sharpeningStoneLifecycle = {
 
 // Player strikes grant Might to the current pet, or to the player while merged in Beastmode.
 export function triggerStrengthOfThePack(context: RangerResolverContext, event: Gw2ResolverEvent): void {
-  if (!isPlayerStrike(event)) return;
+  // Direct equipment strikes such as Sigil of Air also grant Might. Pet hits and siphons do not.
+  if (!isPlayerStrike(event) && !(event.actorType === ACTOR.EFFECT && isGw2PlayerModifierOwnedEvent(event))) return;
 
   const pet = context.profession.core.pet;
   const merged = rangerMerged(context.profession);

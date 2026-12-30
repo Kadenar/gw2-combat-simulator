@@ -7,7 +7,7 @@ import { skillFlipVisible, type SkillFlipWindows } from '#gw2/platform/execution
 import { composePlanningState } from '#gw2/platform/profession-definition/state.js';
 import { SHARED_STATE_IDS as STATE } from '#gw2/platform/results/state-ids.js';
 import type { Gw2PlanningStateInput, Gw2SimulationPlanningState } from '#gw2/platform/results/types.js';
-import type { Skill } from '#gw2/platform/skills/types.js';
+import type { Skill, SkillId } from '#gw2/platform/skills/types.js';
 
 /** Projects one observed boundary into detached public fields, using only recharge observations and profession data. */
 export function planningState<T extends object>(
@@ -16,16 +16,23 @@ export function planningState<T extends object>(
     readonly flips: Readonly<SkillFlipWindows>;
     readonly autoattackController: Pick<AutoattackChainController, 'snapshot'>;
     readonly cooldownController: Pick<CooldownController, 'cooldownSkillIds' | 'readyAt' | 'ammoSkillIds' | 'readAmmo'>;
+    readonly pendingRecharges?: ReadonlyMap<SkillId, number>;
   },
   project: (input: Gw2PlanningStateInput<T>) => unknown,
   availability: (skill: Skill) => AvailabilityResult,
   effects: readonly EffectState[]
 ): Gw2SimulationPlanningState {
   const endTime = input.time;
+  // A running command replaces the finished timer left by its previous use.
+  const readyAtBySkillId = new Map([
+    ...[...input.cooldownController.cooldownSkillIds()].map(
+      (id) => [id, input.cooldownController.readyAt(id)!] as const
+    ),
+    ...(input.pendingRecharges ?? [])
+  ]);
   // Keep distinct skills separate even when their display names match.
   const cooldownsBySkillId = Object.fromEntries(
-    [...input.cooldownController.cooldownSkillIds()].map((id) => {
-      const readyAt = input.cooldownController.readyAt(id)!;
+    [...readyAtBySkillId].map(([id, readyAt]) => {
       return [
         String(id),
         {

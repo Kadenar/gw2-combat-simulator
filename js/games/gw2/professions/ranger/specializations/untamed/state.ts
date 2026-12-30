@@ -13,6 +13,7 @@ export type RangerInitialUntamedState = 'Pet' | 'Ranger';
 export interface UntamedState {
   rangerUnleashed: boolean;
   ambushReadyUntil: number;
+  ambushCastId: string | null;
 
   ferociousSymbiosisPlayer: Batch;
 
@@ -27,6 +28,8 @@ function createUntamedState(config: RangerConfig = {}): UntamedState {
     rangerUnleashed: config.initialUntamedState === 'Ranger',
     // Zero means no grant; an armed ambush is available only before its deadline while Ranger is unleashed.
     ambushReadyUntil: 0,
+    // A Let Loose reset can supersede the cast before it finishes.
+    ambushCastId: null,
     // Player and pet track separate stacks because each cross-triggers the other's buff.
     ferociousSymbiosisPlayer: { count: 0, expiresAt: 0 },
     // Stack expiry never revokes an earned Vow; a new unleash consumes it and replaces the stack cycle.

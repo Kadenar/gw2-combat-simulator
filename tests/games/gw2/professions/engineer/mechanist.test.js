@@ -9,6 +9,7 @@ import { ENGINEER_SKILL_IDS as ID, ENGINEER_TRAIT_IDS as TRAIT } from '#gw2/prof
 import { engineerCatalog, engineerProfession } from '#gw2/professions/engineer/profession.js';
 import { engineerMechHasQuickness } from '#gw2/professions/engineer/specializations/mechanist/mechanics/mech.js';
 import { engineerMechAttributes } from '#gw2/professions/engineer/specializations/mechanist/traits/frames.js';
+import { cast, wait } from '#tests/helpers/commands.js';
 import { createObservedProfessionSimulator } from '#tests/helpers/observed-runtime.js';
 import { createProfessionSimulator } from '#tests/helpers/profession-simulation.js';
 import { assertFlooredDamageMultiplier } from '#tests/helpers/rounded-damage.js';
@@ -46,6 +47,34 @@ test('Jade Mortar does not inherit Force or lose part of its signet bonus', () =
 
 function mechanic(name) {
   return engineerCatalog.skills.find((candidate) => candidate.name === name);
+}
+
+// The mech keeps casting while the engineer picks the next skill. The palette must stay at the engineer's own time
+// and still show the running command's recharge.
+for (const [mode, timing] of [
+  ['normal', {}],
+  ['concurrent', { concurrentOffsetMs: 120 }]
+]) {
+  test(`a ${mode} mech command preserves player cooldowns and shows its own recharge`, () => {
+    const rifle = mechanic('Blunderbuss').id;
+    const command = cast(ID.JADE_MORTAR, timing);
+    const run = (...commands) =>
+      simulate('Mechanist', ['__combat_start', rifle, ...commands], { primaryWeapon: 'Rifle' });
+    const baseline = run().planningState;
+    const preview = run(command);
+    assert.deepEqual(preview.warnings, []);
+    assert.equal(preview.planningState.atSeconds, baseline.atSeconds);
+    assert.deepEqual(preview.planningState.cooldownsBySkillId[rifle], baseline.cooldownsBySkillId[rifle]);
+    assert.ok(preview.rotationEndTime > preview.planningState.atSeconds);
+
+    // A Wait joins the mech command, so it observes the recharge that completion started.
+    const completed = run(command, wait(1000)).planningState;
+    assert.ok(completed.atSeconds > preview.rotationEndTime);
+    assert.equal(
+      preview.planningState.cooldownsBySkillId[ID.JADE_MORTAR].readyAtMs,
+      completed.cooldownsBySkillId[ID.JADE_MORTAR].readyAtMs
+    );
+  });
 }
 
 for (const [signet, skillId, modifier, baseBonus, jDriveBonus] of [

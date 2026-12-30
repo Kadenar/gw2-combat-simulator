@@ -59,7 +59,7 @@ import { EffectRecorder } from '#gw2/platform/results/effect-report.js';
 import { captureRuntimeEffects } from '#gw2/platform/results/observe-effects.js';
 import { createProcRollRecorder } from '#gw2/platform/results/proc-rate-observations.js';
 import { ProcStepRecorder } from '#gw2/platform/results/proc-steps.js';
-import { projectRuntimeResult } from '#gw2/platform/results/project-runtime.js';
+import { projectRuntimePlanningState, projectRuntimeResult } from '#gw2/platform/results/project-runtime.js';
 import type {
   Gw2SimulationObservations,
   Gw2SimulationResult,
@@ -609,7 +609,24 @@ export function runRuntime<T extends object>(
         resolved: () => runtime.resolved
       })
     : undefined;
-  coordinator.run(runtime, execution, policy, driverContext, dispatch, flushEffects, damageCompletionTime);
+  // Rotation previews stop planning at the player boundary. Explicit observation windows inspect their own end.
+  let playerState: Gw2SimulationResult['planningState'] | undefined;
+  const capturePlayerState =
+    output === 'detailed' && policy.kind === 'rotation'
+      ? () => {
+          playerState = projectRuntimePlanningState(runtime, profession, casts.pendingRecharges());
+        }
+      : undefined;
+  coordinator.run(
+    runtime,
+    execution,
+    policy,
+    driverContext,
+    dispatch,
+    flushEffects,
+    damageCompletionTime,
+    capturePlayerState
+  );
 
   if (runtime.rotationEndTime == null) throw new Error('Execution completed without a rotation boundary.');
 
@@ -619,6 +636,7 @@ export function runRuntime<T extends object>(
     output,
     collectSustainedBoonCoverage,
     executed,
+    playerState,
     projectDamageReport: damageReport?.project,
     damageCompletionTime
   });

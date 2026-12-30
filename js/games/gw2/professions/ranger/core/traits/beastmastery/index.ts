@@ -52,7 +52,9 @@ export const resoundingTimbre = defineTrait({
         applyRangerCommandTraits(runtime, input.skill, input.at)
     }),
     onTriggerPoint(castCompleted, {
-      when: (_runtime, input: TriggerPointInput<typeof castCompleted>) => input.skill.skillFamily === 'Command',
+      // Strength of the Pack already copied boons when its buff landed.
+      when: (_runtime, { skill }: TriggerPointInput<typeof castCompleted>) =>
+        skill.skillFamily === 'Command' && skill.id !== ID.STRENGTH_OF_THE_PACK,
       run: (runtime, input: TriggerPointInput<typeof castCompleted>) =>
         applyRangerCommandTraits(runtime, input.skill, input.at)
     })

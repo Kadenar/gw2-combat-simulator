@@ -62,6 +62,11 @@ function createCastReservations<T extends object>() {
   };
 }
 
+/** Completion starts this recharge unless the cast failed, spends ammunition, or leaves recharge to another owner. */
+function startsRechargeOnCompletion(cast: RuntimeCast): boolean {
+  return !cast.usesAmmo && !cast.cancelledBeforeCommit && cast.rechargeWork > 0 && cast.skill.rechargeOwner == null;
+}
+
 /** One service reserves, admits, and completes casts. Isolated evaluation skips readiness checks. */
 export function createCastExecution<T extends object>(
   runtime: Gw2Runtime<T>,
@@ -96,7 +101,7 @@ export function createCastExecution<T extends object>(
       cooldownController.spendAmmo(cast.skill, cast.rechargeStart, cast.rechargeWork);
       const lockoutStart = gw2Time(cast.rechargeStart + (cast.skill.ammoLockoutOffsetMs ?? 0) / 1000);
       cooldownController.setAmmoLockout(cast.skill, cast.ammoLockoutWork, lockoutStart);
-    } else if (!cast.cancelledBeforeCommit && cast.rechargeWork > 0 && cast.skill.rechargeOwner == null)
+    } else if (startsRechargeOnCompletion(cast))
       cooldownController.startRecharge(cast.skill, cast.rechargeStart, cast.rechargeWork, cast.rechargeCompanionId);
 
     const cancelled = cast.cancelledBeforeCommit;
@@ -531,6 +536,28 @@ export function createCastExecution<T extends object>(
     reject,
     rechargeWorkFor,
     evaluateReadiness,
+    /** Planning can stop while a companion command runs, so report the recharge that command will start. */
+    pendingRecharges(): ReadonlyMap<SkillId, number> {
+      const readyAt = new Map<SkillId, number>();
+      for (const ids of inFlight.values()) {
+        for (const id of ids) {
+          const cast = reservations.get(id)!;
+
+          if (!startsRechargeOnCompletion(cast)) continue;
+
+          readyAt.set(
+            cast.skill.id,
+            cooldownController.project(cast.skill, {
+              workAnchorAt: cast.rechargeStart,
+              work: cast.rechargeWork,
+              ...(cast.rechargeCompanionId == null ? {} : { companionId: cast.rechargeCompanionId })
+            })
+          );
+        }
+      }
+
+      return readyAt;
+    },
     control: Object.freeze({
       currentLaneEnd: () => cursor.endTime(),
       lockInputUntil: (at: number) => {

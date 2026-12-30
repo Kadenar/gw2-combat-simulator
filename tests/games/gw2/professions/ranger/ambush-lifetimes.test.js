@@ -8,7 +8,8 @@ import { UNTAMED_AMBUSH_SKILL_IDS } from '#gw2/professions/ranger/data/untamed-a
 import { untamedCastAvailability } from '#gw2/professions/ranger/specializations/untamed/mechanics/unleash-effects.js';
 import { bindUntamedUi } from '#gw2/professions/ranger/specializations/untamed/presentation.js';
 import { PROFESSION_STATE_IDS as STATE } from '#gw2/professions/state-ids.js';
-import { wait } from '#tests/helpers/commands.js';
+import { withProfile } from '#tests/helpers/catalog-overrides.js';
+import { cast, wait } from '#tests/helpers/commands.js';
 import { observedRuntime } from '#tests/helpers/observed-runtime.js';
 import { runRanger } from '#tests/helpers/ranger-simulation.js';
 
@@ -35,7 +36,7 @@ test('ambush cast, palette, and display agree at expiry', () => {
       ui.rotationStateSnapshot(context).some((item) => item.id === 'untamed-ambush-window'),
       available
     );
-    assert.equal(runtime.procs.deadline('ranger.untamed.unleashedPower'), 9);
+    assert.equal(runtime.procs.deadline('ranger.untamed.unleashedPower'), 0);
   }
 });
 
@@ -46,32 +47,58 @@ test('Let Loose refresh survives the superseded expiry', () => {
   );
   assert.deepEqual(result.warnings, []);
   assert.equal(result.planningState.profession[STATE.AMBUSH_READY_UNTIL], 5);
-  assert.equal(observedRuntime(result).procs.deadline('ranger.untamed.unleashedPower'), 10);
+  assert.equal(observedRuntime(result).procs.deadline('ranger.untamed.unleashedPower'), 0);
 });
 
-// A swap grant starts its own recharge; intervening pet commands must not move the next ambush deadline.
-test('Let Loose swap recharge is not restarted by an intervening unleash', () => {
+// A swap during an ambush gives the next weapon a fresh use. The old cast cannot spend that reset.
+test('Let Loose can replace an ambush still in progress', () => {
   const result = runRanger(
     [
-      { type: 'combat-start' },
+      '__combat_start',
       ID.UNLEASH_RANGER,
-      wait(1000),
-      SHARED_SKILL_IDS.SWAP_WEAPONS,
-      wait(1000),
-      ID.UNLEASH_PET,
-      wait(1000),
-      ID.UNLEASH_RANGER,
-      wait(6000),
-      ID.UNLEASH_PET,
-      wait(1040),
-      ID.UNLEASH_RANGER,
-      ID.SUNDERING_VOLLEY
+      ID.RELENTLESS_WHIRL,
+      cast(SHARED_SKILL_IDS.SWAP_WEAPONS, { concurrentOffsetMs: 400 })
     ],
     { ...config, weaponSet2Primary: 'Axe' }
   );
   assert.deepEqual(result.warnings, []);
-  assert.ok(result.steps.some((step) => step.skillId === ID.SUNDERING_VOLLEY && !step.invalid));
+  assert.equal(result.planningState.availability[ID.SUNDERING_VOLLEY].ready, true);
+  assert.equal(observedRuntime(result).procs.deadline('ranger.untamed.unleashedPower'), 0);
 });
+
+// An unused window can expire without spending the next ambush.
+test('Unleash Ranger can grant another ambush after an unused window expires', () => {
+  const result = runRanger([ID.UNLEASH_RANGER, ID.UNLEASH_PET, wait(4000), ID.UNLEASH_RANGER], config);
+  assert.deepEqual(result.warnings, []);
+  assert.equal(result.planningState.availability[ID.RELENTLESS_WHIRL].ready, true);
+});
+
+// Separate the grant, first strike and end of the animation so only one recharge anchor can pass both checks.
+for (const [source, opener, ambush] of [
+  ['Unleash Ranger', [ID.UNLEASH_RANGER], ID.RELENTLESS_WHIRL],
+  ['Let Loose', [ID.UNLEASH_RANGER, ID.RELENTLESS_WHIRL, SHARED_SKILL_IDS.SWAP_WEAPONS], ID.SUNDERING_VOLLEY]
+]) {
+  test(`${source} starts Unleashed Power recharge on the first ambush strike`, () => {
+    const rotation = ['__combat_start', ...opener, wait(1000), ambush, ID.UNLEASH_PET];
+    const run = (...commands) =>
+      runRanger(
+        [...rotation, ...commands],
+        { ...config, weaponSet2Primary: 'Axe' },
+        { catalog: (catalog) => withProfile(catalog, TRAIT.UNLEASHED_POWER, { internalCooldown: 6 }) }
+      );
+    const baseline = run();
+    assert.deepEqual(baseline.warnings, []);
+    const first = baseline.resolvedEvents.find((event) => event.type === 'damage' && event.skillId === ambush);
+    assert.ok(first);
+    const remainingMs = Math.round((first.at + 6 - baseline.planningState.atSeconds) * 1000);
+    const early = run(wait(remainingMs - 40), ID.UNLEASH_RANGER);
+    const ready = run(wait(remainingMs + 40), ID.UNLEASH_RANGER);
+    assert.deepEqual(early.warnings, []);
+    assert.deepEqual(ready.warnings, []);
+    assert.equal(early.planningState.availability[ambush].ready, false);
+    assert.equal(ready.planningState.availability[ambush].ready, true);
+  });
+}
 
 test('an admitted ambush consumes the grant while its delayed effects finish', () => {
   const result = runRanger([ID.UNLEASH_RANGER, wait(3960), ID.RELENTLESS_WHIRL], config, {

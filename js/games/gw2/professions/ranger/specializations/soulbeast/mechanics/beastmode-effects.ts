@@ -329,7 +329,8 @@ export const beastmodeLifecycle: RuntimeHooks<RangerRuntimeState, RangerSkill> =
 
     if (!state.beastmodeActive) return;
 
-    runtime.fireTrigger(mergedCommandApplied, { skill: skill, at: runtime.time });
+    // Strength of the Pack extends boons at its earlier buff application.
+    if (skill.id !== ID.STRENGTH_OF_THE_PACK) runtime.fireTrigger(mergedCommandApplied, { skill, at: runtime.time });
 
     if (skill.beastmodeSkill && skill.id !== ID.BEASTMODE && skill.id !== ID.LEAVE_BEASTMODE)
       runtime.fireTrigger(beastSkillUsed, { skill });

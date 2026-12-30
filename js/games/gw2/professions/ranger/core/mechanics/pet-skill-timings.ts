@@ -262,7 +262,8 @@ export const RANGER_PET_SKILL_TIMINGS: Readonly<Record<string, PetSkillTimingDef
     castTimeMs: 2600,
     quicknessCastTimeMs: 1760,
     recoveryMs: 2720,
-    quicknessRecoveryMs: 1840,
+    // The Hawk resumes basic attacks about 120 ms after its beast skill animation ends.
+    quicknessRecoveryMs: 1880,
     unbuffedImpactMs: { 280: 400, 360: 480 }
   },
   [ID.SMOKESCALE_BITE]: {

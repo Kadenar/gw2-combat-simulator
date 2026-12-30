@@ -224,7 +224,8 @@ export function createExecutionCoordinator<T extends object>(getRuntime: () => G
     driverContext: RuntimeDriverContext<T>,
     dispatch: (event: RuntimeQueueEntry) => void,
     flushEffects: () => void,
-    completion?: () => number
+    completion?: () => number,
+    capturePlayerState?: () => void
   ): void {
     const cursor = execution.driver.cursor;
     const dispatchNext = (): void => {
@@ -297,6 +298,15 @@ export function createExecutionCoordinator<T extends object>(getRuntime: () => G
           // A fixed safety horizon keeps condition scheduling live while an occurrence finishes early below.
           runtime.horizon = gw2Time(completion ? runtime.time + 120 : observationEndTime(policy, runtime.time));
           nextCommandAt = Infinity;
+        } else {
+          // All outputs visit the same player boundary, even if only the companion has work left.
+          const playerEnd = Math.max(cursor.playerEndTime(), runtime.inputReadyAt);
+
+          if (playerEnd > runtime.time) nextCommandAt = playerEnd;
+          else if (capturePlayerState) {
+            capturePlayerState();
+            capturePlayerState = undefined;
+          }
         }
       }
 

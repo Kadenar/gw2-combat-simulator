@@ -1,11 +1,54 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
+import { baseAttributeInputs } from '#gw2/platform/attributes/inputs.js';
 import { rangerPetCombatMetadata } from '#gw2/professions/ranger/core/mechanics/pet-attributes.js';
-import { RANGER_SKILL_IDS as ID } from '#gw2/professions/ranger/data/ids.js';
+import { RANGER_SKILL_IDS as ID, RANGER_TRAIT_IDS as TRAIT } from '#gw2/professions/ranger/data/ids.js';
 import { wait } from '#tests/helpers/commands.js';
 import { runRanger } from '#tests/helpers/ranger-simulation.js';
 import { assertFlooredDamageMultiplier } from '#tests/helpers/rounded-damage.js';
+
+// One player attack can grant Might twice through its sigil. The Hawk's own hits cannot grant it.
+test('Strength of the Pack rewards the player strike and its equipment strike independently', () => {
+  const result = runRanger([ID.STRENGTH_OF_THE_PACK, ID.SLASH, wait(1600)], {
+    primaryWeapon: 'Sword',
+    selectedPet: 'Hawk',
+    sigilSets: [{ names: ['Air'] }],
+    attributeInputs: baseAttributeInputs({ power: 2000, precision: 3100, ferocity: 0 })
+  });
+  assert.deepEqual(result.warnings, []);
+  const hits = result.resolvedEvents.filter((event) => event.type === 'damage');
+  const sigil = hits.find((event) => event.source === 'Sigil');
+  const slash = hits.find((event) => event.skillId === ID.SLASH);
+  assert.ok(sigil && slash && hits.some((event) => event.actorType === 'summon'));
+  const might = result.resolvedEvents.filter(
+    (event) => event.skillId === ID.STRENGTH_OF_THE_PACK && event.kind === 'might'
+  );
+  assert.deepEqual(might.map((event) => event.triggeredBy).sort(), [slash.skillName, sigil.skillName].sort());
+});
+
+// The command's boon copy or extension belongs to the buff application and must fire only once.
+for (const specialization of ['Core', 'Soulbeast']) {
+  test(`Resounding Timbre triggers once when Strength of the Pack takes effect (${specialization})`, () => {
+    const result = runRanger([ID.STRENGTH_OF_THE_PACK, wait(1000)], {
+      specialization,
+      selectedPet: 'Hawk',
+      selectedTraitIds: [TRAIT.RESOUNDING_TIMBRE],
+      boons: { might: 8 }
+    });
+    assert.deepEqual(result.warnings, []);
+    const grant = result.resolvedEvents.find((event) => event.kind === 'strength-of-the-pack');
+    const rewards = result.resolvedEvents.filter(
+      (event) =>
+        event.sourceId === TRAIT.RESOUNDING_TIMBRE && (specialization === 'Soulbeast' || event.kind === 'might')
+    );
+    assert.ok(grant);
+    assert.deepEqual(
+      rewards.map((event) => event.at),
+      [grant.at]
+    );
+  });
+}
 
 // Player hits grant both recipients Might, without duplicating the merged player grant.
 for (const specialization of ['Core', 'Soulbeast']) {

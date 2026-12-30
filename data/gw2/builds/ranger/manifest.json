@@ -59,15 +59,15 @@
         "build": "data/gw2/builds/ranger/b-power-soulbeast-hammer-axe.json",
         "rotation": "data/gw2/rotations/ranger/r-power-soulbeast-hammer-axe-bench.json",
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/ranger/power-soulbeast-hammer-axe-axe",
-        "benchmarkDps": 42737,
+        "benchmarkDps": 42725,
         "upToDate": true,
         "benchmarkApm": 62,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 53700, "phase": 53700 },
-          "80-60": { "cumulative": 47448, "phase": 42385 },
-          "60-40": { "cumulative": 43606, "phase": 37576 },
-          "40-20": { "cumulative": 41771, "phase": 37049 },
-          "20-0": { "cumulative": 42737, "phase": 47180 }
+          "100-80": { "cumulative": 53626, "phase": 53626 },
+          "80-60": { "cumulative": 46799, "phase": 41409 },
+          "60-40": { "cumulative": 43586, "phase": 38353 },
+          "40-20": { "cumulative": 41757, "phase": 37049 },
+          "20-0": { "cumulative": 42725, "phase": 47180 }
         }
       },
       {
@@ -75,15 +75,15 @@
         "build": "data/gw2/builds/ranger/b-power-soulbeast-hammer-sword-axe.json",
         "rotation": "data/gw2/rotations/ranger/r-power-soulbeast-hammer-sword-axe-bench.json",
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/ranger/power-soulbeast-hammer-sword-axe",
-        "benchmarkDps": 41834,
+        "benchmarkDps": 41783,
         "upToDate": true,
         "benchmarkApm": 59.7,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 53453, "phase": 53453 },
-          "80-60": { "cumulative": 45912, "phase": 40264 },
-          "60-40": { "cumulative": 43473, "phase": 39233 },
-          "40-20": { "cumulative": 41208, "phase": 35669 },
-          "20-0": { "cumulative": 41834, "phase": 44653 }
+          "100-80": { "cumulative": 53092, "phase": 53092 },
+          "80-60": { "cumulative": 45861, "phase": 40395 },
+          "60-40": { "cumulative": 43441, "phase": 39233 },
+          "40-20": { "cumulative": 41146, "phase": 35535 },
+          "20-0": { "cumulative": 41783, "phase": 44653 }
         }
       },
       {
@@ -107,13 +107,13 @@
         "build": "data/gw2/builds/ranger/b-power-soulbeast-axe-axe-sword-mace.json",
         "rotation": "data/gw2/rotations/ranger/r-power-soulbeast-axe-axe-sword-mace-bench.json",
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/ranger/power-soulbeast-sword-mace-axe-axe",
-        "benchmarkDps": 42347,
+        "benchmarkDps": 42345,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 49596, "phase": 49596 },
-          "80-60": { "cumulative": 46235, "phase": 43288 },
-          "60-40": { "cumulative": 44435, "phase": 41185 },
-          "40-20": { "cumulative": 43006, "phase": 39283 },
-          "20-0": { "cumulative": 42347, "phase": 39337 }
+          "100-80": { "cumulative": 49580, "phase": 49580 },
+          "80-60": { "cumulative": 46227, "phase": 43288 },
+          "60-40": { "cumulative": 44431, "phase": 41185 },
+          "40-20": { "cumulative": 43003, "phase": 39283 },
+          "20-0": { "cumulative": 42345, "phase": 39337 }
         },
         "benchmarkApm": 66.7,
         "upToDate": true
@@ -139,18 +139,33 @@
     "section": "Untamed",
     "presets": [
       {
+        "label": "Power (Hammer / Axe-Axe) (Beastmastery, Hawk)",
+        "build": "data/gw2/builds/ranger/b-power-untamed-hawk-beastmastery-hammer-axe-axe.json",
+        "rotation": "data/gw2/rotations/ranger/r-power-untamed-hawk-beastmastery-hammer-axe-axe.json",
+        "benchmarkDps": 44018,
+        "upToDate": true,
+        "benchmarkApm": 88.1,
+        "benchmarkDpsByHealth": {
+          "100-80": { "cumulative": 52520, "phase": 52520 },
+          "80-60": { "cumulative": 47416, "phase": 43176 },
+          "60-40": { "cumulative": 45835, "phase": 42921 },
+          "40-20": { "cumulative": 44098, "phase": 39690 },
+          "20-0": { "cumulative": 44018, "phase": 43693 }
+        }
+      },
+      {
         "label": "Power (Hammer / Sword-Axe) (Beastmastery, Hawk)",
         "build": "data/gw2/builds/ranger/b-power-untamed-hawk-beastmastery-hammer-sword-axe.json",
         "rotation": "data/gw2/rotations/ranger/r-power-untamed-hawk-beastmastery-hammer-sword-axe.json",
-        "benchmarkDps": 33675,
-        "upToDate": false,
-        "benchmarkApm": 77.3,
+        "benchmarkDps": 43494,
+        "upToDate": true,
+        "benchmarkApm": 82.9,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 44563, "phase": 44563 },
-          "80-60": { "cumulative": 35341, "phase": 29251 },
-          "60-40": { "cumulative": 34963, "phase": 34236 },
-          "40-20": { "cumulative": 33363, "phase": 29368 },
-          "20-0": { "cumulative": 33675, "phase": 36275 }
+          "100-80": { "cumulative": 51008, "phase": 51008 },
+          "80-60": { "cumulative": 46746, "phase": 43216 },
+          "60-40": { "cumulative": 44116, "phase": 39595 },
+          "40-20": { "cumulative": 44300, "phase": 44883 },
+          "20-0": { "cumulative": 43494, "phase": 40534 }
         }
       },
       {
@@ -158,29 +173,29 @@
         "build": "data/gw2/builds/ranger/b-power-untamed-hammer-sword-axe.json",
         "rotation": "data/gw2/rotations/ranger/r-power-untamed-hammer-sword-axe-bench.json",
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/ranger/power-untamed-beastmastery-hammer-sword-axe",
-        "benchmarkDps": 35834,
+        "benchmarkDps": 35984,
         "upToDate": false,
         "benchmarkApm": 85.3,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 44632, "phase": 44632 },
-          "80-60": { "cumulative": 37516, "phase": 32319 },
-          "60-40": { "cumulative": 36054, "phase": 33457 },
-          "40-20": { "cumulative": 35773, "phase": 34953 },
-          "20-0": { "cumulative": 35834, "phase": 36096 }
+          "100-80": { "cumulative": 44931, "phase": 44931 },
+          "80-60": { "cumulative": 37670, "phase": 32367 },
+          "60-40": { "cumulative": 36340, "phase": 33915 },
+          "40-20": { "cumulative": 35809, "phase": 34299 },
+          "20-0": { "cumulative": 35984, "phase": 36718 }
         }
       },
       {
         "label": "Power Quickness (Hammer / Mace-Mace) (Beastmastery, Wallow)",
         "build": "data/gw2/builds/ranger/b-power-quick-untamed-beastmastery-hammer-mace-mace.json",
         "rotation": "data/gw2/rotations/ranger/r-power-quick-untamed-beastmastery-hammer-mace-mace-bench.json",
-        "benchmarkDps": 34619,
+        "benchmarkDps": 34786,
         "benchmarkApm": 87.2,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 40665, "phase": 40665 },
-          "80-60": { "cumulative": 36189, "phase": 32507 },
-          "60-40": { "cumulative": 35056, "phase": 32979 },
-          "40-20": { "cumulative": 34652, "phase": 33505 },
-          "20-0": { "cumulative": 34619, "phase": 34432 }
+          "100-80": { "cumulative": 40388, "phase": 40388 },
+          "80-60": { "cumulative": 36617, "phase": 33488 },
+          "60-40": { "cumulative": 35544, "phase": 33563 },
+          "40-20": { "cumulative": 34809, "phase": 32785 },
+          "20-0": { "cumulative": 34786, "phase": 34661 }
         },
         "upToDate": true
       },
@@ -188,16 +203,16 @@
         "label": "Power Quickness (Sword-Axe / Hammer) (Beastmastery, Wallow)",
         "build": "data/gw2/builds/ranger/b-power-quick-untamed-beastmastery-sword-axe-hammer.json",
         "rotation": "data/gw2/rotations/ranger/r-power-quick-untamed-beastmastery-sword-axe-hammer-bench.json",
-        "benchmarkDps": 34810,
+        "benchmarkDps": 34975,
         "upToDate": true,
         "snowCrowsUrl": "https://snowcrows.com/builds/raids/ranger/power-quickness-untamed-hammer-sword-axe",
         "benchmarkApm": 79.5,
         "benchmarkDpsByHealth": {
-          "100-80": { "cumulative": 42044, "phase": 42044 },
-          "80-60": { "cumulative": 37141, "phase": 33222 },
-          "60-40": { "cumulative": 35705, "phase": 33116 },
-          "40-20": { "cumulative": 35121, "phase": 33462 },
-          "20-0": { "cumulative": 34810, "phase": 33479 }
+          "100-80": { "cumulative": 41916, "phase": 41916 },
+          "80-60": { "cumulative": 37499, "phase": 33925 },
+          "60-40": { "cumulative": 35961, "phase": 33217 },
+          "40-20": { "cumulative": 35171, "phase": 32990 },
+          "20-0": { "cumulative": 34975, "phase": 34145 }
         }
       },
       {
@@ -220,14 +235,14 @@
         "label": "Condition Quickness (Axe-Dagger / Dagger-Torch) (Carrion Devourer)",
         "build": "data/gw2/builds/ranger/b-condi-quick-untamed-axe-dagger-dagger-torch.json",
         "rotation": "data/gw2/rotations/ranger/r-condi-quick-untamed-axe-dagger-dagger-torch-bench.json",
-        "benchmarkDps": 28940,
-        "benchmarkApm": 90.8,
+        "benchmarkDps": 29070,
+        "benchmarkApm": 91.2,
         "benchmarkDpsByHealth": {
           "100-80": { "cumulative": 31212, "phase": 31212 },
-          "80-60": { "cumulative": 30296, "phase": 29414 },
-          "60-40": { "cumulative": 29540, "phase": 28109 },
-          "40-20": { "cumulative": 28984, "phase": 27430 },
-          "20-0": { "cumulative": 28940, "phase": 28762 }
+          "80-60": { "cumulative": 30473, "phase": 29735 },
+          "60-40": { "cumulative": 29848, "phase": 28686 },
+          "40-20": { "cumulative": 29229, "phase": 27522 },
+          "20-0": { "cumulative": 29070, "phase": 28436 }
         },
         "upToDate": false
       }
