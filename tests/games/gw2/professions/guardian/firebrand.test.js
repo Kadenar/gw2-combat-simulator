@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { SIGIL_IDS } from '@kadenar/gw2-build-calculator/equipment';
 
 import { timelineWeaponRows } from '#gw2/app/rotation/timeline/model.js';
 import { withPatchPreview } from '#gw2/integrations/patches/authoring/profession.js';
@@ -7,7 +8,6 @@ import { baseAttributeInputs } from '#gw2/platform/attributes/inputs.js';
 import { gw2Time } from '#gw2/platform/combat/clock.js';
 import { createProcRegistry } from '#gw2/platform/combat/procs/registry.js';
 import { applySkillSideEffects } from '#gw2/platform/effects/action-dispatch.js';
-import { SIGIL_IDS } from '#gw2/platform/equipment/sigils/data.js';
 import { reactToSymbolOfIgnition } from '#gw2/professions/guardian/core/skills/weapons/pistol.js';
 import { createGuardianCoreState } from '#gw2/professions/guardian/core/state.js';
 import { GUARDIAN_SKILL_IDS, GUARDIAN_TRAIT_IDS } from '#gw2/professions/guardian/data/ids.js';

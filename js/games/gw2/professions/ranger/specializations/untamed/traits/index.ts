@@ -1,3 +1,6 @@
+import { rangerAttributes } from '@kadenar/gw2-build-calculator/professions/ranger';
+import { TRAIT_LINES } from '@kadenar/gw2-build-calculator/traits/ranger';
+
 // Private deadlines use the same 40 ms clock as scheduled events.
 import { gw2Time } from '#gw2/platform/combat/clock.js';
 import type { Gw2ModifierContext } from '#gw2/platform/combat/modifiers.js';
@@ -11,7 +14,7 @@ import {
   readProfessionSpecializationState
 } from '#gw2/platform/profession-definition/state.js';
 import { emitTraitProfile } from '#gw2/platform/profession-definition/trait-emission.js';
-import { defineTrait, traitAttributeEffects } from '#gw2/platform/profession-definition/traits.js';
+import { bindAttributeRule, defineTrait } from '#gw2/platform/profession-definition/traits.js';
 import type { TriggerPointInput } from '#gw2/platform/profession-definition/trigger-points.js';
 import { onTriggerPoint } from '#gw2/platform/profession-definition/trigger-rules.js';
 import {
@@ -25,7 +28,6 @@ import { rangerPetCompanionId } from '#gw2/professions/ranger/core/mechanics/pet
 import { isPetStrike, isPlayerStrike } from '#gw2/professions/ranger/core/mechanics/resolution-helpers.js';
 import type { RangerCoreState } from '#gw2/professions/ranger/core/state.js';
 import { RANGER_SKILL_IDS as ID, RANGER_TRAIT_IDS as TRAIT } from '#gw2/professions/ranger/data/ids.js';
-import { TRAIT_LINES } from '#gw2/professions/ranger/data/trait-lines.js';
 import { UNTAMED_AMBUSH_SKILL_IDS } from '#gw2/professions/ranger/data/untamed-ambushes.js';
 import {
   BIORHYTHM,
@@ -55,7 +57,7 @@ function rangerUnleashed(context: Gw2ModifierContext): boolean {
 const naturalFortitude = defineTrait({
   id: TRAIT.NATURAL_FORTITUDE,
   balance: {
-    attributeBonuses: { vitality: 240 },
+    ...rangerAttributes.NATURAL_FORTITUDE.balance,
     // The unconditional ambush siphon keeps trait attribution and reads the active patch's damage payload.
     effects: [
       {
@@ -75,9 +77,7 @@ const naturalFortitude = defineTrait({
       }
     ]
   },
-  attributes: traitAttributeEffects(TRAIT.NATURAL_FORTITUDE, [
-    { kind: 'flat', to: 'Vitality', feedsConversions: 'none' }
-  ]),
+  attributes: bindAttributeRule(rangerAttributes.NATURAL_FORTITUDE),
   lifetime: {
     eventHandlers: {
       'ranger.natural-fortitude'(runtime, event) {

@@ -1,12 +1,11 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { GEAR_STATS, PREFIXES } from '@kadenar/gw2-build-calculator/equipment';
 
 import { createDefaultBuild, replaceBuild } from '#gw2/app/build/state/persistence.js';
 import { baseAttributeInputs } from '#gw2/platform/attributes/inputs.js';
 import { gw2StatsForWeaponSet } from '#gw2/platform/attributes/stats.js';
 import { createGw2CombatQuery } from '#gw2/platform/combat-calculation/combat-query.js';
-import { PREFIXES } from '#gw2/platform/equipment/gear/prefixes/catalog.js';
-import { GEAR_STATS } from '#gw2/platform/equipment/gear/prefixes/data.js';
 import { normalizeTransitionDelays } from '#gw2/platform/execution/transition-lockouts.js';
 import { resolveProfessionContract } from '#gw2/platform/profession-definition/compile-contract.js';
 import { mesmerAppAdapter } from '#gw2/professions/mesmer/app/app-definition.js';

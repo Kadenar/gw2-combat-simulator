@@ -1,4 +1,5 @@
-import { DEFAULT_FRACTAL_BUFFS, validateFractalBuffs } from '#gw2/platform/builds/fractal-buffs.js';
+import { DEFAULT_FRACTAL_BUFFS, validateFractalBuffs } from '@kadenar/gw2-build-calculator/attributes';
+
 import { normalizeProcRateOverrides } from '#gw2/platform/builds/proc-rates.js';
 import type {
   ProfessionAssumptionControl,

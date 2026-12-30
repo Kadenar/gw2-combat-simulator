@@ -1,4 +1,5 @@
-import { DEFAULT_FRACTAL_BUFFS } from '#gw2/platform/builds/fractal-buffs.js';
+import { DEFAULT_FRACTAL_BUFFS } from '@kadenar/gw2-build-calculator/attributes';
+
 import { DEFAULT_SIMULATION_RANDOMNESS_ASSUMPTIONS } from '#gw2/platform/builds/randomness-assumptions.js';
 import type { RotationCommand } from '#gw2/platform/builds/rotation.js';
 import type { ProfessionBuildAssumptions } from '#gw2/platform/builds/types.js';

@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { calculateCommonAttributes, PRIMARY_ATTRIBUTES } from '@kadenar/gw2-build-calculator/attributes';
 
 import { capturePaletteInput } from '#gw2/app/rotation/palette/input.js';
 import { queryWeaponSkills } from '#gw2/app/rotation/palette/model.js';
-import { calculateCommonAttributes, PRIMARY_ATTRIBUTES } from '#gw2/platform/attributes/calculation.js';
 import { normalizeTransitionDelays } from '#gw2/platform/execution/transition-lockouts.js';
 import { simulateGw2 } from '#gw2/platform/simulation/simulate.js';
 import { elementalistAppAdapter } from '#gw2/professions/elementalist/app/app-definition.js';

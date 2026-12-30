@@ -1,15 +1,16 @@
 // Percentage food must preserve conversion eligibility, source attribution, and build/combat agreement.
 import assert from 'node:assert/strict';
 import test from 'node:test';
-
-import { applyAttributeContributions, resolveAttributeContributions } from '#gw2/platform/attributes/evaluation.js';
 import {
+  applyAttributeContributions,
   ATTRIBUTE_NAMES,
   equipmentAttributeConversions,
-  validateAttributeInputs
-} from '#gw2/platform/attributes/inputs.js';
+  resolveAttributeContributions
+} from '@kadenar/gw2-build-calculator/attributes';
+import { FOOD_GROUPS } from '@kadenar/gw2-build-calculator/equipment';
+
+import { validateAttributeInputs } from '#gw2/platform/attributes/inputs.js';
 import { createGw2CombatQuery } from '#gw2/platform/combat-calculation/combat-query.js';
-import { FOOD_GROUPS } from '#gw2/platform/equipment/consumables/food.js';
 import { createWarriorBuildDefaults } from '#gw2/professions/warrior/build/build.js';
 import { warriorCatalog } from '#gw2/professions/warrior/catalog.js';
 import { warriorProfession } from '#gw2/professions/warrior/profession.js';

@@ -1,3 +1,5 @@
+import { thiefAttributes } from '@kadenar/gw2-build-calculator/professions/thief';
+
 // Profile materialization owns ordinary payload fields; local handlers retain admission and delivery context.
 import { buffApplicationStacks } from '#gw2/platform/combat/boons.js';
 import { buffDeadlineActive } from '#gw2/platform/combat/buff-expiry.js';
@@ -15,10 +17,9 @@ import { ACTOR, BOON, BOON_NAMES, CONDITION, RECIPIENT, WEAPON } from '#gw2/plat
 import type { ResolvedCriticalHitOptions } from '#gw2/platform/profession-definition/critical-proc-handler.js';
 import { criticalProcHandler } from '#gw2/platform/profession-definition/critical-proc-handler.js';
 import type { NativeResolvedDamageDetails } from '#gw2/platform/profession-definition/module-types.js';
-import { defineTrait } from '#gw2/platform/profession-definition/traits.js';
+import { bindAttributeRule, defineTrait } from '#gw2/platform/profession-definition/traits.js';
 import { onTriggerPoint } from '#gw2/platform/profession-definition/trigger-rules.js';
 import {
-  attributeBonusNumber,
   balanceNumber,
   balanceProfileNumber,
   effectNumber,
@@ -170,24 +171,11 @@ export const keenObserver = defineTrait({
 export const noQuarter = defineTrait({
   id: TRAIT.NO_QUARTER,
   balance: {
+    ...thiefAttributes.NO_QUARTER.balance,
     internalCooldown: 2,
-    attributeBonuses: { ferocity: 250 },
     effects: [{ type: 'boon', name: BOON.FURY, boon: BOON.FURY, stacks: 1, duration: 2 }]
   },
-  attributes({ loadout, balanceContext }) {
-    const thiefBuild = loadout;
-    return {
-      attributeEffects: [
-        {
-          kind: 'flat',
-          to: 'Ferocity',
-          amount: attributeBonusNumber(balanceContext.catalog, TRAIT.NO_QUARTER, 'ferocity'),
-          feedsConversions: 'none',
-          enabled: Boolean(thiefBuild.assumptions.fury)
-        }
-      ]
-    };
-  },
+  attributes: bindAttributeRule(thiefAttributes.NO_QUARTER, (c) => ({ fury: c.loadout.assumptions.fury })),
   triggers: [
     onTriggerPoint(thiefStruck, {
       run: (runtime: ThiefRuntime, { cause, details }: ThiefStrike) => applyNoQuarter(runtime, cause, details)
@@ -198,21 +186,8 @@ export const noQuarter = defineTrait({
 /** Owns Practiced Tolerance tuning and behavior at the existing execution boundaries. */
 export const practicedTolerance = defineTrait({
   id: TRAIT.PRACTICED_TOLERANCE,
-  balance: { attributeConversion: 0.1 },
-  attributes({ balanceContext }) {
-    return {
-      attributeEffects: [
-        {
-          kind: 'conversion',
-          from: 'Precision',
-          to: 'Ferocity',
-          multiplier: balanceNumber(balanceContext.catalog, TRAIT.PRACTICED_TOLERANCE, 'attributeConversion'),
-          rounding: 'round',
-          input: 'eligible'
-        }
-      ]
-    };
-  }
+  balance: thiefAttributes.PRACTICED_TOLERANCE.balance,
+  attributes: bindAttributeRule(thiefAttributes.PRACTICED_TOLERANCE)
 });
 
 /** Owns Signets of Power tuning and behavior at the existing execution boundaries. */

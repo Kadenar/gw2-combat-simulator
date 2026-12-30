@@ -1,3 +1,5 @@
+import { TRAIT_LINES } from '@kadenar/gw2-build-calculator/traits/necromancer';
+
 import { createNativeModuleData } from '#gw2/platform/profession-definition/assemble-module-catalog.js';
 import { defineNativeModule } from '#gw2/platform/profession-definition/profession.js';
 import { createFieryGreatswordSkills } from '#gw2/platform/skills/fiery-greatsword.js';
@@ -14,7 +16,6 @@ import { NECROMANCER_CORE_SKILLS } from '#gw2/professions/necromancer/core/skill
 import { NECROMANCER_CORE_SKILL_FLIPS } from '#gw2/professions/necromancer/core/skills/skill-flips.js';
 import { projectNecromancerPlanningState } from '#gw2/professions/necromancer/core/state.js';
 import { necromancerCoreTraits } from '#gw2/professions/necromancer/core/traits/index.js';
-import { TRAIT_LINES } from '#gw2/professions/necromancer/data/trait-lines.js';
 import { NECROMANCER_METADATA_FIELDS } from '#gw2/professions/necromancer/metadata.js';
 import type { NecromancerSkill } from '#gw2/professions/necromancer/types.js';
 import { defineProfessionWeapons } from '#gw2/professions/shared/catalog-data.js';

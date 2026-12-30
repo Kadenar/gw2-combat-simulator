@@ -1,4 +1,5 @@
-import type { Gw2Stats } from '#gw2/platform/attributes/stats.js';
+import type { Gw2Stats } from '@kadenar/gw2-build-calculator/attributes';
+
 import { hasTrait } from '#gw2/platform/builds/selected-traits.js';
 import type { BalanceProfileSource } from '#gw2/platform/skills/balance-profiles.js';
 import { balanceNumber, balanceProfileNumber, requireBalanceProfile } from '#gw2/platform/skills/balance-profiles.js';

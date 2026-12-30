@@ -1,3 +1,5 @@
+import { RANGER_DEFAULT_PET_NAMES } from '@kadenar/gw2-build-calculator/professions/pets';
+
 import { ENDURANCE } from '#gw2/platform/combat/resources/endurance-rules.js';
 import { WEAPON } from '#gw2/platform/constants.js';
 import { gw2ConfiguredWeaponSet } from '#gw2/platform/equipment/weapons/loadout.js';
@@ -31,12 +33,7 @@ import {
 } from '#gw2/professions/ranger/data/hammer-variants.js';
 import { RANGER_SKILL_IDS as ID, RANGER_TRAIT_IDS as TRAIT } from '#gw2/professions/ranger/data/ids.js';
 import { rangerPetCommandBar } from '#gw2/professions/ranger/data/pet-commands.js';
-import {
-  isRangerPetName,
-  RANGER_DEFAULT_PET_NAMES,
-  rangerPetByName,
-  rangerPetForState
-} from '#gw2/professions/ranger/data/pets.js';
+import { isRangerPetName, rangerPetByName, rangerPetForState } from '#gw2/professions/ranger/data/pets.js';
 import { RANGER_PETS } from '#gw2/professions/ranger/data/ranger-pet-data.js';
 import type {
   RangerPlanningState,

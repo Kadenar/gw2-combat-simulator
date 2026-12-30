@@ -1,3 +1,5 @@
+import { TRAIT_LINES } from '@kadenar/gw2-build-calculator/traits/elementalist';
+
 import type { AuraEffect } from '#gw2/platform/effects/types.js';
 import { createNativeModuleData } from '#gw2/platform/profession-definition/assemble-module-catalog.js';
 import { materializeSkillDefinitions } from '#gw2/platform/skills/compose-definitions.js';
@@ -6,7 +8,6 @@ import { elementalistCatalog } from '#gw2/professions/elementalist/catalog.js';
 import { elementalistCoreHooks } from '#gw2/professions/elementalist/core/hooks.js';
 import { elementalistCoreModule } from '#gw2/professions/elementalist/core/module.js';
 import { withSmallHitboxCap } from '#gw2/professions/elementalist/core/skills/hitbox.js';
-import { TRAIT_LINES } from '#gw2/professions/elementalist/data/trait-lines.js';
 import { elementalistProfession } from '#gw2/professions/elementalist/profession.js';
 import { weaverHooks } from '#gw2/professions/elementalist/specializations/weaver/hooks.js';
 import type { ElementalistRuntime, ElementalistSkill } from '#gw2/professions/elementalist/types.js';

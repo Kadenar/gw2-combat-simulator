@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { applyMightAttributes } from '@kadenar/gw2-build-calculator/attributes';
 
-import { applyMightAttributes, attributeContext } from '#gw2/platform/attributes/evaluation.js';
+import { attributeContext } from '#gw2/platform/attributes/evaluation.js';
 import { createGw2TimelineIndex } from '#gw2/platform/combat-calculation/timeline-index.js';
 import { activeBoonStacks, buffActive, countActiveBoons } from '#gw2/platform/combat/query/runtime-query.js';
 import { gw2BoonApplicationRecipients } from '#gw2/platform/combat/state/allied-players.js';

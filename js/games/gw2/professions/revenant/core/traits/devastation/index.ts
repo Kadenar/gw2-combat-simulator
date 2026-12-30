@@ -1,3 +1,5 @@
+import { revenantAttributes } from '@kadenar/gw2-build-calculator/professions/revenant';
+
 import { gw2Interval, gw2Time } from '#gw2/platform/combat/clock.js';
 // Profile materialization owns ordinary payload fields; local handlers retain admission and delivery context.
 
@@ -13,7 +15,7 @@ import { ACTOR, BOON, CONDITION, RECIPIENT } from '#gw2/platform/constants.js';
 import { gw2ConfiguredWeaponSet } from '#gw2/platform/equipment/weapons/loadout.js';
 import type { Gw2ResolverEvent } from '#gw2/platform/events/resolver-event.js';
 import { emitTraitProfile } from '#gw2/platform/profession-definition/trait-emission.js';
-import { defineTrait } from '#gw2/platform/profession-definition/traits.js';
+import { bindAttributeRule, defineTrait } from '#gw2/platform/profession-definition/traits.js';
 import { onTriggerPoint } from '#gw2/platform/profession-definition/trigger-rules.js';
 import { definePeriodicTask } from '#gw2/platform/simulation/periodic-task.js';
 import {
@@ -150,14 +152,11 @@ export const exposeDefensesTrait = defineTrait({
 export const notoriety = defineTrait({
   id: TRAIT.NOTORIETY,
   balance: {
-    attributePerStack: 10,
+    ...revenantAttributes.NOTORIETY.balance,
     effects: [{ name: BOON.MIGHT, type: 'boon', boon: BOON.MIGHT, duration: 10, stacks: 2, actorType: ACTOR.PLAYER }]
   },
   // Adjust baseline Might atomically so an unbuffed build never receives a negative standalone grant.
-  attributes(context) {
-    const bonus = balanceNumber(context.balanceContext.catalog, TRAIT.NOTORIETY, 'attributePerStack');
-    return { mightPerStack: { power: bonus, conditionDamage: -bonus } };
-  },
+  attributes: bindAttributeRule(revenantAttributes.NOTORIETY),
   triggers: [onTriggerPoint(revenantCastCompleted, { run: completeNotoriety })]
 });
 

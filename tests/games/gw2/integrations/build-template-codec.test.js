@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { decodeGw2BuildTemplate, GW2_BUILD_TEMPLATE_PROFESSIONS } from '@kadenar/gw2-build-calculator/templates';
 
-import { decodeGw2BuildTemplate, resolveGw2BuildTemplate } from '#gw2/integrations/chat-code/codec.js';
-import { GW2_BUILD_TEMPLATE_PROFESSIONS } from '#gw2/integrations/chat-code/palette-data.js';
+import { resolveGw2BuildTemplate } from '#gw2/integrations/chat-code/codec.js';
 import { elementalistCatalog } from '#gw2/professions/elementalist/profession.js';
 import { engineerCatalog } from '#gw2/professions/engineer/profession.js';
 import { revenantCatalog } from '#gw2/professions/revenant/profession.js';

@@ -1,59 +1,8 @@
-/** Apply potion stats after conversions and restrict outgoing damage bonuses to the player. */
-import type { BuildAttributes } from '#gw2/build-context/types.js';
-import type { Gw2AttributeMap, Gw2AttributeSeed } from '#gw2/platform/attributes/types.js';
 import {
   FRACTAL_AUGMENTATIONS,
   FRACTAL_POTION_DAMAGE_MULTIPLIER,
-  fractalPotionBonus,
   type FractalBuffs
-} from '#gw2/platform/builds/fractal-buffs.js';
-
-/** Converted potion stats bypass conversion pools; concentration also contributes its derived boon duration. */
-function potionAttributes(attributes: Gw2AttributeMap, bonus: number): Gw2AttributeMap {
-  return Object.fromEntries(
-    Object.entries(attributes).map(([name, attribute]) => {
-      const amount = ['Vitality', 'Toughness', 'Concentration'].includes(name)
-        ? bonus
-        : name === 'Boon Duration'
-          ? bonus / 15
-          : 0;
-      return [
-        name,
-        amount
-          ? { ...attribute, final: attribute.final + amount, fractalPotions: (attribute.fractalPotions ?? 0) + amount }
-          : attribute
-      ];
-    })
-  );
-}
-
-/** Add potion stats to final totals while preserving trait and utility conversion sources. */
-export function fractalAttributeSeed(seed: Gw2AttributeSeed, buffs?: FractalBuffs): Gw2AttributeSeed {
-  if (!buffs?.enabled) return seed;
-
-  const bonus = fractalPotionBonus(buffs);
-  return {
-    ...seed,
-    commonTotals: {
-      ...seed.commonTotals,
-      vitality: (seed.commonTotals.vitality ?? 0) + bonus,
-      toughness: (seed.commonTotals.toughness ?? 0) + bonus,
-      concentration: (seed.commonTotals.concentration ?? 0) + bonus
-    },
-    sources: potionAttributes(seed.sources, bonus)
-  };
-}
-
-/** Finalized previews include the same potion contribution as runtime seeds. */
-export function applyFractalAttributes(base: BuildAttributes, buffs?: FractalBuffs): BuildAttributes {
-  if (!buffs?.enabled) return base;
-
-  return {
-    ...base,
-    attributes: potionAttributes(base.attributes, fractalPotionBonus(buffs)),
-    attributeSeed: fractalAttributeSeed(base.attributeSeed, buffs)
-  };
-}
+} from '@kadenar/gw2-build-calculator/attributes';
 
 /** Fractal damage bonuses affect player strikes and conditions, leaving summon channels unchanged. */
 export function fractalDamageModifiers(

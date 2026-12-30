@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { SIGIL_IDS } from '@kadenar/gw2-build-calculator/equipment';
 
 import { skillBreakdownRows } from '#gw2/app/results/skill-breakdown.js';
 import { baseAttributeInputs } from '#gw2/platform/attributes/inputs.js';
 import { createCombatEngagement } from '#gw2/platform/combat/engagement.js';
 import { createLiveEffects } from '#gw2/platform/combat/live-effects.js';
 import { createGw2ComboController } from '#gw2/platform/combos/resolution.js';
-import { NOURISHMENT_ICON } from '#gw2/platform/equipment/consumables/food.js';
-import { SIGIL_IDS } from '#gw2/platform/equipment/sigils/data.js';
+import { NOURISHMENT_ICON } from '#gw2/platform/equipment/icons.js';
 import { createGw2ResolverRuntimeState } from '#gw2/platform/resolver/runtime-state.js';
 import { createSimulationRandom } from '#kernel/core/simulation-random.js';
 import { createTestConditionResolution } from '#tests/helpers/condition-resolution.js';

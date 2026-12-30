@@ -1,10 +1,12 @@
+import { revenantAttributes } from '@kadenar/gw2-build-calculator/professions/revenant';
+
 import { hasTrait } from '#gw2/platform/builds/selected-traits.js';
 import { MODIFIER_TARGET } from '#gw2/platform/combat/modifiers.js';
 import { boonActive, targetConditionActive } from '#gw2/platform/combat/query/runtime-query.js';
 import { isGw2PlayerModifierOwnedEvent } from '#gw2/platform/combat/state/event-ownership.js';
 import { ACTOR, BOON, CONDITION } from '#gw2/platform/constants.js';
 import { emitTraitProfile } from '#gw2/platform/profession-definition/trait-emission.js';
-import { defineTrait, traitAttributeEffects } from '#gw2/platform/profession-definition/traits.js';
+import { bindAttributeRule, defineTrait } from '#gw2/platform/profession-definition/traits.js';
 import { onTriggerPoint } from '#gw2/platform/profession-definition/trigger-rules.js';
 import {
   balanceNumber,
@@ -67,17 +69,8 @@ export const enduringRecovery = defineTrait({
 
 export const versedInStone = defineTrait({
   id: TRAIT.VERSED_IN_STONE,
-  balance: { attributeConversion: 0.13 },
-  attributes: traitAttributeEffects(TRAIT.VERSED_IN_STONE, [
-    {
-      kind: 'conversion',
-      from: 'Toughness',
-      to: 'Power',
-      field: 'attributeConversion',
-      rounding: 'round',
-      input: 'common'
-    }
-  ])
+  balance: revenantAttributes.VERSED_IN_STONE.balance,
+  attributes: bindAttributeRule(revenantAttributes.VERSED_IN_STONE)
 });
 
 export const viciousReprisalTrait = defineTrait({

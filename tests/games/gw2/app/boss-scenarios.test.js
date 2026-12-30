@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { DEFAULT_FRACTAL_BUFFS } from '@kadenar/gw2-build-calculator/attributes';
 
 import { encounterAnalysisPhases } from '#gw2/app/boss-scenarios/analysis-model.js';
 import { ENCOUNTER_TEMPLATES, encounterDifficulties, encounterHealth } from '#gw2/app/boss-scenarios/catalog.js';
@@ -16,7 +17,6 @@ import { loadScenarioLibrary, saveScenarioLibrary } from '#gw2/app/boss-scenario
 import { createDefaultBuild } from '#gw2/app/build/state/persistence.js';
 import { normalizeSelectedSkillsAndAttributes } from '#gw2/app/build/state/skill-selection.js';
 import { encounterTimelineMarkers } from '#gw2/app/rotation/timeline/encounter.js';
-import { DEFAULT_FRACTAL_BUFFS } from '#gw2/platform/builds/fractal-buffs.js';
 import { gw2Time } from '#gw2/platform/combat/clock.js';
 import { gw2BoonApplicationRecipients } from '#gw2/platform/combat/state/allied-players.js';
 import { createEncounter } from '#gw2/platform/combat/state/encounter.js';

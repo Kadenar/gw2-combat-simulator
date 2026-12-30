@@ -1,3 +1,5 @@
+import { elementalistAttributes } from '@kadenar/gw2-build-calculator/professions/elementalist';
+
 import { gw2Time } from '#gw2/platform/combat/clock.js';
 // Profile materialization owns ordinary payload fields; local handlers retain admission and delivery context.
 
@@ -14,12 +16,11 @@ import type { MechanicCombatContext } from '#gw2/platform/profession-definition/
 import type { NativeResolvedDamageDetails } from '#gw2/platform/profession-definition/module-types.js';
 import { professionCoreState } from '#gw2/platform/profession-definition/state.js';
 import { emitTraitProfile } from '#gw2/platform/profession-definition/trait-emission.js';
-import { defineTrait, traitAttributeEffects } from '#gw2/platform/profession-definition/traits.js';
+import { bindAttributeRule, defineTrait } from '#gw2/platform/profession-definition/traits.js';
 import { onTriggerPoint } from '#gw2/platform/profession-definition/trigger-rules.js';
 import {
   attributeBonusNumber,
   balanceNumber,
-  ownerAttributeBonusNumber,
   requireBalanceProfile,
   requireEffect
 } from '#gw2/platform/skills/balance-profiles.js';
@@ -60,12 +61,10 @@ import { RECORD_OBSERVATION_EVENT_HANDLER } from '#kernel/events/handler-registr
 /** Air definitions keep active tuning beside their behavior; explicit calls preserve mechanic ordering. */
 export const zephyrsSpeed = defineTrait({
   id: TRAIT.ZEPHYRS_SPEED,
-  balance: { criticalChance: 0.05 },
-  attributes: (context) => ({
-    traitCriticalChance:
-      (!context.event || isGw2PlayerModifierOwnedEvent(context.event) ? 100 : 0) *
-      balanceNumber(context.balanceContext.catalog, TRAIT.ZEPHYRS_SPEED, 'criticalChance')
-  })
+  balance: elementalistAttributes.ZEPHYRS_SPEED.balance,
+  attributes: bindAttributeRule(elementalistAttributes.ZEPHYRS_SPEED, (c) => ({
+    excludedActor: !!c.event && !isGw2PlayerModifierOwnedEvent(c.event)
+  }))
 });
 
 export const freshAir = defineTrait({
@@ -147,17 +146,8 @@ export const oneWithAir = defineTrait({
 
 export const ferociousWinds = defineTrait({
   id: TRAIT.FEROCIOUS_WINDS,
-  balance: { attributeConversion: 0.07 },
-  attributes: traitAttributeEffects(TRAIT.FEROCIOUS_WINDS, [
-    {
-      kind: 'conversion',
-      from: 'Precision',
-      to: 'Ferocity',
-      field: 'attributeConversion',
-      rounding: 'round',
-      input: 'common'
-    }
-  ])
+  balance: elementalistAttributes.FEROCIOUS_WINDS.balance,
+  attributes: bindAttributeRule(elementalistAttributes.FEROCIOUS_WINDS)
 });
 
 export const electricDischarge = defineTrait({
@@ -220,8 +210,8 @@ export const inscription = defineTrait({
 export const ragingStorm = defineTrait({
   id: TRAIT.RAGING_STORM,
   balance: {
+    ...elementalistAttributes.RAGING_STORM.balance,
     internalCooldown: 8,
-    attributeBonuses: { ferocity: 180 },
     effects: [
       {
         type: 'boon',
@@ -235,20 +225,9 @@ export const ragingStorm = defineTrait({
     ]
   },
   // Use actor-aware Fury in combat and configured Fury in the build panel.
-  attributes(context) {
-    return {
-      attributeEffects: [
-        {
-          kind: 'flat',
-          to: 'Ferocity',
-          amount: attributeBonusNumber(context.balanceContext.catalog, TRAIT.RAGING_STORM, 'ferocity'),
-          feedsConversions: 'none',
-          enabled:
-            context.query?.furyActiveAt(context.time, context.runtime, context.event) ?? boonActive(context, BOON.FURY)
-        }
-      ]
-    };
-  },
+  attributes: bindAttributeRule(elementalistAttributes.RAGING_STORM, (c) => ({
+    fury: c.query?.furyActiveAt(c.time, c.runtime, c.event) ?? boonActive(c, BOON.FURY)
+  })),
   triggers: [
     onTriggerPoint(elementalistDamageResolved, {
       run: (runtime: ElementalistResolverContext, { cause, details }: ElementalistDamageResolved) =>
@@ -259,31 +238,12 @@ export const ragingStorm = defineTrait({
 
 export const aeromancersTraining = defineTrait<ElementalistSkill>({
   id: TRAIT.AEROMANCERS_TRAINING,
-  balance: { attributeBonuses: { ferocity: 150 }, rechargeMultiplier: 0.8 },
+  balance: { ...elementalistAttributes.AEROMANCERS_TRAINING.balance, rechargeMultiplier: 0.8 },
   // The attunement bonus is evaluated alongside ordinary trait contributions.
   // Keep permanent Ferocity and the additional Air bonus in one selected declaration.
-  attributes(context) {
-    const profile = requireBalanceProfile(context.balanceContext.catalog, TRAIT.AEROMANCERS_TRAINING);
-
-    return {
-      attributeEffects: [
-        {
-          kind: 'flat',
-          to: 'Ferocity',
-          amount: ownerAttributeBonusNumber(profile, 'ferocity'),
-          feedsConversions: 'none',
-          enabled: true
-        },
-        {
-          kind: 'flat',
-          to: 'Ferocity',
-          amount: ownerAttributeBonusNumber(profile, 'ferocity'),
-          feedsConversions: 'none',
-          enabled: primaryAttunement(context) === 'Air'
-        }
-      ]
-    };
-  },
+  attributes: bindAttributeRule(elementalistAttributes.AEROMANCERS_TRAINING, (c) => ({
+    attunement: primaryAttunement(c)
+  })),
   // Only this element's weapon skills receive the selected profile's persistent recharge multiplier.
   rechargeRules: [
     {

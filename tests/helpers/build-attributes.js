@@ -1,5 +1,5 @@
-import { calculateCommonAttributes } from '#gw2/platform/attributes/calculation.js';
-import { attributeSeedFromCommon } from '#gw2/platform/attributes/inputs.js';
+import { attributeSeedFromCommon, calculateCommonAttributes } from '@kadenar/gw2-build-calculator/attributes';
+
 import {
   createBuildAttributeContext,
   finalizeProfessionBuildAttributes

@@ -1,14 +1,15 @@
-import { finalizeBuildAttributes } from '#gw2/platform/attributes/calculation.js';
-import { attributeContext, resolveAttributeContributions } from '#gw2/platform/attributes/evaluation.js';
+import { finalizeAttributes } from '@kadenar/gw2-build-calculator/attributes';
 import type {
   Gw2AttributeSeed,
-  Gw2BuildAttributeRuleContext,
   Gw2CommonAttributeResult,
   Gw2FinalizedAttributeResult
-} from '#gw2/platform/attributes/types.js';
+} from '@kadenar/gw2-build-calculator/attributes';
+import type { ProfessionTraitSelection } from '@kadenar/gw2-build-calculator/traits';
+
+import { attributeContext } from '#gw2/platform/attributes/evaluation.js';
+import type { Gw2BuildAttributeRuleContext } from '#gw2/platform/attributes/types.js';
 import type { ProfessionBalanceContext } from '#gw2/platform/profession-definition/balance-context.js';
 import type { CanonicalCatalog, SkillId } from '#gw2/platform/skills/types.js';
-import type { ProfessionTraitSelection } from '#gw2/professions/shared/trait-data.js';
 
 /**
  * Minimum trait shape required by the shared build-attribute helpers.
@@ -85,16 +86,5 @@ export function finalizeProfessionBuildAttributes<TTrait extends BuildAttributeT
     merged: build.specializations?.some((s) => (s as { name?: string }).name === 'Soulbeast') ?? false
   });
   const contributions = context.attributeContributions?.(facts) ?? [];
-  const resolved = resolveAttributeContributions(seed, contributions);
-  return finalizeBuildAttributes(common, {
-    attributeSeed: seed,
-    activeTraits,
-    reinforcedArmorStats: resolved.reinforcedArmorAttributes,
-    traitStats: resolved.attributes,
-    foodStats: resolved.foodAttributes,
-    utilityStats: resolved.utilityAttributes,
-    traitDurations: resolved.durations,
-    // Reuse the evaluator's aggregate so build finalization shares its contribution semantics.
-    traitCriticalChance: resolved.criticalChance
-  });
+  return finalizeAttributes(common, seed, contributions, activeTraits);
 }

@@ -1,3 +1,5 @@
+import { revenantAttributes } from '@kadenar/gw2-build-calculator/professions/revenant';
+
 // Profile materialization owns ordinary payload fields; local handlers retain admission and delivery context.
 import { hasTrait } from '#gw2/platform/builds/selected-traits.js';
 import { MODIFIER_TARGET } from '#gw2/platform/combat/modifiers.js';
@@ -5,18 +7,9 @@ import { isGw2PlayerModifierOwnedEvent } from '#gw2/platform/combat/state/event-
 import { ACTOR, CONDITION } from '#gw2/platform/constants.js';
 import { impactEffects } from '#gw2/platform/effects/authoring.js';
 import { emitTraitProfile } from '#gw2/platform/profession-definition/trait-emission.js';
-import {
-  defineTrait,
-  traitAttributeBonuses,
-  traitAttributeEffects
-} from '#gw2/platform/profession-definition/traits.js';
+import { bindAttributeRule, defineTrait } from '#gw2/platform/profession-definition/traits.js';
 import { onTriggerPoint } from '#gw2/platform/profession-definition/trigger-rules.js';
-import {
-  balanceNumber,
-  balanceProfileNumber,
-  requireBalanceProfile,
-  requireEffect
-} from '#gw2/platform/skills/balance-profiles.js';
+import { balanceNumber, requireBalanceProfile, requireEffect } from '#gw2/platform/skills/balance-profiles.js';
 import type { RevenantRuntime } from '#gw2/professions/revenant/core/events.js';
 import {
   legendInvoked,
@@ -109,31 +102,20 @@ export const invokingTorment = defineTrait({
 
 export const pactOfPain = defineTrait({
   id: TRAIT.PACT_OF_PAIN,
-  balance: { conditionDurationBonus: 0.15 },
-  attributes: traitAttributeBonuses(TRAIT.PACT_OF_PAIN, (profile) => ({
-    traitDurations: { 'Condition Duration': 100 * balanceProfileNumber(profile, 'conditionDurationBonus') }
-  }))
+  balance: revenantAttributes.PACT_OF_PAIN.balance,
+  attributes: bindAttributeRule(revenantAttributes.PACT_OF_PAIN)
 });
 
 export const seethingMalice = defineTrait({
   id: TRAIT.SEETHING_MALICE,
-  balance: { attributeBonuses: { conditionDamage: 120 } },
-  attributes: traitAttributeEffects(TRAIT.SEETHING_MALICE, [
-    { kind: 'flat', to: 'Condition Damage', feedsConversions: 'none' }
-  ])
+  balance: revenantAttributes.SEETHING_MALICE.balance,
+  attributes: bindAttributeRule(revenantAttributes.SEETHING_MALICE)
 });
 
 export const yearningEmpowerment = defineTrait({
   id: TRAIT.YEARNING_EMPOWERMENT,
-  balance: { conditionDurationBonus: 0.1 },
-  attributes: traitAttributeBonuses(TRAIT.YEARNING_EMPOWERMENT, (profile) => ({
-    traitDurations: Object.fromEntries(
-      [CONDITION.BLEEDING, CONDITION.BURNING, CONDITION.CONFUSION, 'Poison', CONDITION.TORMENT].map((condition) => [
-        condition + ' Duration',
-        100 * balanceProfileNumber(profile, 'conditionDurationBonus')
-      ])
-    )
-  }))
+  balance: revenantAttributes.YEARNING_EMPOWERMENT.balance,
+  attributes: bindAttributeRule(revenantAttributes.YEARNING_EMPOWERMENT)
 });
 
 /** Runs the trait at its original ordered mechanic boundary. */

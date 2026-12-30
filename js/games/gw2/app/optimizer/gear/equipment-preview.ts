@@ -1,3 +1,5 @@
+import { includedInfusions } from '@kadenar/gw2-build-calculator/equipment';
+
 import { readAttributePreviewValues, renderAttributeStats } from '#gw2/app/build/panels/attributes.js';
 import { optimizerEquipmentIdentity } from '#gw2/app/optimizer/gear/candidate-results.js';
 import {
@@ -8,7 +10,6 @@ import {
 import { ARMOR_ICONS, EQUIPMENT_ICONS, GEAR_ICONS } from '#gw2/app/shared/equipment/icons.js';
 import { normalizeSimulationSettings } from '#gw2/app/simulation/settings.js';
 import type { ProfessionAppState } from '#gw2/app/types.js';
-import { includedInfusions } from '#gw2/platform/equipment/gear/infusions.js';
 import { RELIC_DATA } from '#gw2/platform/equipment/relics/data.js';
 import { SIGIL_DATA } from '#gw2/platform/equipment/sigils/data.js';
 import { formatSimulationDiagnostic } from '#gw2/platform/results/diagnostics.js';

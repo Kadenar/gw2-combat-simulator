@@ -1,9 +1,10 @@
+import { TRAIT_LINES } from '@kadenar/gw2-build-calculator/traits/thief';
+
 import { createNativeModuleData } from '#gw2/platform/profession-definition/assemble-module-catalog.js';
 import { defineNativeModule } from '#gw2/platform/profession-definition/profession.js';
 import { composeRuntimeHooks } from '#gw2/platform/profession-definition/runtime-hooks.js';
 import { landedChannelRefundLifecycle } from '#gw2/professions/thief/core/mechanics/channel-refund.js';
 import { THIEF_SKILL_IDS as ID } from '#gw2/professions/thief/data/ids.js';
-import { TRAIT_LINES } from '#gw2/professions/thief/data/trait-lines.js';
 import { DEADEYE_SKILL_FIELDS } from '#gw2/professions/thief/specializations/deadeye/catalog-fields.js';
 import { deadeyeHooks } from '#gw2/professions/thief/specializations/deadeye/hooks.js';
 import { DEADEYE_METADATA_FIELDS } from '#gw2/professions/thief/specializations/deadeye/metadata.js';

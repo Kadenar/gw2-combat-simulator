@@ -1,3 +1,5 @@
+import { thiefAttributes } from '@kadenar/gw2-build-calculator/professions/thief';
+
 // Profile materialization owns ordinary payload fields; local handlers retain admission and delivery context.
 import { buffDeadlineActive } from '#gw2/platform/combat/buff-expiry.js';
 import { gw2TimerDeadline } from '#gw2/platform/combat/effect-timing.js';
@@ -7,10 +9,9 @@ import { isGw2PlayerModifierOwnedEvent } from '#gw2/platform/combat/state/event-
 import { ACTOR, BOON, CONDITION, WEAPON } from '#gw2/platform/constants.js';
 import { applySideEffect } from '#gw2/platform/effects/action-dispatch.js';
 import { emitTraitProfile } from '#gw2/platform/profession-definition/trait-emission.js';
-import { defineTrait } from '#gw2/platform/profession-definition/traits.js';
+import { bindAttributeRule, defineTrait, weaponFacts } from '#gw2/platform/profession-definition/traits.js';
 import { onTriggerPoint } from '#gw2/platform/profession-definition/trigger-rules.js';
 import {
-  attributeBonusNumber,
   balanceNumber,
   balanceProfileNumber,
   requireBalanceProfile,
@@ -143,45 +144,15 @@ const havocSpecialist = defineTrait({
 /** Owns Marauder's Resilience tuning and behavior at the existing execution boundaries. */
 const maraudersResilience = defineTrait({
   id: TRAIT.MARAUDERS_RESILIENCE,
-  balance: { attributeConversion: 0.07 },
-  attributes({ balanceContext }) {
-    return {
-      attributeEffects: [
-        {
-          kind: 'conversion',
-          from: 'Power',
-          to: 'Vitality',
-          multiplier: balanceNumber(balanceContext.catalog, TRAIT.MARAUDERS_RESILIENCE, 'attributeConversion'),
-          rounding: 'round',
-          input: 'eligible'
-        }
-      ]
-    };
-  }
+  balance: thiefAttributes.MARAUDERS_RESILIENCE.balance,
+  attributes: bindAttributeRule(thiefAttributes.MARAUDERS_RESILIENCE)
 });
 
 /** Owns Staff Master tuning and behavior at the existing execution boundaries. */
 const staffMaster = defineTrait({
   id: TRAIT.STAFF_MASTER,
-  balance: { attributeBonuses: { power: 120 }, conditionalAttributeBonuses: { power: 240 }, resourceGain: 2 },
-  attributes({ loadout, weaponSet, balanceContext }) {
-    const weapons = weaponSet === 2 ? loadout.alternateWeapons : loadout.weapons;
-    return {
-      attributeEffects: [
-        {
-          kind: 'flat',
-          to: 'Power',
-          amount: attributeBonusNumber(
-            balanceContext.catalog,
-            TRAIT.STAFF_MASTER,
-            'power',
-            weapons.includes(WEAPON.STAFF) ? 'conditionalAttributeBonuses' : 'attributeBonuses'
-          ),
-          feedsConversions: 'all'
-        }
-      ]
-    };
-  },
+  balance: { ...thiefAttributes.STAFF_MASTER.balance, resourceGain: 2 },
+  attributes: bindAttributeRule(thiefAttributes.STAFF_MASTER, weaponFacts),
   triggers: [
     // Staff Master refunds endurance per initiative spent on staff skills.
     onTriggerPoint(daredevilCastStarted, { run: refundStaffMaster })

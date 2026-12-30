@@ -1,3 +1,5 @@
+import { mesmerAttributes } from '@kadenar/gw2-build-calculator/professions/mesmer';
+
 import { MODIFIER_TARGET } from '#gw2/platform/combat/modifiers.js';
 import { buffActive, targetConditionActive } from '#gw2/platform/combat/query/runtime-query.js';
 import {
@@ -10,7 +12,7 @@ import { missesTarget } from '#gw2/platform/combat/state/targets.js';
 import { ACTOR, BOON, CONDITION, RECIPIENT } from '#gw2/platform/constants.js';
 import type { Gw2ResolverEvent } from '#gw2/platform/events/resolver-event.js';
 import { emitTraitProfile } from '#gw2/platform/profession-definition/trait-emission.js';
-import { defineTrait } from '#gw2/platform/profession-definition/traits.js';
+import { bindAttributeRule, defineTrait } from '#gw2/platform/profession-definition/traits.js';
 import type { TriggerPointInput } from '#gw2/platform/profession-definition/trigger-points.js';
 import { onTriggerPoint } from '#gw2/platform/profession-definition/trigger-rules.js';
 import {
@@ -86,14 +88,11 @@ const delayedReactions = defineTrait<MesmerSkill>({
 /** Flow of Time retains its active profile, selection, and original execution boundary. */
 const flowOfTime = defineTrait<MesmerSkill>({
   id: TRAIT.FLOW_OF_TIME,
-  balance: { criticalChance: 0.15 },
-  attributes: ({ balanceContext, loadout, event }) => ({
-    traitCriticalChance:
-      loadout.assumptions.alacrity !== false &&
-      (!event || [ACTOR.PLAYER, ACTOR.SUMMON].some((member) => member === gw2EventActorType(event)))
-        ? 100 * balanceNumber(balanceContext.catalog, TRAIT.FLOW_OF_TIME, 'criticalChance')
-        : 0
-  })
+  balance: mesmerAttributes.FLOW_OF_TIME.balance,
+  attributes: bindAttributeRule(mesmerAttributes.FLOW_OF_TIME, (c) => ({
+    alacrity: c.loadout.assumptions.alacrity,
+    excludedActor: !!c.event && ![ACTOR.PLAYER, ACTOR.SUMMON].some((member) => member === gw2EventActorType(c.event))
+  }))
 });
 
 /** Capture repeat tuning at summon acceptance, including the reduced duration of triggered conditions. */

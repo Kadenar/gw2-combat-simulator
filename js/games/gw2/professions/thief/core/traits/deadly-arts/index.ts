@@ -1,3 +1,5 @@
+import { thiefAttributes } from '@kadenar/gw2-build-calculator/professions/thief';
+
 // Profile materialization owns ordinary payload fields; local handlers retain admission and delivery context.
 import { selectedSkillIdSet } from '#gw2/platform/builds/selected-skills.js';
 import { hasTrait } from '#gw2/platform/builds/selected-traits.js';
@@ -7,18 +9,16 @@ import { gw2BaseRecharge } from '#gw2/platform/combat/recharge.js';
 import { isGw2PlayerModifierOwnedEvent } from '#gw2/platform/combat/state/event-ownership.js';
 import { CANONICAL_TARGET_CONDITIONS } from '#gw2/platform/combat/state/targets.js';
 import { revealedActive } from '#gw2/platform/combat/stealth.js';
-import { ACTOR, BOON, BOON_NAMES, CONDITION, RECIPIENT, WEAPON } from '#gw2/platform/constants.js';
+import { ACTOR, BOON, BOON_NAMES, CONDITION, RECIPIENT } from '#gw2/platform/constants.js';
 import type { SkillEffect } from '#gw2/platform/effects/types.js';
 import { professionCoreState } from '#gw2/platform/profession-definition/state.js';
 import { emitTraitProfile } from '#gw2/platform/profession-definition/trait-emission.js';
-import { defineTrait } from '#gw2/platform/profession-definition/traits.js';
+import { bindAttributeRule, defineTrait, weaponFacts } from '#gw2/platform/profession-definition/traits.js';
 import { onTriggerPoint } from '#gw2/platform/profession-definition/trigger-rules.js';
 import {
-  attributeBonusNumber,
   balanceNumber,
   balanceProfileNumber,
   effectNumber,
-  ownerAttributeBonusNumber,
   requireBalanceProfile,
   requireEffect
 } from '#gw2/platform/skills/balance-profiles.js';
@@ -47,47 +47,19 @@ import { claimActivation } from '#kernel/execution/activation-claims.js';
 /** Owns Dagger Training tuning and behavior at the existing execution boundaries. */
 export const daggerTraining = defineTrait({
   id: TRAIT.DAGGER_TRAINING,
-  balance: { attributeBonuses: { power: 80 }, conditionalAttributeBonuses: { power: 160 } },
-  attributes({ loadout, weaponSet, balanceContext }) {
-    const weapons = weaponSet === 2 ? loadout.alternateWeapons : loadout.weapons;
-    return {
-      attributeEffects: [
-        {
-          kind: 'flat',
-          to: 'Power',
-          amount: attributeBonusNumber(
-            balanceContext.catalog,
-            TRAIT.DAGGER_TRAINING,
-            'power',
-            weapons.includes(WEAPON.DAGGER) ? 'conditionalAttributeBonuses' : 'attributeBonuses'
-          ),
-          feedsConversions: 'all'
-        }
-      ]
-    };
-  }
+  balance: thiefAttributes.DAGGER_TRAINING.balance,
+  attributes: bindAttributeRule(thiefAttributes.DAGGER_TRAINING, weaponFacts)
 });
 
 /** Owns Deadly Ambition tuning and behavior at the existing execution boundaries. */
 export const deadlyAmbition = defineTrait<ThiefSkill>({
   id: TRAIT.DEADLY_AMBITION,
   balance: {
-    attributeBonuses: { conditionDamage: 180 },
+    ...thiefAttributes.DEADLY_AMBITION.balance,
     playerStacks: 2,
     effects: [{ type: 'condition', name: CONDITION.POISONED, condition: CONDITION.POISONED, stacks: 1, duration: 3 }]
   },
-  attributes({ balanceContext }) {
-    return {
-      attributeEffects: [
-        {
-          kind: 'flat',
-          to: 'Condition Damage',
-          amount: attributeBonusNumber(balanceContext.catalog, TRAIT.DEADLY_AMBITION, 'conditionDamage'),
-          feedsConversions: 'all'
-        }
-      ]
-    };
-  },
+  attributes: bindAttributeRule(thiefAttributes.DEADLY_AMBITION),
   triggers: [onTriggerPoint(thiefStruck, { run: applyDeadlyAmbition })]
 });
 
@@ -212,14 +184,8 @@ export const panicStrike = defineTrait({
 /** Owns Potent Poison tuning and behavior at the existing execution boundaries. */
 export const potentPoison = defineTrait({
   id: TRAIT.POTENT_POISON,
-  balance: { conditionDamageMultiplier: 1.33, conditionDurationBonus: 0.33 },
-  attributes({ balanceContext }) {
-    return {
-      traitDurations: {
-        'Poison Duration': 100 * balanceNumber(balanceContext.catalog, TRAIT.POTENT_POISON, 'conditionDurationBonus')
-      }
-    };
-  },
+  balance: { ...thiefAttributes.POTENT_POISON.balance, conditionDamageMultiplier: 1.33 },
+  attributes: bindAttributeRule(thiefAttributes.POTENT_POISON),
   modifierRules: [
     {
       order: 10,
@@ -235,31 +201,11 @@ export const potentPoison = defineTrait({
 /** Owns Revealed Training tuning and behavior at the existing execution boundaries. */
 export const revealedTraining = defineTrait<ThiefSkill>({
   id: TRAIT.REVEALED_TRAINING,
-  balance: { attributeBonuses: { power: 80 }, conditionalAttributeBonuses: { power: 120 } },
+  balance: thiefAttributes.REVEALED_TRAINING.balance,
   // Keep the permanent bonus and live Revealed bonus under the same selected trait.
-  attributes(context) {
-    const profile = requireBalanceProfile(context.balanceContext.catalog, TRAIT.REVEALED_TRAINING);
-    const state = thiefRuntimeState(context.runtime?.profession);
-    // Hit-driven stealth exits occur after damage, so live Revealed alone determines the bonus.
-    return {
-      attributeEffects: [
-        {
-          kind: 'flat',
-          to: 'Power',
-          amount: ownerAttributeBonusNumber(profile, 'power'),
-          feedsConversions: 'none',
-          enabled: true
-        },
-        {
-          kind: 'flat',
-          to: 'Power',
-          amount: ownerAttributeBonusNumber(profile, 'power', 'conditionalAttributeBonuses'),
-          feedsConversions: 'none',
-          enabled: revealedActive(state, context.time)
-        }
-      ]
-    };
-  }
+  attributes: bindAttributeRule(thiefAttributes.REVEALED_TRAINING, (c) => ({
+    revealed: revealedActive(thiefRuntimeState(c.runtime?.profession), c.time)
+  }))
 });
 
 /** Owns Serpent's Touch tuning and behavior at the existing execution boundaries. */

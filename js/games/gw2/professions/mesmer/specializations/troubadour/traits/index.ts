@@ -1,4 +1,5 @@
-import { PRIMARY_ATTRIBUTES } from '#gw2/platform/attributes/calculation.js';
+import { PRIMARY_ATTRIBUTES } from '@kadenar/gw2-build-calculator/attributes';
+
 import { hasTrait } from '#gw2/platform/builds/selected-traits.js';
 import { gw2Time } from '#gw2/platform/combat/clock.js';
 import { MODIFIER_TARGET } from '#gw2/platform/combat/modifiers.js';

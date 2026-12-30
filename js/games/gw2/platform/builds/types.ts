@@ -1,5 +1,7 @@
 /** Saved-build schemas, assumption controls, and codec contracts shared by the app and runtime. */
-import type { FractalBuffs } from '#gw2/platform/builds/fractal-buffs.js';
+import type { FractalBuffs } from '@kadenar/gw2-build-calculator/attributes';
+import type { Equipment, Gw2BuildInfusion } from '@kadenar/gw2-build-calculator/equipment';
+
 import type { CanonicalCatalog, SkillId } from '#gw2/platform/skills/types.js';
 
 /** A saved build's fields before migration and validation; every value is unverified input. */
@@ -92,7 +94,7 @@ export interface Gw2BuildResources {
 }
 
 /** Known build fields; persisted input stays unknown until the build codec normalizes it. */
-export interface Gw2Build extends Gw2BuildResources {
+export interface Gw2Build extends Gw2BuildResources, Equipment {
   schemaVersion?: number;
   profession?: string;
   assumptions?: ProfessionBuildAssumptions;
@@ -108,22 +110,9 @@ export interface Gw2Build extends Gw2BuildResources {
   legendUtilityOrder?: Record<string, number[]>;
   startingLegend?: string;
   evokerElement?: string;
-  gear?: Record<string, string>;
-  alternateWeaponPrefixes?: string[];
-  weapons?: string[];
-  alternateWeapons?: string[];
-  rune?: string;
-  weaponSigils?: string[][];
-  relic?: string;
   /** Opening relic stacks are saved with equipment and shared by all simulations of the build. */
   initialThornsStacks?: number;
-  food?: string;
-  utility?: string;
-  jadeBotCore?: boolean;
   specializations?: unknown[];
-  infusions?: Array<{ stat?: string; count?: number }>;
-  /** Controls bonuses independently of the saved infusion allocation. */
-  includeInfusions?: boolean;
 }
 
 export interface Gw2BuildSpecialization {
@@ -134,11 +123,6 @@ export interface Gw2BuildSpecialization {
   disabledMinorTraits?: number[];
   /** Explicit preview positions, including choices for unchanged layouts, keyed by patch ID. */
   patchTraits?: Record<string, string>;
-}
-
-export interface Gw2BuildInfusion {
-  stat: string;
-  count: number;
 }
 
 /** Normalized build shape shared by persistence and the editor; validation remains a separate operation. */

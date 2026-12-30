@@ -1,4 +1,6 @@
 /** Canonical Core mesmer skill definitions grouped by their GW2 owner. */
+import { mesmerSignets } from '@kadenar/gw2-build-calculator/professions/signets';
+
 import {
   ACTOR,
   BOON,
@@ -114,7 +116,7 @@ export const MESMER_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, SkillDe
     slot: 'Utility',
     skillFamily: 'Signet',
     cooldown: 25,
-    attributeBonuses: { conditionDamage: 180 },
+    attributeBonuses: mesmerSignets.SIGNET_OF_DOMINATION.attributeBonuses,
     castTimeMs: 480,
     // Signet activation applies its control when the cast completes.
     effects: [
@@ -135,7 +137,7 @@ export const MESMER_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, SkillDe
     slot: 'Utility',
     skillFamily: 'Signet',
     cooldown: 20,
-    attributeBonuses: { expertise: 180 },
+    attributeBonuses: mesmerSignets.SIGNET_OF_MIDNIGHT.attributeBonuses,
     castTimeMs: 0,
     // Activating the signet applies one five-second blind.
     effects: [

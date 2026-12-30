@@ -7,7 +7,7 @@ const API_URL = 'https://api.guildwars2.com/v2/professions?ids=all&v=latest&lang
 const REMOVED_NECROMANCER_SKILL_IDS = new Set([10543, 10600, 10602, 10606, 10608]);
 const OUTPUT = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
-  '../../js/games/gw2/integrations/chat-code/palette-data.ts'
+  '../../packages/build-calculator/src/templates/palette-data.ts'
 );
 
 /** Preserve palette ordering and the supported Conduit input while omitting retired Necromancer identities. */

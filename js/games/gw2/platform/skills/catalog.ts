@@ -2,9 +2,10 @@
  * Canonical catalog assembly for profession-neutral skill metadata. This is the
  * boundary where complete owner declarations become one validated immutable lookup.
  */
+import type { Gw2SpecializationData } from '@kadenar/gw2-build-calculator/traits';
+
 import { prepareCatalogActionRequirements } from '#gw2/platform/effects/action-declarations.js';
 import { combineMetadataFields, SHARED_METADATA_FIELDS, type MetadataFields } from '#gw2/platform/events/metadata.js';
-import type { Gw2SpecializationData } from '#gw2/platform/profession-definition/specialization-data-types.js';
 import { indexAutoattackChains } from '#gw2/platform/skills/autoattack-chain-index.js';
 import type { FieldSpecs } from '#gw2/platform/skills/field-specs.js';
 import { professionProfileFields } from '#gw2/platform/skills/profile-fields.js';

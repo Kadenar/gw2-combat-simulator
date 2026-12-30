@@ -1,4 +1,6 @@
-import type { Gw2Stats } from '#gw2/platform/attributes/stats.js';
+import type { Gw2Stats } from '@kadenar/gw2-build-calculator/attributes';
+import type { Gw2SpecializationData } from '@kadenar/gw2-build-calculator/traits';
+
 import type { Gw2AttributeContributionCalculator } from '#gw2/platform/attributes/types.js';
 import type { Gw2Build, ProfessionBuildDefinition } from '#gw2/platform/builds/types.js';
 import type { Gw2ModifierRule } from '#gw2/platform/combat/modifiers.js';
@@ -15,7 +17,6 @@ import type {
   RuntimeProfession
 } from '#gw2/platform/profession-definition/runtime-contract.js';
 import type { RuntimeHooks } from '#gw2/platform/profession-definition/runtime-hooks.js';
-import type { Gw2SpecializationData } from '#gw2/platform/profession-definition/specialization-data-types.js';
 import type { TraitDefinition } from '#gw2/platform/profession-definition/traits.js';
 import type { ProfessionConfig, ProfessionModifierDefinition } from '#gw2/platform/profession-definition/types.js';
 import type { Gw2HitResolutionContext } from '#gw2/platform/resolver/hit-resolution.js';

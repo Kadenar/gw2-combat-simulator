@@ -1,3 +1,5 @@
+import { warriorAttributes } from '@kadenar/gw2-build-calculator/professions/warrior';
+
 import { MODIFIER_TARGET } from '#gw2/platform/combat/modifiers.js';
 import { advanceCriticalProc, criticalOpportunity } from '#gw2/platform/combat/procs/critical.js';
 import { activeBoonStacks } from '#gw2/platform/combat/query/runtime-query.js';
@@ -8,11 +10,10 @@ import type { Gw2ResolverEvent } from '#gw2/platform/events/resolver-event.js';
 import type { RuntimeCast } from '#gw2/platform/execution/cast-contracts.js';
 import { scaleCastBoundTiming } from '#gw2/platform/execution/cast-timing.js';
 import { emitTraitProfile } from '#gw2/platform/profession-definition/trait-emission.js';
-import { defineTrait } from '#gw2/platform/profession-definition/traits.js';
+import { bindAttributeRule, defineTrait, weaponFacts } from '#gw2/platform/profession-definition/traits.js';
 import type { TriggerPointInput } from '#gw2/platform/profession-definition/trigger-points.js';
 import { onTriggerPoint } from '#gw2/platform/profession-definition/trigger-rules.js';
 import {
-  attributeBonusNumber,
   balanceNumber,
   balanceProfileNumber,
   requireBalanceProfile,
@@ -218,25 +219,11 @@ export const buildingMomentum = defineTrait({
 /** Owns this trait's tuning and selected contributions. */
 export const pinnacleOfStrength = defineTrait({
   id: TRAIT.PINNACLE_OF_STRENGTH,
-  balance: { criticalChance: 0.05, attributePerStack: 10 },
+  balance: { ...warriorAttributes.PINNACLE_OF_STRENGTH.balance, criticalChance: 0.05 },
   // Might adds temporary Power without entering ordinary conversions or Blood Reaction.
-  attributes(context) {
-    const might =
-      context.query?.mightStacksAt(context.time, context.runtime, context.event) ??
-      activeBoonStacks(context, BOON.MIGHT);
-    return {
-      attributeEffects: [
-        {
-          kind: 'flat',
-          to: 'Power',
-          amount:
-            might * balanceNumber(context.balanceContext.catalog, TRAIT.PINNACLE_OF_STRENGTH, 'attributePerStack'),
-          feedsConversions: 'none',
-          enabled: true
-        }
-      ]
-    };
-  },
+  attributes: bindAttributeRule(warriorAttributes.PINNACLE_OF_STRENGTH, (c) => ({
+    might: c.query?.mightStacksAt(c.time, c.runtime, c.event) ?? activeBoonStacks(c, BOON.MIGHT)
+  })),
   modifierRules: [
     {
       order: 0,
@@ -252,41 +239,14 @@ export const pinnacleOfStrength = defineTrait({
 export const forcefulGreatsword = defineTrait({
   id: TRAIT.FORCEFUL_GREATSWORD,
   balance: {
+    ...warriorAttributes.FORCEFUL_GREATSWORD.balance,
     rechargeMultiplier: 0.8,
-    attributeBonuses: { power: 120 },
-    conditionalAttributeBonuses: { power: 120 },
     // Critical Might has twice the proc chance while wielding a greatsword.
     procChance: 0.5,
     weaponProcChanceMultiplier: 2,
     effects: [{ name: BOON.MIGHT, type: 'boon', boon: BOON.MIGHT, stacks: 1, duration: 5 }]
   },
-  attributes(context) {
-    const weapons = context.weaponSet === 2 ? context.loadout.alternateWeapons : context.loadout.weapons;
-    return {
-      attributeEffects: [
-        {
-          kind: 'flat',
-          to: 'Power',
-          amount: attributeBonusNumber(context.balanceContext.catalog, TRAIT.FORCEFUL_GREATSWORD, 'power'),
-          feedsConversions: 'all',
-          enabled: true
-        },
-        {
-          kind: 'flat',
-          to: 'Power',
-          amount: attributeBonusNumber(
-            context.balanceContext.catalog,
-            TRAIT.FORCEFUL_GREATSWORD,
-            'power',
-            'conditionalAttributeBonuses'
-          ),
-          // The greatsword bonus feeds the same conversion pool as the permanent Power grant.
-          feedsConversions: 'all',
-          enabled: weapons.includes(WEAPON.GREATSWORD)
-        }
-      ]
-    };
-  },
+  attributes: bindAttributeRule(warriorAttributes.FORCEFUL_GREATSWORD, weaponFacts),
   rechargeRules: [
     {
       when: (_runtime, skill) => skill.weapon === WEAPON.GREATSWORD,
@@ -304,32 +264,8 @@ export const forcefulGreatsword = defineTrait({
 /** Owns this trait's tuning and selected contributions. */
 export const greatFortitude = defineTrait({
   id: TRAIT.GREAT_FORTITUDE,
-  balance: { attributeConversion: 0.1 },
-  attributes(context) {
-    // Round eligible Power conversions; temporary Berserk Power never enters this pool.
-    return {
-      attributeEffects: [
-        {
-          kind: 'conversion',
-          from: 'Power',
-          to: 'Vitality',
-          multiplier: balanceNumber(context.balanceContext.catalog, TRAIT.GREAT_FORTITUDE, 'attributeConversion'),
-          rounding: 'round',
-          input: 'eligible',
-          enabled: true
-        },
-        {
-          kind: 'conversion',
-          from: 'Power',
-          to: 'Ferocity',
-          multiplier: balanceNumber(context.balanceContext.catalog, TRAIT.GREAT_FORTITUDE, 'attributeConversion'),
-          rounding: 'round',
-          input: 'eligible',
-          enabled: true
-        }
-      ]
-    };
-  }
+  balance: warriorAttributes.GREAT_FORTITUDE.balance,
+  attributes: bindAttributeRule(warriorAttributes.GREAT_FORTITUDE)
 });
 
 function peakPerformanceBuff(context: WarriorResolverContext, event: Gw2ResolverEvent): void {

@@ -1,9 +1,10 @@
+import { TRAIT_LINES } from '@kadenar/gw2-build-calculator/traits/warrior';
+
 import { createNativeModuleData } from '#gw2/platform/profession-definition/assemble-module-catalog.js';
 import { defineNativeModule } from '#gw2/platform/profession-definition/profession.js';
 import { ownerAttributeBonusNumber, requireBalanceProfile } from '#gw2/platform/skills/balance-profiles.js';
 import { materializeSkillDefinitions } from '#gw2/platform/skills/compose-definitions.js';
 import { WARRIOR_TRAIT_IDS as TRAIT } from '#gw2/professions/warrior/data/ids.js';
-import { TRAIT_LINES } from '#gw2/professions/warrior/data/trait-lines.js';
 import { BERSERKER_SKILL_FIELDS } from '#gw2/professions/warrior/specializations/berserker/catalog-fields.js';
 import { berserkerHooks } from '#gw2/professions/warrior/specializations/berserker/hooks.js';
 import { berserkerUi } from '#gw2/professions/warrior/specializations/berserker/presentation.js';

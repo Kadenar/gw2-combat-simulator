@@ -1,9 +1,10 @@
+import { includedInfusions, INFUSION_STATS } from '@kadenar/gw2-build-calculator/equipment';
+
 import {
   compareOptimizerCandidates,
   type OptimizerCandidate,
   type OptimizerEquipment
 } from '#gw2/app/optimizer/gear/search.js';
-import { includedInfusions, INFUSION_STATS } from '#gw2/platform/equipment/gear/infusions.js';
 
 // Labels for the result groupings: the top results overall, or the best result for each upgrade choice.
 export const OPTIMIZER_RESULT_FILTERS = {

@@ -1,4 +1,6 @@
 /** Loads library data into a fixed destination and installs its complete editing state before notifying the app. */
+import { normalizeInfusions } from '@kadenar/gw2-build-calculator/equipment';
+
 import { loadPresetBundle } from '#gw2/app/build/library/assets.js';
 import { buildSignature } from '#gw2/app/build/library/model.js';
 import type { LibraryLoadRequest, TemplateLoadAction } from '#gw2/app/build/library/state.js';
@@ -15,7 +17,6 @@ import { readRotationTransitionDelays } from '#gw2/app/import-export/rotation-tr
 import { commitBuildReplacement } from '#gw2/app/rotation/editing/commit.js';
 import type { ProfessionAppState } from '#gw2/app/types.js';
 import { fetchJsonAsset, getRotationItems } from '#gw2/integrations/assets.js';
-import { normalizeInfusions } from '#gw2/platform/builds/codec.js';
 import type { Gw2CanonicalBuild } from '#gw2/platform/builds/types.js';
 
 /** Starting another selection supersedes the previous request without waiting for its download. */

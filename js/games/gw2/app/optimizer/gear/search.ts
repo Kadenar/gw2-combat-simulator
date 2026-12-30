@@ -1,3 +1,15 @@
+import {
+  canEquipWeaponSigil,
+  FOOD_NAMES,
+  GEAR_SLOTS,
+  includedInfusions,
+  INFUSION_STATS,
+  PREFIXES,
+  RUNE_NAMES,
+  SIGIL_NAMES,
+  UTILITY_NAMES
+} from '@kadenar/gw2-build-calculator/equipment';
+
 import { samplePlayerAttributes } from '#gw2/app/build/attribute-sample.js';
 import { optimizerEffectiveDps } from '#gw2/app/optimizer/gear/checkpoints.js';
 import type { OptimizerContext } from '#gw2/app/optimizer/gear/context.js';
@@ -6,14 +18,6 @@ import type { SimulationSettings } from '#gw2/app/simulation/settings.js';
 import type { ProfessionAppState } from '#gw2/app/types.js';
 import type { PatchSelection } from '#gw2/integrations/patches/selection.js';
 import type { Gw2CanonicalBuild } from '#gw2/platform/builds/types.js';
-import { FOOD_NAMES } from '#gw2/platform/equipment/consumables/food.js';
-import { UTILITY_NAMES } from '#gw2/platform/equipment/consumables/utilities.js';
-import { includedInfusions, INFUSION_STATS } from '#gw2/platform/equipment/gear/infusions.js';
-import { PREFIXES } from '#gw2/platform/equipment/gear/prefixes/catalog.js';
-import { RUNE_NAMES } from '#gw2/platform/equipment/gear/runes.js';
-import { GEAR_SLOTS } from '#gw2/platform/equipment/gear/slots.js';
-import { SIGIL_NAMES } from '#gw2/platform/equipment/sigils/catalog.js';
-import { canEquipWeaponSigil } from '#gw2/platform/equipment/sigils/loadout.js';
 import type { Gw2SimulationResult } from '#gw2/platform/results/types.js';
 import type { Gw2Config } from '#gw2/platform/simulation/config.js';
 import { simulateGw2 } from '#gw2/platform/simulation/simulate.js';

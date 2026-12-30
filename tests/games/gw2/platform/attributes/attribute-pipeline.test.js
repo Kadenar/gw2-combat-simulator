@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { resolveAttributeContributions } from '@kadenar/gw2-build-calculator/attributes';
 
 import { withPatchPreview } from '#gw2/integrations/patches/authoring/profession.js';
-import { attributeContext, resolveAttributeContributions } from '#gw2/platform/attributes/evaluation.js';
+import { attributeContext } from '#gw2/platform/attributes/evaluation.js';
 import { attributeSeed, baseAttributeInputs, validateAttributeInputs } from '#gw2/platform/attributes/inputs.js';
 import { createGw2CombatQuery } from '#gw2/platform/combat-calculation/combat-query.js';
 

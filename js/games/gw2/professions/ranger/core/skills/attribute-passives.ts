@@ -1,6 +1,6 @@
-import { passiveSkillAttributes } from '#gw2/platform/attributes/passives.js';
 import type { Gw2AttributeContributionCalculator } from '#gw2/platform/attributes/types.js';
 import { RANGER_SKILL_IDS as ID } from '#gw2/professions/ranger/data/ids.js';
+import { passiveSkillAttributes } from '#gw2/professions/shared/signets.js';
 
 /** Selected skill passives use the same readiness and tuning for build previews and live attribute queries. */
 export const rangerPassiveAttributes: Gw2AttributeContributionCalculator = (context) => [

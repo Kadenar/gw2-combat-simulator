@@ -1,6 +1,9 @@
 /** Canonical Core warrior skill definitions grouped by their GW2 owner. */
-import { ownerAttributeEffects, passiveSkillAttributes } from '#gw2/platform/attributes/passives.js';
-import type { Gw2AttributeContext, Gw2AttributeEffect } from '#gw2/platform/attributes/types.js';
+import { ownerAttributeEffects } from '@kadenar/gw2-build-calculator/attributes';
+import type { Gw2AttributeEffect } from '@kadenar/gw2-build-calculator/attributes';
+import { warriorSignets } from '@kadenar/gw2-build-calculator/professions/signets';
+
+import type { Gw2AttributeContext } from '#gw2/platform/attributes/types.js';
 import { selectedSkillIdSet } from '#gw2/platform/builds/selected-skills.js';
 import type { Gw2ModifierContext } from '#gw2/platform/combat/modifiers.js';
 import { BOON, COMBO_FINISHER, CONDITION, CONTROL, RECIPIENT } from '#gw2/platform/constants.js';
@@ -9,6 +12,7 @@ import type { RuntimeHooks } from '#gw2/platform/profession-definition/runtime-h
 import { definePeriodicTask } from '#gw2/platform/simulation/periodic-task.js';
 import { requireSkill } from '#gw2/platform/skills/balance-profiles.js';
 import type { SkillDefinition } from '#gw2/platform/skills/types.js';
+import { passiveSkillAttributes } from '#gw2/professions/shared/signets.js';
 import { warriorActiveBuffStacks } from '#gw2/professions/warrior/core/traits/modifier-queries.js';
 import { WARRIOR_SKILL_IDS as ID } from '#gw2/professions/warrior/data/ids.js';
 import { grantWarriorResource } from '#gw2/professions/warrior/resource-rules.js';
@@ -152,7 +156,7 @@ export const WARRIOR_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, SkillD
     type: 'Utility',
     slot: 'Utility',
     skillFamily: 'Signet',
-    attributeBonuses: { power: 180 },
+    attributeBonuses: warriorSignets.SIGNET_OF_MIGHT.attributeBonuses,
     cooldown: 20,
     // The instant activation grants might without occupying the cast timeline.
     castTimeMs: 0,
@@ -205,7 +209,7 @@ export const WARRIOR_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, SkillD
     type: 'Utility',
     slot: 'Utility',
     skillFamily: 'Signet',
-    attributeBonuses: { precision: 180 },
+    attributeBonuses: warriorSignets.SIGNET_OF_FURY.attributeBonuses,
     activeAttributeBonuses: { precision: 360, ferocity: 360 },
     cooldown: 16,
     castTimeMs: 400,

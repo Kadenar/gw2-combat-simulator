@@ -1,4 +1,7 @@
 /** Count completed simulations and their warnings even when sustained coverage falls below the minimum. */
+import { PRIMARY_ATTRIBUTES } from '@kadenar/gw2-build-calculator/attributes';
+import { GEAR_STATS, INFUSION_BONUS, RUNE_DATA } from '@kadenar/gw2-build-calculator/equipment';
+
 import {
   createOptimizerResultGroups,
   optimizerEquipmentIdentity,
@@ -21,10 +24,6 @@ import {
   type OptimizerEquipment,
   type OptimizerSpace
 } from '#gw2/app/optimizer/gear/search.js';
-import { PRIMARY_ATTRIBUTES } from '#gw2/platform/attributes/calculation.js';
-import { INFUSION_BONUS } from '#gw2/platform/equipment/gear/infusions.js';
-import { GEAR_STATS } from '#gw2/platform/equipment/gear/prefixes/data.js';
-import { RUNE_DATA } from '#gw2/platform/equipment/gear/runes.js';
 import { formatSimulationDiagnostic } from '#gw2/platform/results/diagnostics.js';
 
 const stats = GEAR_STATS as Readonly<Record<string, Readonly<Record<string, Readonly<Record<string, number>>>>>>;

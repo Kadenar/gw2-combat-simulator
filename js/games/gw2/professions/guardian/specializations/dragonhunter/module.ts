@@ -1,7 +1,8 @@
+import { TRAIT_LINES } from '@kadenar/gw2-build-calculator/traits/guardian';
+
 import { createNativeModuleData } from '#gw2/platform/profession-definition/assemble-module-catalog.js';
 import { defineNativeModule } from '#gw2/platform/profession-definition/profession.js';
 import { materializeSkillDefinitions } from '#gw2/platform/skills/compose-definitions.js';
-import { TRAIT_LINES } from '#gw2/professions/guardian/data/trait-lines.js';
 import { dragonhunterHooks } from '#gw2/professions/guardian/specializations/dragonhunter/hooks.js';
 import { bindDragonhunterUi } from '#gw2/professions/guardian/specializations/dragonhunter/presentation.js';
 import { DRAGONHUNTER_SKILL_MECHANICS } from '#gw2/professions/guardian/specializations/dragonhunter/skills/index.js';

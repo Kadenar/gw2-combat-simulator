@@ -1,4 +1,14 @@
 /** Rank gear by final effective DPS and compare cumulative DPS at each health threshold. */
+import {
+  FOOD_NAMES,
+  includedInfusions,
+  INFUSION_STATS,
+  PREFIXES,
+  RUNE_NAMES,
+  SIGIL_NAMES,
+  UTILITY_NAMES
+} from '@kadenar/gw2-build-calculator/equipment';
+
 import { openOptimizerBoonChart } from '#gw2/app/optimizer/gear/boon-chart.js';
 import {
   OPTIMIZER_RESULT_FILTERS,
@@ -38,13 +48,7 @@ import {
 } from '#gw2/app/shared/equipment/labels.js';
 import { bindCandidatePickers, candidatePicker, updatePicker } from '#gw2/app/shared/equipment/picker.js';
 import type { ProfessionAppState } from '#gw2/app/types.js';
-import { FOOD_NAMES } from '#gw2/platform/equipment/consumables/food.js';
-import { UTILITY_NAMES } from '#gw2/platform/equipment/consumables/utilities.js';
-import { includedInfusions, INFUSION_STATS } from '#gw2/platform/equipment/gear/infusions.js';
-import { PREFIXES } from '#gw2/platform/equipment/gear/prefixes/catalog.js';
-import { RUNE_NAMES } from '#gw2/platform/equipment/gear/runes.js';
 import { RELIC_DATA } from '#gw2/platform/equipment/relics/data.js';
-import { SIGIL_NAMES } from '#gw2/platform/equipment/sigils/catalog.js';
 import { SIGIL_DATA } from '#gw2/platform/equipment/sigils/data.js';
 import { escapeHtml } from '#ui/shared/html.js';
 

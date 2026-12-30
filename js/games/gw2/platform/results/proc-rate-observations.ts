@@ -1,7 +1,8 @@
 /** Counts proc rolls per random stream and projects the build's overridable and observed proc rates for Analysis. */
+import { SIGIL_IDS } from '@kadenar/gw2-build-calculator/equipment';
+
 import { availableProcRateProfiles } from '#gw2/platform/builds/proc-rates.js';
 import type { ProcReportObserver } from '#gw2/platform/combat/procs/registry.js';
-import { SIGIL_IDS } from '#gw2/platform/equipment/sigils/data.js';
 import { gw2SigilIds } from '#gw2/platform/equipment/sigils/loadout.js';
 import { SEVERANCE_PROC_RATE } from '#gw2/platform/equipment/sigils/severance.js';
 import type { Gw2Config } from '#gw2/platform/simulation/config.js';

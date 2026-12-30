@@ -1,3 +1,5 @@
+import { revenantAttributes } from '@kadenar/gw2-build-calculator/professions/revenant';
+
 // Trait IDs own balance lookup and emission so patches and runtime share the same trait definition.
 import { hasTrait } from '#gw2/platform/builds/selected-traits.js';
 import { MODIFIER_TARGET } from '#gw2/platform/combat/modifiers.js';
@@ -6,12 +8,11 @@ import { isGw2PlayerModifierOwnedEvent } from '#gw2/platform/combat/state/event-
 import { ACTOR, BOON, CONDITION, RECIPIENT } from '#gw2/platform/constants.js';
 import type { RuntimeCast } from '#gw2/platform/execution/cast-contracts.js';
 import { emitTraitProfile } from '#gw2/platform/profession-definition/trait-emission.js';
-import { defineTrait, traitAttributeBonuses } from '#gw2/platform/profession-definition/traits.js';
+import { bindAttributeRule, defineTrait } from '#gw2/platform/profession-definition/traits.js';
 import type { TriggerPointInput } from '#gw2/platform/profession-definition/trigger-points.js';
 import { onTriggerPoint } from '#gw2/platform/profession-definition/trigger-rules.js';
 import {
   balanceNumber,
-  balanceProfileNumber,
   effectNumber,
   requireBalanceProfile,
   requireEffect
@@ -35,49 +36,13 @@ import {
   entityBoonCompleted,
   entityCastCompleted
 } from '#gw2/professions/revenant/specializations/conduit/mechanics/trigger-points.js';
-import { bolsteredBondsBonuses } from '#gw2/professions/revenant/specializations/conduit/traits/behavior.js';
+import { bondFacts } from '#gw2/professions/revenant/specializations/conduit/traits/behavior.js';
 import type { RevenantSkill } from '#gw2/professions/revenant/types.js';
 
 const bolsteredBonds = defineTrait({
   id: TRAIT.BOLSTERED_BONDS,
-  balance: {
-    assassinAttributeBonuses: { power: 75, ferocity: 75 },
-    centaurAttributeBonuses: { healingPower: 150, concentration: 150 },
-    demonAttributeBonuses: { conditionDamage: 75, expertise: 75 },
-    dwarfAttributeBonuses: { toughness: 150, vitality: 150 },
-    entityAttributeBonuses: {
-      power: 75,
-      precision: 75,
-      toughness: 75,
-      vitality: 75,
-      ferocity: 75,
-      conditionDamage: 75,
-      expertise: 75,
-      concentration: 75,
-      healingPower: 75
-    },
-    attributeMultiplier: 2
-  },
-  attributes: (context) => ({
-    attributeEffects: Object.entries(bolsteredBondsBonuses(context)).map(([attribute, amount]) => ({
-      kind: 'flat' as const,
-      to: BUILD_ATTRIBUTE_NAMES[attribute as keyof typeof BUILD_ATTRIBUTE_NAMES],
-      amount,
-      feedsConversions: 'none'
-    }))
-  })
-});
-
-const BUILD_ATTRIBUTE_NAMES = Object.freeze({
-  power: 'Power',
-  precision: 'Precision',
-  toughness: 'Toughness',
-  vitality: 'Vitality',
-  ferocity: 'Ferocity',
-  conditionDamage: 'Condition Damage',
-  expertise: 'Expertise',
-  concentration: 'Concentration',
-  healingPower: 'Healing Power'
+  balance: revenantAttributes.BOLSTERED_BONDS.balance,
+  attributes: bindAttributeRule(revenantAttributes.BOLSTERED_BONDS, bondFacts)
 });
 
 const conductiveArmaments = defineTrait({
@@ -183,20 +148,12 @@ const mistfire = defineTrait({
 });
 
 // The duration values depend only on the patch; selection is checked by the live declaration.
-const numinousDurations = traitAttributeBonuses(TRAIT.NUMINOUS_GIFT, (profile) => ({
-  traitDurations: Object.fromEntries(
-    [CONDITION.BLEEDING, CONDITION.BURNING, CONDITION.CONFUSION, 'Poison', CONDITION.TORMENT].map((condition) => [
-      condition + ' Duration',
-      100 * balanceProfileNumber(profile, 'conditionDurationBonus')
-    ])
-  )
-}));
 
 const numinousGiftTrait = defineTrait({
   id: TRAIT.NUMINOUS_GIFT,
   balance: {
+    ...revenantAttributes.NUMINOUS_GIFT.balance,
     damageIncrease: 0.05,
-    conditionDurationBonus: 0.05,
     effects: [
       { type: 'boon', boon: BOON.MIGHT, duration: 10, stacks: 5 },
       { type: 'boon', boon: BOON.FURY, duration: 10, stacks: 1, metadata: { legendId: LEGEND.ASSASSIN } },
@@ -206,7 +163,9 @@ const numinousGiftTrait = defineTrait({
       { type: 'boon', boon: BOON.QUICKNESS, duration: 5, stacks: 1, metadata: { legendId: LEGEND.ENTITY } }
     ]
   },
-  attributes: (context) => (hasTrait(context, TRAIT.YEARNING_EMPOWERMENT) ? numinousDurations(context) : {}),
+  attributes: bindAttributeRule(revenantAttributes.NUMINOUS_GIFT, (c) => ({
+    yearningEmpowerment: hasTrait(c, TRAIT.YEARNING_EMPOWERMENT)
+  })),
   modifierRules: [
     {
       id: 'revenant.targeted-destruction-numinous-gift',

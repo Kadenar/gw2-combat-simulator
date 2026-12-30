@@ -1,6 +1,9 @@
-import { fractalAttributeSeed, fractalDamageModifiers } from '#gw2/build-context/fractal-buffs.js';
+import { fractalAttributeSeed } from '@kadenar/gw2-build-calculator/attributes';
+import type { Gw2AttributeSeed } from '@kadenar/gw2-build-calculator/attributes';
+import { weaponSigilsForSet } from '@kadenar/gw2-build-calculator/equipment';
+
+import { fractalDamageModifiers } from '#gw2/build-context/fractal-buffs.js';
 import type { BuildContextInput, ProfessionModifier } from '#gw2/build-context/types.js';
-import type { Gw2AttributeSeed } from '#gw2/platform/attributes/types.js';
 import { assumptionControlsForSpecialization } from '#gw2/platform/builds/assumptions.js';
 import { normalizeProcRateOverrides } from '#gw2/platform/builds/proc-rates.js';
 import { simulationRandomnessFromAssumptions } from '#gw2/platform/builds/randomness-assumptions.js';
@@ -9,7 +12,7 @@ import { normalizeConditionTickOffsetMs } from '#gw2/platform/combat/condition-c
 import { normalizeCriticalDamageMode } from '#gw2/platform/combat/critical-damage-mode.js';
 import { BOON, CONDITION } from '#gw2/platform/constants.js';
 import { THORNS_MAX_STACKS } from '#gw2/platform/equipment/relics/rules/thorns.js';
-import { aggregateSigilSet, weaponSigilsForSet } from '#gw2/platform/equipment/sigils/loadout.js';
+import { aggregateSigilSet } from '#gw2/platform/equipment/sigils/loadout.js';
 import { normalizeTransitionDelays } from '#gw2/platform/execution/transition-lockouts.js';
 import type { Gw2Config } from '#gw2/platform/simulation/config.js';
 import type { SkillId } from '#gw2/platform/skills/types.js';

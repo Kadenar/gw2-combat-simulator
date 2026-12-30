@@ -1,5 +1,12 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import {
+  DEFAULT_FRACTAL_BUFFS,
+  FRACTAL_AUGMENTATIONS,
+  FRACTAL_POTION_DAMAGE_MULTIPLIER,
+  fractalPotionBonus,
+  validateFractalBuffs
+} from '@kadenar/gw2-build-calculator/attributes';
 
 import { createIsolatedPreview } from '#gw2/app/build/isolated-preview.js';
 import { loadOptimizerContext } from '#gw2/app/optimizer/gear/context.js';
@@ -13,13 +20,6 @@ import {
   optimizerScore,
   verifyOptimizerScore
 } from '#gw2/app/optimizer/gear/search.js';
-import {
-  DEFAULT_FRACTAL_BUFFS,
-  FRACTAL_AUGMENTATIONS,
-  FRACTAL_POTION_DAMAGE_MULTIPLIER,
-  fractalPotionBonus,
-  validateFractalBuffs
-} from '#gw2/platform/builds/fractal-buffs.js';
 import { createGw2CombatQuery } from '#gw2/platform/combat-calculation/combat-query.js';
 import { ACTOR, CONDITION } from '#gw2/platform/constants.js';
 

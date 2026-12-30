@@ -1,9 +1,12 @@
-import { ATTRIBUTE_NAMES } from '#gw2/platform/attributes/inputs.js';
-import type {
-  Gw2AttributeContext,
-  Gw2AttributeContributions,
-  Gw2AttributeEffect
-} from '#gw2/platform/attributes/types.js';
+import {
+  declaredEffects,
+  type AttributeFacts,
+  type AttributeRule,
+  type TraitAttributeDeclaration
+} from '@kadenar/gw2-build-calculator/attributes';
+import type { Gw2AttributeContributions } from '@kadenar/gw2-build-calculator/attributes';
+
+import type { Gw2AttributeContext } from '#gw2/platform/attributes/types.js';
 import type { Gw2ModifierRule } from '#gw2/platform/combat/modifiers.js';
 import type { SkillEffect } from '#gw2/platform/effects/types.js';
 import type { SimulationEventBase } from '#gw2/platform/events/events.js';
@@ -15,11 +18,7 @@ import {
   type RechargeRule,
   type TraitTrigger
 } from '#gw2/platform/profession-definition/trigger-rules.js';
-import {
-  balanceProfileNumber,
-  ownerAttributeBonusNumber,
-  requireBalanceProfile
-} from '#gw2/platform/skills/balance-profiles.js';
+import { requireBalanceProfile } from '#gw2/platform/skills/balance-profiles.js';
 import type { BalanceProfile, Skill, SkillId } from '#gw2/platform/skills/types.js';
 
 // Keep the existing discriminated trigger signatures while supplying selection ownership once.
@@ -141,12 +140,21 @@ export function traitBalanceProfiles<TSkill extends Skill>(
   });
 }
 
-type FlatAttributeEffect = Extract<Gw2AttributeEffect, { kind: 'flat' }>;
-type ConversionAttributeEffect = Extract<Gw2AttributeEffect, { kind: 'conversion' }>;
+/** Use patch values for simulation and read only the live facts each rule needs. */
+export function bindAttributeRule(
+  rule: AttributeRule,
+  facts?: (context: Gw2AttributeContext) => AttributeFacts
+): NonNullable<TraitDefinition['attributes']> {
+  if (rule.declarations) return traitAttributeEffects(rule.id, rule.declarations);
 
-type TraitAttributeDeclaration =
-  | (Omit<FlatAttributeEffect, 'amount' | 'enabled'> & { readonly group?: string })
-  | (Omit<ConversionAttributeEffect, 'multiplier' | 'enabled'> & { readonly field: string });
+  if (!facts) return traitAttributeBonuses(rule.id, (profile) => rule.calculate({}, profile));
+
+  return (context) => rule.calculate(facts(context), requireBalanceProfile(context.balanceContext.catalog, rule.id));
+}
+
+export function weaponFacts({ loadout, weaponSet }: Gw2AttributeContext): AttributeFacts {
+  return { weapons: weaponSet === 2 ? loadout.alternateWeapons : loadout.weapons };
+}
 
 const attributeDeclarations = new WeakMap<
   NonNullable<TraitDefinition['attributes']>,
@@ -191,20 +199,7 @@ export function traitAttributeEffects(
   profileId: SkillId,
   declarations: readonly TraitAttributeDeclaration[]
 ): NonNullable<TraitDefinition['attributes']> {
-  const contribute = traitAttributeBonuses(profileId, (profile) => ({
-    attributeEffects: declarations.map((declaration) => {
-      if (declaration.kind === 'flat') {
-        const attribute = (Object.keys(ATTRIBUTE_NAMES) as (keyof typeof ATTRIBUTE_NAMES)[]).find(
-          (key) => ATTRIBUTE_NAMES[key] === declaration.to
-        )!;
-        const { group, ...effect } = declaration;
-        return { ...effect, amount: ownerAttributeBonusNumber(profile, attribute, group) };
-      }
-
-      const { field, ...effect } = declaration;
-      return { ...effect, multiplier: balanceProfileNumber(profile, field) };
-    })
-  }));
+  const contribute = traitAttributeBonuses(profileId, (profile) => declaredEffects(profile, profileId, declarations));
   attributeDeclarations.set(contribute, declarations);
   return contribute;
 }

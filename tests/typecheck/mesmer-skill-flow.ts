@@ -1,10 +1,11 @@
+import { TRAIT_LINES } from '@kadenar/gw2-build-calculator/traits/mesmer';
+
 import { createNativeModuleData } from '#gw2/platform/profession-definition/assemble-module-catalog.js';
 import { materializeSkillDefinitions } from '#gw2/platform/skills/compose-definitions.js';
 import type { Skill, SkillDefinition } from '#gw2/platform/skills/types.js';
 import { mesmerCatalog } from '#gw2/professions/mesmer/catalog.js';
 import { mesmerCoreHooks } from '#gw2/professions/mesmer/core/hooks.js';
 import { mesmerCoreModule } from '#gw2/professions/mesmer/core/module.js';
-import { TRAIT_LINES } from '#gw2/professions/mesmer/data/trait-lines.js';
 import type { MesmerSkill } from '#gw2/professions/mesmer/data/types.js';
 import { mesmerProfession } from '#gw2/professions/mesmer/profession.js';
 import { chronomancerHooks } from '#gw2/professions/mesmer/specializations/chronomancer/hooks.js';

@@ -1,17 +1,14 @@
+import { warriorAttributes } from '@kadenar/gw2-build-calculator/professions/warrior';
+
 import { MODIFIER_TARGET } from '#gw2/platform/combat/modifiers.js';
 import type { Gw2ModifierContext } from '#gw2/platform/combat/modifiers.js';
 import { ACTOR, BOON, RECIPIENT } from '#gw2/platform/constants.js';
 import type { RuntimeCast } from '#gw2/platform/execution/cast-contracts.js';
 import { readProfessionSpecializationState } from '#gw2/platform/profession-definition/state.js';
-import { defineTrait } from '#gw2/platform/profession-definition/traits.js';
+import { bindAttributeRule, defineTrait } from '#gw2/platform/profession-definition/traits.js';
 import type { TriggerPointInput } from '#gw2/platform/profession-definition/trigger-points.js';
 import { onTriggerPoint } from '#gw2/platform/profession-definition/trigger-rules.js';
-import {
-  attributeBonusNumber,
-  balanceNumber,
-  balanceProfileNumber,
-  requireBalanceProfile
-} from '#gw2/platform/skills/balance-profiles.js';
+import { balanceNumber, balanceProfileNumber, requireBalanceProfile } from '#gw2/platform/skills/balance-profiles.js';
 import { WARRIOR_SKILL_IDS as ID, WARRIOR_TRAIT_IDS as TRAIT } from '#gw2/professions/warrior/data/ids.js';
 import { paragonCastCompleted } from '#gw2/professions/warrior/specializations/paragon/mechanics/command-echoes.js';
 import {
@@ -26,20 +23,13 @@ import type { WarriorRuntime, WarriorSkill } from '#gw2/professions/warrior/type
 /** Owns this trait's tuning and selected contributions. */
 const inspiringImplements = defineTrait({
   id: TRAIT.INSPIRING_IMPLEMENTS,
-  balance: { attributeBonuses: { concentration: 180 }, internalCooldown: 4, resourceGain: 5, minimumStacks: 2 },
-  attributes(context) {
-    return {
-      attributeEffects: [
-        {
-          kind: 'flat',
-          to: 'Concentration',
-          amount: attributeBonusNumber(context.balanceContext.catalog, TRAIT.INSPIRING_IMPLEMENTS, 'concentration'),
-          feedsConversions: 'none',
-          enabled: true
-        }
-      ]
-    };
+  balance: {
+    ...warriorAttributes.INSPIRING_IMPLEMENTS.balance,
+    internalCooldown: 4,
+    resourceGain: 5,
+    minimumStacks: 2
   },
+  attributes: bindAttributeRule(warriorAttributes.INSPIRING_IMPLEMENTS),
   triggers: [
     onTriggerPoint(paragonCastCompleted, {
       run: (runtime, input: TriggerPointInput<typeof paragonCastCompleted>) =>

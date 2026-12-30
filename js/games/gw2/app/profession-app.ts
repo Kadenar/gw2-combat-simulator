@@ -1,4 +1,6 @@
 /** Composes browser rendering and persistence around the headless analysis lifecycle. */
+import { normalizeInfusions } from '@kadenar/gw2-build-calculator/equipment';
+
 import { enterRotationFocus, ROTATION_FOCUS_EXIT_EVENT } from '#browser/shell/rotation-workspace.js';
 import { ENCOUNTER_RESULT_EVENT } from '#gw2/app/boss-scenarios/simulation.js';
 import { mountBossScenarios } from '#gw2/app/boss-scenarios/view.js';
@@ -46,7 +48,6 @@ import type { SimulationSettings } from '#gw2/app/simulation/settings.js';
 import type { Gw2AppAdapter, ProfessionAppState, ProfessionChangeOptions } from '#gw2/app/types.js';
 import type { BuildAttributes } from '#gw2/build-context/types.js';
 import type { ResolvedPatch } from '#gw2/integrations/patches/selection.js';
-import { normalizeInfusions } from '#gw2/platform/builds/codec.js';
 import type { RotationCommand } from '#gw2/platform/builds/rotation.js';
 import type { Gw2CanonicalBuild } from '#gw2/platform/builds/types.js';
 import { RELIC_NAMES as SHARED_RELIC_NAMES } from '#gw2/platform/equipment/relics/catalog.js';

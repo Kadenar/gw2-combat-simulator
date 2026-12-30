@@ -1,3 +1,5 @@
+import { TRAIT_LINES } from '@kadenar/gw2-build-calculator/traits/ranger';
+
 import { createNativeModuleData } from '#gw2/platform/profession-definition/assemble-module-catalog.js';
 import { defineNativeModule } from '#gw2/platform/profession-definition/profession.js';
 import { createFieryGreatswordSkills } from '#gw2/platform/skills/fiery-greatsword.js';
@@ -11,7 +13,6 @@ import { RANGER_CORE_SKILL_FLIPS } from '#gw2/professions/ranger/core/skills/ski
 import { rangerForceOfNatureModifier } from '#gw2/professions/ranger/core/skills/weapons/mace.js';
 import { createRangerCoreState, projectRangerCoreState } from '#gw2/professions/ranger/core/state.js';
 import { rangerCoreTraits } from '#gw2/professions/ranger/core/traits/index.js';
-import { TRAIT_LINES } from '#gw2/professions/ranger/data/trait-lines.js';
 import type { RangerSkill } from '#gw2/professions/ranger/types.js';
 import { defineProfessionWeapons } from '#gw2/professions/shared/catalog-data.js';
 

@@ -1,8 +1,7 @@
+import { RANGER_DEFAULT_PET_NAMES } from '@kadenar/gw2-build-calculator/professions/pets';
+
 import { RANGER_PETS } from '#gw2/professions/ranger/data/ranger-pet-data.js';
 import type { RangerConfig, RangerPetDefinition } from '#gw2/professions/ranger/types.js';
-
-/** Build defaults and stale-selection fallbacks share one starting pet per slot. */
-export const RANGER_DEFAULT_PET_NAMES = Object.freeze(['Pig', 'Lynx'] as const);
 
 const RANGER_PETS_BY_NAME: ReadonlyMap<string, RangerPetDefinition> = new Map(
   RANGER_PETS.map((pet) => [pet.name, pet])

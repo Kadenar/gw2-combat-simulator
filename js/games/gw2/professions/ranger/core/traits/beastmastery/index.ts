@@ -1,5 +1,7 @@
+import { rangerAttributes } from '@kadenar/gw2-build-calculator/professions/ranger';
+
 // Profile materialization owns ordinary payload fields; local handlers retain admission and delivery context.
-import { ownerAttributeEffects } from '#gw2/platform/attributes/passives.js';
+
 import { GW2_STANDARD_BOONS } from '#gw2/platform/combat/boons.js';
 import { MODIFIER_TARGET } from '#gw2/platform/combat/modifiers.js';
 import { skillForEvent } from '#gw2/platform/combat/query/runtime-query.js';
@@ -8,11 +10,10 @@ import { ACTOR, BOON, CONDITION, RECIPIENT, WEAPON } from '#gw2/platform/constan
 import type { Gw2ResolverEvent } from '#gw2/platform/events/resolver-event.js';
 import { professionCoreState, readProfessionSpecializationState } from '#gw2/platform/profession-definition/state.js';
 import { emitTraitProfile, invokeTraitSkill } from '#gw2/platform/profession-definition/trait-emission.js';
-import { defineTrait } from '#gw2/platform/profession-definition/traits.js';
+import { bindAttributeRule, defineTrait, weaponFacts } from '#gw2/platform/profession-definition/traits.js';
 import type { TriggerPointInput } from '#gw2/platform/profession-definition/trigger-points.js';
 import { onTriggerPoint, type TraitTrigger } from '#gw2/platform/profession-definition/trigger-rules.js';
 import {
-  attributeBonusNumber,
   balanceNumber,
   effectNumber,
   requireBalanceProfile,
@@ -112,29 +113,8 @@ export const goForTheThroat = defineTrait({
 /** Owns Honed Axes's live tuning and trait behavior. */
 export const honedAxes = defineTrait({
   id: TRAIT.HONED_AXES,
-  balance: {
-    conditionalAttributeBonuses: { ferocity: 240 },
-    attributeBonuses: { ferocity: 120 },
-    rechargeMultiplier: 0.8
-  },
-  attributes: ({ balanceContext: profileContext, loadout, weaponSet }) => {
-    const weapons = weaponSet === 2 ? loadout.alternateWeapons : loadout.weapons;
-    return {
-      attributeEffects: [
-        {
-          kind: 'flat',
-          to: 'Ferocity',
-          amount: attributeBonusNumber(
-            profileContext.catalog,
-            TRAIT.HONED_AXES,
-            'ferocity',
-            weapons.includes(WEAPON.AXE) ? 'conditionalAttributeBonuses' : 'attributeBonuses'
-          ),
-          feedsConversions: 'none'
-        }
-      ]
-    };
-  },
+  balance: { ...rangerAttributes.HONED_AXES.balance, rechargeMultiplier: 0.8 },
+  attributes: bindAttributeRule(rangerAttributes.HONED_AXES, weaponFacts),
   rechargeRules: [
     {
       order: 1,
@@ -148,19 +128,13 @@ export const honedAxes = defineTrait({
 export const packAlpha = defineTrait<RangerSkill>({
   id: TRAIT.PACK_ALPHA,
   balance: {
-    attributeBonuses: { power: 150, conditionDamage: 150, precision: 150, toughness: 150, vitality: 150 },
+    ...rangerAttributes.PACK_ALPHA.balance,
     conditionalAttributeBonuses: { power: 300, conditionDamage: 300, precision: 300, toughness: 300, vitality: 300 },
     rechargeMultiplier: 0.8
   },
-  attributes: ({ balanceContext, loadout, runtime }) => ({
-    attributeEffects: ownerAttributeEffects(requireBalanceProfile(balanceContext.catalog, TRAIT.PACK_ALPHA)).map(
-      (effect) => ({
-        ...effect,
-        feedsConversions: 'none',
-        enabled: runtime ? beastmodeActive({ runtime }) : loadout.merged
-      })
-    )
-  }),
+  attributes: bindAttributeRule(rangerAttributes.PACK_ALPHA, (c) => ({
+    merged: c.runtime ? beastmodeActive({ runtime: c.runtime }) : c.loadout.merged
+  })),
   rechargeRules: [
     {
       order: 5,
@@ -173,20 +147,10 @@ export const packAlpha = defineTrait<RangerSkill>({
 /** Owns Pet's Prowess's live tuning and trait behavior. */
 export const petsProwess = defineTrait({
   id: TRAIT.PETS_PROWESS,
-  balance: { attributeBonuses: { ferocity: 300 } },
-  attributes: ({ balanceContext: profileContext, loadout, runtime }) => {
-    return {
-      attributeEffects: [
-        {
-          kind: 'flat',
-          to: 'Ferocity',
-          amount: attributeBonusNumber(profileContext.catalog, TRAIT.PETS_PROWESS, 'ferocity'),
-          feedsConversions: 'none',
-          enabled: runtime ? beastmodeActive({ runtime }) : loadout.merged
-        }
-      ]
-    };
-  }
+  balance: rangerAttributes.PETS_PROWESS.balance,
+  attributes: bindAttributeRule(rangerAttributes.PETS_PROWESS, (c) => ({
+    merged: c.runtime ? beastmodeActive({ runtime: c.runtime }) : c.loadout.merged
+  }))
 });
 
 /** Owns Wilting Strike's live tuning and trait behavior. */

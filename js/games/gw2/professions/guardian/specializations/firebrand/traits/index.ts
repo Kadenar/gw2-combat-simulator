@@ -1,9 +1,11 @@
+import { guardianAttributes } from '@kadenar/gw2-build-calculator/professions/guardian';
+
 import { MODIFIER_TARGET } from '#gw2/platform/combat/modifiers.js';
 import { ACTOR, BOON, CONDITION, RECIPIENT } from '#gw2/platform/constants.js';
 import { applySideEffect } from '#gw2/platform/effects/action-dispatch.js';
 import type { RuntimeCast } from '#gw2/platform/execution/cast-contracts.js';
 import { emitTraitProfile } from '#gw2/platform/profession-definition/trait-emission.js';
-import { defineTrait } from '#gw2/platform/profession-definition/traits.js';
+import { bindAttributeRule, defineTrait } from '#gw2/platform/profession-definition/traits.js';
 import { onTriggerPoint } from '#gw2/platform/profession-definition/trigger-rules.js';
 import { balanceNumber, effectNumber, requireBalanceProfile } from '#gw2/platform/skills/balance-profiles.js';
 import { guardianCastCause } from '#gw2/professions/guardian/core/mechanics/event-handlers.js';
@@ -26,13 +28,8 @@ import type { GuardianRuntime, GuardianSkill } from '#gw2/professions/guardian/t
 /** Bleeding receives its own damage and duration bonuses without affecting other conditions. */
 const unrelentingCriticism = defineTrait({
   id: TRAIT.UNRELENTING_CRITICISM,
-  balance: { conditionDamageIncrease: 0.05, conditionDurationBonus: 0.2 },
-  attributes: ({ balanceContext }) => ({
-    traitDurations: {
-      'Bleeding Duration':
-        100 * balanceNumber(balanceContext.catalog, TRAIT.UNRELENTING_CRITICISM, 'conditionDurationBonus')
-    }
-  }),
+  balance: { ...guardianAttributes.UNRELENTING_CRITICISM.balance, conditionDamageIncrease: 0.05 },
+  attributes: bindAttributeRule(guardianAttributes.UNRELENTING_CRITICISM),
   modifierRules: [
     {
       id: 'guardian.unrelenting-criticism',

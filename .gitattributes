@@ -1,0 +1,2 @@
+# Keep text files on LF across platforms so Git checkouts match Prettier.
+* text=auto eol=lf

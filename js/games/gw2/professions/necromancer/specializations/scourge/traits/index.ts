@@ -1,3 +1,5 @@
+import { necromancerAttributes } from '@kadenar/gw2-build-calculator/professions/necromancer';
+
 // Profile materialization owns ordinary payload fields; local handlers retain admission and delivery context.
 import { barrierBoonAudience } from '#gw2/platform/combat/barrier.js';
 import { buffDeadlineActive } from '#gw2/platform/combat/buff-expiry.js';
@@ -8,17 +10,12 @@ import { ACTOR, BOON, CONDITION, RECIPIENT } from '#gw2/platform/constants.js';
 import type { Gw2ResolverEvent } from '#gw2/platform/events/resolver-event.js';
 import type { RuntimeCast } from '#gw2/platform/execution/cast-contracts.js';
 import { emitTraitProfile } from '#gw2/platform/profession-definition/trait-emission.js';
-import {
-  defineTrait,
-  traitAttributeEffects,
-  traitSkillReplacement
-} from '#gw2/platform/profession-definition/traits.js';
+import { bindAttributeRule, defineTrait, traitSkillReplacement } from '#gw2/platform/profession-definition/traits.js';
 import type { TriggerPointInput } from '#gw2/platform/profession-definition/trigger-points.js';
 import { onTriggerPoint } from '#gw2/platform/profession-definition/trigger-rules.js';
 import {
   balanceNumber,
   balanceProfileNumber,
-  ownerAttributeBonusNumber,
   requireBalanceProfile,
   requireEffect
 } from '#gw2/platform/skills/balance-profiles.js';
@@ -201,17 +198,8 @@ const sadisticSearing = defineTrait({
 /** Owns Fell Beacon tuning and behavior at its existing execution boundaries. */
 const fellBeacon = defineTrait({
   id: TRAIT.FELL_BEACON,
-  balance: { conditionDamageMultiplier: 1.1, attributeConversion: 0.07 },
-  attributes: traitAttributeEffects(TRAIT.FELL_BEACON, [
-    {
-      kind: 'conversion',
-      from: 'Condition Damage',
-      to: 'Expertise',
-      field: 'attributeConversion',
-      rounding: 'none',
-      input: 'eligible'
-    }
-  ]),
+  balance: { ...necromancerAttributes.FELL_BEACON.balance, conditionDamageMultiplier: 1.1 },
+  attributes: bindAttributeRule(necromancerAttributes.FELL_BEACON),
   modifierRules: [
     {
       order: 120,
@@ -227,32 +215,13 @@ const fellBeacon = defineTrait({
 /** Owns Sand Sage tuning and behavior at its existing execution boundaries. */
 const sandSage = defineTrait({
   id: TRAIT.SAND_SAGE,
-  balance: { attributeBonuses: { concentration: 225, expertise: 225 } },
+  balance: necromancerAttributes.SAND_SAGE.balance,
   // A living shade grants conversion-eligible duration attributes; expiry also removes their utility contribution.
-  attributes(context) {
-    const profile = requireBalanceProfile(context.balanceContext.catalog, TRAIT.SAND_SAGE);
-    const shadeActive = (necromancerRuntimeSpecializationState(context, 'Scourge')?.shades || []).some(
-      (expiresAt: number) => buffDeadlineActive(expiresAt, context.time)
-    );
-    return {
-      attributeEffects: [
-        {
-          kind: 'flat',
-          to: 'Concentration',
-          amount: ownerAttributeBonusNumber(profile, 'concentration'),
-          feedsConversions: 'all',
-          enabled: shadeActive
-        },
-        {
-          kind: 'flat',
-          to: 'Expertise',
-          amount: ownerAttributeBonusNumber(profile, 'expertise'),
-          feedsConversions: 'all',
-          enabled: shadeActive
-        }
-      ]
-    };
-  }
+  attributes: bindAttributeRule(necromancerAttributes.SAND_SAGE, (c) => ({
+    shadeActive: (necromancerRuntimeSpecializationState(c, 'Scourge')?.shades ?? []).some((expiresAt: number) =>
+      buffDeadlineActive(expiresAt, c.time)
+    )
+  }))
 });
 
 /** Owns Nourishing Ashes tuning and behavior at its existing execution boundaries. */

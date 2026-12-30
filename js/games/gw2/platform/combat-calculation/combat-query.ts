@@ -1,15 +1,20 @@
 /** Sample timestamp-aware calculation phases while keeping reusable arithmetic with its domain owners. */
-import { applyMightAttributes } from '#gw2/platform/attributes/evaluation.js';
-import { gw2StaticAttributes, type Gw2ResolvedStats } from '#gw2/platform/attributes/stats.js';
+import {
+  applyMightAttributes,
+  BASE_CRITICAL_DAMAGE_MULTIPLIER,
+  CRITICAL_DAMAGE_FEROCITY_CONTRIBUTOR,
+  MIGHT_ATTRIBUTE_BONUS_PER_STACK,
+  type Gw2ResolvedStats
+} from '@kadenar/gw2-build-calculator/attributes';
+import { UTILITY_STRIKE_DAMAGE_BONUSES } from '@kadenar/gw2-build-calculator/equipment';
+
+import { gw2StaticAttributes } from '#gw2/platform/attributes/stats.js';
 import { normalizeSelectedTraitIds } from '#gw2/platform/builds/selected-traits.js';
 import type { Gw2QueryProfession } from '#gw2/platform/combat-calculation/profession-contract.js';
 import type { Gw2TimelineIndex } from '#gw2/platform/combat-calculation/timeline-index.js';
 import { createGw2TimelineIndex } from '#gw2/platform/combat-calculation/timeline-index.js';
-import { MIGHT_ATTRIBUTE_BONUS_PER_STACK } from '#gw2/platform/combat/boons.js';
 import { roundEffectDuration } from '#gw2/platform/combat/effect-timing.js';
 import {
-  BASE_CRITICAL_DAMAGE_MULTIPLIER,
-  CRITICAL_DAMAGE_FEROCITY_CONTRIBUTOR,
   criticalChance,
   criticalDamageMultiplier,
   gw2ConditionDurationMultiplier
@@ -38,7 +43,6 @@ import {
   targetHasCondition
 } from '#gw2/platform/combat/state/targets.js';
 import { ACTOR, BOON, BOON_NAMES, CONDITION } from '#gw2/platform/constants.js';
-import { UTILITY_STRIKE_DAMAGE_BONUSES } from '#gw2/platform/equipment/consumables/utilities.js';
 import {
   relicConcentrationBonus,
   relicConditionDamageBonus,

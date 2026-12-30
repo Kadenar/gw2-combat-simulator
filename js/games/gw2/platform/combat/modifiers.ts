@@ -3,7 +3,8 @@
  * evaluators; predicates and numeric callbacks read live state only when those evaluators run. Scalar operations
  * apply in order, while damage additions share one outgoing bucket before independent multipliers.
  */
-import type { Gw2Stats } from '#gw2/platform/attributes/stats.js';
+import type { Gw2Stats } from '@kadenar/gw2-build-calculator/attributes';
+
 import { hasTrait } from '#gw2/platform/builds/selected-traits.js';
 import type {
   Gw2CombatQuery,
@@ -756,7 +757,7 @@ export interface Gw2CombatObservationContext {
 /** Gameplay modifiers add one explicitly selected catalog to the observed combat facts. */
 export interface Gw2ModifierContext extends Gw2CombatObservationContext {
   /** One query samples declarations once; no result survives a separate read at the same timestamp. */
-  readonly attributeContributions?: readonly import('#gw2/platform/attributes/types.js').Gw2AttributeContributions[];
+  readonly attributeContributions?: readonly import('@kadenar/gw2-build-calculator/attributes').Gw2AttributeContributions[];
   /** Explicit selected catalog for detached queries and profile overrides. */
   readonly catalog: Readonly<CanonicalCatalog>;
   readonly damageInputs?: Gw2DamageInputs;

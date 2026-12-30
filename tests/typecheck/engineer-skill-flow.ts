@@ -1,10 +1,11 @@
+import { TRAIT_LINES } from '@kadenar/gw2-build-calculator/traits/engineer';
+
 import { createNativeModuleData } from '#gw2/platform/profession-definition/assemble-module-catalog.js';
 import { materializeSkillDefinitions } from '#gw2/platform/skills/compose-definitions.js';
 import type { Skill, SkillDefinition } from '#gw2/platform/skills/types.js';
 import { engineerCatalog } from '#gw2/professions/engineer/catalog.js';
 import { engineerCoreHooks } from '#gw2/professions/engineer/core/hooks.js';
 import { engineerCoreModule } from '#gw2/professions/engineer/core/module.js';
-import { TRAIT_LINES } from '#gw2/professions/engineer/data/trait-lines.js';
 import { engineerProfession } from '#gw2/professions/engineer/profession.js';
 import type { AmalgamSkill } from '#gw2/professions/engineer/specializations/amalgam/types.js';
 import { holosmithHooks } from '#gw2/professions/engineer/specializations/holosmith/hooks.js';

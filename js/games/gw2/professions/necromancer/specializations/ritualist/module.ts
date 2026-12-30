@@ -1,6 +1,7 @@
+import { TRAIT_LINES } from '@kadenar/gw2-build-calculator/traits/necromancer';
+
 import { createNativeModuleData } from '#gw2/platform/profession-definition/assemble-module-catalog.js';
 import { defineNativeModule } from '#gw2/platform/profession-definition/profession.js';
-import { TRAIT_LINES } from '#gw2/professions/necromancer/data/trait-lines.js';
 import { ritualistSpiritAttributes } from '#gw2/professions/necromancer/specializations/ritualist/attributes.js';
 import { RITUALIST_SKILL_FIELDS } from '#gw2/professions/necromancer/specializations/ritualist/catalog-fields.js';
 import { ritualistHooks } from '#gw2/professions/necromancer/specializations/ritualist/hooks.js';

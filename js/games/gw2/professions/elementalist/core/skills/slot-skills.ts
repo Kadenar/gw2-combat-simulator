@@ -3,6 +3,8 @@
  * cantrips, and both Glyph of Elementals summons. Elemental Power and Storms have attunement-specific variants.
  * Mechanics modules handle stateful behavior; `tasks` names handlers in `core/execution/index.ts`.
  */
+import { elementalistSignets } from '@kadenar/gw2-build-calculator/professions/signets';
+
 import { MODIFIER_TARGET } from '#gw2/platform/combat/modifiers.js';
 import { BOON, COMBO_FINISHER, CONDITION, CONTROL } from '#gw2/platform/constants.js';
 import { conditionTimeline, impactEffects, strikeTimeline } from '#gw2/platform/effects/authoring.js';
@@ -509,7 +511,7 @@ export const ELEMENTALIST_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, S
     name: 'Signet of Fire',
     icon: 'https://render.guildwars2.com/file/78F000A3121FCFF9B56EA62625186F0E06D8A458/103340.png',
     // Readiness and Written in Stone gate this skill-owned passive precision bonus.
-    attributeBonuses: { precision: 180 },
+    attributeBonuses: elementalistSignets.SIGNET_OF_FIRE.attributeBonuses,
     type: 'Utility',
     slot: 'Utility',
 

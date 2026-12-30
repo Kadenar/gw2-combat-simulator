@@ -1,3 +1,5 @@
+import { engineerAttributes } from '@kadenar/gw2-build-calculator/professions/engineer';
+
 // Profile materialization owns ordinary payload fields; local handlers retain admission and delivery context.
 
 import { MODIFIER_TARGET } from '#gw2/platform/combat/modifiers.js';
@@ -8,7 +10,7 @@ import { ACTOR, BOON, CONDITION } from '#gw2/platform/constants.js';
 import type { MechanicQueryContext } from '#gw2/platform/profession-definition/mechanic-context.js';
 import { professionCoreState } from '#gw2/platform/profession-definition/state.js';
 import { emitTraitProfile, invokeTraitSkill } from '#gw2/platform/profession-definition/trait-emission.js';
-import { defineTrait, traitAttributeEffects } from '#gw2/platform/profession-definition/traits.js';
+import { bindAttributeRule, defineTrait } from '#gw2/platform/profession-definition/traits.js';
 import { onTriggerPoint } from '#gw2/platform/profession-definition/trigger-rules.js';
 import {
   balanceNumber,
@@ -181,17 +183,8 @@ export const grandEntrance = defineTrait({
 
 export const blastShield = defineTrait({
   id: TRAIT.BLAST_SHIELD,
-  balance: { attributeConversion: 0.1 },
-  attributes: traitAttributeEffects(TRAIT.BLAST_SHIELD, [
-    {
-      kind: 'conversion',
-      from: 'Power',
-      to: 'Vitality',
-      field: 'attributeConversion',
-      rounding: 'none',
-      input: 'eligible'
-    }
-  ])
+  balance: engineerAttributes.BLAST_SHIELD.balance,
+  attributes: bindAttributeRule(engineerAttributes.BLAST_SHIELD)
 });
 
 export const glassCannon = defineTrait({

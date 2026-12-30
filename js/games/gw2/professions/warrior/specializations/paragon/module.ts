@@ -1,7 +1,8 @@
+import { TRAIT_LINES } from '@kadenar/gw2-build-calculator/traits/warrior';
+
 import { createNativeModuleData } from '#gw2/platform/profession-definition/assemble-module-catalog.js';
 import { defineNativeModule } from '#gw2/platform/profession-definition/profession.js';
 import { materializeSkillDefinitions } from '#gw2/platform/skills/compose-definitions.js';
-import { TRAIT_LINES } from '#gw2/professions/warrior/data/trait-lines.js';
 import {
   PARAGON_SKILL_FIELDS,
   WARRIOR_PARAGON_PROFILE_FIELDS

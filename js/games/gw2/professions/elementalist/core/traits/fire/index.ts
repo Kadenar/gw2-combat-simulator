@@ -1,3 +1,5 @@
+import { elementalistAttributes } from '@kadenar/gw2-build-calculator/professions/elementalist';
+
 // Profile materialization owns ordinary payload fields; local handlers retain admission and delivery context.
 import { CONDITION_FORMULAS } from '#gw2/platform/combat/formulas.js';
 import { MODIFIER_TARGET } from '#gw2/platform/combat/modifiers.js';
@@ -12,13 +14,10 @@ import type { MechanicCombatContext, MechanicQueriesOf } from '#gw2/platform/pro
 import type { NativeResolvedDamageDetails } from '#gw2/platform/profession-definition/module-types.js';
 import { professionCoreState } from '#gw2/platform/profession-definition/state.js';
 import { emitTraitProfile } from '#gw2/platform/profession-definition/trait-emission.js';
-import { defineTrait, traitAttributeEffects } from '#gw2/platform/profession-definition/traits.js';
+import { bindAttributeRule, defineTrait } from '#gw2/platform/profession-definition/traits.js';
 import { onTriggerPoint } from '#gw2/platform/profession-definition/trigger-rules.js';
 import {
-  attributeBonusNumber,
   balanceNumber,
-  balanceProfileNumber,
-  ownerAttributeBonusNumber,
   procChance,
   requireBalanceProfile,
   requireEffect
@@ -66,21 +65,9 @@ import type {
 /** Fire definitions keep active tuning beside their behavior; explicit calls preserve mechanic ordering. */
 export const empoweringFlame = defineTrait({
   id: TRAIT.EMPOWERING_FLAME,
-  balance: { attributeBonuses: { power: 150 } },
+  balance: elementalistAttributes.EMPOWERING_FLAME.balance,
   // Evaluate the current attunement without feeding its temporary Power into conversions.
-  attributes(context) {
-    return {
-      attributeEffects: [
-        {
-          kind: 'flat',
-          to: 'Power',
-          amount: attributeBonusNumber(context.balanceContext.catalog, TRAIT.EMPOWERING_FLAME, 'power'),
-          feedsConversions: 'none',
-          enabled: primaryAttunement(context) === 'Fire'
-        }
-      ]
-    };
-  }
+  attributes: bindAttributeRule(elementalistAttributes.EMPOWERING_FLAME, (c) => ({ attunement: primaryAttunement(c) }))
 });
 
 export const inferno = defineTrait({
@@ -102,6 +89,7 @@ const BURNING_PRECISION_PROC_RATE_ID = 'elementalist.burning-precision';
 export const burningPrecision = defineTrait({
   id: TRAIT.BURNING_PRECISION,
   balance: {
+    ...elementalistAttributes.BURNING_PRECISION.balance,
     procRate: {
       id: BURNING_PRECISION_PROC_RATE_ID,
       traitId: TRAIT.BURNING_PRECISION,
@@ -110,14 +98,9 @@ export const burningPrecision = defineTrait({
     },
     procChance: 0.33,
     internalCooldown: 5,
-    durationMultiplier: 20,
     effects: [{ type: 'condition', name: 'Burning Precision', condition: CONDITION.BURNING, stacks: 1, duration: 3 }]
   },
-  attributes: ({ balanceContext }) => ({
-    traitDurations: {
-      'Burning Duration': balanceNumber(balanceContext.catalog, TRAIT.BURNING_PRECISION, 'durationMultiplier')
-    }
-  }),
+  attributes: bindAttributeRule(elementalistAttributes.BURNING_PRECISION),
   triggers: [
     onTriggerPoint(elementalistDamageResolved, {
       run: (runtime: ElementalistResolverContext, { cause, details }: ElementalistDamageResolved) =>
@@ -156,40 +139,22 @@ export const sunspot = defineTrait({
 export const burningRage = defineTrait({
   id: TRAIT.BURNING_RAGE,
   balance: {
-    // The replacement burning belongs to Sunspot's shared trigger.
-    attributeBonuses: { conditionDamage: 180 },
+    ...elementalistAttributes.BURNING_RAGE.balance,
     effects: [{ type: 'condition', name: 'Sunspot Burning', condition: CONDITION.BURNING, stacks: 2, duration: 4 }]
   },
-  attributes: traitAttributeEffects(TRAIT.BURNING_RAGE, [
-    { kind: 'flat', to: 'Condition Damage', feedsConversions: 'none' }
-  ])
+  attributes: bindAttributeRule(elementalistAttributes.BURNING_RAGE)
 });
 
 export const smotheringAuras = defineTrait({ id: TRAIT.SMOTHERING_AURAS, balance: { durationMultiplier: 1.33 } });
 
 export const powerOverwhelming = defineTrait({
   id: TRAIT.POWER_OVERWHELMING,
-  balance: { minimumStacks: 10, attributeBonuses: { power: 150 }, conditionalAttributeBonuses: { power: 300 } },
+  balance: elementalistAttributes.POWER_OVERWHELMING.balance,
   // Might and the active attunement select one live Power bonus.
-  attributes(context) {
-    const profile = requireBalanceProfile(context.balanceContext.catalog, TRAIT.POWER_OVERWHELMING);
-
-    return {
-      attributeEffects: [
-        {
-          kind: 'flat',
-          to: 'Power',
-          amount: ownerAttributeBonusNumber(
-            profile,
-            'power',
-            primaryAttunement(context) === 'Fire' ? 'conditionalAttributeBonuses' : 'attributeBonuses'
-          ),
-          feedsConversions: 'none',
-          enabled: elementalistMightStacks(context) >= balanceProfileNumber(profile, 'minimumStacks')
-        }
-      ]
-    };
-  }
+  attributes: bindAttributeRule(elementalistAttributes.POWER_OVERWHELMING, (c) => ({
+    attunement: primaryAttunement(c),
+    might: elementalistMightStacks(c)
+  }))
 });
 
 export const pyromancersTraining = defineTrait<ElementalistSkill>({

@@ -1,3 +1,5 @@
+import { necromancerAttributes } from '@kadenar/gw2-build-calculator/professions/necromancer';
+
 // Profile materialization owns ordinary payload fields; local handlers retain admission and delivery context.
 import { hasTrait } from '#gw2/platform/builds/selected-traits.js';
 import { gw2Time } from '#gw2/platform/combat/clock.js';
@@ -8,7 +10,7 @@ import { ACTOR, BOON, CONDITION } from '#gw2/platform/constants.js';
 import type { EffectEventBase } from '#gw2/platform/effects/materializer.js';
 import { isFlatLifeStealPacket } from '#gw2/platform/effects/packet-builders.js';
 import { emitTraitProfile } from '#gw2/platform/profession-definition/trait-emission.js';
-import { defineTrait, traitAttributeEffects } from '#gw2/platform/profession-definition/traits.js';
+import { bindAttributeRule, defineTrait } from '#gw2/platform/profession-definition/traits.js';
 import type { TriggerPointInput } from '#gw2/platform/profession-definition/trigger-points.js';
 import { onTriggerPoint } from '#gw2/platform/profession-definition/trigger-rules.js';
 import { definePeriodicTask } from '#gw2/platform/simulation/periodic-task.js';
@@ -90,11 +92,8 @@ export const unyieldingBlast = defineTrait({
 /** Owns Vital Persistence tuning and behavior at its existing execution boundaries. */
 export const vitalPersistence = defineTrait({
   id: TRAIT.VITAL_PERSISTENCE,
-  balance: { attributeBonuses: { vitality: 180 } },
-  attributes: traitAttributeEffects(TRAIT.VITAL_PERSISTENCE, [
-    // Native Necromancer conversions include this bonus, but utility consumables exclude it.
-    { kind: 'flat', to: 'Vitality', feedsConversions: 'profession-only' }
-  ])
+  balance: necromancerAttributes.VITAL_PERSISTENCE.balance,
+  attributes: bindAttributeRule(necromancerAttributes.VITAL_PERSISTENCE)
 });
 
 /** Owns Sinister Shroud tuning and behavior at its existing execution boundaries. */
@@ -120,10 +119,8 @@ export const sinisterShroud = defineTrait<NecromancerSkill>({
 /** Owns Death Perception tuning and behavior at its existing execution boundaries. */
 export const deathPerception = defineTrait({
   id: TRAIT.DEATH_PERCEPTION,
-  balance: { criticalDamage: 1.1, criticalChance: 0.15 },
-  attributes: ({ balanceContext: profileContext }) => ({
-    traitCriticalChance: balanceNumber(profileContext.catalog, TRAIT.DEATH_PERCEPTION, 'criticalChance') * 100
-  }),
+  balance: { ...necromancerAttributes.DEATH_PERCEPTION.balance, criticalDamage: 1.1 },
+  attributes: bindAttributeRule(necromancerAttributes.DEATH_PERCEPTION),
   modifierRules: [
     {
       order: 105,

@@ -1,4 +1,11 @@
-import { applyFractalAttributes } from '#gw2/build-context/fractal-buffs.js';
+import {
+  applyFractalAttributes,
+  attributeSeedFromCommon,
+  calculateCommonAttributes,
+  validateFractalBuffs
+} from '@kadenar/gw2-build-calculator/attributes';
+import type { Gw2AttributeSeed, Gw2CommonAttributeResult } from '@kadenar/gw2-build-calculator/attributes';
+
 import { createGw2SimulationConfig } from '#gw2/build-context/simulation-config.js';
 import type {
   BuildAttributes,
@@ -7,10 +14,6 @@ import type {
   BuildContextProfession,
   WeaponSetNumber
 } from '#gw2/build-context/types.js';
-import { calculateCommonAttributes } from '#gw2/platform/attributes/calculation.js';
-import { attributeSeedFromCommon } from '#gw2/platform/attributes/inputs.js';
-import type { Gw2AttributeSeed, Gw2CommonAttributeResult } from '#gw2/platform/attributes/types.js';
-import { validateFractalBuffs } from '#gw2/platform/builds/fractal-buffs.js';
 import type { Gw2CanonicalBuild } from '#gw2/platform/builds/types.js';
 import { BOON } from '#gw2/platform/constants.js';
 import type { Gw2Config } from '#gw2/platform/simulation/config.js';

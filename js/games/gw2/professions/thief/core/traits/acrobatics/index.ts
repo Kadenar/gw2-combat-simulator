@@ -1,17 +1,14 @@
+import { thiefAttributes } from '@kadenar/gw2-build-calculator/professions/thief';
+
 // Acrobatics uses the supplied base durations; the resolver applies boon and condition duration bonuses.
 import { MODIFIER_TARGET } from '#gw2/platform/combat/modifiers.js';
 import { buffActive, targetConditionActive } from '#gw2/platform/combat/query/runtime-query.js';
 import { isGw2PlayerModifierOwnedEvent } from '#gw2/platform/combat/state/event-ownership.js';
-import { BOON, CONDITION, WEAPON } from '#gw2/platform/constants.js';
+import { BOON, CONDITION } from '#gw2/platform/constants.js';
 import { emitTraitProfile } from '#gw2/platform/profession-definition/trait-emission.js';
-import { defineTrait } from '#gw2/platform/profession-definition/traits.js';
+import { bindAttributeRule, defineTrait, weaponFacts } from '#gw2/platform/profession-definition/traits.js';
 import { onTriggerPoint } from '#gw2/platform/profession-definition/trigger-rules.js';
-import {
-  attributeBonusNumber,
-  balanceNumber,
-  balanceProfileNumber,
-  requireBalanceProfile
-} from '#gw2/platform/skills/balance-profiles.js';
+import { balanceNumber, balanceProfileNumber, requireBalanceProfile } from '#gw2/platform/skills/balance-profiles.js';
 import { SHARED_SKILL_IDS } from '#gw2/platform/skills/shared-actions.js';
 import type { ThiefRuntime } from '#gw2/professions/thief/core/events.js';
 import { replaceThiefBuff } from '#gw2/professions/thief/core/mechanics/buffs.js';
@@ -49,25 +46,8 @@ export const fluidStrikes = defineTrait({
 /** Owns Swindler's Equilibrium tuning and behavior at the existing execution boundaries. */
 export const swindlersEquilibrium = defineTrait({
   id: TRAIT.SWINDLERS_EQUILIBRIUM,
-  balance: { attributeBonuses: { power: 120 }, conditionalAttributeBonuses: { power: 240 } },
-  attributes({ loadout, weaponSet, balanceContext }) {
-    const weapons = weaponSet === 2 ? loadout.alternateWeapons : loadout.weapons;
-    return {
-      attributeEffects: [
-        {
-          kind: 'flat',
-          to: 'Power',
-          amount: attributeBonusNumber(
-            balanceContext.catalog,
-            TRAIT.SWINDLERS_EQUILIBRIUM,
-            'power',
-            weapons.includes(WEAPON.SWORD) ? 'conditionalAttributeBonuses' : 'attributeBonuses'
-          ),
-          feedsConversions: 'all'
-        }
-      ]
-    };
-  }
+  balance: thiefAttributes.SWINDLERS_EQUILIBRIUM.balance,
+  attributes: bindAttributeRule(thiefAttributes.SWINDLERS_EQUILIBRIUM, weaponFacts)
 });
 
 /** Owns Upper Hand tuning and behavior at the existing execution boundaries. */

@@ -1,6 +1,7 @@
+import { mesmerAttributes } from '@kadenar/gw2-build-calculator/professions/mesmer';
+
 // Private deadlines use the same 40 ms clock as scheduled events.
 
-import { ownerAttributeEffects } from '#gw2/platform/attributes/passives.js';
 import { buffApplicationExpiry, buffDeadlineActive } from '#gw2/platform/combat/buff-expiry.js';
 import { gw2Time } from '#gw2/platform/combat/clock.js';
 import { MODIFIER_TARGET } from '#gw2/platform/combat/modifiers.js';
@@ -12,7 +13,7 @@ import type { SimulationEvent } from '#gw2/platform/events/events.js';
 import type { Gw2ResolverEvent } from '#gw2/platform/events/resolver-event.js';
 import type { MechanicCombatContext } from '#gw2/platform/profession-definition/mechanic-context.js';
 import { emitTraitProfile, invokeTraitSkill } from '#gw2/platform/profession-definition/trait-emission.js';
-import { defineTrait } from '#gw2/platform/profession-definition/traits.js';
+import { bindAttributeRule, defineTrait } from '#gw2/platform/profession-definition/traits.js';
 import type { TriggerPointInput } from '#gw2/platform/profession-definition/trigger-points.js';
 import { onTriggerPoint } from '#gw2/platform/profession-definition/trigger-rules.js';
 import {
@@ -151,18 +152,10 @@ export const bountifulDisillusionment = defineTrait<MesmerSkill>({
 /** Own Chaotic Persistence tuning alongside its runtime behavior. */
 export const chaoticPersistence = defineTrait<MesmerSkill>({
   id: TRAIT.CHAOTIC_PERSISTENCE,
-  balance: { attributeBonuses: { expertise: 100, concentration: 250 } },
-  attributes: ({ balanceContext, loadout }) => {
-    const profile = requireBalanceProfile(balanceContext.catalog, TRAIT.CHAOTIC_PERSISTENCE);
-    // Regeneration enables both flat grants and their participation in utility and trait conversions.
-    return {
-      attributeEffects: ownerAttributeEffects(profile).map((effect) => ({
-        ...effect,
-        feedsConversions: 'all' as const,
-        enabled: loadout.assumptions.regeneration !== false
-      }))
-    };
-  }
+  balance: mesmerAttributes.CHAOTIC_PERSISTENCE.balance,
+  attributes: bindAttributeRule(mesmerAttributes.CHAOTIC_PERSISTENCE, (c) => ({
+    regeneration: c.loadout.assumptions.regeneration
+  }))
 });
 
 /** Each self Chaos Aura gain grants party Regeneration; other auras and summon-owned gains do not trigger it. */

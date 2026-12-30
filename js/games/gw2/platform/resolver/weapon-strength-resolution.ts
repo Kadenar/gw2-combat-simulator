@@ -1,13 +1,14 @@
-import { skillForEvent } from '#gw2/platform/combat/query/runtime-query.js';
-import { isGw2NonWeaponEffectEvent } from '#gw2/platform/combat/state/event-ownership.js';
-import { ACTOR } from '#gw2/platform/constants.js';
-import { gw2ActivePrimaryWeapon } from '#gw2/platform/equipment/weapons/loadout.js';
 import {
   sampleWeaponStrength,
   weaponStrengthMidpoint,
   weaponStrengthProfile,
   weaponStrengthProfileForName
-} from '#gw2/platform/equipment/weapons/strength.js';
+} from '@kadenar/gw2-build-calculator/equipment';
+
+import { skillForEvent } from '#gw2/platform/combat/query/runtime-query.js';
+import { isGw2NonWeaponEffectEvent } from '#gw2/platform/combat/state/event-ownership.js';
+import { ACTOR } from '#gw2/platform/constants.js';
+import { gw2ActivePrimaryWeapon } from '#gw2/platform/equipment/weapons/loadout.js';
 import type { Gw2ResolvedWeaponStrength } from '#gw2/platform/equipment/weapons/types.js';
 import type { SimulationEventBase } from '#gw2/platform/events/events.js';
 import type { Gw2ResolverEvent } from '#gw2/platform/events/resolver-event.js';

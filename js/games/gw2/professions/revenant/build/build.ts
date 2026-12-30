@@ -1,6 +1,6 @@
+import { DEFAULT_WEAPON_SIGILS, GEAR_SLOTS, normalizeWeaponSigils } from '@kadenar/gw2-build-calculator/equipment';
+
 import { WEAPON } from '#gw2/platform/constants.js';
-import { GEAR_SLOTS } from '#gw2/platform/equipment/gear/slots.js';
-import { DEFAULT_WEAPON_SIGILS, normalizeWeaponSigils } from '#gw2/platform/equipment/sigils/loadout.js';
 import { REVENANT_ASSUMPTION_CONTROLS } from '#gw2/professions/revenant/build/assumptions.js';
 import { revenantLegendLoadout } from '#gw2/professions/revenant/build/legend-loadout.js';
 import { revenantCatalog } from '#gw2/professions/revenant/catalog.js';

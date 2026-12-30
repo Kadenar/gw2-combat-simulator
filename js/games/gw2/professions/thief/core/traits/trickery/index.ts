@@ -1,3 +1,5 @@
+import { thiefAttributes } from '@kadenar/gw2-build-calculator/professions/thief';
+
 // Private deadlines use the same 40 ms clock as scheduled events.
 import { gw2Time } from '#gw2/platform/combat/clock.js';
 // Profile materialization owns ordinary payload fields; local handlers retain admission and delivery context.
@@ -6,10 +8,9 @@ import { isGw2PlayerModifierOwnedEvent } from '#gw2/platform/combat/state/event-
 import { ACTOR, BOON, BOON_NAMES, CONDITION, CONTROL, RECIPIENT } from '#gw2/platform/constants.js';
 import type { BoonEffect } from '#gw2/platform/effects/types.js';
 import { emitTraitProfile } from '#gw2/platform/profession-definition/trait-emission.js';
-import { defineTrait } from '#gw2/platform/profession-definition/traits.js';
+import { bindAttributeRule, defineTrait } from '#gw2/platform/profession-definition/traits.js';
 import { onTriggerPoint } from '#gw2/platform/profession-definition/trigger-rules.js';
 import {
-  attributeBonusNumber,
   balanceNumber,
   balanceProfileNumber,
   requireBalanceProfile,
@@ -122,19 +123,8 @@ export const leadAttacks = defineTrait({
 /** Owns Preparedness tuning and behavior at the existing execution boundaries. */
 export const preparedness = defineTrait({
   id: TRAIT.PREPAREDNESS,
-  balance: { attributeBonuses: { expertise: 150 }, maximumStacks: 15 },
-  attributes({ balanceContext }) {
-    return {
-      attributeEffects: [
-        {
-          kind: 'flat',
-          to: 'Expertise',
-          amount: attributeBonusNumber(balanceContext.catalog, TRAIT.PREPAREDNESS, 'expertise'),
-          feedsConversions: 'all'
-        }
-      ]
-    };
-  }
+  balance: { ...thiefAttributes.PREPAREDNESS.balance, maximumStacks: 15 },
+  attributes: bindAttributeRule(thiefAttributes.PREPAREDNESS)
 });
 
 /** Owns Quick Pockets tuning and behavior at the existing execution boundaries. */

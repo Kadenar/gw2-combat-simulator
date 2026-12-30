@@ -1,10 +1,12 @@
+import { guardianAttributes } from '@kadenar/gw2-build-calculator/professions/guardian';
+
 // Profile materialization owns ordinary payload fields; local handlers retain admission and delivery context.
 import { buffDeadlineActive } from '#gw2/platform/combat/buff-expiry.js';
 import { MODIFIER_TARGET } from '#gw2/platform/combat/modifiers.js';
 import { targetConditionActive } from '#gw2/platform/combat/query/runtime-query.js';
 import { ACTOR, BOON, CONDITION } from '#gw2/platform/constants.js';
 import { emitTraitProfile } from '#gw2/platform/profession-definition/trait-emission.js';
-import { defineTrait, traitAttributeEffects } from '#gw2/platform/profession-definition/traits.js';
+import { bindAttributeRule, defineTrait } from '#gw2/platform/profession-definition/traits.js';
 import { onTriggerPoint } from '#gw2/platform/profession-definition/trigger-rules.js';
 import { balanceNumber, requireBalanceProfile, requireEffect } from '#gw2/platform/skills/balance-profiles.js';
 import { guardianTraitIcon } from '#gw2/professions/guardian/core/traits/metadata.js';
@@ -124,8 +126,8 @@ const dulledSenses = defineTrait({
 /** Owns Defender's Dogma's tuning and behavior at the existing Dragonhunter boundaries. */
 const defendersDogma = defineTrait({
   id: TRAIT.DEFENDERS_DOGMA,
-  balance: { attributeBonuses: { vitality: 180 } },
-  attributes: traitAttributeEffects(TRAIT.DEFENDERS_DOGMA, [{ kind: 'flat', to: 'Vitality', feedsConversions: 'all' }])
+  balance: guardianAttributes.DEFENDERS_DOGMA.balance,
+  attributes: bindAttributeRule(guardianAttributes.DEFENDERS_DOGMA)
 });
 
 /** Owns Heavy Light's tuning and behavior at the existing Dragonhunter boundaries. */

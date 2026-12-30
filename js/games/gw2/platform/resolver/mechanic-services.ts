@@ -1,5 +1,6 @@
 /** Coordinates mechanic requests while each combat module handles its own state changes. */
-import type { Gw2ResolvedStats } from '#gw2/platform/attributes/stats.js';
+import type { Gw2ResolvedStats } from '@kadenar/gw2-build-calculator/attributes';
+
 import type { Gw2TimedBuffApplication } from '#gw2/platform/combat/boons.js';
 import type { LiveEffects } from '#gw2/platform/combat/live-effects.js';
 import type { EffectRecipient } from '#gw2/platform/combat/query/effect-stacks.js';

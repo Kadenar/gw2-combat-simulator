@@ -1,3 +1,5 @@
+import type { ProfessionTraitSelection } from '@kadenar/gw2-build-calculator/traits';
+
 import type { Gw2Build, Gw2CanonicalBuild, ProfessionBuildAssumptions } from '#gw2/platform/builds/types.js';
 import type { Gw2ModifierContext } from '#gw2/platform/combat/modifiers.js';
 import type { MechanicCombatContext, MechanicContext } from '#gw2/platform/profession-definition/mechanic-context.js';
@@ -13,7 +15,6 @@ import type { GALESHOT_SKILL_FIELDS } from '#gw2/professions/ranger/specializati
 import type { GaleshotState } from '#gw2/professions/ranger/specializations/galeshot/state.js';
 import type { SoulbeastState } from '#gw2/professions/ranger/specializations/soulbeast/state.js';
 import type { RangerInitialUntamedState, UntamedState } from '#gw2/professions/ranger/specializations/untamed/state.js';
-import type { ProfessionTraitSelection } from '#gw2/professions/shared/trait-data.js';
 
 export interface RangerBuild extends Gw2Build {
   specializations?: ProfessionTraitSelection[];

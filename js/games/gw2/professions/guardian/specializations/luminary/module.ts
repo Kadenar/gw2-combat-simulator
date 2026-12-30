@@ -1,7 +1,8 @@
+import { TRAIT_LINES } from '@kadenar/gw2-build-calculator/traits/guardian';
+
 import { createNativeModuleData } from '#gw2/platform/profession-definition/assemble-module-catalog.js';
 import { defineNativeModule } from '#gw2/platform/profession-definition/profession.js';
 import { materializeSkillDefinitions } from '#gw2/platform/skills/compose-definitions.js';
-import { TRAIT_LINES } from '#gw2/professions/guardian/data/trait-lines.js';
 import { LUMINARY_SKILL_FIELDS } from '#gw2/professions/guardian/specializations/luminary/catalog-fields.js';
 import { luminaryHooks } from '#gw2/professions/guardian/specializations/luminary/hooks.js';
 import { LUMINARY_METADATA_FIELDS } from '#gw2/professions/guardian/specializations/luminary/metadata.js';

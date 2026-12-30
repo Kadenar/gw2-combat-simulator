@@ -1,6 +1,7 @@
 /** Calculate generic player facts after occurrence preparation, without exposing the live runtime to callers. */
-import { ATTRIBUTE_KEYS, CONDITION_DURATION_KEYS } from '#gw2/platform/attributes/inputs.js';
-import type { Gw2ResolvedStats } from '#gw2/platform/attributes/stats.js';
+import { ATTRIBUTE_KEYS, CONDITION_DURATION_KEYS } from '@kadenar/gw2-build-calculator/attributes';
+import type { Gw2ResolvedStats } from '@kadenar/gw2-build-calculator/attributes';
+
 import { gw2BoonDurationMultiplier } from '#gw2/platform/combat/boons.js';
 import { ACTOR } from '#gw2/platform/constants.js';
 import { gw2SigilSet } from '#gw2/platform/equipment/sigils/loadout.js';

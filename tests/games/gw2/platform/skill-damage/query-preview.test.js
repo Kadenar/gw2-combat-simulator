@@ -1,8 +1,9 @@
 /** Exercise prepared preview calculations through the same detached-fact interface used by the application. */
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { ATTRIBUTE_KEYS, CONDITION_DURATION_KEYS } from '@kadenar/gw2-build-calculator/attributes';
 
-import { ATTRIBUTE_KEYS, baseAttributeInputs, CONDITION_DURATION_KEYS } from '#gw2/platform/attributes/inputs.js';
+import { baseAttributeInputs } from '#gw2/platform/attributes/inputs.js';
 import { createGw2CombatQuery } from '#gw2/platform/combat-calculation/combat-query.js';
 import { gw2BoonDurationMultiplier } from '#gw2/platform/combat/boons.js';
 import { playerHealthFraction, targetHealthBelow } from '#gw2/platform/combat/query/runtime-query.js';

@@ -1,14 +1,15 @@
+import { guardianAttributes } from '@kadenar/gw2-build-calculator/professions/guardian';
+
 import { gw2Time } from '#gw2/platform/combat/clock.js';
 import { MODIFIER_TARGET } from '#gw2/platform/combat/modifiers.js';
 import { targetConditionActive } from '#gw2/platform/combat/query/runtime-query.js';
 import { ACTOR, CONDITION, WEAPON } from '#gw2/platform/constants.js';
 import type { SelectedContentContext } from '#gw2/platform/profession-definition/runtime-context.js';
-import { defineTrait, traitAttributeEffects } from '#gw2/platform/profession-definition/traits.js';
+import { bindAttributeRule, defineTrait, weaponFacts } from '#gw2/platform/profession-definition/traits.js';
 import { onTriggerPoint } from '#gw2/platform/profession-definition/trigger-rules.js';
 import {
   balanceNumber,
   balanceProfileNumber,
-  ownerAttributeBonusNumber,
   requireBalanceProfile,
   requireEffect
 } from '#gw2/platform/skills/balance-profiles.js';
@@ -131,32 +132,8 @@ export const zealotsResolution = defineTrait({
 /** Owns Zealous Blade's live tuning and trait behavior. */
 export const zealousBlade = defineTrait({
   id: TRAIT.ZEALOUS_BLADE,
-  balance: { conditionalAttributeBonuses: { power: 240 }, attributeBonuses: { power: 120 }, rechargeMultiplier: 0.8 },
-  attributes: ({ balanceContext: profileContext, loadout, weaponSet }) => {
-    const zealousBladeProfile = requireBalanceProfile(profileContext.catalog, TRAIT.ZEALOUS_BLADE);
-    const weapons = weaponSet === 2 ? loadout.alternateWeapons : loadout.weapons;
-    const mainHand = weapons[0] || '';
-    return {
-      attributeEffects: [
-        {
-          kind: 'flat',
-          to: 'Power',
-          amount: ownerAttributeBonusNumber(zealousBladeProfile, 'power'),
-          feedsConversions: 'none'
-        },
-        {
-          // Only the extra greatsword Power feeds conversions; retain the profile's total weapon bonus.
-          kind: 'flat',
-          to: 'Power',
-          amount:
-            ownerAttributeBonusNumber(zealousBladeProfile, 'power', 'conditionalAttributeBonuses') -
-            ownerAttributeBonusNumber(zealousBladeProfile, 'power'),
-          feedsConversions: 'all',
-          enabled: mainHand === WEAPON.GREATSWORD
-        }
-      ]
-    };
-  },
+  balance: { ...guardianAttributes.ZEALOUS_BLADE.balance, rechargeMultiplier: 0.8 },
+  attributes: bindAttributeRule(guardianAttributes.ZEALOUS_BLADE, weaponFacts),
   rechargeRules: [
     {
       when: (_runtime, skill) => skill.weapon === WEAPON.GREATSWORD,
@@ -168,17 +145,8 @@ export const zealousBlade = defineTrait({
 /** Owns Kindled Zeal's live tuning and trait behavior. */
 export const kindledZeal = defineTrait({
   id: TRAIT.KINDLED_ZEAL,
-  balance: { attributeConversion: 0.1 },
-  attributes: traitAttributeEffects(TRAIT.KINDLED_ZEAL, [
-    {
-      kind: 'conversion',
-      from: 'Power',
-      to: 'Condition Damage',
-      field: 'attributeConversion',
-      rounding: 'round',
-      input: 'eligible'
-    }
-  ])
+  balance: guardianAttributes.KINDLED_ZEAL.balance,
+  attributes: bindAttributeRule(guardianAttributes.KINDLED_ZEAL)
 });
 
 /** Owns Eternal Armory's live tuning and trait behavior. */

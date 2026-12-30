@@ -1,6 +1,8 @@
+/** Trait grants retain finite profile occurrences alongside their existing source and duration rules. */
+import { engineerAttributes } from '@kadenar/gw2-build-calculator/professions/engineer';
+
 // Private deadlines use the same 40 ms clock as scheduled events.
 
-/** Trait grants retain finite profile occurrences alongside their existing source and duration rules. */
 import { hasTrait } from '#gw2/platform/builds/selected-traits.js';
 import { gw2Time } from '#gw2/platform/combat/clock.js';
 import { MODIFIER_TARGET } from '#gw2/platform/combat/modifiers.js';
@@ -11,7 +13,7 @@ import { ACTOR, BOON, CONDITION, RECIPIENT } from '#gw2/platform/constants.js';
 import { requireBalanceNumber } from '#gw2/platform/effects/validation.js';
 import type { MechanicQueryContext } from '#gw2/platform/profession-definition/mechanic-context.js';
 import { emitTraitProfile } from '#gw2/platform/profession-definition/trait-emission.js';
-import { defineTrait, traitAttributeEffects } from '#gw2/platform/profession-definition/traits.js';
+import { bindAttributeRule, defineTrait } from '#gw2/platform/profession-definition/traits.js';
 import { onTriggerPoint } from '#gw2/platform/profession-definition/trigger-rules.js';
 import {
   balanceNumber,
@@ -60,15 +62,10 @@ function morphStrike(context: EngineerModifierContext): boolean {
 const carbolicComposition = defineTrait({
   id: TRAIT.CARBOLIC_COMPOSITION,
   balance: {
-    conditionDurationBonus: 0.33,
+    ...engineerAttributes.CARBOLIC_COMPOSITION.balance,
     effects: [{ name: CONDITION.POISONED, type: 'condition', condition: CONDITION.POISONED, stacks: 1, duration: 3 }]
   },
-  attributes: ({ balanceContext }) => ({
-    traitDurations: {
-      'Poison Duration':
-        100 * balanceNumber(balanceContext.catalog, TRAIT.CARBOLIC_COMPOSITION, 'conditionDurationBonus')
-    }
-  }),
+  attributes: bindAttributeRule(engineerAttributes.CARBOLIC_COMPOSITION),
   triggers: [
     onTriggerPoint(amalgamStruck, {
       when: (runtime, { cause }: AmalgamStrike) => isAmalgamSkillHit(runtime, cause),
@@ -97,8 +94,8 @@ const mercurialTendencies = defineTrait({
 /** Owns Hybrid Vigor tuning and its existing Morph/Evolve contribution. */
 const hybridVigor = defineTrait({
   id: TRAIT.HYBRID_VIGOR,
-  balance: { attributeBonuses: { vitality: 240 } },
-  attributes: traitAttributeEffects(TRAIT.HYBRID_VIGOR, [{ kind: 'flat', to: 'Vitality', feedsConversions: 'none' }])
+  balance: engineerAttributes.HYBRID_VIGOR.balance,
+  attributes: bindAttributeRule(engineerAttributes.HYBRID_VIGOR)
 });
 
 /** Owns Willing Host tuning and its existing Morph/Evolve contribution. */

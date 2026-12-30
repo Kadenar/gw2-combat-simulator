@@ -1,4 +1,6 @@
 /** Composes application state, adapters, and runtime callbacks from domain-owned contracts. */
+import type { Gw2WeaponDataEntry } from '@kadenar/gw2-build-calculator/equipment';
+
 import type { BuildLibraryState } from '#gw2/app/build/library/state.js';
 import type { ProfessionDefaultOffhand, ProfessionIsSkillAvailable } from '#gw2/app/build/types.js';
 import type { ModifierPresentation } from '#gw2/app/modifier-reference/presentation.js';
@@ -28,7 +30,7 @@ import type { RotationCommand } from '#gw2/platform/builds/rotation.js';
 import type { FixedSlotLoadout } from '#gw2/platform/builds/slot-loadout.js';
 import type { Gw2CanonicalBuild, ProfessionAssumptionControl } from '#gw2/platform/builds/types.js';
 import type { Gw2ModifierRule } from '#gw2/platform/combat/modifiers.js';
-import type { Gw2WeaponDataEntry, Gw2WeaponSkillMatcher } from '#gw2/platform/equipment/weapons/types.js';
+import type { Gw2WeaponSkillMatcher } from '#gw2/platform/equipment/weapons/types.js';
 import type { ProfessionResourceView } from '#gw2/platform/profession-presentation/types.js';
 import type { Gw2SimulationResult } from '#gw2/platform/results/types.js';
 import type { Gw2Config } from '#gw2/platform/simulation/config.js';

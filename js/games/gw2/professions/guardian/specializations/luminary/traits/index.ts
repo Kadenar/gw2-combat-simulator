@@ -1,3 +1,5 @@
+import { guardianAttributes } from '@kadenar/gw2-build-calculator/professions/guardian';
+
 // Profile materialization owns ordinary payload fields; local handlers retain admission and delivery context.
 import { buffDeadlineActive } from '#gw2/platform/combat/buff-expiry.js';
 import { gw2EffectExpiresAt } from '#gw2/platform/combat/effect-timing.js';
@@ -7,7 +9,7 @@ import { ACTOR, AURA, BOON, CONDITION, RECIPIENT } from '#gw2/platform/constants
 import { applySideEffect } from '#gw2/platform/effects/action-dispatch.js';
 import type { Gw2ResolverEvent } from '#gw2/platform/events/resolver-event.js';
 import { emitTraitProfile } from '#gw2/platform/profession-definition/trait-emission.js';
-import { defineTrait, traitAttributeEffects } from '#gw2/platform/profession-definition/traits.js';
+import { bindAttributeRule, defineTrait } from '#gw2/platform/profession-definition/traits.js';
 import { onTriggerPoint } from '#gw2/platform/profession-definition/trigger-rules.js';
 import {
   balanceNumber,
@@ -196,8 +198,8 @@ const illuminatingInspiration = defineTrait({
 /** Supplies eligible Vitality before build conversions. */
 const lightsGift = defineTrait({
   id: TRAIT.LIGHTS_GIFT,
-  balance: { attributeBonuses: { vitality: 180 } },
-  attributes: traitAttributeEffects(TRAIT.LIGHTS_GIFT, [{ kind: 'flat', to: 'Vitality', feedsConversions: 'all' }])
+  balance: guardianAttributes.LIGHTS_GIFT.balance,
+  attributes: bindAttributeRule(guardianAttributes.LIGHTS_GIFT)
 });
 
 /** Virtue reset targets and reporting share this behavior-only trait owner. */

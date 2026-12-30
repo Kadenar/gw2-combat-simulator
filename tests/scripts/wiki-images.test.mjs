@@ -17,7 +17,7 @@ test('every specialization has a bundled trait-line background', async () => {
     'thief',
     'warrior'
   ]) {
-    const { TRAIT_LINES } = await import(`#gw2/professions/${profession}/data/trait-lines.js`);
+    const { TRAIT_LINES } = await import(`@kadenar/gw2-build-calculator/traits/${profession}`);
     for (const { name } of TRAIT_LINES) {
       names.add(name);
       assert.ok(SPECIALIZATION_BACKGROUNDS[name], `${profession}: ${name}`);

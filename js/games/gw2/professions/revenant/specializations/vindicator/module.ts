@@ -1,8 +1,9 @@
+import { TRAIT_LINES } from '@kadenar/gw2-build-calculator/traits/revenant';
+
 import { createNativeModuleData } from '#gw2/platform/profession-definition/assemble-module-catalog.js';
 import { defineNativeModule } from '#gw2/platform/profession-definition/profession.js';
 import { orderEliteCastRewards } from '#gw2/professions/revenant/core/mechanics/completion.js';
 import { REVENANT_SKILL_IDS as ID } from '#gw2/professions/revenant/data/ids.js';
-import { TRAIT_LINES } from '#gw2/professions/revenant/data/trait-lines.js';
 import { vindicatorHooks } from '#gw2/professions/revenant/specializations/vindicator/hooks.js';
 import { VINDICATOR_METADATA_FIELDS } from '#gw2/professions/revenant/specializations/vindicator/metadata.js';
 import { vindicatorUi } from '#gw2/professions/revenant/specializations/vindicator/presentation.js';

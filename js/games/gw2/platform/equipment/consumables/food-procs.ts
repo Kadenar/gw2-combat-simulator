@@ -1,7 +1,9 @@
 /** Resolve critical food procs by catalog ID so combat and isolated occurrences attribute the same payload. */
+import { FOOD_DATA } from '@kadenar/gw2-build-calculator/equipment';
+
 import { ACTOR, BOON_NAMES, type BoonId } from '#gw2/platform/constants.js';
 import type { PacketEmission, ProfileEmission } from '#gw2/platform/effects/emission.js';
-import { FOOD_DATA, NOURISHMENT_ICON } from '#gw2/platform/equipment/consumables/food.js';
+import { NOURISHMENT_ICON } from '#gw2/platform/equipment/icons.js';
 import type { Gw2ResolverEvent } from '#gw2/platform/events/resolver-event.js';
 import type { Gw2ResolverRuntime } from '#gw2/platform/resolver/runtime-state.js';
 

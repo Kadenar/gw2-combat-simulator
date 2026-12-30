@@ -1,3 +1,5 @@
+import { TRAIT_LINES } from '@kadenar/gw2-build-calculator/traits/engineer';
+
 import { createNativeModuleData } from '#gw2/platform/profession-definition/assemble-module-catalog.js';
 import { defineNativeModule } from '#gw2/platform/profession-definition/profession.js';
 import { createFieryGreatswordSkills } from '#gw2/platform/skills/fiery-greatsword.js';
@@ -12,7 +14,6 @@ import { ENGINEER_CORE_SKILLS } from '#gw2/professions/engineer/core/skills/inde
 import { ENGINEER_CORE_SKILL_FLIPS } from '#gw2/professions/engineer/core/skills/skill-flips.js';
 import { createEngineerCoreState, projectEngineerCorePlanningState } from '#gw2/professions/engineer/core/state.js';
 import { engineerCoreTraits } from '#gw2/professions/engineer/core/traits/index.js';
-import { TRAIT_LINES } from '#gw2/professions/engineer/data/trait-lines.js';
 import { ENGINEER_METADATA_FIELDS } from '#gw2/professions/engineer/metadata.js';
 import type { EngineerSkill } from '#gw2/professions/engineer/types.js';
 import { defineProfessionWeapons } from '#gw2/professions/shared/catalog-data.js';

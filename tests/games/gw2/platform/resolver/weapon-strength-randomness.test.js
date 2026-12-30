@@ -1,16 +1,16 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-
-import { baseAttributeInputs } from '#gw2/platform/attributes/inputs.js';
-import { materializeSkillEffectApplications } from '#gw2/platform/effects/materializer.js';
-import { WEAPON_DATA } from '#gw2/platform/equipment/weapons/data.js';
 import {
   sampleWeaponStrength,
+  WEAPON_DATA,
   WEAPON_STRENGTH_PROFILES,
   weaponStrengthMidpoint,
   weaponStrengthProfile,
   weaponStrengthProfileForName
-} from '#gw2/platform/equipment/weapons/strength.js';
+} from '@kadenar/gw2-build-calculator/equipment';
+
+import { baseAttributeInputs } from '#gw2/platform/attributes/inputs.js';
+import { materializeSkillEffectApplications } from '#gw2/platform/effects/materializer.js';
 import { assertSimulationEvent } from '#gw2/platform/events/events.js';
 import {
   resolvedWeaponStrength,

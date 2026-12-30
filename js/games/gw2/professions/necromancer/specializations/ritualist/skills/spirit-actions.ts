@@ -1,8 +1,9 @@
 /** Own the player swing and Innervate commands, including the live-spirit requirement for Innervate. */
+import { weaponStrengthProfileForName } from '@kadenar/gw2-build-calculator/equipment';
+
 import { gw2Time } from '#gw2/platform/combat/clock.js';
 import { buildResolverStrike } from '#gw2/platform/effects/packet-builders.js';
 import { gw2ActivePrimaryWeapon } from '#gw2/platform/equipment/weapons/loadout.js';
-import { weaponStrengthProfileForName } from '#gw2/platform/equipment/weapons/strength.js';
 import { denySkillCast } from '#gw2/platform/execution/availability.js';
 import { type RuntimeHooks } from '#gw2/platform/profession-definition/runtime-hooks.js';
 import type { SkillId } from '#gw2/platform/skills/types.js';

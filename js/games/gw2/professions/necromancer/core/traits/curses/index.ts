@@ -1,3 +1,5 @@
+import { necromancerAttributes } from '@kadenar/gw2-build-calculator/professions/necromancer';
+
 // Profile materialization owns ordinary payload fields; local handlers retain admission and delivery context.
 import { hasTrait } from '#gw2/platform/builds/selected-traits.js';
 import { MODIFIER_TARGET } from '#gw2/platform/combat/modifiers.js';
@@ -7,11 +9,7 @@ import type { Gw2ResolverEvent } from '#gw2/platform/events/resolver-event.js';
 import { criticalProcHandler } from '#gw2/platform/profession-definition/critical-proc-handler.js';
 import type { NativeResolvedDamageDetails } from '#gw2/platform/profession-definition/module-types.js';
 import { emitTraitProfile } from '#gw2/platform/profession-definition/trait-emission.js';
-import {
-  defineTrait,
-  traitAttributeEffects,
-  traitSkillReplacement
-} from '#gw2/platform/profession-definition/traits.js';
+import { bindAttributeRule, defineTrait, traitSkillReplacement } from '#gw2/platform/profession-definition/traits.js';
 import type { TriggerPointInput } from '#gw2/platform/profession-definition/trigger-points.js';
 import { onTriggerPoint } from '#gw2/platform/profession-definition/trigger-rules.js';
 import {
@@ -47,7 +45,7 @@ const BARBED_PRECISION_PROC_RATE_ID = 'necromancer.barbed-precision';
 export const barbedPrecision = defineTrait({
   id: TRAIT.BARBED_PRECISION,
   balance: {
-    conditionDurationMultiplier: 1.2,
+    ...necromancerAttributes.BARBED_PRECISION.balance,
     procRate: {
       id: BARBED_PRECISION_PROC_RATE_ID,
       traitId: TRAIT.BARBED_PRECISION,
@@ -66,12 +64,7 @@ export const barbedPrecision = defineTrait({
       }
     ]
   },
-  attributes: ({ balanceContext: profileContext }) => ({
-    traitDurations: {
-      'Bleeding Duration':
-        balanceNumber(profileContext.catalog, TRAIT.BARBED_PRECISION, 'conditionDurationMultiplier') * 100 - 100
-    }
-  }),
+  attributes: bindAttributeRule(necromancerAttributes.BARBED_PRECISION),
   triggers: [
     onTriggerPoint(necromancerStrike, {
       run: (runtime: NecromancerRuntime, input: TriggerPointInput<typeof necromancerStrike>) =>
@@ -139,15 +132,12 @@ export const insidiousDisruption = defineTrait({
 export const furiousDemise = defineTrait({
   id: TRAIT.FURIOUS_DEMISE,
   balance: {
-    attributeBonuses: { precision: 180 },
+    ...necromancerAttributes.FURIOUS_DEMISE.balance,
     effects: [
       { name: BOON.FURY, type: 'boon', boon: BOON.FURY, stacks: 1, duration: 8, packetLabel: 'on shroud entry' }
     ]
   },
-  attributes: traitAttributeEffects(TRAIT.FURIOUS_DEMISE, [
-    // Target the Weak explicitly converts this Precision; utility consumables do not.
-    { kind: 'flat', to: 'Precision', feedsConversions: 'profession-only' }
-  ]),
+  attributes: bindAttributeRule(necromancerAttributes.FURIOUS_DEMISE),
   triggers: [
     onTriggerPoint(shroudEntered, {
       run: (runtime: NecromancerRuntime, input: TriggerPointInput<typeof shroudEntered>) =>
@@ -159,17 +149,8 @@ export const furiousDemise = defineTrait({
 /** Owns Target the Weak tuning and behavior at its existing execution boundaries. */
 export const targetTheWeak = defineTrait({
   id: TRAIT.TARGET_THE_WEAK,
-  balance: { criticalChancePerCondition: 0.04, maximumConditions: 5, attributeConversion: 0.13 },
-  attributes: traitAttributeEffects(TRAIT.TARGET_THE_WEAK, [
-    {
-      kind: 'conversion',
-      from: 'Precision',
-      to: 'Condition Damage',
-      field: 'attributeConversion',
-      rounding: 'floor',
-      input: 'eligible'
-    }
-  ]),
+  balance: { ...necromancerAttributes.TARGET_THE_WEAK.balance, criticalChancePerCondition: 0.04, maximumConditions: 5 },
+  attributes: bindAttributeRule(necromancerAttributes.TARGET_THE_WEAK),
   modifierRules: [
     {
       order: -19,
@@ -192,10 +173,8 @@ export const targetTheWeak = defineTrait({
 /** Owns Lingering Curse tuning and behavior at its existing execution boundaries. */
 export const lingeringCurse = defineTrait({
   id: TRAIT.LINGERING_CURSE,
-  balance: { attributeBonuses: { conditionDamage: 200 }, durationMultiplier: 1.5 },
-  attributes: traitAttributeEffects(TRAIT.LINGERING_CURSE, [
-    { kind: 'flat', to: 'Condition Damage', feedsConversions: 'none' }
-  ]),
+  balance: { ...necromancerAttributes.LINGERING_CURSE.balance, durationMultiplier: 1.5 },
+  attributes: bindAttributeRule(necromancerAttributes.LINGERING_CURSE),
   // Scale eligible Scepter base durations before ordinary duration bonuses and their cap.
   modifierRules: [
     {

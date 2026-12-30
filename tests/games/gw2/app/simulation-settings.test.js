@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { PRIMARY_ATTRIBUTES } from '@kadenar/gw2-build-calculator/attributes';
 
 import { createScenarioEditor } from '#gw2/app/boss-scenarios/editor.js';
 import { createBossScenario, parseBossScenario } from '#gw2/app/boss-scenarios/model.js';
@@ -29,7 +30,6 @@ import {
   saveSimulationSettings,
   SIMULATION_SETTINGS_STORAGE_KEY
 } from '#gw2/app/simulation/settings.js';
-import { PRIMARY_ATTRIBUTES } from '#gw2/platform/attributes/calculation.js';
 import { STANDARD_TARGET_ARMOR } from '#gw2/platform/combat/formulas.js';
 import { normalizeTransitionDelays, TRANSITION_DELAY_KEYS } from '#gw2/platform/execution/transition-lockouts.js';
 import { mesmerAppAdapter } from '#gw2/professions/mesmer/app/app-definition.js';

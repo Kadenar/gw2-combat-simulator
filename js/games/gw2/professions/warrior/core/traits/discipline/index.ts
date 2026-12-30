@@ -1,3 +1,5 @@
+import { warriorAttributes } from '@kadenar/gw2-build-calculator/professions/warrior';
+
 import { hasTrait } from '#gw2/platform/builds/selected-traits.js';
 import { gw2Time } from '#gw2/platform/combat/clock.js';
 import { MODIFIER_TARGET } from '#gw2/platform/combat/modifiers.js';
@@ -6,15 +8,10 @@ import { ACTOR, BOON, CONDITION, WEAPON } from '#gw2/platform/constants.js';
 import type { Gw2ResolverEvent } from '#gw2/platform/events/resolver-event.js';
 import type { RuntimeCast } from '#gw2/platform/execution/cast-contracts.js';
 import { emitTraitProfile } from '#gw2/platform/profession-definition/trait-emission.js';
-import { defineTrait } from '#gw2/platform/profession-definition/traits.js';
+import { bindAttributeRule, defineTrait, weaponFacts } from '#gw2/platform/profession-definition/traits.js';
 import type { TriggerPointInput } from '#gw2/platform/profession-definition/trigger-points.js';
 import { onTriggerPoint } from '#gw2/platform/profession-definition/trigger-rules.js';
-import {
-  attributeBonusNumber,
-  balanceNumber,
-  requireBalanceProfile,
-  requireEffect
-} from '#gw2/platform/skills/balance-profiles.js';
+import { balanceNumber, requireBalanceProfile, requireEffect } from '#gw2/platform/skills/balance-profiles.js';
 import {
   burstCompleted,
   critical,
@@ -86,32 +83,8 @@ export const burstMastery = defineTrait<WarriorSkill>({
 /** Owns this trait's tuning and selected contributions. */
 export const axeMastery = defineTrait({
   id: TRAIT.AXE_MASTERY,
-  balance: {
-    attributeBonuses: { ferocity: 120 },
-    conditionalAttributeBonuses: { ferocity: 240 },
-    rechargeMultiplier: 0.8,
-    resourceGain: 2
-  },
-  attributes(context) {
-    const weapons = context.weaponSet === 2 ? context.loadout.alternateWeapons : context.loadout.weapons;
-    return {
-      attributeEffects: [
-        {
-          kind: 'flat',
-          to: 'Ferocity',
-          amount: attributeBonusNumber(
-            context.balanceContext.catalog,
-            TRAIT.AXE_MASTERY,
-            'ferocity',
-            weapons.includes(WEAPON.AXE) ? 'conditionalAttributeBonuses' : 'attributeBonuses'
-          ),
-          // Both the base Ferocity and the equipped-axe bonus participate in conversions.
-          feedsConversions: 'all',
-          enabled: true
-        }
-      ]
-    };
-  },
+  balance: { ...warriorAttributes.AXE_MASTERY.balance, rechargeMultiplier: 0.8, resourceGain: 2 },
+  attributes: bindAttributeRule(warriorAttributes.AXE_MASTERY, weaponFacts),
   rechargeRules: [
     {
       when: (_runtime, skill) => skill.weapon === WEAPON.AXE,

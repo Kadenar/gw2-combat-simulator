@@ -1,3 +1,5 @@
+import { warriorAttributes } from '@kadenar/gw2-build-calculator/professions/warrior';
+
 // Profile materialization owns ordinary payload fields; local handlers retain admission and delivery context.
 
 import { gw2EffectExpiresAt } from '#gw2/platform/combat/effect-timing.js';
@@ -5,7 +7,7 @@ import { MODIFIER_TARGET } from '#gw2/platform/combat/modifiers.js';
 import { ACTOR, AURA, BOON, CONDITION, RECIPIENT } from '#gw2/platform/constants.js';
 import type { RuntimeCast } from '#gw2/platform/execution/cast-contracts.js';
 import { emitTraitProfile } from '#gw2/platform/profession-definition/trait-emission.js';
-import { defineTrait } from '#gw2/platform/profession-definition/traits.js';
+import { bindAttributeRule, defineTrait } from '#gw2/platform/profession-definition/traits.js';
 import type { TriggerPointInput } from '#gw2/platform/profession-definition/trigger-points.js';
 import { onTriggerPoint } from '#gw2/platform/profession-definition/trigger-rules.js';
 import { balanceNumber, requireBalanceProfile, requireEffect } from '#gw2/platform/skills/balance-profiles.js';
@@ -132,7 +134,7 @@ const heatTheSoul = defineTrait({
 const kingOfFires = defineTrait({
   id: TRAIT.KING_OF_FIRES,
   balance: {
-    durationMultiplier: 0.33,
+    ...warriorAttributes.KING_OF_FIRES.balance,
     internalCooldown: 15,
     effects: [
       { name: AURA.FIRE, type: 'aura', aura: AURA.FIRE, duration: 5 },
@@ -140,14 +142,7 @@ const kingOfFires = defineTrait({
       { name: CONDITION.BURNING, type: 'condition', condition: CONDITION.BURNING, stacks: 3, duration: 3 }
     ]
   },
-  attributes(context) {
-    return {
-      traitDurations: {
-        'Burning Duration':
-          balanceNumber(context.balanceContext.catalog, TRAIT.KING_OF_FIRES, 'durationMultiplier') * 100
-      }
-    };
-  },
+  attributes: bindAttributeRule(warriorAttributes.KING_OF_FIRES),
   triggers: [
     {
       on: 'damage.resolved',
@@ -228,35 +223,9 @@ const kingOfFires = defineTrait({
 /** Owns this trait's tuning and selected contributions. */
 export const bloodReaction = defineTrait({
   id: TRAIT.BLOOD_REACTION,
-  balance: { attributeConversion: 0.12, coefficientMultiplier: 0.24 },
+  balance: warriorAttributes.BLOOD_REACTION.balance,
   // Ordinary eligible conversions exclude signets, utility conversions, Might, and Berserk's flat grants.
-  attributes(context) {
-    const factor = balanceNumber(
-      context.balanceContext.catalog,
-      TRAIT.BLOOD_REACTION,
-      active(context) ? 'coefficientMultiplier' : 'attributeConversion'
-    );
-    return {
-      attributeEffects: [
-        {
-          kind: 'conversion',
-          from: 'Precision',
-          to: 'Ferocity',
-          multiplier: factor,
-          rounding: 'round',
-          input: 'eligible'
-        },
-        {
-          kind: 'conversion',
-          from: 'Power',
-          to: 'Condition Damage',
-          multiplier: factor,
-          rounding: 'round',
-          input: 'eligible'
-        }
-      ]
-    };
-  }
+  attributes: bindAttributeRule(warriorAttributes.BLOOD_REACTION, (c) => ({ berserk: active(c) }))
 });
 
 /** Primal Rage owns the reduced adrenaline capacity while the mode lifecycle controls entry and expiry. */

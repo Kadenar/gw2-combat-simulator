@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { BASE_CRITICAL_DAMAGE_MULTIPLIER } from '@kadenar/gw2-build-calculator/attributes';
 
 import { baseAttributeInputs } from '#gw2/platform/attributes/inputs.js';
 import { timedEffectState } from '#gw2/platform/combat/effect-state.js';
-import { BASE_CRITICAL_DAMAGE_MULTIPLIER } from '#gw2/platform/combat/formulas.js';
 import { createModifierHooks, MODIFIER_TARGET } from '#gw2/platform/combat/modifiers.js';
 import { targetHealthBelow } from '#gw2/platform/combat/query/runtime-query.js';
 import { canonicalTargetConditionName } from '#gw2/platform/combat/state/targets.js';

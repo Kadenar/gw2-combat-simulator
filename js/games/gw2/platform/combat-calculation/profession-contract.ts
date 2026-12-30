@@ -1,6 +1,6 @@
 /** Calculation consumers share selected policies without depending on compilation or execution. */
-import type { Gw2Stats } from '#gw2/platform/attributes/stats.js';
-import type { Gw2AttributeContributions } from '#gw2/platform/attributes/types.js';
+import type { Gw2AttributeContributions, Gw2Stats } from '@kadenar/gw2-build-calculator/attributes';
+
 import type { Gw2ModifierContext, Gw2ModifierHooks } from '#gw2/platform/combat/modifiers.js';
 import type { CanonicalCatalog } from '#gw2/platform/skills/types.js';
 

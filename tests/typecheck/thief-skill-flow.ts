@@ -1,10 +1,11 @@
+import { TRAIT_LINES } from '@kadenar/gw2-build-calculator/traits/thief';
+
 import { createNativeModuleData } from '#gw2/platform/profession-definition/assemble-module-catalog.js';
 import { materializeSkillDefinitions } from '#gw2/platform/skills/compose-definitions.js';
 import type { Skill, SkillDefinition } from '#gw2/platform/skills/types.js';
 import { thiefCatalog } from '#gw2/professions/thief/catalog.js';
 import type { ThiefRuntime } from '#gw2/professions/thief/core/events.js';
 import { thiefCoreModule } from '#gw2/professions/thief/core/module.js';
-import { TRAIT_LINES } from '#gw2/professions/thief/data/trait-lines.js';
 import { thiefProfession } from '#gw2/professions/thief/profession.js';
 import { antiquaryHooks } from '#gw2/professions/thief/specializations/antiquary/hooks.js';
 import { specterHooks } from '#gw2/professions/thief/specializations/specter/hooks.js';

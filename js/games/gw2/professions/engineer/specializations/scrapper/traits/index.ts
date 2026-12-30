@@ -1,3 +1,5 @@
+import { engineerAttributes } from '@kadenar/gw2-build-calculator/professions/engineer';
+
 import { hasTrait } from '#gw2/platform/builds/selected-traits.js';
 import { MODIFIER_TARGET } from '#gw2/platform/combat/modifiers.js';
 import { activeBuffStacks } from '#gw2/platform/combat/query/runtime-query.js';
@@ -7,8 +9,8 @@ import { ACTOR, BOON, COMBO_FINISHER, CONTROL, RECIPIENT, STATUS } from '#gw2/pl
 import { type SimulationEvent } from '#gw2/platform/events/events.js';
 import type { SelectedContentContext } from '#gw2/platform/profession-definition/runtime-context.js';
 import { emitTraitProfile } from '#gw2/platform/profession-definition/trait-emission.js';
+import { bindAttributeRule, defineTrait } from '#gw2/platform/profession-definition/traits.js';
 import type { TraitDefinition } from '#gw2/platform/profession-definition/traits.js';
-import { defineTrait, traitAttributeEffects } from '#gw2/platform/profession-definition/traits.js';
 import {
   balanceNumber,
   balanceProfileNumber,
@@ -139,23 +141,14 @@ const systemShocker = defineTrait<EngineerSkill>({
 export const kineticAccelerators = defineTrait<EngineerSkill>({
   id: TRAIT.KINETIC_ACCELERATORS,
   balance: {
-    attributeConversion: 0.13,
+    ...engineerAttributes.KINETIC_ACCELERATORS.balance,
     internalCooldown: 3,
     effects: [
       { name: BOON.QUICKNESS, type: 'boon', boon: BOON.QUICKNESS, stacks: 1, duration: 3 },
       { name: BOON.MIGHT, type: 'boon', boon: BOON.MIGHT, stacks: 3, duration: 10 }
     ]
   },
-  attributes: traitAttributeEffects(TRAIT.KINETIC_ACCELERATORS, [
-    {
-      kind: 'conversion',
-      from: 'Power',
-      to: 'Concentration',
-      field: 'attributeConversion',
-      rounding: 'round',
-      input: 'eligible'
-    }
-  ]),
+  attributes: bindAttributeRule(engineerAttributes.KINETIC_ACCELERATORS),
   triggers: [
     {
       on: 'castCommit',
@@ -235,30 +228,16 @@ const massMomentum = defineTrait<EngineerSkill>({
 export const appliedForce = defineTrait<EngineerSkill>({
   id: TRAIT.APPLIED_FORCE,
   balance: {
-    maximumStacks: 25,
+    ...engineerAttributes.APPLIED_FORCE.balance,
     threshold: 10,
     internalCooldown: 10,
-    attributePerStack: 30,
+
     effects: [{ name: BOON.STABILITY, type: 'boon', boon: BOON.STABILITY, stacks: 1, duration: 3 }]
   },
   // Apply the trait portion of Might once for both build assumptions and live boons.
-  attributes(context) {
-    const profile = requireBalanceProfile(context.balanceContext.catalog, TRAIT.APPLIED_FORCE);
-
-    return {
-      attributeEffects: [
-        {
-          kind: 'flat',
-          to: 'Power',
-          amount:
-            modifierBoonStacks(context, BOON.MIGHT, balanceProfileNumber(profile, 'maximumStacks')) *
-            balanceProfileNumber(profile, 'attributePerStack'),
-          feedsConversions: 'none',
-          enabled: true
-        }
-      ]
-    };
-  },
+  attributes: bindAttributeRule(engineerAttributes.APPLIED_FORCE, (c) => ({
+    might: modifierBoonStacks(c, BOON.MIGHT)
+  })),
   // Threshold admission is selected before inspecting Might or claiming its cooldown.
   triggers: [{ on: 'buff.applied', run: reactToAppliedForceBuff }]
 });

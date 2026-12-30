@@ -1,3 +1,5 @@
+import { elementalistAttributes } from '@kadenar/gw2-build-calculator/professions/elementalist';
+
 // Profile materialization owns ordinary payload fields; local handlers retain admission and delivery context.
 import { MODIFIER_TARGET } from '#gw2/platform/combat/modifiers.js';
 import { targetConditionActive } from '#gw2/platform/combat/query/runtime-query.js';
@@ -10,7 +12,7 @@ import { requireCanonicalSkillEffects } from '#gw2/platform/effects/validation.j
 import type { Gw2ResolverEvent } from '#gw2/platform/events/resolver-event.js';
 import type { MechanicCombatContext } from '#gw2/platform/profession-definition/mechanic-context.js';
 import { emitTraitProfile } from '#gw2/platform/profession-definition/trait-emission.js';
-import { defineTrait, traitAttributeEffects } from '#gw2/platform/profession-definition/traits.js';
+import { bindAttributeRule, defineTrait } from '#gw2/platform/profession-definition/traits.js';
 import { onTriggerPoint } from '#gw2/platform/profession-definition/trigger-rules.js';
 import {
   balanceNumber,
@@ -55,12 +57,8 @@ export const earthsEmbrace = defineTrait({
 
 export const serratedStones = defineTrait({
   id: TRAIT.SERRATED_STONES,
-  balance: { damageMultiplier: 1.05, durationMultiplier: 20 },
-  attributes: ({ balanceContext }) => ({
-    traitDurations: {
-      'Bleeding Duration': balanceNumber(balanceContext.catalog, TRAIT.SERRATED_STONES, 'durationMultiplier')
-    }
-  }),
+  balance: { ...elementalistAttributes.SERRATED_STONES.balance, damageMultiplier: 1.05 },
+  attributes: bindAttributeRule(elementalistAttributes.SERRATED_STONES),
   modifierRules: [
     {
       order: -9,
@@ -104,20 +102,11 @@ export const earthenBlast = defineTrait({
 export const strengthOfStone = defineTrait({
   id: TRAIT.STRENGTH_OF_STONE,
   balance: {
-    attributeConversion: 0.1,
+    ...elementalistAttributes.STRENGTH_OF_STONE.balance,
     internalCooldown: 3,
     effects: [{ type: 'condition', name: 'Strength of Stone', condition: CONDITION.BLEEDING, stacks: 3, duration: 10 }]
   },
-  attributes: traitAttributeEffects(TRAIT.STRENGTH_OF_STONE, [
-    {
-      kind: 'conversion',
-      from: 'Toughness',
-      to: 'Condition Damage',
-      field: 'attributeConversion',
-      rounding: 'round',
-      input: 'common'
-    }
-  ]),
+  attributes: bindAttributeRule(elementalistAttributes.STRENGTH_OF_STONE),
   triggers: [
     onTriggerPoint(elementalistConditionApplied, {
       run: (runtime: ElementalistRuntime, { cause }: ElementalistReaction) => {

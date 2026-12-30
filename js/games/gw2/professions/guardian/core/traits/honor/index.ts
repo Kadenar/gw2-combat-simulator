@@ -1,8 +1,10 @@
+import { guardianAttributes } from '@kadenar/gw2-build-calculator/professions/guardian';
+
 import { hasTrait } from '#gw2/platform/builds/selected-traits.js';
 import { isStandardBoon } from '#gw2/platform/combat/boons.js';
 import { ACTOR, BOON, RECIPIENT, WEAPON } from '#gw2/platform/constants.js';
 import type { MechanicQueriesOf } from '#gw2/platform/profession-definition/mechanic-context.js';
-import { defineTrait, traitAttributeEffects } from '#gw2/platform/profession-definition/traits.js';
+import { bindAttributeRule, defineTrait } from '#gw2/platform/profession-definition/traits.js';
 import { onTriggerPoint } from '#gw2/platform/profession-definition/trigger-rules.js';
 import { balanceNumber } from '#gw2/platform/skills/balance-profiles.js';
 import { guardianCastCause } from '#gw2/professions/guardian/core/mechanics/event-handlers.js';
@@ -72,17 +74,15 @@ export const writOfPersistence = defineTrait({
 /** Owns Force of Will's live tuning and trait behavior. */
 export const forceOfWill = defineTrait({
   id: TRAIT.FORCE_OF_WILL,
-  balance: { attributeBonuses: { vitality: 300 } },
-  attributes: traitAttributeEffects(TRAIT.FORCE_OF_WILL, [{ kind: 'flat', to: 'Vitality', feedsConversions: 'all' }])
+  balance: guardianAttributes.FORCE_OF_WILL.balance,
+  attributes: bindAttributeRule(guardianAttributes.FORCE_OF_WILL)
 });
 
 /** Owns Honorable Staff's live tuning and trait behavior. */
 export const honorableStaff = defineTrait({
   id: TRAIT.HONORABLE_STAFF,
-  balance: { attributeBonuses: { concentration: 120 } },
-  attributes: traitAttributeEffects(TRAIT.HONORABLE_STAFF, [
-    { kind: 'flat', to: 'Concentration', feedsConversions: 'none' }
-  ])
+  balance: guardianAttributes.HONORABLE_STAFF.balance,
+  attributes: bindAttributeRule(guardianAttributes.HONORABLE_STAFF)
 });
 
 /** Mace boons gain base duration before capped boon-duration bonuses; recharge uses the shared controller. */

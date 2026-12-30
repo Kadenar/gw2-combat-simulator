@@ -1,3 +1,5 @@
+import { thiefAttributes } from '@kadenar/gw2-build-calculator/professions/thief';
+
 import { MODIFIER_TARGET } from '#gw2/platform/combat/modifiers.js';
 import { boonActive, countActiveBoons, skillForEvent } from '#gw2/platform/combat/query/runtime-query.js';
 import { createChargeGrant } from '#gw2/platform/combat/resources/charges.js';
@@ -6,15 +8,9 @@ import { ACTOR, BOON, BOON_NAMES, RECIPIENT } from '#gw2/platform/constants.js';
 import type { BoonEffect } from '#gw2/platform/effects/types.js';
 import type { RuntimeCast } from '#gw2/platform/execution/cast-contracts.js';
 import { emitTraitProfile } from '#gw2/platform/profession-definition/trait-emission.js';
-import { defineTrait } from '#gw2/platform/profession-definition/traits.js';
+import { bindAttributeRule, defineTrait } from '#gw2/platform/profession-definition/traits.js';
 import { onTriggerPoint } from '#gw2/platform/profession-definition/trigger-rules.js';
-import {
-  attributeBonusNumber,
-  balanceNumber,
-  balanceProfileNumber,
-  ownerAttributeBonusNumber,
-  requireBalanceProfile
-} from '#gw2/platform/skills/balance-profiles.js';
+import { balanceNumber, balanceProfileNumber, requireBalanceProfile } from '#gw2/platform/skills/balance-profiles.js';
 import { SHARED_SKILL_IDS } from '#gw2/platform/skills/shared-actions.js';
 import type { SkillId } from '#gw2/platform/skills/types.js';
 import type { ThiefRuntime } from '#gw2/professions/thief/core/events.js';
@@ -42,32 +38,13 @@ import type { ThiefSkill } from '#gw2/professions/thief/types.js';
 const beQuickOrBeKilled = defineTrait({
   id: TRAIT.BE_QUICK_OR_BE_KILLED,
   balance: {
-    attributeBonuses: { power: 200, precision: 200 },
+    ...thiefAttributes.BE_QUICK_OR_BE_KILLED.balance,
     effects: [{ type: 'boon', name: BOON.QUICKNESS, boon: BOON.QUICKNESS, stacks: 1, duration: 4 }]
   },
   // Quickness controls both flat attributes in build and live evaluation.
-  attributes(context) {
-    const profile = requireBalanceProfile(context.balanceContext.catalog, TRAIT.BE_QUICK_OR_BE_KILLED);
-
-    return {
-      attributeEffects: [
-        {
-          kind: 'flat',
-          to: 'Power',
-          amount: ownerAttributeBonusNumber(profile, 'power'),
-          feedsConversions: 'none',
-          enabled: boonActive(context, BOON.QUICKNESS)
-        },
-        {
-          kind: 'flat',
-          to: 'Precision',
-          amount: ownerAttributeBonusNumber(profile, 'precision'),
-          feedsConversions: 'none',
-          enabled: boonActive(context, BOON.QUICKNESS)
-        }
-      ]
-    };
-  },
+  attributes: bindAttributeRule(thiefAttributes.BE_QUICK_OR_BE_KILLED, (c) => ({
+    quickness: boonActive(c, BOON.QUICKNESS)
+  })),
   triggers: [onTriggerPoint(markCompleted, { run: grantBeQuickOrBeKilled })]
 });
 
@@ -153,19 +130,8 @@ const oneInTheChamber = defineTrait({
 /** Owns Premeditation tuning and behavior at the existing execution boundaries. */
 const premeditation = defineTrait({
   id: TRAIT.PREMEDITATION,
-  balance: { damagePerBoon: 0.02, maximumBoons: 5, attributeBonuses: { concentration: 180 } },
-  attributes({ balanceContext }) {
-    return {
-      attributeEffects: [
-        {
-          kind: 'flat',
-          to: 'Concentration',
-          amount: attributeBonusNumber(balanceContext.catalog, TRAIT.PREMEDITATION, 'concentration'),
-          feedsConversions: 'none'
-        }
-      ]
-    };
-  },
+  balance: { ...thiefAttributes.PREMEDITATION.balance, damagePerBoon: 0.02, maximumBoons: 5 },
+  attributes: bindAttributeRule(thiefAttributes.PREMEDITATION),
   modifierRules: [
     {
       order: 204,
@@ -186,19 +152,8 @@ const premeditation = defineTrait({
 /** Owns Silent Scope tuning and behavior at the existing execution boundaries. */
 const silentScope = defineTrait({
   id: TRAIT.SILENT_SCOPE,
-  balance: { threshold: 3, duration: 3, attributeBonuses: { precision: 120 } },
-  attributes({ balanceContext }) {
-    return {
-      attributeEffects: [
-        {
-          kind: 'flat',
-          to: 'Precision',
-          amount: attributeBonusNumber(balanceContext.catalog, TRAIT.SILENT_SCOPE, 'precision'),
-          feedsConversions: 'all'
-        }
-      ]
-    };
-  },
+  balance: { ...thiefAttributes.SILENT_SCOPE.balance, threshold: 3, duration: 3 },
+  attributes: bindAttributeRule(thiefAttributes.SILENT_SCOPE),
   triggers: [onTriggerPoint(deadeyeCastCompleted, { run: grantSilentScope })]
 });
 

@@ -1,10 +1,11 @@
+import { TRAIT_LINES } from '@kadenar/gw2-build-calculator/traits/elementalist';
+
 import { activeBuffStacks } from '#gw2/platform/combat/query/runtime-query.js';
 import { createNativeModuleData } from '#gw2/platform/profession-definition/assemble-module-catalog.js';
 import { defineNativeModule } from '#gw2/platform/profession-definition/profession.js';
 import { requireSkill, skillNumber } from '#gw2/platform/skills/balance-profiles.js';
 import { materializeSkillDefinitions } from '#gw2/platform/skills/compose-definitions.js';
 import { ELEMENTALIST_SKILL_IDS as ID } from '#gw2/professions/elementalist/data/ids.js';
-import { TRAIT_LINES } from '#gw2/professions/elementalist/data/trait-lines.js';
 import { WEAVER_SKILL_FIELDS } from '#gw2/professions/elementalist/specializations/weaver/catalog-fields.js';
 import { weaverHooks } from '#gw2/professions/elementalist/specializations/weaver/hooks.js';
 import { weaverUi } from '#gw2/professions/elementalist/specializations/weaver/presentation.js';

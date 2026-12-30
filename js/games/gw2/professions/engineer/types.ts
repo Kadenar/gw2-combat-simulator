@@ -1,3 +1,5 @@
+import type { ProfessionTraitSelection } from '@kadenar/gw2-build-calculator/traits';
+
 import type { Gw2Build, Gw2CanonicalBuild } from '#gw2/platform/builds/types.js';
 import type { Gw2ModifierContext } from '#gw2/platform/combat/modifiers.js';
 import type { SimulationEvent } from '#gw2/platform/events/events.js';
@@ -14,7 +16,6 @@ import type { AmalgamState } from '#gw2/professions/engineer/specializations/ama
 import type { HolosmithState } from '#gw2/professions/engineer/specializations/holosmith/state.js';
 import type { MechanistState } from '#gw2/professions/engineer/specializations/mechanist/state.js';
 import type { ScrapperState } from '#gw2/professions/engineer/specializations/scrapper/state.js';
-import type { ProfessionTraitSelection } from '#gw2/professions/shared/trait-data.js';
 
 // Module state is declared beside each state factory; re-export it for existing family type importers.
 export interface EngineerBuild extends Gw2Build {

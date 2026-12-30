@@ -1,5 +1,6 @@
 /** Defines runtime capabilities and composition inputs; display and build callback types have separate owners. */
-import type { Gw2AttributeContributions } from '#gw2/platform/attributes/types.js';
+import type { Gw2AttributeContributions } from '@kadenar/gw2-build-calculator/attributes';
+
 import type { Gw2ProfessionCalculations } from '#gw2/platform/combat-calculation/profession-contract.js';
 import type { Gw2DamageBucketPolicies, Gw2ModifierContext, Gw2ModifierRule } from '#gw2/platform/combat/modifiers.js';
 import type { Gw2WeaponSkillMatcher } from '#gw2/platform/equipment/weapons/types.js';

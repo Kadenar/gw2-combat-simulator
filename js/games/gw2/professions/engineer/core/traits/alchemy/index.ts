@@ -1,3 +1,5 @@
+import { engineerAttributes } from '@kadenar/gw2-build-calculator/professions/engineer';
+
 // Private deadlines use the same 40 ms clock as scheduled events.
 
 import { hasTrait } from '#gw2/platform/builds/selected-traits.js';
@@ -9,11 +11,7 @@ import { type SimulationEventBase } from '#gw2/platform/events/events.js';
 import { type RuntimeCast } from '#gw2/platform/execution/cast-contracts.js';
 import type { MechanicQueriesOf } from '#gw2/platform/profession-definition/mechanic-context.js';
 import { emitTraitProfile } from '#gw2/platform/profession-definition/trait-emission.js';
-import {
-  defineTrait,
-  traitAttributeEffects,
-  type TraitDefinition
-} from '#gw2/platform/profession-definition/traits.js';
+import { bindAttributeRule, defineTrait, type TraitDefinition } from '#gw2/platform/profession-definition/traits.js';
 import { balanceNumber } from '#gw2/platform/skills/balance-profiles.js';
 import { isEngineerToolbeltSkill } from '#gw2/professions/engineer/core/mechanics/toolbelt.js';
 import { ENGINEER_SKILL_IDS as ID, ENGINEER_TRAIT_IDS as TRAIT } from '#gw2/professions/engineer/data/ids.js';
@@ -68,10 +66,8 @@ export const hgh = defineTrait({
 
 export const compoundingChemicals = defineTrait({
   id: TRAIT.COMPOUNDING_CHEMICALS,
-  balance: { attributeBonuses: { concentration: 240 } },
-  attributes: traitAttributeEffects(TRAIT.COMPOUNDING_CHEMICALS, [
-    { kind: 'flat', to: 'Concentration', feedsConversions: 'none' }
-  ])
+  balance: engineerAttributes.COMPOUNDING_CHEMICALS.balance,
+  attributes: bindAttributeRule(engineerAttributes.COMPOUNDING_CHEMICALS)
 });
 
 /** Owns Boiling Point tuning: gaining Might at or above the threshold grants Fury on a short ICD. */

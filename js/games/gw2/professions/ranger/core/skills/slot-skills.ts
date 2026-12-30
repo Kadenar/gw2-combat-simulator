@@ -1,3 +1,5 @@
+import { rangerSignets } from '@kadenar/gw2-build-calculator/professions/signets';
+
 // Private deadlines use the same 40 ms clock as scheduled events.
 import { gw2Time } from '#gw2/platform/combat/clock.js';
 // Verified skill icons use ArenaNet render URLs directly so they share the simulator's CDN fallback handling.
@@ -112,7 +114,7 @@ export const RANGER_CORE_SLOT_SKILL_MECHANICS: Readonly<Record<number, SkillDefi
     skillFamily: 'Signet',
     cooldown: 30,
     // Player and pet passive readers share the selected signet attribute grant.
-    attributeBonuses: { ferocity: 180 },
+    attributeBonuses: rangerSignets.SIGNET_OF_THE_WILD.attributeBonuses,
     castTimeMs: 520,
     // Share timing defaults while preserving each packet, effect order, and local schedule.
     effects: impactEffects({ timingAnchor: 'castStart', timingScale: 'fixed' }, [

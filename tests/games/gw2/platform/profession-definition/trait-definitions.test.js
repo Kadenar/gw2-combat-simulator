@@ -1,5 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import {
+  attributeSeedFromCommon,
+  equipmentAttributeConversions,
+  resolveAttributeEffects
+} from '@kadenar/gw2-build-calculator/attributes';
 
 import { defineProfessionApp } from '#gw2/app/define-profession-app.js';
 import {
@@ -10,12 +15,7 @@ import {
 import { bindBuildContext } from '#gw2/build-context/create.js';
 import { withPatchPreview } from '#gw2/integrations/patches/authoring/profession.js';
 import { selectionFromConfig } from '#gw2/integrations/patches/selection.js';
-import { resolveAttributeEffects } from '#gw2/platform/attributes/calculation.js';
-import {
-  attributeSeedFromCommon,
-  baseAttributeInputs,
-  equipmentAttributeConversions
-} from '#gw2/platform/attributes/inputs.js';
+import { baseAttributeInputs } from '#gw2/platform/attributes/inputs.js';
 import { hasTrait } from '#gw2/platform/builds/selected-traits.js';
 import { createGw2CombatQuery } from '#gw2/platform/combat-calculation/combat-query.js';
 import { createProcRegistry } from '#gw2/platform/combat/procs/registry.js';

@@ -1,3 +1,5 @@
+import { necromancerAttributes } from '@kadenar/gw2-build-calculator/professions/necromancer';
+
 // Profile materialization owns ordinary payload fields; local handlers retain admission and delivery context.
 import { hasTrait } from '#gw2/platform/builds/selected-traits.js';
 import { quantizeGw2ActionTimingMs } from '#gw2/platform/combat/action-tick.js';
@@ -9,7 +11,7 @@ import { buffActive, targetConditionActive } from '#gw2/platform/combat/query/ru
 import { ACTOR, BOON, CONDITION, RECIPIENT, WEAPON } from '#gw2/platform/constants.js';
 import type { RuntimeCast } from '#gw2/platform/execution/cast-contracts.js';
 import { emitTraitProfile } from '#gw2/platform/profession-definition/trait-emission.js';
-import { defineTrait, traitAttributeEffects } from '#gw2/platform/profession-definition/traits.js';
+import { bindAttributeRule, defineTrait } from '#gw2/platform/profession-definition/traits.js';
 import type { TriggerPointInput } from '#gw2/platform/profession-definition/trigger-points.js';
 import { onTriggerPoint } from '#gw2/platform/profession-definition/trigger-rules.js';
 import {
@@ -207,22 +209,13 @@ const corruptedTalent = defineTrait({
 const implacableFoe = defineTrait({
   id: TRAIT.IMPLACABLE_FOE,
   balance: {
-    attributeConversion: 0.13,
+    ...necromancerAttributes.IMPLACABLE_FOE.balance,
     effects: [
       { name: BOON.STABILITY, type: 'boon', boon: BOON.STABILITY, stacks: 3, duration: 5, actorType: ACTOR.PLAYER },
       { name: 'implacable-foe', type: 'buff', kind: 'implacable-foe', stacks: 1, duration: 2, actorType: ACTOR.PLAYER }
     ]
   },
-  attributes: traitAttributeEffects(TRAIT.IMPLACABLE_FOE, [
-    {
-      kind: 'conversion',
-      from: 'Vitality',
-      to: 'Ferocity',
-      field: 'attributeConversion',
-      rounding: 'none',
-      input: 'eligible'
-    }
-  ]),
+  attributes: bindAttributeRule(necromancerAttributes.IMPLACABLE_FOE),
   triggers: [
     onTriggerPoint(harbingerShroudEntered, {
       run: (runtime: NecromancerRuntime, input: TriggerPointInput<typeof harbingerShroudEntered>) =>
@@ -250,24 +243,15 @@ const bolsteringBrew = defineTrait({
 /** Owns Alchemic Vigor tuning and behavior at its existing execution boundaries. */
 const alchemicVigor = defineTrait({
   id: TRAIT.ALCHEMIC_VIGOR,
-  balance: { attributeBonuses: { vitality: 240 } },
-  attributes: traitAttributeEffects(TRAIT.ALCHEMIC_VIGOR, [{ kind: 'flat', to: 'Vitality', feedsConversions: 'all' }])
+  balance: necromancerAttributes.ALCHEMIC_VIGOR.balance,
+  attributes: bindAttributeRule(necromancerAttributes.ALCHEMIC_VIGOR)
 });
 
 /** Owns Twisted Medicine tuning and behavior at its existing execution boundaries. */
 const twistedMedicine = defineTrait({
   id: TRAIT.TWISTED_MEDICINE,
-  balance: { attributeConversion: 0.13 },
-  attributes: traitAttributeEffects(TRAIT.TWISTED_MEDICINE, [
-    {
-      kind: 'conversion',
-      from: 'Vitality',
-      to: 'Concentration',
-      field: 'attributeConversion',
-      rounding: 'none',
-      input: 'eligible'
-    }
-  ])
+  balance: necromancerAttributes.TWISTED_MEDICINE.balance,
+  attributes: bindAttributeRule(necromancerAttributes.TWISTED_MEDICINE)
 });
 
 /** Owns Wicked Corruption tuning and behavior at its existing execution boundaries. */
@@ -298,17 +282,8 @@ const wickedCorruption = defineTrait({
 /** Owns Dark Gunslinger tuning and behavior at its existing execution boundaries. */
 const darkGunslinger = defineTrait({
   id: TRAIT.DARK_GUNSLINGER,
-  balance: { attributeConversion: 0.1, rechargeMultiplier: 0.8 },
-  attributes: traitAttributeEffects(TRAIT.DARK_GUNSLINGER, [
-    {
-      kind: 'conversion',
-      from: 'Vitality',
-      to: 'Expertise',
-      field: 'attributeConversion',
-      rounding: 'round',
-      input: 'eligible'
-    }
-  ]),
+  balance: { ...necromancerAttributes.DARK_GUNSLINGER.balance, rechargeMultiplier: 0.8 },
+  attributes: bindAttributeRule(necromancerAttributes.DARK_GUNSLINGER),
   rechargeRules: [
     {
       order: 0,

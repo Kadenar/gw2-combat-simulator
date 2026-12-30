@@ -1,10 +1,12 @@
+import { necromancerAttributes } from '@kadenar/gw2-build-calculator/professions/necromancer';
+
 // Profile materialization owns ordinary payload fields; local handlers retain admission and delivery context.
 
 import { MODIFIER_TARGET } from '#gw2/platform/combat/modifiers.js';
 import { activeBoonStacks, buffActive, targetHealthBelow } from '#gw2/platform/combat/query/runtime-query.js';
 import { ACTOR, BOON, CONDITION, RECIPIENT } from '#gw2/platform/constants.js';
 import { emitTraitProfile, invokeTraitSkill } from '#gw2/platform/profession-definition/trait-emission.js';
-import { defineTrait, traitAttributeEffects } from '#gw2/platform/profession-definition/traits.js';
+import { bindAttributeRule, defineTrait } from '#gw2/platform/profession-definition/traits.js';
 import type { TriggerPointInput } from '#gw2/platform/profession-definition/trigger-points.js';
 import { onTriggerPoint } from '#gw2/platform/profession-definition/trigger-rules.js';
 import {
@@ -84,28 +86,15 @@ export const chillOfDeath = defineTrait({
 export const awakenThePain = defineTrait({
   id: TRAIT.AWAKEN_THE_PAIN,
   balance: {
-    attributePerStack: 10,
+    ...necromancerAttributes.AWAKEN_THE_PAIN.balance,
     effects: [
       { name: BOON.MIGHT, type: 'boon', boon: BOON.MIGHT, stacks: 5, duration: 5, packetLabel: 'on shroud entry' }
     ]
   },
   // The trait portion of Might follows the queried actor, with build assumptions before runtime exists.
-  attributes(context) {
-    const might =
-      context.query?.mightStacksAt(context.time, context.runtime, context.event) ??
-      activeBoonStacks(context, BOON.MIGHT);
-    return {
-      attributeEffects: [
-        {
-          kind: 'flat',
-          to: 'Power',
-          amount: might * balanceNumber(context.balanceContext.catalog, TRAIT.AWAKEN_THE_PAIN, 'attributePerStack'),
-          feedsConversions: 'none',
-          enabled: true
-        }
-      ]
-    };
-  },
+  attributes: bindAttributeRule(necromancerAttributes.AWAKEN_THE_PAIN, (c) => ({
+    might: c.query?.mightStacksAt(c.time, c.runtime, c.event) ?? activeBoonStacks(c, BOON.MIGHT)
+  })),
   triggers: [
     onTriggerPoint(shroudEntered, {
       run: (runtime: NecromancerRuntime, input: TriggerPointInput<typeof shroudEntered>) =>
@@ -117,17 +106,8 @@ export const awakenThePain = defineTrait({
 /** Owns Spiteful Fortitude tuning and behavior at its existing execution boundaries. */
 export const spitefulFortitude = defineTrait({
   id: TRAIT.SPITEFUL_FORTITUDE,
-  balance: { threshold: 0.5, attributeConversion: 0.1, lifeForceGain: 1 },
-  attributes: traitAttributeEffects(TRAIT.SPITEFUL_FORTITUDE, [
-    {
-      kind: 'conversion',
-      from: 'Power',
-      to: 'Vitality',
-      field: 'attributeConversion',
-      rounding: 'none',
-      input: 'common'
-    }
-  ]),
+  balance: { ...necromancerAttributes.SPITEFUL_FORTITUDE.balance, threshold: 0.5, lifeForceGain: 1 },
+  attributes: bindAttributeRule(necromancerAttributes.SPITEFUL_FORTITUDE),
   // The post-hit target threshold gates the reward independently of the passive vitality conversion.
   triggers: [
     onTriggerPoint(necromancerStrikeLifeForce, {

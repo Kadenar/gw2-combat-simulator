@@ -1,3 +1,5 @@
+import { revenantAttributes } from '@kadenar/gw2-build-calculator/professions/revenant';
+
 // Trait IDs own balance lookup and emission so patches and runtime share the same trait definition.
 import { hasTrait } from '#gw2/platform/builds/selected-traits.js';
 import { isStandardBoon } from '#gw2/platform/combat/boons.js';
@@ -8,7 +10,7 @@ import { countActiveBoons } from '#gw2/platform/combat/query/runtime-query.js';
 import { isGw2PlayerModifierOwnedEvent } from '#gw2/platform/combat/state/event-ownership.js';
 import { ACTOR, BOON, RECIPIENT } from '#gw2/platform/constants.js';
 import { emitTraitProfile } from '#gw2/platform/profession-definition/trait-emission.js';
-import { defineTrait, traitAttributeEffects } from '#gw2/platform/profession-definition/traits.js';
+import { bindAttributeRule, defineTrait } from '#gw2/platform/profession-definition/traits.js';
 import { onTriggerPoint } from '#gw2/platform/profession-definition/trigger-rules.js';
 import {
   balanceNumber,
@@ -96,7 +98,7 @@ export const draconicEcho = defineTrait({
 const elevatedCompassion = defineTrait({
   id: TRAIT.ELEVATED_COMPASSION,
   balance: {
-    attributeConversion: 0.13,
+    ...revenantAttributes.ELEVATED_COMPASSION.balance,
     cooldown: 1,
     threshold: 6,
     effects: [
@@ -111,16 +113,7 @@ const elevatedCompassion = defineTrait({
       }
     ]
   },
-  attributes: traitAttributeEffects(TRAIT.ELEVATED_COMPASSION, [
-    {
-      kind: 'conversion',
-      from: 'Power',
-      to: 'Concentration',
-      field: 'attributeConversion',
-      rounding: 'round',
-      input: 'common'
-    }
-  ]),
+  attributes: bindAttributeRule(revenantAttributes.ELEVATED_COMPASSION),
   triggers: [onTriggerPoint(heraldUpkeepSettled, { run: syncCompassion })],
   lifetime: { tasks: { [COMPASSION]: compassionPulse } }
 });
@@ -155,11 +148,8 @@ const forcefulPersistence = defineTrait<RevenantSkill>({
 
 const reinforcedPotency = defineTrait({
   id: TRAIT.REINFORCED_POTENCY,
-  balance: { damagePerBoon: 0.02, maximumBoons: 5, attributeBonuses: { concentration: 240 } },
-  attributes: traitAttributeEffects(TRAIT.REINFORCED_POTENCY, [
-    // This intrinsic Concentration is conversion-eligible, unlike the separate boon-dependent damage bonus.
-    { kind: 'flat', to: 'Concentration', feedsConversions: 'all' }
-  ]),
+  balance: { ...revenantAttributes.REINFORCED_POTENCY.balance, damagePerBoon: 0.02, maximumBoons: 5 },
+  attributes: bindAttributeRule(revenantAttributes.REINFORCED_POTENCY),
   modifierRules: [
     {
       id: 'revenant.reinforced-potency',

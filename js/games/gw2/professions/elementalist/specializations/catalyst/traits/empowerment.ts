@@ -1,10 +1,12 @@
-import { attributeContext, resolveAttributeContributions } from '#gw2/platform/attributes/evaluation.js';
-import { ATTRIBUTE_NAMES, attributeSeed } from '#gw2/platform/attributes/inputs.js';
+import { ATTRIBUTE_NAMES, resolveAttributeContributions } from '@kadenar/gw2-build-calculator/attributes';
 import type {
   Gw2AttributeContributions,
   Gw2AttributeSeed,
   Gw2NumericAttributes
-} from '#gw2/platform/attributes/types.js';
+} from '@kadenar/gw2-build-calculator/attributes';
+
+import { attributeContext } from '#gw2/platform/attributes/evaluation.js';
+import { attributeSeed } from '#gw2/platform/attributes/inputs.js';
 import { hasTrait } from '#gw2/platform/builds/selected-traits.js';
 import { gw2EffectExpiresAt } from '#gw2/platform/combat/effect-timing.js';
 import { ACTOR } from '#gw2/platform/constants.js';

@@ -4,11 +4,11 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
+import { calculateCommonAttributes } from '@kadenar/gw2-build-calculator/attributes';
 
 import { readBenchmarks } from '#gw2/app/page/benchmarks/model.js';
 import { benchmarkPreviewPath, validateBenchmarkPreview } from '#gw2/app/page/benchmarks/preview-data.js';
 import { createBenchmarkStats } from '#gw2/app/page/benchmarks/preview-generation.js';
-import { calculateCommonAttributes } from '#gw2/platform/attributes/calculation.js';
 import { professionRegistry } from '#gw2/profession-registry.js';
 
 import { benchmarkPreviews, createPreviewGenerator } from '../../scripts/build/benchmark-previews.mjs';

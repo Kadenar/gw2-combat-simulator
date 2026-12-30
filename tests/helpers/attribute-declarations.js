@@ -1,4 +1,6 @@
-import { applyAttributeContributions, attributeContext } from '#gw2/platform/attributes/evaluation.js';
+import { applyAttributeContributions } from '@kadenar/gw2-build-calculator/attributes';
+
+import { attributeContext } from '#gw2/platform/attributes/evaluation.js';
 import { attributeSeed } from '#gw2/platform/attributes/inputs.js';
 
 /** Isolate an owner's declarations while preserving patch context and the shared arithmetic stages. */

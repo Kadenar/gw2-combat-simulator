@@ -1,4 +1,6 @@
 /** Canonical Core guardian skill definitions grouped by their GW2 owner. */
+import { guardianSignets } from '@kadenar/gw2-build-calculator/professions/signets';
+
 import { BOON, COMBO_FIELD, CONDITION, CONTROL, RECIPIENT } from '#gw2/platform/constants.js';
 import { impactEffects } from '#gw2/platform/effects/authoring.js';
 import { castWasInterrupted } from '#gw2/platform/execution/cast-timing.js';
@@ -83,7 +85,7 @@ export const GUARDIAN_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, Skill
     skillFamily: 'Signet',
     cooldown: 20,
     // Passive grants stay with their skill and obey readiness in the attribute reader.
-    attributeBonuses: { power: 180 },
+    attributeBonuses: guardianSignets.BANE_SIGNET.attributeBonuses,
     // Use the reviewed activation duration so damage and control resolve at cast completion.
     castTimeMs: 880,
     effects: [
@@ -132,7 +134,7 @@ export const GUARDIAN_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, Skill
     type: 'Utility',
     slot: 'Utility',
     skillFamily: 'Signet',
-    attributeBonuses: { conditionDamage: 180 },
+    attributeBonuses: guardianSignets.SIGNET_OF_WRATH.attributeBonuses,
     cooldown: 18,
     // The active commits before the Quickness cast finishes, allowing the remaining recovery to be canceled.
     castTimeMs: 880,

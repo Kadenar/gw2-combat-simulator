@@ -1,3 +1,5 @@
+import { TRAIT_LINES } from '@kadenar/gw2-build-calculator/traits/mesmer';
+
 import { createNativeModuleData } from '#gw2/platform/profession-definition/assemble-module-catalog.js';
 import { defineNativeModule } from '#gw2/platform/profession-definition/profession.js';
 import { createFieryGreatswordSkills } from '#gw2/platform/skills/fiery-greatsword.js';
@@ -11,7 +13,6 @@ import { MESMER_CORE_SKILLS } from '#gw2/professions/mesmer/core/skills/index.js
 import { MESMER_CORE_SKILL_FLIPS } from '#gw2/professions/mesmer/core/skills/skill-flips.js';
 import { createMesmerCoreState, projectMesmerCorePlanningState } from '#gw2/professions/mesmer/core/state.js';
 import { mesmerCoreTraits } from '#gw2/professions/mesmer/core/traits/index.js';
-import { TRAIT_LINES } from '#gw2/professions/mesmer/data/trait-lines.js';
 import type { MesmerSkill } from '#gw2/professions/mesmer/data/types.js';
 import { MESMER_METADATA_FIELDS } from '#gw2/professions/mesmer/metadata.js';
 import { defineProfessionWeapons } from '#gw2/professions/shared/catalog-data.js';

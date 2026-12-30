@@ -1,7 +1,9 @@
-import { ownerAttributeEffects, passiveSkillAttributes } from '#gw2/platform/attributes/passives.js';
+import { ownerAttributeEffects } from '@kadenar/gw2-build-calculator/attributes';
+
 import type { Gw2AttributeContributionCalculator } from '#gw2/platform/attributes/types.js';
 import { buffActive, hasSelectedSkillId } from '#gw2/platform/combat/query/runtime-query.js';
 import { requireSkill } from '#gw2/platform/skills/balance-profiles.js';
+import { passiveSkillAttributes } from '#gw2/professions/shared/signets.js';
 import { THIEF_SKILL_IDS as ID } from '#gw2/professions/thief/data/ids.js';
 
 /** Selected skill passives use the same readiness and tuning for build previews and live attribute queries. */

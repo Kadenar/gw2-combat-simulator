@@ -1,17 +1,18 @@
+import { warriorAttributes } from '@kadenar/gw2-build-calculator/professions/warrior';
+
 import { MODIFIER_TARGET } from '#gw2/platform/combat/modifiers.js';
 import { advanceCriticalProc, criticalOpportunity } from '#gw2/platform/combat/procs/critical.js';
 import { skillForEvent, targetConditionActive } from '#gw2/platform/combat/query/runtime-query.js';
 import { ACTOR, BOON, CONDITION, WEAPON } from '#gw2/platform/constants.js';
 import type { Gw2ResolverEvent } from '#gw2/platform/events/resolver-event.js';
 import { emitTraitProfile, invokeTraitSkill } from '#gw2/platform/profession-definition/trait-emission.js';
-import { defineTrait } from '#gw2/platform/profession-definition/traits.js';
+import { bindAttributeRule, defineTrait } from '#gw2/platform/profession-definition/traits.js';
 import type { TriggerPointInput } from '#gw2/platform/profession-definition/trigger-points.js';
 import { onTriggerPoint } from '#gw2/platform/profession-definition/trigger-rules.js';
 import {
   attributeBonusNumber,
   balanceNumber,
   balanceProfileNumber,
-  ownerAttributeBonusNumber,
   procChance,
   requireBalanceProfile,
   requireEffect
@@ -127,7 +128,7 @@ const BLOODLUST_PROC_RATE_ID = 'warrior.bloodlust';
 export const bloodlust = defineTrait({
   id: TRAIT.BLOODLUST,
   balance: {
-    conditionDurationBonus: 0.33,
+    ...warriorAttributes.BLOODLUST.balance,
     procRate: {
       id: BLOODLUST_PROC_RATE_ID,
       traitId: TRAIT.BLOODLUST,
@@ -137,14 +138,7 @@ export const bloodlust = defineTrait({
     procChance: 0.33,
     effects: [{ name: CONDITION.BLEEDING, type: 'condition', condition: CONDITION.BLEEDING, stacks: 1, duration: 3 }]
   },
-  attributes(context) {
-    return {
-      traitDurations: {
-        'Bleeding Duration':
-          100 * balanceNumber(context.balanceContext.catalog, TRAIT.BLOODLUST, 'conditionDurationBonus')
-      }
-    };
-  },
+  attributes: bindAttributeRule(warriorAttributes.BLOODLUST),
   triggers: [
     onTriggerPoint(critical, {
       run: (runtime, input: TriggerPointInput<typeof critical>) =>
@@ -259,20 +253,8 @@ export const furiousBurst = defineTrait({
 /** Owns this trait's tuning and selected contributions. */
 export const deepStrikes = defineTrait({
   id: TRAIT.DEEP_STRIKES,
-  balance: { criticalChance: 0.05, attributeBonuses: { conditionDamage: 180 } },
-  attributes(context) {
-    return {
-      attributeEffects: [
-        {
-          kind: 'flat',
-          to: 'Condition Damage',
-          amount: attributeBonusNumber(context.balanceContext.catalog, TRAIT.DEEP_STRIKES, 'conditionDamage'),
-          feedsConversions: 'none',
-          enabled: Boolean(context.loadout.assumptions.fury)
-        }
-      ]
-    };
-  },
+  balance: { ...warriorAttributes.DEEP_STRIKES.balance, criticalChance: 0.05 },
+  attributes: bindAttributeRule(warriorAttributes.DEEP_STRIKES, (c) => ({ fury: c.loadout.assumptions.fury })),
   modifierRules: [
     {
       order: 4,
@@ -304,53 +286,16 @@ export const unsuspectingFoe = defineTrait({
 /** Owns this trait's tuning and selected contributions. */
 export const woundingPrecision = defineTrait({
   id: TRAIT.WOUNDING_PRECISION,
-  balance: { attributeConversion: 0.07 },
-  attributes(context) {
-    return {
-      attributeEffects: [
-        {
-          kind: 'conversion',
-          from: 'Precision',
-          to: 'Expertise',
-          multiplier: balanceNumber(context.balanceContext.catalog, TRAIT.WOUNDING_PRECISION, 'attributeConversion'),
-          rounding: 'none',
-          input: 'eligible',
-          enabled: true
-        }
-      ]
-    };
-  }
+  balance: warriorAttributes.WOUNDING_PRECISION.balance,
+  attributes: bindAttributeRule(warriorAttributes.WOUNDING_PRECISION)
 });
 
 /** Owns this trait's tuning and selected contributions. */
 export const blademaster = defineTrait({
   id: TRAIT.BLADEMASTER,
-  balance: { rechargeMultiplier: 0.8, attributeBonuses: { expertise: 120, conditionDamage: 120 } },
+  balance: { ...warriorAttributes.BLADEMASTER.balance, rechargeMultiplier: 0.8 },
   // Declare both the permanent Expertise and weapon-dependent Condition Damage together.
-  attributes(context) {
-    const profile = requireBalanceProfile(context.balanceContext.catalog, TRAIT.BLADEMASTER);
-
-    return {
-      attributeEffects: [
-        {
-          kind: 'flat',
-          to: 'Expertise',
-          amount: ownerAttributeBonusNumber(profile, 'expertise'),
-          // Permanent Expertise feeds utility conversions even when no sword is equipped.
-          feedsConversions: 'all',
-          enabled: true
-        },
-        {
-          kind: 'flat',
-          to: 'Condition Damage',
-          amount: ownerAttributeBonusNumber(profile, 'conditionDamage'),
-          // The sword bonus joins conversion inputs only while its weapon requirement is satisfied.
-          feedsConversions: 'all',
-          enabled: warriorWieldingSword(context)
-        }
-      ]
-    };
-  },
+  attributes: bindAttributeRule(warriorAttributes.BLADEMASTER, (c) => ({ wieldingSword: warriorWieldingSword(c) })),
   rechargeRules: [
     {
       when: (_runtime, skill) => skill.weapon === WEAPON.SWORD,

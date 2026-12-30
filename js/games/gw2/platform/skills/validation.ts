@@ -1,4 +1,5 @@
-import { ATTRIBUTE_NAMES } from '#gw2/platform/attributes/inputs.js';
+import { ATTRIBUTE_NAMES } from '@kadenar/gw2-build-calculator/attributes';
+
 import { validateComboOwnership } from '#gw2/platform/combos/ownership.js';
 import { snapshotActionDeclaration } from '#gw2/platform/effects/action-declarations.js';
 import {

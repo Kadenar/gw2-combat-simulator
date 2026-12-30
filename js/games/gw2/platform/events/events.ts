@@ -1,4 +1,6 @@
 /** Keeps event admission validation distinct from authored effect validation while sharing scalar formula types. */
+import { weaponStrengthProfile } from '@kadenar/gw2-build-calculator/equipment';
+
 import type { Gw2ModifierContribution } from '#gw2/platform/combat/modifiers.js';
 import type { OwnedComboDescriptor } from '#gw2/platform/combos/types.js';
 import {
@@ -11,7 +13,6 @@ import {
 } from '#gw2/platform/constants.js';
 import type { EffectReactionRef } from '#gw2/platform/effects/reactions.js';
 import type { StrikePayloadFields } from '#gw2/platform/effects/strike-payload.js';
-import { weaponStrengthProfile } from '#gw2/platform/equipment/weapons/strength.js';
 import type { MetadataFromFields, SHARED_METADATA_FIELDS } from '#gw2/platform/events/metadata.js';
 import type { SkillId } from '#gw2/platform/skills/types.js';
 import { timeKey } from '#kernel/core/clock.js';

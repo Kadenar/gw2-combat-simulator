@@ -1,4 +1,5 @@
-import type { Gw2AttributeInputs } from '#gw2/platform/attributes/types.js';
+import type { Gw2AttributeInputs } from '@kadenar/gw2-build-calculator/attributes';
+
 import type { Gw2SelectedSkillLoadout } from '#gw2/platform/builds/selected-skills.js';
 import type { ProfessionBuildAssumptions } from '#gw2/platform/builds/types.js';
 import type { Gw2CriticalDamageMode } from '#gw2/platform/combat/critical-damage-mode.js';

@@ -1,15 +1,17 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-
 import {
   conditionDurationFractionFromExpertise,
   conditionDurationPercentFromExpertise,
-  criticalChance,
   criticalChanceFractionFromPrecision,
   criticalChancePercentFromPrecision,
-  criticalDamageMultiplier,
   criticalDamageMultiplierFromFerocity,
-  criticalDamagePercentFromFerocity,
+  criticalDamagePercentFromFerocity
+} from '@kadenar/gw2-build-calculator/attributes';
+
+import {
+  criticalChance,
+  criticalDamageMultiplier,
   gw2ConditionDurationMultiplier
 } from '#gw2/platform/combat/formulas.js';
 

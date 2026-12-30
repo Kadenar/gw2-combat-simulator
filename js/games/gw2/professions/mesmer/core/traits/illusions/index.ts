@@ -1,3 +1,5 @@
+import { mesmerAttributes } from '@kadenar/gw2-build-calculator/professions/mesmer';
+
 import { hasTrait } from '#gw2/platform/builds/selected-traits.js';
 import { MODIFIER_TARGET } from '#gw2/platform/combat/modifiers.js';
 import { isGw2PlayerActorEvent } from '#gw2/platform/combat/state/event-ownership.js';
@@ -9,8 +11,8 @@ import type { ConditionEffect, StrikeTick } from '#gw2/platform/effects/types.js
 import type { SimulationEvent } from '#gw2/platform/events/events.js';
 import type { SelectedContentContext } from '#gw2/platform/profession-definition/runtime-context.js';
 import { emitTraitProfile } from '#gw2/platform/profession-definition/trait-emission.js';
+import { bindAttributeRule, defineTrait } from '#gw2/platform/profession-definition/traits.js';
 import type { TraitDefinition } from '#gw2/platform/profession-definition/traits.js';
-import { defineTrait } from '#gw2/platform/profession-definition/traits.js';
 import type { TriggerPointInput } from '#gw2/platform/profession-definition/trigger-points.js';
 import { compileRechargeRules, onTriggerPoint } from '#gw2/platform/profession-definition/trigger-rules.js';
 import type { BalanceProfileSource } from '#gw2/platform/skills/balance-profiles.js';
@@ -96,12 +98,8 @@ export const maimTheDisillusioned = defineTrait<MesmerSkill>({
 /** Own Malicious Sorcery tuning alongside its runtime behavior. */
 export const maliciousSorcery = defineTrait<MesmerSkill>({
   id: TRAIT.MALICIOUS_SORCERY,
-  balance: { durationMultiplier: 0.25 },
-  attributes: ({ balanceContext }) => ({
-    traitDurations: {
-      'Confusion Duration': 100 * balanceNumber(balanceContext.catalog, TRAIT.MALICIOUS_SORCERY, 'durationMultiplier')
-    }
-  })
+  balance: mesmerAttributes.MALICIOUS_SORCERY.balance,
+  attributes: bindAttributeRule(mesmerAttributes.MALICIOUS_SORCERY)
 });
 
 /** Own Master of Misdirection tuning alongside its runtime behavior. */

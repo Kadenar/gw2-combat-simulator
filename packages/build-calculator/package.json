@@ -1,0 +1,32 @@
+{
+  "name": "@kadenar/gw2-build-calculator",
+  "version": "0.1.0",
+  "description": "Guild Wars 2 build attributes and build template chat codes",
+  "type": "module",
+  "license": "UNLICENSED",
+  "exports": {
+    ".": "./dist/index.js",
+    "./attributes": "./dist/attributes/index.js",
+    "./equipment": "./dist/equipment/index.js",
+    "./templates": "./dist/templates/index.js",
+    "./traits": "./dist/traits/index.js",
+    "./traits/*": "./dist/traits/*.js",
+    "./professions/*": "./dist/professions/*.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepack": "npm run build"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "types": "./dist/index.d.ts",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Kadenar/gw2-combat-simulator.git",
+    "directory": "packages/build-calculator"
+  }
+}

@@ -1,3 +1,5 @@
+import { revenantAttributes } from '@kadenar/gw2-build-calculator/professions/revenant';
+
 import { hasTrait } from '#gw2/platform/builds/selected-traits.js';
 import { MODIFIER_TARGET, type Gw2ModifierContext } from '#gw2/platform/combat/modifiers.js';
 import { boonActive, targetConditionActive } from '#gw2/platform/combat/query/runtime-query.js';
@@ -8,7 +10,7 @@ import { ACTOR, BOON, CONDITION, CONTROL, RECIPIENT } from '#gw2/platform/consta
 import type { Gw2ResolverEvent } from '#gw2/platform/events/resolver-event.js';
 import type { RuntimeCast } from '#gw2/platform/execution/cast-contracts.js';
 import { emitTraitProfile } from '#gw2/platform/profession-definition/trait-emission.js';
-import { defineTrait, traitAttributeBonuses } from '#gw2/platform/profession-definition/traits.js';
+import { bindAttributeRule, defineTrait } from '#gw2/platform/profession-definition/traits.js';
 import type { TriggerPointInput } from '#gw2/platform/profession-definition/trigger-points.js';
 import { onTriggerPoint } from '#gw2/platform/profession-definition/trigger-rules.js';
 import type { Gw2HitResolutionContext } from '#gw2/platform/resolver/hit-resolution.js';
@@ -152,14 +154,12 @@ const boldReversal = defineTrait({
 const brutalMomentum = defineTrait({
   id: TRAIT.BRUTAL_MOMENTUM,
   balance: {
-    criticalChance: 0.1,
+    ...revenantAttributes.BRUTAL_MOMENTUM.balance,
     fullEnduranceCriticalChance: 0.33,
     internalCooldown: 8,
     effects: [{ name: BOON.VIGOR, type: 'boon', boon: BOON.VIGOR, duration: 6, stacks: 1 }]
   },
-  attributes: traitAttributeBonuses(TRAIT.BRUTAL_MOMENTUM, (profile) => ({
-    traitCriticalChance: 100 * balanceProfileNumber(profile, 'criticalChance')
-  })),
+  attributes: bindAttributeRule(revenantAttributes.BRUTAL_MOMENTUM),
   // Attributes supply the baseline; full endurance adds only the remaining critical chance.
   modifierRules: [
     {

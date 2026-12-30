@@ -1,1 +1,14 @@
-{ "extends": "./tsconfig.typecheck.json", "compilerOptions": { "noUncheckedIndexedAccess": true } }
+{
+  "extends": "./tsconfig.typecheck.json",
+  "compilerOptions": {
+    "noUncheckedIndexedAccess": true,
+    "paths": {
+      "@kadenar/gw2-build-calculator": ["./packages/build-calculator/src/index.ts"],
+      "@kadenar/gw2-build-calculator/*": [
+        "./packages/build-calculator/src/*.ts",
+        "./packages/build-calculator/src/*/index.ts"
+      ]
+    }
+  },
+  "include": ["js/**/*.ts", "tests/typecheck/**/*.ts", "packages/build-calculator/src/**/*.ts"]
+}

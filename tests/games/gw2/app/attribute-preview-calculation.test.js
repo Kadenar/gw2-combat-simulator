@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { fractalPotionBonus } from '@kadenar/gw2-build-calculator/attributes';
 
 import { calculateAttributePreview } from '#gw2/app/build/attribute-preview-calculation.js';
 import { attributePreviewControls, normalizeAttributePreview } from '#gw2/app/build/attribute-preview-controls.js';
 import { createDefaultBuild } from '#gw2/app/build/state/persistence.js';
-import { fractalPotionBonus } from '#gw2/platform/builds/fractal-buffs.js';
 import { activeBuffStacks } from '#gw2/platform/combat/query/runtime-query.js';
 import { normalizeTransitionDelays } from '#gw2/platform/execution/transition-lockouts.js';
 import { latestRadiantArmaments } from '#gw2/professions/guardian/core/mechanics/modifier-queries.js';

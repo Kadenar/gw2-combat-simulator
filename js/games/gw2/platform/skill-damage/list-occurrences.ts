@@ -1,6 +1,6 @@
 import type { RotationCommand } from '#gw2/platform/builds/rotation.js';
 import { criticalFoodProc } from '#gw2/platform/equipment/consumables/food-procs.js';
-import { NOURISHMENT_ICON } from '#gw2/platform/equipment/consumables/food.js';
+import { NOURISHMENT_ICON } from '#gw2/platform/equipment/icons.js';
 import { RELIC_DATA } from '#gw2/platform/equipment/relics/data.js';
 import { RELIC_RULES } from '#gw2/platform/equipment/relics/rules/index.js';
 import { SIGIL_DATA, SIGIL_PROCS } from '#gw2/platform/equipment/sigils/data.js';

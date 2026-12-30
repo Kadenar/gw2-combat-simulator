@@ -1,5 +1,6 @@
 /** Keep Necromancer flip expiries and canonical mutable stats tied to their owned fields. */
-import type { Gw2MutableStats } from '#gw2/platform/attributes/stats.js';
+import type { Gw2MutableStats } from '@kadenar/gw2-build-calculator/attributes';
+
 import type { SkillFlipCommands, SkillFlipWindows } from '#gw2/platform/execution/skill-flips.js';
 import type { NecromancerCanonicalBuild } from '#gw2/professions/necromancer/types.js';
 

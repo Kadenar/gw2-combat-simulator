@@ -1,10 +1,11 @@
+import { TRAIT_LINES } from '@kadenar/gw2-build-calculator/traits/necromancer';
+
 import { createNativeModuleData } from '#gw2/platform/profession-definition/assemble-module-catalog.js';
 import { materializeSkillDefinitions } from '#gw2/platform/skills/compose-definitions.js';
 import type { Skill, SkillDefinition } from '#gw2/platform/skills/types.js';
 import { necromancerCatalog } from '#gw2/professions/necromancer/catalog.js';
 import { necromancerCoreHooks } from '#gw2/professions/necromancer/core/hooks.js';
 import { necromancerCoreModule } from '#gw2/professions/necromancer/core/module.js';
-import { TRAIT_LINES } from '#gw2/professions/necromancer/data/trait-lines.js';
 import { necromancerProfession } from '#gw2/professions/necromancer/profession.js';
 import { harbingerHooks } from '#gw2/professions/necromancer/specializations/harbinger/hooks.js';
 import type { NecromancerRuntime, NecromancerSkill } from '#gw2/professions/necromancer/types.js';

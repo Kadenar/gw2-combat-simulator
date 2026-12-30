@@ -1,12 +1,13 @@
 /** Turns a hit's captured formula facts into the event log's calculation: the equation first, raw facts on request. */
-import { effectName } from '#gw2/app/results/effect-labels.js';
-import { isStandardBoon } from '#gw2/platform/combat/boons.js';
 import {
   BASE_CRITICAL_DAMAGE_MULTIPLIER,
   CRITICAL_DAMAGE_FEROCITY_CONTRIBUTOR,
-  FEROCITY_PER_CRITICAL_DAMAGE_MULTIPLIER,
-  STANDARD_TARGET_ARMOR
-} from '#gw2/platform/combat/formulas.js';
+  FEROCITY_PER_CRITICAL_DAMAGE_MULTIPLIER
+} from '@kadenar/gw2-build-calculator/attributes';
+
+import { effectName } from '#gw2/app/results/effect-labels.js';
+import { isStandardBoon } from '#gw2/platform/combat/boons.js';
+import { STANDARD_TARGET_ARMOR } from '#gw2/platform/combat/formulas.js';
 import type { Gw2DamageCalculation, SimulationEvent } from '#gw2/platform/events/events.js';
 import type { ProfessionEffectPresentation } from '#gw2/platform/profession-presentation/types.js';
 import { roundHalfToEven } from '#kernel/core/numeric.js';

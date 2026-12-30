@@ -2,6 +2,8 @@
  * Catalog skill, balance-profile, task, and lookup schemas so authored skill data stays independent of runtime
  * implementations.
  */
+import type { Gw2SpecializationData } from '@kadenar/gw2-build-calculator/traits';
+
 import type { ResourceKey } from '#gw2/platform/combat/resources/resource-policy.js';
 import type { OwnedComboDescriptor } from '#gw2/platform/combos/types.js';
 import { RECIPIENT } from '#gw2/platform/constants.js';
@@ -10,7 +12,6 @@ import type { SkillEffect } from '#gw2/platform/effects/types.js';
 import type { MetadataFields } from '#gw2/platform/events/metadata.js';
 import type { RuntimeCast } from '#gw2/platform/execution/cast-contracts.js';
 import type { MechanicContext, MechanicQueryContext } from '#gw2/platform/profession-definition/mechanic-context.js';
-import type { Gw2SpecializationData } from '#gw2/platform/profession-definition/specialization-data-types.js';
 import type { FieldSpecs, NumericSkillFields } from '#gw2/platform/skills/field-specs.js';
 import type { SkillModifier } from '#gw2/platform/skills/modifiers.js';
 import type { SHARED_SKILL_FIELDS } from '#gw2/platform/skills/shared-fields.js';
@@ -75,7 +76,7 @@ export interface TooltipFact {
 }
 
 /** Canonical attribute keys, so skill grants share the attribute pipeline's vocabulary. */
-export type SkillAttributeKey = keyof typeof import('#gw2/platform/attributes/inputs.js').ATTRIBUTE_NAMES;
+export type SkillAttributeKey = keyof typeof import('@kadenar/gw2-build-calculator/attributes').ATTRIBUTE_NAMES;
 
 /** Numeric skill properties come from the shared field table, so each is authored once with its bounds and patch tier. */
 type SharedNumericSkillFields = NumericSkillFields<typeof SHARED_SKILL_FIELDS>;

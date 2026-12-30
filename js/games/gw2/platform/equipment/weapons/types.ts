@@ -23,18 +23,6 @@ export type Gw2WeaponSkillMatcher = (
   context?: Gw2WeaponMatcherContext
 ) => boolean;
 
-export interface Gw2WeaponDataEntry {
-  readonly wielding: string;
-  readonly weaponStrengthProfileId: string;
-  readonly weaponStrength: number;
-}
-
-export interface Gw2WeaponStrengthProfile {
-  readonly id: string;
-  readonly min: number;
-  readonly max: number;
-}
-
 export interface Gw2ResolvedWeaponStrength {
   readonly activationId: string | null;
   readonly profileId: string;

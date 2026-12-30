@@ -1,3 +1,16 @@
+import {
+  canEquipWeaponSigil,
+  FOOD_NAMES,
+  GEAR_SLOTS,
+  GEAR_STATS,
+  INFUSION_STATS,
+  normalizeInfusions,
+  normalizeWeaponSigils,
+  RUNE_NAMES,
+  SIGIL_NAMES,
+  UTILITY_NAMES
+} from '@kadenar/gw2-build-calculator/equipment';
+
 import { normalizeCommonAssumptions, validateCommonAssumptions } from '#gw2/platform/builds/assumptions.js';
 import { normalizeRotation, validateRotationCommand } from '#gw2/platform/builds/rotation.js';
 import type {
@@ -6,22 +19,13 @@ import type {
   Gw2BuildCodecOptions,
   Gw2BuildExtraFieldDescriptor,
   Gw2BuildExtraFieldDescriptors,
-  Gw2BuildInfusion,
   Gw2BuildSpecialization,
   Gw2BuildValidationOptions,
   Gw2CanonicalBuild,
   UnvalidatedBuildRecord
 } from '#gw2/platform/builds/types.js';
-import { FOOD_NAMES } from '#gw2/platform/equipment/consumables/food.js';
-import { UTILITY_NAMES } from '#gw2/platform/equipment/consumables/utilities.js';
-import { INFUSION_STATS } from '#gw2/platform/equipment/gear/infusions.js';
-import { GEAR_STATS } from '#gw2/platform/equipment/gear/prefixes/data.js';
-import { RUNE_NAMES } from '#gw2/platform/equipment/gear/runes.js';
-import { GEAR_SLOTS } from '#gw2/platform/equipment/gear/slots.js';
 import { RELIC_NAMES } from '#gw2/platform/equipment/relics/catalog.js';
 import { THORNS_MAX_STACKS } from '#gw2/platform/equipment/relics/rules/thorns.js';
-import { SIGIL_NAMES } from '#gw2/platform/equipment/sigils/catalog.js';
-import { canEquipWeaponSigil, normalizeWeaponSigils } from '#gw2/platform/equipment/sigils/loadout.js';
 import type { CanonicalCatalog, Skill, SkillId } from '#gw2/platform/skills/types.js';
 import { boundedInteger, boundedNumber, clamp, finiteNumber } from '#kernel/core/numeric.js';
 
@@ -566,38 +570,6 @@ function normalizeSelectedSkills(
   }
 
   return normalized;
-}
-
-export function normalizeInfusions(value: unknown, fallback: readonly Gw2BuildInfusion[]): Gw2BuildInfusion[] {
-  const source = Array.isArray(value) ? value : fallback;
-  const valid = source.filter((entry) => isPlainObject(entry) && listedName(INFUSION_STATS, entry.stat));
-
-  if (source.length && !valid.length) return normalizeInfusions(fallback, []);
-
-  // Combine duplicate stats and retain the two largest allocations before dropping unused rows.
-  const byStat = new Map<string, number>();
-  for (const entry of valid) {
-    byStat.set(entry.stat, (byStat.get(entry.stat) || 0) + clamp(Math.trunc(Number(entry.count) || 0), 0, 18));
-  }
-
-  const entries = [...byStat].map(([stat, count]) => ({ stat, count }));
-
-  if (entries.length > 2) entries.sort((a, b) => b.count - a.count);
-
-  let remaining = 18;
-  const infusions = entries.slice(0, 2).map(({ stat, count }) => {
-    count = Math.min(count, remaining);
-    remaining -= count;
-    return { stat, count };
-  });
-  // Empty or single-stat builds still expose exactly two rows without adding attribute bonuses.
-  for (const stat of INFUSION_STATS) {
-    if (infusions.length === 2) break;
-
-    if (!infusions.some((entry) => entry.stat === stat)) infusions.push({ stat, count: 0 });
-  }
-
-  return infusions;
 }
 
 /**

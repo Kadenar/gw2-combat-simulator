@@ -1,3 +1,5 @@
+import { TRAIT_LINES } from '@kadenar/gw2-build-calculator/traits/warrior';
+
 import { createNativeModuleData } from '#gw2/platform/profession-definition/assemble-module-catalog.js';
 import { defineNativeModule } from '#gw2/platform/profession-definition/profession.js';
 import { createFieryGreatswordSkills } from '#gw2/platform/skills/fiery-greatsword.js';
@@ -15,7 +17,6 @@ import { WARRIOR_CORE_SKILL_FLIPS } from '#gw2/professions/warrior/core/skills/s
 import { signetActiveAttributeEffects } from '#gw2/professions/warrior/core/skills/slot-skills.js';
 import { createWarriorCoreState, projectWarriorCorePlanningState } from '#gw2/professions/warrior/core/state.js';
 import { warriorCoreTraits } from '#gw2/professions/warrior/core/traits/index.js';
-import { TRAIT_LINES } from '#gw2/professions/warrior/data/trait-lines.js';
 import { WARRIOR_METADATA_FIELDS } from '#gw2/professions/warrior/metadata.js';
 import type { WarriorSkill } from '#gw2/professions/warrior/types.js';
 

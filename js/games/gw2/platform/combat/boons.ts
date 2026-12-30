@@ -1,4 +1,5 @@
-import type { Gw2Stats } from '#gw2/platform/attributes/stats.js';
+import type { Gw2Stats } from '@kadenar/gw2-build-calculator/attributes';
+
 import { buffApplicationExpiry, buffWindowActive, buffWindowActiveAtKey } from '#gw2/platform/combat/buff-expiry.js';
 import { gw2Event, gw2Time } from '#gw2/platform/combat/clock.js';
 import { gw2EffectExpiresAt, roundEffectDuration } from '#gw2/platform/combat/effect-timing.js';
@@ -666,9 +667,6 @@ export interface Gw2TimedBuffApplication {
 
 // Small, side-effect-free GW2 rules shared by schedulers, resolvers, and
 // profession adapters.
-
-/** Power and Condition Damage granted by one stack of Might. */
-export const MIGHT_ATTRIBUTE_BONUS_PER_STACK = 30;
 
 /** Cap ordinary bonuses before adding uncapped effects; null samples generic duration without a named boon bonus. */
 export function gw2BoonDurationMultiplier(boon: BoonId | null, stats: Gw2Stats, sigils: Gw2SigilSet = {}): number {

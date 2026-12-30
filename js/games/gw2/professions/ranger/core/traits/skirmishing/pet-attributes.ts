@@ -1,5 +1,6 @@
-import { ownerAttributeEffects } from '#gw2/platform/attributes/passives.js';
-import type { Gw2AttributeEffect } from '#gw2/platform/attributes/types.js';
+import { ownerAttributeEffects } from '@kadenar/gw2-build-calculator/attributes';
+import type { Gw2AttributeEffect } from '@kadenar/gw2-build-calculator/attributes';
+
 import { hasTrait } from '#gw2/platform/builds/selected-traits.js';
 import { requireBalanceProfile } from '#gw2/platform/skills/balance-profiles.js';
 import { RANGER_TRAIT_IDS as TRAIT } from '#gw2/professions/ranger/data/ids.js';

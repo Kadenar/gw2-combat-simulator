@@ -1,4 +1,6 @@
 // Private deadlines use the same 40 ms clock as scheduled events.
+import { weaponStrengthMidpoint, weaponStrengthProfile } from '@kadenar/gw2-build-calculator/equipment';
+
 import { gw2Time } from '#gw2/platform/combat/clock.js';
 import { autonomousActionsAllowed } from '#gw2/platform/combat/engagement.js';
 import { STANDARD_TARGET_ARMOR } from '#gw2/platform/combat/formulas.js';
@@ -9,7 +11,6 @@ import {
 } from '#gw2/platform/combat/state/allied-players.js';
 import { ACTOR, BOON, RECIPIENT } from '#gw2/platform/constants.js';
 import { effectTicks, type SkillEffect } from '#gw2/platform/effects/types.js';
-import { weaponStrengthMidpoint, weaponStrengthProfile } from '#gw2/platform/equipment/weapons/strength.js';
 import type { SimulationEventBase } from '#gw2/platform/events/events.js';
 import { scaleCastBoundTiming, summonQuicknessCastTimeMs } from '#gw2/platform/execution/cast-timing.js';
 import type { MechanicQueriesOf } from '#gw2/platform/profession-definition/mechanic-context.js';

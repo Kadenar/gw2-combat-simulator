@@ -1,11 +1,11 @@
 /** Build modifier-preview requests from selected runtime calculations and scenario assumptions. */
+import { FOOD_DATA, UTILITY_STRIKE_DAMAGE_BONUSES } from '@kadenar/gw2-build-calculator/equipment';
+
 import type { ModifierContributionRequest } from '#gw2/app/simulation/modifier-contributions/types.js';
 import type { BuildAttributes, BuildContextProfession, ProfessionModifier } from '#gw2/build-context/types.js';
 import { selectedSkillIdSet } from '#gw2/platform/builds/selected-skills.js';
 import type { Gw2CanonicalBuild, ProfessionBuildAssumptions } from '#gw2/platform/builds/types.js';
 import { BOON, BOON_NAMES, CONDITION } from '#gw2/platform/constants.js';
-import { FOOD_DATA } from '#gw2/platform/equipment/consumables/food.js';
-import { UTILITY_STRIKE_DAMAGE_BONUSES } from '#gw2/platform/equipment/consumables/utilities.js';
 import type { Gw2Config } from '#gw2/platform/simulation/config.js';
 
 /** Enumerates equipped effects and active assumptions for one-at-a-time removal comparisons. */

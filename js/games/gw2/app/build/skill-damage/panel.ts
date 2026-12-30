@@ -1,4 +1,6 @@
 /** Renders preview state and binds panel interactions; calculation and request policy belong to the lifecycle. */
+import type { Gw2AttributeMap } from '@kadenar/gw2-build-calculator/attributes';
+
 import { captureSkillDamageInput } from '#gw2/app/build/skill-damage/input.js';
 import type {
   SkillDamageChange,
@@ -15,7 +17,6 @@ import {
   type SkillDamageViewModel
 } from '#gw2/app/build/skill-damage/view-model.js';
 import type { ProfessionAppState } from '#gw2/app/types.js';
-import type { Gw2AttributeMap } from '#gw2/platform/attributes/types.js';
 import type { Gw2ModifierContribution } from '#gw2/platform/combat/modifiers.js';
 import { CONDITION } from '#gw2/platform/constants.js';
 import type {

@@ -1,7 +1,8 @@
+import { TRAIT_LINES } from '@kadenar/gw2-build-calculator/traits/ranger';
+
 import { createNativeModuleData } from '#gw2/platform/profession-definition/assemble-module-catalog.js';
 import { defineNativeModule } from '#gw2/platform/profession-definition/profession.js';
 import { materializeSkillDefinitions } from '#gw2/platform/skills/compose-definitions.js';
-import { TRAIT_LINES } from '#gw2/professions/ranger/data/trait-lines.js';
 import { RANGER_UNTAMED_PROFILE_FIELDS } from '#gw2/professions/ranger/specializations/untamed/catalog-fields.js';
 import { untamedHooks } from '#gw2/professions/ranger/specializations/untamed/hooks.js';
 import { bindUntamedUi } from '#gw2/professions/ranger/specializations/untamed/presentation.js';

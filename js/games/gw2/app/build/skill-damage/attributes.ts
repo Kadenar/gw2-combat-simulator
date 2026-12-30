@@ -1,8 +1,8 @@
 /** Calculates the skill-damage stat strip from the same full-health runtime used by its measurements. */
+import { ATTRIBUTE_KEYS, CONDITION_DURATION_KEYS, derivedAttribute } from '@kadenar/gw2-build-calculator/attributes';
+
 import { createSkillDamagePreview } from '#gw2/app/build/skill-damage/preview.js';
 import type { AttributePreviewInput } from '#gw2/app/build/types.js';
-import { derivedAttribute } from '#gw2/platform/attributes/calculation.js';
-import { ATTRIBUTE_KEYS, CONDITION_DURATION_KEYS } from '#gw2/platform/attributes/inputs.js';
 import type { PreviewControl } from '#gw2/platform/profession-presentation/attribute-preview.js';
 import { queryDamagePreview } from '#gw2/platform/skill-damage/query-preview.js';
 

@@ -1,9 +1,9 @@
+import { canEquipWeaponSigil, normalizeWeaponSigils, SIGIL_NAMES } from '@kadenar/gw2-build-calculator/equipment';
+
 import type { Gw2Build } from '#gw2/platform/builds/types.js';
 import { CONDITION } from '#gw2/platform/constants.js';
-import { SIGIL_NAMES } from '#gw2/platform/equipment/sigils/catalog.js';
 import { SIGIL_DATA } from '#gw2/platform/equipment/sigils/data.js';
 import type { Gw2SigilSet } from '#gw2/platform/equipment/sigils/types.js';
-import { WEAPON_DATA } from '#gw2/platform/equipment/weapons/data.js';
 import type { Gw2Config } from '#gw2/platform/simulation/config.js';
 
 /** Reads configured sigil modifiers for a one-based weapon set without deciding which set is active. */
@@ -16,77 +16,6 @@ export function gw2SigilIds(config: Gw2Config, weaponSet = 1): number[] {
   return (gw2SigilSet(config, weaponSet).names || []).flatMap((name) =>
     SIGIL_DATA[name] ? [SIGIL_DATA[name].id] : []
   );
-}
-
-/** Only one stacking bonus persists across sets; first equipped set/slot wins when several types are selected. */
-export function stackingSigilForBuild(build: Gw2Build): string | undefined {
-  return [build.weapons, build.alternateWeapons]
-    .flatMap((weapons, set) =>
-      (build.weaponSigils?.[set] || []).filter(
-        (_, slot) => weapons?.[slot] || (slot === 1 && WEAPON_DATA[weapons?.[0] || '']?.wielding === '2h')
-      )
-    )
-    .find((name) => SIGIL_DATA[name]?.stackingStats);
-}
-
-export const DEFAULT_WEAPON_SIGILS: readonly (readonly string[])[] = Object.freeze([
-  Object.freeze(['Force', 'Accuracy']),
-  Object.freeze(['Force', 'Accuracy'])
-]);
-
-/** Only one stacking sigil fits the build; Slaying and other identical sigils conflict only within a set. */
-export function canEquipWeaponSigil(
-  weaponSigils: readonly (readonly string[])[],
-  setIndex: number,
-  slotIndex: number,
-  name: string
-): boolean {
-  return !weaponSigils.some((set, otherSet) =>
-    set.some((equipped, otherSlot) => {
-      if (otherSet === setIndex && otherSlot === slotIndex) return false;
-
-      if (SIGIL_DATA[name]?.stackingStats && SIGIL_DATA[equipped]?.stackingStats) return true;
-
-      return equipped === name && otherSet === setIndex;
-    })
-  );
-}
-
-/** Normalizes both weapon-set sigil pairs against supported names and fallbacks. */
-export function normalizeWeaponSigils(
-  value: readonly (readonly string[])[] | null | undefined,
-  fallback: readonly (readonly string[])[] = DEFAULT_WEAPON_SIGILS
-): string[][] {
-  const normalized: string[][] = [[], []];
-  // Preserve the first legal selection and replace later conflicts with a legal fallback.
-  for (const setIndex of [0, 1]) {
-    for (const slotIndex of [0, 1]) {
-      normalized[setIndex][slotIndex] = [
-        value?.[setIndex]?.[slotIndex],
-        fallback[setIndex]?.[slotIndex],
-        ...DEFAULT_WEAPON_SIGILS[setIndex],
-        ...SIGIL_NAMES
-      ].find(
-        (name): name is string =>
-          typeof name === 'string' &&
-          SIGIL_NAMES.includes(name) &&
-          canEquipWeaponSigil(normalized, setIndex, slotIndex, name)
-      )!;
-    }
-  }
-
-  return normalized;
-}
-
-/** Returns the validated sigil pair for a one-based weapon set. */
-export function weaponSigilsForSet(build: Gw2Build, setNumber = 1): string[] {
-  const setIndex = setNumber - 1;
-  return [0, 1].map((slotIndex) => {
-    const selected = build.weaponSigils?.[setIndex]?.[slotIndex];
-    return typeof selected === 'string' && SIGIL_NAMES.includes(selected)
-      ? selected
-      : DEFAULT_WEAPON_SIGILS[setIndex]?.[slotIndex] || 'Force';
-  });
 }
 
 /** Updates one sigil slot while enforcing valid positions and duplicate rules. */

@@ -1,7 +1,9 @@
 /** Sigil of Frenzy recharges the skills on the current bar when the player kills an enemy. */
+import { SIGIL_IDS } from '@kadenar/gw2-build-calculator/equipment';
+
 import { isInternalCooldownReady } from '#gw2/platform/combat/procs/registry.js';
 import { ACTOR } from '#gw2/platform/constants.js';
-import { SIGIL_BY_ID, SIGIL_IDS, SIGIL_PROCS } from '#gw2/platform/equipment/sigils/data.js';
+import { SIGIL_BY_ID, SIGIL_PROCS } from '#gw2/platform/equipment/sigils/data.js';
 import type { Gw2Runtime } from '#gw2/platform/simulation/runtime-state.js';
 import type { Skill, SkillId } from '#gw2/platform/skills/types.js';
 

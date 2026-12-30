@@ -1,7 +1,8 @@
+import { TRAIT_LINES } from '@kadenar/gw2-build-calculator/traits/necromancer';
+
 import { createNativeModuleData } from '#gw2/platform/profession-definition/assemble-module-catalog.js';
 import { defineNativeModule } from '#gw2/platform/profession-definition/profession.js';
 import { materializeSkillDefinitions } from '#gw2/platform/skills/compose-definitions.js';
-import { TRAIT_LINES } from '#gw2/professions/necromancer/data/trait-lines.js';
 import { NECROMANCER_REAPER_PROFILE_FIELDS } from '#gw2/professions/necromancer/specializations/reaper/catalog-fields.js';
 import { bindReaperUi } from '#gw2/professions/necromancer/specializations/reaper/presentation.js';
 import { NECROMANCER_REAPER_AUTOATTACK_CHAINS } from '#gw2/professions/necromancer/specializations/reaper/skills/autoattack-chains.js';

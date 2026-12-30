@@ -1,8 +1,10 @@
 /** Applies reviewed build templates through the shared replacement commit. */
+import { decodeGw2BuildTemplate } from '@kadenar/gw2-build-calculator/templates';
+
 import { replaceBuildConfiguration } from '#gw2/app/build/state/persistence.js';
 import { commitBuildReplacement } from '#gw2/app/rotation/editing/commit.js';
 import type { ProfessionAppState } from '#gw2/app/types.js';
-import { decodeGw2BuildTemplate, resolveGw2BuildTemplate } from '#gw2/integrations/chat-code/codec.js';
+import { resolveGw2BuildTemplate } from '#gw2/integrations/chat-code/codec.js';
 import type { Gw2BuildTemplateWeaponSet, ResolvedGw2BuildTemplate } from '#gw2/integrations/chat-code/codec.js';
 import { professionRegistry } from '#gw2/profession-registry.js';
 

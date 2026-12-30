@@ -1,12 +1,13 @@
-import { ATTRIBUTE_NAMES } from '#gw2/platform/attributes/inputs.js';
+import { grants } from '@kadenar/gw2-build-calculator/attributes';
+import { soulbeastArchetypeAttributes } from '@kadenar/gw2-build-calculator/professions/pets';
+import { TRAIT_LINES } from '@kadenar/gw2-build-calculator/traits/ranger';
+
 import { createNativeModuleData } from '#gw2/platform/profession-definition/assemble-module-catalog.js';
 import { defineNativeModule } from '#gw2/platform/profession-definition/profession.js';
 import { materializeSkillDefinitions } from '#gw2/platform/skills/compose-definitions.js';
 import { activeRangerPet, beastmodeActive } from '#gw2/professions/ranger/core/traits/modifier-queries.js';
-import { TRAIT_LINES } from '#gw2/professions/ranger/data/trait-lines.js';
 import { RANGER_SOULBEAST_PROFILE_FIELDS } from '#gw2/professions/ranger/specializations/soulbeast/catalog-fields.js';
 import { soulbeastHooks } from '#gw2/professions/ranger/specializations/soulbeast/hooks.js';
-import { soulbeastArchetypeAttributes } from '#gw2/professions/ranger/specializations/soulbeast/mechanics/archetype-attributes.js';
 import { bindSoulbeastUi } from '#gw2/professions/ranger/specializations/soulbeast/presentation.js';
 import { SOULBEAST_BASE_SKILL_MECHANICS } from '#gw2/professions/ranger/specializations/soulbeast/skills/index.js';
 import {
@@ -31,18 +32,7 @@ export const soulbeastModule = defineNativeModule({
   attributes: (context) => {
     if (!(context.runtime ? beastmodeActive(context) : context.loadout.merged)) return [];
 
-    return [
-      {
-        attributeEffects: Object.entries(soulbeastArchetypeAttributes(activeRangerPet(context).archetype)).map(
-          ([key, amount]) => ({
-            kind: 'flat',
-            to: ATTRIBUTE_NAMES[key as keyof typeof ATTRIBUTE_NAMES],
-            amount,
-            feedsConversions: 'none'
-          })
-        )
-      }
-    ];
+    return [grants(soulbeastArchetypeAttributes(activeRangerPet(context).archetype))];
   },
   hooks: soulbeastHooks,
   presentation: bindSoulbeastUi

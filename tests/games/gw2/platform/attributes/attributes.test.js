@@ -1,5 +1,12 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import {
+  attributeSeedFromCommon,
+  calculateCommonAttributes,
+  finalizeBuildAttributes,
+  resolveAttributeEffects
+} from '@kadenar/gw2-build-calculator/attributes';
+import { GEAR_STATS, UTILITY_STAT_DATA } from '@kadenar/gw2-build-calculator/equipment';
 
 import {
   createDefaultBuild as createDefaultBuildFor,
@@ -14,16 +21,8 @@ import {
   partitionModifierComparisons
 } from '#gw2/app/simulation/modifier-contributions/modifier-contributions.js';
 import { bindBuildContext } from '#gw2/build-context/create.js';
-import {
-  calculateCommonAttributes,
-  finalizeBuildAttributes,
-  resolveAttributeEffects
-} from '#gw2/platform/attributes/calculation.js';
-import { attributeSeedFromCommon } from '#gw2/platform/attributes/inputs.js';
 import { resolveSelectedSkillLoadout } from '#gw2/platform/builds/skill-loadout.js';
 import { createGw2CombatQuery } from '#gw2/platform/combat-calculation/combat-query.js';
-import { UTILITY_STAT_DATA } from '#gw2/platform/equipment/consumables/utilities.js';
-import { GEAR_STATS } from '#gw2/platform/equipment/gear/prefixes/data.js';
 import { aggregateSigilSet, setWeaponSigil } from '#gw2/platform/equipment/sigils/loadout.js';
 import { normalizeTransitionDelays } from '#gw2/platform/execution/transition-lockouts.js';
 import { simulateGw2 } from '#gw2/platform/simulation/simulate.js';

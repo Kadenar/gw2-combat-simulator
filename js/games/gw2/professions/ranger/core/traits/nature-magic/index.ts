@@ -1,5 +1,8 @@
+import type { Gw2AttributeContributions } from '@kadenar/gw2-build-calculator/attributes';
+import { rangerAttributes } from '@kadenar/gw2-build-calculator/professions/ranger';
+
 // Profile materialization owns ordinary payload fields; local handlers retain admission and delivery context.
-import type { Gw2AttributeContext, Gw2AttributeContributions } from '#gw2/platform/attributes/types.js';
+import type { Gw2AttributeContext } from '#gw2/platform/attributes/types.js';
 import { isStandardBoon, TRAINING_CONSOLE } from '#gw2/platform/combat/boons.js';
 import { MODIFIER_TARGET } from '#gw2/platform/combat/modifiers.js';
 import { gw2EventOwnerActorType, isGw2PlayerModifierOwnedEvent } from '#gw2/platform/combat/state/event-ownership.js';
@@ -10,7 +13,7 @@ import type { RuntimeCast } from '#gw2/platform/execution/cast-contracts.js';
 import type { MechanicQueriesOf } from '#gw2/platform/profession-definition/mechanic-context.js';
 import type { SelectedContentContext } from '#gw2/platform/profession-definition/runtime-context.js';
 import { emitTraitProfile } from '#gw2/platform/profession-definition/trait-emission.js';
-import { defineTrait, traitAttributeEffects } from '#gw2/platform/profession-definition/traits.js';
+import { bindAttributeRule, defineTrait } from '#gw2/platform/profession-definition/traits.js';
 import type { TriggerPointInput } from '#gw2/platform/profession-definition/trigger-points.js';
 import { onTriggerPoint } from '#gw2/platform/profession-definition/trigger-rules.js';
 import {
@@ -233,22 +236,13 @@ function wellspringPetAttributes(context: Gw2AttributeContext): Gw2AttributeCont
 }
 
 // Keep the profile cache across player queries; pet conversion still reads its live or captured Power separately.
-const wellspringPlayerAttributes = traitAttributeEffects(TRAIT.WELLSPRING, [
-  {
-    kind: 'conversion',
-    from: 'Power',
-    to: 'Healing Power',
-    field: 'attributeConversion',
-    rounding: 'none',
-    input: 'common'
-  }
-]);
+const wellspringPlayerAttributes = bindAttributeRule(rangerAttributes.WELLSPRING);
 
 /** Owns Wellspring's live tuning and trait behavior. */
 export const wellspring = defineTrait({
   id: TRAIT.WELLSPRING,
   balance: {
-    attributeConversion: 0.07,
+    ...rangerAttributes.WELLSPRING.balance,
     effects: [
       {
         name: BOON.REGENERATION,
@@ -345,10 +339,8 @@ export const spiritedArrival = defineTrait({
 /** Owns Lingering Magic's live tuning and trait behavior. */
 export const lingeringMagic = defineTrait({
   id: TRAIT.LINGERING_MAGIC,
-  balance: { attributeBonuses: { concentration: 240 } },
-  attributes: traitAttributeEffects(TRAIT.LINGERING_MAGIC, [
-    { kind: 'flat', to: 'Concentration', feedsConversions: 'none' }
-  ])
+  balance: rangerAttributes.LINGERING_MAGIC.balance,
+  attributes: bindAttributeRule(rangerAttributes.LINGERING_MAGIC)
 });
 
 /** Owns Bountiful Hunter's live tuning and trait behavior. */

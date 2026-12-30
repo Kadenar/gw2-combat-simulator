@@ -121,7 +121,12 @@ export default [
 
   // Typed internals should use their declared values directly; runtime input normalization is reviewed separately.
   {
-    files: ['js/kernel/**/*.ts', 'js/games/gw2/platform/**/*.ts', 'js/games/gw2/professions/**/*.ts'],
+    files: [
+      'js/kernel/**/*.ts',
+      'js/games/gw2/platform/**/*.ts',
+      'js/games/gw2/professions/**/*.ts',
+      'packages/build-calculator/src/**/*.ts'
+    ],
     languageOptions: {
       // Missing dictionary/array entries are possible at runtime; lint must not remove their guards.
       parserOptions: { project: './tsconfig.lint.json', tsconfigRootDir: import.meta.dirname }
@@ -155,7 +160,7 @@ export default [
       'js/kernel/core/simulation-random.ts',
       'js/kernel/execution/observation.ts',
       'js/games/gw2/platform/builds/{codec,assumptions}.ts',
-      'js/games/gw2/platform/attributes/calculation.ts',
+      'packages/build-calculator/src/attributes/calculation.ts',
       'js/games/gw2/platform/combat/modifiers.ts',
       'js/games/gw2/platform/combos/definitions.ts',
       'js/games/gw2/platform/profession-definition/compile-contract.ts',

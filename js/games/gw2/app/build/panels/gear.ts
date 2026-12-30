@@ -1,4 +1,16 @@
 // Render equipped items and delegate draft-based bulk and weapon edits to their dedicated editors.
+import {
+  canEquipWeaponSigil,
+  FOOD_GROUPS,
+  GEAR_SLOTS,
+  INFUSION_BONUS,
+  INFUSION_STATS,
+  PREFIX_GROUPS,
+  RUNE_GROUPS,
+  SIGIL_GROUPS,
+  UTILITY_GROUPS
+} from '@kadenar/gw2-build-calculator/equipment';
+
 import { bindWeaponEditors, gearSlotLabel, renderBulkStatsEditor } from '#gw2/app/build/panels/equipment-editors.js';
 import { createProcRateControl } from '#gw2/app/build/panels/proc-rates.js';
 import { ARMOR_ICONS, EQUIPMENT_ICONS, GEAR_ICONS, INFUSION_ICONS } from '#gw2/app/shared/equipment/icons.js';
@@ -14,18 +26,11 @@ import {
 import { enhanceDetailedSelect } from '#gw2/app/shared/equipment/picker.js';
 import { wikiTooltipAttributes } from '#gw2/app/shared/tooltip-overlay.js';
 import type { ProfessionAppState } from '#gw2/app/types.js';
-import { FOOD_GROUPS } from '#gw2/platform/equipment/consumables/food.js';
-import { UTILITY_GROUPS } from '#gw2/platform/equipment/consumables/utilities.js';
-import { INFUSION_BONUS, INFUSION_STATS } from '#gw2/platform/equipment/gear/infusions.js';
-import { PREFIX_GROUPS } from '#gw2/platform/equipment/gear/prefixes/catalog.js';
-import { RUNE_GROUPS } from '#gw2/platform/equipment/gear/runes.js';
-import { GEAR_SLOTS } from '#gw2/platform/equipment/gear/slots.js';
 import { RELIC_GROUPS } from '#gw2/platform/equipment/relics/catalog.js';
 import { RELIC_DATA } from '#gw2/platform/equipment/relics/data.js';
 import { THORNS_MAX_STACKS } from '#gw2/platform/equipment/relics/rules/thorns.js';
-import { SIGIL_GROUPS } from '#gw2/platform/equipment/sigils/catalog.js';
 import { SIGIL_DATA } from '#gw2/platform/equipment/sigils/data.js';
-import { canEquipWeaponSigil, setWeaponSigil } from '#gw2/platform/equipment/sigils/loadout.js';
+import { setWeaponSigil } from '#gw2/platform/equipment/sigils/loadout.js';
 import { SEVERANCE_PROC_RATE } from '#gw2/platform/equipment/sigils/severance.js';
 import { getProfessionEntry } from '#gw2/profession-registry.js';
 import { boundedInteger, clamp } from '#kernel/core/numeric.js';

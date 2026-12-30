@@ -1,5 +1,7 @@
 /** Compile declarative modifiers with explicit ordinary and final-condition attribute phases. */
-import { applyAttributeContributions, applyFinalConditionAttributes } from '#gw2/platform/attributes/evaluation.js';
+import { applyAttributeContributions } from '@kadenar/gw2-build-calculator/attributes';
+
+import { applyFinalConditionAttributes } from '#gw2/platform/attributes/evaluation.js';
 import { attributeSeed } from '#gw2/platform/attributes/inputs.js';
 import type { Gw2ProfessionCalculations } from '#gw2/platform/combat-calculation/profession-contract.js';
 import { createModifierHooks, linkModifierHooks, type Gw2ModifierContext } from '#gw2/platform/combat/modifiers.js';

@@ -1,6 +1,8 @@
+import { revenantAttributes } from '@kadenar/gw2-build-calculator/professions/revenant';
+
 import { ACTOR, BOON, RECIPIENT } from '#gw2/platform/constants.js';
 import { emitTraitProfile } from '#gw2/platform/profession-definition/trait-emission.js';
-import { defineTrait, traitAttributeEffects } from '#gw2/platform/profession-definition/traits.js';
+import { bindAttributeRule, defineTrait } from '#gw2/platform/profession-definition/traits.js';
 import { onTriggerPoint } from '#gw2/platform/profession-definition/trigger-rules.js';
 import { requireBalanceProfile } from '#gw2/platform/skills/balance-profiles.js';
 import type { RevenantRuntime } from '#gw2/professions/revenant/core/events.js';
@@ -13,18 +15,8 @@ import { REVENANT_SKILL_IDS as ID, REVENANT_TRAIT_IDS as TRAIT } from '#gw2/prof
 
 export const lifeAttunement = defineTrait({
   id: TRAIT.LIFE_ATTUNEMENT,
-  balance: { attributeConversion: 0.07, attributeBonuses: { healingPower: 120 } },
-  attributes: traitAttributeEffects(TRAIT.LIFE_ATTUNEMENT, [
-    { kind: 'flat', to: 'Healing Power', feedsConversions: 'all' },
-    {
-      kind: 'conversion',
-      from: 'Healing Power',
-      to: 'Concentration',
-      field: 'attributeConversion',
-      rounding: 'round',
-      input: 'eligible'
-    }
-  ])
+  balance: revenantAttributes.LIFE_ATTUNEMENT.balance,
+  attributes: bindAttributeRule(revenantAttributes.LIFE_ATTUNEMENT)
 });
 
 // In 20261120-195519.zevtc, Harmony's Vigor and Expulsion's Resistance follow activation by 1,000 to 1,004 ms.

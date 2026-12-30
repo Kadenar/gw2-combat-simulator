@@ -1,4 +1,5 @@
-import type { Gw2Stats } from '#gw2/platform/attributes/stats.js';
+import type { Gw2Stats } from '@kadenar/gw2-build-calculator/attributes';
+
 import { createChargeGrant } from '#gw2/platform/combat/resources/charges.js';
 import { ENDURANCE } from '#gw2/platform/combat/resources/endurance-rules.js';
 import type { ProfessionBalanceContext } from '#gw2/platform/profession-definition/balance-context.js';

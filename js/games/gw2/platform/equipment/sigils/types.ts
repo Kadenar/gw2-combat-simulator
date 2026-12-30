@@ -1,3 +1,5 @@
+import type { SigilStats } from '@kadenar/gw2-build-calculator/equipment';
+
 import type { BoonId } from '#gw2/platform/constants.js';
 
 export interface Gw2SigilSet {
@@ -36,22 +38,6 @@ export type Gw2SigilProc = Gw2SigilProcFields &
       }
   );
 
-export interface Gw2SigilDataEntry {
-  readonly id: number;
-  readonly stackingStats?: Readonly<Record<string, number>>;
-  readonly criticalChance?: number;
-  readonly strikeDamageA?: number;
-  readonly strikeDamageM?: number;
-  readonly nightStrikeDamageM?: number;
-  readonly conditionDamageA?: number;
-  readonly conditionDuration?: number;
-  readonly bleedingDuration?: number;
-  readonly burningDuration?: number;
-  readonly poisonDuration?: number;
-  readonly tormentDuration?: number;
-  readonly boonDuration?: number;
-  readonly procPrecision?: number;
-  readonly procFerocity?: number;
+export interface Gw2SigilDataEntry extends SigilStats {
   readonly icon: string;
-  readonly [field: string]: unknown;
 }

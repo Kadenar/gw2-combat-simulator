@@ -1,3 +1,5 @@
+import { necromancerAttributes } from '@kadenar/gw2-build-calculator/professions/necromancer';
+
 // Profile materialization owns ordinary payload fields; local handlers retain admission and delivery context.
 import { isStandardBoon } from '#gw2/platform/combat/boons.js';
 import { MODIFIER_TARGET } from '#gw2/platform/combat/modifiers.js';
@@ -7,9 +9,8 @@ import { ACTOR, CONDITION } from '#gw2/platform/constants.js';
 import { criticalProcHandler } from '#gw2/platform/profession-definition/critical-proc-handler.js';
 import type { NativeResolvedDamageDetails } from '#gw2/platform/profession-definition/module-types.js';
 import { emitTraitProfile } from '#gw2/platform/profession-definition/trait-emission.js';
-import { defineTrait } from '#gw2/platform/profession-definition/traits.js';
+import { bindAttributeRule, defineTrait } from '#gw2/platform/profession-definition/traits.js';
 import {
-  attributeBonusNumber,
   balanceNumber,
   balanceProfileNumber,
   requireBalanceProfile,
@@ -248,21 +249,11 @@ const decimateDefenses = defineTrait({
 /** Life Reap admits shroud recharge reductions independently of Onslaught's passive attribute policy. */
 const reapersOnslaught = defineTrait<NecromancerSkill>({
   id: TRAIT.REAPERS_ONSLAUGHT,
-  balance: { attributeBonuses: { ferocity: 300 }, rechargeReduction: 1 },
+  balance: { ...necromancerAttributes.REAPERS_ONSLAUGHT.balance, rechargeReduction: 1 },
   // Reaper Shroud enables Ferocity through the shared trait evaluator.
-  attributes(context) {
-    return {
-      attributeEffects: [
-        {
-          kind: 'flat',
-          to: 'Ferocity',
-          amount: attributeBonusNumber(context.balanceContext.catalog, TRAIT.REAPERS_ONSLAUGHT, 'ferocity'),
-          feedsConversions: 'none',
-          enabled: necromancerActiveShroud(context) === 'reaper'
-        }
-      ]
-    };
-  },
+  attributes: bindAttributeRule(necromancerAttributes.REAPERS_ONSLAUGHT, (c) => ({
+    shroud: necromancerActiveShroud(c) === 'reaper'
+  })),
   triggers: [
     {
       on: 'damage.resolved',

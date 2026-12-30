@@ -1,3 +1,5 @@
+import { FOOD_DATA } from '@kadenar/gw2-build-calculator/equipment';
+
 import { baseBreakdownName } from '#gw2/app/results/skill-breakdown.js';
 import { EQUIPMENT_ICONS } from '#gw2/app/shared/equipment/icons.js';
 import {
@@ -11,7 +13,7 @@ import {
 import { PLACEHOLDER_ICON } from '#gw2/app/shared/placeholder-icon.js';
 import type { ProfessionAppState } from '#gw2/app/types.js';
 import type { BoonId } from '#gw2/platform/constants.js';
-import { FOOD_DATA, NOURISHMENT_ICON } from '#gw2/platform/equipment/consumables/food.js';
+import { NOURISHMENT_ICON } from '#gw2/platform/equipment/icons.js';
 import { SIGIL_DATA } from '#gw2/platform/equipment/sigils/data.js';
 import type { SkillId } from '#gw2/platform/skills/types.js';
 

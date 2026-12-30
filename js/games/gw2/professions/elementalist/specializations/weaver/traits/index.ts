@@ -1,3 +1,5 @@
+import { elementalistAttributes } from '@kadenar/gw2-build-calculator/professions/elementalist';
+
 // Profile materialization owns ordinary payload fields; local handlers retain admission and delivery context.
 import { buffDeadlineActive } from '#gw2/platform/combat/buff-expiry.js';
 import { MODIFIER_TARGET } from '#gw2/platform/combat/modifiers.js';
@@ -7,15 +9,9 @@ import { ACTOR, BOON, CONDITION } from '#gw2/platform/constants.js';
 import type { RuntimeCast } from '#gw2/platform/execution/cast-contracts.js';
 import { readProfessionSpecializationState } from '#gw2/platform/profession-definition/state.js';
 import { emitTraitProfile } from '#gw2/platform/profession-definition/trait-emission.js';
-import { defineTrait, traitAttributeEffects } from '#gw2/platform/profession-definition/traits.js';
+import { bindAttributeRule, defineTrait } from '#gw2/platform/profession-definition/traits.js';
 import { onTriggerPoint } from '#gw2/platform/profession-definition/trigger-rules.js';
-import {
-  balanceNumber,
-  ownerAttributeBonusNumber,
-  requireBalanceProfile,
-  requireEffect
-} from '#gw2/platform/skills/balance-profiles.js';
-import { type ElementalistConfig } from '#gw2/professions/elementalist/build/types.js';
+import { balanceNumber, requireBalanceProfile, requireEffect } from '#gw2/platform/skills/balance-profiles.js';
 import { elementalistBuffRequest } from '#gw2/professions/elementalist/core/events.js';
 import type {
   ElementalistAttunementSwap,
@@ -36,65 +32,29 @@ import {
 } from '#gw2/professions/elementalist/specializations/weaver/mechanics/trigger-points.js';
 import { weaverState } from '#gw2/professions/elementalist/specializations/weaver/state.js';
 import { elementsOfRageAvailability } from '#gw2/professions/elementalist/specializations/weaver/traits/attunements.js';
-import type { ElementalistRuntime, ElementalistSkill } from '#gw2/professions/elementalist/types.js';
+import type {
+  ElementalistModifierContext,
+  ElementalistRuntime,
+  ElementalistSkill
+} from '#gw2/professions/elementalist/types.js';
 
 const elementalRefreshment = defineTrait({
   id: TRAIT.ELEMENTAL_REFRESHMENT,
-  balance: { attributeBonuses: { vitality: 180 } },
-  attributes: traitAttributeEffects(TRAIT.ELEMENTAL_REFRESHMENT, [
-    // Intrinsic Vitality feeds both consumables and Reinforced Armor before converted bonuses are applied.
-    { kind: 'flat', to: 'Vitality', feedsConversions: 'all' }
-  ])
+  balance: elementalistAttributes.ELEMENTAL_REFRESHMENT.balance,
+  attributes: bindAttributeRule(elementalistAttributes.ELEMENTAL_REFRESHMENT)
 });
 
 const elementalPolyphony = defineTrait({
   id: TRAIT.ELEMENTAL_POLYPHONY,
-  balance: { attributeBonuses: { power: 200, ferocity: 200, healingPower: 200, conditionDamage: 200 } },
+  balance: elementalistAttributes.ELEMENTAL_POLYPHONY.balance,
   // Each distinct active attunement contributes once, including configured hands before runtime exists.
-  attributes(context) {
-    const config: ElementalistConfig | undefined = context.config;
-    const profile = requireBalanceProfile(context.balanceContext.catalog, TRAIT.ELEMENTAL_POLYPHONY);
-    const active = new Set([primaryAttunement(context)]);
-    const secondary =
-      readProfessionSpecializationState<{ secondaryAttunement?: string }>(context.runtime?.profession, 'Weaver')
-        ?.secondaryAttunement ?? config?.secondaryAttunement;
-
-    if (typeof secondary === 'string') active.add(secondary);
-
-    return {
-      attributeEffects: [
-        {
-          kind: 'flat',
-          to: 'Power',
-          amount: ownerAttributeBonusNumber(profile, 'power'),
-          feedsConversions: 'none',
-          // Fulgor's debuff ignores Polyphony Power; ordinary strikes and previews still receive it.
-          enabled: active.has('Fire') && !context.event?.metadata?.elementalistFulgorDamageOverTime
-        },
-        {
-          kind: 'flat',
-          to: 'Ferocity',
-          amount: ownerAttributeBonusNumber(profile, 'ferocity'),
-          feedsConversions: 'none',
-          enabled: active.has('Air')
-        },
-        {
-          kind: 'flat',
-          to: 'Healing Power',
-          amount: ownerAttributeBonusNumber(profile, 'healingPower'),
-          feedsConversions: 'none',
-          enabled: active.has('Water')
-        },
-        {
-          kind: 'flat',
-          to: 'Condition Damage',
-          amount: ownerAttributeBonusNumber(profile, 'conditionDamage'),
-          feedsConversions: 'none',
-          enabled: active.has('Earth')
-        }
-      ]
-    };
-  }
+  attributes: bindAttributeRule(elementalistAttributes.ELEMENTAL_POLYPHONY, (c: ElementalistModifierContext) => ({
+    attunement: primaryAttunement(c),
+    secondaryAttunement:
+      readProfessionSpecializationState<{ secondaryAttunement?: string }>(c.runtime?.profession, 'Weaver')
+        ?.secondaryAttunement ?? c.config?.secondaryAttunement,
+    fulgor: !!c.event?.metadata?.elementalistFulgorDamageOverTime
+  }))
 });
 
 const superiorElements = defineTrait({

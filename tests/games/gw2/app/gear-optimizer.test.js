@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { RUNE_DATA, RUNE_NAMES, SIGIL_NAMES } from '@kadenar/gw2-build-calculator/equipment';
 
 import { calculateAttributePreview } from '#gw2/app/build/attribute-preview-calculation.js';
 import {
@@ -34,8 +35,6 @@ import {
   retainOptimizerCandidate,
   verifyOptimizerScore
 } from '#gw2/app/optimizer/gear/search.js';
-import { RUNE_DATA, RUNE_NAMES } from '#gw2/platform/equipment/gear/runes.js';
-import { SIGIL_NAMES } from '#gw2/platform/equipment/sigils/catalog.js';
 import { normalizeTransitionDelays } from '#gw2/platform/execution/transition-lockouts.js';
 import { GUARDIAN_SKILL_IDS } from '#gw2/professions/guardian/data/ids.js';
 import { NECROMANCER_SKILL_IDS } from '#gw2/professions/necromancer/data/ids.js';

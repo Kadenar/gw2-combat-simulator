@@ -1,10 +1,12 @@
+import { rangerAttributes } from '@kadenar/gw2-build-calculator/professions/ranger';
+
 // Profile materialization owns ordinary payload fields; local handlers retain admission and delivery context.
 import { gw2EffectExpiresAt } from '#gw2/platform/combat/effect-timing.js';
 import { MODIFIER_TARGET } from '#gw2/platform/combat/modifiers.js';
 import { boonActive, buffActive, skillForEvent } from '#gw2/platform/combat/query/runtime-query.js';
 import { consumeCharge, createChargeGrant } from '#gw2/platform/combat/resources/charges.js';
 import { isGw2PlayerModifierOwnedEvent } from '#gw2/platform/combat/state/event-ownership.js';
-import { ACTOR, BOON, CONDITION, WEAPON, type BoonId } from '#gw2/platform/constants.js';
+import { ACTOR, BOON, CONDITION, type BoonId } from '#gw2/platform/constants.js';
 import type { Gw2ResolverEvent } from '#gw2/platform/events/resolver-event.js';
 import type { ResolvedCriticalHitOptions } from '#gw2/platform/profession-definition/critical-proc-handler.js';
 import { criticalProcHandler } from '#gw2/platform/profession-definition/critical-proc-handler.js';
@@ -12,11 +14,10 @@ import type { MechanicQueriesOf } from '#gw2/platform/profession-definition/mech
 import type { NativeResolvedDamageDetails } from '#gw2/platform/profession-definition/module-types.js';
 import { professionCoreState } from '#gw2/platform/profession-definition/state.js';
 import { emitTraitProfile } from '#gw2/platform/profession-definition/trait-emission.js';
-import { defineTrait } from '#gw2/platform/profession-definition/traits.js';
+import { bindAttributeRule, defineTrait, weaponFacts } from '#gw2/platform/profession-definition/traits.js';
 import type { TriggerPointInput } from '#gw2/platform/profession-definition/trigger-points.js';
 import { onTriggerPoint } from '#gw2/platform/profession-definition/trigger-rules.js';
 import {
-  attributeBonusNumber,
   balanceNumber,
   balanceProfileNumber,
   effectNumber,
@@ -235,45 +236,15 @@ export const fangAndClaw = defineTrait({
 /** Owns Strider's Strength's live tuning and trait behavior. */
 export const stridersStrength = defineTrait({
   id: TRAIT.STRIDERS_STRENGTH,
-  balance: { conditionalAttributeBonuses: { power: 240 }, attributeBonuses: { power: 120 } },
-  attributes: ({ balanceContext: profileContext, loadout, weaponSet }) => {
-    const weapons = weaponSet === 2 ? loadout.alternateWeapons : loadout.weapons;
-    return {
-      attributeEffects: [
-        {
-          kind: 'flat',
-          to: 'Power',
-          amount: attributeBonusNumber(
-            profileContext.catalog,
-            TRAIT.STRIDERS_STRENGTH,
-            'power',
-            weapons.includes(WEAPON.SWORD) ? 'conditionalAttributeBonuses' : 'attributeBonuses'
-          ),
-          // Both the permanent and sword-dependent Power bonuses feed conversions.
-          feedsConversions: 'all'
-        }
-      ]
-    };
-  }
+  balance: rangerAttributes.STRIDERS_STRENGTH.balance,
+  attributes: bindAttributeRule(rangerAttributes.STRIDERS_STRENGTH, weaponFacts)
 });
 
 /** Owns Vicious Quarry's live tuning and trait behavior. */
 export const viciousQuarry = defineTrait({
   id: TRAIT.VICIOUS_QUARRY,
-  balance: { criticalChance: 0.15, attributeBonuses: { ferocity: 250 } },
-  attributes: ({ balanceContext: profileContext, loadout }) => {
-    return {
-      attributeEffects: [
-        {
-          kind: 'flat',
-          to: 'Ferocity',
-          amount: attributeBonusNumber(profileContext.catalog, TRAIT.VICIOUS_QUARRY, 'ferocity'),
-          feedsConversions: 'none',
-          enabled: loadout.assumptions.fury !== false
-        }
-      ]
-    };
-  },
+  balance: { ...rangerAttributes.VICIOUS_QUARRY.balance, criticalChance: 0.15 },
+  attributes: bindAttributeRule(rangerAttributes.VICIOUS_QUARRY, (c) => ({ fury: c.loadout.assumptions.fury })),
   modifierRules: [
     {
       order: 5,

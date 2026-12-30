@@ -1,3 +1,6 @@
+import { necromancerAttributes } from '@kadenar/gw2-build-calculator/professions/necromancer';
+import { TRAIT_LINES } from '@kadenar/gw2-build-calculator/traits/necromancer';
+
 // Profile materialization owns ordinary payload fields; local handlers retain admission and delivery context.
 import { hasTrait } from '#gw2/platform/builds/selected-traits.js';
 import { quantizeGw2ActionDurationUp } from '#gw2/platform/combat/action-tick.js';
@@ -10,7 +13,7 @@ import type { Gw2ResolverEvent } from '#gw2/platform/events/resolver-event.js';
 import type { RuntimeCast } from '#gw2/platform/execution/cast-contracts.js';
 import { professionCoreState } from '#gw2/platform/profession-definition/state.js';
 import { emitTraitProfile } from '#gw2/platform/profession-definition/trait-emission.js';
-import { defineTrait, traitAttributeEffects } from '#gw2/platform/profession-definition/traits.js';
+import { bindAttributeRule, defineTrait } from '#gw2/platform/profession-definition/traits.js';
 import type { TriggerPointInput } from '#gw2/platform/profession-definition/trigger-points.js';
 import { onTriggerPoint } from '#gw2/platform/profession-definition/trigger-rules.js';
 import {
@@ -26,7 +29,6 @@ import { necromancerActiveMinionCompanionIds } from '#gw2/professions/necromance
 import { necromancerStrike } from '#gw2/professions/necromancer/core/mechanics/trigger-points.js';
 import type { TasteForBloodGrant } from '#gw2/professions/necromancer/core/state.js';
 import { NECROMANCER_SKILL_IDS as ID, NECROMANCER_TRAIT_IDS as TRAIT } from '#gw2/professions/necromancer/data/ids.js';
-import { TRAIT_LINES } from '#gw2/professions/necromancer/data/trait-lines.js';
 import type {
   NecromancerResolverContext,
   NecromancerResolverEvent,
@@ -39,8 +41,8 @@ import { activeBatchCount } from '#kernel/resources/batch.js';
 /** Grant Last Rites' full-health Healing Power once in either build or raw runtime attributes. */
 export const lastRites = defineTrait({
   id: TRAIT.LAST_RITES,
-  balance: { attributeBonuses: { healingPower: 150 } },
-  attributes: traitAttributeEffects(TRAIT.LAST_RITES, [{ kind: 'flat', to: 'Healing Power', feedsConversions: 'all' }])
+  balance: necromancerAttributes.LAST_RITES.balance,
+  attributes: bindAttributeRule(necromancerAttributes.LAST_RITES)
 });
 
 /** Owns Vampiric tuning and behavior at its existing execution boundaries. */

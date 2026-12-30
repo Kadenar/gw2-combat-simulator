@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { canEquipWeaponSigil, normalizeWeaponSigils } from '@kadenar/gw2-build-calculator/equipment';
 
 import {
   captureGearOptimizerRequest,
@@ -8,7 +9,7 @@ import {
   optimizerEquipment
 } from '#gw2/app/optimizer/gear/search.js';
 import { SIGIL_DATA } from '#gw2/platform/equipment/sigils/data.js';
-import { canEquipWeaponSigil, normalizeWeaponSigils, setWeaponSigil } from '#gw2/platform/equipment/sigils/loadout.js';
+import { setWeaponSigil } from '#gw2/platform/equipment/sigils/loadout.js';
 import { mesmerAppAdapter as adapter } from '#gw2/professions/mesmer/app/app-definition.js';
 
 // Check the shared selection rule at every socket so alternate sets cannot bypass exclusivity.

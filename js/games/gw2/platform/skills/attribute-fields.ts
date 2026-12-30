@@ -1,4 +1,5 @@
-import { ATTRIBUTE_NAMES } from '#gw2/platform/attributes/inputs.js';
+import { ATTRIBUTE_NAMES } from '@kadenar/gw2-build-calculator/attributes';
+
 import { numberField, type FieldSpecs } from '#gw2/platform/skills/field-specs.js';
 
 /** Named grant maps share validation and patch controls; the owner decides when each group applies. */

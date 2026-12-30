@@ -1,4 +1,7 @@
 /** Project palette selection, readiness, resources, and placement from captured facts without reading application state. */
+import { weaponSigilsForSet } from '@kadenar/gw2-build-calculator/equipment';
+import type { Gw2WeaponDataEntry } from '@kadenar/gw2-build-calculator/equipment';
+
 import type { ProfessionIsSkillAvailable } from '#gw2/app/build/types.js';
 import type { RotationProfessionState } from '#gw2/app/rotation/context.js';
 import { rotationHotkeyActionForSkillName, rotationLoadoutHotkeyActions } from '#gw2/app/rotation/hotkeys.js';
@@ -26,9 +29,8 @@ import type { FixedSlotLoadout, SlotLoadoutContext } from '#gw2/platform/builds/
 import type { Gw2CanonicalBuild } from '#gw2/platform/builds/types.js';
 import { effectStateValue } from '#gw2/platform/combat/effect-state.js';
 import { SHARED_FGS_KIND } from '#gw2/platform/equipment/rotation-effects.js';
-import { weaponSigilsForSet } from '#gw2/platform/equipment/sigils/loadout.js';
 import { defaultWeaponSkillMatchesSet } from '#gw2/platform/equipment/weapons/skill-matcher.js';
-import type { Gw2WeaponDataEntry, Gw2WeaponSkillMatcher } from '#gw2/platform/equipment/weapons/types.js';
+import type { Gw2WeaponSkillMatcher } from '#gw2/platform/equipment/weapons/types.js';
 import { autoattackChainSkillAvailable } from '#gw2/platform/execution/autoattack-chains.js';
 import { summonQuicknessCastTimeMs } from '#gw2/platform/execution/cast-timing.js';
 import { skillFlipVisible, type SkillFlipWindows } from '#gw2/platform/execution/skill-flips.js';

@@ -1,4 +1,5 @@
-import type { Gw2ResolvedStats } from '#gw2/platform/attributes/stats.js';
+import type { Gw2ResolvedStats } from '@kadenar/gw2-build-calculator/attributes';
+
 import type { Gw2CriticalResult } from '#gw2/platform/combat-calculation/combat-query.js';
 import { expectedCritMultiplier, STANDARD_TARGET_ARMOR, strikeDamage } from '#gw2/platform/combat/formulas.js';
 import type { Gw2ModifierContribution } from '#gw2/platform/combat/modifiers.js';

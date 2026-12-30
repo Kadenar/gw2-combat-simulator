@@ -1,6 +1,7 @@
 /** Executes explicit preparation and shared buffs through accepted effect storage. */
-import { ownerAttributeEffects } from '#gw2/platform/attributes/passives.js';
-import type { Gw2AttributeContributions } from '#gw2/platform/attributes/types.js';
+import { ownerAttributeEffects } from '@kadenar/gw2-build-calculator/attributes';
+import type { Gw2AttributeContributions } from '@kadenar/gw2-build-calculator/attributes';
+
 import type { RotationEffectCommand } from '#gw2/platform/builds/rotation.js';
 import { gw2Time } from '#gw2/platform/combat/clock.js';
 import type { BuffStatePolicy } from '#gw2/platform/combat/effect-state.js';

@@ -191,7 +191,12 @@ export default defineConfig(({ command, mode }) => ({
     watch: { ignored: ['**/.scratch/**', '**/.tmp/**', '**/.lavish/**', '**/dist/**', '**/reference-repos/**'] }
   },
   // Keep all local artwork under images, with one alias independent of JavaScript and CSS source depth.
-  resolve: { alias: { '@images': path.resolve('images') } },
+  resolve: {
+    alias: {
+      '@images': path.resolve('images'),
+      '@kadenar/gw2-build-calculator': path.resolve('packages/build-calculator/src')
+    }
+  },
   plugins: [
     renderProfessionPages(),
     copyRuntimeData(),

@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-
-import { baseAttributeInputs } from '#gw2/platform/attributes/inputs.js';
 import {
   FEROCITY_PER_CRITICAL_DAMAGE_MULTIPLIER,
   PRECISION_PER_CRITICAL_CHANCE_FRACTION
-} from '#gw2/platform/combat/formulas.js';
+} from '@kadenar/gw2-build-calculator/attributes';
+import { SIGIL_IDS } from '@kadenar/gw2-build-calculator/equipment';
+
+import { baseAttributeInputs } from '#gw2/platform/attributes/inputs.js';
 import { createLiveEffects } from '#gw2/platform/combat/live-effects.js';
 import { targetHealthBelow } from '#gw2/platform/combat/query/runtime-query.js';
 import { gw2BoonApplicationRecipients } from '#gw2/platform/combat/state/allied-players.js';
@@ -18,7 +19,6 @@ import {
   relicStrikeMultiplier
 } from '#gw2/platform/equipment/relics/query.js';
 import { createRelicRuntime } from '#gw2/platform/equipment/relics/runtime.js';
-import { SIGIL_IDS } from '#gw2/platform/equipment/sigils/data.js';
 import { gw2SigilIds } from '#gw2/platform/equipment/sigils/loadout.js';
 import { severanceCriticalContribution } from '#gw2/platform/equipment/sigils/severance.js';
 import { createGw2ResolverRuntimeState } from '#gw2/platform/resolver/runtime-state.js';

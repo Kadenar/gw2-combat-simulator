@@ -5,11 +5,11 @@
  * from, and the codec that migrates, validates, and adapts stored builds for the
  * application shell. Schema-version bumps and field additions belong here.
  */
+import { DEFAULT_WEAPON_SIGILS, GEAR_SLOTS, normalizeWeaponSigils } from '@kadenar/gw2-build-calculator/equipment';
+
 import { SelectedSkillMigrationError } from '#gw2/platform/builds/codec.js';
 import type { UnvalidatedBuildRecord } from '#gw2/platform/builds/types.js';
 import { WEAPON } from '#gw2/platform/constants.js';
-import { GEAR_SLOTS } from '#gw2/platform/equipment/gear/slots.js';
-import { DEFAULT_WEAPON_SIGILS, normalizeWeaponSigils } from '#gw2/platform/equipment/sigils/loadout.js';
 import { selectorRootSkillId } from '#gw2/platform/skills/selectors.js';
 import { ELEMENTALIST_ASSUMPTION_CONTROLS } from '#gw2/professions/elementalist/build/assumptions.js';
 import { migrateElementalistGlyphSelections } from '#gw2/professions/elementalist/build/glyph-migration.js';

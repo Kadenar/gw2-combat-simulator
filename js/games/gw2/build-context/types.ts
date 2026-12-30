@@ -1,10 +1,9 @@
+import type { Gw2FinalizedAttributeResult } from '@kadenar/gw2-build-calculator/attributes';
+
 import type { NativePatchAuthoringContract } from '#gw2/integrations/patches/authoring/module-types.js';
 import type { PatchPreview } from '#gw2/integrations/patches/authoring/patches.js';
 import type { PatchSelection, ResolvedPatch } from '#gw2/integrations/patches/selection.js';
-import type {
-  Gw2AttributeContributionCalculator,
-  Gw2FinalizedAttributeResult
-} from '#gw2/platform/attributes/types.js';
+import type { Gw2AttributeContributionCalculator } from '#gw2/platform/attributes/types.js';
 import type { ResolvedSkillLoadout } from '#gw2/platform/builds/skill-loadout.js';
 import type { Gw2CanonicalBuild, ProfessionAssumptionControl } from '#gw2/platform/builds/types.js';
 import type { BoonId } from '#gw2/platform/constants.js';

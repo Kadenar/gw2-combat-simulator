@@ -1,3 +1,5 @@
+import { elementalistAttributes } from '@kadenar/gw2-build-calculator/professions/elementalist';
+
 // Profile materialization owns ordinary payload fields; local handlers retain admission and delivery context.
 import { hasTrait } from '#gw2/platform/builds/selected-traits.js';
 import { gw2TimerDeadline } from '#gw2/platform/combat/effect-timing.js';
@@ -11,17 +13,15 @@ import type { SimulationEvent } from '#gw2/platform/events/events.js';
 import type { RuntimeCast } from '#gw2/platform/execution/cast-contracts.js';
 import { professionCoreState } from '#gw2/platform/profession-definition/state.js';
 import { emitTraitProfile } from '#gw2/platform/profession-definition/trait-emission.js';
-import { defineTrait } from '#gw2/platform/profession-definition/traits.js';
+import { bindAttributeRule, defineTrait } from '#gw2/platform/profession-definition/traits.js';
 import { onTriggerPoint } from '#gw2/platform/profession-definition/trigger-rules.js';
 import {
   balanceNumber,
   balanceProfileNumber,
-  ownerAttributeBonusNumber,
   requireBalanceProfile,
   requireEffect
 } from '#gw2/platform/skills/balance-profiles.js';
 import type { Skill, SkillId } from '#gw2/platform/skills/types.js';
-import { type ElementalistConfig } from '#gw2/professions/elementalist/build/types.js';
 import { elementalistBuffRequest } from '#gw2/professions/elementalist/core/events.js';
 import type {
   ElementalistEntryTransition,
@@ -177,34 +177,13 @@ const galvanicEnchantment = defineTrait({
 /** Owns Enhanced Potency tuning at its existing execution boundaries. */
 const enhancedPotency = defineTrait({
   id: TRAIT.ENHANCED_POTENCY,
-  balance: { criticalChance: 0.15, attributeBonuses: { ferocity: 75 }, attributePerStack: 5 },
+  balance: { ...elementalistAttributes.ENHANCED_POTENCY.balance, criticalChance: 0.15 },
   // Selection gates both elemental bonuses; live boons never become ordinary conversion inputs.
-  attributes(context) {
-    const config: ElementalistConfig | undefined = context.config;
-    const profile = requireBalanceProfile(context.balanceContext.catalog, TRAIT.ENHANCED_POTENCY);
-
-    return {
-      attributeEffects: [
-        {
-          kind: 'flat',
-          to: 'Ferocity',
-          amount: ownerAttributeBonusNumber(profile, 'ferocity'),
-          feedsConversions: 'none',
-          enabled:
-            config?.evokerElement === 'Air' &&
-            (context.query?.furyActiveAt(context.time, context.runtime, context.event) ??
-              boonActive(context, BOON.FURY))
-        },
-        {
-          kind: 'flat',
-          to: 'Condition Damage',
-          amount: elementalistMightStacks(context) * balanceProfileNumber(profile, 'attributePerStack'),
-          feedsConversions: 'none',
-          enabled: config?.evokerElement === 'Fire'
-        }
-      ]
-    };
-  },
+  attributes: bindAttributeRule(elementalistAttributes.ENHANCED_POTENCY, (c: ElementalistModifierContext) => ({
+    evokerElement: c.config?.evokerElement,
+    fury: c.query?.furyActiveAt(c.time, c.runtime, c.event) ?? boonActive(c, BOON.FURY),
+    might: elementalistMightStacks(c)
+  })),
   modifierRules: [
     {
       id: 'elementalist.enhanced-potency-air',

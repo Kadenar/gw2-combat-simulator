@@ -1,10 +1,10 @@
 /** Calculates isolated conditional attributes from preview inputs without changing the saved build. */
+import { ATTRIBUTE_KEYS, CONDITION_DURATION_KEYS, derivedAttribute } from '@kadenar/gw2-build-calculator/attributes';
+
 import { attributePreviewControls, normalizeAttributePreview } from '#gw2/app/build/attribute-preview-controls.js';
 import { samplePlayerAttributes } from '#gw2/app/build/attribute-sample.js';
 import { createIsolatedPreview } from '#gw2/app/build/isolated-preview.js';
 import type { AttributePreviewState } from '#gw2/app/build/types.js';
-import { derivedAttribute } from '#gw2/platform/attributes/calculation.js';
-import { ATTRIBUTE_KEYS, CONDITION_DURATION_KEYS } from '#gw2/platform/attributes/inputs.js';
 import { GW2_STANDARD_BOONS } from '#gw2/platform/combat/boons.js';
 import { BOON } from '#gw2/platform/constants.js';
 import { relicConditionDurationBonus } from '#gw2/platform/equipment/relics/query.js';

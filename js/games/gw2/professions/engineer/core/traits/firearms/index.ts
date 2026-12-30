@@ -1,3 +1,5 @@
+import { engineerAttributes } from '@kadenar/gw2-build-calculator/professions/engineer';
+
 import { hasTrait } from '#gw2/platform/builds/selected-traits.js';
 import { MODIFIER_TARGET, type Gw2ModifierContext } from '#gw2/platform/combat/modifiers.js';
 import { buffActive, skillForEvent } from '#gw2/platform/combat/query/runtime-query.js';
@@ -6,10 +8,9 @@ import { ACTOR, BOON, CONDITION, RECIPIENT, WEAPON } from '#gw2/platform/constan
 import { criticalProcHandler } from '#gw2/platform/profession-definition/critical-proc-handler.js';
 import type { NativeResolvedDamageDetails } from '#gw2/platform/profession-definition/module-types.js';
 import { emitTraitProfile } from '#gw2/platform/profession-definition/trait-emission.js';
-import { defineTrait, traitAttributeEffects } from '#gw2/platform/profession-definition/traits.js';
+import { bindAttributeRule, defineTrait } from '#gw2/platform/profession-definition/traits.js';
 import { onTriggerPoint } from '#gw2/platform/profession-definition/trigger-rules.js';
 import {
-  attributeBonusNumber,
   balanceNumber,
   balanceProfileNumber,
   procChance,
@@ -32,6 +33,7 @@ const SERRATED_STEEL_PROC_RATE_ID = 'engineer.serrated-steel';
 export const serratedSteel = defineTrait({
   id: TRAIT.SERRATED_STEEL,
   balance: {
+    ...engineerAttributes.SERRATED_STEEL.balance,
     procRate: {
       id: SERRATED_STEEL_PROC_RATE_ID,
       traitId: TRAIT.SERRATED_STEEL,
@@ -39,14 +41,9 @@ export const serratedSteel = defineTrait({
       opportunity: 'eligible critical hit'
     },
     procChance: 0.33,
-    durationMultiplier: 0.33,
     effects: [{ name: CONDITION.BLEEDING, type: 'condition', condition: CONDITION.BLEEDING, stacks: 1, duration: 3 }]
   },
-  attributes: ({ balanceContext }) => ({
-    traitDurations: {
-      'Bleeding Duration': 100 * balanceNumber(balanceContext.catalog, TRAIT.SERRATED_STEEL, 'durationMultiplier')
-    }
-  }),
+  attributes: bindAttributeRule(engineerAttributes.SERRATED_STEEL),
   // Core critical procs open the strike package, ahead of the explosion rewards.
   triggers: [
     {
@@ -75,24 +72,11 @@ export const serratedSteel = defineTrait({
 export const noScope = defineTrait({
   id: TRAIT.NO_SCOPE,
   balance: {
+    ...engineerAttributes.NO_SCOPE.balance,
     internalCooldown: 8,
-    attributeBonuses: { ferocity: 150 },
     effects: [{ name: BOON.FURY, type: 'boon', boon: BOON.FURY, stacks: 1, duration: 4 }]
   },
-  attributes: ({ balanceContext: profileContext, loadout }) => {
-    const engineerBuild = loadout;
-    return {
-      attributeEffects: [
-        {
-          kind: 'flat',
-          to: 'Ferocity',
-          amount: attributeBonusNumber(profileContext.catalog, TRAIT.NO_SCOPE, 'ferocity'),
-          feedsConversions: 'none',
-          enabled: engineerBuild.assumptions.fury !== false
-        }
-      ]
-    };
-  },
+  attributes: bindAttributeRule(engineerAttributes.NO_SCOPE, (c) => ({ fury: c.loadout.assumptions.fury })),
   // Core critical procs open the strike package, ahead of the explosion rewards.
   triggers: [
     {
@@ -114,15 +98,11 @@ export const noScope = defineTrait({
 export const incendiaryPowder = defineTrait({
   id: TRAIT.INCENDIARY_POWDER,
   balance: {
+    ...engineerAttributes.INCENDIARY_POWDER.balance,
     internalCooldown: 10,
-    durationMultiplier: 0.33,
     effects: [{ name: CONDITION.BURNING, type: 'condition', condition: CONDITION.BURNING, stacks: 1, duration: 8 }]
   },
-  attributes: ({ balanceContext }) => ({
-    traitDurations: {
-      'Burning Duration': 100 * balanceNumber(balanceContext.catalog, TRAIT.INCENDIARY_POWDER, 'durationMultiplier')
-    }
-  }),
+  attributes: bindAttributeRule(engineerAttributes.INCENDIARY_POWDER),
   // Core critical procs open the strike package, ahead of the explosion rewards.
   triggers: [
     {
@@ -149,11 +129,11 @@ export const incendiaryPowder = defineTrait({
 export const thermalVision = defineTrait({
   id: TRAIT.THERMAL_VISION,
   balance: {
+    ...engineerAttributes.THERMAL_VISION.balance,
     conditionDamageIncrease: 0.05,
-    attributeBonuses: { expertise: 150 },
     effects: [{ name: 'thermal-vision', type: 'buff', kind: 'thermal-vision', stacks: 1, duration: 4 }]
   },
-  attributes: traitAttributeEffects(TRAIT.THERMAL_VISION, [{ kind: 'flat', to: 'Expertise', feedsConversions: 'all' }]),
+  attributes: bindAttributeRule(engineerAttributes.THERMAL_VISION),
   modifierRules: [
     {
       order: -8,
@@ -200,10 +180,8 @@ export const hematicFocus = defineTrait({
 
 export const chemicalRounds = defineTrait({
   id: TRAIT.CHEMICAL_ROUNDS,
-  balance: { conditionDurationMultiplier: 4 / 3, attributeBonuses: { conditionDamage: 120 } },
-  attributes: traitAttributeEffects(TRAIT.CHEMICAL_ROUNDS, [
-    { kind: 'flat', to: 'Condition Damage', feedsConversions: 'all' }
-  ]),
+  balance: { ...engineerAttributes.CHEMICAL_ROUNDS.balance, conditionDurationMultiplier: 4 / 3 },
+  attributes: bindAttributeRule(engineerAttributes.CHEMICAL_ROUNDS),
   // Keep the pistol multiplier outside the capped duration stage.
   modifierRules: [
     {

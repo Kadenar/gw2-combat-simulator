@@ -1,6 +1,7 @@
+import { TRAIT_LINES } from '@kadenar/gw2-build-calculator/traits/thief';
+
 import { createNativeModuleData } from '#gw2/platform/profession-definition/assemble-module-catalog.js';
 import { defineNativeModule } from '#gw2/platform/profession-definition/profession.js';
-import { TRAIT_LINES } from '#gw2/professions/thief/data/trait-lines.js';
 import { SPECTER_SKILL_FIELDS } from '#gw2/professions/thief/specializations/specter/catalog-fields.js';
 import { specterHooks } from '#gw2/professions/thief/specializations/specter/hooks.js';
 import { specterUi } from '#gw2/professions/thief/specializations/specter/presentation.js';

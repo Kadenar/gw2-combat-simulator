@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { SIGIL_IDS } from '@kadenar/gw2-build-calculator/equipment';
 
 import { simulationEventLogRows } from '#gw2/app/results/event-log.js';
 import { baseAttributeInputs } from '#gw2/platform/attributes/inputs.js';
@@ -7,7 +8,6 @@ import { createDiscreteResourceClock } from '#gw2/platform/combat/resources/cloc
 import { createEnduranceController } from '#gw2/platform/combat/resources/endurance-controller.js';
 import { createResourceController } from '#gw2/platform/combat/resources/resource-controller.js';
 import { RELIC_IDS } from '#gw2/platform/equipment/relics/data.js';
-import { SIGIL_IDS } from '#gw2/platform/equipment/sigils/data.js';
 import { createCastQueries } from '#gw2/platform/execution/cast-contracts.js';
 import { createCooldownController } from '#gw2/platform/execution/cooldowns.js';
 import { defineNativeModule, defineNativeProfession } from '#gw2/platform/profession-definition/profession.js';

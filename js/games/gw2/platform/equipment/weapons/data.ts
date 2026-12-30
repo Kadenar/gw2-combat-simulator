@@ -1,47 +1,7 @@
-/** Combines shared weapon-family strength with profession-owned weapon availability. */
-import { WEAPON } from '#gw2/platform/constants.js';
-import { weaponStrengthMidpoint, weaponStrengthProfile } from '#gw2/platform/equipment/weapons/strength.js';
-import type { Gw2WeaponDataEntry } from '#gw2/platform/equipment/weapons/types.js';
+/** Combine shared weapon stats with profession-specific hand restrictions. */
+import { WEAPON_DATA, type Gw2WeaponDataEntry } from '@kadenar/gw2-build-calculator/equipment';
+
 import type { CanonicalCatalog } from '#gw2/platform/skills/types.js';
-
-// ─── Weapon Data ──────────────────────────────────────────────────────────────
-// wielding: 'mh' = main-hand only, 'oh' = off-hand only,
-//           'mh+oh' = either hand, '2h' = two-handed, '-' = special
-function weaponData(wielding: string, weaponStrengthProfileId: string): Readonly<Gw2WeaponDataEntry> {
-  const profile = weaponStrengthProfile(weaponStrengthProfileId);
-  return Object.freeze({
-    wielding,
-    weaponStrengthProfileId: profile.id,
-    weaponStrength: weaponStrengthMidpoint(profile)
-  });
-}
-
-export const WEAPON_DATA: Readonly<Record<string, Readonly<Gw2WeaponDataEntry>>> = {
-  // Broadly available in either hand; profession catalogs narrow these.
-  [WEAPON.AXE]: weaponData('mh+oh', 'weapon.axe'),
-  [WEAPON.DAGGER]: weaponData('mh+oh', 'weapon.dagger'),
-  [WEAPON.MACE]: weaponData('mh+oh', 'weapon.mace'),
-  [WEAPON.SCEPTER]: weaponData('mh', 'weapon.scepter'),
-  // Main-hand or off-hand
-  [WEAPON.SWORD]: weaponData('mh+oh', 'weapon.sword'),
-  // Off-hand only
-  [WEAPON.FOCUS]: weaponData('oh', 'weapon.focus'),
-  [WEAPON.PISTOL]: weaponData('mh+oh', 'weapon.pistol'),
-  [WEAPON.SHIELD]: weaponData('oh', 'weapon.shield'),
-  [WEAPON.TORCH]: weaponData('oh', 'weapon.torch'),
-  [WEAPON.WARHORN]: weaponData('oh', 'weapon.warhorn'),
-  // Two-handed
-  [WEAPON.GREATSWORD]: weaponData('2h', 'weapon.greatsword'),
-  [WEAPON.HAMMER]: weaponData('2h', 'weapon.hammer'),
-  [WEAPON.LONGBOW]: weaponData('2h', 'weapon.longbow'),
-  [WEAPON.RIFLE]: weaponData('2h', 'weapon.rifle'),
-  [WEAPON.SHORTBOW]: weaponData('2h', 'weapon.shortbow'),
-  [WEAPON.SPEAR]: weaponData('2h', 'weapon.spear'),
-  [WEAPON.STAFF]: weaponData('2h', 'weapon.staff'),
-  // Special / internal
-  Unequipped: weaponData('-', 'nonweapon.unequipped'),
-  'Profession mechanic': weaponData('-', 'nonweapon.profession-mechanic')
-};
 
 function derivedProfessionWielding(catalog: CanonicalCatalog, weapon: string, fallback: string): string {
   const explicit = catalog.weaponHands.get(weapon);

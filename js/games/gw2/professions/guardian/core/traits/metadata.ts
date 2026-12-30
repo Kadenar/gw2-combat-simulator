@@ -1,5 +1,6 @@
+import { TRAIT_LINES } from '@kadenar/gw2-build-calculator/traits/guardian';
+
 import type { SkillId } from '#gw2/platform/skills/types.js';
-import { TRAIT_LINES } from '#gw2/professions/guardian/data/trait-lines.js';
 
 const TRAIT_BY_ID = new Map(
   TRAIT_LINES.flatMap((specialization) => [...specialization.minorTraits, ...specialization.majorTraits.flat()]).map(

@@ -1,8 +1,8 @@
 // Ambush spores retain their source skill while sampling strength independently and granting Let Loose only once.
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { weaponStrengthProfile } from '@kadenar/gw2-build-calculator/equipment';
 
-import { weaponStrengthProfile } from '#gw2/platform/equipment/weapons/strength.js';
 import { RANGER_SKILL_IDS as ID, RANGER_TRAIT_IDS as TRAIT } from '#gw2/professions/ranger/data/ids.js';
 import { runRanger } from '#tests/helpers/ranger-simulation.js';
 

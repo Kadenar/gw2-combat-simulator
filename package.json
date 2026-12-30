@@ -2,6 +2,9 @@
   "name": "gw2-combat-simulator",
   "version": "2.0.0",
   "private": true,
+  "workspaces": [
+    "packages/build-calculator"
+  ],
   "type": "module",
   "imports": {
     "#gw2/*": {
@@ -35,13 +38,14 @@
     "build": "npm run clean && npm run build:modules && npm run build:site",
     "build:github-pages": "npm run clean && npm run build:modules && npm run build:site -- --mode github-pages",
     "build:dev": "npm run clean && npm run build:modules && npm run build:site -- --mode development",
-    "build:modules": "tsc -p tsconfig.build.json",
+    "build:calculator": "npm run build --workspace @kadenar/gw2-build-calculator",
+    "build:modules": "npm run build:calculator && tsc -p tsconfig.build.json",
     "build:site": "vite build",
     "pretest": "npm run build",
     "test": "npm run test:node",
     "test:node": "node --test",
     "test:browser": "playwright test",
-    "typecheck": "tsc -p tsconfig.typecheck.json",
+    "typecheck": "npm run build:calculator && tsc -p tsconfig.typecheck.json",
     "check": "npm run format:check && npm run lint && npm run build && npm run test:node && npm run typecheck && node scripts/build/check-dist.mjs && node scripts/build/check-site.mjs",
     "check:all": "npm run check && npm run test:browser",
     "format": "prettier --write . \"!.tmp/**\" && eslint . --fix",

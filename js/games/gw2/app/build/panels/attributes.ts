@@ -1,9 +1,10 @@
 /** Renders attribute values and isolated preview controls with panel-owned display ordering and formatting. */
+import { CONDITION_DURATION_ATTRIBUTES, PRIMARY_ATTRIBUTES } from '@kadenar/gw2-build-calculator/attributes';
+
 import { calculateAttributePreview } from '#gw2/app/build/attribute-preview-calculation.js';
 import { attributePreviewControls, normalizeAttributePreview } from '#gw2/app/build/attribute-preview-controls.js';
 import type { AttributePreviewState } from '#gw2/app/build/types.js';
 import type { ProfessionAppState } from '#gw2/app/types.js';
-import { CONDITION_DURATION_ATTRIBUTES, PRIMARY_ATTRIBUTES } from '#gw2/platform/attributes/calculation.js';
 import type { AttributePreviewValues } from '#gw2/platform/profession-presentation/attribute-preview.js';
 import { escapeHtml as esc } from '#ui/shared/html.js';
 

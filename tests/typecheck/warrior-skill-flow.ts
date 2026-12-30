@@ -1,3 +1,5 @@
+import { TRAIT_LINES } from '@kadenar/gw2-build-calculator/traits/warrior';
+
 import {
   assembleNativeRuntimeCatalog,
   createNativeModuleData,
@@ -10,7 +12,6 @@ import { materializeSkillDefinitions } from '#gw2/platform/skills/compose-defini
 import type { Skill, SkillDefinition } from '#gw2/platform/skills/types.js';
 import { warriorCatalog, warriorNativeModules } from '#gw2/professions/warrior/catalog.js';
 import { warriorCoreModule } from '#gw2/professions/warrior/core/module.js';
-import { TRAIT_LINES } from '#gw2/professions/warrior/data/trait-lines.js';
 import { warriorProfession } from '#gw2/professions/warrior/profession.js';
 import type { WarriorRuntimeState, WarriorSkill } from '#gw2/professions/warrior/types.js';
 

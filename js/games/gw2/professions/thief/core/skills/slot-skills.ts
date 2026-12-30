@@ -1,3 +1,5 @@
+import { thiefSignets } from '@kadenar/gw2-build-calculator/professions/signets';
+
 import { selectedSkillIdSet } from '#gw2/platform/builds/selected-skills.js';
 import { ACTOR, BOON, CONDITION, CONTROL, RECIPIENT } from '#gw2/platform/constants.js';
 import { impactEffects } from '#gw2/platform/effects/authoring.js';
@@ -140,7 +142,7 @@ export const THIEF_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, SkillDef
     slot: 'Utility',
     skillFamily: 'Signet',
     // Intrinsic tuning follows this selected skill at its existing lifecycle boundary.
-    attributeBonuses: { power: 180 },
+    attributeBonuses: thiefSignets.ASSASSINS_SIGNET.attributeBonuses,
     activeAttributeBonuses: { power: 540 },
     duration: 5,
     cooldown: 20,
@@ -218,7 +220,7 @@ export const THIEF_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, SkillDef
     slot: 'Utility',
     skillFamily: 'Signet',
     // Intrinsic tuning follows this selected skill at its existing lifecycle boundary.
-    attributeBonuses: { precision: 180 },
+    attributeBonuses: thiefSignets.SIGNET_OF_AGILITY.attributeBonuses,
     enduranceGain: 100,
     cooldown: 30,
     castTimeMs: 0,

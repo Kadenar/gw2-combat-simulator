@@ -1,3 +1,5 @@
+import { elementalistAttributes } from '@kadenar/gw2-build-calculator/professions/elementalist';
+
 // Profile materialization owns ordinary payload fields; local handlers retain admission and delivery context.
 import { hasTrait } from '#gw2/platform/builds/selected-traits.js';
 import { MODIFIER_TARGET } from '#gw2/platform/combat/modifiers.js';
@@ -13,7 +15,7 @@ import type { MechanicCombatContext } from '#gw2/platform/profession-definition/
 import type { NativeResolvedDamageDetails } from '#gw2/platform/profession-definition/module-types.js';
 import { professionCoreState } from '#gw2/platform/profession-definition/state.js';
 import { emitTraitProfile, invokeTraitSkill } from '#gw2/platform/profession-definition/trait-emission.js';
-import { defineTrait, traitAttributeEffects } from '#gw2/platform/profession-definition/traits.js';
+import { bindAttributeRule, defineTrait } from '#gw2/platform/profession-definition/traits.js';
 import { onTriggerPoint } from '#gw2/platform/profession-definition/trigger-rules.js';
 import {
   attributeBonusNumber,
@@ -194,10 +196,8 @@ export const elementalLockdown = defineTrait({
 
 export const elementalEnchantment = defineTrait<ElementalistSkill>({
   id: TRAIT.ELEMENTAL_ENCHANTMENT,
-  balance: { attributeBonuses: { concentration: 180 }, rechargeMultiplier: 0.85 },
-  attributes: traitAttributeEffects(TRAIT.ELEMENTAL_ENCHANTMENT, [
-    { kind: 'flat', to: 'Concentration', feedsConversions: 'none' }
-  ]),
+  balance: { ...elementalistAttributes.ELEMENTAL_ENCHANTMENT.balance, rechargeMultiplier: 0.85 },
+  attributes: bindAttributeRule(elementalistAttributes.ELEMENTAL_ENCHANTMENT),
   rechargeRules: [
     {
       when: (_runtime, skill) => Boolean(skill.overload) || skill.skillFamily === 'Jade Sphere',

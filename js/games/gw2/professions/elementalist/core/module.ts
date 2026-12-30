@@ -1,4 +1,6 @@
-import { ownerAttributeEffects } from '#gw2/platform/attributes/passives.js';
+import { ownerAttributeEffects } from '@kadenar/gw2-build-calculator/attributes';
+import { TRAIT_LINES } from '@kadenar/gw2-build-calculator/traits/elementalist';
+
 import { createNativeModuleData } from '#gw2/platform/profession-definition/assemble-module-catalog.js';
 import { defineNativeModule } from '#gw2/platform/profession-definition/profession.js';
 import { requireSkill } from '#gw2/platform/skills/balance-profiles.js';
@@ -19,7 +21,6 @@ import {
 } from '#gw2/professions/elementalist/core/state.js';
 import { elementalistCoreTraits } from '#gw2/professions/elementalist/core/traits/index.js';
 import { ELEMENTALIST_SKILL_IDS as ID } from '#gw2/professions/elementalist/data/ids.js';
-import { TRAIT_LINES } from '#gw2/professions/elementalist/data/trait-lines.js';
 import { ELEMENTALIST_METADATA_FIELDS } from '#gw2/professions/elementalist/metadata.js';
 import type { ElementalistSkill } from '#gw2/professions/elementalist/types.js';
 import { defineProfessionWeapons } from '#gw2/professions/shared/catalog-data.js';

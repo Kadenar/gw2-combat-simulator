@@ -1,3 +1,5 @@
+import { rangerAttributes } from '@kadenar/gw2-build-calculator/professions/ranger';
+
 // Profile materialization owns ordinary payload fields; local handlers retain admission and delivery context.
 import { hasTrait } from '#gw2/platform/builds/selected-traits.js';
 import { MODIFIER_TARGET } from '#gw2/platform/combat/modifiers.js';
@@ -7,16 +9,10 @@ import type { Gw2ResolverEvent } from '#gw2/platform/events/resolver-event.js';
 import type { MechanicQueriesOf } from '#gw2/platform/profession-definition/mechanic-context.js';
 import { professionCoreState } from '#gw2/platform/profession-definition/state.js';
 import { emitTraitProfile } from '#gw2/platform/profession-definition/trait-emission.js';
-import { defineTrait } from '#gw2/platform/profession-definition/traits.js';
+import { bindAttributeRule, defineTrait, weaponFacts } from '#gw2/platform/profession-definition/traits.js';
 import type { TriggerPointInput } from '#gw2/platform/profession-definition/trigger-points.js';
 import { onTriggerPoint } from '#gw2/platform/profession-definition/trigger-rules.js';
-import {
-  attributeBonusNumber,
-  balanceNumber,
-  ownerAttributeBonusNumber,
-  requireBalanceProfile,
-  requireEffect
-} from '#gw2/platform/skills/balance-profiles.js';
+import { balanceNumber, requireBalanceProfile, requireEffect } from '#gw2/platform/skills/balance-profiles.js';
 import { rangerOwningPetState } from '#gw2/professions/ranger/core/mechanics/actor-state.js';
 import { rangerPetCompanionId } from '#gw2/professions/ranger/core/mechanics/pet-attributes.js';
 import {
@@ -93,29 +89,13 @@ export const poisonMaster = defineTrait<RangerSkill>({
 export const arachnophobia = defineTrait({
   id: TRAIT.ARACHNOPHOBIA,
   balance: {
-    // Torment belongs to the triggering spider/devourer pet; pet damage is excluded from this preview.
-    attributeBonuses: { expertise: 150 },
-    conditionalAttributeBonuses: { expertise: 225 },
+    ...rangerAttributes.ARACHNOPHOBIA.balance,
     effects: [{ name: CONDITION.TORMENT, type: 'condition', condition: CONDITION.TORMENT, duration: 3, stacks: 1 }]
   },
   // Live pet queries may lack a snapshot; captured packet Expertise replaces this later.
-  attributes(context) {
-    const profile = requireBalanceProfile(context.balanceContext.catalog, TRAIT.ARACHNOPHOBIA);
-    const familyBonus =
-      rangerPetEvent(context) && ['spider', 'devourer'].includes(activePetFamily(context))
-        ? ownerAttributeBonusNumber(profile, 'expertise', 'conditionalAttributeBonuses')
-        : 0;
-    return {
-      attributeEffects: [
-        {
-          kind: 'flat',
-          to: 'Expertise',
-          amount: ownerAttributeBonusNumber(profile, 'expertise') + familyBonus,
-          feedsConversions: 'none'
-        }
-      ]
-    };
-  },
+  attributes: bindAttributeRule(rangerAttributes.ARACHNOPHOBIA, (c) => ({
+    petFamily: rangerPetEvent(c) ? activePetFamily(c) : undefined
+  })),
   triggers: [
     onTriggerPoint(strikeEffectsApplied, {
       run: (runtime, input: TriggerPointInput<typeof strikeEffectsApplied>) =>
@@ -171,31 +151,8 @@ export const naturalVigor = defineTrait({ id: TRAIT.NATURAL_VIGOR, balance: { vi
 /** Owns Ambidexterity's live tuning and trait behavior. */
 export const ambidexterity = defineTrait({
   id: TRAIT.AMBIDEXTERITY,
-  balance: {
-    conditionalAttributeBonuses: { conditionDamage: 240 },
-    attributeBonuses: { conditionDamage: 120 },
-    rechargeMultiplier: 0.8
-  },
-  attributes: ({ balanceContext: profileContext, loadout, weaponSet }) => {
-    const weapons = weaponSet === 2 ? loadout.alternateWeapons : loadout.weapons;
-    return {
-      attributeEffects: [
-        {
-          kind: 'flat',
-          to: 'Condition Damage',
-          amount: attributeBonusNumber(
-            profileContext.catalog,
-            TRAIT.AMBIDEXTERITY,
-            'conditionDamage',
-            weapons.some((weapon) => [WEAPON.DAGGER, WEAPON.MACE, WEAPON.TORCH].some((member) => member === weapon))
-              ? 'conditionalAttributeBonuses'
-              : 'attributeBonuses'
-          ),
-          feedsConversions: 'none'
-        }
-      ]
-    };
-  },
+  balance: { ...rangerAttributes.AMBIDEXTERITY.balance, rechargeMultiplier: 0.8 },
+  attributes: bindAttributeRule(rangerAttributes.AMBIDEXTERITY, weaponFacts),
   rechargeRules: [
     {
       order: 4,

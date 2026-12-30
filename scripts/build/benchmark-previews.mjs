@@ -19,6 +19,7 @@ export async function createPreviewGenerator(root) {
         '#kernel': path.join(root, 'js/kernel'),
         '#ui': path.join(root, 'js/ui'),
         '#browser': path.join(root, 'js/browser'),
+        '@kadenar/gw2-build-calculator': path.join(root, 'packages/build-calculator/src'),
         '@images': path.join(root, 'images')
       }
     }
@@ -152,7 +153,12 @@ export function benchmarkPreviews() {
       const onChange = (_event, file) => {
         const relative = path.relative(root, file).replaceAll('\\', '/');
 
-        if (!/^(data\/gw2\/builds\/|js\/(games\/gw2|kernel|ui|browser)\/)/.test(relative)) return;
+        if (
+          !/^(data\/gw2\/builds\/|packages\/build-calculator\/src\/|js\/(games\/gw2|kernel|ui|browser)\/)/.test(
+            relative
+          )
+        )
+          return;
 
         // Refresh both the index and individual previews on their next request.
         generation += 1;

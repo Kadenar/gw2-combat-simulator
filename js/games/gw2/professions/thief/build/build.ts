@@ -1,7 +1,7 @@
+import { DEFAULT_WEAPON_SIGILS, GEAR_SLOTS, normalizeWeaponSigils } from '@kadenar/gw2-build-calculator/equipment';
+
 import { createProfessionAssumptionControls } from '#gw2/platform/builds/assumptions.js';
 import { WEAPON } from '#gw2/platform/constants.js';
-import { GEAR_SLOTS } from '#gw2/platform/equipment/gear/slots.js';
-import { DEFAULT_WEAPON_SIGILS, normalizeWeaponSigils } from '#gw2/platform/equipment/sigils/loadout.js';
 import { createProfessionAssumptionDefaults, createProfessionBuildCodec } from '#gw2/professions/shared/build-codec.js';
 import { createCommonBuildDefaults } from '#gw2/professions/shared/build-defaults.js';
 import { THIEF_CORE_ASSUMPTION_CONTROLS } from '#gw2/professions/thief/build/core-assumptions.js';

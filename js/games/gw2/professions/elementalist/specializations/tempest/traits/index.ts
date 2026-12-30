@@ -1,3 +1,5 @@
+import { elementalistAttributes } from '@kadenar/gw2-build-calculator/professions/elementalist';
+
 // Profile materialization owns ordinary payload fields; local handlers retain admission and delivery context.
 import { gw2Time } from '#gw2/platform/combat/clock.js';
 import { MODIFIER_TARGET } from '#gw2/platform/combat/modifiers.js';
@@ -9,7 +11,7 @@ import type { Gw2ResolverEvent } from '#gw2/platform/events/resolver-event.js';
 import type { RuntimeCast } from '#gw2/platform/execution/cast-contracts.js';
 import { scaleCastBoundTiming } from '#gw2/platform/execution/cast-timing.js';
 import { emitTraitProfile } from '#gw2/platform/profession-definition/trait-emission.js';
-import { defineTrait, traitAttributeEffects } from '#gw2/platform/profession-definition/traits.js';
+import { bindAttributeRule, defineTrait } from '#gw2/platform/profession-definition/traits.js';
 import { onTriggerPoint } from '#gw2/platform/profession-definition/trigger-rules.js';
 import {
   balanceNumber,
@@ -183,10 +185,8 @@ const unstableConduit = defineTrait({
 
 const gatheredFocus = defineTrait({
   id: TRAIT.GATHERED_FOCUS,
-  balance: { attributeBonuses: { concentration: 240 } },
-  attributes: traitAttributeEffects(TRAIT.GATHERED_FOCUS, [
-    { kind: 'flat', to: 'Concentration', feedsConversions: 'none' }
-  ])
+  balance: elementalistAttributes.GATHERED_FOCUS.balance,
+  attributes: bindAttributeRule(elementalistAttributes.GATHERED_FOCUS)
 });
 
 const hardyConduit = defineTrait<ElementalistSkill>({

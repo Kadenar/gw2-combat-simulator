@@ -1,10 +1,12 @@
 /** Sigils own trigger transactions and armed effects while sharing combat cooldowns and effect delivery. */
+import { SIGIL_IDS } from '@kadenar/gw2-build-calculator/equipment';
+
 import type { BuffStatePolicy } from '#gw2/platform/combat/effect-state.js';
 import { isInternalCooldownReady } from '#gw2/platform/combat/procs/registry.js';
 import { isGw2PlayerActorEvent } from '#gw2/platform/combat/state/event-ownership.js';
 import { ACTOR } from '#gw2/platform/constants.js';
 import { decideCriticalSigils } from '#gw2/platform/equipment/sigils/critical-procs.js';
-import { SIGIL_BY_ID, SIGIL_IDS, SIGIL_PROCS } from '#gw2/platform/equipment/sigils/data.js';
+import { SIGIL_BY_ID, SIGIL_PROCS } from '#gw2/platform/equipment/sigils/data.js';
 import { gw2SigilIds } from '#gw2/platform/equipment/sigils/loadout.js';
 import {
   createCriticalSigilRequest,

@@ -1,3 +1,5 @@
+import { TRAIT_LINES } from '@kadenar/gw2-build-calculator/traits/ranger';
+
 import { createNativeModuleData } from '#gw2/platform/profession-definition/assemble-module-catalog.js';
 import { materializeSkillDefinitions } from '#gw2/platform/skills/compose-definitions.js';
 import type { Skill, SkillDefinition } from '#gw2/platform/skills/types.js';
@@ -5,7 +7,6 @@ import { rangerCatalog } from '#gw2/professions/ranger/catalog.js';
 import { rangerCoreHooks } from '#gw2/professions/ranger/core/hooks.js';
 import { rangerCoreModule } from '#gw2/professions/ranger/core/module.js';
 import { definePetSkill } from '#gw2/professions/ranger/core/skills/pets/pet-skill.js';
-import { TRAIT_LINES } from '#gw2/professions/ranger/data/trait-lines.js';
 import { rangerProfession } from '#gw2/professions/ranger/profession.js';
 import { galeshotHooks } from '#gw2/professions/ranger/specializations/galeshot/hooks.js';
 import type { RangerRuntime, RangerSkill } from '#gw2/professions/ranger/types.js';

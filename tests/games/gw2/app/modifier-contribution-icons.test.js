@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { FOOD_DATA } from '@kadenar/gw2-build-calculator/equipment';
 
 import { TARGET_CONDITION_GROUPS } from '#gw2/app/build/panels/assumptions.js';
 import { resultSkillIcon } from '#gw2/app/results/skill-icons.js';
 import { MODIFIER_EFFECT_ICONS } from '#gw2/app/shared/icons.js';
 import { canonicalTargetConditionName } from '#gw2/platform/combat/state/targets.js';
-import { FOOD_DATA, NOURISHMENT_ICON } from '#gw2/platform/equipment/consumables/food.js';
+import { NOURISHMENT_ICON } from '#gw2/platform/equipment/icons.js';
 import { SIGIL_DATA } from '#gw2/platform/equipment/sigils/data.js';
 
 const app = {

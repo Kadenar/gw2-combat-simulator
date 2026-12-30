@@ -1,11 +1,10 @@
 /** Compile selected native modules once and share their calculation plans across runtime modes. */
-import { applyAttributeContributions, attributeContext } from '#gw2/platform/attributes/evaluation.js';
+import { applyAttributeContributions } from '@kadenar/gw2-build-calculator/attributes';
+import type { Gw2AttributeContributions } from '@kadenar/gw2-build-calculator/attributes';
+
+import { attributeContext } from '#gw2/platform/attributes/evaluation.js';
 import { attributeSeed } from '#gw2/platform/attributes/inputs.js';
-import type {
-  Gw2AttributeContext,
-  Gw2AttributeContributionCalculator,
-  Gw2AttributeContributions
-} from '#gw2/platform/attributes/types.js';
+import type { Gw2AttributeContext, Gw2AttributeContributionCalculator } from '#gw2/platform/attributes/types.js';
 import { normalizeProfessionBuild } from '#gw2/platform/builds/profession-build.js';
 import { isBuildSkillAvailable } from '#gw2/platform/builds/selected-skills.js';
 import { hasTrait } from '#gw2/platform/builds/selected-traits.js';

@@ -1,6 +1,7 @@
+import type { ATTRIBUTE_KEYS } from '@kadenar/gw2-build-calculator/attributes';
+
 import type { ModifierDescriptions } from '#gw2/app/modifier-reference/presentation.js';
 import { MODIFIER_EFFECT_ICONS, tooltipFactIcon } from '#gw2/app/shared/icons.js';
-import type { ATTRIBUTE_KEYS } from '#gw2/platform/attributes/inputs.js';
 import type { Gw2CanonicalBuild } from '#gw2/platform/builds/types.js';
 import { isStandardBoon } from '#gw2/platform/combat/boons.js';
 import { gw2BaseRecharge } from '#gw2/platform/combat/recharge.js';

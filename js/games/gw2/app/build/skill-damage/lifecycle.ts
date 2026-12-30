@@ -1,4 +1,6 @@
 /** Prepares isolated damage inputs and accepts matching results without reading browser state. */
+import type { Gw2AttributeMap } from '@kadenar/gw2-build-calculator/attributes';
+
 import { normalizeAttributePreview } from '#gw2/app/build/attribute-preview-controls.js';
 import { calculateSkillDamageAttributes } from '#gw2/app/build/skill-damage/attributes.js';
 import type { SkillDamageInput } from '#gw2/app/build/skill-damage/input.js';
@@ -10,7 +12,6 @@ import {
   type SkillDamagePlan
 } from '#gw2/app/build/skill-damage/plan.js';
 import type { SkillDamageListener, SkillDamageRunner } from '#gw2/app/build/skill-damage/runner.js';
-import type { Gw2AttributeMap } from '#gw2/platform/attributes/types.js';
 import type {
   AttributePreviewValues,
   PreviewControl

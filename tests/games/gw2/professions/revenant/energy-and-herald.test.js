@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { applyMightAttributes } from '@kadenar/gw2-build-calculator/attributes';
 
 import { displayedSkillTiles } from '#gw2/app/rotation/palette/model.js';
-import { applyMightAttributes, attributeContext } from '#gw2/platform/attributes/evaluation.js';
+import { attributeContext } from '#gw2/platform/attributes/evaluation.js';
 import { baseAttributeInputs } from '#gw2/platform/attributes/inputs.js';
 import { durationStackState, timedBuffApplicationsAt } from '#gw2/platform/combat/boons.js';
 import { gw2Time } from '#gw2/platform/combat/clock.js';

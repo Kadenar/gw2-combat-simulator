@@ -1,10 +1,10 @@
 // Equipment editors keep temporary selections local and commit a complete edit only when Apply is pressed.
+import { GEAR_SLOTS, PREFIX_GROUPS } from '@kadenar/gw2-build-calculator/equipment';
+
 import { GEAR_ICONS } from '#gw2/app/shared/equipment/icons.js';
 import { prefixOptionLabel } from '#gw2/app/shared/equipment/labels.js';
 import { positionGearPopover } from '#gw2/app/shared/equipment/picker.js';
 import type { ProfessionAppState } from '#gw2/app/types.js';
-import { PREFIX_GROUPS } from '#gw2/platform/equipment/gear/prefixes/catalog.js';
-import { GEAR_SLOTS } from '#gw2/platform/equipment/gear/slots.js';
 import { requiredElement } from '#ui/shared/dom.js';
 import { matchesSearchWords } from '#ui/shared/dropdown-search.js';
 import { escapeHtml } from '#ui/shared/html.js';

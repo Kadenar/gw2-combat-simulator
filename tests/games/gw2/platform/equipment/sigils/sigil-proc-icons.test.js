@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { SIGIL_NAMES } from '@kadenar/gw2-build-calculator/equipment';
 
-import { SIGIL_NAMES } from '#gw2/platform/equipment/sigils/catalog.js';
 import { SIGIL_BY_ID, SIGIL_DATA, SIGIL_PROCS } from '#gw2/platform/equipment/sigils/data.js';
 
 // Selectable sigils need artwork, and proc views must inherit it without pinning asset hashes.

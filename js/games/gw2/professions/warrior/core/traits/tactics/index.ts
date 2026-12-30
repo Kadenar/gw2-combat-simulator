@@ -1,15 +1,16 @@
+import { warriorAttributes } from '@kadenar/gw2-build-calculator/professions/warrior';
+
 import { hasTrait } from '#gw2/platform/builds/selected-traits.js';
 import { MODIFIER_TARGET } from '#gw2/platform/combat/modifiers.js';
 import { targetConditionActive, targetHealthFraction } from '#gw2/platform/combat/query/runtime-query.js';
 import { ACTOR, BOON, CONDITION, RECIPIENT } from '#gw2/platform/constants.js';
 import type { Gw2ResolverEvent } from '#gw2/platform/events/resolver-event.js';
 import { emitTraitProfile } from '#gw2/platform/profession-definition/trait-emission.js';
-import { defineTrait, traitAttributeEffects } from '#gw2/platform/profession-definition/traits.js';
+import { bindAttributeRule, defineTrait } from '#gw2/platform/profession-definition/traits.js';
 import type { TriggerPointInput } from '#gw2/platform/profession-definition/trigger-points.js';
 import { onTriggerPoint } from '#gw2/platform/profession-definition/trigger-rules.js';
 import { definePeriodicTask } from '#gw2/platform/simulation/periodic-task.js';
 import {
-  attributeBonusNumber,
   balanceNumber,
   balanceProfileNumber,
   requireBalanceProfile,
@@ -29,17 +30,8 @@ import type { WarriorRuntime } from '#gw2/professions/warrior/types.js';
 /** Convert Power to Healing Power once, preserving the build's existing conversion pool. */
 export const vigorousShouts = defineTrait({
   id: TRAIT.VIGOROUS_SHOUTS,
-  balance: { attributeConversion: 0.13 },
-  attributes: traitAttributeEffects(TRAIT.VIGOROUS_SHOUTS, [
-    {
-      kind: 'conversion',
-      from: 'Power',
-      to: 'Healing Power',
-      field: 'attributeConversion',
-      rounding: 'none',
-      input: 'eligible'
-    }
-  ])
+  balance: warriorAttributes.VIGOROUS_SHOUTS.balance,
+  attributes: bindAttributeRule(warriorAttributes.VIGOROUS_SHOUTS)
 });
 
 /** Owns this trait's tuning and selected contributions. */
@@ -140,20 +132,8 @@ export const empowerAllies = defineTrait({
 /** Owns this trait's tuning and selected contributions. */
 export const roaringReveille = defineTrait({
   id: TRAIT.ROARING_REVEILLE,
-  balance: { attributeBonuses: { concentration: 120 } },
-  attributes(context) {
-    return {
-      attributeEffects: [
-        {
-          kind: 'flat',
-          to: 'Concentration',
-          amount: attributeBonusNumber(context.balanceContext.catalog, TRAIT.ROARING_REVEILLE, 'concentration'),
-          feedsConversions: 'none',
-          enabled: true
-        }
-      ]
-    };
-  }
+  balance: warriorAttributes.ROARING_REVEILLE.balance,
+  attributes: bindAttributeRule(warriorAttributes.ROARING_REVEILLE)
 });
 
 /** Owns this trait's tuning and selected contributions. */

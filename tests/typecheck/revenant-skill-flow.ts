@@ -1,3 +1,5 @@
+import { TRAIT_LINES } from '@kadenar/gw2-build-calculator/traits/revenant';
+
 import { createNativeModuleData } from '#gw2/platform/profession-definition/assemble-module-catalog.js';
 import { materializeSkillDefinitions } from '#gw2/platform/skills/compose-definitions.js';
 import type { Skill, SkillDefinition } from '#gw2/platform/skills/types.js';
@@ -5,7 +7,6 @@ import { revenantCatalog } from '#gw2/professions/revenant/catalog.js';
 import type { RevenantRuntime } from '#gw2/professions/revenant/core/events.js';
 import { revenantCoreHooks } from '#gw2/professions/revenant/core/hooks.js';
 import { revenantCoreModule } from '#gw2/professions/revenant/core/module.js';
-import { TRAIT_LINES } from '#gw2/professions/revenant/data/trait-lines.js';
 import { revenantProfession } from '#gw2/professions/revenant/profession.js';
 import { conduitHooks } from '#gw2/professions/revenant/specializations/conduit/hooks.js';
 import type { RevenantSkill } from '#gw2/professions/revenant/types.js';

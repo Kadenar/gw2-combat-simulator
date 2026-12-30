@@ -1,3 +1,5 @@
+import { guardianAttributes } from '@kadenar/gw2-build-calculator/professions/guardian';
+
 import { hasTrait } from '#gw2/platform/builds/selected-traits.js';
 import { MODIFIER_TARGET } from '#gw2/platform/combat/modifiers.js';
 import { buffActive, countActiveBoons, playerHealthFraction } from '#gw2/platform/combat/query/runtime-query.js';
@@ -7,11 +9,7 @@ import type { SkillEffect } from '#gw2/platform/effects/types.js';
 import type { RuntimeCast } from '#gw2/platform/execution/cast-contracts.js';
 import type { MechanicQueriesOf } from '#gw2/platform/profession-definition/mechanic-context.js';
 import { emitTraitProfile } from '#gw2/platform/profession-definition/trait-emission.js';
-import {
-  defineTrait,
-  traitAttributeEffects,
-  traitSkillReplacement
-} from '#gw2/platform/profession-definition/traits.js';
+import { bindAttributeRule, defineTrait, traitSkillReplacement } from '#gw2/platform/profession-definition/traits.js';
 import { onTriggerPoint } from '#gw2/platform/profession-definition/trigger-rules.js';
 import { balanceNumber } from '#gw2/platform/skills/balance-profiles.js';
 import type { Skill } from '#gw2/platform/skills/types.js';
@@ -152,17 +150,8 @@ export const masterOfConsecrations = defineTrait({
 /** Owns Power of the Virtuous tuning and behavior at its existing mechanic boundaries. */
 export const powerOfTheVirtuous = defineTrait<GuardianSkill>({
   id: GUARDIAN_TRAIT_IDS.POWER_OF_THE_VIRTUOUS,
-  balance: { attributeConversion: 0.07, rechargeMultiplier: 0.85 },
-  attributes: traitAttributeEffects(GUARDIAN_TRAIT_IDS.POWER_OF_THE_VIRTUOUS, [
-    {
-      kind: 'conversion',
-      from: 'Vitality',
-      to: 'Condition Damage',
-      field: 'attributeConversion',
-      rounding: 'round',
-      input: 'eligible'
-    }
-  ]),
+  balance: { ...guardianAttributes.POWER_OF_THE_VIRTUOUS.balance, rechargeMultiplier: 0.85 },
+  attributes: bindAttributeRule(guardianAttributes.POWER_OF_THE_VIRTUOUS),
   rechargeRules: [
     {
       when: (_runtime, skill) => Boolean(skill.virtue),

@@ -1,3 +1,5 @@
+import { TRAIT_LINES } from '@kadenar/gw2-build-calculator/traits/thief';
+
 import { createNativeModuleData } from '#gw2/platform/profession-definition/assemble-module-catalog.js';
 import { defineNativeModule } from '#gw2/platform/profession-definition/profession.js';
 import { createFieryGreatswordSkills } from '#gw2/platform/skills/fiery-greatsword.js';
@@ -11,7 +13,6 @@ import { THIEF_CORE_SKILLS } from '#gw2/professions/thief/core/skills/index.js';
 import { THIEF_CORE_SKILL_FLIPS } from '#gw2/professions/thief/core/skills/skill-flips.js';
 import { createThiefCoreState, projectThiefCorePlanningState } from '#gw2/professions/thief/core/state.js';
 import { coreTraits } from '#gw2/professions/thief/core/traits/index.js';
-import { TRAIT_LINES } from '#gw2/professions/thief/data/trait-lines.js';
 import { THIEF_METADATA_FIELDS } from '#gw2/professions/thief/metadata.js';
 import type { ThiefSkill } from '#gw2/professions/thief/types.js';
 

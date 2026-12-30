@@ -1,3 +1,6 @@
+import { guardianAttributes } from '@kadenar/gw2-build-calculator/professions/guardian';
+import { PERFECT_INSCRIPTIONS } from '@kadenar/gw2-build-calculator/professions/signets';
+
 // Profile materialization owns ordinary payload fields; local handlers retain admission and delivery context.
 import { durationStackingBoonCapSeconds, durationStackState } from '#gw2/platform/combat/boons.js';
 import { buffDeadlineActive, buffDeadlineReached } from '#gw2/platform/combat/buff-expiry.js';
@@ -8,12 +11,11 @@ import { ACTOR, AURA, BOON, CONDITION, WEAPON } from '#gw2/platform/constants.js
 import type { Gw2ResolverEvent } from '#gw2/platform/events/resolver-event.js';
 import type { SelectedContentContext } from '#gw2/platform/profession-definition/runtime-context.js';
 import { emitTraitProfile } from '#gw2/platform/profession-definition/trait-emission.js';
-import { defineTrait, traitAttributeEffects } from '#gw2/platform/profession-definition/traits.js';
+import { bindAttributeRule, defineTrait, weaponFacts } from '#gw2/platform/profession-definition/traits.js';
 import { onTriggerPoint } from '#gw2/platform/profession-definition/trigger-rules.js';
 import {
   balanceNumber,
   balanceProfileNumber,
-  ownerAttributeBonusNumber,
   requireBalanceProfile,
   requireEffect
 } from '#gw2/platform/skills/balance-profiles.js';
@@ -84,42 +86,15 @@ export const righteousInstincts = defineTrait({
 /** Owns Right-Hand Strength's live tuning and trait behavior. */
 export const rightHandStrength = defineTrait({
   id: TRAIT.RIGHT_HAND_STRENGTH,
-  balance: { attributeBonuses: { precision: 80, power: 80 } },
-  attributes: ({ balanceContext: profileContext, loadout, weaponSet }) => {
-    const rightHandStrengthProfile = requireBalanceProfile(profileContext.catalog, TRAIT.RIGHT_HAND_STRENGTH);
-    const weapons = weaponSet === 2 ? loadout.alternateWeapons : loadout.weapons;
-    const mainHand = weapons[0] || '';
-    const oneHandedMainHand =
-      mainHand !== '' &&
-      ![WEAPON.GREATSWORD, WEAPON.HAMMER, WEAPON.LONGBOW, WEAPON.SPEAR, WEAPON.STAFF].some(
-        (member) => member === mainHand
-      );
-    return {
-      attributeEffects: [
-        {
-          kind: 'flat',
-          to: 'Precision',
-          amount: ownerAttributeBonusNumber(rightHandStrengthProfile, 'precision'),
-          feedsConversions: 'none'
-        },
-        {
-          kind: 'flat',
-          to: 'Power',
-          amount: ownerAttributeBonusNumber(rightHandStrengthProfile, 'power'),
-          // Only the one-handed Power bonus feeds conversions; the passive Precision stays excluded.
-          feedsConversions: 'all',
-          enabled: oneHandedMainHand
-        }
-      ]
-    };
-  }
+  balance: guardianAttributes.RIGHT_HAND_STRENGTH.balance,
+  attributes: bindAttributeRule(guardianAttributes.RIGHT_HAND_STRENGTH, weaponFacts)
 });
 
 /** Owns Radiant Power's live tuning and trait behavior. */
 export const radiantPower = defineTrait({
   id: TRAIT.RADIANT_POWER,
-  balance: { criticalChance: 0.1, attributeBonuses: { ferocity: 150 } },
-  attributes: traitAttributeEffects(TRAIT.RADIANT_POWER, [{ kind: 'flat', to: 'Ferocity', feedsConversions: 'none' }]),
+  balance: { ...guardianAttributes.RADIANT_POWER.balance, criticalChance: 0.1 },
+  attributes: bindAttributeRule(guardianAttributes.RADIANT_POWER),
   modifierRules: [
     {
       order: -9,
@@ -135,12 +110,13 @@ export const radiantPower = defineTrait({
 /** Owns Radiant Fire's live tuning and trait behavior. */
 export const radiantFire = defineTrait({
   id: TRAIT.RADIANT_FIRE,
-  balance: { conditionDurationBonus: 0.2, rechargeMultiplier: 0.8, durationMultiplier: 1.5, maximumStacks: 2 },
-  attributes: ({ balanceContext }) => ({
-    traitDurations: {
-      'Burning Duration': 100 * balanceNumber(balanceContext.catalog, TRAIT.RADIANT_FIRE, 'conditionDurationBonus')
-    }
-  }),
+  balance: {
+    ...guardianAttributes.RADIANT_FIRE.balance,
+    rechargeMultiplier: 0.8,
+    durationMultiplier: 1.5,
+    maximumStacks: 2
+  },
+  attributes: bindAttributeRule(guardianAttributes.RADIANT_FIRE),
   // Extend only Zealot's Flame's base Burning before ordinary duration bonuses.
   modifierRules: [
     {
@@ -191,7 +167,7 @@ export const amplifiedWrath = defineTrait({
 /** Owns Perfect Inscriptions's live tuning and trait behavior. */
 export const perfectInscriptions = defineTrait({
   id: TRAIT.PERFECT_INSCRIPTIONS,
-  balance: { attributeMultiplier: 1.2 }
+  balance: { attributeMultiplier: PERFECT_INSCRIPTIONS.attributeMultiplier }
 });
 
 /** Owns Justice is Blind's live tuning and trait behavior. */

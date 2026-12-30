@@ -1,3 +1,5 @@
+import { TRAIT_LINES } from '@kadenar/gw2-build-calculator/traits/revenant';
+
 import { createNativeModuleData } from '#gw2/platform/profession-definition/assemble-module-catalog.js';
 import { defineNativeModule } from '#gw2/platform/profession-definition/profession.js';
 import { materializeSkillDefinitions } from '#gw2/platform/skills/compose-definitions.js';
@@ -7,7 +9,6 @@ import {
   revenantRuntimeSpecializationState
 } from '#gw2/professions/revenant/core/state-queries.js';
 import { REVENANT_SKILL_IDS as ID, REVENANT_LEGEND_IDS as LEGEND } from '#gw2/professions/revenant/data/ids.js';
-import { TRAIT_LINES } from '#gw2/professions/revenant/data/trait-lines.js';
 import {
   HERALD_SKILL_FIELDS,
   REVENANT_HERALD_PROFILE_FIELDS

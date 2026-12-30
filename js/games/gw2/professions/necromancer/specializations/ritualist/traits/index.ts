@@ -1,10 +1,12 @@
+import { necromancerAttributes } from '@kadenar/gw2-build-calculator/professions/necromancer';
+
 // Profile materialization owns ordinary payload fields; local handlers retain admission and delivery context.
 
 import { MODIFIER_TARGET } from '#gw2/platform/combat/modifiers.js';
 import { ACTOR, BOON, RECIPIENT } from '#gw2/platform/constants.js';
 import type { RuntimeCast } from '#gw2/platform/execution/cast-contracts.js';
 import { emitTraitProfile } from '#gw2/platform/profession-definition/trait-emission.js';
-import { defineTrait, traitAttributeEffects } from '#gw2/platform/profession-definition/traits.js';
+import { bindAttributeRule, defineTrait } from '#gw2/platform/profession-definition/traits.js';
 import type { TriggerPointInput } from '#gw2/platform/profession-definition/trigger-points.js';
 import { onTriggerPoint } from '#gw2/platform/profession-definition/trigger-rules.js';
 import { balanceNumber, requireBalanceProfile, requireEffect } from '#gw2/platform/skills/balance-profiles.js';
@@ -56,10 +58,8 @@ const explosiveGrowth = defineTrait({
 /** Owns Boon of Creation tuning and behavior at its existing execution boundaries. */
 const boonOfCreation = defineTrait({
   id: TRAIT.BOON_OF_CREATION,
-  balance: { attributeBonuses: { concentration: 180 }, lifeForceGain: 10, effects: [] },
-  attributes: traitAttributeEffects(TRAIT.BOON_OF_CREATION, [
-    { kind: 'flat', to: 'Concentration', feedsConversions: 'none' }
-  ]),
+  balance: { ...necromancerAttributes.BOON_OF_CREATION.balance, lifeForceGain: 10, effects: [] },
+  attributes: bindAttributeRule(necromancerAttributes.BOON_OF_CREATION),
   triggers: [
     onTriggerPoint(creatureSummoned, {
       run: (runtime: NecromancerRuntime, input: TriggerPointInput<typeof creatureSummoned>) =>

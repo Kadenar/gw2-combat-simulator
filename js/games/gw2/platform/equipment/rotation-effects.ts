@@ -1,5 +1,5 @@
 /** Rotation grants retain their own lifetimes without replacing equipped relics or food. */
-import { NOURISHMENT_ICON } from '#gw2/platform/equipment/consumables/food.js';
+import { NOURISHMENT_ICON } from '#gw2/platform/equipment/icons.js';
 import { RELIC_DATA } from '#gw2/platform/equipment/relics/data.js';
 import { SIGIL_DATA } from '#gw2/platform/equipment/sigils/data.js';
 

@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { SIGIL_IDS } from '@kadenar/gw2-build-calculator/equipment';
 
 import { baseAttributeInputs } from '#gw2/platform/attributes/inputs.js';
 import { createProcRegistry, isInternalCooldownReady } from '#gw2/platform/combat/procs/registry.js';
 import { RELIC_IDS } from '#gw2/platform/equipment/relics/data.js';
-import { SIGIL_IDS } from '#gw2/platform/equipment/sigils/data.js';
 import { createCriticalSigilRequest } from '#gw2/platform/equipment/sigils/proc-events.js';
 import { createSigilRuntime } from '#gw2/platform/equipment/sigils/runtime.js';
 import { simulateGw2 } from '#gw2/platform/simulation/simulate.js';

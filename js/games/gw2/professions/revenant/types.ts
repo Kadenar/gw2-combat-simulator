@@ -1,3 +1,5 @@
+import type { ProfessionTraitSelection } from '@kadenar/gw2-build-calculator/traits';
+
 import type { Gw2Build, Gw2CanonicalBuild } from '#gw2/platform/builds/types.js';
 import type { BoonId } from '#gw2/platform/constants.js';
 import type { SkillFlipWindows } from '#gw2/platform/execution/skill-flips.js';
@@ -15,7 +17,6 @@ import type { ConduitState } from '#gw2/professions/revenant/specializations/con
 import type { HeraldState } from '#gw2/professions/revenant/specializations/herald/state.js';
 import type { RenegadeState } from '#gw2/professions/revenant/specializations/renegade/state.js';
 import type { VindicatorState } from '#gw2/professions/revenant/specializations/vindicator/state.js';
-import type { ProfessionTraitSelection } from '#gw2/professions/shared/trait-data.js';
 
 // Module state is declared beside each state factory; re-export it for existing family type importers.
 /** Numeric tuning fields are typed from the modules' skill-field declarations, which also validate and patch them. */

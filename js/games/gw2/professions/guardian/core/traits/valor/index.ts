@@ -1,6 +1,7 @@
+import { guardianAttributes } from '@kadenar/gw2-build-calculator/professions/guardian';
+
 import { WEAPON } from '#gw2/platform/constants.js';
-import { defineTrait } from '#gw2/platform/profession-definition/traits.js';
-import { attributeBonusNumber } from '#gw2/platform/skills/balance-profiles.js';
+import { bindAttributeRule, defineTrait, weaponFacts } from '#gw2/platform/profession-definition/traits.js';
 import { GUARDIAN_TRAIT_IDS as TRAIT } from '#gw2/professions/guardian/data/ids.js';
 
 /** Owns Focus Mastery's live tuning and trait behavior. */
@@ -18,20 +19,6 @@ export const focusMastery = defineTrait({
 /** Owns Stalwart Defender's live tuning and trait behavior. */
 export const stalwartDefender = defineTrait({
   id: TRAIT.STALWART_DEFENDER,
-  balance: { attributeBonuses: { toughness: 240 } },
-  attributes: ({ balanceContext: profileContext, loadout, weaponSet }) => {
-    const weapons = weaponSet === 2 ? loadout.alternateWeapons : loadout.weapons;
-    const offHand = weapons[1] || '';
-    return {
-      attributeEffects: [
-        {
-          kind: 'flat',
-          to: 'Toughness',
-          amount: attributeBonusNumber(profileContext.catalog, TRAIT.STALWART_DEFENDER, 'toughness'),
-          feedsConversions: 'none',
-          enabled: offHand === WEAPON.SHIELD
-        }
-      ]
-    };
-  }
+  balance: guardianAttributes.STALWART_DEFENDER.balance,
+  attributes: bindAttributeRule(guardianAttributes.STALWART_DEFENDER, weaponFacts)
 });

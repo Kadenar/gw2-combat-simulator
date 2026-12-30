@@ -1,5 +1,14 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import {
+  FOOD_GROUPS,
+  PREFIX_GROUPS,
+  PREFIXES,
+  RUNE_GROUPS,
+  SIGIL_GROUPS,
+  SIGIL_NAMES,
+  UTILITY_GROUPS
+} from '@kadenar/gw2-build-calculator/equipment';
 
 import {
   foodOptionLabel,
@@ -9,12 +18,7 @@ import {
   sigilOptionLabel,
   utilityOptionLabel
 } from '#gw2/app/shared/equipment/labels.js';
-import { FOOD_GROUPS } from '#gw2/platform/equipment/consumables/food.js';
-import { UTILITY_GROUPS } from '#gw2/platform/equipment/consumables/utilities.js';
-import { PREFIX_GROUPS, PREFIXES } from '#gw2/platform/equipment/gear/prefixes/catalog.js';
-import { RUNE_GROUPS } from '#gw2/platform/equipment/gear/runes.js';
 import { RELIC_GROUPS } from '#gw2/platform/equipment/relics/catalog.js';
-import { SIGIL_GROUPS, SIGIL_NAMES } from '#gw2/platform/equipment/sigils/catalog.js';
 
 test('equipment dropdown labels expose their effects without hover text', () => {
   assert.equal(prefixOptionLabel("Berserker's"), "Berserker's - Power, Precision, Ferocity");

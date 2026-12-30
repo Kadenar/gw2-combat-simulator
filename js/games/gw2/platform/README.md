@@ -10,12 +10,12 @@ simulation entry point, `simulateGw2`; consumers import every contract directly 
 | `builds/`                  | Saved schemas and rotation commands, normalization, validation, loadouts, selections, assumptions                                                          | Live resources, scheduling, rendering                            |
 | `skills/`                  | Skill identities, immutable catalogs, validation, balance profiles, shared actions, chain indexes                                                          | Cast acceptance, recharge, effect application                    |
 | `events/`                  | Event schemas, the shared resolver packet type, audience/metadata validation, actor identities, packet identity contracts                                  | Queues, clocks, handlers, history                                |
-| `attributes/`              | Attribute inputs and seeds, stat contracts, common/finalized calculation, contributions, passives                                                          | Saved-build schemas, live-state mutation and damage resolution   |
+| `attributes/`              | Combat attribute inputs, live state queries and modifier contributions                                                                                     | Saved-build schemas, live-state mutation and damage resolution   |
 | `effects/`                 | Effect declarations, validation, materialization, emission, actions, packet builders                                                                       | Cast acceptance, target gating, hit resolution, resource storage |
 | `combat/`                  | Formulas, modifiers, basic state queries, target/boon state, resources, procs, executed history, action ticks, effect duration/expiry, recharge arithmetic | Equipment aggregation, rotation driving and result assembly      |
 | `combat-calculation/`      | Effective combat attributes and multipliers from combat calculations, equipment rules, profession hooks, and timestamped state                             | State mutation, scheduling and isolated skill measurement        |
 | `combos/`                  | Fields, finishers, descriptors, combo state and rules                                                                                                      | Clock ownership and damage resolution                            |
-| `equipment/`               | Gear, consumables, weapons, sigils, relics, item-owned state and proc rules                                                                                | Global scheduling and rotation traversal                         |
+| `equipment/`               | Weapon restrictions, item effects, relics, and proc rules                                                                                                  | Global scheduling and rotation traversal                         |
 | `execution/`               | Rotation traversal, cast lifecycle, readiness, cooldown/ammo progress, lockouts, flips, live attack chains                                                 | Hit/condition resolution and reporting                           |
 | `resolver/`                | Packet admission/delivery, event phases, handlers, reactions, strikes, conditions, combos                                                                  | Rotation decisions and clock advancement                         |
 | `profession-definition/`   | Authoring APIs, module/catalog assembly, compilation, runtime/family contracts, capability contexts                                                        | Concrete profession mechanics and browser integration            |
@@ -25,9 +25,11 @@ simulation entry point, `simulateGw2`; consumers import every contract directly 
 | `simulation/`              | Public run options/configuration, owner construction, one queue/clock, causal scope, stop policy                                                           | Domain rules and build-control definitions                       |
 
 Profession implementations live in `../professions/<profession>/`. Optional patch authoring contracts and overlays
-belong in `../integrations/patches/`; the browser editor lives in `../app/patch-authoring/`. Equipment picker icons
-belong in `../app/shared/equipment/icons.ts`. See [Simulator modules](../../../../docs/architecture/MODULES.md) for the
-wider map.
+belong in `../integrations/patches/`; the browser editor lives in `../app/patch-authoring/`. The
+[build calculator](../../../../packages/build-calculator/src/) owns equipment stats and trait calculations. Combat
+effects and results share [equipment icons](equipment/icons.ts). Picker icons live in
+[app/shared/equipment](../app/shared/equipment/icons.ts). See
+[Simulator modules](../../../../docs/architecture/MODULES.md) for the wider map.
 
 ## Execution and mutation authority
 

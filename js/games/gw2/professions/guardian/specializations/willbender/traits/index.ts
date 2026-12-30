@@ -1,14 +1,16 @@
+import { SIGIL_IDS } from '@kadenar/gw2-build-calculator/equipment';
+import { guardianAttributes } from '@kadenar/gw2-build-calculator/professions/guardian';
+
 import { hasTrait } from '#gw2/platform/builds/selected-traits.js';
 import { gw2Time } from '#gw2/platform/combat/clock.js';
 import { gw2EffectExpiresAt } from '#gw2/platform/combat/effect-timing.js';
 import { MODIFIER_TARGET } from '#gw2/platform/combat/modifiers.js';
 import { ACTOR, BOON, CONDITION, RECIPIENT } from '#gw2/platform/constants.js';
-import { SIGIL_IDS } from '#gw2/platform/equipment/sigils/data.js';
 import { gw2ConfiguredWeaponSet } from '#gw2/platform/equipment/weapons/loadout.js';
 import { defaultWeaponSkillMatchesSet } from '#gw2/platform/equipment/weapons/skill-matcher.js';
 import type { Gw2ResolverEvent } from '#gw2/platform/events/resolver-event.js';
 import { emitTraitProfile } from '#gw2/platform/profession-definition/trait-emission.js';
-import { defineTrait, traitAttributeEffects } from '#gw2/platform/profession-definition/traits.js';
+import { bindAttributeRule, defineTrait } from '#gw2/platform/profession-definition/traits.js';
 import { onTriggerPoint } from '#gw2/platform/profession-definition/trigger-rules.js';
 import { balanceNumber, requireBalanceProfile, requireEffect } from '#gw2/platform/skills/balance-profiles.js';
 import type { Skill } from '#gw2/platform/skills/types.js';
@@ -235,8 +237,8 @@ const phoenixProtocol = defineTrait({
 /** Only tagged flame strikes receive the multiplier; the panel bonus remains eligible for conversions. */
 const powerForPower = defineTrait({
   id: TRAIT.POWER_FOR_POWER,
-  balance: { damageMultiplier: 3, attributeBonuses: { power: 120 } },
-  attributes: traitAttributeEffects(TRAIT.POWER_FOR_POWER, [{ kind: 'flat', to: 'Power', feedsConversions: 'all' }]),
+  balance: { ...guardianAttributes.POWER_FOR_POWER.balance, damageMultiplier: 3 },
+  attributes: bindAttributeRule(guardianAttributes.POWER_FOR_POWER),
   modifierRules: [
     {
       id: 'guardian.willbender.power-for-power',
@@ -253,20 +255,18 @@ const powerForPower = defineTrait({
 /** Supplies the panel Vitality bonus before eligible conversions. */
 const conceitedCurate = defineTrait({
   id: TRAIT.CONCEITED_CURATE,
-  balance: { attributeBonuses: { vitality: 180 } },
-  attributes: traitAttributeEffects(TRAIT.CONCEITED_CURATE, [{ kind: 'flat', to: 'Vitality', feedsConversions: 'all' }])
+  balance: guardianAttributes.CONCEITED_CURATE.balance,
+  attributes: bindAttributeRule(guardianAttributes.CONCEITED_CURATE)
 });
 
 /** Accepted flame strikes emit the surviving Burning packet independently of virtue counters. */
 const searingPact = defineTrait({
   id: TRAIT.SEARING_PACT,
   balance: {
-    attributeBonuses: { conditionDamage: 120 },
+    ...guardianAttributes.SEARING_PACT.balance,
     effects: [{ type: 'condition', name: CONDITION.BURNING, condition: CONDITION.BURNING, stacks: 1, duration: 1 }]
   },
-  attributes: traitAttributeEffects(TRAIT.SEARING_PACT, [
-    { kind: 'flat', to: 'Condition Damage', feedsConversions: 'all' }
-  ]),
+  attributes: bindAttributeRule(guardianAttributes.SEARING_PACT),
   triggers: [
     {
       emit: TRAIT.SEARING_PACT,

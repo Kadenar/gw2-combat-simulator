@@ -1,12 +1,14 @@
+import { applyAttributeContributions } from '@kadenar/gw2-build-calculator/attributes';
+import type { Gw2Stats } from '@kadenar/gw2-build-calculator/attributes';
+
 import {
   EVTC_ACTIVATION,
   EVTC_STATE_CHANGE,
   type ParsedEvtc,
   type ParsedEvtcEvent
 } from '#gw2/integrations/logs/evtc/types.js';
-import { applyAttributeContributions, attributeContext } from '#gw2/platform/attributes/evaluation.js';
+import { attributeContext } from '#gw2/platform/attributes/evaluation.js';
 import { attributeSeed } from '#gw2/platform/attributes/inputs.js';
-import type { Gw2Stats } from '#gw2/platform/attributes/stats.js';
 import type { Gw2AttributeContributionCalculator } from '#gw2/platform/attributes/types.js';
 import { gw2ConditionDurationMultiplier } from '#gw2/platform/combat/formulas.js';
 import type { Gw2ModifierState } from '#gw2/platform/combat/modifiers.js';

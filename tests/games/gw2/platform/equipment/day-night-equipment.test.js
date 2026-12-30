@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { FOOD_DATA } from '@kadenar/gw2-build-calculator/equipment';
 
 import { baseAttributeInputs } from '#gw2/platform/attributes/inputs.js';
-import { FOOD_DATA } from '#gw2/platform/equipment/consumables/food.js';
 import { aggregateSigilSet } from '#gw2/platform/equipment/sigils/loadout.js';
 import { normalizeTransitionDelays } from '#gw2/platform/execution/transition-lockouts.js';
 import { createNecromancerBuildDefaults } from '#gw2/professions/necromancer/build/build.js';

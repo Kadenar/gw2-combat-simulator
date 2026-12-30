@@ -1,3 +1,5 @@
+import type { Gw2SpecializationData } from '@kadenar/gw2-build-calculator/traits';
+
 import { buildRelevantPatch } from '#gw2/integrations/patches/authoring/build-overview.js';
 import {
   balanceProfileAuthoringReference,
@@ -39,7 +41,6 @@ import type { ProfessionBalanceContext } from '#gw2/platform/profession-definiti
 import type { AnyNativeModule, NativeProfessionContract } from '#gw2/platform/profession-definition/module-types.js';
 import { defineNativeProfession as defineStableNativeProfession } from '#gw2/platform/profession-definition/profession.js';
 import type { ProfessionRuntimeOptions } from '#gw2/platform/profession-definition/runtime-contract.js';
-import type { Gw2SpecializationData } from '#gw2/platform/profession-definition/specialization-data-types.js';
 import { traitAttributeFieldLabels } from '#gw2/platform/profession-definition/traits.js';
 import type { ProfessionModuleCatalogFragment } from '#gw2/platform/profession-definition/types.js';
 import type { Gw2Config } from '#gw2/platform/simulation/config.js';

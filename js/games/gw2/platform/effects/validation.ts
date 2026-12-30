@@ -1,3 +1,5 @@
+import { weaponStrengthProfile } from '@kadenar/gw2-build-calculator/equipment';
+
 import { GW2_TICK_MS } from '#gw2/platform/combat/clock.js';
 /** Validates authored numeric inputs across every effect variant using the canonical strike field policy. */
 
@@ -23,7 +25,6 @@ import type {
   StrikeEffect,
   StrikeTick
 } from '#gw2/platform/effects/types.js';
-import { weaponStrengthProfile } from '#gw2/platform/equipment/weapons/strength.js';
 import { normalizeEffectAudience } from '#gw2/platform/events/audience-validation.js';
 import { normalizeEffectMetadata } from '#gw2/platform/events/metadata.js';
 import { normalizeSkillEffectModifiers } from '#gw2/platform/skills/modifiers.js';

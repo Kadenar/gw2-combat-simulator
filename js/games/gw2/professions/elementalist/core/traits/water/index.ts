@@ -1,10 +1,12 @@
+import { elementalistAttributes } from '@kadenar/gw2-build-calculator/professions/elementalist';
+
 import { hasTrait } from '#gw2/platform/builds/selected-traits.js';
 import { MODIFIER_TARGET } from '#gw2/platform/combat/modifiers.js';
 import { targetConditionActive } from '#gw2/platform/combat/query/runtime-query.js';
 import { isGw2PlayerModifierOwnedEvent } from '#gw2/platform/combat/state/event-ownership.js';
 import { ACTOR, AURA, BOON, CONDITION, RECIPIENT } from '#gw2/platform/constants.js';
 import { emitTraitProfile } from '#gw2/platform/profession-definition/trait-emission.js';
-import { defineTrait, traitAttributeEffects } from '#gw2/platform/profession-definition/traits.js';
+import { bindAttributeRule, defineTrait } from '#gw2/platform/profession-definition/traits.js';
 import { onTriggerPoint } from '#gw2/platform/profession-definition/trigger-rules.js';
 import {
   balanceNumber,
@@ -75,8 +77,8 @@ export const powerfulAura = defineTrait({
 
 export const soothingPower = defineTrait({
   id: TRAIT.SOOTHING_POWER,
-  balance: { attributeBonuses: { vitality: 300 } },
-  attributes: traitAttributeEffects(TRAIT.SOOTHING_POWER, [{ kind: 'flat', to: 'Vitality', feedsConversions: 'none' }])
+  balance: elementalistAttributes.SOOTHING_POWER.balance,
+  attributes: bindAttributeRule(elementalistAttributes.SOOTHING_POWER)
 });
 
 export const flowLikeWater = defineTrait({

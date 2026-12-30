@@ -57,7 +57,8 @@ Feature folders keep their runners, workers, models, and views together. Shared 
 | Effect declarations and emission                             | [effects/](../../js/games/gw2/platform/effects/)                                                     |
 | Combat formulas, state, resources, and procs                 | [combat/](../../js/games/gw2/platform/combat/)                                                       |
 | Live attribute and multiplier queries                        | [combat-calculation/](../../js/games/gw2/platform/combat-calculation/)                               |
-| Build attributes                                             | [attributes/](../../js/games/gw2/platform/attributes/)                                               |
+| Build attributes and equipment stats                         | [build-calculator/](../../packages/build-calculator/src/)                                            |
+| Combat attribute queries                                     | [attributes/](../../js/games/gw2/platform/attributes/)                                               |
 | Saved build and rotation shapes                              | [builds/](../../js/games/gw2/platform/builds/)                                                       |
 | Skills, catalogs, and declaration validation                 | [skills/](../../js/games/gw2/platform/skills/)                                                       |
 | Equipment and combos                                         | [equipment/](../../js/games/gw2/platform/equipment/), [combos/](../../js/games/gw2/platform/combos/) |

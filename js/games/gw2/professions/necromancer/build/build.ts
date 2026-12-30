@@ -1,6 +1,6 @@
+import { DEFAULT_WEAPON_SIGILS, GEAR_SLOTS, normalizeWeaponSigils } from '@kadenar/gw2-build-calculator/equipment';
+
 import { WEAPON } from '#gw2/platform/constants.js';
-import { GEAR_SLOTS } from '#gw2/platform/equipment/gear/slots.js';
-import { DEFAULT_WEAPON_SIGILS, normalizeWeaponSigils } from '#gw2/platform/equipment/sigils/loadout.js';
 import { necromancerCatalog } from '#gw2/professions/necromancer/catalog.js';
 import { NECROMANCER_SKILL_IDS as SKILL } from '#gw2/professions/necromancer/data/ids.js';
 import type { NecromancerCanonicalBuild } from '#gw2/professions/necromancer/types.js';

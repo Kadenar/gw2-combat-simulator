@@ -1,9 +1,10 @@
+import { TRAIT_LINES } from '@kadenar/gw2-build-calculator/traits/guardian';
+
 import { createNativeModuleData } from '#gw2/platform/profession-definition/assemble-module-catalog.js';
 import { materializeSkillDefinitions } from '#gw2/platform/skills/compose-definitions.js';
 import type { Skill, SkillDefinition } from '#gw2/platform/skills/types.js';
 import { guardianCatalog } from '#gw2/professions/guardian/catalog.js';
 import { guardianCoreModule } from '#gw2/professions/guardian/core/module.js';
-import { TRAIT_LINES } from '#gw2/professions/guardian/data/trait-lines.js';
 import { guardianProfession } from '#gw2/professions/guardian/profession.js';
 import { firebrandHooks } from '#gw2/professions/guardian/specializations/firebrand/hooks.js';
 import { luminaryHooks } from '#gw2/professions/guardian/specializations/luminary/hooks.js';

@@ -1,3 +1,5 @@
+import { TRAIT_LINES } from '@kadenar/gw2-build-calculator/traits/revenant';
+
 import { createNativeModuleData } from '#gw2/platform/profession-definition/assemble-module-catalog.js';
 import { defineNativeModule } from '#gw2/platform/profession-definition/profession.js';
 import { createFieryGreatswordSkills } from '#gw2/platform/skills/fiery-greatsword.js';
@@ -12,7 +14,6 @@ import { REVENANT_CORE_SKILLS } from '#gw2/professions/revenant/core/skills/inde
 import { REVENANT_CORE_SKILL_FLIPS } from '#gw2/professions/revenant/core/skills/skill-flips.js';
 import { createRevenantCoreState, projectRevenantPlanningState } from '#gw2/professions/revenant/core/state.js';
 import { traitDefinitions } from '#gw2/professions/revenant/core/traits/index.js';
-import { TRAIT_LINES } from '#gw2/professions/revenant/data/trait-lines.js';
 import { REVENANT_METADATA_FIELDS } from '#gw2/professions/revenant/metadata.js';
 import type { RevenantSkill } from '#gw2/professions/revenant/types.js';
 import { defineProfessionWeapons } from '#gw2/professions/shared/catalog-data.js';

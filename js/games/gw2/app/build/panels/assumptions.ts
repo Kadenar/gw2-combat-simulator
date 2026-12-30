@@ -1,14 +1,15 @@
 /** Owns assumption controls and target choices while preserving encounter-owned health and armor. */
+import {
+  DEFAULT_FRACTAL_BUFFS,
+  FRACTAL_AUGMENTATIONS,
+  validateFractalBuffs
+} from '@kadenar/gw2-build-calculator/attributes';
+
 import { allowsFractalBuffs } from '#gw2/app/boss-scenarios/catalog.js';
 import { bindHelpPopover, HELP_ICON_HTML } from '#gw2/app/build/panels/help-popover.js';
 import { MODIFIER_EFFECT_ICONS } from '#gw2/app/shared/icons.js';
 import type { ProfessionAppState } from '#gw2/app/types.js';
 import { assumptionControlsForSpecialization } from '#gw2/platform/builds/assumptions.js';
-import {
-  DEFAULT_FRACTAL_BUFFS,
-  FRACTAL_AUGMENTATIONS,
-  validateFractalBuffs
-} from '#gw2/platform/builds/fractal-buffs.js';
 import { isSimulationRandomnessControl } from '#gw2/platform/builds/randomness-assumptions.js';
 import type {
   ProfessionAssumptionControl,

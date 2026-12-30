@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { WEAPON_DATA } from '@kadenar/gw2-build-calculator/equipment';
 
-import { createProfessionWeaponData, WEAPON_DATA } from '#gw2/platform/equipment/weapons/data.js';
+import { createProfessionWeaponData } from '#gw2/platform/equipment/weapons/data.js';
 import { COMMON_EVENT_TYPES } from '#gw2/platform/events/events.js';
 import { guardianCatalog } from '#gw2/professions/guardian/profession.js';
 import { BUILD_SCHEMA_VERSION, migrateMesmerBuild, validateMesmerBuild } from '#gw2/professions/mesmer/build/build.js';

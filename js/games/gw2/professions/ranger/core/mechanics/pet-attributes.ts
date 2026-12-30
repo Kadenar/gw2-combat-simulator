@@ -1,11 +1,12 @@
-import { resolveAttributeContributions } from '#gw2/platform/attributes/evaluation.js';
-import { ATTRIBUTE_NAMES } from '#gw2/platform/attributes/inputs.js';
-import { selectedSkillIdSet } from '#gw2/platform/builds/selected-skills.js';
 import {
+  ATTRIBUTE_NAMES,
   criticalChanceFractionFromPrecision,
   criticalDamageMultiplierFromFerocity,
-  STANDARD_TARGET_ARMOR
-} from '#gw2/platform/combat/formulas.js';
+  resolveAttributeContributions
+} from '@kadenar/gw2-build-calculator/attributes';
+
+import { selectedSkillIdSet } from '#gw2/platform/builds/selected-skills.js';
+import { STANDARD_TARGET_ARMOR } from '#gw2/platform/combat/formulas.js';
 import type { MechanicQueriesOf } from '#gw2/platform/profession-definition/mechanic-context.js';
 import { professionCoreState } from '#gw2/platform/profession-definition/state.js';
 import type { SkillSource } from '#gw2/platform/skills/balance-profiles.js';

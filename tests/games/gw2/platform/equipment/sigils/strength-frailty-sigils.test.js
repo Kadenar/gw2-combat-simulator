@@ -1,11 +1,11 @@
 // Focused equipment histories protect proc eligibility, shared cooldowns, and live boon/condition state.
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { SIGIL_IDS } from '@kadenar/gw2-build-calculator/equipment';
 
 import { baseAttributeInputs } from '#gw2/platform/attributes/inputs.js';
 import { createLiveEffects } from '#gw2/platform/combat/live-effects.js';
 import { createGw2ComboController } from '#gw2/platform/combos/resolution.js';
-import { SIGIL_IDS } from '#gw2/platform/equipment/sigils/data.js';
 import { createGw2ResolverRuntimeState } from '#gw2/platform/resolver/runtime-state.js';
 import { createTestConditionResolution } from '#tests/helpers/condition-resolution.js';
 import { captureEffectEmissions } from '#tests/helpers/effect-emission.js';

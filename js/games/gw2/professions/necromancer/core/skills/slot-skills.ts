@@ -1,17 +1,16 @@
+import { necromancerSignets } from '@kadenar/gw2-build-calculator/professions/signets';
+
 import { hasTrait } from '#gw2/platform/builds/selected-traits.js';
 import type { Gw2ModifierContext } from '#gw2/platform/combat/modifiers.js';
-import { hasSelectedSkillId } from '#gw2/platform/combat/query/runtime-query.js';
 import { isGw2PlayerModifierOwnedEvent } from '#gw2/platform/combat/state/event-ownership.js';
 import { ACTOR, BOON, COMBO_FIELD, COMBO_FINISHER, CONDITION, CONTROL, RECIPIENT } from '#gw2/platform/constants.js';
 import { impactEffects } from '#gw2/platform/effects/authoring.js';
 import { buildResolverStrike } from '#gw2/platform/effects/packet-builders.js';
-import { readProfessionCoreState } from '#gw2/platform/profession-definition/state.js';
 import { effectNumber, requireEffect, requireSkill, skillNumber } from '#gw2/platform/skills/balance-profiles.js';
 import type { SkillDefinition } from '#gw2/platform/skills/types.js';
 import { isCorruptionCompletionEffect } from '#gw2/professions/necromancer/core/mechanics/condition-management.js';
 import { grantNecromancerLifeForce } from '#gw2/professions/necromancer/core/mechanics/life-force.js';
 import { lifeForceGrant, lifeForceOnHit } from '#gw2/professions/necromancer/core/skills/life-force-grants.js';
-import type { NecromancerCoreState } from '#gw2/professions/necromancer/core/state.js';
 import { NECROMANCER_SKILL_IDS as ID, NECROMANCER_TRAIT_IDS as TRAIT } from '#gw2/professions/necromancer/data/ids.js';
 import type { NecromancerRuntime, NecromancerSkill } from '#gw2/professions/necromancer/types.js';
 
@@ -549,7 +548,7 @@ export const NECROMANCER_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, Sk
     skillFamily: 'Signet',
     cooldown: 40,
     // Passive attributes remain skill-owned while readiness controls eligibility.
-    attributeBonuses: { power: 180 },
+    attributeBonuses: necromancerSignets.SIGNET_OF_SPITE.attributeBonuses,
     castTimeMs: 880,
     // Share this impact's timing while preserving independent payloads and declaration order.
     effects: impactEffects({ atMs: 560, timingAnchor: 'castStart', timingScale: 'cast' }, [
@@ -688,15 +687,6 @@ export const NECROMANCER_SLOT_SKILLS_SKILL_MECHANICS: Readonly<Record<number, Sk
     ]
   }
 };
-
-/** Checks whether Signet of Spite's selected, out-of-shroud, off-cooldown passive is active. */
-export function signetOfSpitePassiveActive(context: Gw2ModifierContext): boolean {
-  return (
-    hasSelectedSkillId(context, ID.SIGNET_OF_SPITE) &&
-    !readProfessionCoreState<NecromancerCoreState>(context.runtime?.profession).activeShroud &&
-    !context.timeline?.skillOnCooldownAt(ID.SIGNET_OF_SPITE, context.time)
-  );
-}
 
 /** Restricts player attributes and outgoing modifiers to player-owned contexts. */
 export function playerModifierContext(context: Gw2ModifierContext): boolean {

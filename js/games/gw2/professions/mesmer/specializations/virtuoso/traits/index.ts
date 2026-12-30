@@ -1,4 +1,5 @@
-import { ownerAttributeEffects } from '#gw2/platform/attributes/passives.js';
+import { mesmerAttributes } from '@kadenar/gw2-build-calculator/professions/mesmer';
+
 import { hasTrait } from '#gw2/platform/builds/selected-traits.js';
 import { MODIFIER_TARGET } from '#gw2/platform/combat/modifiers.js';
 import { advanceCriticalProc, criticalOpportunity } from '#gw2/platform/combat/procs/critical.js';
@@ -9,7 +10,7 @@ import { buildResolverCondition } from '#gw2/platform/effects/packet-builders.js
 import type { SimulationEvent } from '#gw2/platform/events/events.js';
 import type { NativeResolvedDamageDetails } from '#gw2/platform/profession-definition/module-types.js';
 import { emitTraitProfile } from '#gw2/platform/profession-definition/trait-emission.js';
-import { defineTrait } from '#gw2/platform/profession-definition/traits.js';
+import { bindAttributeRule, defineTrait } from '#gw2/platform/profession-definition/traits.js';
 import type { TriggerPointInput } from '#gw2/platform/profession-definition/trigger-points.js';
 import { onTriggerPoint } from '#gw2/platform/profession-definition/trigger-rules.js';
 import { definePeriodicTask } from '#gw2/platform/simulation/periodic-task.js';
@@ -174,7 +175,7 @@ const phantasmalBlades = defineTrait<MesmerSkill>({
 /** Keep the rounded build conversion separate from live Fury and direct-simulation attribute adjustments. */
 const quietIntensity = defineTrait<MesmerSkill>({
   id: TRAIT.QUIET_INTENSITY,
-  balance: { phantasmCriticalChance: 0.15, criticalChance: 0.15, vitalityConversion: 0.1 },
+  balance: { ...mesmerAttributes.QUIET_INTENSITY.balance, phantasmCriticalChance: 0.15 },
   // Virtuoso intrinsically enhances selected Phantasmal Fury, including detached minor-trait previews.
   modifierRules: [
     {
@@ -186,26 +187,10 @@ const quietIntensity = defineTrait<MesmerSkill>({
       when: (context) => context.event?.summonKind === 'phantasm' && hasTrait(context, TRAIT.PHANTASMAL_FURY)
     }
   ],
-  attributes: (context) => {
-    const { balanceContext, loadout } = context;
-    const profile = requireBalanceProfile(balanceContext.catalog, TRAIT.QUIET_INTENSITY);
-    return {
-      attributeEffects: [
-        {
-          kind: 'conversion',
-          from: 'Vitality',
-          to: 'Ferocity',
-          multiplier: balanceProfileNumber(profile, 'vitalityConversion'),
-          rounding: 'round',
-          input: 'common'
-        }
-      ],
-      traitCriticalChance:
-        !illusionSource(context) && loadout.assumptions.fury !== false
-          ? 100 * balanceProfileNumber(profile, 'criticalChance')
-          : 0
-    };
-  }
+  attributes: bindAttributeRule(mesmerAttributes.QUIET_INTENSITY, (c) => ({
+    fury: c.loadout.assumptions.fury,
+    illusion: illusionSource(c)
+  }))
 });
 
 /** Targets are always nearby in this simulation; only player strikes receive this multiplier. */
@@ -229,13 +214,8 @@ const mentalFocus = defineTrait<MesmerSkill>({
 /** Sharpening Sorrow shares patched tuning with its existing packet and resource boundaries. */
 const sharpeningSorrow = defineTrait<MesmerSkill>({
   id: TRAIT.SHARPENING_SORROW,
-  balance: { attributeBonuses: { expertise: 150 } },
-  attributes: ({ balanceContext, loadout }) => ({
-    // Fury gates the same named grant used by preview and tooltip consumers.
-    attributeEffects: ownerAttributeEffects(requireBalanceProfile(balanceContext.catalog, TRAIT.SHARPENING_SORROW)).map(
-      (effect) => ({ ...effect, enabled: loadout.assumptions.fury !== false })
-    )
-  })
+  balance: mesmerAttributes.SHARPENING_SORROW.balance,
+  attributes: bindAttributeRule(mesmerAttributes.SHARPENING_SORROW, (c) => ({ fury: c.loadout.assumptions.fury }))
 });
 
 /** Infinite Forge shares queue ownership while Mesmer's resource owner handles the actual blade grant. */

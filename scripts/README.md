@@ -13,8 +13,9 @@ Use the npm commands in the root `package.json` for routine workflows.
 Tests and headless scripts use package aliases to load compiled `dist/js` modules directly in Node. Build the modules
 before running them; no custom loader is required.
 
-Skill and trait definitions are maintained directly in their owning profession files. Update stable IDs and their
-consumers together when adding or removing an identity. There is no profession-data generator or refresh command.
+The [build calculator](../packages/build-calculator/) owns equipment stats, trait layouts, and build attribute rules.
+Run `npm run build:calculator` for the package alone. `npm run build:modules` builds it before the simulator. Combat
+behavior stays in the profession files. Update stable IDs and consumers together.
 
 `npm run update:build-template-data` refreshes the external build-template palette encoding. It runs from source with
 the supported Node version and preserves the external palette IDs without maintaining an underwater skill inventory.

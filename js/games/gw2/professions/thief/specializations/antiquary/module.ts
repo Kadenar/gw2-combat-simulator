@@ -1,6 +1,7 @@
+import { TRAIT_LINES } from '@kadenar/gw2-build-calculator/traits/thief';
+
 import { createNativeModuleData } from '#gw2/platform/profession-definition/assemble-module-catalog.js';
 import { defineNativeModule } from '#gw2/platform/profession-definition/profession.js';
-import { TRAIT_LINES } from '#gw2/professions/thief/data/trait-lines.js';
 import {
   ANTIQUARY_SKILL_FIELDS,
   THIEF_ANTIQUARY_PROFILE_FIELDS

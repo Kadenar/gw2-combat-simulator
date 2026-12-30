@@ -1,5 +1,6 @@
+import { normalizeWeaponSigils } from '@kadenar/gw2-build-calculator/equipment';
+
 import { WEAPON } from '#gw2/platform/constants.js';
-import { normalizeWeaponSigils } from '#gw2/platform/equipment/sigils/loadout.js';
 import { guardianCatalog } from '#gw2/professions/guardian/catalog.js';
 import { GUARDIAN_SKILL_IDS as SKILL } from '#gw2/professions/guardian/data/ids.js';
 import type { GuardianCanonicalBuild } from '#gw2/professions/guardian/types.js';

@@ -1,19 +1,20 @@
+import { thiefAttributes } from '@kadenar/gw2-build-calculator/professions/thief';
+
 // Profile materialization owns ordinary payload fields; local handlers retain admission and delivery context.
 import { barrierRecipients } from '#gw2/platform/combat/barrier.js';
 import { MODIFIER_TARGET } from '#gw2/platform/combat/modifiers.js';
 import { createChargeGrant } from '#gw2/platform/combat/resources/charges.js';
 import { gw2AlliedPlayerAssumptions } from '#gw2/platform/combat/state/allied-players.js';
 import { isGw2PlayerModifierOwnedEvent } from '#gw2/platform/combat/state/event-ownership.js';
-import { ACTOR, BOON, CONDITION, RECIPIENT, WEAPON } from '#gw2/platform/constants.js';
+import { ACTOR, BOON, CONDITION, RECIPIENT } from '#gw2/platform/constants.js';
 import type { Gw2ResolverEvent } from '#gw2/platform/events/resolver-event.js';
 import { castWasInterrupted } from '#gw2/platform/execution/cast-timing.js';
 import { emitTraitProfile } from '#gw2/platform/profession-definition/trait-emission.js';
-import { defineTrait } from '#gw2/platform/profession-definition/traits.js';
+import { bindAttributeRule, defineTrait, weaponFacts } from '#gw2/platform/profession-definition/traits.js';
 import {
   balanceNumber,
   balanceProfileNumber,
   effectNumber,
-  ownerAttributeBonusNumber,
   requireBalanceProfile,
   requireEffect
 } from '#gw2/platform/skills/balance-profiles.js';
@@ -83,37 +84,8 @@ const larcenousTorment = defineTrait({
 /** Owns Second Opinion tuning and behavior at the existing execution boundaries. */
 const secondOpinion = defineTrait({
   id: TRAIT.SECOND_OPINION,
-  balance: {
-    attributeBonuses: { conditionDamage: 90 },
-    conditionalAttributeBonuses: { conditionDamage: 90 },
-    attributeConversion: 0.07
-  },
-  attributes({ loadout, weaponSet, balanceContext }) {
-    const weapons = weaponSet === 2 ? loadout.alternateWeapons : loadout.weapons;
-    const secondOpinionProfile = requireBalanceProfile(balanceContext.catalog, TRAIT.SECOND_OPINION);
-    return {
-      attributeEffects: [
-        {
-          kind: 'flat',
-          to: 'Condition Damage',
-          amount:
-            ownerAttributeBonusNumber(secondOpinionProfile, 'conditionDamage') +
-            (weapons.includes(WEAPON.SCEPTER)
-              ? ownerAttributeBonusNumber(secondOpinionProfile, 'conditionDamage', 'conditionalAttributeBonuses')
-              : 0),
-          feedsConversions: 'all'
-        },
-        {
-          kind: 'conversion',
-          from: 'Condition Damage',
-          to: 'Healing Power',
-          multiplier: balanceProfileNumber(secondOpinionProfile, 'attributeConversion'),
-          rounding: 'round',
-          input: 'eligible'
-        }
-      ]
-    };
-  }
+  balance: thiefAttributes.SECOND_OPINION.balance,
+  attributes: bindAttributeRule(thiefAttributes.SECOND_OPINION, weaponFacts)
 });
 
 /** Assume a tethered ally is present among nearby allies; share each committed shroud reward with the party. */
@@ -169,21 +141,8 @@ const shadestep = defineTrait<ThiefSkill>({
 /** Owns Strength of Shadows tuning and behavior at the existing execution boundaries. */
 const strengthOfShadows = defineTrait({
   id: TRAIT.STRENGTH_OF_SHADOWS,
-  balance: { conditionDamageIncrease: 0.2, attributeConversion: 0.13 },
-  attributes({ balanceContext }) {
-    return {
-      attributeEffects: [
-        {
-          kind: 'conversion',
-          from: 'Vitality',
-          to: 'Expertise',
-          multiplier: balanceNumber(balanceContext.catalog, TRAIT.STRENGTH_OF_SHADOWS, 'attributeConversion'),
-          rounding: 'round',
-          input: 'eligible'
-        }
-      ]
-    };
-  },
+  balance: { ...thiefAttributes.STRENGTH_OF_SHADOWS.balance, conditionDamageIncrease: 0.2 },
+  attributes: bindAttributeRule(thiefAttributes.STRENGTH_OF_SHADOWS),
   modifierRules: [
     {
       order: 300,

@@ -1,15 +1,15 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-
-import { withPatchPreview } from '#gw2/integrations/patches/authoring/profession.js';
 import {
   applyAttributeContributions,
-  applyFinalConditionAttributes,
   applyMightAttributes,
-  attributeContext,
+  equipmentAttributeConversions,
   resolveAttributeContributions
-} from '#gw2/platform/attributes/evaluation.js';
-import { attributeSeed, baseAttributeInputs, equipmentAttributeConversions } from '#gw2/platform/attributes/inputs.js';
+} from '@kadenar/gw2-build-calculator/attributes';
+
+import { withPatchPreview } from '#gw2/integrations/patches/authoring/profession.js';
+import { applyFinalConditionAttributes, attributeContext } from '#gw2/platform/attributes/evaluation.js';
+import { attributeSeed, baseAttributeInputs } from '#gw2/platform/attributes/inputs.js';
 import { createGw2CombatQuery } from '#gw2/platform/combat-calculation/combat-query.js';
 import { createWarriorBuildDefaults } from '#gw2/professions/warrior/build/build.js';
 import { warriorCatalog } from '#gw2/professions/warrior/catalog.js';
