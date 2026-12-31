@@ -1,12 +1,19 @@
 /** Owns Legendary Centaur Stance skill definitions and their alternate identities. */
+import { gw2Time } from '#gw2/platform/combat/clock.js';
 import { ACTOR, BOON, CONTROL, RECIPIENT } from '#gw2/platform/constants.js';
 import { requireSkillAction } from '#gw2/platform/effects/actions.js';
+import type { RuntimeCast } from '#gw2/platform/execution/cast-contracts.js';
 import type { RuntimeHooks } from '#gw2/platform/profession-definition/runtime-hooks.js';
+import { skillNumber } from '#gw2/platform/skills/balance-profiles.js';
 import type { SkillDefinition } from '#gw2/platform/skills/types.js';
 import type { RevenantRuntime } from '#gw2/professions/revenant/core/events.js';
 import { REVENANT_SKILL_IDS as ID } from '#gw2/professions/revenant/data/ids.js';
 import { UPKEEP_ACTIVATION } from '#gw2/professions/revenant/data/upkeep-skills.js';
 import type { RevenantRuntimeState, RevenantSkill } from '#gw2/professions/revenant/types.js';
+
+// Empowered endurance and Serene Rejuvenation's Vigor arrive when the tablet releases the heal.
+export const NATURAL_HARMONY_DELAY_MS = 1000;
+const NATURAL_HARMONY_RELEASE = 'revenant.natural-harmony-release';
 
 export const REVENANT_CENTAUR_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition<RevenantSkill>>> = {
   [ID.PROTECTIVE_SOLACE]: {
@@ -52,6 +59,7 @@ export const REVENANT_CENTAUR_SKILL_MECHANICS: Readonly<Record<number, SkillDefi
     slot: 'Utility',
     cooldown: 2,
     energyCost: 20,
+    resourceGain: 15,
     legendId: 'LegendaryCentaur',
     castTimeMs: 0,
     effects: []
@@ -144,6 +152,12 @@ export function invokeCentaur(runtime: RevenantRuntime): void {
 /** Only unempowered Harmony, Essence, and Expulsion rearm Tranquil; the tablet survives every use. */
 export const centaurLifecycle: RuntimeHooks<RevenantRuntimeState, RevenantSkill> = {
   initialize: invokeCentaur,
+  tasks: {
+    [NATURAL_HARMONY_RELEASE](runtime, data) {
+      const { cast } = data as { cast: RuntimeCast<RevenantSkill> };
+      runtime.endurance.grant(skillNumber(cast.skill, 'resourceGain'));
+    }
+  },
   sideEffectHandlers: {
     'revenant.empowered-tablet-boon'(runtime, context) {
       if (context.kind !== 'cast') return;
@@ -181,6 +195,11 @@ export const centaurLifecycle: RuntimeHooks<RevenantRuntimeState, RevenantSkill>
       state.tranquil = true;
       runtime.armFlip(ID.VENTARIS_WILL);
     } else if (cast.skill.id === ID.NATURAL_HARMONY || cast.skill.id === ID.PURIFYING_ESSENCE) {
+      // Spend Tranquil now so later tablet skills cannot change this cast's reward.
+      if (cast.skill.id === ID.NATURAL_HARMONY && state.tranquil) {
+        runtime.scheduleForCast(NATURAL_HARMONY_RELEASE, gw2Time(runtime.time + NATURAL_HARMONY_DELAY_MS / 1000), cast);
+      }
+
       state.tranquil = !state.tranquil;
     }
   }

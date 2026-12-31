@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
+import { SHARED_SKILL_IDS } from '#gw2/platform/skills/shared-actions.js';
 import {
   REVENANT_SKILL_IDS as ID,
   REVENANT_LEGEND_IDS as LEGEND,
@@ -31,6 +32,25 @@ test('Centaur unempowered skills restore Tranquil for the next cast', () => {
     assert.deepEqual(moved.warnings, []);
     assert.equal(moved.planningState.profession[STATE.TRANQUIL], false);
   }
+});
+
+// Start short of endurance so the dodge must wait for the tablet or natural regeneration.
+test('Natural Harmony allows an earlier dodge only if Tranquil was active at cast time', () => {
+  function dodgeStart(...skills) {
+    const result = runRevenant([...skills, SHARED_SKILL_IDS.DODGE], {
+      ...config,
+      specialization: 'Vindicator',
+      initialEndurance: 35
+    });
+    assert.deepEqual(result.warnings, []);
+    return result.steps.find((step) => step.skillId === SHARED_SKILL_IDS.DODGE).start;
+  }
+
+  const empowered = dodgeStart(ID.NATURAL_HARMONY);
+  const unempowered = dodgeStart(ID.PURIFYING_ESSENCE, ID.NATURAL_HARMONY);
+  assert.equal(empowered, 1000);
+  assert.ok(empowered < unempowered);
+  assert.equal(unempowered, dodgeStart());
 });
 
 test('Energy Expulsion grants Stability only from existing Tranquil', () => {

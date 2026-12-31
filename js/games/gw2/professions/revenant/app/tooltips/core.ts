@@ -222,7 +222,8 @@ export const revenantCoreTooltips = {
       'Summon the tablet and gain Tranquil, empowering the next qualifying Centaur skill.'
     ),
     [ID.NATURAL_HARMONY]: skillTooltip(
-      'Consume Tranquil when empowered; otherwise gain Tranquil after use. Healing is outside simulation scope. Empowered endurance is not yet modeled.'
+      'Spend Tranquil to gain endurance after a delay. Otherwise, gain Tranquil. Healing is outside simulation scope.',
+      [{ skill: ID.NATURAL_HARMONY, field: 'resourceGain', name: 'Endurance when empowered' }]
     ),
     [ID.PURIFYING_ESSENCE]: skillTooltip(
       'Consume Tranquil when empowered; otherwise gain Tranquil after use. Healing and cleansing are outside simulation scope.'

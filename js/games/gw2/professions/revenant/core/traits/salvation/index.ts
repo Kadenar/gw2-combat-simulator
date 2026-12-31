@@ -11,6 +11,7 @@ import {
   type RevenantCastCompletion
 } from '#gw2/professions/revenant/core/mechanics/trigger-points.js';
 import { activeRevenantUpkeep } from '#gw2/professions/revenant/core/mechanics/upkeep.js';
+import { NATURAL_HARMONY_DELAY_MS } from '#gw2/professions/revenant/core/skills/legends/centaur.js';
 import { REVENANT_SKILL_IDS as ID, REVENANT_TRAIT_IDS as TRAIT } from '#gw2/professions/revenant/data/ids.js';
 
 export const lifeAttunement = defineTrait({
@@ -28,7 +29,7 @@ export const sereneRejuvenation = defineTrait({
       {
         type: 'boon',
         boon: BOON.VIGOR,
-        atMs: 1000,
+        atMs: NATURAL_HARMONY_DELAY_MS,
         timingScale: 'fixed',
         duration: 2,
         stacks: 1,
