@@ -43,19 +43,17 @@ function activate(runtime: GuardianRuntime, data: unknown): void {
   const { owner: profile, effect: window } = willbenderVirtueWindow(runtime, virtue);
   const state = willbenderState.from(runtime.profession);
   const cause = guardianCastCause(runtime, cast);
-  state[`${virtue}Until`] = window ? gw2EffectExpiresAt(runtime.time, effectNumber(profile, window, 'duration')) : 0;
 
-  if (window)
+  if (window) {
+    // Flowing Resolve extends its active window. Justice and Courage refresh theirs.
+    const remaining = virtue === 'resolve' ? Math.max(0, state.resolveUntil - runtime.time) : 0;
+    const duration = effectNumber(profile, window, 'duration') + remaining;
+    state[`${virtue}Until`] = gw2EffectExpiresAt(runtime.time, duration);
     runtime.effects.emit({
       kind: 'packet',
-      event: {
-        ...cause,
-        kind: `willbender-${virtue}`,
-        duration: effectNumber(profile, window, 'duration'),
-        stacks: 1,
-        audience: { recipients: RECIPIENT.SELF }
-      }
+      event: { ...cause, kind: `willbender-${virtue}`, duration, stacks: 1, audience: { recipients: RECIPIENT.SELF } }
     });
+  } else state[`${virtue}Until`] = 0;
 
   runtime.fireTrigger(willbenderVirtueOpened, { cause, virtue });
 }

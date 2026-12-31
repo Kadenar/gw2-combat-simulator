@@ -31,9 +31,9 @@ export function guardianSnapshotAt(context: Pick<GuardianUiContext, 'atSeconds'>
   return Math.max(0, context.atSeconds || 0);
 }
 
-/** Formats a remaining duration for the active-state bar (e.g. `4.2s`). */
+/** Preserve 40 ms ticks in the active-state bar while keeping whole seconds compact (e.g. `6.0s`). */
 export function formatSecondsRemaining(seconds: number): string {
-  return `${Math.max(0, seconds).toFixed(1)}s`;
+  return `${Math.max(0, seconds).toFixed(2).replace(/0$/, '')}s`;
 }
 
 export function guardianUiState(context: Pick<GuardianUiContext, 'professionState'>): Partial<GuardianPlanningState> {
