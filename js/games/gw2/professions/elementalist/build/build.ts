@@ -8,7 +8,7 @@
 import { DEFAULT_WEAPON_SIGILS, GEAR_SLOTS, normalizeWeaponSigils } from '@kadenar/gw2-build-calculator/equipment';
 
 import { SelectedSkillMigrationError } from '#gw2/platform/builds/codec.js';
-import type { UnvalidatedBuildRecord } from '#gw2/platform/builds/types.js';
+import type { BuildImportOptions, UnvalidatedBuildRecord } from '#gw2/platform/builds/types.js';
 import { WEAPON } from '#gw2/platform/constants.js';
 import { selectorRootSkillId } from '#gw2/platform/skills/selectors.js';
 import { ELEMENTALIST_ASSUMPTION_CONTROLS } from '#gw2/professions/elementalist/build/assumptions.js';
@@ -198,6 +198,7 @@ export function migrateElementalistBuild(candidate?: unknown): ElementalistCanon
 export const validateElementalistBuild = elementalistBuildCodec.validateBuild;
 
 /** Migrates and adapts a build into the shape the browser application shell consumes. */
-export function toApplicationBuild(candidate?: unknown): ElementalistCanonicalBuild {
-  return elementalistBuildCodec.toApplicationBuild(upgradeSavedBuild(candidate));
+export function toApplicationBuild(candidate?: unknown, options?: BuildImportOptions): ElementalistCanonicalBuild {
+  // Check the upgraded stance and glyph identities before accepting any editor repairs.
+  return elementalistBuildCodec.toApplicationBuild(upgradeSavedBuild(candidate), options);
 }

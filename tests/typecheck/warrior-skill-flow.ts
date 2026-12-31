@@ -5,12 +5,13 @@ import {
   createNativeModuleData,
   getNativeCatalogAssembly
 } from '#gw2/platform/profession-definition/assemble-module-catalog.js';
-import { defineNativeModule } from '#gw2/platform/profession-definition/profession.js';
+import { defineNativeModule, withNativePresentation } from '#gw2/platform/profession-definition/profession.js';
 import { composeRuntimeHooks, type RuntimeHooks } from '#gw2/platform/profession-definition/runtime-hooks.js';
 import { compileProfessionRules } from '#gw2/platform/profession-definition/trigger-rules.js';
 import { materializeSkillDefinitions } from '#gw2/platform/skills/compose-definitions.js';
 import type { Skill, SkillDefinition } from '#gw2/platform/skills/types.js';
 import { warriorCatalog, warriorNativeModules } from '#gw2/professions/warrior/catalog.js';
+import { combat } from '#gw2/professions/warrior/combat.js';
 import { warriorCoreModule } from '#gw2/professions/warrior/core/module.js';
 import { warriorProfession } from '#gw2/professions/warrior/profession.js';
 import type { WarriorRuntimeState, WarriorSkill } from '#gw2/professions/warrior/types.js';
@@ -35,10 +36,17 @@ defineNativeModule({
       const cost: number | undefined = context.helpers.skillsById.get(cast.skill.id)?.adrenalineCost;
       void [slash, cost];
     }
-  },
-  presentation(catalog) {
-    const cost: number | undefined = catalog.skills[0]?.adrenalineCost;
-    return { cost };
+  }
+});
+
+// Presentation receives the same concrete catalog as the combat module.
+withNativePresentation(combat, {
+  modulePresentations: {
+    ...warriorProfession.nativeDefinition.modulePresentations!,
+    Core(catalog) {
+      const cost: number | undefined = catalog.skills[0]?.adrenalineCost;
+      return { cost };
+    }
   }
 });
 

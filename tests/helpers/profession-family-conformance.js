@@ -27,8 +27,10 @@ function registryKeys(hooks, key) {
   return hooks.flatMap((contribution) => Object.keys(contribution[key] || {})).sort();
 }
 
-function presentationFor(module, catalog) {
-  const presentation = module?.presentation;
+// Site views share the compiled catalog without becoming dependencies of combat modules.
+function presentationFor(module, family) {
+  const { catalog, nativeDefinition } = family;
+  const presentation = nativeDefinition.modulePresentations[module.id];
 
   return typeof presentation === 'function' ? presentation(catalog) : presentation || {};
 }
@@ -179,8 +181,8 @@ export function assertProfessionFamilyConformance({ family, core, specialization
       time: 0
     };
     const activePresentations = [
-      presentationFor(core, family.catalog),
-      ...(specialization ? [presentationFor(specialization, family.catalog)] : [])
+      presentationFor(core, family),
+      ...(specialization ? [presentationFor(specialization, family)] : [])
     ];
 
     assert.equal(Object.hasOwn(runtime, 'ui'), false, 'runtime does not carry presentation');

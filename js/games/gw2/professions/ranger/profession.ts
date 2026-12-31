@@ -1,37 +1,22 @@
-import { defineNativeProfession } from '#gw2/platform/profession-definition/profession.js';
-import {
-  createRangerBuildDefaults,
-  migrateRangerBuild,
-  validateRangerBuild
-} from '#gw2/professions/ranger/build/build.js';
-import { rangerWeaponSkillMatchesSet } from '#gw2/professions/ranger/build/weapon-matching.js';
-import { rangerNativeModules } from '#gw2/professions/ranger/catalog.js';
-import { RANGER_SKILL_IDS as ID } from '#gw2/professions/ranger/data/ids.js';
+/** Bind the site's Ranger views to the catalog used by combat. */
+import { withNativePresentation } from '#gw2/platform/profession-definition/profession.js';
+import { combat } from '#gw2/professions/ranger/combat.js';
+import { bindRangerCoreUi } from '#gw2/professions/ranger/core/presentation.js';
 import { rangerFamilyUi } from '#gw2/professions/ranger/family-presentation.js';
+import { bindDruidUi } from '#gw2/professions/ranger/specializations/druid/presentation.js';
+import { bindGaleshotUi } from '#gw2/professions/ranger/specializations/galeshot/presentation.js';
+import { bindSoulbeastUi } from '#gw2/professions/ranger/specializations/soulbeast/presentation.js';
+import { bindUntamedUi } from '#gw2/professions/ranger/specializations/untamed/presentation.js';
 
 export { rangerCatalog, rangerNativeModules } from '#gw2/professions/ranger/catalog.js';
 
-export const rangerProfession = defineNativeProfession({
-  id: 'ranger',
-  name: 'Ranger',
-  requireEquippedSlotSkills: true,
-  build: {
-    createBuildDefaults: createRangerBuildDefaults,
-    migrateBuild: migrateRangerBuild,
-    validateBuild: validateRangerBuild
+export const rangerProfession = withNativePresentation(combat, {
+  modulePresentations: {
+    Core: bindRangerCoreUi,
+    Druid: bindDruidUi,
+    Galeshot: bindGaleshotUi,
+    Soulbeast: bindSoulbeastUi,
+    Untamed: bindUntamedUi
   },
-  weaponSkillMatchesSet: rangerWeaponSkillMatchesSet,
-  modules: rangerNativeModules,
-  presentation: rangerFamilyUi,
-  autoattackChains: {
-    overrides: [
-      {
-        // Entangle restarts the dagger chain even though its roots deal damage after the cast ends.
-        id: 'ranger.entangle-resets-dagger-chain',
-        chainRootIds: [ID.GROUNDWORK_GOUGE],
-        interruptingSkillIds: [ID.ENTANGLE],
-        decision: 'reset'
-      }
-    ]
-  }
+  presentation: rangerFamilyUi
 });

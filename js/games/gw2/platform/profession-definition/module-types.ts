@@ -67,7 +67,6 @@ export interface NativeModuleDefinition<
   TState extends object,
   TProjectOptions extends object,
   TProjectedState extends object,
-  TPresentation extends object,
   TSkill extends Skill = Skill
 > {
   /** Equipment stays universal; this capability restricts only swaps after combat begins. */
@@ -82,7 +81,6 @@ export interface NativeModuleDefinition<
   readonly modifiers?: readonly Gw2ModifierRule[] | ProfessionModifierDefinition;
   /** Runtime hooks execute against the single chronological owner. */
   readonly hooks?: NativeModuleHooks<TSkill>;
-  readonly presentation?: TPresentation | ((catalog: Readonly<CanonicalCatalog<TSkill>>) => TPresentation);
 }
 
 export interface NativeModule<
@@ -90,12 +88,8 @@ export interface NativeModule<
   TState extends object = object,
   TProjectOptions extends object = object,
   TProjectedState extends object = object,
-  TPresentation extends object = object,
   TSkill extends Skill = Skill
-> extends Omit<
-  NativeModuleDefinition<TId, TState, TProjectOptions, TProjectedState, TPresentation, TSkill>,
-  'modifiers'
-> {
+> extends Omit<NativeModuleDefinition<TId, TState, TProjectOptions, TProjectedState, TSkill>, 'modifiers'> {
   readonly kind: 'native-profession-module';
   /** Registration normalizes rule arrays to one declaration shape before composition. */
   readonly modifiers: ProfessionModifierDefinition;
@@ -107,7 +101,6 @@ export type AnyNativeModule<TId extends string = string, TSkill extends Skill = 
   TId,
   object,
   never,
-  object,
   object,
   TSkill
 >;
@@ -149,6 +142,10 @@ export interface NativeProfessionDefinition<
   /** Bind family-owned mechanics to the selected specialization without upward imports from Core. */
   readonly runtimeHooks?: (specialization: string) => RuntimeHooks<NativeProfessionRuntimeState<TModules>, TSkill>;
   readonly build?: ProfessionBuildDefinition<TBuild>;
+  /** Only the site binds views. A supplied map covers Core and every elite in this family. */
+  readonly modulePresentations?: Readonly<
+    Record<TModules[number]['id'], object | ((catalog: Readonly<CanonicalCatalog<TSkill>>) => object)>
+  >;
   /** Family presentation factories receive the same assembled catalog as module presentation factories. */
   readonly presentation?: TPresentation | ((catalog: Readonly<CanonicalCatalog<TSkill>>) => TPresentation);
   /** Profession-specific exceptions and observers for the automatically installed GW2 chain controller. */

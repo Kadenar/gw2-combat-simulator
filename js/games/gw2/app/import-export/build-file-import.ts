@@ -1,11 +1,10 @@
 /** Detects a saved file's contents and commits the selected build, rotation, and shared input changes together. */
 import { replaceBuild, replaceBuildRotation } from '#gw2/app/build/state/persistence.js';
 import { applyRotationSimulationSettings } from '#gw2/app/build/state/workspace.js';
-import { readRotationConditionTickOffset } from '#gw2/app/import-export/rotation-condition-clock.js';
 import { manifestRotationMatchesBuild } from '#gw2/app/import-export/rotation-import-dialog.js';
-import { readRotationTransitionDelays } from '#gw2/app/import-export/rotation-transition-delays.js';
 import { commitBuildReplacement, commitRotationEdit } from '#gw2/app/rotation/editing/commit.js';
 import type { ProfessionAppState } from '#gw2/app/types.js';
+import { readRotationConditionTickOffset, readRotationTransitionDelays } from '#gw2/build-context/timing.js';
 import { getRotationItems } from '#gw2/integrations/assets.js';
 import type { Gw2CanonicalBuild } from '#gw2/platform/builds/types.js';
 import type { TransitionDelays } from '#gw2/platform/execution/transition-lockouts.js';

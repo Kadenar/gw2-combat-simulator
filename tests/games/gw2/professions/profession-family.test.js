@@ -300,39 +300,40 @@ function testModule(id, options = {}) {
     },
     state: options.state || { create: () => (id === 'Core' ? { coreReady: true } : { eliteReady: true }) },
     modifiers: options.modifiers,
-    attributes: options.attributes,
-    presentation: options.presentation
+    attributes: options.attributes
   });
 }
 
-function testFamily(core = testModule('Core'), elite = testModule('Elite'), presentation = undefined) {
-  return defineNativeProfession({ id: 'family-test', name: 'Family Test', modules: [core, elite], presentation });
+function testFamily(core = testModule('Core'), elite = testModule('Elite')) {
+  return defineNativeProfession({ id: 'family-test', name: 'Family Test', modules: [core, elite] });
 }
 
 test('family UI uses active slices, Core-first event precedence, and family vetoes', () => {
   const descriptor = (description) => ({ type: 'test', description });
-  const core = testModule('Core', {
-    presentation: {
-      effectPresentations: () => [{ id: 'core-effect', kind: 'core-effect', name: 'Core Effect' }],
-      eventLogRow: (context, event) => {
-        if (event.type === 'shared') return descriptor('core');
+  const core = {
+    effectPresentations: () => [{ id: 'core-effect', kind: 'core-effect', name: 'Core Effect' }],
+    eventLogRow: (context, event) => {
+      if (event.type === 'shared') return descriptor('core');
 
-        if (event.type === 'context') {
-          return descriptor(String(context.config?.specialization));
-        }
-
-        return undefined;
+      if (event.type === 'context') {
+        return descriptor(String(context.config?.specialization));
       }
+
+      return undefined;
     }
+  };
+  const elite = {
+    effectPresentations: () => [{ id: 'elite-effect', kind: 'elite-effect', name: 'Elite Effect' }],
+    eventLogRow: (_context, event) =>
+      event.type === 'shared' || event.type === 'elite-only' ? descriptor('elite') : undefined
+  };
+  const family = defineNativeProfession({
+    id: 'family-test',
+    name: 'Family Test',
+    modules: [testModule('Core'), testModule('Elite')],
+    modulePresentations: { Core: core, Elite: elite },
+    presentation: { paletteOverride: () => ({ available: false, message: 'family veto' }) }
   });
-  const elite = testModule('Elite', {
-    presentation: {
-      effectPresentations: () => [{ id: 'elite-effect', kind: 'elite-effect', name: 'Elite Effect' }],
-      eventLogRow: (_context, event) =>
-        event.type === 'shared' || event.type === 'elite-only' ? descriptor('elite') : undefined
-    }
-  });
-  const family = testFamily(core, elite, { paletteOverride: () => ({ available: false, message: 'family veto' }) });
   const shared = { type: 'shared', at: 0 };
   const eliteOnly = { type: 'elite-only', at: 0 };
 
@@ -580,7 +581,6 @@ test('Necromancer modules contribute complete disjoint runtime slices', () => {
     assert.ok((module.data?.skills?.length || 0) > 0);
     // Modules contain their runtime behavior in one hook table without a second scheduler or resolver registration.
     assert.ok(module.hooks);
-    assert.ok(module.presentation);
     for (const rule of nativeModifierRules(module)) {
       assert.equal(modifierRuleOwners.has(rule.id), false, rule.id);
       modifierRuleOwners.set(rule.id, module.id);
@@ -894,7 +894,6 @@ test('Revenant modules contribute disjoint runtime slices', () => {
   for (const [, module] of revenantSlices) {
     assert.equal(typeof module.state?.create, 'function');
     assert.ok((module.data?.skills?.length || 0) > 0);
-    assert.ok(module.presentation);
     for (const rule of nativeModifierRules(module)) {
       assert.equal(modifierRuleOwners.has(rule.id), false, rule.id);
       modifierRuleOwners.set(rule.id, module.id);
@@ -991,7 +990,6 @@ test('Engineer modules contribute disjoint runtime slices', () => {
     assert.equal(typeof module.state?.create, 'function');
     assert.ok((module.data?.skills?.length || 0) > 0);
 
-    assert.ok(module.presentation);
     for (const rule of nativeModifierRules(module)) {
       assert.equal(modifierRuleOwners.has(rule.id), false, rule.id);
       modifierRuleOwners.set(rule.id, module.id);

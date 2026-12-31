@@ -184,14 +184,8 @@ test('Elementalist family and Core factories receive their own assembled catalog
     defineNativeProfession({
       id: 'elementalist',
       name: 'Elementalist',
-      modules: [
-        defineNativeModule({
-          id: 'Core',
-          data: { skills: skills(icon) },
-          state: { create: () => ({}) },
-          presentation: bindElementalistCoreUi
-        })
-      ],
+      modules: [defineNativeModule({ id: 'Core', data: { skills: skills(icon) }, state: { create: () => ({}) } })],
+      modulePresentations: { Core: bindElementalistCoreUi },
       presentation: bindElementalistFamilyUi
     });
   assertIsolated(

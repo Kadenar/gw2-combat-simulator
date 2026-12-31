@@ -10,7 +10,6 @@ import {
 } from '#gw2/professions/engineer/specializations/mechanist/catalog-fields.js';
 import { mechanistHooks } from '#gw2/professions/engineer/specializations/mechanist/hooks.js';
 import { MECHANIST_METADATA_FIELDS } from '#gw2/professions/engineer/specializations/mechanist/metadata.js';
-import { mechanistUi } from '#gw2/professions/engineer/specializations/mechanist/presentation.js';
 import { MECHANIST_SKILL_MECHANICS } from '#gw2/professions/engineer/specializations/mechanist/skills/index.js';
 import {
   mechanistState,
@@ -34,6 +33,5 @@ export const mechanistModule = defineNativeModule({
   state: { create: mechanistState.create, project: projectMechanistPlanningState },
   traitDefinitions: mechanistTraits,
   attributes: mechanistAttributes,
-  hooks: mechanistHooks,
-  presentation: mechanistUi
+  hooks: mechanistHooks
 });

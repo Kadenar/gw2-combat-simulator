@@ -4,6 +4,7 @@ import {
 } from '#gw2/integrations/patches/authoring/fields.js';
 import { cloneCatalogData, deepFreeze } from '#gw2/integrations/patches/authoring/immutable.js';
 import type { NumEdit } from '#gw2/integrations/patches/authoring/patch-types.js';
+import { CURRENT_PATCH_ID } from '#gw2/integrations/patches/selection.js';
 import { isStandardBoon } from '#gw2/platform/combat/boons.js';
 import type { Gw2ModifierRule } from '#gw2/platform/combat/modifiers.js';
 import type { BoonId } from '#gw2/platform/constants.js';
@@ -34,8 +35,6 @@ import {
 
 /** Stable action ids address numeric reward tuning without exposing reaction order or executable predicates. */
 export type ResourceGrantEdits = Readonly<Record<string, Readonly<Record<string, NumEdit>>>>;
-
-export const CURRENT_PATCH_ID = 'current';
 
 export interface EffectSelector {
   /** Zero-based index in the skill's complete effects array. */

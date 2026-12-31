@@ -1,0 +1,28 @@
+{
+  "name": "@kadenar/gw2-simulator",
+  "version": "0.1.0",
+  "description": "Headless Guild Wars 2 combat simulator for saved builds and rotations",
+  "type": "module",
+  "license": "UNLICENSED",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@kadenar/gw2-build-calculator": "0.1.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Kadenar/gw2-combat-simulator.git",
+    "directory": "packages/simulator"
+  }
+}

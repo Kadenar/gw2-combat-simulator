@@ -75,7 +75,6 @@ const NATIVE_MODULE_FIELDS = Object.freeze([
   'state',
   'modifiers',
   'hooks',
-  'presentation',
   'traitDefinitions',
   'attributes',
   'canSwapWeaponSetsInCombat'
@@ -122,11 +121,10 @@ export function defineNativeModule<
   TState extends object,
   TProjectOptions extends object = object,
   TProjectedState extends object = object,
-  TPresentation extends object = object,
   TSkill extends Skill = Skill
 >(
-  definition: NativeModuleDefinition<TId, TState, TProjectOptions, TProjectedState, TPresentation, TSkill>
-): NativeModule<TId, TState, TProjectOptions, TProjectedState, TPresentation, TSkill> {
+  definition: NativeModuleDefinition<TId, TState, TProjectOptions, TProjectedState, TSkill>
+): NativeModule<TId, TState, TProjectOptions, TProjectedState, TSkill> {
   assertNativeModuleDefinition(definition);
 
   const traits = definition.traitDefinitions?.map(defineTrait<TSkill>) ?? [];
@@ -215,23 +213,16 @@ export function defineNativeModule<
       ? { ...sourceModifiers, modifierRules: [...(sourceModifiers.modifierRules ?? []), ...ownedRules] }
       : sourceModifiers,
     state: Object.freeze({ ...definition.state }),
-    hooks: hooks ? Object.freeze({ ...hooks }) : undefined,
-    presentation:
-      typeof definition.presentation === 'function'
-        ? definition.presentation
-        : definition.presentation
-          ? Object.freeze({ ...definition.presentation })
-          : undefined
+    hooks: hooks ? Object.freeze({ ...hooks }) : undefined
   });
 }
 
 /** Binds module presentation only when the application first requests its UI. */
 function createModuleUi<TSkill extends Skill>(
-  module: AnyNativeModule<string, TSkill>,
+  factory: object | undefined,
   applicationCatalog: Readonly<CanonicalCatalog<TSkill>>
 ): Partial<ProfessionUiContract> {
-  const presentation =
-    typeof module.presentation === 'function' ? module.presentation(applicationCatalog) : module.presentation;
+  const presentation = typeof factory === 'function' ? factory(applicationCatalog) : factory;
   return { ...(presentation as Partial<ProfessionUiContract> | undefined) };
 }
 
@@ -303,6 +294,18 @@ export function defineNativeProfession<
 >(
   definition: NativeProfessionDefinition<TModules, TPresentation, TBuild, TSkill>
 ): NativeProfessionContract<TModules, TPresentation, TBuild, TSkill> {
+  return withNativePresentation(defineNativeCombat(definition), definition);
+}
+
+/** Headless consumers share the native compiler without importing profession views. */
+export function defineNativeCombat<
+  const TModules extends readonly [AnyNativeModule<'Core'>, ...AnyNativeModule[]],
+  TPresentation extends object = object,
+  TBuild extends Gw2Build = Gw2Build,
+  TSkill extends Skill = Skill
+>(
+  definition: NativeProfessionDefinition<TModules, TPresentation, TBuild, TSkill>
+): Omit<NativeProfessionContract<TModules, TPresentation, TBuild, TSkill>, 'ui'> {
   assertDefinition(definition);
 
   validateAutoattackChainOptions(definition.autoattackChains ?? {});
@@ -380,7 +383,6 @@ export function defineNativeProfession<
   const core = modules[0];
   const specializations = new Map(modules.slice(1).map((module) => [module.id, module]));
   const build = normalizeProfessionBuild(definition.id, definition.build);
-  let presentation: ProfessionUiContract | undefined;
   type State = NativeProfessionRuntimeState<TModules>;
   // Registration removes traits without attribute work before each query selects its callbacks and retained grants.
   const attributeModules = modules.map((module) => ({
@@ -588,7 +590,7 @@ export function defineNativeProfession<
     return runtime;
   }
 
-  // The native owner exposes application services directly, without translating another module or family shell.
+  // Both consumers reuse the same compiled runtimes and catalog.
   return Object.freeze({
     id: definition.id,
     name: definition.name,
@@ -598,23 +600,46 @@ export function defineNativeProfession<
     attributeContributions: calculateContributions,
     ...build,
     resolveProfession,
-    runtimeFor,
+    runtimeFor
+  });
+}
+
+/** Resolve view factories only when a site consumer first opens this profession. */
+export function withNativePresentation<
+  const TModules extends readonly [AnyNativeModule<'Core'>, ...AnyNativeModule[]],
+  TPresentation extends object = object,
+  TBuild extends Gw2Build = Gw2Build,
+  TSkill extends Skill = Skill
+>(
+  combat: Omit<NativeProfessionContract<TModules, TPresentation, TBuild, TSkill>, 'ui'>,
+  {
+    modulePresentations,
+    presentation: family
+  }: Pick<NativeProfessionDefinition<TModules, TPresentation, TBuild, TSkill>, 'modulePresentations' | 'presentation'>
+): NativeProfessionContract<TModules, TPresentation, TBuild, TSkill> {
+  const definition = Object.freeze({ ...combat.nativeDefinition, modulePresentations, presentation: family });
+  const modules = definition.modules;
+  const views: Readonly<Record<string, object>> | undefined = modulePresentations;
+  let presentation: ProfessionUiContract | undefined;
+  return Object.freeze({
+    ...combat,
+    nativeDefinition: definition,
     get ui() {
       return (presentation ??= createProfessionFamilyUi({
         professionId: definition.id,
-        catalog: assembly.catalog,
-        core: createModuleUi(core, assembly.catalog),
+        catalog: combat.catalog,
+        core: createModuleUi(views?.[modules[0].id], combat.catalog),
         specializations: Object.fromEntries(
-          [...specializations].map(([name, module]) => [name, createModuleUi(module, assembly.catalog)])
+          modules.slice(1).map((module) => [module.id, createModuleUi(views?.[module.id], combat.catalog)])
         ),
         // Family and module factories stay lazy so headless compilation never initializes presentation.
         family:
           typeof definition.presentation === 'function'
-            ? definition.presentation(assembly.catalog)
+            ? definition.presentation(combat.catalog)
             : definition.presentation,
         // Capacity previews use live hook policies without creating state or starting gameplay tasks.
         resourcesFor(specialization) {
-          const runtime = runtimeFor({ specialization });
+          const runtime = combat.runtimeFor({ specialization });
           return {
             ...(runtime.resources as ProfessionResourcePreview),
             ...(runtime.endurance == null ? {} : { endurance: runtime.endurance })

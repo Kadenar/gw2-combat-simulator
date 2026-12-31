@@ -5,7 +5,6 @@ import { defineNativeModule } from '#gw2/platform/profession-definition/professi
 import { materializeSkillDefinitions } from '#gw2/platform/skills/compose-definitions.js';
 import { RANGER_UNTAMED_PROFILE_FIELDS } from '#gw2/professions/ranger/specializations/untamed/catalog-fields.js';
 import { untamedHooks } from '#gw2/professions/ranger/specializations/untamed/hooks.js';
-import { bindUntamedUi } from '#gw2/professions/ranger/specializations/untamed/presentation.js';
 import { UNTAMED_BASE_SKILL_MECHANICS } from '#gw2/professions/ranger/specializations/untamed/skills/index.js';
 import { projectUntamedPlanningState, untamedState } from '#gw2/professions/ranger/specializations/untamed/state.js';
 import { untamedTraits } from '#gw2/professions/ranger/specializations/untamed/traits/index.js';
@@ -22,6 +21,5 @@ export const untamedModule = defineNativeModule({
   }),
   state: { create: untamedState.create, project: projectUntamedPlanningState },
   traitDefinitions: untamedTraits,
-  hooks: untamedHooks,
-  presentation: bindUntamedUi
+  hooks: untamedHooks
 });

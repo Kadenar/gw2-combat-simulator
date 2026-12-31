@@ -5,7 +5,6 @@ import { defineNativeModule } from '#gw2/platform/profession-definition/professi
 import { orderEliteCastRewards } from '#gw2/professions/revenant/core/mechanics/completion.js';
 import { REVENANT_RENEGADE_PROFILE_FIELDS } from '#gw2/professions/revenant/specializations/renegade/catalog-fields.js';
 import { renegadeHooks } from '#gw2/professions/revenant/specializations/renegade/hooks.js';
-import { renegadeUi } from '#gw2/professions/revenant/specializations/renegade/presentation.js';
 import { RENEGADE_SKILLS } from '#gw2/professions/revenant/specializations/renegade/skills/index.js';
 import { REVENANT_RENEGADE_SKILL_FLIPS } from '#gw2/professions/revenant/specializations/renegade/skills/skill-flips.js';
 import {
@@ -27,6 +26,5 @@ export const renegadeModule = defineNativeModule({
   }),
   state: { create: renegadeState.create, project: projectRenegadePlanningState },
   traitDefinitions,
-  hooks: orderEliteCastRewards(renegadeHooks),
-  presentation: renegadeUi
+  hooks: orderEliteCastRewards(renegadeHooks)
 });

@@ -12,10 +12,9 @@ import {
   invalidateInactiveBuildTabs
 } from '#gw2/app/build/state/workspace.js';
 import type { BuildTemplatePreset, BuildTemplateSelection } from '#gw2/app/build/types.js';
-import { readRotationConditionTickOffset } from '#gw2/app/import-export/rotation-condition-clock.js';
-import { readRotationTransitionDelays } from '#gw2/app/import-export/rotation-transition-delays.js';
 import { commitBuildReplacement } from '#gw2/app/rotation/editing/commit.js';
 import type { ProfessionAppState } from '#gw2/app/types.js';
+import { readRotationConditionTickOffset, readRotationTransitionDelays } from '#gw2/build-context/timing.js';
 import { fetchJsonAsset, getRotationItems } from '#gw2/integrations/assets.js';
 import type { Gw2CanonicalBuild } from '#gw2/platform/builds/types.js';
 

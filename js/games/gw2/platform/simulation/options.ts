@@ -13,7 +13,8 @@ export interface Gw2SimulationOptions {
   readonly damageDiagnostics?: boolean;
   /** Optional profiler receives phase durations; normal simulations avoid clock reads. */
   readonly onPhase?: (phase: 'preparation' | 'execution' | 'reporting', durationMs: number) => void;
-  readonly profession: Gw2ProfessionSource;
+  /** Simulations need only the compiled runtime, so headless callers can omit presentation. */
+  readonly profession: Pick<Gw2ProfessionSource, 'runtimeFor'>;
   readonly rotation: readonly unknown[];
   readonly config?: Gw2Config;
   readonly observationPolicy?: ObservationPolicy;

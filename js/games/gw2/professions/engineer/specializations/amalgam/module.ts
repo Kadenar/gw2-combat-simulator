@@ -10,7 +10,6 @@ import {
 import { amalgamHooks } from '#gw2/professions/engineer/specializations/amalgam/hooks.js';
 import { activeAmalgamState } from '#gw2/professions/engineer/specializations/amalgam/mechanics/modifier-queries.js';
 import { titanicStrainBonus } from '#gw2/professions/engineer/specializations/amalgam/mechanics/strains.js';
-import { bindAmalgamUi } from '#gw2/professions/engineer/specializations/amalgam/presentation.js';
 import { AMALGAM_SKILL_MECHANICS } from '#gw2/professions/engineer/specializations/amalgam/skills/index.js';
 import { amalgamState, projectAmalgamPlanningState } from '#gw2/professions/engineer/specializations/amalgam/state.js';
 import { amalgamTraits, evolveAttributeBonus } from '#gw2/professions/engineer/specializations/amalgam/traits/index.js';
@@ -69,6 +68,5 @@ export const amalgamModule = defineNativeModule({
       }
     ];
   },
-  hooks: amalgamHooks,
-  presentation: bindAmalgamUi
+  hooks: amalgamHooks
 });

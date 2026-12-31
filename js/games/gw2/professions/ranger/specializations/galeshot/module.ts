@@ -5,7 +5,6 @@ import { defineNativeModule } from '#gw2/platform/profession-definition/professi
 import { materializeSkillDefinitions } from '#gw2/platform/skills/compose-definitions.js';
 import { GALESHOT_SKILL_FIELDS } from '#gw2/professions/ranger/specializations/galeshot/catalog-fields.js';
 import { galeshotHooks } from '#gw2/professions/ranger/specializations/galeshot/hooks.js';
-import { bindGaleshotUi } from '#gw2/professions/ranger/specializations/galeshot/presentation.js';
 import { GALESHOT_BASE_SKILL_MECHANICS } from '#gw2/professions/ranger/specializations/galeshot/skills/index.js';
 import { galeshotState, projectGaleshotPlanningState } from '#gw2/professions/ranger/specializations/galeshot/state.js';
 import { galeshotTraits } from '#gw2/professions/ranger/specializations/galeshot/traits/index.js';
@@ -22,6 +21,5 @@ export const galeshotModule = defineNativeModule({
   }),
   state: { create: galeshotState.create, project: projectGaleshotPlanningState },
   traitDefinitions: galeshotTraits,
-  hooks: galeshotHooks,
-  presentation: bindGaleshotUi
+  hooks: galeshotHooks
 });

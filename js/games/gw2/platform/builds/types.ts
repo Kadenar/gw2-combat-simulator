@@ -212,10 +212,15 @@ export interface Gw2BuildCodecOptions<TBuild extends Gw2CanonicalBuild = Gw2Cano
   readonly slotLoadout?: Gw2SlotLoadout<TBuild> | null;
 }
 
+/** Importers can check submitted choices after schema upgrades, before accepting editor repairs. */
+export interface BuildImportOptions {
+  readonly checkSaved?: (saved: Readonly<UnvalidatedBuildRecord>, build: Readonly<Gw2CanonicalBuild>) => void;
+}
+
 export interface Gw2BuildCodec<TBuild extends Gw2CanonicalBuild = Gw2CanonicalBuild> {
   migrateBuild(candidate: unknown): TBuild;
   validateBuild(build: unknown): BuildValidationResult;
-  toApplicationBuild(candidate: unknown): TBuild;
+  toApplicationBuild(candidate: unknown, options?: BuildImportOptions): TBuild;
 }
 
 export interface Gw2BuildValidationOptions {

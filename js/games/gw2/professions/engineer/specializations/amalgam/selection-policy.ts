@@ -1,4 +1,3 @@
-import { canonicalGw2SkillId } from '#gw2/platform/skills/external-skill-ids.js';
 import type { CanonicalCatalog, SkillId } from '#gw2/platform/skills/types.js';
 import { ENGINEER_SKILL_IDS as ID } from '#gw2/professions/engineer/data/ids.js';
 import type { AmalgamMorphKind, AmalgamSkill } from '#gw2/professions/engineer/specializations/amalgam/types.js';
@@ -53,7 +52,7 @@ export function normalizeAmalgamMorphs(catalog: MorphCatalog, value: unknown): n
   const saved = Array.isArray(value) ? value : [];
   const used = new Set<number>();
   const selected = DEFAULT_AMALGAM_MORPHS.map((_, index) => {
-    const id = canonicalGw2SkillId(Number(saved[index]));
+    const id = Number(saved[index]);
 
     if (!isProtocol(catalog.skillsById.get(id)) || used.has(id)) return null;
 

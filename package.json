@@ -3,7 +3,8 @@
   "version": "2.0.0",
   "private": true,
   "workspaces": [
-    "packages/build-calculator"
+    "packages/build-calculator",
+    "packages/simulator"
   ],
   "type": "module",
   "imports": {
@@ -39,7 +40,8 @@
     "build:github-pages": "npm run clean && npm run build:modules && npm run build:site -- --mode github-pages",
     "build:dev": "npm run clean && npm run build:modules && npm run build:site -- --mode development",
     "build:calculator": "npm run build --workspace @kadenar/gw2-build-calculator",
-    "build:modules": "npm run build:calculator && tsc -p tsconfig.build.json",
+    "build:simulator": "npm run build --workspace @kadenar/gw2-simulator",
+    "build:modules": "npm run build:calculator && npm run build:simulator && tsc -p tsconfig.build.json",
     "build:site": "vite build",
     "pretest": "npm run build",
     "test": "npm run test:node",

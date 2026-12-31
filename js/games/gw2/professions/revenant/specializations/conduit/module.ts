@@ -10,7 +10,6 @@ import {
 } from '#gw2/professions/revenant/specializations/conduit/catalog-fields.js';
 import { conduitHooks } from '#gw2/professions/revenant/specializations/conduit/hooks.js';
 import { CONDUIT_METADATA_FIELDS } from '#gw2/professions/revenant/specializations/conduit/metadata.js';
-import { conduitUi } from '#gw2/professions/revenant/specializations/conduit/presentation.js';
 import { CONDUIT_BASE_SKILL_MECHANICS } from '#gw2/professions/revenant/specializations/conduit/skills/index.js';
 import { conduitState, projectConduitPlanningState } from '#gw2/professions/revenant/specializations/conduit/state.js';
 import { traitDefinitions } from '#gw2/professions/revenant/specializations/conduit/traits/index.js';
@@ -30,6 +29,5 @@ export const conduitModule = defineNativeModule({
   state: { create: conduitState.create, project: projectConduitPlanningState },
   traitDefinitions,
   // Entity skills cleanse and grant Shared Wisdom before Core traits sample the cast.
-  hooks: orderEliteCastRewards(conduitHooks, ['revenant.hex-eater-cleanse', 'revenant.entity-boon-completed']),
-  presentation: conduitUi
+  hooks: orderEliteCastRewards(conduitHooks, ['revenant.hex-eater-cleanse', 'revenant.entity-boon-completed'])
 });

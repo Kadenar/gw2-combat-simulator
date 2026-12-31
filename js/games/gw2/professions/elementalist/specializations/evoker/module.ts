@@ -8,7 +8,6 @@ import {
   EVOKER_SKILL_FIELDS
 } from '#gw2/professions/elementalist/specializations/evoker/catalog-fields.js';
 import { evokerHooks } from '#gw2/professions/elementalist/specializations/evoker/hooks.js';
-import { evokerUi } from '#gw2/professions/elementalist/specializations/evoker/presentation.js';
 import { EVOKER_FAMILIAR_SKILL_MECHANICS } from '#gw2/professions/elementalist/specializations/evoker/skills/familiar-skills.js';
 import { EVOKER_MEDITATION_SKILL_MECHANICS } from '#gw2/professions/elementalist/specializations/evoker/skills/meditation-skills.js';
 import { ELEMENTALIST_EVOKER_SKILL_FLIPS } from '#gw2/professions/elementalist/specializations/evoker/skills/skill-flips.js';
@@ -16,11 +15,7 @@ import { evokerState, projectEvokerPlanningState } from '#gw2/professions/elemen
 import { evokerTraits } from '#gw2/professions/elementalist/specializations/evoker/traits/index.js';
 import type { ElementalistSkill } from '#gw2/professions/elementalist/types.js';
 
-/**
- * The Evoker elite specialization module: catalog contributions (skill
- * mechanics and traits), live state factory, execution
- * mechanics, and the build-editor UI contract.
- */
+/** Bind Evoker skills and traits to their combat state and mechanics. */
 export const evokerModule = defineNativeModule({
   id: 'Evoker',
   data: createNativeModuleData<ElementalistSkill>({
@@ -36,6 +31,5 @@ export const evokerModule = defineNativeModule({
   }),
   state: { create: evokerState.create, project: projectEvokerPlanningState },
   traitDefinitions: evokerTraits,
-  hooks: evokerHooks,
-  presentation: evokerUi
+  hooks: evokerHooks
 });

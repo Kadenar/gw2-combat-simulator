@@ -142,18 +142,15 @@ test('native runtime compilation defers presentation until the application reque
       presentationCatalogs.push(catalog);
       return { resourceViews: () => [{ id: 'family-resource', maximum: 5, value: 2 }] };
     },
-    modules: [
-      defineNativeModule({
-        id: 'Core',
-        data: {},
-        state: { create: () => ({}) },
-        presentation(catalog) {
-          presentations += 1;
-          presentationCatalogs.push(catalog);
-          return { resourceViews: () => [{ id: 'resource', maximum: 3, value: 1 }] };
-        }
-      })
-    ]
+    // Site bindings may use the compiled catalog only when a caller requests the UI.
+    modulePresentations: {
+      Core(catalog) {
+        presentations += 1;
+        presentationCatalogs.push(catalog);
+        return { resourceViews: () => [{ id: 'resource', maximum: 3, value: 1 }] };
+      }
+    },
+    modules: [defineNativeModule({ id: 'Core', data: {}, state: { create: () => ({}) } })]
   });
   assert.equal(familyPresentations, 0);
   assert.equal(presentations, 0);

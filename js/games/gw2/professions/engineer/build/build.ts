@@ -1,6 +1,8 @@
 import { DEFAULT_WEAPON_SIGILS, GEAR_SLOTS, normalizeWeaponSigils } from '@kadenar/gw2-build-calculator/equipment';
 
+import type { BuildImportOptions } from '#gw2/platform/builds/types.js';
 import { WEAPON } from '#gw2/platform/constants.js';
+import { canonicalGw2SkillId } from '#gw2/platform/skills/external-skill-ids.js';
 import { engineerCatalog } from '#gw2/professions/engineer/catalog.js';
 import { ENGINEER_SKILL_IDS as SKILL } from '#gw2/professions/engineer/data/ids.js';
 import {
@@ -12,6 +14,7 @@ import {
 import type { EngineerCanonicalBuild } from '#gw2/professions/engineer/types.js';
 import { createProfessionBuildCodec } from '#gw2/professions/shared/build-codec.js';
 import { createCommonBuildDefaults } from '#gw2/professions/shared/build-defaults.js';
+import { isRecord } from '#kernel/core/objects.js';
 
 /**
  * Engineer persisted-build definition.
@@ -94,11 +97,25 @@ const engineerBuildCodec = createProfessionBuildCodec<EngineerCanonicalBuild>({
   }
 });
 
+/** Saves can identify a protocol by any of its three button IDs. Resolve them before importers check the choices. */
+function resolveSavedMorphs(candidate: unknown): unknown {
+  if (!isRecord(candidate) || !Array.isArray(candidate.selectedMorphSkillIds)) return candidate;
+
+  return {
+    ...candidate,
+    selectedMorphSkillIds: candidate.selectedMorphSkillIds.map((id: unknown) => canonicalGw2SkillId(Number(id)))
+  };
+}
+
 /** Migrates persisted Engineer builds to the current canonical schema. */
-export const migrateEngineerBuild = engineerBuildCodec.migrateBuild;
+export function migrateEngineerBuild(candidate: unknown): EngineerCanonicalBuild {
+  return engineerBuildCodec.migrateBuild(resolveSavedMorphs(candidate));
+}
 
 /** Validates an Engineer build against the canonical schema and profession-specific constraints. */
 export const validateEngineerBuild = engineerBuildCodec.validateBuild;
 
 /** Converts a canonical Engineer build into the shape consumed by the application runtime. */
-export const toApplicationBuild = engineerBuildCodec.toApplicationBuild;
+export function toApplicationBuild(candidate: unknown, options?: BuildImportOptions): EngineerCanonicalBuild {
+  return engineerBuildCodec.toApplicationBuild(resolveSavedMorphs(candidate), options);
+}

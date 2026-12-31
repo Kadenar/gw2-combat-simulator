@@ -6,7 +6,6 @@ import { createFieryGreatswordSkills } from '#gw2/platform/skills/fiery-greatswo
 import { MESMER_CORE_PROFILE_FIELDS, MESMER_CORE_SKILL_FIELDS } from '#gw2/professions/mesmer/core/catalog-fields.js';
 import { mesmerCoreHooks } from '#gw2/professions/mesmer/core/hooks.js';
 import { mesmerCoreModifiers } from '#gw2/professions/mesmer/core/modifiers.js';
-import { mesmerCoreUi } from '#gw2/professions/mesmer/core/presentation.js';
 import { mesmerPassiveAttributes } from '#gw2/professions/mesmer/core/skills/attribute-passives.js';
 import { MESMER_CORE_AUTOATTACK_CHAINS } from '#gw2/professions/mesmer/core/skills/autoattack-chains.js';
 import { MESMER_CORE_SKILLS } from '#gw2/professions/mesmer/core/skills/index.js';
@@ -51,6 +50,5 @@ export const mesmerCoreModule = defineNativeModule({
   traitDefinitions: mesmerCoreTraits,
   attributes: mesmerPassiveAttributes,
   modifiers: mesmerCoreModifiers,
-  hooks: mesmerCoreHooks,
-  presentation: mesmerCoreUi
+  hooks: mesmerCoreHooks
 });

@@ -1,5 +1,5 @@
 {
   "extends": "./tsconfig.build.json",
   "compilerOptions": { "noEmit": true },
-  "include": ["js/**/*.ts", "tests/typecheck/**/*.ts"]
+  "include": ["js/**/*.ts", "packages/simulator/src/**/*.ts", "tests/typecheck/**/*.ts"]
 }

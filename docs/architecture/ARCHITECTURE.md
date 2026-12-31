@@ -42,8 +42,9 @@ those restrictions.
 
 ## Profession composition
 
-Each profession's `catalog.ts` collects Core and elite modules; `profession.ts` binds them to build and presentation
-services. Each module's `module.ts` registers its data, state projector, rules, and hooks.
+Each profession's `catalog.ts` collects Core and elite modules. Its `combat.ts` binds those modules to the build codec
+and starting state for both the site and [simulator package](../../packages/simulator/src/). The site's `profession.ts`
+adds presentation. Each module's `module.ts` registers its data, state projector, rules, and hooks.
 
 Skills and traits keep their declarations with their owners. Named mechanics handle state that spans activations. Shared
 platform services receive these contributions through
@@ -65,7 +66,8 @@ Simulation scope, including full player health, is recorded in [AGENTS.md](../..
 
 ## Adding another profession
 
-Start with the [registry](../../js/games/gw2/profession-registry.ts), an existing family's `catalog.ts`,
+Start with the [simulation loaders](../../packages/simulator/src/index.ts), the
+[site registry](../../js/games/gw2/profession-registry.ts), an existing family's `catalog.ts`, `combat.ts`,
 `profession.ts`, and `build/context.ts`, and the
 [native module types](../../js/games/gw2/platform/profession-definition/module-types.ts). Browser registration also
 needs an `app/app-definition.ts` adapter.

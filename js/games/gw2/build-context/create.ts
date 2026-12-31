@@ -34,7 +34,7 @@ type ExtraConfigKeys<TConfig, TResult> = TResult extends unknown ? Exclude<keyof
 
 /** Bind the profession types first so TypeScript can infer the mapper's return type and reject extra keys. */
 export function bindBuildContext<TBuild extends Gw2CanonicalBuild, TConfig extends Gw2Config>(
-  profession: BuildContextProfession
+  profession: Pick<BuildContextProfession, 'attributeContributions'>
 ) {
   return <TContribution extends ProfessionConfig<TConfig>>(
     professionConfig: (

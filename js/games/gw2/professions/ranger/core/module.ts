@@ -5,7 +5,6 @@ import { defineNativeModule } from '#gw2/platform/profession-definition/professi
 import { createFieryGreatswordSkills } from '#gw2/platform/skills/fiery-greatsword.js';
 import { RANGER_CORE_PROFILE_FIELDS, RANGER_CORE_SKILL_FIELDS } from '#gw2/professions/ranger/core/catalog-fields.js';
 import { rangerCoreHooks } from '#gw2/professions/ranger/core/hooks.js';
-import { bindRangerCoreUi } from '#gw2/professions/ranger/core/presentation.js';
 import { rangerPassiveAttributes } from '#gw2/professions/ranger/core/skills/attribute-passives.js';
 import { RANGER_CORE_AUTOATTACK_CHAINS } from '#gw2/professions/ranger/core/skills/autoattack-chains.js';
 import { RANGER_CORE_SKILLS } from '#gw2/professions/ranger/core/skills/index.js';
@@ -50,6 +49,5 @@ export const rangerCoreModule = defineNativeModule({
   traitDefinitions: rangerCoreTraits,
   attributes: rangerPassiveAttributes,
   modifiers: [rangerForceOfNatureModifier],
-  hooks: rangerCoreHooks,
-  presentation: bindRangerCoreUi
+  hooks: rangerCoreHooks
 });

@@ -1,16 +1,11 @@
-import { bindBuildContext } from '#gw2/build-context/create.js';
+/** Bind the site's active preview to the shared Engineer build mapping. */
 import type { BoundProfession } from '#gw2/build-context/types.js';
 import { withActivePatchPreview } from '#gw2/integrations/patches/active-profession.js';
-import { resolveSelectedSkillLoadout } from '#gw2/platform/builds/skill-loadout.js';
+import { bindContext } from '#gw2/professions/engineer/combat.js';
 import { engineerProfession } from '#gw2/professions/engineer/profession.js';
-import type { EngineerCanonicalBuild, EngineerConfig } from '#gw2/professions/engineer/types.js';
 
 export { toApplicationBuild } from '#gw2/professions/engineer/build/build.js';
 
-// Browser and headless consumers share this patch-bound profession and its starting-resource mapping.
 export const profession: BoundProfession = withActivePatchPreview(engineerProfession);
 
-export const createBuildContext = bindBuildContext<EngineerCanonicalBuild, EngineerConfig>(profession)(
-  (build) => ({ initialHeat: build.initialHeat, selectedMorphSkillIds: build.selectedMorphSkillIds }),
-  { assumptionControls: [], resolveSkillLoadout: resolveSelectedSkillLoadout }
-);
+export const createBuildContext = bindContext(profession);

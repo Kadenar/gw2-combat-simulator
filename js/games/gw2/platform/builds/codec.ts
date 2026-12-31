@@ -14,6 +14,7 @@ import {
 import { normalizeCommonAssumptions, validateCommonAssumptions } from '#gw2/platform/builds/assumptions.js';
 import { normalizeRotation, validateRotationCommand } from '#gw2/platform/builds/rotation.js';
 import type {
+  BuildImportOptions,
   BuildValidationResult,
   Gw2BuildCodec,
   Gw2BuildCodecOptions,
@@ -94,10 +95,11 @@ export function createGw2BuildCodec<TBuild extends Gw2CanonicalBuild>({
 
   const options: Gw2BuildValidationOptions = { professionId, schemaVersion, catalog, slotLoadout };
 
-  function migrateBuild(candidate: unknown): TBuild {
+  function migrateBuild(candidate: unknown, importOptions?: BuildImportOptions): TBuild {
     const saved = migrateVersionedBuild(candidate, { professionId, schemaVersion });
     const defaults = createDefaults();
     migrateLegacySelectedSkills(saved, catalog);
+    migrateGearPrefixes(saved);
     validateSelectedSkillIds(saved.selectedSkillIds, catalog);
     const assumptions = normalizeCommonAssumptions(plainObject(saved.assumptions), plainObject(defaults.assumptions));
     // Only inherit saved targetConditions when the key is explicitly present;
@@ -191,6 +193,8 @@ export function createGw2BuildCodec<TBuild extends Gw2CanonicalBuild>({
       Object.assign(migrated, slotLoadout.normalizeBuild(migrated, { build: migrated, specialization }));
     }
 
+    // Both records now use current identities. Only the editor copy has repaired choices.
+    importOptions?.checkSaved?.(saved, migrated);
     return migrated;
   }
 
@@ -206,8 +210,8 @@ export function createGw2BuildCodec<TBuild extends Gw2CanonicalBuild>({
     return { valid: errors.length === 0, errors };
   }
 
-  function toApplicationBuild(build: unknown): TBuild {
-    const migrated = migrateBuild(build);
+  function toApplicationBuild(build: unknown, importOptions?: BuildImportOptions): TBuild {
+    const migrated = migrateBuild(build, importOptions);
     // Console timing boons stay active when creating or restoring application builds.
     migrated.assumptions.quickness = true;
     migrated.assumptions.alacrity = true;
@@ -359,6 +363,23 @@ function professionName(professionId: string): string {
   return professionId.charAt(0).toUpperCase() + professionId.slice(1);
 }
 
+/** Resolve supported prefix names before validating submitted slots. Missing and unknown choices stay visible. */
+function migrateGearPrefixes(saved: UnvalidatedBuildRecord): void {
+  const resolve = (prefix: unknown) =>
+    typeof prefix === 'string' && Object.hasOwn(GEAR_ALIASES, prefix) ? GEAR_ALIASES[prefix] : prefix;
+
+  if (isPlainObject(saved.gear)) {
+    for (const slot of Object.keys(saved.gear)) saved.gear[slot] = resolve(saved.gear[slot]);
+  }
+
+  if (Array.isArray(saved.alternateWeaponPrefixes))
+    saved.alternateWeaponPrefixes = saved.alternateWeaponPrefixes.map(resolve);
+}
+
+function knownPrefix(prefix: unknown): prefix is string {
+  return typeof prefix === 'string' && Object.hasOwn(GEAR_STATS_BY_NAME, prefix);
+}
+
 function normalizeGear(value: unknown, defaults: Gw2CanonicalBuild): Record<string, string> {
   // Start from defaults so unrecognised or missing slots keep a valid prefix.
   const gear = { ...defaults.gear };
@@ -367,11 +388,7 @@ function normalizeGear(value: unknown, defaults: Gw2CanonicalBuild): Record<stri
   }
 
   for (const slot of GEAR_SLOTS) {
-    // Resolve abbreviated names, such as "Berserker" to "Berserker's", before lookup.
-    gear[slot] = GEAR_ALIASES[gear[slot]] || gear[slot];
-
-    // If the resolved prefix still isn't a known stat, fall back to the default.
-    if (!GEAR_STATS_BY_NAME[gear[slot]]) gear[slot] = defaults.gear[slot];
+    if (!knownPrefix(gear[slot])) gear[slot] = defaults.gear[slot];
   }
 
   return gear;
@@ -380,8 +397,8 @@ function normalizeGear(value: unknown, defaults: Gw2CanonicalBuild): Record<stri
 function normalizeWeaponPrefixes(value: unknown, fallback: readonly string[]): string[] {
   const prefixes = Array.isArray(value) ? value : fallback;
   return [0, 1].map((index) => {
-    const prefix = GEAR_ALIASES[String(prefixes[index] || '')] || prefixes[index];
-    return typeof prefix === 'string' && GEAR_STATS_BY_NAME[prefix] ? prefix : fallback[index];
+    const prefix = prefixes[index];
+    return knownPrefix(prefix) ? prefix : fallback[index];
   });
 }
 
@@ -788,7 +805,7 @@ function validateCommonBuild(
     errors.push('gear must be an object.');
   } else {
     for (const slot of GEAR_SLOTS) {
-      if (!GEAR_STATS_BY_NAME[candidate.gear[slot]]) {
+      if (!knownPrefix(candidate.gear[slot])) {
         errors.push(`${slot} must contain a known gear prefix.`);
       }
     }
@@ -800,7 +817,7 @@ function validateCommonBuild(
     candidate.alternateWeaponPrefixes != null &&
     (!Array.isArray(candidate.alternateWeaponPrefixes) ||
       candidate.alternateWeaponPrefixes.length !== 2 ||
-      candidate.alternateWeaponPrefixes.some((prefix) => !GEAR_STATS_BY_NAME[prefix]))
+      candidate.alternateWeaponPrefixes.some((prefix) => !knownPrefix(prefix)))
   ) {
     errors.push('alternateWeaponPrefixes must contain two known gear prefixes.');
   }

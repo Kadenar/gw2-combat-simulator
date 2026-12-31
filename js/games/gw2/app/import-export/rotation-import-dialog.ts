@@ -17,18 +17,13 @@ import {
   readWingmanRotationUrl
 } from '#gw2/app/import-export/logs/dps-report-rotation-import.js';
 import { isJsonRotationFile, readEvtcRotationFile } from '#gw2/app/import-export/logs/evtc-rotation-import.js';
-import {
-  readRotationConditionTickOffset,
-  rotationConditionTickOffsetNotices
-} from '#gw2/app/import-export/rotation-condition-clock.js';
-import {
-  readRotationTransitionDelays,
-  rotationTransitionDelayNotices
-} from '#gw2/app/import-export/rotation-transition-delays.js';
+import { rotationConditionTickOffsetNotices } from '#gw2/app/import-export/rotation-condition-clock.js';
+import { rotationTransitionDelayNotices } from '#gw2/app/import-export/rotation-transition-delays.js';
 import type { RotationImportObservation } from '#gw2/app/import-export/types.js';
 import type { RotationReferenceDescriptor } from '#gw2/app/rotation/comparison-state.js';
 import { commitRotationEdit } from '#gw2/app/rotation/editing/commit.js';
 import type { ProfessionAppState } from '#gw2/app/types.js';
+import { readRotationConditionTickOffset, readRotationTransitionDelays } from '#gw2/build-context/timing.js';
 import { fetchJsonAsset, getRotationItems } from '#gw2/integrations/assets.js';
 import { isDpsReportData } from '#gw2/integrations/logs/dps-report/parser.js';
 import { isWingmanUrl } from '#gw2/integrations/logs/wingman/url.js';

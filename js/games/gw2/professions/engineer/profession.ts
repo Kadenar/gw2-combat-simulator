@@ -1,23 +1,20 @@
-import { defineNativeProfession } from '#gw2/platform/profession-definition/profession.js';
-import {
-  createEngineerBuildDefaults,
-  migrateEngineerBuild,
-  validateEngineerBuild
-} from '#gw2/professions/engineer/build/build.js';
-import { engineerWeaponSkillMatchesSet } from '#gw2/professions/engineer/build/weapon-matching.js';
-import { engineerNativeModules } from '#gw2/professions/engineer/catalog.js';
+/** The site adds Engineer controls to the same combat family used by the standalone simulator. */
+import { withNativePresentation } from '#gw2/platform/profession-definition/profession.js';
+import { combat } from '#gw2/professions/engineer/combat.js';
+import { bindEngineerCoreUi } from '#gw2/professions/engineer/core/presentation.js';
+import { bindAmalgamUi } from '#gw2/professions/engineer/specializations/amalgam/presentation.js';
+import { bindHolosmithUi } from '#gw2/professions/engineer/specializations/holosmith/presentation.js';
+import { mechanistUi } from '#gw2/professions/engineer/specializations/mechanist/presentation.js';
+import { bindScrapperUi } from '#gw2/professions/engineer/specializations/scrapper/presentation.js';
 
 export { engineerCatalog, engineerNativeModules } from '#gw2/professions/engineer/catalog.js';
 
-export const engineerProfession = defineNativeProfession({
-  id: 'engineer',
-  name: 'Engineer',
-  requireEquippedSlotSkills: true,
-  build: {
-    createBuildDefaults: createEngineerBuildDefaults,
-    migrateBuild: migrateEngineerBuild,
-    validateBuild: validateEngineerBuild
-  },
-  modules: engineerNativeModules,
-  weaponSkillMatchesSet: engineerWeaponSkillMatchesSet
+export const engineerProfession = withNativePresentation(combat, {
+  modulePresentations: {
+    Core: bindEngineerCoreUi,
+    Amalgam: bindAmalgamUi,
+    Holosmith: bindHolosmithUi,
+    Mechanist: mechanistUi,
+    Scrapper: bindScrapperUi
+  }
 });

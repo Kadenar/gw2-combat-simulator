@@ -6,10 +6,9 @@ import {
   saveBuildWorkspace
 } from '#gw2/app/build/state/workspace.js';
 import { renderBuildTabs } from '#gw2/app/build/workspace-tabs.js';
-import { readRotationConditionTickOffset } from '#gw2/app/import-export/rotation-condition-clock.js';
-import { readRotationTransitionDelays } from '#gw2/app/import-export/rotation-transition-delays.js';
 import { readBenchmarks } from '#gw2/app/page/benchmarks/model.js';
 import type { ProfessionAppState } from '#gw2/app/types.js';
+import { readRotationConditionTickOffset, readRotationTransitionDelays } from '#gw2/build-context/timing.js';
 import { getRotationItems } from '#gw2/integrations/assets.js';
 
 /** Open only a manifest-listed benchmark in a new tab, preserving existing workspace builds and hosting flags. */

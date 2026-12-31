@@ -19,7 +19,6 @@ import {
   applyBalanceProfilePatch,
   applyModifierRulePatch,
   applySkillPatch,
-  CURRENT_PATCH_ID,
   professionPatchFor,
   validatePatchPreview
 } from '#gw2/integrations/patches/authoring/patches.js';
@@ -33,7 +32,13 @@ import {
   validateProvisionalCatalog,
   validateProvisionalParameters
 } from '#gw2/integrations/patches/authoring/provisional-values.js';
-import { selectionFromConfig, type PatchSelection, type ResolvedPatch } from '#gw2/integrations/patches/selection.js';
+import {
+  CURRENT_PATCH_ID,
+  currentPatch,
+  selectionFromConfig,
+  type PatchSelection,
+  type ResolvedPatch
+} from '#gw2/integrations/patches/selection.js';
 import type { Gw2Build } from '#gw2/platform/builds/types.js';
 import type { Gw2ModifierRule } from '#gw2/platform/combat/modifiers.js';
 import { getNativeCatalogAssembly } from '#gw2/platform/profession-definition/assemble-module-catalog.js';
@@ -387,6 +392,7 @@ export function withPatchPreview<
 
   const runtimeOverlays = new WeakMap<object, Map<string, object>>();
   const runtimeCatalogs = new WeakMap<Readonly<CanonicalCatalog>, Map<string, Readonly<CanonicalCatalog>>>();
+  const livePatch = currentPatch(family.catalog, liveModules);
   const resolvedPatches = new Map<string, ResolvedPatch>();
   const assertPatchId = (patchId = CURRENT_PATCH_ID): string => {
     if (patchId === CURRENT_PATCH_ID || (preview && patchId === preview.id)) return patchId;
@@ -401,28 +407,23 @@ export function withPatchPreview<
   const resolvePatch = (selection: PatchSelection = { id: CURRENT_PATCH_ID }): ResolvedPatch => {
     const id = assertPatchId(selection.id);
 
-    if (id !== CURRENT_PATCH_ID && selection.values !== undefined) assertObject(selection.values, 'Provisional values');
+    if (id === CURRENT_PATCH_ID) return livePatch;
 
-    const entries =
-      id === CURRENT_PATCH_ID ? [] : Object.entries(selection.values ?? {}).sort(([a], [b]) => a.localeCompare(b));
+    if (selection.values !== undefined) assertObject(selection.values, 'Provisional values');
+
+    const entries = Object.entries(selection.values ?? {}).sort(([a], [b]) => a.localeCompare(b));
     const values = entries.length ? Object.freeze(Object.fromEntries(entries)) : undefined;
     const key = JSON.stringify([id, entries]);
     const cached = resolvedPatches.get(key);
 
     if (cached) return cached;
 
-    const catalog =
-      id === CURRENT_PATCH_ID
-        ? family.catalog
-        : values
-          ? applyBalanceProfilePatch(validatedPreviewCatalog(), editsForValues(values, false))
-          : validatedPreviewCatalog();
-    const selectedRules =
-      id === CURRENT_PATCH_ID
-        ? liveModules.flatMap((module) => [...(module.modifiers.modifierRules ?? [])])
-        : previewModifierRules.targets.length
-          ? [...previewModifierRules.byModule.values()].flat()
-          : modifierRules;
+    const catalog = values
+      ? applyBalanceProfilePatch(validatedPreviewCatalog(), editsForValues(values, false))
+      : validatedPreviewCatalog();
+    const selectedRules = previewModifierRules.targets.length
+      ? [...previewModifierRules.byModule.values()].flat()
+      : modifierRules;
     const balanceContext = Object.freeze({
       catalog,
       modifierRulesById: new Map(selectedRules.map((rule) => [rule.id, rule]))
@@ -433,11 +434,11 @@ export function withPatchPreview<
       key,
       catalog,
       balanceContext,
-      reworks: Object.freeze(id === CURRENT_PATCH_ID ? [] : [...(professionPatch?.reworks ?? [])])
+      reworks: Object.freeze([...(professionPatch?.reworks ?? [])])
     });
 
-    // Bound experimental catalogs while retaining the two stable default selections.
-    if (values && resolvedPatches.size >= 34) {
+    // Bound experimental catalogs while retaining the default preview selection.
+    if (values && resolvedPatches.size >= 33) {
       const oldest = [...resolvedPatches].find(([, entry]) => entry.values)?.[0];
 
       if (oldest) resolvedPatches.delete(oldest);

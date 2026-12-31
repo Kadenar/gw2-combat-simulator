@@ -10,5 +10,10 @@
       ]
     }
   },
-  "include": ["js/**/*.ts", "tests/typecheck/**/*.ts", "packages/build-calculator/src/**/*.ts"]
+  "include": [
+    "js/**/*.ts",
+    "tests/typecheck/**/*.ts",
+    "packages/build-calculator/src/**/*.ts",
+    "packages/simulator/src/**/*.ts"
+  ]
 }

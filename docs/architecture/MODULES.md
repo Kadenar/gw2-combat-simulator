@@ -77,7 +77,8 @@ Paths are relative to a family under [professions/](../../js/games/gw2/professio
 
 | File or folder                  | Role                                                               |
 | ------------------------------- | ------------------------------------------------------------------ |
-| `profession.ts`, `catalog.ts`   | Family composition and collected module content                    |
+| `combat.ts`                     | Combat rules and starting state shared by the site and simulator   |
+| `profession.ts`, `catalog.ts`   | Site presentation bindings and collected module content            |
 | `build/`                        | Build codec, attributes, loadout eligibility, and headless context |
 | `data/`                         | Identities and maintained selection data                           |
 | Core or elite `module.ts`       | Registration of the owner's contributions                          |

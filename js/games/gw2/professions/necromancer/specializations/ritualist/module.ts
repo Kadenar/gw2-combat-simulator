@@ -6,7 +6,6 @@ import { ritualistSpiritAttributes } from '#gw2/professions/necromancer/speciali
 import { RITUALIST_SKILL_FIELDS } from '#gw2/professions/necromancer/specializations/ritualist/catalog-fields.js';
 import { ritualistHooks } from '#gw2/professions/necromancer/specializations/ritualist/hooks.js';
 import { RITUALIST_METADATA_FIELDS } from '#gw2/professions/necromancer/specializations/ritualist/metadata.js';
-import { bindRitualistUi } from '#gw2/professions/necromancer/specializations/ritualist/presentation.js';
 import { RITUALIST_SKILLS } from '#gw2/professions/necromancer/specializations/ritualist/skills/index.js';
 import { NECROMANCER_RITUALIST_SKILL_FLIPS } from '#gw2/professions/necromancer/specializations/ritualist/skills/skill-flips.js';
 import { projectRitualistState, ritualistState } from '#gw2/professions/necromancer/specializations/ritualist/state.js';
@@ -28,6 +27,5 @@ export const ritualistModule = defineNativeModule({
   state: { create: ritualistState.create, project: projectRitualistState },
   traitDefinitions: necromancerRitualistTraits,
   attributes: ritualistSpiritAttributes,
-  hooks: ritualistHooks,
-  presentation: bindRitualistUi
+  hooks: ritualistHooks
 });

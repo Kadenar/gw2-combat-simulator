@@ -8,7 +8,6 @@ import {
   GUARDIAN_CORE_SKILL_FIELDS
 } from '#gw2/professions/guardian/core/catalog-fields.js';
 import { guardianCoreHooks } from '#gw2/professions/guardian/core/hooks.js';
-import { bindGuardianCoreUi } from '#gw2/professions/guardian/core/presentation.js';
 import { guardianPassiveAttributes } from '#gw2/professions/guardian/core/skills/attribute-passives.js';
 import { GUARDIAN_CORE_AUTOATTACK_CHAINS } from '#gw2/professions/guardian/core/skills/autoattack-chains.js';
 import { GUARDIAN_CORE_SKILLS } from '#gw2/professions/guardian/core/skills/index.js';
@@ -54,6 +53,5 @@ export const guardianCoreModule = defineNativeModule({
   state: { create: createGuardianCoreState, project: projectGuardianPlanningState },
   traitDefinitions: guardianCoreTraits,
   attributes: guardianPassiveAttributes,
-  hooks: guardianCoreHooks,
-  presentation: bindGuardianCoreUi
+  hooks: guardianCoreHooks
 });

@@ -7,7 +7,6 @@ import { materializeSkillDefinitions } from '#gw2/platform/skills/compose-defini
 import { WARRIOR_TRAIT_IDS as TRAIT } from '#gw2/professions/warrior/data/ids.js';
 import { BERSERKER_SKILL_FIELDS } from '#gw2/professions/warrior/specializations/berserker/catalog-fields.js';
 import { berserkerHooks } from '#gw2/professions/warrior/specializations/berserker/hooks.js';
-import { berserkerUi } from '#gw2/professions/warrior/specializations/berserker/presentation.js';
 import { BERSERKER_SKILL_MECHANICS } from '#gw2/professions/warrior/specializations/berserker/skills/index.js';
 import {
   berserkerState,
@@ -47,6 +46,5 @@ export const berserkerModule = defineNativeModule({
       }
     ];
   },
-  hooks: berserkerHooks,
-  presentation: berserkerUi
+  hooks: berserkerHooks
 });

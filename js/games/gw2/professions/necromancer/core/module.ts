@@ -9,7 +9,6 @@ import {
 } from '#gw2/professions/necromancer/core/catalog-fields.js';
 import { necromancerCoreHooks } from '#gw2/professions/necromancer/core/hooks.js';
 import { createNecromancerCoreState } from '#gw2/professions/necromancer/core/initial-state.js';
-import { bindNecromancerCoreUi } from '#gw2/professions/necromancer/core/presentation.js';
 import { necromancerPassiveAttributes } from '#gw2/professions/necromancer/core/skills/attribute-passives.js';
 import { NECROMANCER_CORE_AUTOATTACK_CHAINS } from '#gw2/professions/necromancer/core/skills/autoattack-chains.js';
 import { NECROMANCER_CORE_SKILLS } from '#gw2/professions/necromancer/core/skills/index.js';
@@ -53,6 +52,5 @@ export const necromancerCoreModule = defineNativeModule({
   state: { create: createNecromancerCoreState, project: projectNecromancerPlanningState },
   traitDefinitions: necromancerCoreTraits,
   attributes: necromancerPassiveAttributes,
-  hooks: necromancerCoreHooks,
-  presentation: bindNecromancerCoreUi
+  hooks: necromancerCoreHooks
 });

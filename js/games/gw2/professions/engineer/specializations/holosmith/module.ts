@@ -9,7 +9,6 @@ import {
 } from '#gw2/professions/engineer/specializations/holosmith/catalog-fields.js';
 import { holosmithHooks } from '#gw2/professions/engineer/specializations/holosmith/hooks.js';
 import { HOLOSMITH_METADATA_FIELDS } from '#gw2/professions/engineer/specializations/holosmith/metadata.js';
-import { bindHolosmithUi } from '#gw2/professions/engineer/specializations/holosmith/presentation.js';
 import { ENGINEER_HOLOSMITH_AUTOATTACK_CHAINS } from '#gw2/professions/engineer/specializations/holosmith/skills/autoattack-chains.js';
 import { HOLOSMITH_SKILL_MECHANICS } from '#gw2/professions/engineer/specializations/holosmith/skills/index.js';
 import { ENGINEER_HOLOSMITH_SKILL_FLIPS } from '#gw2/professions/engineer/specializations/holosmith/skills/skill-flips.js';
@@ -35,6 +34,5 @@ export const holosmithModule = defineNativeModule({
   // Heat tasks and impact formulas read the same live specialization state.
   state: { create: holosmithState.create, project: projectHolosmithPlanningState },
   traitDefinitions: holosmithTraits,
-  hooks: holosmithHooks,
-  presentation: bindHolosmithUi
+  hooks: holosmithHooks
 });

@@ -1,18 +1,11 @@
-import { bindBuildContext } from '#gw2/build-context/create.js';
+/** Apply the site's active preview to the shared Mesmer build mapping. */
 import type { BoundProfession } from '#gw2/build-context/types.js';
 import { withActivePatchPreview } from '#gw2/integrations/patches/active-profession.js';
-import { resolveSelectedSkillLoadout } from '#gw2/platform/builds/skill-loadout.js';
+import { bindContext } from '#gw2/professions/mesmer/combat.js';
 import { mesmerProfession } from '#gw2/professions/mesmer/profession.js';
-import type { MesmerCanonicalBuild, MesmerConfig } from '#gw2/professions/mesmer/types.js';
 
 export { toApplicationBuild } from '#gw2/professions/mesmer/build/build.js';
 
-// Browser and headless consumers share this patch-bound profession and its starting-resource mapping.
 export const profession: BoundProfession = withActivePatchPreview(mesmerProfession);
 
-export const createBuildContext = bindBuildContext<MesmerCanonicalBuild, MesmerConfig>(profession)(
-  (build, specialization) => ({
-    initialResource: specialization === 'Virtuoso' || specialization === 'Troubadour' ? build.initialResource : 0
-  }),
-  { assumptionControls: [], resolveSkillLoadout: resolveSelectedSkillLoadout }
-);
+export const createBuildContext = bindContext(profession);

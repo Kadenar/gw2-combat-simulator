@@ -8,7 +8,6 @@ import { THIEF_SKILL_IDS as ID } from '#gw2/professions/thief/data/ids.js';
 import { DEADEYE_SKILL_FIELDS } from '#gw2/professions/thief/specializations/deadeye/catalog-fields.js';
 import { deadeyeHooks } from '#gw2/professions/thief/specializations/deadeye/hooks.js';
 import { DEADEYE_METADATA_FIELDS } from '#gw2/professions/thief/specializations/deadeye/metadata.js';
-import { deadeyeUi } from '#gw2/professions/thief/specializations/deadeye/presentation.js';
 import { DEADEYE_SKILLS } from '#gw2/professions/thief/specializations/deadeye/skills/index.js';
 import { THIEF_DEADEYE_SKILL_FLIPS } from '#gw2/professions/thief/specializations/deadeye/skills/skill-flips.js';
 import { deadeyeState, projectDeadeyePlanningState } from '#gw2/professions/thief/specializations/deadeye/state.js';
@@ -29,6 +28,5 @@ export const deadeyeModule = defineNativeModule({
   state: { create: () => deadeyeState.create(), project: projectDeadeyePlanningState },
   traitDefinitions: deadeyeTraits,
   // The malicious variant uses the shared all-strikes refund contract with its own live tuning.
-  hooks: composeRuntimeHooks([deadeyeHooks, landedChannelRefundLifecycle(ID.MALICIOUS_ASHEN_ASSAULT)]),
-  presentation: deadeyeUi
+  hooks: composeRuntimeHooks([deadeyeHooks, landedChannelRefundLifecycle(ID.MALICIOUS_ASHEN_ASSAULT)])
 });

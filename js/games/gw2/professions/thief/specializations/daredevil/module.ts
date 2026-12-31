@@ -3,7 +3,6 @@ import { TRAIT_LINES } from '@kadenar/gw2-build-calculator/traits/thief';
 import { createNativeModuleData } from '#gw2/platform/profession-definition/assemble-module-catalog.js';
 import { defineNativeModule } from '#gw2/platform/profession-definition/profession.js';
 import { daredevilHooks } from '#gw2/professions/thief/specializations/daredevil/hooks.js';
-import { daredevilUi } from '#gw2/professions/thief/specializations/daredevil/presentation.js';
 import { DAREDEVIL_SKILLS } from '#gw2/professions/thief/specializations/daredevil/skills/index.js';
 import { THIEF_DAREDEVIL_SKILL_FLIPS } from '#gw2/professions/thief/specializations/daredevil/skills/skill-flips.js';
 import {
@@ -24,6 +23,5 @@ export const daredevilModule = defineNativeModule({
   }),
   state: { create: daredevilState.create, project: projectDaredevilPlanningState },
   traitDefinitions: daredevilTraits,
-  hooks: daredevilHooks,
-  presentation: daredevilUi
+  hooks: daredevilHooks
 });

@@ -7,7 +7,6 @@ import {
   THIEF_ANTIQUARY_PROFILE_FIELDS
 } from '#gw2/professions/thief/specializations/antiquary/catalog-fields.js';
 import { antiquaryHooks } from '#gw2/professions/thief/specializations/antiquary/hooks.js';
-import { antiquaryUi } from '#gw2/professions/thief/specializations/antiquary/presentation.js';
 import { ANTIQUARY_SKILLS } from '#gw2/professions/thief/specializations/antiquary/skills/index.js';
 import { THIEF_ANTIQUARY_SKILL_FLIPS } from '#gw2/professions/thief/specializations/antiquary/skills/skill-flips.js';
 import {
@@ -30,6 +29,5 @@ export const antiquaryModule = defineNativeModule({
   }),
   state: { create: antiquaryState.create, project: projectAntiquaryPlanningState },
   traitDefinitions: antiquaryTraits,
-  hooks: antiquaryHooks,
-  presentation: antiquaryUi
+  hooks: antiquaryHooks
 });

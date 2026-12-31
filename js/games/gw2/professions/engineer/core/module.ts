@@ -8,7 +8,6 @@ import {
   ENGINEER_CORE_SKILL_FIELDS
 } from '#gw2/professions/engineer/core/catalog-fields.js';
 import { engineerCoreHooks } from '#gw2/professions/engineer/core/hooks.js';
-import { bindEngineerCoreUi } from '#gw2/professions/engineer/core/presentation.js';
 import { ENGINEER_CORE_AUTOATTACK_CHAINS } from '#gw2/professions/engineer/core/skills/autoattack-chains.js';
 import { ENGINEER_CORE_SKILLS } from '#gw2/professions/engineer/core/skills/index.js';
 import { ENGINEER_CORE_SKILL_FLIPS } from '#gw2/professions/engineer/core/skills/skill-flips.js';
@@ -52,6 +51,5 @@ export const engineerCoreModule = defineNativeModule({
     project: projectEngineerCorePlanningState
   },
   traitDefinitions: engineerCoreTraits,
-  hooks: engineerCoreHooks,
-  presentation: bindEngineerCoreUi
+  hooks: engineerCoreHooks
 });

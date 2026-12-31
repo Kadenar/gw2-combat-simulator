@@ -15,7 +15,6 @@ import {
 } from '#gw2/professions/revenant/specializations/herald/catalog-fields.js';
 import { heraldHooks } from '#gw2/professions/revenant/specializations/herald/hooks.js';
 import { heraldFacetPassiveLegend } from '#gw2/professions/revenant/specializations/herald/mechanics/facets.js';
-import { heraldUi } from '#gw2/professions/revenant/specializations/herald/presentation.js';
 import { HERALD_BASE_SKILL_MECHANICS } from '#gw2/professions/revenant/specializations/herald/skills/index.js';
 import { REVENANT_HERALD_SKILL_FLIPS } from '#gw2/professions/revenant/specializations/herald/skills/skill-flips.js';
 import { heraldState } from '#gw2/professions/revenant/specializations/herald/state.js';
@@ -46,6 +45,5 @@ export const heraldModule = defineNativeModule({
 
     return [{ uncappedBoonDuration: legend === LEGEND.DRAGON ? 20 : 0 }];
   },
-  hooks: orderEliteCastRewards(heraldHooks),
-  presentation: heraldUi
+  hooks: orderEliteCastRewards(heraldHooks)
 });

@@ -9,7 +9,6 @@ import {
   WARRIOR_CORE_SKILL_FIELDS
 } from '#gw2/professions/warrior/core/catalog-fields.js';
 import { warriorCoreHooks } from '#gw2/professions/warrior/core/hooks.js';
-import { warriorCoreUi } from '#gw2/professions/warrior/core/presentation.js';
 import { warriorPassiveAttributes } from '#gw2/professions/warrior/core/skills/attribute-passives.js';
 import { WARRIOR_CORE_AUTOATTACK_CHAINS } from '#gw2/professions/warrior/core/skills/autoattack-chains.js';
 import { WARRIOR_CORE_SKILLS } from '#gw2/professions/warrior/core/skills/index.js';
@@ -58,7 +57,5 @@ export const warriorCoreModule = defineNativeModule({
     ...warriorPassiveAttributes(context),
     { attributeEffects: signetActiveAttributeEffects(context) }
   ],
-  hooks: warriorCoreHooks,
-  // Core presentation is catalog-independent and can be registered directly.
-  presentation: warriorCoreUi
+  hooks: warriorCoreHooks
 });

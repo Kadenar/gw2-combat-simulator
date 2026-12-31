@@ -1,5 +1,8 @@
 # Running a simulation from Node
 
+For saved **Build + rotation** files, use [@kadenar/gw2-simulator](../../packages/simulator/README.md). The examples
+below cover direct engine calls inside the repository.
+
 `simulateGw2` runs the same synchronous runtime used by the application. These are internal repository APIs. The linked
 TypeScript declarations describe the current inputs and outputs.
 

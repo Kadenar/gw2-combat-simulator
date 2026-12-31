@@ -9,7 +9,6 @@ import {
 } from '#gw2/professions/necromancer/specializations/harbinger/catalog-fields.js';
 import { harbingerHooks } from '#gw2/professions/necromancer/specializations/harbinger/hooks.js';
 import { HARBINGER_METADATA_FIELDS } from '#gw2/professions/necromancer/specializations/harbinger/metadata.js';
-import { bindHarbingerUi } from '#gw2/professions/necromancer/specializations/harbinger/presentation.js';
 import { HARBINGER_BASE_SKILL_MECHANICS } from '#gw2/professions/necromancer/specializations/harbinger/skills/index.js';
 import { NECROMANCER_HARBINGER_SKILL_FLIPS } from '#gw2/professions/necromancer/specializations/harbinger/skills/skill-flips.js';
 import {
@@ -33,6 +32,5 @@ export const harbingerModule = defineNativeModule({
   // One state factory supplies the live combat owner.
   state: { create: harbingerState.create, project: projectHarbingerPlanningState },
   traitDefinitions: necromancerHarbingerTraits,
-  hooks: harbingerHooks,
-  presentation: bindHarbingerUi
+  hooks: harbingerHooks
 });

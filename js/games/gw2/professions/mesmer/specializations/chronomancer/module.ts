@@ -4,7 +4,6 @@ import { createNativeModuleData } from '#gw2/platform/profession-definition/asse
 import { defineNativeModule } from '#gw2/platform/profession-definition/profession.js';
 import type { MesmerSkill } from '#gw2/professions/mesmer/data/types.js';
 import { chronomancerHooks } from '#gw2/professions/mesmer/specializations/chronomancer/hooks.js';
-import { chronomancerUi } from '#gw2/professions/mesmer/specializations/chronomancer/presentation.js';
 import { MESMER_CHRONOMANCER_SKILLS } from '#gw2/professions/mesmer/specializations/chronomancer/skills/index.js';
 import {
   chronomancerState,
@@ -21,6 +20,5 @@ export const chronomancerModule = defineNativeModule({
   }),
   state: { create: chronomancerState.create, project: projectChronomancerPlanningState },
   traitDefinitions: chronomancerTraits,
-  hooks: chronomancerHooks,
-  presentation: chronomancerUi
+  hooks: chronomancerHooks
 });

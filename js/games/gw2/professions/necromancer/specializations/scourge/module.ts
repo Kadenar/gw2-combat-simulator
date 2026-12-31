@@ -8,7 +8,6 @@ import {
   SCOURGE_SKILL_FIELDS
 } from '#gw2/professions/necromancer/specializations/scourge/catalog-fields.js';
 import { scourgeHooks } from '#gw2/professions/necromancer/specializations/scourge/hooks.js';
-import { bindScourgeUi } from '#gw2/professions/necromancer/specializations/scourge/presentation.js';
 import { SCOURGE_BASE_SKILL_MECHANICS } from '#gw2/professions/necromancer/specializations/scourge/skills/index.js';
 import {
   projectScourgePlanningState,
@@ -28,7 +27,5 @@ export const scourgeModule = defineNativeModule({
   }),
   state: { create: scourgeState.create, project: projectScourgePlanningState },
   traitDefinitions: necromancerScourgeTraits,
-  hooks: scourgeHooks,
-
-  presentation: bindScourgeUi
+  hooks: scourgeHooks
 });

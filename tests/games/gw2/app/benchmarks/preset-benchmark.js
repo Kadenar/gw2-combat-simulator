@@ -9,8 +9,8 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
-import { readRotationConditionTickOffset } from '#gw2/app/import-export/rotation-condition-clock.js';
 import { loadBuildContext } from '#gw2/build-context/load.js';
+import { readRotationConditionTickOffset } from '#gw2/build-context/timing.js';
 import { normalizeTransitionDelays } from '#gw2/platform/execution/transition-lockouts.js';
 import { simulateGw2 } from '#gw2/platform/simulation/simulate.js';
 

@@ -25,6 +25,7 @@ test('shared eligibility precedes profession filters and cast state changes', ()
   const profession = defineNativeProfession({
     id: 'eligibility-fixture',
     name: 'Eligibility fixture',
+    modulePresentations: { Core: { paletteOverride: () => ({ available: true }) }, Elite: {} },
     modules: [
       defineNativeModule({
         id: 'Core',
@@ -41,8 +42,7 @@ test('shared eligibility precedes profession filters and cast state changes', ()
           onCastStart(runtime) {
             runtime.profession.core.resource--;
           }
-        },
-        presentation: { paletteOverride: () => ({ available: true }) }
+        }
       }),
       defineNativeModule({ id: 'Elite', data: { skills: [wrongSpecialization] }, state: { create: () => ({}) } })
     ]

@@ -1,16 +1,11 @@
-import { bindBuildContext } from '#gw2/build-context/create.js';
+/** Apply the site's active preview to the shared Guardian build mapping. */
 import type { BoundProfession } from '#gw2/build-context/types.js';
 import { withActivePatchPreview } from '#gw2/integrations/patches/active-profession.js';
-import { resolveSelectedSkillLoadout } from '#gw2/platform/builds/skill-loadout.js';
+import { bindContext } from '#gw2/professions/guardian/combat.js';
 import { guardianProfession } from '#gw2/professions/guardian/profession.js';
-import type { GuardianCanonicalBuild, GuardianConfig } from '#gw2/professions/guardian/types.js';
 
 export { toApplicationBuild } from '#gw2/professions/guardian/build/build.js';
 
-// Browser and headless consumers share this patch-bound profession and its starting-resource mapping.
 export const profession: BoundProfession = withActivePatchPreview(guardianProfession);
 
-export const createBuildContext = bindBuildContext<GuardianCanonicalBuild, GuardianConfig>(profession)(
-  (build) => ({ initialTomePages: build.initialTomePages }),
-  { assumptionControls: [], resolveSkillLoadout: resolveSelectedSkillLoadout }
-);
+export const createBuildContext = bindContext(profession);

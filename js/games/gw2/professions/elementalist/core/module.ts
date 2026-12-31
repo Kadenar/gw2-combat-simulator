@@ -10,7 +10,6 @@ import {
 } from '#gw2/professions/elementalist/core/catalog-fields.js';
 import { elementalistCoreHooks } from '#gw2/professions/elementalist/core/hooks.js';
 import { wieldedConjure } from '#gw2/professions/elementalist/core/mechanics/conjures.js';
-import { bindElementalistCoreUi } from '#gw2/professions/elementalist/core/presentation.js';
 import { elementalistPassiveAttributes } from '#gw2/professions/elementalist/core/skills/attribute-passives.js';
 import { ELEMENTALIST_CORE_AUTOATTACK_CHAINS } from '#gw2/professions/elementalist/core/skills/autoattack-chains.js';
 import { ELEMENTALIST_CORE_SKILLS } from '#gw2/professions/elementalist/core/skills/index.js';
@@ -38,11 +37,7 @@ const WEAPON_DATA = defineProfessionWeapons({
   Warhorn: 'oh'
 });
 
-/**
- * Core Elementalist module: binds the shared attunement/endurance state, its
- * live cast and impact hooks, and the Core UI into one registration
- * that every Elementalist specialization builds on.
- */
+/** Share attunement and endurance state, cast hooks and impacts across Elementalist specializations. */
 export const elementalistCoreModule = defineNativeModule({
   canSwapWeaponSetsInCombat: false,
   id: 'Core',
@@ -73,6 +68,5 @@ export const elementalistCoreModule = defineNativeModule({
 
     return [...elementalistPassiveAttributes(context), { attributeEffects: effects }];
   },
-  hooks: elementalistCoreHooks,
-  presentation: bindElementalistCoreUi
+  hooks: elementalistCoreHooks
 });

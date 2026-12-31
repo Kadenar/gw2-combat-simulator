@@ -1,23 +1,11 @@
-import { bindBuildContext } from '#gw2/build-context/create.js';
+/** Apply the site's active preview to the shared Thief build mapping. */
 import type { BoundProfession } from '#gw2/build-context/types.js';
 import { withActivePatchPreview } from '#gw2/integrations/patches/active-profession.js';
-import { resolveSelectedSkillLoadout } from '#gw2/platform/builds/skill-loadout.js';
-import { THIEF_CORE_ASSUMPTION_CONTROLS } from '#gw2/professions/thief/build/core-assumptions.js';
+import { bindContext } from '#gw2/professions/thief/combat.js';
 import { thiefProfession } from '#gw2/professions/thief/profession.js';
-import type { ThiefCanonicalBuild, ThiefConfig } from '#gw2/professions/thief/types.js';
 
 export { toApplicationBuild } from '#gw2/professions/thief/build/build.js';
 
-// Browser and headless consumers share this patch-bound profession and its starting-resource mapping.
 export const profession: BoundProfession = withActivePatchPreview(thiefProfession);
 
-export const createBuildContext = bindBuildContext<ThiefCanonicalBuild, ThiefConfig>(profession)(
-  (build) => ({
-    initialInitiative: build.initialInitiative,
-    initialSpinningAxes: build.initialSpinningAxes,
-    initialPreSteal: build.initialPreSteal,
-    initialShadowForce: build.initialShadowForce,
-    selectedDodge: build.selectedDodge
-  }),
-  { assumptionControls: THIEF_CORE_ASSUMPTION_CONTROLS, resolveSkillLoadout: resolveSelectedSkillLoadout }
-);
+export const createBuildContext = bindContext(profession);

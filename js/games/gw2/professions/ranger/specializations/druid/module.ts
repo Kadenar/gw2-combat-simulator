@@ -5,7 +5,6 @@ import { defineNativeModule } from '#gw2/platform/profession-definition/professi
 import { materializeSkillDefinitions } from '#gw2/platform/skills/compose-definitions.js';
 import { RANGER_DRUID_PROFILE_FIELDS } from '#gw2/professions/ranger/specializations/druid/catalog-fields.js';
 import { druidHooks } from '#gw2/professions/ranger/specializations/druid/hooks.js';
-import { bindDruidUi } from '#gw2/professions/ranger/specializations/druid/presentation.js';
 import { DRUID_BASE_SKILL_MECHANICS } from '#gw2/professions/ranger/specializations/druid/skills/index.js';
 import { RANGER_DRUID_SKILL_FLIPS } from '#gw2/professions/ranger/specializations/druid/skills/skill-flips.js';
 import { druidState, projectDruidPlanningState } from '#gw2/professions/ranger/specializations/druid/state.js';
@@ -24,6 +23,5 @@ export const druidModule = defineNativeModule({
   }),
   state: { create: druidState.create, project: projectDruidPlanningState },
   traitDefinitions: druidTraits,
-  hooks: druidHooks,
-  presentation: bindDruidUi
+  hooks: druidHooks
 });

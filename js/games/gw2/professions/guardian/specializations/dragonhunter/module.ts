@@ -4,7 +4,6 @@ import { createNativeModuleData } from '#gw2/platform/profession-definition/asse
 import { defineNativeModule } from '#gw2/platform/profession-definition/profession.js';
 import { materializeSkillDefinitions } from '#gw2/platform/skills/compose-definitions.js';
 import { dragonhunterHooks } from '#gw2/professions/guardian/specializations/dragonhunter/hooks.js';
-import { bindDragonhunterUi } from '#gw2/professions/guardian/specializations/dragonhunter/presentation.js';
 import { DRAGONHUNTER_SKILL_MECHANICS } from '#gw2/professions/guardian/specializations/dragonhunter/skills/index.js';
 import { GUARDIAN_DRAGONHUNTER_SKILL_FLIPS } from '#gw2/professions/guardian/specializations/dragonhunter/skills/skill-flips.js';
 import {
@@ -25,6 +24,5 @@ export const dragonhunterModule = defineNativeModule({
   }),
   state: { create: dragonhunterState.create, project: projectDragonhunterPlanningState },
   traitDefinitions: dragonhunterTraits,
-  hooks: dragonhunterHooks,
-  presentation: bindDragonhunterUi
+  hooks: dragonhunterHooks
 });

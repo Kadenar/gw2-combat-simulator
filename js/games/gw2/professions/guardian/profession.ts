@@ -1,36 +1,20 @@
-import { defineNativeProfession } from '#gw2/platform/profession-definition/profession.js';
-import {
-  createGuardianBuildDefaults,
-  migrateGuardianBuild,
-  validateGuardianBuild
-} from '#gw2/professions/guardian/build/build.js';
-import { guardianNativeModules } from '#gw2/professions/guardian/catalog.js';
-import { GUARDIAN_SKILL_IDS as ID } from '#gw2/professions/guardian/data/ids.js';
-import { guardianJusticeRuntimeHooks } from '#gw2/professions/guardian/justice-preview.js';
+/** Bind the site's Guardian views to the catalog used by combat. */
+import { withNativePresentation } from '#gw2/platform/profession-definition/profession.js';
+import { combat } from '#gw2/professions/guardian/combat.js';
+import { bindGuardianCoreUi } from '#gw2/professions/guardian/core/presentation.js';
+import { bindDragonhunterUi } from '#gw2/professions/guardian/specializations/dragonhunter/presentation.js';
+import { bindFirebrandUi } from '#gw2/professions/guardian/specializations/firebrand/presentation.js';
+import { bindLuminaryUi } from '#gw2/professions/guardian/specializations/luminary/presentation.js';
+import { bindWillbenderUi } from '#gw2/professions/guardian/specializations/willbender/presentation.js';
 
 export { guardianCatalog, guardianNativeModules } from '#gw2/professions/guardian/catalog.js';
 
-export const guardianProfession = defineNativeProfession({
-  id: 'guardian',
-  name: 'Guardian',
-  requireEquippedSlotSkills: true,
-  build: {
-    createBuildDefaults: createGuardianBuildDefaults,
-    migrateBuild: migrateGuardianBuild,
-    validateBuild: validateGuardianBuild
-  },
-  modules: guardianNativeModules,
-  // Justice preview entries depend on the selected specialization, so the family binds them per runtime.
-  runtimeHooks: guardianJusticeRuntimeHooks,
-  autoattackChains: {
-    overrides: [
-      {
-        // Torch can coexist only with one-handed roots; two-handed chains must still reset.
-        id: 'guardian.zealots-flame-preserves-one-handed-roots',
-        chainRootIds: [ID.SWORD_OF_WRATH, ID.TRUE_STRIKE, ID.CORE_CLEAVE],
-        interruptingSkillIds: [ID.ZEALOTS_FLAME],
-        decision: 'preserve'
-      }
-    ]
+export const guardianProfession = withNativePresentation(combat, {
+  modulePresentations: {
+    Core: bindGuardianCoreUi,
+    Dragonhunter: bindDragonhunterUi,
+    Firebrand: bindFirebrandUi,
+    Luminary: bindLuminaryUi,
+    Willbender: bindWillbenderUi
   }
 });

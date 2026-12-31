@@ -1,44 +1,20 @@
-import { defineNativeProfession } from '#gw2/platform/profession-definition/profession.js';
-import {
-  createMesmerBuildDefaults,
-  migrateMesmerBuild,
-  validateMesmerBuild
-} from '#gw2/professions/mesmer/build/build.js';
-import { mesmerWeaponSkillMatchesSet } from '#gw2/professions/mesmer/build/weapon-matching.js';
-import { mesmerNativeModules } from '#gw2/professions/mesmer/catalog.js';
-import { MESMER_SKILL_IDS as ID } from '#gw2/professions/mesmer/data/ids.js';
+/** Bind the site's Mesmer views to the catalog used by combat. */
+import { withNativePresentation } from '#gw2/platform/profession-definition/profession.js';
+import { combat } from '#gw2/professions/mesmer/combat.js';
+import { mesmerCoreUi } from '#gw2/professions/mesmer/core/presentation.js';
+import { chronomancerUi } from '#gw2/professions/mesmer/specializations/chronomancer/presentation.js';
+import { mirageUi } from '#gw2/professions/mesmer/specializations/mirage/presentation.js';
+import { troubadourUi } from '#gw2/professions/mesmer/specializations/troubadour/presentation.js';
+import { virtuosoUi } from '#gw2/professions/mesmer/specializations/virtuoso/presentation.js';
 
 export { mesmerCatalog, mesmerNativeModules } from '#gw2/professions/mesmer/catalog.js';
 
-export const mesmerProfession = defineNativeProfession({
-  id: 'mesmer',
-  name: 'Mesmer',
-  requireEquippedSlotSkills: true,
-  build: {
-    createBuildDefaults: createMesmerBuildDefaults,
-    migrateBuild: migrateMesmerBuild,
-    validateBuild: validateMesmerBuild
-  },
-  modules: mesmerNativeModules,
-  weaponSkillMatchesSet: mesmerWeaponSkillMatchesSet,
-  autoattackChains: {
-    // Mesmer roots have different persistence contracts; each
-    // override is evaluated against the pending root instead of the profession globally.
-    overrides: [
-      {
-        id: 'mesmer.ether-bolt-preserves-intervening-skills',
-        chainRootIds: [ID.ETHER_BOLT],
-        // Intervening skills never reset scepter progress, regardless of their type, damage, or cast length.
-        decision: 'preserve'
-      },
-      {
-        id: 'mesmer.long-nonweapon-casts-reset',
-        when: ({ interruptingSkill }) =>
-          interruptingSkill.type !== 'Weapon' &&
-          (interruptingSkill.castTimeMs ?? 0) > 400 &&
-          interruptingSkill.rechargeAnchor !== 'castStart',
-        decision: 'reset'
-      }
-    ]
+export const mesmerProfession = withNativePresentation(combat, {
+  modulePresentations: {
+    Core: mesmerCoreUi,
+    Chronomancer: chronomancerUi,
+    Mirage: mirageUi,
+    Troubadour: troubadourUi,
+    Virtuoso: virtuosoUi
   }
 });

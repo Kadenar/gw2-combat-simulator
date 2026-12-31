@@ -9,8 +9,13 @@ const packageAliasPattern = {
   regex: '^\\.',
   message: 'Use the package alias so TypeScript, Vite, and Node resolve the same module.'
 };
+// The npm entry can load combat definitions, never the site or its preview and presentation bindings.
+const simulatorBoundary = {
+  regex: String.raw`^#(?:browser|ui)/|(?:^|/)(?:app|browser|ui|profession-presentation|patches/authoring)(?:/|$)|/professions/(?![^/]+/combat\.js$)`,
+  message: 'Use headless combat modules in the simulator package.'
+};
 const sharedPlatformBoundaryPattern = {
-  regex: '(^|/)professions(/|$)|(^|/)(app|integrations|build-context)(/|$)',
+  regex: '^@kadenar/gw2-simulator(?:/|$)|(^|/)professions(/|$)|(^|/)(app|integrations|build-context)(/|$)',
   message: 'Shared platform modules must receive profession contributions rather than import concrete implementations.'
 };
 const simulationImplementationPattern = {
@@ -51,10 +56,10 @@ const professionPublicEntryPattern = {
   regex:
     '^#gw2/professions/(?!shared/)[^/]+/(?!(?:(?:core|specializations/[^/]+)/profiles|state-ids)\\.js$)(?:core/|specializations/|family-|energy-cost\\.js$|catalog[./]|state|presentation|modules|definition)',
   message:
-    'Import professions through profession.js, app/app-definition.js, build/, types.js, data/, state-ids.js, or profiles.js.'
+    'Import professions through combat.js, profession.js, app/app-definition.js, build/, types.js, data/, state-ids.js, or profiles.js.'
 };
 const moduleCompositionPattern = {
-  regex: '^#gw2/professions/[^/]+/(?:profession|modules|definition)\\.js$|^#gw2/professions/.+/module\\.js$',
+  regex: '^#gw2/professions/[^/]+/(?:combat|profession|modules|definition)\\.js$|^#gw2/professions/.+/module\\.js$',
   message: 'Module manifests must not import the profession composition root or another module manifest.'
 };
 const conceptCompositionPattern = {
@@ -125,7 +130,8 @@ export default [
       'js/kernel/**/*.ts',
       'js/games/gw2/platform/**/*.ts',
       'js/games/gw2/professions/**/*.ts',
-      'packages/build-calculator/src/**/*.ts'
+      'packages/build-calculator/src/**/*.ts',
+      'packages/simulator/src/**/*.ts'
     ],
     languageOptions: {
       // Missing dictionary/array entries are possible at runtime; lint must not remove their guards.
@@ -197,12 +203,27 @@ export default [
   },
   { files: ['js/games/gw2/professions/**/*.{js,mjs,cjs,ts}'], rules: { 'no-restricted-imports': restrictedImports() } },
 
+  // Check literal lazy imports as well as static imports. The package has its own npm scope and uses relative paths.
+  {
+    files: ['packages/simulator/src/**/*.{ts,js,mjs,cjs}'],
+    rules: {
+      'no-restricted-imports': ['error', { patterns: [simulatorBoundary] }],
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector: 'ImportExpression[source.value=/' + simulatorBoundary.regex.replaceAll('/', '\\/') + '/]',
+          message: simulatorBoundary.message
+        }
+      ]
+    }
+  },
+
   // Neutral packages cannot acquire application or game dependencies.
   {
     files: ['js/kernel/**/*.{js,mjs,cjs,ts}'],
     rules: {
       'no-restricted-imports': restrictedImports({
-        regex: '^#(?:browser|gw2|ui)/|(?:^|/)(?:browser|app)/|(?:^|/)games/|(?:^|/)ui/',
+        regex: '^@kadenar/gw2-simulator(?:/|$)|^#(?:browser|gw2|ui)/|(?:^|/)(?:browser|app)/|(?:^|/)games/|(?:^|/)ui/',
         message: 'Kernel modules must remain independent of UI, applications, and games.'
       })
     }

@@ -1,24 +1,11 @@
-import { bindBuildContext } from '#gw2/build-context/create.js';
+/** Apply the site's active preview to the shared Ranger build mapping. */
 import type { BoundProfession } from '#gw2/build-context/types.js';
 import { withActivePatchPreview } from '#gw2/integrations/patches/active-profession.js';
-import { resolveSelectedSkillLoadout } from '#gw2/platform/builds/skill-loadout.js';
-import { RANGER_ASSUMPTION_CONTROLS } from '#gw2/professions/ranger/build/assumptions.js';
+import { bindContext } from '#gw2/professions/ranger/combat.js';
 import { rangerProfession } from '#gw2/professions/ranger/profession.js';
-import type { RangerCanonicalBuild, RangerConfig } from '#gw2/professions/ranger/types.js';
 
 export { toApplicationBuild } from '#gw2/professions/ranger/build/build.js';
 
-// Browser and headless consumers share this patch-bound profession and its starting-resource mapping.
 export const profession: BoundProfession = withActivePatchPreview(rangerProfession);
 
-export const createBuildContext = bindBuildContext<RangerCanonicalBuild, RangerConfig>(profession)(
-  (build) => ({
-    initialAstralForce: build.initialAstralForce,
-    initialArrows: build.initialArrows,
-    selectedPet: build.selectedPet,
-    selectedPet2: build.selectedPet2,
-    selectedHammerSkillIds: build.selectedHammerSkillIds,
-    initialUntamedState: build.initialUntamedState
-  }),
-  { assumptionControls: RANGER_ASSUMPTION_CONTROLS, resolveSkillLoadout: resolveSelectedSkillLoadout }
-);
+export const createBuildContext = bindContext(profession);

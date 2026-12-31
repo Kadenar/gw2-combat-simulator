@@ -8,7 +8,6 @@ import {
   REVENANT_CORE_SKILL_FIELDS
 } from '#gw2/professions/revenant/core/catalog-fields.js';
 import { revenantCoreHooks } from '#gw2/professions/revenant/core/hooks.js';
-import { revenantCoreUi } from '#gw2/professions/revenant/core/presentation.js';
 import { REVENANT_CORE_AUTOATTACK_CHAINS } from '#gw2/professions/revenant/core/skills/autoattack-chains.js';
 import { REVENANT_CORE_SKILLS } from '#gw2/professions/revenant/core/skills/index.js';
 import { REVENANT_CORE_SKILL_FLIPS } from '#gw2/professions/revenant/core/skills/skill-flips.js';
@@ -49,6 +48,5 @@ export const revenantCoreModule = defineNativeModule({
   }),
   state: { create: createRevenantCoreState, project: projectRevenantPlanningState },
   traitDefinitions,
-  hooks: revenantCoreHooks,
-  presentation: revenantCoreUi
+  hooks: revenantCoreHooks
 });

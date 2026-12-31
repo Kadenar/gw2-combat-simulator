@@ -1,8 +1,7 @@
-import { readRotationConditionTickOffset } from '#gw2/app/import-export/rotation-condition-clock.js';
-import { readRotationTransitionDelays } from '#gw2/app/import-export/rotation-transition-delays.js';
 import type { ComparisonRequest, ComparisonSource } from '#gw2/app/page/benchmarks/comparison/model.js';
 import { loadBuildContext } from '#gw2/build-context/load.js';
-import { deterministicSimulationConfig } from '#gw2/build-context/simulation-config.js';
+import { prepareSavedSimulation } from '#gw2/build-context/prepare.js';
+import { readRotationConditionTickOffset, readRotationTransitionDelays } from '#gw2/build-context/timing.js';
 import type { BuildContextModule } from '#gw2/build-context/types.js';
 import { fetchJsonAsset, getRotationItems } from '#gw2/integrations/assets.js';
 import { normalizeTransitionDelays, type TransitionDelays } from '#gw2/platform/execution/transition-lockouts.js';
@@ -20,18 +19,14 @@ export function prepareComparisonRequest(
   if (!Array.isArray(rotationItems) || !rotationItems.length) throw new Error('A saved rotation is required.');
 
   const build = adapter.toApplicationBuild({ ...buildData, rotation: rotationItems });
-  const context = adapter.createBuildContext({
+  const inputs = prepareSavedSimulation(
+    adapter.createBuildContext,
     build,
-    patch: adapter.profession.resolvePatch(),
+    adapter.profession.resolvePatch(),
     transitionDelays,
     conditionTickOffsetMs
-  });
-  return {
-    gameId: 'gw2',
-    contentId: adapter.profession.id,
-    rotation: build.rotation,
-    config: deterministicSimulationConfig(context.simulationConfig())
-  };
+  );
+  return { gameId: 'gw2', contentId: adapter.profession.id, ...inputs };
 }
 
 /** Imports carry their commands and timing together. Manifest rows fetch their separate rotation asset. */

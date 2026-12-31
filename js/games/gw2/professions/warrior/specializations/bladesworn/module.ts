@@ -7,7 +7,6 @@ import {
   WARRIOR_BLADESWORN_PROFILE_FIELDS
 } from '#gw2/professions/warrior/specializations/bladesworn/catalog-fields.js';
 import { bladeswornHooks } from '#gw2/professions/warrior/specializations/bladesworn/hooks.js';
-import { bladeswornUi } from '#gw2/professions/warrior/specializations/bladesworn/presentation.js';
 import { WARRIOR_BLADESWORN_AUTOATTACK_CHAINS } from '#gw2/professions/warrior/specializations/bladesworn/skills/autoattack-chains.js';
 import { BLADESWORN_SKILLS } from '#gw2/professions/warrior/specializations/bladesworn/skills/index.js';
 import { WARRIOR_BLADESWORN_SKILL_FLIPS } from '#gw2/professions/warrior/specializations/bladesworn/skills/skill-flips.js';
@@ -33,6 +32,5 @@ export const bladeswornModule = defineNativeModule({
   }),
   state: { create: bladeswornState.create, project: projectBladeswornPlanningState },
   traitDefinitions: warriorBladeswornTraits,
-  hooks: bladeswornHooks,
-  presentation: bladeswornUi
+  hooks: bladeswornHooks
 });

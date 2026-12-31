@@ -49,6 +49,23 @@ test('Mesmer build migrations produce validated schema version 3 data', () => {
   assert.throws(() => migrateMesmerBuild({ profession: 'guardian' }), /Cannot load guardian/);
 });
 
+// The editor repairs malformed shared settings. Strict validation must then accept the repaired build.
+test('build migration repairs shared settings that validation rejects', () => {
+  const build = migrateMesmerBuild({});
+  const assumptions = {
+    ...build.assumptions,
+    might: 'unknown',
+    alliedPlayerCount: -1,
+    timeOfDay: 'unknown',
+    targetConditions: { Vulnerability: 'unknown', Bleeding: -1, Slow: true }
+  };
+  assert.equal(validateMesmerBuild({ ...build, assumptions }).errors.length, 5);
+  const migrated = migrateMesmerBuild({ ...build, assumptions });
+  assert.deepEqual(validateMesmerBuild(migrated).errors, []);
+  assert.equal(migrated.assumptions.might, build.assumptions.might);
+  assert.deepEqual(migrated.assumptions.targetConditions, { Vulnerability: 0, Bleeding: 0, Slow: true });
+});
+
 // Saved impact delays belong to casts that land; waits and off-target casts cannot carry one.
 test('build validation limits impact delays to landing casts', () => {
   const build = migrateMesmerBuild({ rotation: ['Mind Stab'] });

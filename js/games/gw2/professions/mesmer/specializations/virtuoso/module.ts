@@ -6,7 +6,6 @@ import { materializeSkillDefinitions } from '#gw2/platform/skills/compose-defini
 import type { MesmerSkill } from '#gw2/professions/mesmer/data/types.js';
 import { MESMER_VIRTUOSO_PROFILE_FIELDS } from '#gw2/professions/mesmer/specializations/virtuoso/catalog-fields.js';
 import { virtuosoHooks } from '#gw2/professions/mesmer/specializations/virtuoso/hooks.js';
-import { virtuosoUi } from '#gw2/professions/mesmer/specializations/virtuoso/presentation.js';
 import { MESMER_VIRTUOSO_SKILL_MECHANICS } from '#gw2/professions/mesmer/specializations/virtuoso/skills/index.js';
 import { projectVirtuosoPlanningState, virtuosoState } from '#gw2/professions/mesmer/specializations/virtuoso/state.js';
 import { virtuosoTraits } from '#gw2/professions/mesmer/specializations/virtuoso/traits/index.js';
@@ -21,6 +20,5 @@ export const virtuosoModule = defineNativeModule({
   }),
   state: { create: virtuosoState.create, project: projectVirtuosoPlanningState },
   traitDefinitions: virtuosoTraits,
-  hooks: virtuosoHooks,
-  presentation: virtuosoUi
+  hooks: virtuosoHooks
 });

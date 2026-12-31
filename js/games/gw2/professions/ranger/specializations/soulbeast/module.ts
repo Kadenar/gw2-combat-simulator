@@ -8,7 +8,6 @@ import { materializeSkillDefinitions } from '#gw2/platform/skills/compose-defini
 import { activeRangerPet, beastmodeActive } from '#gw2/professions/ranger/core/traits/modifier-queries.js';
 import { RANGER_SOULBEAST_PROFILE_FIELDS } from '#gw2/professions/ranger/specializations/soulbeast/catalog-fields.js';
 import { soulbeastHooks } from '#gw2/professions/ranger/specializations/soulbeast/hooks.js';
-import { bindSoulbeastUi } from '#gw2/professions/ranger/specializations/soulbeast/presentation.js';
 import { SOULBEAST_BASE_SKILL_MECHANICS } from '#gw2/professions/ranger/specializations/soulbeast/skills/index.js';
 import {
   projectSoulbeastPlanningState,
@@ -34,6 +33,5 @@ export const soulbeastModule = defineNativeModule({
 
     return [grants(soulbeastArchetypeAttributes(activeRangerPet(context).archetype))];
   },
-  hooks: soulbeastHooks,
-  presentation: bindSoulbeastUi
+  hooks: soulbeastHooks
 });

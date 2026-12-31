@@ -8,7 +8,6 @@ import {
   GUARDIAN_FIREBRAND_PROFILE_FIELDS
 } from '#gw2/professions/guardian/specializations/firebrand/catalog-fields.js';
 import { firebrandHooks } from '#gw2/professions/guardian/specializations/firebrand/hooks.js';
-import { bindFirebrandUi } from '#gw2/professions/guardian/specializations/firebrand/presentation.js';
 import { FIREBRAND_SKILL_MECHANICS } from '#gw2/professions/guardian/specializations/firebrand/skills/index.js';
 import { GUARDIAN_FIREBRAND_SKILL_FLIPS } from '#gw2/professions/guardian/specializations/firebrand/skills/skill-flips.js';
 import { ashesBurningSkill } from '#gw2/professions/guardian/specializations/firebrand/skills/tome-skills.js';
@@ -37,6 +36,5 @@ export const firebrandModule = defineNativeModule({
     project: projectFirebrandPlanningState
   },
   traitDefinitions: firebrandTraits,
-  hooks: firebrandHooks,
-  presentation: bindFirebrandUi
+  hooks: firebrandHooks
 });
