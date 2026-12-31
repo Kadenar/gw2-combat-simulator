@@ -167,7 +167,7 @@ export const WILLBENDER_SKILL_MECHANICS: Readonly<Record<number, SkillDefinition
     cooldown: 20,
     ammo: 2,
 
-    ammoCastLockout: 0.5,
+    ammoCastLockout: 0,
     castTimeMs: 520,
     effects: [],
     // Accepted activations launch the self window and autonomous flame group.
