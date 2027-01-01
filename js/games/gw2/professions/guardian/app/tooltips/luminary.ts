@@ -207,7 +207,9 @@ export const luminaryTooltips = {
         ]
       };
     },
-    [TRAIT.SHIMMERING_STANCES]: traitTooltip('Completed stances grant protection to the party and blind the target.'),
+    [TRAIT.SHIMMERING_STANCES]: traitTooltip(
+      'Defensive stances grant protection to the party on activation. Offensive stances blind the target when they deal damage. Effulgent Stance and Daring Advance can do both.'
+    ),
     [TRAIT.RESOLUTE_BLESSING]: outsideScopeTooltip,
     [TRAIT.PERSISTENT_BLESSING]: outsideScopeTooltip,
     [TRAIT.RESPLENDENT_WEAPONRY]: traitTooltip(
